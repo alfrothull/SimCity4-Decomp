@@ -1,0 +1,1 @@
+00A0CE00	alfrothull	Untested idea from its sibling 00A09D80: keep the result of the first read (18 bytes) in the same ok variable as the later reads, and put the final 'if (info && !ok) free' outside that if. It changed the register allocation there (rel 0.455 -> 0.405), and 00A0CE00 also avoids eax after its first read.
