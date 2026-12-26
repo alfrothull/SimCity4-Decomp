@@ -1,0 +1,1 @@
+005E9630	anonymous	'return r && Q14(...)' gives 0.033 (175 B; extra test al,al / mov eax,1, xor eax for mov al,bl). Direct returns, char/uchar types, nested, shared false: 157 B 0.069. result local 0.048. Original has three separate exits: false, Q14 result, mov al,bl; ours folds r to 0 in the last. prm.py 60s on both forms: SAME.

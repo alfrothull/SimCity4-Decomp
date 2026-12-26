@@ -1,0 +1,1 @@
+004DA7A0	anonymous	register/order residue: +0x3c value in eax, original edi. +0x3c is an unsigned highlight id (004DAD40), not a pointer. 5 variants: inline Send(id,...) and named bool result 0.026 (same), f3c != 0 passed directly or const int& 0.066, bool local before the call 0.195. prm.py 60s: SAME.

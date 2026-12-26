@@ -1,0 +1,1 @@
+005F9000	alfrothull	Clean rewrite (smart pointer declared after the key tests, inline GetService zeroing it) gives the same 0.028; pointer declared at the top with a zeroing constructor gives both zero stores but the early returns then call the destructor (147 B, 0.055). prm.py 60 s: no gain. Left: first zero store before the GetKeyState load.

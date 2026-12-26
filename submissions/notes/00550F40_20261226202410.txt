@@ -1,0 +1,1 @@
+00550F40	anonymous	register/order residue: clean version submitted (0.028); only the stack slots of the new and old occupant differ (ours 0x28/0x2c, original 0x18/0x28). Needed: cell read into a local after the edge byte. No effect: old declared first, new in a named local, one-pointer struct copy, fromEdge at top, open-coded assignment. prm.py 60s: SAME.

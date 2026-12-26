@@ -1,0 +1,1 @@
+00536650	alfrothull	Double-Length() lever from 0064A6C0 (speed = v.Length(); then v.Normalize() that calls Length() itself) in three forms, with a V3 velocity member copied whole: 0.57-0.61, the struct copies go through integer registers and the frame grows. Does not transfer; the scalar draft stays best.
