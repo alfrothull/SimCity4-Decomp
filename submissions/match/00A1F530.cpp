@@ -18,7 +18,7 @@ void tile8_A1F530(int w, int h, int srcW, int srcH, int pitch, unsigned char *sr
 		}
 		s = src + pitch * y;
 		for (x = 0; x < w; x += 4) {
-			int cols, padcols, tx, ty, bx, by, block;
+			int cols, padcols, tx, ty, bx, by, oddRow, block;
 			unsigned char *d;
 			if (srcW < x + 4) {
 				cols = srcW - x;
@@ -33,10 +33,11 @@ void tile8_A1F530(int w, int h, int srcW, int srcH, int pitch, unsigned char *sr
 			}
 			tx = x >> 2;
 			ty = y >> 2;
-			bx = tx >> 1;
 			by = ty >> 1;
+			oddRow = ty & 1;
+			bx = tx >> 1;
 			block = (tx & 1) + (bx + by * (((w >> 2) + 1) >> 1)) * 4;
-			block += (ty & 1) * 2;
+			block += oddRow * 2;
 			d = dst + block * 64;
 			for (j = 0; j < 4; j++) {
 				if (j < rows) {
@@ -58,4 +59,3 @@ void tile8_A1F530(int w, int h, int srcW, int srcH, int pitch, unsigned char *sr
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
-// improves: 00A1F530

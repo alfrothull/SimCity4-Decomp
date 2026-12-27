@@ -31,7 +31,74 @@ int BMP_ReadRow_00A0C120(void *stream, unsigned char *dst, unsigned char *rowbuf
 	if (filebpp == 15)
 		filebpp = 16;
 
-	if (packed) {
+	if (!packed) {
+		bytesread = ((filebpp * width + 31) & ~31) >> 3;
+		ok = Gimex_Read_90CD65(stream, rowbuf, bytesread);
+		switch (bpp) {
+		case 1:
+			for (i = 0; i < width; i++) {
+				int bit = i & 7;
+				*dst++ = (*src >> (7 - bit)) & 1;
+				if (bit == 7)
+					src++;
+			}
+			break;
+		case 4:
+			for (i = 0; i < width; i++) {
+				if (i & 1)
+					*dst++ = *src++ & 15;
+				else
+					*dst++ = *src >> 4;
+			}
+			break;
+		case 8:
+			for (i = 0; i < width; i++)
+				*dst++ = *src++;
+			break;
+		case 24:
+			for (i = 0; i < width; i++) {
+				dst[3] = 255;
+				dst[2] = src[2];
+				dst[1] = src[1];
+				dst[0] = src[0];
+				src += 3;
+				dst += 4;
+			}
+			break;
+		case 15:
+		case 16:
+		case 32:
+			int alphalevels = 1 << info->alphabits;
+			int redlevels = 1 << info->redbits;
+			int greenlevels = 1 << info->greenbits;
+			int bluelevels = 1 << info->bluebits;
+			int pixelbytes;
+			if (bpp <= 16)
+				pixelbytes = 2;
+			else
+				pixelbytes = 4;
+			int alphashift = BMP_MaskShift_A0C100(alphamask);
+			int redshift = BMP_MaskShift_A0C100(redmask);
+			int greenshift = BMP_MaskShift_A0C100(greenmask);
+			int blueshift = BMP_MaskShift_A0C100(bluemask);
+			for (i = 0; i < width; i++) {
+				if (alphamask) {
+					if (alphalevels == 1)
+						reinterpret_cast<ARGB *>(dst)->a = ((*reinterpret_cast<unsigned int *>(src) & alphamask) >> alphashift) * 255;
+					else
+						reinterpret_cast<ARGB *>(dst)->a = (((*reinterpret_cast<unsigned int *>(src) & alphamask) >> alphashift) * 255 + (alphalevels >> 1)) / (alphalevels - 1);
+				} else {
+					reinterpret_cast<ARGB *>(dst)->a = 255;
+				}
+				reinterpret_cast<ARGB *>(dst)->r = (((*reinterpret_cast<unsigned int *>(src) & redmask) >> redshift) * 255 + (redlevels >> 1)) / (redlevels - 1);
+				reinterpret_cast<ARGB *>(dst)->g = (((*reinterpret_cast<unsigned int *>(src) & greenmask) >> greenshift) * 255 + (greenlevels >> 1)) / (greenlevels - 1);
+				reinterpret_cast<ARGB *>(dst)->b = (((*reinterpret_cast<unsigned int *>(src) & bluemask) >> blueshift) * 255 + (bluelevels >> 1)) / (bluelevels - 1);
+				src += pixelbytes;
+				dst += 4;
+			}
+			break;
+		}
+	} else {
 		do {
 			ok = Gimex_Read_90CD65(stream, src, 1);
 			int count = *src;
@@ -119,73 +186,6 @@ int BMP_ReadRow_00A0C120(void *stream, unsigned char *dst, unsigned char *rowbuf
 				}
 			}
 		} while (x < width);
-	} else {
-		bytesread = ((filebpp * width + 31) & ~31) >> 3;
-		ok = Gimex_Read_90CD65(stream, rowbuf, bytesread);
-		switch (bpp) {
-		case 1:
-			for (i = 0; i < width; i++) {
-				int bit = i & 7;
-				*dst++ = (*src >> (7 - bit)) & 1;
-				if (bit == 7)
-					src++;
-			}
-			break;
-		case 4:
-			for (i = 0; i < width; i++) {
-				if (i & 1)
-					*dst++ = *src++ & 15;
-				else
-					*dst++ = *src >> 4;
-			}
-			break;
-		case 8:
-			for (i = 0; i < width; i++)
-				*dst++ = *src++;
-			break;
-		case 24:
-			for (i = 0; i < width; i++) {
-				dst[3] = 255;
-				dst[2] = src[2];
-				dst[1] = src[1];
-				dst[0] = src[0];
-				src += 3;
-				dst += 4;
-			}
-			break;
-		case 15:
-		case 16:
-		case 32:
-			int alphalevels = 1 << info->alphabits;
-			int redlevels = 1 << info->redbits;
-			int greenlevels = 1 << info->greenbits;
-			int bluelevels = 1 << info->bluebits;
-			int pixelbytes;
-			if (bpp <= 16)
-				pixelbytes = 2;
-			else
-				pixelbytes = 4;
-			int alphashift = BMP_MaskShift_A0C100(alphamask);
-			int redshift = BMP_MaskShift_A0C100(redmask);
-			int greenshift = BMP_MaskShift_A0C100(greenmask);
-			int blueshift = BMP_MaskShift_A0C100(bluemask);
-			for (i = 0; i < width; i++) {
-				if (alphamask) {
-					if (alphalevels == 1)
-						reinterpret_cast<ARGB *>(dst)->a = ((*reinterpret_cast<unsigned int *>(src) & alphamask) >> alphashift) * 255;
-					else
-						reinterpret_cast<ARGB *>(dst)->a = (((*reinterpret_cast<unsigned int *>(src) & alphamask) >> alphashift) * 255 + (alphalevels >> 1)) / (alphalevels - 1);
-				} else {
-					reinterpret_cast<ARGB *>(dst)->a = 255;
-				}
-				reinterpret_cast<ARGB *>(dst)->r = (((*reinterpret_cast<unsigned int *>(src) & redmask) >> redshift) * 255 + (redlevels >> 1)) / (redlevels - 1);
-				reinterpret_cast<ARGB *>(dst)->g = (((*reinterpret_cast<unsigned int *>(src) & greenmask) >> greenshift) * 255 + (greenlevels >> 1)) / (greenlevels - 1);
-				reinterpret_cast<ARGB *>(dst)->b = (((*reinterpret_cast<unsigned int *>(src) & bluemask) >> blueshift) * 255 + (bluelevels >> 1)) / (bluelevels - 1);
-				src += pixelbytes;
-				dst += 4;
-			}
-			break;
-		}
 	}
 	// rows are padded to 32 bits
 	if (bytesread & 3)

@@ -55,67 +55,66 @@ int lib_A2A380_00A2A380(char *shape, unsigned char *dst, int dstRowBytes, int pl
 	blockCompressed = (code >= 0x60 && code <= 0x62) || code == 0x1e ? 1 : 0;
 	rowBytes = lib_A25EA0_00A2A380(width, bpp, platform);
 
-	if (((*(unsigned char *)shape & SHAPE_COMPRESSED) && (unsigned char)lib_A597C0_00A2A380(data)) ||
-		blockCompressed) {
-		lib_A2A000_00A2A380(data, code, dst, blockCompressed, dstRowBytes, width, height);
-		return 1;
-	}
-	if ((*shape & SHAPE_COMPRESSED) && lib_A42840_00A2A380(data)) {
-		// The data starts with its own header; store the decoded size there.
-		blockWidth = (width + 3) & ~3;
-		blockHeight = (height + 3) & ~3;
-		size = blockWidth * blockHeight * 4;
-		data[2] = (unsigned char)(size >> 16);
-		data[3] = (unsigned char)(size >> 8);
-		data[4] = (unsigned char)size;
-		lib_A42260_00A2A380(dst, dstRowBytes, data, width, height, 0);
-		return 1;
-	}
-	if ((*shape & SHAPE_CODE_MASK) == 0x1c || (*shape & SHAPE_CODE_MASK) == 0x6c) {
-		lib_A29D90_00A2A380(dst, dstRowBytes, data, width, height, code, platform,
-			lib_A29080_00A2A380(shape, platform, width, height, bpp));
-		return 1;
-	}
-	if ((*shape & SHAPE_CODE_MASK) == 0x68 || (*shape & SHAPE_CODE_MASK) == 0x63) {
-		lib_A29910_00A2A380(dst, dstRowBytes, data, width, height);
-		return 1;
-	}
-
-	rearranged = lib_A29080_00A2A380(shape, platform, width, height, bpp);
-	dstRow = 0;
-	srcRow = 0;
-	if (rearranged) {
-		if (platform == 5 || platform == 6) {
-			if (platform == 5)
-				lib_A2CDE0_00A2A380(&paddedWidth, &paddedHeight, width, height, bpp);
-			else
-				lib_A2CE50_00A2A380(&paddedWidth, &paddedHeight, width, height, bpp);
-			rowBytes = lib_A25EA0_00A2A380(paddedWidth, bpp, platform);
-			plain = lib_A29130_00A2A380(data, dstRowBytes, rowBytes, bpp, code, platform, paddedWidth,
-				paddedHeight);
-		} else {
-			plain = lib_A29130_00A2A380(data, dstRowBytes, rowBytes, bpp, code, platform, width, height);
+	if (!((*(unsigned char *)shape & SHAPE_COMPRESSED) && (unsigned char)lib_A597C0_00A2A380(data)) &&
+		!blockCompressed) {
+		if ((*shape & SHAPE_COMPRESSED) && lib_A42840_00A2A380(data)) {
+			// The data starts with its own header; store the decoded size there.
+			blockWidth = (width + 3) & ~3;
+			blockHeight = (height + 3) & ~3;
+			size = blockWidth * blockHeight * 4;
+			data[2] = (unsigned char)(size >> 16);
+			data[3] = (unsigned char)(size >> 8);
+			data[4] = (unsigned char)size;
+			lib_A42260_00A2A380(dst, dstRowBytes, data, width, height, 0);
+			return 1;
 		}
-	}
-	if (!plain)
-		rearranged = 0;
-
-	for (y = 0; y < height; y++) {
-		dstPos = dstRow;
-		srcPos = srcRow;
-		for (x = 0; x < width; x++) {
-			if (rearranged)
-				lib_A2A790_00A2A380(code, &dstPos, &srcPos, dst, plain, &x);
-			else
-				lib_A2A790_00A2A380(code, &dstPos, &srcPos, dst, data, &x);
+		if ((*shape & SHAPE_CODE_MASK) == 0x1c || (*shape & SHAPE_CODE_MASK) == 0x6c) {
+			lib_A29D90_00A2A380(dst, dstRowBytes, data, width, height, code, platform,
+				lib_A29080_00A2A380(shape, platform, width, height, bpp));
+			return 1;
 		}
-		srcRow += rowBytes;
-		dstRow += dstRowBytes;
+		if ((*shape & SHAPE_CODE_MASK) == 0x68 || (*shape & SHAPE_CODE_MASK) == 0x63) {
+			lib_A29910_00A2A380(dst, dstRowBytes, data, width, height);
+			return 1;
+		}
+
+		rearranged = lib_A29080_00A2A380(shape, platform, width, height, bpp);
+		dstRow = 0;
+		srcRow = 0;
+		if (rearranged) {
+			if (platform == 5 || platform == 6) {
+				if (platform == 5)
+					lib_A2CDE0_00A2A380(&paddedWidth, &paddedHeight, width, height, bpp);
+				else
+					lib_A2CE50_00A2A380(&paddedWidth, &paddedHeight, width, height, bpp);
+				rowBytes = lib_A25EA0_00A2A380(paddedWidth, bpp, platform);
+				plain = lib_A29130_00A2A380(data, dstRowBytes, rowBytes, bpp, code, platform, paddedWidth,
+					paddedHeight);
+			} else {
+				plain = lib_A29130_00A2A380(data, dstRowBytes, rowBytes, bpp, code, platform, width, height);
+			}
+		}
+		if (!plain)
+			rearranged = 0;
+
+		for (y = 0; y < height; y++) {
+			dstPos = dstRow;
+			srcPos = srcRow;
+			for (x = 0; x < width; x++) {
+				if (rearranged)
+					lib_A2A790_00A2A380(code, &dstPos, &srcPos, dst, plain, &x);
+				else
+					lib_A2A790_00A2A380(code, &dstPos, &srcPos, dst, data, &x);
+			}
+			srcRow += rowBytes;
+			dstRow += dstRowBytes;
+		}
+		if (plain)
+			Gimex_Free_90CD4A(plain);
+		return 1;
 	}
-	if (plain)
-		Gimex_Free_90CD4A(plain);
+	lib_A2A000_00A2A380(data, code, dst, blockCompressed, dstRowBytes, width, height);
 	return 1;
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
-// improves: 00A2A380

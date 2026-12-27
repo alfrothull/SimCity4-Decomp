@@ -27,7 +27,49 @@ int TGA_ReadRow_00A0A600(void *stream, unsigned char *dst, unsigned char *rowbuf
 	int packed = info->packed;
 	int alphabits = info->alphabits;
 
-	if (packed) {
+	if (!packed) {
+		ok = Gimex_Read_90CD65(stream, rowbuf, (((bpp + 7) & ~7) * width) >> 3);
+		switch (bpp) {
+		case 8:
+			for (i = 0; i < width; i++)
+				*dst++ = *src++;
+			break;
+		case 15:
+		case 16:
+			for (i = 0; i < width; i++) {
+				if (alphabits)
+					reinterpret_cast<ARGB *>(dst)->a = ((src[1] >> 7) & 1) * 255;
+				else
+					reinterpret_cast<ARGB *>(dst)->a = 255;
+				reinterpret_cast<ARGB *>(dst)->r = ((src[1] >> 2) & 31) * 255 / 31;
+				reinterpret_cast<ARGB *>(dst)->g = (((src[1] & 3) << 3) | ((src[0] >> 5) & 7)) * 255 / 31;
+				reinterpret_cast<ARGB *>(dst)->b = (src[0] & 31) * 255 / 31;
+				src += 2;
+				dst += 4;
+			}
+			break;
+		case 24:
+			for (i = 0; i < width; i++) {
+				dst[3] = 255;
+				dst[2] = src[2];
+				dst[1] = src[1];
+				dst[0] = src[0];
+				src += 3;
+				dst += 4;
+			}
+			break;
+		case 32:
+			for (i = 0; i < width; i++) {
+				dst[3] = src[3];
+				dst[2] = src[2];
+				dst[1] = src[1];
+				dst[0] = src[0];
+				src += 4;
+				dst += 4;
+			}
+			break;
+		}
+	} else {
 		do {
 			ok = Gimex_Read_90CD65(stream, src, 1);
 			int control = *src;
@@ -123,51 +165,8 @@ int TGA_ReadRow_00A0A600(void *stream, unsigned char *dst, unsigned char *rowbuf
 				}
 			}
 		} while (x < width);
-	} else {
-		ok = Gimex_Read_90CD65(stream, rowbuf, (((bpp + 7) & ~7) * width) >> 3);
-		switch (bpp) {
-		case 8:
-			for (i = 0; i < width; i++)
-				*dst++ = *src++;
-			break;
-		case 15:
-		case 16:
-			for (i = 0; i < width; i++) {
-				if (alphabits)
-					reinterpret_cast<ARGB *>(dst)->a = ((src[1] >> 7) & 1) * 255;
-				else
-					reinterpret_cast<ARGB *>(dst)->a = 255;
-				reinterpret_cast<ARGB *>(dst)->r = ((src[1] >> 2) & 31) * 255 / 31;
-				reinterpret_cast<ARGB *>(dst)->g = (((src[1] & 3) << 3) | ((src[0] >> 5) & 7)) * 255 / 31;
-				reinterpret_cast<ARGB *>(dst)->b = (src[0] & 31) * 255 / 31;
-				src += 2;
-				dst += 4;
-			}
-			break;
-		case 24:
-			for (i = 0; i < width; i++) {
-				dst[3] = 255;
-				dst[2] = src[2];
-				dst[1] = src[1];
-				dst[0] = src[0];
-				src += 3;
-				dst += 4;
-			}
-			break;
-		case 32:
-			for (i = 0; i < width; i++) {
-				dst[3] = src[3];
-				dst[2] = src[2];
-				dst[1] = src[1];
-				dst[0] = src[0];
-				src += 4;
-				dst += 4;
-			}
-			break;
-		}
 	}
 	return ok;
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
-// improves: 00A0A600
