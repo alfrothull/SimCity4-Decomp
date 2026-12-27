@@ -37,21 +37,20 @@ unsigned char *UnpackYuv420_00A29BF0(unsigned char *src, int clearRowBytes, int 
 					memcpy(out + planeSize + chromaSize, planeV, chromaSize);
 					Gimex_Free_90CD4A(planeY);
 					Gimex_Free_90CD4A(planeU);
-					Gimex_Free_90CD4A(planeV);
 				} else {
 					Gimex_Free_90CD4A(planeY);
 					Gimex_Free_90CD4A(planeU);
-					Gimex_Free_90CD4A(planeV);
 					out = 0;
 				}
+				Gimex_Free_90CD4A(planeV);
 			} else {
 				Gimex_Free_90CD4A(planeY);
 				Gimex_Free_90CD4A(planeU);
 				out = 0;
 			}
 		} else {
-			Gimex_Free_90CD4A(planeY);
 			out = 0;
+			Gimex_Free_90CD4A(planeY);
 		}
 	}
 	return out;
