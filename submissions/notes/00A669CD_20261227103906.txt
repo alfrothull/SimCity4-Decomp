@@ -1,0 +1,1 @@
+00A669CD	alfrothull	Not improved, 0.119. A direct unaligned read instead of memcpy gives the same bytes. Left: the inline-asm swap helper's stack temp (push ecx, store, reload, pop ecx) and the shared exit; ours has a second pop esi / ret. See 00A66A31 for the forms tried for the stack temp.

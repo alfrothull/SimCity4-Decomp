@@ -1,0 +1,1 @@
+00A6C808	alfrothull	Matches byte for byte, but only next to its file-static callee 00A6B918 (still 0.013), so it can be integrated once that one matches. Levers: add the even window terms first and then subtract the odd ones as separate statements; compute bands + ch * 32 and out + ch inside the loop; buf -= 16 before dst += step; read channels into a local after the offset.
