@@ -29,6 +29,24 @@ int lib_A2CEB0_00A29130(int x, int y, int width, int bpp);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+// Adds the nibble of pixel x to its byte. The first pixel of a byte is in the low nibble.
+__forceinline void AddNibbleLowFirst(signed char nibbles, unsigned char *dst, int x)
+{
+	if (x & 1)
+		*dst |= nibbles & 0xf0;
+	else
+		*dst |= nibbles & 0x0f;
+}
+
+// The same with the first pixel in the high nibble.
+__forceinline void AddNibbleHighFirst(signed char nibbles, unsigned char *dst, int x)
+{
+	if (x & 1)
+		*dst |= nibbles & 0x0f;
+	else
+		*dst |= nibbles & 0xf0;
+}
+
 #pragma code_seg(".text$00A29130")
 // Returns a new buffer with an image in the given storage layout rearranged into plain rows. Returns 0
 // when there is no memory or a paged image has an unsupported depth (that buffer is not freed).
@@ -41,7 +59,6 @@ unsigned char *lib_A29130_00A29130(unsigned char *src, int clearRowBytes, int ro
 	int x, y;
 	int srcPos, dstPos;
 	int pixel, dstX, dstY;
-	signed char nibbles;
 
 	dst = (unsigned char *)Gimex_Alloc_90CD3D(MAX(clearRowBytes, rowBytes) * height);
 	dstRow = 0;
@@ -95,22 +112,13 @@ unsigned char *lib_A29130_00A29130(unsigned char *src, int clearRowBytes, int ro
 					dst[dstPos + 1] = src[srcPos + 1];
 					dst[dstPos + 2] = src[srcPos + 0x20];
 					dst[dstPos + 3] = src[srcPos + 0x21];
-				} else if (IS_4BIT_CODE(code)) {
-					nibbles = src[srcPos];
-					if (code == 0x7a) {
-						// This code keeps its first pixel in the high nibble.
-						if (x & 1)
-							dst[dstPos] |= nibbles & 0x0f;
-						else
-							dst[dstPos] |= nibbles & 0xf0;
-					} else {
-						if (x & 1)
-							dst[dstPos] |= nibbles & 0xf0;
-						else
-							dst[dstPos] |= nibbles & 0x0f;
-					}
+				} else if (code != 0x40 && code != 0x79) {
+					if (code != 0x7a)
+						memcpy(dst + dstPos, src + srcPos, pixelBytes);
+					else
+						AddNibbleHighFirst(src[srcPos], dst + dstPos, x);
 				} else {
-					memcpy(dst + dstPos, src + srcPos, pixelBytes);
+					AddNibbleLowFirst(src[srcPos], dst + dstPos, x);
 				}
 
 				// Two 4-bit pixels share a byte.

@@ -53,10 +53,10 @@ int __stdcall BMP_read_00A0D4F0(GINSTANCE *instance, const GINFO *info, unsigned
 {
 	BMPHEADER header;
 	int ok;
-	int alphamask = 0;
 	int bluemask = 0;
 	int greenmask = 0;
 	int redmask = 0;
+	int alphamask = 0;
 	int subtype = info->subtype;
 	int numcolours = info->numcolours;
 	int width = info->width;
@@ -86,10 +86,9 @@ int __stdcall BMP_read_00A0D4F0(GINSTANCE *instance, const GINFO *info, unsigned
 			redmask = header.redmask;
 			greenmask = header.greenmask;
 			bluemask = header.bluemask;
+			alphamask = 0;
 			if (bpp == 32 && subtype == BMP_WIN95)
 				alphamask = header.alphamask;
-			else
-				alphamask = 0;
 		}
 		int offset = header.dataoffset;
 		if (offset == 0) {
@@ -113,7 +112,8 @@ int __stdcall BMP_read_00A0D4F0(GINSTANCE *instance, const GINFO *info, unsigned
 			filebpp = 16;
 		unsigned char *rowbuf = static_cast<unsigned char *>(Gimex_Alloc_90CD3D(((filebpp * width + 31) & ~31) >> 3));
 		if (rowbuf) {
-			if (header.height >= 0) {
+			int storedheight = header.height;
+			if (storedheight >= 0) {
 				// stored bottom row first
 				dst += (height - 1) * rowbytes;
 				for (int row = 0; row < height; row++) {
