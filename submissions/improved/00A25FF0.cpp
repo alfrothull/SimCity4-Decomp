@@ -153,6 +153,7 @@ int lib_A26540_00A26540(unsigned char *shape, int platform)
 	case KIND_IMAGE: {
 		int width = lib_A2DEA0_00A26540(shape + 4, 2, platform);
 		int height = lib_A2DEA0_00A26540(shape + 6, 2, platform);
+		unsigned char *data = shape + SHAPE_HEADER_BYTES;
 		int bpp, levels;
 		bool isDxt;
 
@@ -171,15 +172,15 @@ int lib_A26540_00A26540(unsigned char *shape, int platform)
 		else
 			isDxt = false;
 
-		if ((((char)shape[0] & SHAPE_COMPRESSED) && lib_A597C0_00A26540(shape + SHAPE_HEADER_BYTES)) || isDxt) {
-			bpp = (isDxt && ((shape[0] & SHAPE_CODE_MASK) == CODE_DXT3 || (shape[0] & SHAPE_CODE_MASK) == CODE_DXT5)) || lib_A59820_00A26540(shape + SHAPE_HEADER_BYTES) || lib_A59850_00A26540(shape + SHAPE_HEADER_BYTES) ? 8 : 4;
+		if ((((char)shape[0] & SHAPE_COMPRESSED) && lib_A597C0_00A26540(data)) || isDxt) {
+			bpp = (isDxt && ((shape[0] & SHAPE_CODE_MASK) == CODE_DXT3 || (shape[0] & SHAPE_CODE_MASK) == CODE_DXT5)) || lib_A59820_00A26540(data) || lib_A59850_00A26540(data) ? 8 : 4;
 			blocks = true;
 		}
 
 		levels = lib_A262B0_00A26540(shape, 0, platform);
 		bytes = SHAPE_HEADER_BYTES;
 		while (levels--) {
-			if (((shape[0] & SHAPE_COMPRESSED) && lib_A597C0_00A26540(shape + SHAPE_HEADER_BYTES)) || isDxt) {
+			if (((shape[0] & SHAPE_COMPRESSED) && lib_A597C0_00A26540(data)) || isDxt) {
 				if (platform == 5)
 					bytes += ROUND_UP(MAX(ROUND_UP(width, 8), 4) * bpp * MAX(ROUND_UP(height, 8), 4) / 8, 16);
 				else
@@ -187,11 +188,11 @@ int lib_A26540_00A26540(unsigned char *shape, int platform)
 				if (levels == 0 && !isDxt)
 					bytes += 8;
 				blocks = true;
-			} else if ((shape[0] & SHAPE_COMPRESSED) && lib_A42840_00A26540(shape + SHAPE_HEADER_BYTES)) {
+			} else if ((shape[0] & SHAPE_COMPRESSED) && lib_A42840_00A26540(data)) {
 				int imageWidth, imageHeight, imageBpp, quality;
 
 				// The stored size replaces the bytes counted so far.
-				if (lib_A427A0_00A26540(shape + SHAPE_HEADER_BYTES, &imageWidth, &imageHeight, &imageBpp, &quality, &bytes))
+				if (lib_A427A0_00A26540(data, &imageWidth, &imageHeight, &imageBpp, &quality, &bytes))
 					bytes += SHAPE_HEADER_BYTES;
 			} else if ((platform == 5 || platform == 6) &&
 				(lib_A2DEA0_00A26540(shape + 0xc, 2, platform) & SHAPE_SWIZZLED) && !blocks) {
