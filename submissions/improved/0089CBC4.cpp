@@ -155,8 +155,9 @@ __forceinline unsigned short ReadBE16(const unsigned char *p)
 	return (unsigned short)((hi << 8) + lo);
 }
 // cmap format 2 (mixed 8/16-bit) lookup: returns the glyph index of a character code, 0 if there is none.
-// status becomes 1 when the high byte has no subheader (key 0), and 2 again once the low byte is inside the
-// subheader's range, even if the glyph is then missing. A low byte below the range's first code gives 2 at once.
+// status: 2 at once (glyph 0) when the low byte is below the subheader's first code. Otherwise a key of 0
+// sets it to 1, and it stays 1 if the code is above 0xFF or the low byte's own key is not 0 (glyph 0).
+// After that, a low byte inside the subheader's range sets it to 2, even if the glyph is then missing.
 #pragma code_seg(".text$0089CBC4")
 static unsigned short cmapFormat2(unsigned short code, cmapClass *cm)
 {
