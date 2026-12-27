@@ -1,0 +1,6 @@
+# COMDATs of src/game/cClippedMesh/SUB12270351_006185C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ?_M_insert_overflow@?$vector@GU?$cPoolAllocator_006185C0@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
+R ?ClipPolygonXZ_006185C0@cMeshClipper_006185C0@@QAEXPBGPBIH@Z
+R ?ClipPolygonY_006185C0@cMeshClipper_006185C0@@QAEXPBGPBIH@Z

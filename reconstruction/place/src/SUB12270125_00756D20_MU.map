@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSTETerrainView3D/SUB12270125_00756D20_MU.cpp placed at their original addresses (tools/check.py)
+S ?sLimitRange@?4??SetColorOfWaterSurface@cSTETerrainView3D_00756D20@@QAEXXZ@4MA .bss$00B4C84C
+S ?sNearLimit@?4??SetColorOfWaterSurface@cSTETerrainView3D_00756D20@@QAEXXZ@4MA .bss$00B4C850
+S ?sFarLimit@?4??SetColorOfWaterSurface@cSTETerrainView3D_00756D20@@QAEXXZ@4MA .bss$00B4C854
+S ?$S1@?4??SetColorOfWaterSurface@cSTETerrainView3D_00756D20@@QAEXXZ@4IA .bss$00B4C858
+R __real@4b400000
+R __real@437f0000
+R __real@3ff0000000000000
+R __real@3b808081
+R __real@4f800000
+R __real@3f800000
+R __real@00000000
+N __real@4b400000 __real@4b400000$00AB4370

@@ -1,0 +1,25 @@
+# COMDATs of src/game/std/SUB12270351_0059A820_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_09HLBHEFLG@attractor?$AA@ .rdata$00A96228
+S ??_C@_0N@MNAPMPBC@terrainRepel?$AA@ .rdata$00A9F50C
+S ??_C@_0P@NLJDPOGI@explosionFront?$AA@ .rdata$00AA0254
+S ??_C@_09DJINNLFM@explosion?$AA@ .rdata$00AA0264
+S ??_C@_0BB@KINMMGMF@tractorTimeScale?$AA@ .rdata$00AA0270
+S ??_C@_0BC@FCFEAGHD@tractorResetSpeed?$AA@ .rdata$00AA0284
+S ??_C@_07GONFAPDO@tractor?$AA@ .rdata$00AA0298
+S ??_C@_0L@LJIEBICJ@tractorRel?$AA@ .rdata$00AA02A0
+S ??_C@_0P@FIAOICHC@alphaAttractor?$AA@ .rdata$00AA02AC
+S ??_C@_0L@CDPLEFLM@motherDuck?$AA@ .rdata$00AA02BC
+S ??_C@_04PHPAONAP@drag?$AA@ .rdata$00AA02C8
+S ??_C@_04KOKOJKMM@bomb?$AA@ .rdata$00AA02D0
+S ??_C@_0M@DDNMLOHO@global_wind?$AA@ .rdata$00AA02E8
+S ??_C@_04HHNJMEDN@wind?$AA@ .rdata$00AA02F4
+S ??_C@_07GFBFDLBM@gravity?$AA@ .rdata$00AA02FC
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R __real@00000000
+R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R __real@3f800000
+R ??_C@_08JKPNBBAF@automata?$AA@
+R __real@3f947ae147ae147b
+R ??_C@_05PCENKCED@screw?$AA@
+R ??_C@_05CFMALAOA@reset?$AA@

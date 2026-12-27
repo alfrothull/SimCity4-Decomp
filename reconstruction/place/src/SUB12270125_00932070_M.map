@@ -1,0 +1,4 @@
+# COMDATs of src/game/cVecRec12/SUB12270125_00932070_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@UcPolyVertex@@V?$allocator@UcPolyVertex@@@_STL@@@_STL@@QAE@I@Z .text$00932070
+K ??0?$vector@UcPolyVertex@@V?$allocator@UcPolyVertex@@@_STL@@@_STL@@QAE@I@Z
+R ??$uninitialized_fill_n@PAUcPolyVertex@@IU1@@_STL@@YAPAUcPolyVertex@@PAU1@IABU1@@Z

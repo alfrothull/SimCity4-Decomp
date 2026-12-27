@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4ModelMaker/SUB12270351_004930F0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@38d1b717 .rdata$00A8ED94
+L __real@38d1b717
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?clear@?$_List_base@PAVcISC4Occupant_004930F0@@V?$ListAlloc_004930F0@PAVcISC4Occupant_004930F0@@@@@_STL@@QAEXXZ
+R ??_7cSC4OccupantTypeFilter_004930F0@@6BcISC4OccupantTypeFilter_004930F0@@@
+R ??_7cSC4OccupantTypeFilter_004930F0@@6BcISC4OccupantFilter_004930F0@@@
+R ?QueryInterface@cSC4OccupantFilter_004930F0@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4OccupantFilter_004930F0@@W3AEIXZ
+R ?Release@cSC4OccupantFilter_004930F0@@W3AEIXZ
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

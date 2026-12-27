@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4WinRegionView/SUB12270125_007B4090_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4TiledScrollingCanvasSource_007B4090@@6B@ .rdata$00AB95E0
+S ??_7cSC4WinRegionView_007B4090@@6BcISC4TiledScrollingCanvasSource_007B4090@@@ .rdata$00AB9644
+S ??_7cSC4WinRegionView_007B4090@@6BcGZWin@@@ .rdata$00AB9658
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ?QueryInterface@cSC4WinRegionView_007B4090@@WNI@AE_NIPAPAX@Z
+R ?AddRef@cSC4WinRegionView_007B4090@@WNI@AEIXZ
+R ?Release@cSC4WinRegionView_007B4090@@WNI@AEIXZ

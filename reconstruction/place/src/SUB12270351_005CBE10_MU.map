@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4ConstructionOccupant/SUB12270351_005CBE10_MU.cpp placed at their original addresses (tools/check.py)
+S _gUnitLength .data$00B0A7F8
+L _gUnitLength
+R __real@3f800000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@00000000
+R __real@3ff0000000000000
+R __real@bf000000
+R __real@40c90fdb
+R __real@40490fdb
+N __real@40490fdb __real@40490fdb$00AA1E94
+N __real@40c90fdb __real@40c90fdb$00AA1EA0

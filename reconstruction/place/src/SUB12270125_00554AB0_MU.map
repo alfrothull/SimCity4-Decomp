@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TrafficAutomaton/SUB12270125_00554AB0_MU.cpp placed at their original addresses (tools/check.py)
+R ?pop_front@?$deque@UtRouteStep_00554AB0@@V?$allocator@UtRouteStep_00554AB0@@@_STL@@@_STL@@QAEXXZ
+R __real@3727c5ac
+N __real@3727c5ac __real@3727c5ac$00A9BCD8

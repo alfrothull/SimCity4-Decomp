@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4TrafficAutomaton/SUB12270351_0054E1A0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f333333 .rdata$00A9BCE8
+L __real@3f333333
+R ??4?$cRZAutoRefCount@VcSC4TrafficAutomaton_0054E1A0@@@@QAEAAV0@PAVcSC4TrafficAutomaton_0054E1A0@@@Z
+R __real@447a0000
+N __real@447a0000 __real@447a0000$00A8FAF0

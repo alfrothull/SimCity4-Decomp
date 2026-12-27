@@ -1,0 +1,20 @@
+# COMDATs of src/game/cSC4LotConfigurationManager/SUB12270351_0048BCF0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_bump_up@_Bit_iterator_base@_STL@@QAEXXZ
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R ??$__copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@H@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ??$_M_allocate_and_copy@PBI@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEPAIIPBI0@Z
+R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00@Z
+R ??0LotConfigObject_0048BCF0@@QAE@ABU0@@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?erase@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@U32@0@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?erase@?$vector@ULotConfigObject_0048BCF0@@V?$allocator@ULotConfigObject_0048BCF0@@@_STL@@@_STL@@QAEPAULotConfigObject_0048BCF0@@PAU3@0@Z
+R ?_M_insert_overflow@?$vector@ULotConfigObject_0048BCF0@@V?$allocator@ULotConfigObject_0048BCF0@@@_STL@@@_STL@@IAEXPAULotConfigObject_0048BCF0@@ABU3@ABU__false_type@2@I_N@Z
+R __real@3f000000
+R __real@bd800000

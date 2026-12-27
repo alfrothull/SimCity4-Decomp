@@ -1,0 +1,18 @@
+# COMDATs of src/game/cSC4NetworkLotManager/SUB12270351_0060E810_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??A?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU_Bit_reference@1@I@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_insert_overflow@?$vector@PAUcSC4NetworkLotConfiguration_0060E810@@V?$allocator@PAUcSC4NetworkLotConfiguration_0060E810@@@_STL@@@_STL@@IAEXPAPAUcSC4NetworkLotConfiguration_0060E810@@ABQAU3@ABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@CV?$allocator@C@_STL@@@_STL@@IAEXPACABCABU__true_type@2@I_N@Z
+R ??A?$hash_map@IV?$vector@PAUcSC4NetworkLotConfiguration_0060E810@@V?$allocator@PAUcSC4NetworkLotConfiguration_0060E810@@@_STL@@@_STL@@U?$hash@I@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$vector@PAUcSC4NetworkLotConfiguration_0060E810@@V?$allocator@PAUcSC4NetworkLotConfiguration_0060E810@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$vector@PAUcSC4NetworkLotConfiguration_0060E810@@V?$allocator@PAUcSC4NetworkLotConfiguration_0060E810@@@_STL@@@1@ABI@Z

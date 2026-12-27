@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4Airplane/SUB12270351_00501C30_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40c00000 .rdata$00A94968
+L __real@40c00000
+S __real@7f7fffff .rdata$00A94990
+L __real@7f7fffff
+R __real@3f000000
+R __real@3f800000
+R __real@322bcc76
+R __real@bf7ff972
+R __real@3f7ff972
+R ??1?$_List_base@PAVcISC4Occupant_00501C30@@V?$ListAlloc_00501C30@PAVcISC4Occupant_00501C30@@@@@_STL@@QAE@XZ
+R __real@38d1b717
+R __real@3dcccccd
+R __real@bf800000
+R __real@00000000
+R __real@42c80000
+N __real@38d1b717 __real@38d1b717$00A94994

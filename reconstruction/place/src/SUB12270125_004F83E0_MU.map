@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4AudioSoundManager/SUB12270125_004F83E0_MU.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?_HandleEnumerateSounds@cSC4AudioSoundManager_004F83E0@@QAE_NPAUcIGZMessage2_004F83E0@@@Z .text$00A6EF80
+S .xdata$x~1 .rdata$00B02410
+R ??0?$cRZAutoRefCount@UcISC4AudioSoundVisitor_004F83E0@@@@QAE@PAUcISC4AudioSoundVisitor_004F83E0@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@UcISC4AudioSoundVisitor_004F83E0@@@@QAEPAPAXXZ

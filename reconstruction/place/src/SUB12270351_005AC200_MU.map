@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4EffectsModelProcessor/SUB12270351_005AC200_MU.cpp placed at their original addresses (tools/check.py)
+S __real@47400000 .rdata$00AA0C00
+L __real@47400000
+R __real@4b400000
+R __real@3f000000
+R __real@00000000
+R __real@4f800000
+R __real@3fe0000000000000
+R __real@3f800000
+R __real@3e000000
+N __real@4b400000 __real@4b400000$00AA0BFC

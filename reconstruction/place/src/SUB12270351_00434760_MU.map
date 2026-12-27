@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4MySimDispatch/SUB12270351_00434760_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUcModelOffset_00434760@@@_STL@@U?$_Select1st@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBJUcModelOffset_00434760@@@2@@Z
+R ?_M_push_back_aux_v@?$deque@USwitchPathSegment_00434760@@V?$allocator@USwitchPathSegment_00434760@@@_STL@@@_STL@@IAEXABUSwitchPathSegment_00434760@@@Z
+R ?_M_push_back_aux_v@?$deque@UcLocation_00434760@@V?$allocator@UcLocation_00434760@@@_STL@@@_STL@@IAEXABUcLocation_00434760@@@Z

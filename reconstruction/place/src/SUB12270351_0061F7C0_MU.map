@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseB_0061F7C0@@@ .rdata$00AA8244
+S ??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseA_0061F7C0@@@ .rdata$00AA825C
+R ??$__uninitialized_copy@PAUtCellRect_0061F7C0@@PAU1@@_STL@@YAPAUtCellRect_0061F7C0@@PAU1@00ABU__false_type@0@@Z

@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/SUB12270125_00484850_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_fill_insert@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXPAKIABK@Z
+R ?resize@IdVector_00484850@@QAEXIABK@Z
+R __real@41000000
+R __real@3f000000

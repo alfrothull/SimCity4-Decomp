@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/SUB12270125_004750F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_initialize_map@?$_Deque_base@PAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@V?$allocator@PAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@@_STL@@@_STL@@IAEXI@Z
+R ?_M_reallocate_map@?$deque@PAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@V?$allocator@PAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@@_STL@@@_STL@@IAEXI_N@Z
+R ?_M_push_back_aux_v@?$deque@PAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@V?$allocator@PAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@@_STL@@@_STL@@IAEXABQAUcEntry_004750F0@cSC4GameDataRegistry_004750F0@@@Z

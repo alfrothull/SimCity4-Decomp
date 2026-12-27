@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AudioScapeManager/SUB12270125_004F6C80_MU.cpp placed at their original addresses (tools/check.py)
+S __real@7f7fffff .rdata$00A942B0
+L __real@7f7fffff

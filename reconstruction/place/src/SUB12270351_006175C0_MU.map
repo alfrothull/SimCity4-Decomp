@@ -1,0 +1,5 @@
+# COMDATs of src/game/cMeshClipper/SUB12270351_006175C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ?_M_insert_overflow@?$vector@GU?$cPoolAllocator_006175C0@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UcVertex_006175C0@@U?$cPoolAllocator_006175C0@UcVertex_006175C0@@@@@_STL@@IAEXPAUcVertex_006175C0@@ABU3@ABU__false_type@2@I_N@Z

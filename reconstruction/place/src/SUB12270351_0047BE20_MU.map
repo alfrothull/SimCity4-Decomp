@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/SUB12270351_0047BE20_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cLotEditorFilter_0047BE20@@6BcIOccupantFilterSource_0047BE20@@@ .rdata$00A8D40C
+S ??_7cLotEditorFilter_0047BE20@@6BcISC4OccupantFilter_0047BE20@@@ .rdata$00A8D424
+R ??_7cRZCellMapBool_0047BE20@@6B@
+R ?vfn_0x10_0047BE20@cLotEditorFilter_0047BE20@@W3AEXXZ
+R ?vfn_0x14_0047BE20@cLotEditorFilter_0047BE20@@W3AEXXZ

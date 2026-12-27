@@ -1,0 +1,8 @@
+# COMDATs of src/game/_unsorted/SUB12270351_005BC9D0_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??_7cResourceBase_005BC9D0@@6B@
+R ??_7cDescription_005BC9D0@@6BcRZRefCount@@@
+R ??_7cDescription_005BC9D0@@6BcResourceBase_005BC9D0@@@
+R ??_EcDescription_005BC9D0@@W3AEPAXI@Z
+R ?Release@cDescription_005BC9D0@@W3AEIXZ
+R ?AddRef@cDescription_005BC9D0@@W3AEIXZ

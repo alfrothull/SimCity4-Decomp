@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSC4TrafficNetworkMap/SUB12270351_004B4300_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ??$_M_insert_dispatch@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@1@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@1@1ABU__false_type@1@@Z
+R ?resize@?$hashtable@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@PAVcISC4NetworkOccupant_004B4300@@UcOccupantHash_004B4300@@U?$_Select1st@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@U?$equal_to@PAVcISC4NetworkOccupant_004B4300@@@2@V?$allocator@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@@_STL@@QAEXI@Z
+R ??$insert@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@1@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@1@1@Z
+R ??0?$list@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0tOccupantTraffic_004B4300@@QAE@ABU0@@Z
+R ?insert_unique_noresize@?$hashtable@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@PAVcISC4NetworkOccupant_004B4300@@UcOccupantHash_004B4300@@U?$_Select1st@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@U?$equal_to@PAVcISC4NetworkOccupant_004B4300@@@2@V?$allocator@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@U?$_Nonconst_traits@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@PAVcISC4NetworkOccupant_004B4300@@UcOccupantHash_004B4300@@U?$_Select1st@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@U?$equal_to@PAVcISC4NetworkOccupant_004B4300@@@2@V?$allocator@U?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@QAVcISC4NetworkOccupant_004B4300@@UtOccupantTraffic_004B4300@@@2@@Z

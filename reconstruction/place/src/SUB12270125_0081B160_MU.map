@@ -1,0 +1,28 @@
+# COMDATs of src/game/cRZHTTPClient/SUB12270125_0081B160_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02FHJIKMCF@?5?$CK?$AA@ .rdata$00A8DCC0
+S ??_C@_0M@IHFDHEJ@?5HTTP?11?41?$AN?6?$AA@ .rdata$00ABFD18
+S ??_C@_08FHNEKIKJ@?5http?3?1?1?$AA@ .rdata$00ABFD28
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??$append@PBD@?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??0?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ?push_back@?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@QAEXD@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??0HTTPHeader_0081B160@@QAE@ABV?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@0@Z
+R ?push_back@?$vector@UHTTPHeader_0081B160@@V?$allocator@UHTTPHeader_0081B160@@@_STL@@@_STL@@QAEXABUHTTPHeader_0081B160@@@Z
+R ??_C@_02PCIJFNDE@?$AN?6?$AA@
+R ??_C@_02LMMGGCAJ@?3?5?$AA@
+R ??_C@_04CPPPJGME@Host?$AA@
+R ??_C@_03CNODDBJO@?3?$CFu?$AA@

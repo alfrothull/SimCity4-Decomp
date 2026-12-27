@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZWinGrid/SUB12270125_009AE8CB_MU.cpp placed at their original addresses (tools/check.py)
+R ?GetMaxUsedCol@?$cRZSparseMatrix_009AE8CB@PAUcGridCellEntry_009AE8CB@@@@QAEHPAH@Z
+R ?GetMinMaxUsedRowForCol@?$cRZSparseMatrix_009AE8CB@PAUcGridCellEntry_009AE8CB@@@@QAE_NHPAH0@Z
+R ?GetMinMaxUsedColForRow@?$cRZSparseMatrix_009AE8CB@PAUcGridCellEntry_009AE8CB@@@@QAE_NHPAH0@Z
+R ?InsertCell@?$cRZSparseMatrix_009AE8CB@PAUcGridCellEntry_009AE8CB@@@@QAE_NHHPAPAUcGridCellEntry_009AE8CB@@0@Z

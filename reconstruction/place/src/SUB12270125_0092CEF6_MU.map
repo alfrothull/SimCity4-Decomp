@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cRZOFStream/SUB12270125_0092CEF6_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cRZOFStream_0092CE7B@@6B@ .rdata$00AD19F8
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??_GcRZOFStream_0092CE7B@@UAEPAXI@Z

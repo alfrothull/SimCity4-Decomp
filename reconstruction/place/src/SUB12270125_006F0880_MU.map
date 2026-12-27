@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PowerSimulator/SUB12270125_006F0880_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_fill_insert@?$vector@FV?$allocator@F@_STL@@@_STL@@QAEXPAFIABF@Z
+R ?_M_fill_insert@?$vector@PAVcISC4PowerLineOccupant_006F0880@@V?$allocator@PAVcISC4PowerLineOccupant_006F0880@@@_STL@@@_STL@@QAEXPAPAVcISC4PowerLineOccupant_006F0880@@IABQAV3@@Z
+R ?resize@cConsumptionMap_006F0880@@QAEXIABV?$vector@FV?$allocator@F@_STL@@@_STL@@@Z
+R __real@3c23d70a

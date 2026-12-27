@@ -1,0 +1,24 @@
+# COMDATs of src/o1/cGZWinGrid/SUB12270125_009AD1E8_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??8RowIter_009AD1E8@?$cRZSparseMatrix_009AD1E8@PAUcGridCellEntry_009AD1E8@@@@QBE_NABU01@@Z
+R ??$__find@PAHH@_STL@@YAPAHPAH0ABHABUrandom_access_iterator_tag@0@@Z
+R ?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ
+R ??$__gcd@H@_STL@@YAHHH@Z
+R ??$find@PAHH@_STL@@YAPAHPAH0ABH@Z
+R ??$swap_ranges@PAHPAH@_STL@@YAPAHPAH00@Z
+R ?insert@?$list@UcGridPos_009AD1E8@@V?$allocator@UcGridPos_009AD1E8@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcGridPos_009AD1E8@@U?$_Nonconst_traits@UcGridPos_009AD1E8@@@_STL@@@2@U32@ABUcGridPos_009AD1E8@@@Z
+R ?push_back@?$list@UcGridPos_009AD1E8@@V?$allocator@UcGridPos_009AD1E8@@@_STL@@@_STL@@QAEXABUcGridPos_009AD1E8@@@Z
+R ??0?$_List_base@UcGridPos_009AD1E8@@V?$allocator@UcGridPos_009AD1E8@@@_STL@@@_STL@@QAE@ABV?$allocator@UcGridPos_009AD1E8@@@1@@Z
+R ??1?$_List_base@UcGridPos_009AD1E8@@V?$allocator@UcGridPos_009AD1E8@@@_STL@@@_STL@@QAE@XZ
+R ??0?$_Temporary_buffer@PAHH@_STL@@QAE@PAH0@Z
+R ??$__rotate@PAHHH@_STL@@YAPAHPAH0000@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?row_begin@?$cRZSparseMatrix_009AD1E8@PAUcGridCellEntry_009AD1E8@@@@QAE?AURowIter_009AD1E8@1@H@Z
+R ?row_end@?$cRZSparseMatrix_009AD1E8@PAUcGridCellEntry_009AD1E8@@@@QAE?AURowIter_009AD1E8@1@H@Z
+R ?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z
+R ??4?$list@UcGridPos_009AD1E8@@V?$allocator@UcGridPos_009AD1E8@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$rotate@PAH@_STL@@YAPAHPAH00@Z
+R ?push_back@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXABH@Z
+R ?push_back@?$vector@PAUcGridCellEntry_009AD1E8@@V?$allocator@PAUcGridCellEntry_009AD1E8@@@_STL@@@_STL@@QAEXABQAUcGridCellEntry_009AD1E8@@@Z
+R ??$stable_sort@PAHUSortCmp_009AD1E8@@@_STL@@YAXPAH0USortCmp_009AD1E8@@@Z

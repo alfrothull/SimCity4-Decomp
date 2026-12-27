@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4TrafficAutomaton/SUB12270351_00554870_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_push_back_aux_v@?$deque@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@V?$allocator@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@_STL@@@_STL@@IAEXABUtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@Z
+R ?push_back@?$deque@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@V?$allocator@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@_STL@@@_STL@@QAEXABUtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@Z

@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4WatercraftManager/SUB12270351_005736A0_MU.cpp placed at their original addresses (tools/check.py)
+S _DAT_00b22ad4 .bss$00B22AD0
+L _DAT_00b22ad4
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@PAE@Z
+R ??0?$_Vector_base@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ??0?$vector@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ??0?$vector@EV?$allocator@E@_STL@@@_STL@@QAE@ABV01@@Z
+R ?begin@?$hashtable@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@2@XZ
+R ??4?$vector@EV?$allocator@E@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??0cRouteBytes_005736A0@@QAE@ABU0@@Z
+R ??0cFerryTrip_005736A0@@QAE@ABU0@@Z
+R ??4cFerryTrip_005736A0@@QAEAAU0@ABU0@@Z
+R ?CreateFerryCourses_005736A0@cSC4WatercraftManager_005736A0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_005736A0@@PAUcFerryCourse_005736A0@@2@Z
+R ?clear@?$_List_base@UcFerryTrip_005736A0@@V?$allocator@UcFerryTrip_005736A0@@@_STL@@@_STL@@QAEXXZ
+R ?erase@?$vector@UcFerryTripInfo_005736A0@@V?$allocator@UcFerryTripInfo_005736A0@@@_STL@@@_STL@@QAEPAUcFerryTripInfo_005736A0@@PAU3@@Z
+R ?_M_insert_overflow@?$vector@UcFerryTripInfo_005736A0@@V?$allocator@UcFerryTripInfo_005736A0@@@_STL@@@_STL@@IAEXPAUcFerryTripInfo_005736A0@@ABU3@ABU__false_type@2@I_N@Z

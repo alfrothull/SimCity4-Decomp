@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4GamePreferencesWinProc/SUB12270125_0076B110_MU.cpp placed at their original addresses (tools/check.py)
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinBtn_0076B110@@@@QAEPAPAXXZ
+R ??0?$cRZAutoRefCount@VcRZMessage2Standard_0076B110@@@@QAE@PAVcRZMessage2Standard_0076B110@@@Z
+R ??0?$cRZAutoRefCount@VcISC4App_0076B110@@@@QAE@PAVcISC4App_0076B110@@@Z

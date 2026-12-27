@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4ParticlesEffect/SUB12270351_005B2B50_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4ParticlesEffect_005B2B50_005B2B50@@6BcEffectBase_005B9F00_005B2B50@@@ .rdata$00AA0E58
+S ??_7cSC4ParticlesEffect_005B2B50_005B2B50@@6BcISC4VisualEffect_005B2B50@@@ .rdata$00AA0EA0
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cISC4VisualEffect_005B2B50@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R __real@bff0000000000000
+R __real@0000000000000000
+R ?vfn_0x00_005B2B50@cSC4ParticlesEffect_005B2B50_005B2B50@@W3AEXXZ

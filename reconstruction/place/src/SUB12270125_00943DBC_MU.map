@@ -1,0 +1,9 @@
+# COMDATs of src/o1/_unsorted/SUB12270125_00943DBC_MU.cpp placed at their original addresses (tools/check.py)
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_01JOAMLHOP@?9?$AA@
+R ??_C@_00CNPNBAHC@?$AA@
+R ??_C@_01IHBHIGKO@?0?$AA@
+N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

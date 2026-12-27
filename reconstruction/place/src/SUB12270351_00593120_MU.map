@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4EffectsManager/SUB12270351_00593120_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__unguarded_insertion_sort_aux@PAUtDepthEntry_00593120@@U1@UtDepthLess_00593120@@@_STL@@YAXPAUtDepthEntry_00593120@@00UtDepthLess_00593120@@@Z
+R ?_M_insert_overflow@?$vector@PAVcParticleEffect_00593120@@V?$allocator@PAVcParticleEffect_00593120@@@_STL@@@_STL@@IAEXPAPAVcParticleEffect_00593120@@ABQAV3@ABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UtDepthEntry_00593120@@V?$allocator@UtDepthEntry_00593120@@@_STL@@@_STL@@IAEXPAUtDepthEntry_00593120@@ABU3@ABU__false_type@2@I_N@Z
+R ??$__insertion_sort@PAUtDepthEntry_00593120@@UtDepthLess_00593120@@@_STL@@YAXPAUtDepthEntry_00593120@@0UtDepthLess_00593120@@@Z
+R ??$__introsort_loop@PAUtDepthEntry_00593120@@U1@HUtDepthLess_00593120@@@_STL@@YAXPAUtDepthEntry_00593120@@00HUtDepthLess_00593120@@@Z
+R __real@00000000
+R __real@3f800000
+R __real@4f800000

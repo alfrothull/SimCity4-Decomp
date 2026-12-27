@@ -1,0 +1,12 @@
+# COMDATs of src/game/_unsorted/SUB12270351_0061E1A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcS3DModelInstanceBase_0061E1A0@@@ .rdata$00AA6EC8
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcS3DModelInstanceBasic_0061E1A0@@@ .rdata$00AA6F14
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcPropertyBase1_0061E1A0@@@ .rdata$00AA6F18
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcPropertyBase0_0061E1A0@@@ .rdata$00AA6F30
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcOccupantInterface1_0061E1A0@@@ .rdata$00AA6F94
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcOccupantInterface0_0061E1A0@@@ .rdata$00AA6FB0
+S ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6B@ .rdata$00AA7038
+S ??_8cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@7B@ .rdata$00AA81FC
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_0061E1A0@@6B@
+R ?d0_0061E1A0@cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@$4PPPPPPPM@A@AEXXZ

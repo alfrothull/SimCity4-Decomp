@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cGZWinGrid/SUB12270125_009ACED6_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??8CellIter_009ACED6@?$cRZSparseMatrix_009ACED6@PAUcGridCell_009ACED6@@@@QBE_NABU01@@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?insert@?$list@UcCellPos_009ACED6@@V?$allocator@UcCellPos_009ACED6@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcCellPos_009ACED6@@U?$_Nonconst_traits@UcCellPos_009ACED6@@@_STL@@@2@U32@ABUcCellPos_009ACED6@@@Z
+R ?push_back@?$list@UcCellPos_009ACED6@@V?$allocator@UcCellPos_009ACED6@@@_STL@@@_STL@@QAEXABUcCellPos_009ACED6@@@Z
+R ??0?$_List_base@UcCellPos_009ACED6@@V?$allocator@UcCellPos_009ACED6@@@_STL@@@_STL@@QAE@ABV?$allocator@UcCellPos_009ACED6@@@1@@Z
+R ??1?$_List_base@UcCellPos_009ACED6@@V?$allocator@UcCellPos_009ACED6@@@_STL@@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ??4?$list@UcCellPos_009ACED6@@V?$allocator@UcCellPos_009ACED6@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?push_back@?$vector@PAUcGridCell_009ACED6@@V?$allocator@PAUcGridCell_009ACED6@@@_STL@@@_STL@@QAEXABQAUcGridCell_009ACED6@@@Z

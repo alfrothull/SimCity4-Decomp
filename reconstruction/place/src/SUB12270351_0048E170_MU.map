@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ModelBackgroundLoader/SUB12270351_0048E170_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
+R ??_7cRZCriticalSectionHolder@@6B@
+R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z

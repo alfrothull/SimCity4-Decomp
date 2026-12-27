@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4LotConfigurationManager/SUB12270351_0048B3B0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d4ccccd .rdata$00A8EC08
+L __real@3d4ccccd
+S __real@3d48b43a .rdata$00A8ECCC
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$__copy@PAUcSC4LotConfigurationObject_0048B3B0@@PAU1@H@_STL@@YAPAUcSC4LotConfigurationObject_0048B3B0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R __real@3a83126f
+R __real@3f000000
+R __real@00000000
+R __real@4f800000

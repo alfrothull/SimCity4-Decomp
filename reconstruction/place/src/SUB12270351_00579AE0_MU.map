@@ -1,0 +1,20 @@
+# COMDATs of src/game/_unsorted/SUB12270351_00579AE0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4DisasterManagerFire_00579AE0@@6B@ .rdata$00A9E4A4
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7?$cSingleton_00579AE0@VcSC4DisasterManagerFire_00579AE0@@@@6B@
+R ??_7cSC4DisasterManagerFire_00579AE0@@6B?$cSingleton_00579AE0@VcSC4DisasterManagerFire_00579AE0@@@@@
+R ??_7cSC4DisasterManagerFire_00579AE0@@6BcISC4DisasterManagerFire_00579AE0@@@
+R ??_7cSC4DisasterManagerFire_00579AE0@@6BcIGZMessageTarget2_00579AE0@@@
+R ??_7cSC4DisasterManagerFire_00579AE0@@6BcISC4DisasterManager_00579AE0@@@
+R ??_7cSC4DisasterManagerFire_00579AE0@@6BcRZUnknown@@@
+R ??_GcSC4DisasterManagerFire_00579AE0@@UAEPAXI@Z
+R ?QueryInterface@cSC4DisasterManagerFire_00579AE0@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4DisasterManagerFire_00579AE0@@W7AEIXZ
+R ?Release@cSC4DisasterManagerFire_00579AE0@@W7AEIXZ
+R ?QueryInterface@cSC4DisasterManagerFire_00579AE0@@WM@AE_NIPAPAX@Z
+R ?AddRef@cSC4DisasterManagerFire_00579AE0@@WM@AEIXZ
+R ?Release@cSC4DisasterManagerFire_00579AE0@@WM@AEIXZ
+R ?QueryInterface@cSC4DisasterManagerFire_00579AE0@@WCE@AE_NIPAPAX@Z
+R ?AddRef@cSC4DisasterManagerFire_00579AE0@@WCE@AEIXZ
+R ?Release@cSC4DisasterManagerFire_00579AE0@@WCE@AEIXZ

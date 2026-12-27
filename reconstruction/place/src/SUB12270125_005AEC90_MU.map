@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4ModelBasedParticlesEffect/SUB12270125_005AEC90_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08JJCDCHKE@?$CFs_death?$AA@ .rdata$00AA0CC4
+S ??_C@_08DMMKNNNF@?$CFs_slave?$AA@ .rdata$00AA0CD0
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@QAE@XZ

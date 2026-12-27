@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4ViewInputControlGameOfLife/SUB12270351_004BC310_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cCaptionViewInputControl_004BC310@@6BcIGZListener_004BC310@@@ .rdata$00A90448
+S ??_7cCaptionViewInputControl_004BC310@@6BcSC4BaseViewInputControl_004BC310@@@ .rdata$00A90458
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZListener_004BC310@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?QueryInterface@cCaptionViewInputControl_004BC310@@WCI@AE_NIPAPAX@Z

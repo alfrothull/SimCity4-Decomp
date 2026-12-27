@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ViewInputControlNetworkTool/SUB12270351_00662290_MU.cpp placed at their original addresses (tools/check.py)
+S __real@38d1b717 .rdata$00AAAFF4
+L __real@38d1b717
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3f800000
+R __real@3f000000
+R __real@3fe0000000000000

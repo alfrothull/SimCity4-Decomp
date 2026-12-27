@@ -1,0 +1,32 @@
+# COMDATs of src/game/cGZToolCommandSystemSupport/SUB12270351_005C5380_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04OHJIHAFH@None?$AA@ .rdata$00A91B44
+S ??_C@_03JAFGGFOK@Sim?$AA@ .rdata$00A9D8DC
+S ??_C@_07EHNGPOJF@Explode?$AA@ .rdata$00AA1B34
+S ??_C@_04GDDCBEKB@cell?$AA@ .rdata$00AA1B3C
+S ??_C@_04KCPCHGPD@West?$AA@ .rdata$00AA1B44
+S ??_C@_05HNHILFBE@South?$AA@ .rdata$00AA1B4C
+S ??_C@_04DHLACFEG@East?$AA@ .rdata$00AA1B54
+S ??_C@_05FPOHJMOI@North?$AA@ .rdata$00AA1B5C
+R ?DestroyData_005C5380@cRZCellMapBool_005C5380@@QAEXXZ
+R ??0?$cRZAutoRefCount@VcSC4ViewInputControlPlaceLot_005C5380@@@@QAE@PAVcSC4ViewInputControlPlaceLot_005C5380@@@Z
+R ??0?$cRZAutoRefCount@VcISC4NetworkTool_005C5380@@@@QAE@PAVcISC4NetworkTool_005C5380@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkToolUI_005C5380@@@@QAEPAPAXXZ
+R ??_7cRZCellMapBool_005C5380@@6B@
+R ??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect_005C5380@H@@_N@Z
+R ?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect_005C5380@H@@_N@Z
+R __real@00000000
+R __real@41800000
+R __real@3f000000
+R ??_C@_09NFPAHLGG@LightRail?$AA@
+R ??_C@_06IJLDJAHJ@Subway?$AA@
+R ??_C@_06JNAPPNME@Avenue?$AA@
+R ??_C@_09JOKEHMLM@PowerLine?$AA@
+R ??_C@_04LJLIIBC@Pipe?$AA@
+R ??_C@_06GKLIJNNL@Street?$AA@
+R ??_C@_07IDDIAIBL@Highway?$AA@
+R ??_C@_04HGNKNACL@Rail?$AA@
+R ??_C@_04FAMPHMKI@Road?$AA@
+R __real@3d800000
+R __real@4f800000
+N __real@3d800000 __real@3d800000$00A8E174
+N __real@41800000 __real@41800000$00A8D45C

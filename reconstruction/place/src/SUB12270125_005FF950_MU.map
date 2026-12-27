@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSCPropertyHolder/SUB12270125_005FF950_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cISCProperty_005FF950@@6B@
+R ??_7cSCBaseProperty_005FF950@@6BcISCProperty_005FF950@@@
+R ??_7cSCBaseProperty_005FF950@@6BcRZVariant@@@
+R ?vfn_0x10_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ?vfn_0x18_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ?vfn_0x1c_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ?vfn_0x20_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ?vfn_0x24_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ?vfn_0x28_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ?vfn_0x2c_005FF950@cSCBaseProperty_005FF950@@W3AEXXZ
+R ??$__lower_bound@PAUtPropertyEntry_005FF950@@U1@UtPropertyEntryLess_005FF950@@H@_STL@@YAPAUtPropertyEntry_005FF950@@PAU1@0ABU1@UtPropertyEntryLess_005FF950@@PAH@Z
+R ?insert@?$vector@UtPropertyEntry_005FF950@@V?$allocator@UtPropertyEntry_005FF950@@@_STL@@@_STL@@QAEPAUtPropertyEntry_005FF950@@PAU3@ABU3@@Z

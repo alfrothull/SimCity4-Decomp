@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4TrailerVehicle/SUB12270351_00556A30_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ?push_back@?$vector@PAVcSC4TrailerVehicle_00556A30@@V?$allocator@PAVcSC4TrailerVehicle_00556A30@@@_STL@@@_STL@@QAEXABQAVcSC4TrailerVehicle_00556A30@@@Z
+R __real@00000000

@@ -1,0 +1,11 @@
+# COMDATs of src/game/_unsorted/SUB12270351_006690D0_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cRZAutoRefCount@VcIManagedObject_006690D0@@@@QAEAAV0@ABV0@@Z
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@ABV0@@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??4tManagedEntry_006690D0@@QAEAAU0@ABU0@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?find@?$_Rb_tree@IU?$pair@$$CBIUtManagedEntry_006690D0@@@_STL@@U?$_Select1st@U?$pair@$$CBIUtManagedEntry_006690D0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUtManagedEntry_006690D0@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUtManagedEntry_006690D0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtManagedEntry_006690D0@@@_STL@@@2@@2@ABI@Z
+R ??A?$map@IUtManagedEntry_006690D0@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUtManagedEntry_006690D0@@@_STL@@@3@@_STL@@QAEAAUtManagedEntry_006690D0@@ABI@Z

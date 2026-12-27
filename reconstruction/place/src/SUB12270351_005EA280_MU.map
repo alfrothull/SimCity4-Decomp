@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4OccupantGroupOccupantFilter/SUB12270351_005EA280_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??_7cIGZSerializable_005EA280@@6B@
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z
+R ??_7cOccupantTypesFilter_005EA280@@6BcIGZSerializable_005EA280@@@
+R ??_7cOccupantTypesFilter_005EA280@@6BcISC4OccupantFilter_005EA280@@@
+R ??_GcOccupantTypesFilter_005EA280@@UAEPAXI@Z

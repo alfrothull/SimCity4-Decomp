@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4AdvisorUtility/SUB12270125_00422B40_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@QAEAAV0@ABV0@@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_lower_bound@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@ABH@Z
+R ?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@ABU?$pair@$$CBHH@2@@Z
+R ?_M_insert@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBHH@2@0@Z
+R ?insert@?$multimap@HHU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABU?$pair@$$CBHH@2@@Z
+R ??A?$map@V?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@HUcAdviceLess_00422B40@@V?$allocator@U?$pair@$$CBV?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@H@_STL@@@_STL@@@_STL@@QAEAAHABV?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@@Z
+R ?push_back@?$vector@UsAdviceEntry_00422B40@@V?$allocator@UsAdviceEntry_00422B40@@@_STL@@@_STL@@QAEXABUsAdviceEntry_00422B40@@@Z

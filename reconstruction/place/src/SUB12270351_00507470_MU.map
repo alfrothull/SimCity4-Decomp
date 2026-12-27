@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4VehicleManager/SUB12270351_00507470_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f533333 .rdata$00A95534
+S __real@be800000 .rdata$00A95538
+S __real@3e800000 .rdata$00A9553C
+L __real@3e800000
+R __real@4b400000
+R __real@3f000000
+R __real@3f800000
+R __real@00000000
+R __real@40200000
+R __real@3a83126f
+N __real@4b400000 __real@4b400000$00A952F4

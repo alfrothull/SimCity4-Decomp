@@ -1,0 +1,168 @@
+#include <vector>
+#include <algorithm>
+#include <vector>
+#include "gzcom.h"
+
+void *GZNew_004A3390(unsigned int size);   // 0x005E55E0
+
+class cISC4Occupant_004A3390 : public cIGZUnknown
+{
+public:
+	virtual bool vfn_0x0C_004A3390();   // 0x0c
+	virtual bool Shutdown();        // 0x10
+	virtual void vfn_0x14_004A3390();
+	virtual void vfn_0x18_004A3390();
+	virtual void vfn_0x1c_004A3390();
+	virtual void vfn_0x20_004A3390();
+	virtual void vfn_0x24_004A3390();
+	virtual void vfn_0x28_004A3390();
+	virtual void vfn_0x2c_004A3390();
+	virtual void vfn_0x30_004A3390();
+	virtual void vfn_0x34_004A3390();
+	virtual void vfn_0x38_004A3390();
+	virtual void vfn_0x3c_004A3390();
+	virtual void vfn_0x40_004A3390();
+	virtual void vfn_0x44_004A3390();
+	virtual void vfn_0x48_004A3390();
+	virtual void vfn_0x4c_004A3390();
+	virtual void vfn_0x50_004A3390();
+	virtual void vfn_0x54_004A3390();
+	virtual void vfn_0x58_004A3390();
+	virtual void vfn_0x5c_004A3390();
+	virtual void vfn_0x60_004A3390();
+	virtual void vfn_0x64_004A3390();
+	virtual void vfn_0x68_004A3390();
+	virtual void vfn_0x6c_004A3390();
+	virtual void vfn_0x70_004A3390();
+	virtual void vfn_0x74_004A3390();
+	virtual void vfn_0x78_004A3390();
+	virtual void vfn_0x7c_004A3390();
+	virtual bool IsFlagSet(int manager);   // 0x80
+};
+class cISC4OccupantUsage_004A3390 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c_004A3390();
+	virtual void vfn_0x10_004A3390();
+	virtual void vfn_0x14_004A3390();
+	virtual void vfn_0x18_004A3390();
+	virtual void vfn_0x1c_004A3390();
+	virtual void vfn_0x20_004A3390();
+	virtual void vfn_0x24_004A3390();
+	virtual void vfn_0x28_004A3390();
+	virtual void vfn_0x2c_004A3390();
+	virtual void vfn_0x30_004A3390();
+	virtual void vfn_0x34_004A3390();
+	virtual void vfn_0x38_004A3390();
+	virtual void vfn_0x3c_004A3390();
+	virtual void vfn_0x40_004A3390();
+	virtual void vfn_0x44_004A3390();
+	virtual void vfn_0x48_004A3390();
+	virtual void vfn_0x4c_004A3390();
+	virtual void vfn_0x50_004A3390();
+	virtual void vfn_0x54_004A3390();
+	virtual void vfn_0x58_004A3390();
+	virtual void SetUsage_004A3390(int usage);   // 0x5c
+};
+class cISC4OccupantManager_004A3390 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c_004A3390();
+	virtual void vfn_0x10_004A3390();
+	virtual void vfn_0x14_004A3390();
+	virtual void vfn_0x18_004A3390();
+	virtual void vfn_0x1c_004A3390();
+	virtual void vfn_0x20_004A3390();
+	virtual void vfn_0x24_004A3390();
+	virtual void vfn_0x28_004A3390();
+	virtual void vfn_0x2c_004A3390();
+	virtual void vfn_0x30_004A3390();
+	virtual void vfn_0x34_004A3390();
+	virtual void vfn_0x38_004A3390();
+	virtual void vfn_0x3c_004A3390();
+	virtual void vfn_0x40_004A3390();
+	virtual void vfn_0x44_004A3390();
+	virtual void vfn_0x48_004A3390();
+	virtual void vfn_0x4c_004A3390();
+	virtual bool InsertOccupant_004A3390(cISC4Occupant_004A3390 *occupant, int flags);   // 0x50
+	virtual bool RemoveOccupant(cISC4Occupant_004A3390 *occupant, int flags, int unused);   // 0x54
+};
+class cISCPropertyHolder_004A3390 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c_004A3390();
+	virtual void vfn_0x10_004A3390();
+	virtual void vfn_0x14_004A3390();
+	virtual bool GetProperty(uint32_t id, int kind, void **property);   // 0x18
+	virtual void vfn_0x1c_004A3390();
+	virtual void vfn_0x20_004A3390();
+	virtual void vfn_0x24_004A3390();
+	virtual void vfn_0x28_004A3390();
+	virtual bool AddProperty_004A3390(uint32_t id, cIGZUnknown *property, int flags);   // 0x2c
+	virtual void vfn_0x30_004A3390();
+	virtual void vfn_0x34_004A3390();
+	virtual void vfn_0x38_004A3390();
+	virtual void vfn_0x3c_004A3390();
+	virtual void vfn_0x40_004A3390();
+	virtual bool RemoveProperty(uint32_t id, int flags);   // 0x44
+};
+class cISC4PropertySource_004A3390 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c_004A3390();
+	virtual void vfn_0x10_004A3390();
+	virtual void vfn_0x14_004A3390();
+	virtual cISCPropertyHolder_004A3390 *AsPropertyHolder();   // 0x18
+};
+
+// Vtable 0x00A8F9CC: the three cIGZUnknown slots only.
+class cOccupantListProperty_004A3390 : public cIGZUnknown
+{
+public:
+	cOccupantListProperty_004A3390() : refCount(0) {}
+	static void *operator new(unsigned int size) { return GZNew_004A3390(size); }
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+
+	std::vector<cISC4Occupant_004A3390 *> occupants;   // 0x04
+	uint32_t refCount;                        // 0x10
+};
+
+class cOccupantGroupHandler_004A3390
+{
+public:
+	bool RemoveOccupants(cISC4PropertySource_004A3390 *source);
+private:
+	char pad_0x00[0x14];
+	cISC4OccupantManager_004A3390 *mManager;   // 0x14
+};
+#pragma code_seg(".text$004A3390")
+bool cOccupantGroupHandler_004A3390::RemoveOccupants(cISC4PropertySource_004A3390 *source)
+{
+	bool result = false;
+	cISCPropertyHolder_004A3390 *holder = source->AsPropertyHolder();
+	if (holder)
+	{
+		cOccupantListProperty_004A3390 *property;
+		if (holder->GetProperty(0xa8322b7f, 1, (void **)&property))
+		{
+			std::vector<cISC4Occupant_004A3390 *> &occupants = property->occupants;
+			std::vector<cISC4Occupant_004A3390 *>::iterator end = occupants.end();
+			for (std::vector<cISC4Occupant_004A3390 *>::iterator it = occupants.begin(); it != end; ++it)
+			{
+				cISC4Occupant_004A3390 *occupant = *it;
+				if (mManager && occupant->IsFlagSet(1))
+					mManager->RemoveOccupant(occupant, 0, 0);
+				occupant->Shutdown();
+			}
+			occupants.clear();
+			property->Release();
+			holder->RemoveProperty(0xa8322b7f, 0);
+			result = true;
+		}
+	}
+	return result;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6

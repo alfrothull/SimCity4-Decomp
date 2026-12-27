@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4RigidBodySimulator2D/SUB12270351_005BBFD0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@400921fb54442d18 .rdata$00AA0F90
+L __real@400921fb54442d18
+S __real@401921fb54442d18 .rdata$00AA0FB8
+R __real@3f000000
+R __real@00000000

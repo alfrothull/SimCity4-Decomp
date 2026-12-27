@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12270125_004D4D70_MU.cpp placed at their original addresses (tools/check.py)
+R ?PickBuilding_004D4D70@@YA_NHHPAPAVcISC4BuildingOccupant_004D4D70@@@Z
+R ?PickProp_004D4D70@@YA_NHHPAPAVcISC4PropOccupant_004D4D70@@@Z

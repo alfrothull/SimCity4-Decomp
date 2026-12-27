@@ -1,0 +1,9 @@
+# COMDATs of src/game/std/SUB12270351_004DD780_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4ZoneMessage_004DD780@@6B@ .rdata$00A92D40
+R ??0?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@QAE@PAVcISC4Lot_004DD780@@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@0@U10@0ABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?insert_unique@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z
+R ?_M_insert_overflow@?$vector@UtZonedCell_004DD780@@V?$allocator@UtZonedCell_004DD780@@@_STL@@@_STL@@IAEXPAUtZonedCell_004DD780@@ABU3@ABU__false_type@2@I_N@Z

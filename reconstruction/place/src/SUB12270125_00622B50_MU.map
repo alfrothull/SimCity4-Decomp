@@ -1,0 +1,19 @@
+# COMDATs of src/game/std/SUB12270125_00622B50_MU.cpp placed at their original addresses (tools/check.py)
+S ?Rotate@sEdgeFlags_00622B50@@QBEXHPAU1@@Z .text$00621380
+S ?Rotate@cSC4TileInfoSet_00622B50@@QBEXHPAU1@@Z .text$00621F30
+R ?Rotate@sNetworkTile_00622B50@@QBEXHPAU1@@Z
+R ?Rotate@sTileInstance_00622B50@@QBEXHPAU1@@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?IsSameAs@cSC4TileInfoSet_00622B50@@QBE_NPBU1@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$vector@UsNetworkTile_00622B50@@V?$allocator@UsNetworkTile_00622B50@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@UsTileInstance_00622B50@@V?$allocator@UsTileInstance_00622B50@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@UsNetworkTile_00622B50@@V?$allocator@UsNetworkTile_00622B50@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??4?$vector@UsTileInstance_00622B50@@V?$allocator@UsTileInstance_00622B50@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_insert_overflow@?$vector@UsNetworkTile_00622B50@@V?$allocator@UsNetworkTile_00622B50@@@_STL@@@_STL@@IAEXPAUsNetworkTile_00622B50@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UsTileInstance_00622B50@@V?$allocator@UsTileInstance_00622B50@@@_STL@@@_STL@@IAEXPAUsTileInstance_00622B50@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@Z
+R ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIUcSC4TileRule_00622B50@@@2@0@Z
+R ??$insert_equal@U?$_Rb_tree_iterator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@@?$_Rb_tree@IU?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@1@0@Z

@@ -1,0 +1,21 @@
+# COMDATs of src/game/cS3DModelProcessor/SUB12270125_008038D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?fill@_STL@@YAXPAD0ABD@Z
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__copy_backward_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_fill_insert@?$vector@DV?$cS3DPoolAllocator_008038D0@D@@@_STL@@QAEXPADIABD@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?Release@cS3DVertexBuffer_008038D0@@QAEIXZ
+R ??$__copy@PAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@PAV1@H@_STL@@YAPAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??4?$vector@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??_G?$vector@HV?$allocator@H@_STL@@@_STL@@QAEPAXI@Z
+R ??$__copy@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy_ptrs@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ??$__destroy_aux@PAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@@_STL@@YAXPAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@0ABU__false_type@0@@Z
+R ??$_Destroy@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@YAXPAV?$vector@HV?$allocator@H@_STL@@@0@0@Z
+R ?erase@?$vector@V?$vector@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$vector@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@HV?$allocator@H@_STL@@@2@PAV32@0@Z
+R ?_M_fill_insert@?$vector@V?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@V?$allocator@V?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@@_STL@@@_STL@@QAEXPAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@IABV3@@Z

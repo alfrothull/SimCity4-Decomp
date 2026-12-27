@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4PowerPoleOccupant/SUB12270351_0064C2C0_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUWallVertex_0064C2C0@@PAU1@H@_STL@@YAPAUWallVertex_0064C2C0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?push_back@?$vector@UWallVertex_0064C2C0@@V?$allocator@UWallVertex_0064C2C0@@@_STL@@@_STL@@QAEXABUWallVertex_0064C2C0@@@Z
+R __real@3d800000
+N __real@3d800000 __real@3d800000$00A8E174

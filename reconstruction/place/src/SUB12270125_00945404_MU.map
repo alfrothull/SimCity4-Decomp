@@ -1,0 +1,4 @@
+# COMDATs of src/o1/_unsorted/SUB12270125_00945404_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?push_back@?$vector@PAVcIScope_00945404@@V?$allocator@PAVcIScope_00945404@@@_STL@@@_STL@@QAEXABQAVcIScope_00945404@@@Z
+R ??_7cScriptInterpreter_00945404@@6B@

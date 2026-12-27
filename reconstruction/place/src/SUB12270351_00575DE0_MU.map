@@ -1,0 +1,20 @@
+# COMDATs of src/game/cSC4DisasterInstanceEarthquake/SUB12270351_00575DE0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00A9E068
+L __real@4b400000
+S __real@3b03126f .rdata$00A9E128
+L __real@3b03126f
+S __real@3a83126f .rdata$00A9E12C
+L __real@3a83126f
+S __real@42200000 .data$00B0A19C
+L __real@42200000
+S __real@41c80000 .data$00B0A1A4
+L __real@41c80000
+R __real@3f000000
+R ?PlaceParticleEffect_00575DE0@cSC4DisasterInstanceEarthquake_00575DE0@@QAEXPAVcISTEEffect_00575DE0@@ABUcS3DVector2_00575DE0@@@Z
+R __real@40400000
+R __real@3f800000
+R ?GetNextPointsOnFaultLine_00575DE0@cSC4DisasterInstanceEarthquake_00575DE0@@QAE_NPAUtFaultPoint_00575DE0@@0@Z
+R __real@41000000
+R __real@3e000000
+R __real@4f800000
+N __real@41000000 __real@41000000$00A9E054

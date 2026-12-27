@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/SUB12270125_00484530_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy@PAULotConfigObject_00484530@@PAU1@H@_STL@@YAPAULotConfigObject_00484530@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??0?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0LotConfigObject_00484530@@QAE@ABU0@@Z
+R ?_M_insert_overflow@?$vector@ULotConfigObject_00484530@@V?$allocator@ULotConfigObject_00484530@@@_STL@@@_STL@@IAEXPAULotConfigObject_00484530@@ABU3@ABU__false_type@2@I_N@Z

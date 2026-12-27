@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4FireOccupant/SUB12270125_00472380_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@PAVcSC4Flame_00472380@@V?$allocator@PAVcSC4Flame_00472380@@@_STL@@@_STL@@IAEXPAPAVcSC4Flame_00472380@@ABQAV3@ABU__true_type@2@I_N@Z
+R ?resize@?$cGameVector_00472380@PAVcSC4Flame_00472380@@@@QAEXIABQAVcSC4Flame_00472380@@@Z
+R ?PlaceFlamesOnOccupant_00472380@@YA_NIPAVcISC4Occupant_00472380@@PAV?$cGameVector_00472380@UtFlamePlacement_00472380@@@@@Z
+R __real@3f800000
+R __real@0000000000000000
+R __real@3f000000

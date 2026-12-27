@@ -1,0 +1,24 @@
+# COMDATs of src/game/cSC4WinNetworkLotChooser/SUB12270351_0049ACD0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0CE@KLCDNDHK@Unable?5to?5open?5the?5lot?5for?5editi@ .rdata$00A8E334
+S ??_C@_0DM@IBNADHNB@The?5lot?5you?5are?5trying?5to?5edit?5i@ .rdata$00A8E358
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??_7cIGZString@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ?insert_unique@?$_Rb_tree@PAVcSC4WinLotConfigurationEditor_0049ACD0@@PAV1@U?$_Identity@PAVcSC4WinLotConfigurationEditor_0049ACD0@@@_STL@@U?$less@PAVcSC4WinLotConfigurationEditor_0049ACD0@@@3@V?$allocator@PAVcSC4WinLotConfigurationEditor_0049ACD0@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcSC4WinLotConfigurationEditor_0049ACD0@@U?$_Nonconst_traits@PAVcSC4WinLotConfigurationEditor_0049ACD0@@@_STL@@@_STL@@_N@2@ABQAVcSC4WinLotConfigurationEditor_0049ACD0@@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??_C@_09LENHHELI@No?5can?5do?$AA@

@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSC4CrimeSimulator/SUB12270351_006A15B0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BD@EAAJHMOB@cSC4CrimeSimulator?$AA@ .rdata$00A8990C
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?SetArea@cRandomCellIterator_006A15B0@@QAEXABUcCellRect_006A15B0@@@Z
+R ??_7cIGZSerializable_006A15B0@@6B@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??_7cIGZString@@6B@
+R ??_7cSC4SimGrid_006A15B0@@6BcIGZSerializable_006A15B0@@@
+R ??_7cSC4SimGrid_006A15B0@@6BcISC4SimGrid_006A15B0@@@
+R ?QueryInterface@cSC4SimGrid_006A15B0@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4SimGrid_006A15B0@@W3AEIXZ
+R ?Release@cSC4SimGrid_006A15B0@@W3AEIXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z

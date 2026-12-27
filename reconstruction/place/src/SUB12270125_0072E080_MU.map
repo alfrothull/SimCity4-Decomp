@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ZoneDeveloper/SUB12270125_0072E080_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cScanningIterator_0072E080@@QAE@XZ
+R ?SetArea@cScanningIterator_0072E080@@QAEXABUcRZRect@@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@@Z

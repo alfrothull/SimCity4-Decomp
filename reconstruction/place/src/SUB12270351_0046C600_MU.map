@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4DispatchVehicleView/SUB12270351_0046C600_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??E?$_Rb_tree_iterator@PAVcIGZUnknown@@U?$_Const_traits@PAVcIGZUnknown@@@_STL@@@_STL@@QAEAAU01@XZ
+R ?_M_erase@?$_Rb_tree@PAVcIGZUnknown@@PAV1@U?$_Identity@PAVcIGZUnknown@@@_STL@@U?$less@PAVcIGZUnknown@@@3@V?$allocator@PAVcIGZUnknown@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcIGZUnknown@@@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_find@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@ABEPAU?$_Rb_tree_node@H@2@ABH@Z
+R ?find@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Rb_tree_iterator@HU?$_Const_traits@H@_STL@@@2@ABH@Z
+R ?find@?$_Rb_tree@PAVcIGZUnknown@@PAV1@U?$_Identity@PAVcIGZUnknown@@@_STL@@U?$less@PAVcIGZUnknown@@@3@V?$allocator@PAVcIGZUnknown@@@3@@_STL@@QBE?AU?$_Rb_tree_iterator@PAVcIGZUnknown@@U?$_Const_traits@PAVcIGZUnknown@@@_STL@@@2@ABQAVcIGZUnknown@@@Z
+R ?insert_unique@?$_Rb_tree@PAVcIGZUnknown@@PAV1@U?$_Identity@PAVcIGZUnknown@@@_STL@@U?$less@PAVcIGZUnknown@@@3@V?$allocator@PAVcIGZUnknown@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcIGZUnknown@@U?$_Nonconst_traits@PAVcIGZUnknown@@@_STL@@@_STL@@_N@2@ABQAVcIGZUnknown@@@Z

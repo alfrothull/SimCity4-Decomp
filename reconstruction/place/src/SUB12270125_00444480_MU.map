@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4TutorialUIWinProc/SUB12270125_00444480_MU.cpp placed at their original addresses (tools/check.py)
+R ??8@YA_NABUcCellRect_00444480@@0@Z
+R ??_7cRZCellMapBool_00444480@@6B@
+R ??4?$cRZAutoRefCount@VcISC4HighlightWindow_00444480@@@@QAEAAV0@PAVcISC4HighlightWindow_00444480@@@Z
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Lot_00444480@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4PowerLineOccupant_00444480@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4PowerPoleOccupant_00444480@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4BuildingOccupant_00444480@@@@QAEPAPAXXZ

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LotDeveloper/SUB12270125_006CA8A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?push_back@?$vector@ULotBaseTextureSpecification_006CA8A0@cISC4LotBaseTextureOccupant_006CA8A0@@V?$allocator@ULotBaseTextureSpecification_006CA8A0@cISC4LotBaseTextureOccupant_006CA8A0@@@_STL@@@_STL@@QAEXABULotBaseTextureSpecification_006CA8A0@cISC4LotBaseTextureOccupant_006CA8A0@@@Z
+R __real@3d800000

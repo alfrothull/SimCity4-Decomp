@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4CitySituationManager/SUB12270351_00529680_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cNetworkDistanceFilter_00529680@@6BcISC4OccupantFilterCreator_00529680@@@ .rdata$00A97D7C
+S ??_7cNetworkDistanceFilter_00529680@@6BcISC4OccupantFilter_00529680@@@ .rdata$00A97D94
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??1?$_List_base@PAVcISC4Occupant_00529680@@V?$cGZAllocator_00529680@PAVcISC4Occupant_00529680@@@@@_STL@@QAE@XZ
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?insert@?$hash_set@UtNetworkCell_00529680@@UtNetworkCellHash_00529680@@U?$equal_to@UtNetworkCell_00529680@@@_STL@@V?$allocator@UtNetworkCell_00529680@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@UtNetworkCell_00529680@@U?$_Const_traits@UtNetworkCell_00529680@@@_STL@@U1@UtNetworkCellHash_00529680@@U?$_Identity@UtNetworkCell_00529680@@@3@U?$equal_to@UtNetworkCell_00529680@@@3@V?$allocator@UtNetworkCell_00529680@@@3@@_STL@@_N@2@ABUtNetworkCell_00529680@@@Z

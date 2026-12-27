@@ -1,0 +1,16 @@
+# COMDATs of src/game/cGfxSys/SUB12270125_009916E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZBufferGLCache_009916E0@@6B@ .rdata$00ADB26C
+S ??_7cIGZBufferClient_009916E0@@6B@ .rdata$00ADB29C
+S ??_7cGZBufferSimGLCache_009916E0@@6BcRZRefCount@@@ .rdata$00ADB2B4
+S ??_7cGZBufferSimGLCache_009916E0@@6BcIGZBufferClient_009916E0@@@ .rdata$00ADB2C8
+S ??_7cGZBufferSimGLCache_009916E0@@6BcIGZBufferGLCache_009916E0@@@ .rdata$00ADB2E0
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?_M_initialize_map@?$_Deque_base@UsEl_009916E0@@V?$allocator@UsEl_009916E0@@@_STL@@@_STL@@IAEXI@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?QueryInterface@cGZBufferSimGLCache_009916E0@@W3AE_NIPAPAX@Z
+R ?AddRef@cGZBufferSimGLCache_009916E0@@W3AEIXZ
+R ?Release@cGZBufferSimGLCache_009916E0@@W3AEIXZ
+R ??_EcGZBufferSimGLCache_009916E0@@W7AEPAXI@Z
+R ?Release@cGZBufferSimGLCache_009916E0@@W7AEIXZ
+R ?AddRef@cGZBufferSimGLCache_009916E0@@W7AEIXZ

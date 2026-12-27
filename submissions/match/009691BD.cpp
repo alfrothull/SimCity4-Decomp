@@ -1,16 +1,16 @@
 // flags: o1
-// @place 009691BD ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIVcCountedRef@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcCountedRef@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcCountedRef@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIVcCountedRef@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcCountedRef@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIVcCountedRef@@@2@@Z
+// @place 009691BD ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIVcCountedRef_009691BD@@@2@@Z
 #include <map>
 // The value of this map: a counted reference, one word long, with its copy constructor at 0x00966956 (names inferred).
-class cCountedRef
+class cCountedRef_009691BD
 {
 public:
-	cCountedRef(const cCountedRef &other);   // 0x00966956
-	~cCountedRef();
+	cCountedRef_009691BD(const cCountedRef_009691BD &other);   // 0x00966956
+	~cCountedRef_009691BD();
 private:
 	void *object;
 };
-typedef std::map<unsigned int, cCountedRef> tMap;
+typedef std::map<unsigned int, cCountedRef_009691BD> tMap;
 typedef tMap::value_type tValue;
 typedef std::_Rb_tree<unsigned int, tValue, std::_Select1st<tValue>, std::less<unsigned int>, std::allocator<tValue> > tTree;
 // insert_unique with a hint, for a map with an unsigned key. The body follows the project's STLport header; the last

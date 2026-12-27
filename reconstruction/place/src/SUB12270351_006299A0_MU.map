@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12270351_006299A0_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cCellGrid_006299A0@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@VcIGZUnknown@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcIGZUnknown@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@V?$cRZAutoRefCount@VcIGZUnknown@@@@@2@@Z
+R ?_M_insert_overflow@?$vector@UtCell_006299A0@@V?$allocator@UtCell_006299A0@@@_STL@@@_STL@@IAEXPAUtCell_006299A0@@ABU3@ABU__false_type@2@I_N@Z

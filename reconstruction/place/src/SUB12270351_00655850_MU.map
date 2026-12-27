@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4UndergroundConnectionOccupant/SUB12270351_00655850_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??$__copy@PAUtVertex_00655850@@PAU1@H@_STL@@YAPAUtVertex_00655850@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?_M_insert_overflow@?$vector@UtVertex_00655850@@V?$allocator@UtVertex_00655850@@@_STL@@@_STL@@IAEXPAUtVertex_00655850@@ABU3@ABU__false_type@2@I_N@Z
+R __real@3f000000
+R __real@3f800000
+R __real@00000000
+R __real@41700000
+N __real@41700000 __real@41700000$00B0CF9C

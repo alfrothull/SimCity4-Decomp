@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4PropOccupantTerrainDecal/SUB12270125_005EE360_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cITerrainDecal_005EE360@@6B@ .rdata$00AA45E4
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase5_005EE360@@@ .rdata$00AA4600
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase4_005EE360@@@ .rdata$00AA4618
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase3_005EE360@@@ .rdata$00AA467C
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase2_005EE360@@@ .rdata$00AA4698
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase1_005EE360@@@ .rdata$00AA4720
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase0_005EE360@@@ .rdata$00AA4730
+S ??_7cSC4PropOccupantTerrainDecal_005EE360@@6B@ .rdata$00AA4790
+R ??_H@YGXPAXIHP6EPAX0@Z@Z

@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4DynamicParticleSystem/SUB12270351_00585520_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3dcccccd .rdata$00A9EEC0
+L __real@3dcccccd
+S __real@411ccccd .rdata$00A9EFA8
+R __real@4b400000
+R __real@3f000000
+R __real@00000000
+R __real@358637bd
+R __real@4f800000
+N __real@4b400000 __real@4b400000$00A9EED0

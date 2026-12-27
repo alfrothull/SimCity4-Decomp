@@ -1,0 +1,27 @@
+# COMDATs of src/game/anonymous_namespace/SUB12270125_0059C280_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06JAPLOGML@inject?$AA@ .rdata$00A9F548
+S ??_C@_09FKNNHAGF@retrigger?$AA@ .rdata$00AA0048
+S ??_C@_0M@OBKLIBDC@volumeScale?$AA@ .rdata$00AA0054
+S ??_C@_09MHJKLABO@areaScale?$AA@ .rdata$00AA0060
+S ??_C@_05MHMEBBGO@scale?$AA@ .rdata$00AA006C
+S ??_C@_04GKOOIABA@loop?$AA@ .rdata$00AA0084
+S ??_C@_0DE@NABAMCGD@Expecting?5float?5or?5vector3?5for?5s@ .rdata$00AA0378
+S ??_C@_04BHIIPFEC@base?$AA@ .rdata$00AA03AC
+S ??_C@_03BHLLPCMD@vel?$AA@ .rdata$00AA03B4
+S ??_C@_08ICEJNDOI@velocity?$AA@ .rdata$00AA03C4
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R __real@00000000
+R ??0?$_Vector_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ??0?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ??$_Destroy@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z
+R ??1?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R ??_C@_03DAPAKLGM@dir?$AA@
+R ??_C@_05HJCMGBKF@speed?$AA@
+R __real@3f800000
+R ??_C@_07DIDNFGDE@trigger?$AA@
+R ??_C@_05EKJCMADO@delay?$AA@
+R ??_C@_07LIFEFGOJ@sustain?$AA@
+R ??_C@_06EJFMBPJF@single?$AA@
+R ??_C@_04HCCHHEEF@rate?$AA@

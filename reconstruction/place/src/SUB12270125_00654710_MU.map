@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4UndergroundConnectionOccupant/SUB12270125_00654710_MU.cpp placed at their original addresses (tools/check.py)
+R _kConnectionDepth
+N _kConnectionDepth _kConnectionDepth$00B0CF9C

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LandfillZone/SUB12270125_006BB3B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?GetNext@SpiralIterator_006BB3B0@@QAE_NAAH0@Z
+R __real@40400000

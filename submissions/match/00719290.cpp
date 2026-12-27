@@ -120,7 +120,7 @@ private:
 	cIGZUnknown *object_0x1c;
 	char pad_0x20[0x10];
 	cISC4CitySubsystem *service_0x30, *service_0x34, *service_0x38, *service_0x3c, *service_0x40, *service_0x44, *service_0x48;
-	std::vector<std::vector<int> > field_0x4c;
+	std::vector<std::vector<long> > field_0x4c;   // long: its erase is the copy at 0x00461190, the int one is 0x0064CF40
 	int *buffer_0x58;
 	char pad_0x5c[0x20];
 	std::vector<std::vector<PathNode *> > pathNodes;  // +0x7c

@@ -96,3 +96,9 @@ sub12230331_00A752D0_mu	bf3e1cca2f567971c13c1df3a27cab915d3e4502	build not IDENT
 precheck_9652	e3da7bb1c900ef9e7afdee6d04446e2f5d485b54	MISALIGNED ?SKT_select_00823F24@@YGHHPAX000@Z at 00823F24: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
 precheck_45792	4f8ee2842dfb2ddfc9560ccd70d1ac24e615b5fb	MISALIGNED ?SKT_select_00823F24@@YGHHPAX000@Z at 00823F24: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
 sub12262027_00A336D0_mu	2ee7a7d6ef7a13c0546e235259ff8e194584e4d5	build not IDENTICAL
+sub12270125_0057D4C0_mu	d7b2fef5ef5a2ac13f86fdbca2f76f3ab8eb16e0	DIFFERENT (file sizes 7524352 / 7524352)
+sub12270125_0059DB00_mu	91e67c2b11fb3a796aba3dca9faa535dec698930	DIFFERENT (file sizes 7524352 / 7524352)
+sub12270125_0059DD80_mu	658a5be4b718d5b75422c180f903d72f3eec9ca6	DIFFERENT (file sizes 7524352 / 7524352)
+sub12270125_0067BF90_mu	af891d1a16460165eefbb1c0d8df25c36816caa6	DIFFERENT (file sizes 7524352 / 7524352)
+sub12270125_0067C060_mu	a9a0527a6c0a379656cd7c5fb30f2b41f6961d2f	DIFFERENT (file sizes 7524352 / 7524352)
+sub12270313_0067A660_m	6a317543d9f72f5438abebdba3340f37db09c539	build not IDENTICAL

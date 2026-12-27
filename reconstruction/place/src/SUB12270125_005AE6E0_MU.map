@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4ModelBasedParticlesEffect/SUB12270125_005AE6E0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AA0BFC
+L __real@4b400000
+R _atan2f
+R ?atan2@@YAMMM@Z
+R __real@00000000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3f800000
+R __real@3f000000
+R __real@3fe0000000000000
+R __real@4f800000
+R ?ComputeParticleTransform@cSC4ModelBasedParticlesEffect_005AE6E0@@QAEXPAUtModelParticle_005AE6E0@@MMPAUcS3DVector3_005AE6E0@@AAUcS3DTransform_005AE6E0@@@Z
+R __real@40c90fdb
+R __real@3d888889
+R __real@3f947ae147ae147b

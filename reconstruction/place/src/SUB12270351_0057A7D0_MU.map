@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4DisasterInstanceFire/SUB12270351_0057A7D0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_find@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@ABEPAU?$_Rb_tree_node@K@2@ABK@Z
+R ?find@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@_STL@@@2@ABK@Z
+R ?insert_unique@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@_STL@@@_STL@@_N@2@ABK@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@UFire_0057A7D0@@@@V?$allocator@V?$cRZAutoRefCount@UFire_0057A7D0@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@UFire_0057A7D0@@@@@Z
+N __real@4b400000 __real@4b400000$00A9E434

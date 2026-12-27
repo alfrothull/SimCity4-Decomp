@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PylonOccupant/SUB12270351_005F20A0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f3145d1 .rdata$00AA51AC
+S __real@3f160000 .rdata$00AA51B0
+R _atan2f
+R ?atan2@@YAMMM@Z
+R __real@00000000
+R __real@3f000000

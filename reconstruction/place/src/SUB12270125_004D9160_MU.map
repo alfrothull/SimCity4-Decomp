@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4ViewInputControlTerrainScrubber/SUB12270125_004D9160_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3ffb333333333333 .rdata$00A929F8
+R __real@3f800000
+R __real@3ff0000000000000
+R ??$__power@NHU?$multiplies@N@_STL@@@_STL@@YANNHU?$multiplies@N@0@@Z
+R __real@4008000000000000

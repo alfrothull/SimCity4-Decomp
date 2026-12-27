@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4LandfillZone/SUB12270125_006BBEF0_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cLandfillCell_006BBEF0@@6B@
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ?_M_insert_overflow@?$vector@VcLandfillCell_006BBEF0@@V?$allocator@VcLandfillCell_006BBEF0@@@_STL@@@_STL@@IAEXPAVcLandfillCell_006BBEF0@@ABV3@ABU__false_type@2@I_N@Z

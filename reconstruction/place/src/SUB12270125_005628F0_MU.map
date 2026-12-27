@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4Vehicle/SUB12270125_005628F0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3991a2b5 .rdata$00A9D0B0
+L __real@3991a2b5
+S ??_7cSC4Vehicle_005628F0@@6BcAutomatonInterface5_005628F0@@@ .rdata$00A9D358
+S ??_7cSC4Vehicle_005628F0@@6BcPropertyBase1_005628F0@@@ .rdata$00A9D368
+S ??_7cSC4Vehicle_005628F0@@6BcPropertyBase0_005628F0@@@ .rdata$00A9D380
+S ??_7cSC4Vehicle_005628F0@@6BcAutomatonInterface2_005628F0@@@ .rdata$00A9D3E4
+S ??_7cSC4Vehicle_005628F0@@6BcAutomatonInterface1_005628F0@@@ .rdata$00A9D400
+S ??_7cSC4Vehicle_005628F0@@6BcAutomatonInterface0_005628F0@@@ .rdata$00A9D488
+R ?_M_initialize_map@?$_Deque_base@UcPathStep_005628F0@@V?$allocator@UcPathStep_005628F0@@@_STL@@@_STL@@IAEXI@Z

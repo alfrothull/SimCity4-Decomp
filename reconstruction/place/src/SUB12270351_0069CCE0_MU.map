@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4BuildingDevelopmentSimulator/SUB12270351_0069CCE0_MU.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$list@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$ServiceAllocator_0069CCE0_0069CCE0@PAUcISC4Occupant_0069CCE0_0069CCE0@@@@@_STL@@QAE?AU?$_List_iterator@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$_Nonconst_traits@PAUcISC4Occupant_0069CCE0_0069CCE0@@@_STL@@@2@U32@@Z
+R ??$find@U?$_List_iterator@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$_Nonconst_traits@PAUcISC4Occupant_0069CCE0_0069CCE0@@@_STL@@@_STL@@PAUcISC4Occupant_0069CCE0_0069CCE0@@@_STL@@YA?AU?$_List_iterator@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$_Nonconst_traits@PAUcISC4Occupant_0069CCE0_0069CCE0@@@_STL@@@0@U10@0ABQAUcISC4Occupant_0069CCE0_0069CCE0@@@Z
+R ?push_back@?$list@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$ServiceAllocator_0069CCE0_0069CCE0@PAUcISC4Occupant_0069CCE0_0069CCE0@@@@@_STL@@QAEXABQAUcISC4Occupant_0069CCE0_0069CCE0@@@Z

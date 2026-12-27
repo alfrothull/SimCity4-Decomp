@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4MySimDispatch/SUB12271210_004365C0_MU.cpp placed at their original addresses (tools/check.py)
+S ?setTravelType@cSC4MySimDispatch_004365C0@@AAE_NH@Z .text$00431270
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??9cLocation_004365C0@cSC4MySimDispatch_004365C0@@QBE_NABV01@@Z
+R ?setFlags@cSC4MySimDispatch_004365C0@@AAE_NI_N@Z
+R ?setState@cSC4MySimDispatch_004365C0@@AAE_NH@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4TrafficAutomaton_004365C0@@@@QAEPAPAXXZ
+R ??0cLocation_004365C0@cSC4MySimDispatch_004365C0@@QAE@XZ
+R ??4cLocation_004365C0@cSC4MySimDispatch_004365C0@@QAEAAV01@ABV01@@Z
+R ?size@?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QBEIXZ
+R ??0?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAE@ABV?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@1@@Z
+R ?pop_front@?$deque@VcLocation_004365C0@cSC4MySimDispatch_004365C0@@V?$allocator@VcLocation_004365C0@cSC4MySimDispatch_004365C0@@@_STL@@@_STL@@QAEXXZ
+R ??A?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAEAAURouteData_004365C0@cISC4PathFinder_004365C0@@I@Z
+R ??1?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAEXABURouteData_004365C0@cISC4PathFinder_004365C0@@@Z

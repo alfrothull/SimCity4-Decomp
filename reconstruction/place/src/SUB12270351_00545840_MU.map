@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4Pedestrian/SUB12270351_00545840_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3c23d70a .rdata$00A9A3F0
+L __real@3c23d70a
+S __real@43fa0000 .rdata$00A9A3F8
+L __real@43fa0000
+R ?clear@?$_List_base@PAVcISC4Occupant_00545840@@V?$ListAlloc_00545840@PAVcISC4Occupant_00545840@@@@@_STL@@QAEXXZ
+R __real@00000000
+R __real@bfe0000000000000
+R __real@3fe0000000000000
+R __real@40000000
+R __real@3f800000

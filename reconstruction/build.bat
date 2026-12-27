@@ -225,6 +225,14 @@ link /nologo /NODEFAULTLIB /ENTRY:sub_00407000 /SUBSYSTEM:WINDOWS /FIXED /INCREM
   @place\alias36.rsp @place\alias37.rsp @place\alias38.rsp @place\alias39.rsp ^
   @place\alias40.rsp @place\alias41.rsp @place\alias42.rsp @place\alias43.rsp ^
   @place\alias44.rsp @place\alias45.rsp @place\alias46.rsp @place\alias47.rsp ^
+  @place\alias48.rsp @place\alias49.rsp @place\alias50.rsp @place\alias51.rsp ^
+  @place\alias52.rsp @place\alias53.rsp @place\alias54.rsp @place\alias55.rsp ^
+  @place\alias56.rsp @place\alias57.rsp @place\alias58.rsp @place\alias59.rsp ^
+  @place\alias60.rsp @place\alias61.rsp @place\alias62.rsp @place\alias63.rsp ^
+  @place\alias64.rsp @place\alias65.rsp @place\alias66.rsp @place\alias67.rsp ^
+  @place\alias68.rsp @place\alias69.rsp @place\alias70.rsp @place\alias71.rsp ^
+  @place\alias72.rsp @place\alias73.rsp @place\alias74.rsp @place\alias75.rsp ^
+  @place\alias76.rsp @place\alias77.rsp @place\alias78.rsp @place\alias79.rsp ^
   %OBJ%\header_pad.obj %OBJ%\text\*.obj %OBJ%\data.obj %OBJ%\libs\*.obj %SRCOBJ% %OBJ%\syms.obj ^
   %OBJ%\simcity4.res || goto fail
 %OUT%\pefix.exe %OUT%\linked.exe "%OUT%\SimCity 4.exe" pefix.txt >nul || goto fail

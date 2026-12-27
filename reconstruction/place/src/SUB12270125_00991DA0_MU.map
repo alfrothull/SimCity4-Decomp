@@ -1,0 +1,12 @@
+# COMDATs of src/game/cGZScreenBuffer/SUB12270125_00991DA0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cGfxSurface_00991DA0@@6B@ .rdata$00ADB310
+S ??_7cGfxScreenBuffer_00991DA0@@6B@ .rdata$00ADB388
+S ??_7cGfxScreenBuffer_00991DA0@@6BcIGZUnknown@@@ .rdata$00ADB400
+S ??_7cGfxScreenBuffer_00991DA0@@6BcIGZBuffer@@@ .rdata$00ADB418
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?QueryInterface@cGfxScreenBuffer_00991DA0@@W3AE_NIPAPAX@Z
+R ?AddRef@cGfxScreenBuffer_00991DA0@@W3AEIXZ
+R ?Release@cGfxScreenBuffer_00991DA0@@W3AEIXZ
+R ?QueryInterface@cGfxScreenBuffer_00991DA0@@WEM@AE_NIPAPAX@Z
+R ?AddRef@cGfxScreenBuffer_00991DA0@@WEM@AEIXZ
+R ?Release@cGfxScreenBuffer_00991DA0@@WEM@AEIXZ

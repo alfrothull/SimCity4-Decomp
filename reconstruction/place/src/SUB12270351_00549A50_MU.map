@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4SimFireCrew/SUB12270351_00549A50_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3b03126f .rdata$00A9561C
+L __real@3b03126f
+S __real@3f4ccccd .rdata$00A9B2C8
+L __real@3f4ccccd
+S __real@c052c00000000000 .rdata$00A9B348
+S __real@4052c00000000000 .rdata$00A9B350
+R __real@3f800000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??4?$cRZAutoRefCount@VcISC4VisualEffect_00549A50@@@@QAEAAV0@PAVcISC4VisualEffect_00549A50@@@Z
+R __real@3a83126f
+R __real@3e800000

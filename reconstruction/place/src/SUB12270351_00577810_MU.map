@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4DisasterLayer/SUB12270351_00577810_MU.cpp placed at their original addresses (tools/check.py)
+R ?GetNextDisasterLocation@cSC4DisasterLayer_00577810@@QAE_NPAH00@Z
+R __real@3f800000

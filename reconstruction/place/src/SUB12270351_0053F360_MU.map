@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4PathInfo/SUB12270351_0053F360_MU.cpp placed at their original addresses (tools/check.py)
+R ?begin@?$hashtable@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@@2@@_STL@@QBE?AU?$_Ht_iterator@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@U?$_Const_traits@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathEntry_0053F360@@@_STL@@@2@@2@XZ
+R __real@40400000
+R __real@41800000
+N __real@41800000 __real@41800000$00A8D45C

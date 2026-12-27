@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4PowerPoleOccupant/SUB12270351_0064DB30_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cIPowerPole_0064DB30@@6B@ .rdata$00AA9CB8
+S ??_8cSC4PowerPoleOccupant_0064DB30@@7B@ .rdata$00AA9EFC
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_0064DB30@@6B@
+R ??_7cISecondInterface_0064DB30@@6B@
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcS3DModelInstanceBase_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcS3DModelInstanceBasic_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcPropertyBase1_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcPropertyBase0_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcOccupantInterface1_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcOccupantInterface0_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcISecondInterface_0064DB30@@@
+R ??_7cSC4PowerPoleOccupant_0064DB30@@6BcIPowerPole_0064DB30@@@

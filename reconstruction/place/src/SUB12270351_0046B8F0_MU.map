@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4DispatchVehicleView/SUB12270351_0046B8F0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@41200000 .rdata$00A881A4
+L __real@41200000
+S __real@3c8efa35 .rdata$00A881BC
+L __real@3c8efa35
+S __real@3d700000 .rdata$00A88200
+S __real@3d600000 .rdata$00A88204
+S __real@3f6c0000 .rdata$00A88208
+S __real@3dc80000 .rdata$00A8820C
+S __real@3f650000 .rdata$00A88210
+S __real@3e040000 .rdata$00A88214
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3f000000
+R __real@4f800000
+R __real@00000000
+R __real@3f800000

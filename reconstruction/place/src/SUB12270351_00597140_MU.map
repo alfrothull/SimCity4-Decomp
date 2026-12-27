@@ -1,0 +1,24 @@
+# COMDATs of src/game/anonymous_namespace/SUB12270351_00597140_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05NCCFOPHA@model?$AA@ .rdata$00A9F52C
+S ??_C@_0O@KGMJPHLF@cityWindySide?$AA@ .rdata$00A9FF08
+S ??_C@_04MGELPMF@city?$AA@ .rdata$00A9FF18
+S ??_C@_09KGDLIGLK@modelBase?$AA@ .rdata$00A9FF20
+S ??_C@_0O@LJCIBM@resetIncoming?$AA@ .rdata$00A9FF2C
+S ??_C@_0M@OONBKAIL@heightRange?$AA@ .rdata$00A9FF4C
+S ??_C@_0M@BEKCCEGI@aboveHeight?$AA@ .rdata$00A9FF58
+S ??_C@_0M@JPMNJKGE@belowHeight?$AA@ .rdata$00A9FF64
+S ??_C@_08NAACAAGB@lakeOnly?$AA@ .rdata$00A9FF70
+S ??_C@_07BMEOLGAL@seaOnly?$AA@ .rdata$00A9FF7C
+S ??_C@_09EKOMHDDO@waterOnly?$AA@ .rdata$00A9FF84
+S ??_C@_0M@CAPHHPPN@terrainOnly?$AA@ .rdata$00A9FF90
+S ??_C@_0L@HNAKOLJK@pinToWater?$AA@ .rdata$00A9FF9C
+S ??_C@_0N@DMPLOBOC@pinToTerrain?$AA@ .rdata$00A9FFA8
+S ??_C@_0P@NOMGLHCH@scaleParticles?$AA@ .rdata$00A9FFB8
+S ??_C@_04EBFKILHN@dice?$AA@ .rdata$00A9FFC8
+S ??_C@_03OLPJGAII@box?$AA@ .rdata$00A9FFD0
+S ??_C@_04OIHHNFHN@cube?$AA@ .rdata$00A9FFD4
+S ??_C@_04OJAKJOIH@quad?$AA@ .rdata$00A9FFDC
+S ??_C@_06ICDKOIFG@square?$AA@ .rdata$00A9FFE4
+S ??_C@_05BBEJFBFA@point?$AA@ .rdata$00A9FFEC
+R ??_C@_0BA@JBOBOEND@killOutsideCity?$AA@
+R __real@00000000

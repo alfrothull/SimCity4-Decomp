@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSC4SignpostOccupant/SUB12270351_005F5510_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4SignpostOccupant_005F5510@@6B@ .rdata$00AA5268
+S ??_7cSC4SignpostOccupant_005F5510@@6BcS3DModelInstanceBase_005F5510@@@ .rdata$00AA5298
+S ??_7cSC4SignpostOccupant_005F5510@@6BcS3DModelInstanceBasic_005F5510@@@ .rdata$00AA52E4
+S ??_7cSC4SignpostOccupant_005F5510@@6BcPropertyBase1_005F5510@@@ .rdata$00AA52E8
+S ??_7cSC4SignpostOccupant_005F5510@@6BcPropertyBase0_005F5510@@@ .rdata$00AA5300
+S ??_7cSC4SignpostOccupant_005F5510@@6BcOccupantInterface1_005F5510@@@ .rdata$00AA5364
+S ??_7cSC4SignpostOccupant_005F5510@@6BcOccupantInterface0_005F5510@@@ .rdata$00AA5380
+S ??_7cSC4SignpostOccupant_005F5510@@6BcPropInterface1_005F5510@@@ .rdata$00AA5408
+S ??_7cSC4SignpostOccupant_005F5510@@6BcISC4PropOccupant_005F5510@@@ .rdata$00AA5418
+S ??_7cSC4SignpostOccupant_005F5510@@6B@ .rdata$00AA5478
+S ??_8cSC4SignpostOccupant_005F5510@@7B@ .rdata$00AA5498
+R ??0cIGZUnknown@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_005F5510@@6B@
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?d0_005F5510@cSC4SignpostOccupant_005F5510@@$4PPPPPPPM@A@AEXXZ

@@ -1,0 +1,21 @@
+# COMDATs of src/game/cSC4AdvisorSafety/SUB12270351_00416030_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BC@OCKEAIKA@l_police_no_roads?$AA@ .rdata$00A823A8
+S ??_C@_0BD@OJLAGILM@l_police_funding_p?$AA@ .rdata$00A823BC
+S ??_C@_0BE@HNBCJDCM@g_police_coverage_p?$AA@ .rdata$00A823D0
+S ??_C@_0BD@LOLJCBJI@ga_police_coverage?$AA@ .rdata$00A823E4
+S ??_C@_0N@CDFKINLP@g_jail_count?$AA@ .rdata$00A823F8
+S ??_C@_0BH@HKCFKAEM@g_police_station_count?$AA@ .rdata$00A82408
+S ??_C@_0BA@EEJOJJIK@g_jail_capacity?$AA@ .rdata$00A82420
+S ??_C@_0BD@EDEHPDJA@g_police_funding_p?$AA@ .rdata$00A82430
+S ??_C@_0BI@OGLGADOM@l_fire_station_no_roads?$AA@ .rdata$00A82444
+S ??_C@_0BB@GOIMOEKD@l_fire_funding_p?$AA@ .rdata$00A8245C
+S ??_C@_0BC@DPDIEKED@g_fire_coverage_p?$AA@ .rdata$00A82470
+S ??_C@_0BB@JKPFOHED@ga_fire_coverage?$AA@ .rdata$00A82484
+S ??_C@_0BA@FOPNCHHE@ga_flammability?$AA@ .rdata$00A82498
+S ??_C@_0BF@LCOPJLJD@g_fire_station_count?$AA@ .rdata$00A824A8
+S ??_C@_0BB@NLAGPALJ@g_fire_funding_p?$AA@ .rdata$00A824C0
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ??1?$_List_base@PAVcISC4Occupant_00416030@@V?$ListAlloc_00416030@PAVcISC4Occupant_00416030@@@@@_STL@@QAE@XZ
+R __real@41f0000000000000
+R __real@42c80000

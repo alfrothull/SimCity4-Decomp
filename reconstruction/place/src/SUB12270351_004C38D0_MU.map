@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12270351_004C38D0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3fc999999999999a .rdata$00A90B98
+R __real@00000000
+R ?clear@?$_List_base@PAVcISC4RouteOwner_004C38D0@@V?$ListAlloc_004C38D0@PAVcISC4RouteOwner_004C38D0@@@@@_STL@@QAEXXZ
+R __real@3e800000
+R __real@3f000000
+R __real@4f800000
+R __real@3f800000
+R __real@406fe00000000000
+R __real@3ff0000000000000
+R __real@41f0000000000000
+R __real@3fe8000000000000

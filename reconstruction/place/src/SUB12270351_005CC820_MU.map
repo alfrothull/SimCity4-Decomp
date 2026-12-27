@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ConstructionOccupant/SUB12270351_005CC820_MU.cpp placed at their original addresses (tools/check.py)
+S ?corners@?9??CreateCrane@cSC4ConstructionOccupant_005CC820@@QAEXMMH@Z@4PAY01MA .bss$00B22FEC
+S ?half@?9??CreateCrane@cSC4ConstructionOccupant_005CC820@@QAEXMMH@Z@4MA .bss$00B2300C
+S ?$S1@?9??CreateCrane@cSC4ConstructionOccupant_005CC820@@QAEXMMH@Z@4IA .bss$00B23010
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3fb999999999999a
+R __real@3f000000

@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/SUB12270351_0067DDC0_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__lower_bound@PAUcPropertyEntry_0067DDC0@@U1@UcPropertyEntryLess_0067DDC0@@H@_STL@@YAPAUcPropertyEntry_0067DDC0@@PAU1@0ABU1@UcPropertyEntryLess_0067DDC0@@PAH@Z
+R ?erase@?$vector@UcPropertyEntry_0067DDC0@@V?$allocator@UcPropertyEntry_0067DDC0@@@_STL@@@_STL@@QAEPAUcPropertyEntry_0067DDC0@@PAU3@0@Z
+R ?reserve@?$vector@UcPropertyEntry_0067DDC0@@V?$allocator@UcPropertyEntry_0067DDC0@@@_STL@@@_STL@@QAEXI@Z
+R ?insert@?$vector@UcPropertyEntry_0067DDC0@@V?$allocator@UcPropertyEntry_0067DDC0@@@_STL@@@_STL@@QAEPAUcPropertyEntry_0067DDC0@@PAU3@ABU3@@Z

@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cGZWinItems/SUB12270125_009D4F8D_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40490fdb .rdata$00AE3330
+L __real@40490fdb
+S __real@4116cbe4 .rdata$00AE341C
+R __real@0000000000000000
+R __real@40c90fdb
+R __real@3f490fdb
+N __real@40c90fdb __real@40c90fdb$00AA2A18

@@ -1,0 +1,30 @@
+# COMDATs of src/game/cSC4AdvisorSafety/SUB12270351_004169E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0CE@MCLJENA@g_disasters_fire_cause_flammabil@ .rdata$00A825BC
+S ??_C@_0BP@IEMMFGOM@g_disasters_fire_cause_effects?$AA@ .rdata$00A825E0
+S ??_C@_0BN@JGDCAMPC@g_disasters_fire_cause_arson?$AA@ .rdata$00A82600
+S ??_C@_0BJ@BEHHGPPM@g_disasters_riot_started?$AA@ .rdata$00A82620
+S ??_C@_0BH@EJIACAMA@g_disasters_riot_ended?$AA@ .rdata$00A8263C
+S ??_C@_0BJ@MNMHMAKK@g_disasters_fire_started?$AA@ .rdata$00A82654
+S ??_C@_0BH@LKDBADBK@g_disasters_fire_ended?$AA@ .rdata$00A82670
+S ??_C@_0CI@GPIJPNJH@g_disasters_fire_dispatch_effect@ .rdata$00A82688
+S ??_C@_0CK@JAOBMFMH@g_disasters_police_dispatch_effe@ .rdata$00A826B0
+S ??_C@_0BI@DGMAJFHJ@g_disasters_damage_cost?$AA@ .rdata$00A826DC
+S ??_C@_0CC@CEGNCPEJ@g_disasters_damage_building_coun@ .rdata$00A826F4
+S ??_C@_0BI@OJFEEJDG@g_disasters_in_progress?$AA@ .rdata$00A82718
+S ??_C@_0BA@LMOFHMHL@g_police_strike?$AA@ .rdata$00A82730
+S ??_C@_0O@LJBBGFIA@g_fire_strike?$AA@ .rdata$00A82754
+S ??_C@_0M@DIADAABO@g_jailbreak?$AA@ .rdata$00A82764
+S ??_C@_0BA@HBCEHLC@g_school_strike?$AA@ .rdata$00A82770
+S ??_C@_0BA@IJEOIGN@g_health_strike?$AA@ .rdata$00A82780
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4AdviceSubject_004169E0@@@@QAEPAPAXXZ
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4DisasterInstanceFire_004169E0@@@@QAEPAPAXXZ
+R __real@00000000
+R __real@3f800000
+R __real@4f800000
+R __real@42c80000
+R __real@41f0000000000000
+R ??_C@_0BB@JIPKDCM@g_transit_strike?$AA@
+R __real@0000000000000000
+R __real@3ff0000000000000
