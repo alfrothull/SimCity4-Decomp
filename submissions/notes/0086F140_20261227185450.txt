@@ -1,0 +1,1 @@
+0086F140	alfrothull	No gain on 0.112. 8 vc6 shapes (goto and switch in two layouts each, ||, ?:): none puts the mode != 0 block after the main return. ?: with a comma gives 0.083 but adds two jumps and a shared epilogue. cl 7.1: 0.251.

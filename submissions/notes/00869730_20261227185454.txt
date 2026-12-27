@@ -1,0 +1,1 @@
+00869730	alfrothull	rel 0.259 (was 0.316). The row is cleared by a loop (vc6 makes the memset). Left: registers; the original keeps the direction in ebp and spills the count and the sum, and keeps config.channels in ebx where ours reads it again. With one count local 0.354 (best shape). Permuter 2 x 120 s: nothing.

@@ -1,0 +1,1 @@
+0086A260	alfrothull	rel 0.035 (was 0.724), rewritten from the assembly with real DirectSound interfaces; the old draft was raw Ghidra text. Order that mattered: the 80 percent limit (0xB51014) before 0xB51020. Left: add r,r against shl r,1 in two places and three loops over the fixed array 0xB50FE8 that ours walks by pointer.

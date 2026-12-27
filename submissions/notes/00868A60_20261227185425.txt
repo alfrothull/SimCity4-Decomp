@@ -1,0 +1,1 @@
+00868A60	alfrothull	No gain on 0.345. 14 shapes: 0.363 to 0.570. Left: heap and size swapped in ebp/ebx, avail stored after the pushes, blocks[i] not folded to blocks[0] in the i==0 arm, and a shared h->count load between cmp and jle.

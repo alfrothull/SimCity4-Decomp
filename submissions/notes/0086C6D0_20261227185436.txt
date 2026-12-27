@@ -1,0 +1,1 @@
+0086C6D0	alfrothull	No gain on 0.421. int group = v->group with if (v->group != 0) and a separate release in the group == 0 branch give the original's group test and loop, but 0.692 because the registers differ (original: base ebx, voice ecx, last ebp, count on the stack, limit edx). vc6 permuter 120 s: only a wrong order.

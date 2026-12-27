@@ -1,0 +1,1 @@
+0086B610	alfrothull	rel stays 0.010. Only the load of out before the first fld is left. 8 more forms with each compiler (struct arguments, double step, int factors, inline step, returned pointer): cl 7.1 0.010, vc6 0.280.

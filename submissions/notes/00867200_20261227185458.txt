@@ -1,0 +1,1 @@
+00867200	alfrothull	No gain on 0.048. cl 7.1 does push the shared (node, p) before the jump as the original does, but gives 0.509; no vc6 form does. The late reloads of g and p in the inner loop belong to the same difference.

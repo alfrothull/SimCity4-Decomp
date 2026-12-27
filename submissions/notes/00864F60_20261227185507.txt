@@ -1,0 +1,1 @@
+00864F60	alfrothull	Not worked on: the original ends in a tail call, which vc6 does not produce. The library mixes traits of vc6 and cl 7.1, so it was probably built with a compiler between them (Visual C++ 7.0, not available here, untested). Flags do not help: cl 7.1 /G5, /G7, /Op, /Oa, /Ow and vc6 /Op, /Oa, /Ow, /G6 were tried on drafts of this library.

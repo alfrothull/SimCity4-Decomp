@@ -1,0 +1,1 @@
+00882E50	alfrothull	No gain on 0.035. Registers only: the first table index goes to eax, the original uses ecx. No effect: table as static, sized, enum or struct, conversion and SetOp helpers, smart pointers, value locals, reused parameters. Value by const reference: 0.246. 64 mixes of four helper forms and the permuter (120 s): no gain.

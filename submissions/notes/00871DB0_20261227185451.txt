@@ -1,0 +1,1 @@
+00871DB0	alfrothull	No gain on 0.593. The original walks c and r but indexes s with [esp+ecx*4]; vc6 walks all of them, cl 7.1 unrolls (0.832). Plain indexing, struct members for all arrays, one array for s and r, and do-while loops: 0.619 to 0.651.

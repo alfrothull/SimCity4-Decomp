@@ -1,0 +1,1 @@
+0086E430	alfrothull	rel stays 0.250. The old draft decremented count[ch] before the wrap test of pos[ch]; the original wraps pos first. Left: the original loads, increments and stores the short counters and re-reads them for the compare, does not fold field loads, and has add edx,edx for the 31-bit length (ours shl). Posting through an inline (id, buffer) helper: 0.41 to 0.45.

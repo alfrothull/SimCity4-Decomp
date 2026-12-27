@@ -1,0 +1,1 @@
+0086DB40	alfrothull	No gain on 0.108 (cl 7.1 draft). vc6 with the real 0xa0-byte patch struct: 0.173, with a walking source pointer 0.147. vc6 turns address[i] into a pointer and counts down; the original keeps [esp+eax*4] and inc/cmp. cl 7.1 with /G5 or /G6: the same 0.108.

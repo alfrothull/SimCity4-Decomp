@@ -1,0 +1,1 @@
+00870CA0	alfrothull	Triage only, 0.134. The ids[] loops keep [esp+reg*4] in the original; vc6 walks pointers (0.53) and cl 7.1 moves the pushes after the b == 0 return. The draft's logic agrees with the assembly, but its names are swapped: pat[2] is the key (compared with region 0x0a/0x0b), pat[3] the velocity (0x08/0x09).

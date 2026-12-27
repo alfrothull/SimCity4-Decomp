@@ -1,0 +1,1 @@
+00866860	alfrothull	No gain on 0.124 (cl 7.1 draft; the original is probably vc6). With vc6, the first loop reading s->last[i] and s->args[i] through the struct has the original's instructions apart from registers; loops 2 and 3 become pointer walks (original: [esp+i*4] and [esi*4+table]). 14 vc6 shapes, best 0.468.

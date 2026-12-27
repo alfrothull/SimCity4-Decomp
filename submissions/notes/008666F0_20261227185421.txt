@@ -1,0 +1,1 @@
+008666F0	alfrothull	No gain on 0.026. Only the load of s->wp common to both arms is left: the original does it between cmp and jle, ours repeats it in each arm. About 32 shapes tried; a local before the if puts the load right but changes the registers (0.386). vc6 permuter on that form, 120 s: no gain.

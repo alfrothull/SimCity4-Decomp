@@ -1,0 +1,1 @@
+00873880	alfrothull	No gain on 0.020. With vc6 the n > i loop test stays best (push edi one instruction early). cl 7.1 puts the push in the right place but starts the sum with (h2+h4)*c3 (0.080). Also tried: local cursors in both orders, accumulator, named sample, term orders, scalar fields, do-while, count-down.

@@ -1,0 +1,1 @@
+0086F620	alfrothull	rel 0.096 (was 0.156, cl 7.1). Count copied to a local after the 3000 test and the parameter reused as the inner loop counter; the loop is tested through a line pointer. Left: loop alignment, movzx for the channel count, cmp [mem],0 against load and test. vc6 gives 0.375 to 0.63: it keeps &line->readLeft (+4) in ebx. Permuter 150 s: nothing acceptable.

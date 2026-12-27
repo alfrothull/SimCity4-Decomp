@@ -1,0 +1,1 @@
+00872600	alfrothull	rel 0.431 (was 0.547, vc6). Walking dst itself in the inner loop and advancing the history pointer last. Left: parameters loaded into registers at entry, f0/f1 kept on the x87 stack, src and rem in dead parameter slots, chunk*4 shared. Separate in and out cursors: 0.534 to 0.538.

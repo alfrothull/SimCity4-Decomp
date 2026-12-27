@@ -1,0 +1,1 @@
+00866610	alfrothull	No gain on 0.034. Only the shared d->table load before cmp edx,4 is left. A table local puts the load right, but two of the three arms then use eax/ecx instead of edx (0.093). About 41 shapes; vc6 permuter 120 s on both local forms: no gain.

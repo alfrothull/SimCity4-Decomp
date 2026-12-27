@@ -1,0 +1,1 @@
+0086C220	alfrothull	No gain on 0.146. Only the last loop differs: the original keeps [esp+eax*4+0x14], ours walks a pointer with a down counter. 11 more forms with the real config struct (0xB52884, block size at +8), a struct around the pointer array, inline helpers and other index types.

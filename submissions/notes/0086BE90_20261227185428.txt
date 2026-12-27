@@ -1,0 +1,1 @@
+0086BE90	alfrothull	No gain on 0.239. The original indexes the bus array as [eax*4 + address], ours walks a pointer. 27 forms: struct member, separate globals, array of 5, inline helpers, goto/for/do loops, pointer locals. The data is float[4] at 0xB529D4 plus the effect level at 0xB529E4.

@@ -1,0 +1,1 @@
+00865610	alfrothull	No gain on 0.015. 8 more forms (inline count helpers by index, module and pointer, separate guard with an entry pointer, int or short count, base local) all give [ecx+edi] in the first cmp.

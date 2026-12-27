@@ -1,0 +1,1 @@
+00869380	alfrothull	rel 0.033 (was 0.126). The old draft was void; the function returns the top state word (both calls in 00870930 divide eax). Left: the original adds the carry with lea edx,[eax+ecx], ours with add ecx,eax. Separate result and step variables, early returns and += chains do not help. vc6 permuter 120 s: nothing more.

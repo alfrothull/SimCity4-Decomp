@@ -1,0 +1,1 @@
+00867B50	alfrothull	No gain on 0.236. The original keeps [ebx+esi*2] for the driver's level array and masks the output count before the loop, ours walks a pointer. 10 more forms: count reloaded after the call, float cast, int temp, inline helper, pointer walk over the channels.

@@ -1,0 +1,1 @@
+00868560	alfrothull	rel stays 0.179, cleaner source on the real structs. The list loops keep their index in the original, vc6 walks a pointer. With short i, j the walk stops and rel drops to 0.111, but the original uses 32-bit indices (inc ecx, cmp ecx,eax), so that form was not submitted. Also left: hardwareVoices is held in dl across the sum.

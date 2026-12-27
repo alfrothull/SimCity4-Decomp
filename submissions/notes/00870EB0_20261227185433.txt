@@ -1,0 +1,1 @@
+00870EB0	alfrothull	No gain on 0.031. Left: jns after test al,al (vc6 gives jge) and the iterator reload before the jne. Inlined match helper 0.36 or worse, separate temps 0.28 to 0.31, int want 0.50, (r & 0x80) 0.043.

@@ -1,0 +1,1 @@
+00872F30	alfrothull	No gain on 0.339. vc6 keeps 0 in ebp and the total in memory; the original keeps the total in ebx and does not use ebp. The shape of 00872D80 (return s->pending) does not fit, since the original keeps its own total. Also tried: dst as the parameter (0.422), a local block pointer, do-while, other statement orders, cl 7.1.

@@ -1,0 +1,1 @@
+0086DC50	alfrothull	rel 0.049 (was 0.275). It is vc6 code; the draft had no flags line (0.116 with it). The pack block was then reordered by register rotation. Left: store scheduling at lowKey/rootKey/bendRange/volume, azimuth[] walked by pointer, test al,al with jns. The permuter reaches 0.024 only with chained copies of the out pointer.

@@ -1,0 +1,1 @@
+0086E280	alfrothull	No gain on 0.028. The rate select differs: the original loads the list head (player+0x104) into eax, clears esi once, then compares; vc6 folds the load into cmp and clears esi in both arms. 8 more forms: list struct or pointer, inline helper, bool, ternary, rate before state, int fields.

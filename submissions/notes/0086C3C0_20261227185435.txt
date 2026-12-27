@@ -1,0 +1,1 @@
+0086C3C0	alfrothull	Triage only, 0.418. list[n] and list[k] stay indexed from 0xB52A84 in the original; vc6 walks pointers. The original walks a voice pointer in the two search loops and re-reads g_voices for each store after the sort. The draft's logic agrees with the assembly.

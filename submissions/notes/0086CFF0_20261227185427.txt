@@ -1,0 +1,1 @@
+0086CFF0	alfrothull	No gain on 0.030. Only the epilogue differs: the original's zero-channel branch jumps into the shared epilogue, ours gets a copy. A void function shares it, but then mov eax,1 is missing. 22 forms with a return value all keep the copy.

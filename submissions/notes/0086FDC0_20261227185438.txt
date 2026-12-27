@@ -1,0 +1,1 @@
+0086FDC0	alfrothull	rel 0.012 (was 0.049). Moving the shift >= 0 ? block : block * 2 choice after the whole if/else and reading conv->block on each use puts the load in each arm. +0x1c is a byte pattern pointer and +0x28 a float (see 0086FE70), not ints. Left: add ecx,ecx, ours shl ecx,1; five spellings of the doubling all give shl.

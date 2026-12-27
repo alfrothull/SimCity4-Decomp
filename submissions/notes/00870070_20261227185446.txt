@@ -1,0 +1,1 @@
+00870070	alfrothull	Triage only, 0.013. The original pushes the shared fifth argument above the jle, vc6 pushes it in each arm. cl 7.1 does push it above the branch, but orders the rest differently (0.186, the same with /G5, /GB and /Op).

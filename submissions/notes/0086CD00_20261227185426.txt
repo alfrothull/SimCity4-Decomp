@@ -1,0 +1,1 @@
+0086CD00	alfrothull	rel 0.015 (was 0.349). The original calls memset(data, bytes, 0) after Lock, with value and size swapped: a dead xor ecx,ecx is all that is left of it. The old draft lacked the call. One instruction differs: samples * 2 is add edx,edx, ours shl edx,1. 16 spellings and the vc6 permuter (120 s) do not change it.
