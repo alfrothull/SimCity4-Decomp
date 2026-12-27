@@ -100,7 +100,7 @@ void lib_A1DA10_00A1DA10(ShapeGroup *group, int platform, int unused, int align)
 				}
 				if ((platform == 5 || platform == 6) &&
 					(lib_A2DEA0_00A1DA10(baseShape + 0xc, 2, platform) & SHAPE_SWIZZLED) && !blockType) {
-					int paddedWidth = 0, paddedHeight = 0;
+					int paddedHeight = 0, paddedWidth = 0;
 
 					if (platform == 5)
 						lib_A2CDE0_00A1DA10(&paddedWidth, &paddedHeight, baseWidth, baseHeight, bpp);

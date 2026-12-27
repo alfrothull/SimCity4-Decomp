@@ -65,8 +65,8 @@ struct ShapeGroup {
 ShapeGroup *lib_A26B00_00A26B00(ShapeGroup *group, int platform, int align)
 {
 	char *baseName = 0;
-	bool isCompressed = false;
 	bool isDxt = false;
+	bool isCompressed = false;
 	int total = 0;
 	int i;
 	ShapeGroup *result;

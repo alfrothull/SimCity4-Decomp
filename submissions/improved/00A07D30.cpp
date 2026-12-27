@@ -100,7 +100,7 @@ GifFile *gen2_A07D30(void *stream, int wanted, unsigned char *image, int stride)
 				if (!image) gif->frames = frame + 1;
 				return gif;
 			default:
-				if (image && frame >= wanted) return gif;
+				if (image && wanted <= frame) return gif;
 				break;
 			}
 		}

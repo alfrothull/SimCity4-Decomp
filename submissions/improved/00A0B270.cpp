@@ -72,11 +72,10 @@ int PackBmpLine_00A0B270(unsigned char* src, unsigned char* line, int width, int
 			}
 			else if (bpp == 1)
 			{
-				int bit = i & 7;
-				if (bit == 0)
+				if ((i & 7) == 0)
 					*dst = 0;
-				*dst |= (*src & 1) << (7 - bit);
-				if (bit == 7 || i == width - 1)
+				*dst |= (*src & 1) << (7 - (i & 7));
+				if ((i & 7) == 7 || i == width - 1)
 					dst++;
 				src++;
 			}
@@ -107,13 +106,16 @@ int PackBmpLine_00A0B270(unsigned char* src, unsigned char* line, int width, int
 			else
 			{
 				int count = 4;
-				while (count < width && count < 254)
+				if (count < 254 && count < width)
 				{
-					int first = CountRun_A0B1D0_00A0B270(src + count, width - count);
-					int second = CountRun_A0B1D0_00A0B270(src + first, width - (count + first));
-					if ((first >= 3 && second >= 2) || first >= 5)
-						break;
-					count += 2;
+					do
+					{
+						int first = CountRun_A0B1D0_00A0B270(src + count, width - count);
+						int second = CountRun_A0B1D0_00A0B270(src + first, width - (count + first));
+						if ((first >= 3 && second >= 2) || first >= 5)
+							break;
+						count += 2;
+					} while (count < width && count < 254);
 				}
 				if (count >= width - 2)
 					count = width;
