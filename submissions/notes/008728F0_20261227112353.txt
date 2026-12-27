@@ -1,0 +1,1 @@
+008728F0	alfrothull	rel 0.062 (was 0.123): the real struct pointer as parameter type. Left: and eax,0x4100 where the original has test ah,0x41 (three times) and the place of push edi. Permuter 600 s: nothing more.

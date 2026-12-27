@@ -1,0 +1,1 @@
+00A3E040	alfrothull	rel 0.123 to 0.077. The constant at 0xBBE880 is 3 * PI / 8 in double from the float PI (3FF2D97C88000000). Left: x87 stack order (1.0 is loaded after pi/16, the original loads it before) and the store in both arms at 00A3E0CA, which ours shares. About 600 source variants and the permuter gave nothing more.

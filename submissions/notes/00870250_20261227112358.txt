@@ -1,0 +1,1 @@
+00870250	alfrothull	src before n before dst and n << 2 in the memcpy give rel 0.407 instead of 0.548, but shape 0.136 instead of 0.071, so the grade drops to rough. The permuter's further gain swaps the pos and avail stores and contradicts the original. Not submitted.

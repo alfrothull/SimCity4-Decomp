@@ -1,0 +1,1 @@
+00A06120	alfrothull	rel 0.042: i < (1 << bpp) in the loop test instead of a local n. Left: the original has an inline return 0 at 00A0613F, ours shares a later one.

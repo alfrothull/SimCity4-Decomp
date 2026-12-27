@@ -1,0 +1,1 @@
+00869CD0	alfrothull	rel 0.225 (was 0.288), and the field read is DSCAPS +0x2c, not +0x28. The gain comes from an inline helper that maps the DirectSound error to the return code. Left: the original keeps 0 in ebx, ours uses immediates. Permuter 600 s: nothing more.

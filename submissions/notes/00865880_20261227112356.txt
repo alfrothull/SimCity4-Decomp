@@ -1,0 +1,1 @@
+00865880	alfrothull	Lower distance (74 to 28) only with the compare reversed and ch and k zeroed earlier than the original does. Not submitted.

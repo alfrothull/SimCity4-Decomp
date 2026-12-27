@@ -1,0 +1,1 @@
+00866910	alfrothull	Permuter: distance 20 to 10 only with three pointless copies of the node and args pointers; every natural form stays at 20. Not submitted.

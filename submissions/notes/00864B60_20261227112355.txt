@@ -1,0 +1,1 @@
+00864B60	alfrothull	i4 = i; i++; tbl[i4]() stops the strength reduction the original does not have, but it moves the increment before the call, which contradicts the original. Not submitted.

@@ -1,0 +1,1 @@
+00865740	alfrothull	Lower distance (87 to 64) only with the id compare reversed; the original loads [id] and compares it with [key]. Not submitted.

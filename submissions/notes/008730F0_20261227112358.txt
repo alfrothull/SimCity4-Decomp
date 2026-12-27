@@ -1,0 +1,1 @@
+008730F0	alfrothull	Lower distance (94 to 53) only through about 20 pointless copies of s and of the lengths. Not submitted.

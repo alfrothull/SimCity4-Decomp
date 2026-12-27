@@ -1,0 +1,1 @@
+00869B80	alfrothull	rel 0.067 (was 0.117): one variable for bits and then bytes per sample (bits >>= 3, old value saved for bitsPerSample). Left: ours loads index at entry and keeps it in edi, the original loads it only in the else arm. Permuter 600 s: nothing more.

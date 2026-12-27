@@ -1,0 +1,1 @@
+00A3D140	alfrothull	rel 0.017: if (a) do ... while (a) for the bit count instead of a while loop (was 0.033). Left: order of one spill store and one reload (register/order residue).
