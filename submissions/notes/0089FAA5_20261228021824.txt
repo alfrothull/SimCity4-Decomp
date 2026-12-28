@@ -1,0 +1,1 @@
+0089FAA5	alfrothull	Register convention not reproduced: original has t in eax, needle in esi, start/end on the stack. About 500 forms (loop on start or on i, int/unsigned counts, break/goto/return, declaration order) give start in ecx and needle on the stack.

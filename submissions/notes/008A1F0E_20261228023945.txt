@@ -1,0 +1,1 @@
+008A1F0E	alfrothull	0.256 -> 0.136 (submitted): (2 * n + 3) / 3 is computed before n, mem and 0x100 are stored, in that order as in the original. Left: n in edi instead of ecx, and the fill loop of the original compares with a cached size, which scores 0.397 here because the registers shift.

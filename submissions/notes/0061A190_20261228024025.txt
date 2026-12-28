@@ -1,0 +1,1 @@
+0061A190	alfrothull	The permuter finds an exact text, not filed: it needs copies of the loop index in all three loops (first loop, vertex loop after the second access, last loop). A copy in the vertex loop alone, at any of 10 places, or an int index for a part of the accesses changes nothing (101 rows), so the copies are no evidence for the source.

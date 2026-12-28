@@ -1,0 +1,1 @@
+0089CD4B	alfrothull	0.050 -> 0.007 (submitted with 0089CBC4 and 0089CCD0). Left: one of the two big-endian reads, in the table loop: 'movzx dx, byte [eax+1]' in the original, 'xor edx,edx; mov dl' here. Two extra named locals flip the other read; no natural set of locals flips both.

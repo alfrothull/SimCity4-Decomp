@@ -1,0 +1,1 @@
+0089EFD1	alfrothull	One shared return with 'else result = 0' arms, as in the original, does not lower the score (38 rows). Left: 'result' shares a stack slot with size1 in the original and a register there holds 0 and 1 in turn.

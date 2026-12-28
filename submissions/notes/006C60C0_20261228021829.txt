@@ -1,0 +1,1 @@
+006C60C0	alfrothull	Not improved. Taking 'hi = id & 0xffff0000' before 'if (!a)' gives 0.149, but the original does the 'and' after both virtual calls, where the branches join, so this was not submitted. 96 forms with the mask in the right place (mask in each expression, key and rm order, separate steps) do not beat the draft; the permuter only finds the early mask again.

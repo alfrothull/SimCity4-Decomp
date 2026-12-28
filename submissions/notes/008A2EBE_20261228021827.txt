@@ -1,0 +1,1 @@
+008A2EBE	alfrothull	0.270 -> 0.032 (submitted): real glyph struct, counters declared after the allocation. A version with 12 rows stores the bounds before the ReadInt16 call, which contradicts the original order.

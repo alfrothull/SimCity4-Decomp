@@ -1,0 +1,1 @@
+00A667FE	alfrothull	0.167 -> 0.106 (submitted): after the first block the header fields are read in bit order (19, 16, 12, 3, 2). Left: the padding, mode and mode extension extracts use eax instead of ebx. Storing the mode extension before the mode gives 0.083, but the original stores it after the layer. No effect: 324 orders of the first block, id as a local, dead locals.

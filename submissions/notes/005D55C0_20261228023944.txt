@@ -1,0 +1,1 @@
+005D55C0	alfrothull	Not improved. Computing scale (1 / textureSize) before depth gives 0.021 instead of 0.029, but the original computes depth first, so this was not submitted.

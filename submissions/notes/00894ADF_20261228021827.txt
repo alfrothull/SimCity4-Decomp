@@ -1,0 +1,1 @@
+00894ADF	alfrothull	The original computes the masked flags (flags & ~0x3C) once, before MakeLower, in a named local. That fixes this place, but the score stays at 263 rows because the frame slots and the registers of the font loop still differ. Extra dead locals do not help.

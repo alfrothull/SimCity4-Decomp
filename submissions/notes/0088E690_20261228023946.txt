@@ -1,0 +1,1 @@
+0088E690	alfrothull	Exact with the row number in a local inside the loop ('int row = height;'). The integrated sibling 0088D8F0 uses height directly, which gives 12 rows here; 330 other forms (sibling loop with y, named pixel, 16-bit source value, declaration orders) also stay at 12.
