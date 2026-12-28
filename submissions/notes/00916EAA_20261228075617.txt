@@ -1,0 +1,1 @@
+00916EAA	alfrothull	0.184 stays; only the place of the shared '0' block at 0x00917049 is left. New and without effect: novtable for cIGZUnknown and cIGZString (same code), unnamed cRZString temporaries with novtable (0.468), permuter 80 s (134 to 132 rows, nothing that applies).

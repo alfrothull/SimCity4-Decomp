@@ -1,0 +1,1 @@
+00928699	alfrothull	With the STLport set-up that fixes the string destructors of 00902D4F (_STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM and __stl_new/__stl_delete defined as RZSTLAlloc/RZSTLFree before the first include) the outer language switch still becomes one table without the extra label 0xffffffff (0.404). Match still held for that label.
