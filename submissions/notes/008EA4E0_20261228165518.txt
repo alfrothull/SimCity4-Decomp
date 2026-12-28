@@ -1,0 +1,1 @@
+008EA4E0	alfrothull	Best stays at 16 rows, 0.043. No effect in 1,100 combinations: text of the color converter (shift/mask order, + or |, alpha named or in place, byte or unsigned int parts), order of the sums, index type, loop form.

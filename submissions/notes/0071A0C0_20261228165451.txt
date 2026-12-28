@@ -1,0 +1,1 @@
+0071A0C0	alfrothull	0071A0C0: 0.003 -> 0.002 (4 -> 2 rows) with a named constant for the one-way entry (13). Left: operand order of the junctionIDs row load at 0x71A4E7, original [edx + eax], ours [eax + edx]; about 5,700 variants (row types, index order, helper forms, named constants, scopes) do not move it.

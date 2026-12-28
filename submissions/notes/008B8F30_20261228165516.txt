@@ -1,0 +1,1 @@
+008B8F30	alfrothull	Best stays at 37 rows, 0.162. Unexplained: the original keeps a second copy of the object pointer in edi next to the one in esi. No effect in 40 forms: inline helper that changes its own pointer parameter, small reference object with a destructor, loop as for/while/do. It is a virtual member, so the file-static form does not apply.

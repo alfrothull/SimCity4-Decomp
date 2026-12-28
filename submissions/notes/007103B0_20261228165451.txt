@@ -1,0 +1,1 @@
+007103B0	alfrothull	No gain, 25 rows (0.148) stays. 3,475 combinations: named network forms, 14 lookup forms, load helper, ratio forms, curve helper. The type sweep's 22 rows come from NetInfo::type as an int field; the binary reads that field with movzx byte ptr [ebp + 6], so that is no lead. Left: network type loaded after the null test, mov ecx,curve after the store.

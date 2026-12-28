@@ -1,0 +1,1 @@
+007D7940	alfrothull	0.012 to 0.016 stays, 4 rows. A clean template with true types also ends at 4 rows after 535 combinations of class and statement texts; named constants for the literals have no effect.

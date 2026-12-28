@@ -1,0 +1,1 @@
+008A0E05	alfrothull	.307 -> .298, size exact (270 B), shape .009: ebp and edi swapped (original: font in ebp, step counter in edi). Not tried further.

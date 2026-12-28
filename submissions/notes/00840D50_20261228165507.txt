@@ -1,0 +1,1 @@
+00840D50	alfrothull	.119 (16 rows) -> 7 rows with a PixelFormat descriptor (masks, shifts, bits) filled in place, unpack order blue, green, red. The text that makes the plain sibling 00840980 exact (collect in p.r, masks in a struct for source and target) gives 45 rows here.

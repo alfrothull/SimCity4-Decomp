@@ -1,0 +1,1 @@
+00842010	alfrothull	.071 -> .060 (10 rows) with the converter of 00841B20 (red + green collected in p.r, then blue). Left: the order of the green expansion and the masks; ours sums into ebx and reloads d after that. No effect: mask descriptor (12 rows), extra symbols, hill climbing over about 1,500 settings of the descriptor text.

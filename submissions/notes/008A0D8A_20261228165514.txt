@@ -1,0 +1,1 @@
+008A0D8A	alfrothull	.069 -> .017 beside 0089FAA5: one instruction left at 008A0D9E, cmp esi, ebx (0 of the step counter), ours test esi, esi.

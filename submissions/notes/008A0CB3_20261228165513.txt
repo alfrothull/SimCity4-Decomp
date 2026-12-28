@@ -1,0 +1,1 @@
+008A0CB3	alfrothull	Beside 0089FAA5 with the right convention: 125 B, same code, only edi and ebx (count and step counter) swapped. Untried: other order or type of the two counters. Rel .328 against .323 recorded, so nothing gained yet.
