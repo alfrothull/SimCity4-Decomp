@@ -1,0 +1,1 @@
+005A2620	alfrothull	Not worked on separately: byte twin of 0059FDB0 with other callees, 0.203. The 236 forms tried on 0059FDB0 gave no gain; see its note for the diagnosis (an extra read of the leftmost node before the begin() test turns the temporaries right). Whatever solves 0059FDB0 should be copied here.
