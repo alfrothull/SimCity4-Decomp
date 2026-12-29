@@ -1,0 +1,1 @@
+008EA800	alfrothull	The recorded draft matches, but it cannot be filed: it needs its static helper 008EA740 (arguments in registers) in the same file, and that is not exact (0.020). 008EA950 waits for the same helper, so an exact 008EA740 frees both.
