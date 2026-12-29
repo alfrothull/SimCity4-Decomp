@@ -1,0 +1,1 @@
+0086E390	alfrothull	vc6pp: exact when the fields queued (0x20) and pending (0x24) of the stream player at 0xB52D9C are volatile, otherwise the recorded source stays at 0.182 (second load into edx instead of ecx). Not submitted, volatile is not accepted. See the note at 0086E430: the same declaration makes 0086E430 and 0086E5D0 exact as well.
