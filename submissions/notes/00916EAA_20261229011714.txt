@@ -1,0 +1,1 @@
+00916EAA	alfrothull	0.184 stays; only the place of the shared '0' block at 0x00917049 is left. New and without effect or worse: the Bool array case (which has its own copy of the block, 0x00917013, in the original) with nested ifs, a bool local, inverted test, break in the arm (134 rows as before, others 136 to 145).
