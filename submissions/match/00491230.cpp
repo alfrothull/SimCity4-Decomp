@@ -1,0 +1,375 @@
+#include <math.h>
+#include <vector>
+#include "cRZAutoRefCount.h"
+#pragma intrinsic(sin, cos)
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+#define SLOT(n) virtual void vfn_##n();
+
+// default fill value of an unset vector component
+extern float gUnsetComponent_00B216F8;
+
+struct cS3DVector2
+{
+	float x, y;
+	cS3DVector2() : x(0.0f), y(0.0f) {}
+	cS3DVector2(const cS3DVector2 &other) : x(other.x), y(other.y) {}
+};
+struct cS3DVector3
+{
+	float x, y, z;
+	cS3DVector3() : x(gUnsetComponent_00B216F8), y(gUnsetComponent_00B216F8), z(gUnsetComponent_00B216F8) {}
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	cS3DVector3 operator+(const cS3DVector3 &other) const { return cS3DVector3(x + other.x, y + other.y, z + other.z); }
+	cS3DVector3 operator-(const cS3DVector3 &other) const { return cS3DVector3(x - other.x, y - other.y, z - other.z); }
+	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
+};
+// An empty box: the minimum lies above the maximum.
+struct cS3DBox
+{
+	cS3DVector3 minimum;
+	cS3DVector3 maximum;
+	cS3DBox() : minimum(1.0f, 1.0f, 1.0f), maximum(0.0f, 0.0f, 0.0f) {}
+};
+
+// codegen-only: __forceinline on the two constructors and the two RotateY functions; the original
+// expands all four, as plain inline functions cl does not expand each of them.
+struct cS3DMatrix3
+{
+	cS3DVector3 rows[3];
+	__forceinline cS3DMatrix3() {}
+	cS3DVector3 GetColumn(int i) const { return cS3DVector3((&rows[0].x)[i], (&rows[1].x)[i], (&rows[2].x)[i]); }
+	void SetColumn(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
+	void SetIdentity()
+	{
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
+	}
+	__forceinline void RotateY(float angle)
+	{
+		float c = (float)cos(angle);
+		float s = (float)sin(angle);
+		cS3DVector3 side = GetColumn(0);
+		cS3DVector3 front = GetColumn(2);
+		SetColumn(0, side * c - front * s);
+		SetColumn(2, side * s + front * c);
+	}
+};
+struct cS3DTransform
+{
+	uint8_t changeCount;
+	uint8_t changeFlags;     // 1: moved, 2: scaled, 4: rotated
+	cS3DMatrix3 rotation;    // +0x04
+	cS3DVector3 position;    // +0x28
+	float scale;             // +0x34
+	__forceinline cS3DTransform()
+	{
+		rotation.SetIdentity();
+		scale = 1.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
+		changeFlags = 0;
+		changeCount = 0;
+	}
+	__forceinline void RotateY(float angle)
+	{
+		rotation.RotateY(angle);
+		changeFlags |= 4;
+		++changeCount;
+	}
+};
+
+struct cGZPersistResourceKey
+{
+	uint32_t type, group, instance;
+	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
+};
+class cIGZUnknown
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+};
+class cISCPropertyHolder : public cIGZUnknown
+{
+public:
+	virtual bool HasProperty(uint32_t id);                       // +0x0c
+};
+class cIGZPersistResourceManager : public cIGZUnknown
+{
+public:
+	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t unknown, void *context);   // +0x0c
+};
+class cISC43DPlaceableObject
+{
+public:
+	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18)
+	virtual void AddOverlay(int id);                              // +0x1c
+};
+class cISC4Occupant : public cIGZUnknown
+{
+public:
+	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual cISCPropertyHolder *AsPropertyHolder();              // +0x18
+	virtual uint32_t GetType();                                  // +0x1c
+	virtual void GetPosition(cS3DVector3 *position);             // +0x20
+	SLOT(0x24)
+	virtual void GetBoundingBox(cS3DVector3 *minimum, cS3DVector3 *maximum);   // +0x28
+	SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44) SLOT(0x48)
+	virtual cISC43DPlaceableObject *GetPlaceableObject();                       // +0x4c
+};
+class cISC4BuildingOccupant : public cIGZUnknown
+{
+public:
+	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34)
+	virtual int GetOrientation();                          // +0x38
+};
+class cISC4PropOccupant : public cIGZUnknown
+{
+public:
+	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20)
+	virtual int GetOrientation();                              // +0x24
+};
+class cISC4FloraOccupant : public cIGZUnknown
+{
+public:
+	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c)
+	virtual int GetOrientation();                             // +0x30
+};
+
+struct cGDVertexBuffer
+{
+	void *data;
+	uint16_t field_0x04;
+	uint16_t count;                                              // +0x06
+	const char *format;                                          // +0x08
+};
+struct cS3DMeshGeometry { cGDVertexBuffer *vertices; };
+class cS3DTextureBinding
+{
+public:
+	uint32_t AddRef();                                           // 0x004664A0
+	int Release();                                               // 0x008090E0
+};
+struct cS3DMaterial
+{
+	char pad_0x00[0x0b];
+	uint8_t textureCount;                                        // +0x0b
+	char pad_0x0c[4];
+	cS3DTextureBinding *texture;                                         // +0x10
+};
+class cS3DMesh : public cIGZUnknown
+{
+public:
+	virtual uint32_t GetPartCount();                             // +0x0c
+	virtual cS3DMeshGeometry *GetGeometry(uint32_t part);        // +0x10
+	SLOT(0x14)
+	virtual cS3DMaterial *GetMaterial(uint32_t part);            // +0x18
+};
+class cS3DModel : public cIGZUnknown
+{
+public:
+	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual void GetMesh(int index, void **mesh);                // +0x18
+	virtual void GetBoundingBox(cS3DBox *bounds);                     // +0x1c
+};
+
+class cISTEOverlayManager
+{
+public:
+	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
+	virtual int AddShadow(cS3DTextureBinding *texture, uint32_t vertexCount, const cS3DVector3 *positions, const cS3DVector2 *uvs, const cS3DBox *bounds, const cS3DTransform *transform);   // +0x2c
+};
+class cISTETerrainView
+{
+public:
+	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
+	SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44)
+	virtual cISTEOverlayManager *GetOverlayManager(int index);   // +0x48
+};
+#define SLOT4(a) SLOT(a##0) SLOT(a##4) SLOT(a##8) SLOT(a##c)
+class cISTETerrain
+{
+public:
+	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
+	SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
+	SLOT(0x100) SLOT(0x104)
+	virtual cISTETerrainView *GetView();                         // +0x108
+};
+struct cCameraControl { char pad_0x00[0x154]; float scale; };    // +0x154
+
+struct cPreferences { char pad_0x00[0x1fc]; int shadowDetail; };          // +0x1fc
+struct cRenderProperties { char pad_0x00[0x134]; float minShadowHeight; };   // +0x134
+struct cSC4AppGlobals
+{
+	char pad_0x00[0x18];
+	cPreferences *preferences;                                   // +0x18
+	char pad_0x1c[8];
+	cRenderProperties *renderProperties;                         // +0x24
+};
+extern cSC4AppGlobals *DAT_00b43cc4;
+
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, bool *value);   // 0x005FD390
+uint32_t GetModelInstanceID(cISC4Occupant *occupant, int zoom, int rotation, int orientation, bool viewIndependent, uint32_t *type, uint32_t *group);   // 0x00497180
+void TransformBox(const cS3DTransform *transform, cS3DBox *box);   // 0x007F8170
+void GDGatherElements(uint32_t count, const char *format, void *target, const void *source, uint32_t element, uint32_t index);   // 0x008D0520
+
+// codegen-only: the unused last parameter; known only from the bytes.
+template <class T> cRZAutoRefCount<T> QueryFor(cIGZUnknown *object, uint32_t iid, T * = 0)
+{
+	T *queried = 0;
+	object->QueryInterface(iid, (void **)&queried);
+	cRZAutoRefCount<T> result(queried);
+	if (queried)
+		queried->Release();
+	return result;
+}
+
+class cSC4ModelMaker
+{
+public:
+	bool CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int rotation);
+	void FindModelTransform(cISCPropertyHolder *properties, bool viewIndependent, int orientation, const cS3DVector3 &position, const cS3DVector3 *offset, cS3DTransform &transform);   // 0x0048FA40
+
+	char pad_0x00[0x10];
+	cIGZPersistResourceManager *mResourceManager;                // +0x10
+	char pad_0x14[4];
+	cCameraControl *mCameraControl;                              // +0x18
+	char pad_0x1c[0x70 - 0x1c];
+	cISTETerrain *mTerrain;                                      // +0x70
+};
+
+#pragma code_seg(".text$00491230")
+// Finds the shadow model of a building, prop, plant or network occupant, places it like the occupant and adds the
+// texture of each of its parts to the terrain as a shadow overlay.
+bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int rotation)
+{
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
+	if (!properties)
+		return false;
+	bool noShadow;
+	if (GetPropertyValue(properties, 0x029244db, &noShadow) && noShadow)
+		return false;
+
+	// codegen-only: the body of QueryFor written out for the building; the call gives other code
+	cISC4BuildingOccupant *queriedBuilding = 0;
+	occupant->QueryInterface(0x87dda3a9, (void **)&queriedBuilding);
+	cRZAutoRefCount<cISC4BuildingOccupant> building(queriedBuilding);
+	if (queriedBuilding)
+		queriedBuilding->Release();
+	int orientation;
+	bool found = false;
+	if (building)
+	{
+		orientation = building->GetOrientation();
+		bool noBuildingShadow = false;
+		if (GetPropertyValue(properties, 0xea3209f9, &noBuildingShadow) && noBuildingShadow)
+			return false;
+		found = true;
+	}
+	if (!found)
+	{
+		cRZAutoRefCount<cISC4PropOccupant> prop = QueryFor<cISC4PropOccupant>(occupant, 0xe9793a65);
+		if (prop)
+		{
+			if (DAT_00b43cc4->preferences->shadowDetail < 3)
+				return false;
+			bool castsShadow;
+			if (!GetPropertyValue(properties, 0x8a5e5db8, &castsShadow) || !castsShadow)
+				return false;
+			orientation = prop->GetOrientation();
+			found = true;
+		}
+	}
+	if (!found)
+	{
+		cRZAutoRefCount<cISC4FloraOccupant> flora = QueryFor<cISC4FloraOccupant>(occupant, 0xc83dd057);
+		if (flora)
+		{
+			orientation = flora->GetOrientation();
+			found = true;
+		}
+	}
+	if (!found)
+	{
+		orientation = 0;
+		found = occupant->GetType() == 0x2890d4de;   // network occupants
+	}
+	if (!found)
+		return false;
+
+	bool viewIndependent = properties->HasProperty(0xe83a081d);
+	int shadowRotation = (rotation + 1) % 4;
+	int modelZoom = zoom;
+	cRZAutoRefCount<cS3DMesh> mesh;
+	bool allowMultipart = DAT_00b43cc4->preferences->shadowDetail >= 4;
+	cS3DBox modelBounds;
+	for (; modelZoom >= 0; --modelZoom)
+	{
+		cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, 0);
+		key.instance = GetModelInstanceID(occupant, modelZoom, shadowRotation, orientation, viewIndependent, &key.type, &key.group);
+		if (key.instance != 0)
+		{
+			cRZAutoRefCount<cS3DModel> model;
+			if (!mResourceManager->GetResource(key, 0x9ad0e7e3, model.AsPPVoid(), 0, 0))
+				continue;
+			model->GetMesh(0, mesh.AsPPVoid());
+			if (mesh && mesh->GetPartCount() != 0 && (allowMultipart || mesh->GetPartCount() == 1))
+			{
+				model->GetBoundingBox(&modelBounds);
+				if ((modelBounds.maximum.y - modelBounds.minimum.y) * mCameraControl->scale < DAT_00b43cc4->renderProperties->minShadowHeight)
+					return false;
+				break;
+			}
+		}
+	}
+	if (modelZoom < 0)
+		return false;
+
+	cS3DTransform transform;
+	cS3DVector3 position;
+	occupant->GetPosition(&position);
+	FindModelTransform(properties, viewIndependent, orientation, position, 0, transform);
+	transform.RotateY(-1.5707964f);
+	cS3DBox worldBounds = modelBounds;
+	TransformBox(&transform, &worldBounds);
+
+	for (uint32_t part = 0; part < mesh->GetPartCount(); ++part)
+	{
+		cS3DMeshGeometry *geometry = mesh->GetGeometry(part);
+		cS3DMaterial *material = mesh->GetMaterial(part);
+		if (material->textureCount >= 1 && geometry->vertices->count >= 3)
+		{
+			uint32_t vertexCount = geometry->vertices->count;
+			std::vector<cS3DVector3> positions(vertexCount);
+			std::vector<cS3DVector2> uvs(vertexCount);
+			GDGatherElements(vertexCount, geometry->vertices->format, &positions[0], geometry->vertices->data, 0, 0);
+			GDGatherElements(vertexCount, geometry->vertices->format, &uvs[0], geometry->vertices->data, 7, 0);
+			cRZAutoRefCount<cS3DTextureBinding> texture = material->texture;
+			cISTETerrainView *terrainView = mTerrain->GetView();
+			if (terrainView)
+			{
+				cISTEOverlayManager *overlayManager = terrainView->GetOverlayManager(0);
+				if (overlayManager)
+				{
+					cS3DBox occupantBounds;
+					occupant->GetBoundingBox(&occupantBounds.minimum, &occupantBounds.maximum);
+					int shadow;   // the binary chooses the box after it has pushed the transform: one call per arm
+					if (DAT_00b43cc4->preferences->shadowDetail >= 5)
+						shadow = overlayManager->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &worldBounds, &transform);
+					else
+						shadow = overlayManager->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &occupantBounds, &transform);
+					if (shadow != -1)
+						occupant->GetPlaceableObject()->AddOverlay(shadow);
+				}
+			}
+		}
+	}
+	return true;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
