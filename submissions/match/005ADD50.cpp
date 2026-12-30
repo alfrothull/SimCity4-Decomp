@@ -1,8 +1,9 @@
-// cSC4ModelBasedParticlesEffect: draws the particles that are models. The two other functions of this file belong to it:
+// cSC4ModelBasedParticlesEffect: draws the particles that are models. Two other member functions are here as well:
 // 0x005AD890 scales a particle with its distance to the camera, 0x005ACA30 works out its transform.
 // codegen-only: the visible bodies of 0x005AD890 (1050 bytes, 2 instructions swapped) and 0x005ACA30 (a draft); both are not byte-exact.
 // Without them the stores of the position and of the size, whose addresses go to these two functions, are made too early in
 // RenderActiveParticles. 0x005AC070 (integrated) is visible for the same reason: 0x005ACA30 passes the position on to it.
+// All three are inline, so that the build can leave these copies out: the program takes the functions from elsewhere.
 // codegen-only: the __forceinline marks; as plain inline functions the marked ones stay calls, the binary expands them all
 // (needed by RenderActiveParticles: cS3DMatrix3(), cS3DTransform(), FloorToInt, both EvaluateCurve; the others by the two drafts).
 // Member names are taken from what these functions do with them.
@@ -241,14 +242,12 @@ struct tWarpWave
 	cS3DVector3 amplitude;
 };
 // moves a position along a sum of sine waves
-#pragma code_seg(".text$005AC070")
-void ApplyWarp(float time, const std::vector<tWarpWave> &waves, cS3DVector3 *position)
+inline void ApplyWarp(float time, const std::vector<tWarpWave> &waves, cS3DVector3 *position)
 {
 	cS3DVector3 start(*position);
 	for (std::vector<tWarpWave>::const_iterator wave = waves.begin(); wave != waves.end(); ++wave)
 		*position += wave->amplitude * static_cast<float>(sin(time * wave->frequency + wave->phase.Dot(start)));
 }
-#pragma code_seg()
 
 // the number of its last point is worked out once for all particles
 __forceinline cS3DVector3 EvaluateCurve(const std::vector<cS3DVector3> &curve, unsigned int last, float position)
@@ -488,8 +487,7 @@ private:
 	float mBoundsScale;                                         // +0x274
 };
 
-#pragma code_seg(".text$005ACA30")
-void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
+inline void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
 {
 	cS3DTransform local;
 	local.SetScale(scale);
@@ -554,10 +552,8 @@ void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *par
 	transform = result;
 	mBounds.Add(transform.position);
 }
-#pragma code_seg()
 
-#pragma code_seg(".text$005AD890")
-bool cSC4ModelBasedParticlesEffect::ApplyFakePerspective(float viewDepth, const SC4DrawContext::cCamera *camera, tModelParticle *particle, cS3DVector3 *position, float *size)
+inline bool cSC4ModelBasedParticlesEffect::ApplyFakePerspective(float viewDepth, const SC4DrawContext::cCamera *camera, tModelParticle *particle, cS3DVector3 *position, float *size)
 {
 	float depth = Dot(*position, camera->direction) + viewDepth;
 	float scale = mFakePerspective->focalLength / depth * *size;
@@ -601,7 +597,6 @@ bool cSC4ModelBasedParticlesEffect::ApplyFakePerspective(float viewDepth, const 
 	}
 	return true;
 }
-#pragma code_seg()
 
 #pragma code_seg(".text$005ADD50")
 void cSC4ModelBasedParticlesEffect::RenderActiveParticles(SC4DrawContext *context)
@@ -720,5 +715,3 @@ void cSC4ModelBasedParticlesEffect::RenderActiveParticles(SC4DrawContext *contex
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12182206_005AC070_MU.cpp
-// merge-vas: 005ADD50
