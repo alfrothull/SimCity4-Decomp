@@ -1,0 +1,191 @@
+// cSC4WinRegionView::UpdateCity: marks all tiles and cities of the region view for redrawing and builds the airport and
+// seaport icons of one city again: a screen icon and a visual effect for each point of interest.
+#include <vector>
+#include <list>
+typedef unsigned int uint32_t;
+extern float gVectorInit;                             // 0xB4E1D4
+struct cS3DVector3
+{
+	float m[3];
+	cS3DVector3() { m[0] = gVectorInit; m[1] = gVectorInit; m[2] = gVectorInit; }
+	cS3DVector3(float x, float y, float z) { m[0] = x; m[1] = y; m[2] = z; }
+	cS3DVector3 &operator=(const cS3DVector3 &other) { m[0] = other.m[0]; m[1] = other.m[1]; m[2] = other.m[2]; return *this; }
+	void Set(float x, float y, float z) { m[0] = x; m[1] = y; m[2] = z; }
+	float &operator[](int i) { return m[i]; }
+	const float &operator[](int i) const { return m[i]; }
+};
+struct cS3DVector2
+{
+	float m[2];
+	cS3DVector2(float x, float y) { m[0] = x; m[1] = y; }
+	cS3DVector2(const cS3DVector2 &other) { m[0] = other.m[0]; m[1] = other.m[1]; }
+	cS3DVector2 operator+(const cS3DVector2 &other) const { return cS3DVector2(m[0] + other.m[0], m[1] + other.m[1]); }
+	cS3DVector2 operator*(float scale) const { return cS3DVector2(m[0] * scale, m[1] * scale); }
+};
+extern const cS3DVector2 gScreenAxisX;                // 0xB0DBBC, screen offset per metre along x
+extern const cS3DVector2 gScreenAxisY;                // 0xB0DBC4
+extern const cS3DVector2 gScreenAxisZ;                // 0xB0DBCC
+struct cS3DMatrix3
+{
+	cS3DVector3 rows[3];
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v[0]; rows[1][i] = v[1]; rows[2][i] = v[2]; }
+	void SetIdentity()
+	{
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
+	}
+};
+struct cS3DTransform
+{
+	unsigned char changeCount;       // +0x00
+	unsigned char changeFlags;       // +0x01, 1: moved, 2: scaled, 4: rotated
+	cS3DMatrix3 rotation;            // +0x04
+	cS3DVector3 position;            // +0x28
+	float scale;                     // +0x34
+	cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
+	void SetIdentity()
+	{
+		rotation.SetIdentity();
+		scale = 1.0f;
+		position.Set(0.0f, 0.0f, 0.0f);
+		changeFlags = 0;
+		changeCount = 0;
+	}
+	void SetPosition(const cS3DVector3 &place)
+	{
+		position = place;
+		changeFlags |= 1;
+		changeCount++;
+	}
+};
+template <class T> struct cAutoRef
+{
+	T *object;
+	cAutoRef() : object(0) {}
+	cAutoRef(const cAutoRef &other) : object(other.object) { if (object) object->AddRef(); }
+	~cAutoRef() { if (object) object->Release(); }
+	T *operator->() const { return object; }
+	T **AsPointer() { if (object) { T *old = object; object = 0; old->Release(); } return &object; }
+};
+struct cISC4VisualEffect
+{
+	virtual void vfn_0x00();
+	virtual uint32_t AddRef();                        // +0x04
+	virtual uint32_t Release();                       // +0x08
+	virtual void Start(int mode);                     // +0x0c
+	virtual void Stop(int mode);                      // +0x10
+	virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void SetEffectTransform(const cS3DTransform &transform);   // +0x1c
+};
+struct cISC4EffectsManager
+{
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect **out);   // +0x1c
+};
+struct cISC43DRender { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); };
+struct cISC4RegionalCity
+{
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
+	virtual void GetPointsOfInterest(uint32_t type, std::vector<cS3DVector3> &out);   // +0x120
+};
+struct cISC4Region { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual cISC4RegionalCity **GetCity(int x, int z); };          // +0x2c
+struct cISC4Nation { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual cISC4Region *GetRegion(int id); };              // +0x2c
+struct cISC4App { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual cISC4Nation *GetNation(); };                             // +0x88
+extern cISC4App *gApp;                                // 0xB43C94
+extern cISC4EffectsManager *gEffectsManager;              // 0xB43D1C
+extern cISC43DRender *g3DRender;                // 0xB43DD0
+
+struct tRegionIconType { uint32_t imageID; uint32_t pointOfInterest; const char *effectName; };
+extern const tRegionIconType kRegionIconTypes[2];     // 0xAB9594, 0: "region_airport", 1: "region_seaport"; 0x007B61B1 loads the images
+
+struct cISC4IconImage;
+struct tScreenIcon
+{
+	int x, y;
+	cISC4IconImage *image;
+	tScreenIcon(int screenX, int screenY, cISC4IconImage *icon) : x(screenX), y(screenY), image(icon) {}
+};
+struct sRegionCityInfo
+{
+	char pad_0x00[8];
+	int cellX, cellZ;                                 // +0x08
+	char pad_0x10[0x34 - 0x10];
+	bool rendered;                                    // +0x34
+	char pad_0x35[0x70 - 0x35];
+	std::list<cAutoRef<cISC4VisualEffect> > effects;   // +0x70
+	std::vector<tScreenIcon> icons;                   // +0x74
+};
+struct tRegionTile { int field_0x00; bool dirty; };
+struct tRegionTileMap { char pad_0x00[0xc]; std::vector<tRegionTile> tiles; };             // +0x0c
+
+inline int RoundToInt(float value)
+{
+	float biased = value + 12582912.0f;
+	return *(int *)&biased - 0x4b400000;
+}
+
+class cSC4WinRegionView
+{
+public:
+	void UpdateCity(sRegionCityInfo *city);
+
+	char pad_0x000[0xdc];
+	int regionID;                                     // +0xdc
+	char pad_0x0e0[0x100 - 0xe0];
+	std::vector<sRegionCityInfo *> cities;            // +0x100
+	tRegionTileMap *tileMap;                          // +0x10c
+	char pad_0x110[0x11c - 0x110];
+	std::vector<cISC4IconImage *> iconImages;         // +0x11c
+};
+#pragma code_seg(".text$007B5430")
+void cSC4WinRegionView::UpdateCity(sRegionCityInfo *city)
+{
+	city->rendered = false;
+	city->icons.clear();
+	for (std::list<cAutoRef<cISC4VisualEffect> >::iterator it = city->effects.begin(), end = city->effects.end(); it != end; ++it)
+		(*it)->Stop(0);
+	city->effects.clear();
+	for (std::vector<tRegionTile>::iterator it = tileMap->tiles.begin(), end = tileMap->tiles.end(); it != end; ++it)
+		it->dirty = true;
+	for (std::vector<sRegionCityInfo *>::iterator it = cities.begin(), end = cities.end(); it != end; ++it)
+		(*it)->rendered = false;
+	g3DRender->vfn_0x50();
+	cISC4EffectsManager *effectsManager = gEffectsManager;
+	cISC4RegionalCity **slot = gApp->GetNation()->GetRegion(regionID)->GetCity(city->cellX, city->cellZ);
+	if (!slot)
+		return;
+	cISC4RegionalCity *regionalCity = *slot;
+	cS3DVector3 origin((float)(city->cellX << 10), 0.0f, (float)(city->cellZ << 10));
+	cS3DVector2 screenOrigin = gScreenAxisX * origin[0] + gScreenAxisZ * origin[2];
+	for (int i = 0; i < 2; i++)
+	{
+		if (iconImages[i])
+		{
+			std::vector<cS3DVector3> positions;
+			regionalCity->GetPointsOfInterest(kRegionIconTypes[i].pointOfInterest, positions);
+			for (std::vector<cS3DVector3>::iterator it = positions.begin(), end = positions.end(); it != end; ++it)
+			{
+				cS3DVector2 screen = gScreenAxisX * (*it)[0] + gScreenAxisY * (*it)[1] + gScreenAxisZ * (*it)[2] + screenOrigin;
+				city->icons.push_back(tScreenIcon(RoundToInt(screen.m[0]), RoundToInt(screen.m[1]), iconImages[i]));
+				cAutoRef<cISC4VisualEffect> effect;
+				if (effectsManager->CreateVisualEffect(kRegionIconTypes[i].effectName, effect.AsPointer()))
+				{
+					cS3DTransform transform;
+					// codegen-only: position as a copy of its own beside world; known only from the bytes
+					cS3DVector3 position((*it)[0], (*it)[1], (*it)[2]);
+					cS3DVector3 world = position;
+					world[0] += origin[0];
+					world[2] += origin[2];
+					transform.SetPosition(world);
+					effect->SetEffectTransform(transform);
+					effect->Start(0);
+					city->effects.push_back(effect);
+				}
+			}
+		}
+	}
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
+// improves: 007B5430
