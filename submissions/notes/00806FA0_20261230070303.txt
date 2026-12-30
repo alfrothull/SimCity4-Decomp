@@ -1,0 +1,1 @@
+00806FA0	alfrothull	No new forms tried. The recorded draft no longer compiles: cRZString::cRZString() is now inline in cRZString.h, so the draft's own definition (line 11) must go. Without that line the draft compiles to 5607 bytes and rel is .191, not the recorded .172. A match still needs the extent fix (merge 00808080).
