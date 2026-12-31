@@ -12,6 +12,7 @@
 #include <math.h>
 #include "models/GZWinCore.h"
 #include "cRZTimer.h"
+#include "cIGZFont.h"
 
 // ---- cGZWinListBox (name from the registry: "IGZWinListBox" = iid 0x4132242B,
 // class 0x00000598; constructor 0x009CA883): cGZWin first, the 66-slot
@@ -40,8 +41,6 @@ public:
 	virtual cIGZWin *AsIGZWin();   // slot 3
 };
 
-
-class cIGZListFont_009CA19A;
 
 class cIGZWinListBox : public cIGZUnknown
 {
@@ -222,7 +221,7 @@ protected:
 	std::list<cLBItem> items;                  // +0xDC
 	float alpha;                               // +0xE0
 	uint32_t colorC;                           // +0xE4
-	cIGZListFont_009CA19A *font;                        // +0xE8
+	cIGZFont *font;                        // +0xE8
 	uint32_t colors[3];                        // +0xEC
 	int32_t unkF8;                             // +0xF8
 	int32_t unkFC;                             // +0xFC
@@ -254,24 +253,6 @@ public:
 	virtual void vfn_0x10_009CA19A() = 0;
 	virtual void vfn_0x14_009CA19A() = 0;
 	virtual int32_t GetValue() = 0;   // slot 6
-};
-
-// the font at +0xE8
-class cIGZListFont_009CA19A : public cIGZUnknown
-{
-public:
-#define SLOT_009CA19A(n) virtual void vfn_##n() = 0;
-	SLOT_009CA19A(0x0c) SLOT_009CA19A(0x10) SLOT_009CA19A(0x14) SLOT_009CA19A(0x18) SLOT_009CA19A(0x1c) SLOT_009CA19A(0x20) SLOT_009CA19A(0x24) SLOT_009CA19A(0x28)
-	SLOT_009CA19A(0x2c) SLOT_009CA19A(0x30) SLOT_009CA19A(0x34) SLOT_009CA19A(0x38) SLOT_009CA19A(0x3c) SLOT_009CA19A(0x40) SLOT_009CA19A(0x44) SLOT_009CA19A(0x48)
-	SLOT_009CA19A(0x4c) SLOT_009CA19A(0x50) SLOT_009CA19A(0x54) SLOT_009CA19A(0x58) SLOT_009CA19A(0x5c) SLOT_009CA19A(0x60) SLOT_009CA19A(0x64) SLOT_009CA19A(0x68)
-	SLOT_009CA19A(0x6c) SLOT_009CA19A(0x70) SLOT_009CA19A(0x74) SLOT_009CA19A(0x78) SLOT_009CA19A(0x7c) SLOT_009CA19A(0x80) SLOT_009CA19A(0x84) SLOT_009CA19A(0x88)
-	virtual int32_t GetHeight() = 0;   // slot 35
-	SLOT_009CA19A(0x90) SLOT_009CA19A(0x94) SLOT_009CA19A(0x98) SLOT_009CA19A(0x9c) SLOT_009CA19A(0xa0) SLOT_009CA19A(0xa4)
-	virtual uint32_t FitText(const char *text, uint32_t length, int32_t width, uint32_t *fittedWidth) = 0;   // slot 42
-	SLOT_009CA19A(0xac) SLOT_009CA19A(0xb0) SLOT_009CA19A(0xb4) SLOT_009CA19A(0xb8) SLOT_009CA19A(0xbc) SLOT_009CA19A(0xc0) SLOT_009CA19A(0xc4) SLOT_009CA19A(0xc8)
-	virtual void DrawText(cIGZBuffer *buffer, int32_t x, int32_t y, const char *text, uint32_t length,
-		uint32_t color, uint32_t flags, uint32_t a, uint32_t b) = 0;   // slot 51
-#undef SLOT
 };
 
 extern "C" int __cdecl sscanf(const char *, const char *, ...);
@@ -326,10 +307,10 @@ bool cGZWinListBox::GZPaint()
 	{
 		for (; row < unk100 && it != items.end(); ++row)
 			++it;
-		cRZRect rowArea;   // (its own variable: the edges stay in registers over GetHeight and the constructor)
+		cRZRect rowArea;   // (its own variable: the edges stay in registers over GetLineHeight and the constructor)
 		rowArea.left = area.left + b12E;
 		rowArea.right = area.right - b12E;
-		rowArea.top = area.top + (count - font->GetHeight()) / 2 + b12F;
+		rowArea.top = area.top + (count - font->GetLineHeight()) / 2 + b12F;
 		rowArea.bottom = rowArea.top + count;
 		cRZString line;
 		uint32_t color = 0;
@@ -389,12 +370,12 @@ bool cGZWinListBox::GZPaint()
 			if (line.size() != 0)
 			{
 				cRZRect textArea = rowArea;
-				uint32_t fitted = font->FitText(line.c_str(), line.size(), width, 0);
+				uint32_t fitted = font->CalculateCharsToFitInWidth(line.c_str(), line.size(), width, 0);
 				// (two calls: the binary pushes the colour or 0 on two branches, ?: gives neg/sbb/and)
 				if (hasColor)
-					font->DrawText(member68, textArea.left, rowArea.top, line.c_str(), fitted, color, 0x8000000, 0, 0);
+					font->DrawTextLine(member68, textArea.left, rowArea.top, line.c_str(), fitted, color, 0x8000000, 0, 0);
 				else
-					font->DrawText(member68, textArea.left, rowArea.top, line.c_str(), fitted, 0, 0x8000000, 0, 0);
+					font->DrawTextLine(member68, textArea.left, rowArea.top, line.c_str(), fitted, 0, 0x8000000, 0, 0);
 			}
 			rowArea.top += count;
 			rowArea.bottom += count;

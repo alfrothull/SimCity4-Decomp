@@ -16,6 +16,7 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZBuffer.h"
 #include "cIGZCursor.h"
+#include "cIGZFont.h"
 
 class cIGZString_009B1541 : public cIGZUnknown
 {
@@ -710,37 +711,6 @@ protected:
 // Overrides of cGZWin_009B1541 virtuals are compiled with `this` at +4; the interface
 // side (methods compiled with `this` at +0) is numbered by vtable slot.
 
-class cIGZFont_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual uint32_t GetFontColor() = 0;             // slot 12
-	virtual uint32_t GetFontBackgroundColor() = 0;   // slot 13
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;
-	virtual void Unused20() = 0; virtual void Unused21() = 0; virtual void Unused22() = 0;
-	virtual void Unused23() = 0; virtual void Unused24() = 0; virtual void Unused25() = 0;
-	virtual void Unused26() = 0; virtual void Unused27() = 0; virtual void Unused28() = 0;
-	virtual void Unused29() = 0; virtual void Unused30() = 0; virtual void Unused31() = 0;
-	virtual void Unused32() = 0; virtual void Unused33() = 0; virtual void Unused34() = 0;
-	virtual void Unused35() = 0; virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-	virtual void Unused38() = 0; virtual void Unused39() = 0; virtual void Unused40() = 0;
-	virtual void Unused41() = 0; virtual void Unused42() = 0;
-	virtual int32_t CalculateNumberOfLines(const char *buffer, uint32_t length, uint32_t width) = 0;   // slot 43
-	virtual int32_t CalculateWidthOfLines(const char *buffer, uint32_t length, int32_t height) = 0;   // slot 44
-	virtual void Unused45() = 0; virtual void Unused46() = 0;
-	virtual void TextArea(const char *buffer, uint32_t length, cRZRect &area) = 0;   // slot 47
-	virtual int32_t GetStringWidth(const char *buffer, uint32_t length) = 0;   // slot 48
-	virtual void Unused49() = 0; virtual void Unused50() = 0;
-	virtual void DrawString(cIGZWinDraw_009B1541 *draw, int32_t x, int32_t y, const char *buffer, uint32_t length,
-		uint32_t color, uint32_t background, const cRZRect *clip, uint32_t flags) = 0;   // slot 51
-	virtual void DrawTextParagraph(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, const char *buffer, uint32_t length,
-		uint32_t alignment, uint32_t color, uint32_t background, const cRZRect *clip, uint32_t flags) = 0;   // slot 52
-};
-
 class cIGZBtnImage_009B1541;
 
 // (the draw service at 0x00913C72: slot 5 looks up a font, slot 7 a buffer, slot 29 a sound)
@@ -748,7 +718,7 @@ class cIGZBtnService_009B1541 : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont_009B1541 *GetFont(uint32_t id) = 0;   // slot 5
+	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
 	virtual void Unused06() = 0;
 	virtual cIGZBtnImage_009B1541 *GetImage(uint32_t id) = 0;   // slot 7
 	virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;
@@ -881,7 +851,7 @@ public:
 	virtual bool GetImageArea(cRZRect *area) = 0;                       // 16
 	virtual bool SetBuffer(cIGZBuffer *image) = 0;                      // 17
 	virtual bool GetBuffer(cIGZBuffer **image) = 0;                     // 18
-	virtual bool SetFont(cIGZFont_009B1541 *font) = 0;                           // 19
+	virtual bool SetFont(cIGZFont *font) = 0;                           // 19
 	virtual bool SetFontStyle(uint32_t style) = 0;                      // 20
 	virtual bool GetFontStyle(uint32_t *style) = 0;                     // 21
 	virtual bool SetFontColorPacked(int32_t index, uint32_t color) = 0;    // 22
@@ -957,7 +927,7 @@ public:
 	virtual bool GetImageArea(cRZRect *area);
 	virtual bool SetBuffer(cIGZBuffer *image);
 	virtual bool GetBuffer(cIGZBuffer **image);
-	virtual bool SetFont(cIGZFont_009B1541 *font);
+	virtual bool SetFont(cIGZFont *font);
 	virtual bool SetFontStyle(uint32_t style);
 	virtual bool GetFontStyle(uint32_t *style);
 	virtual bool SetFontColorPacked(int32_t index, uint32_t color);
@@ -1021,7 +991,7 @@ protected:
 	int32_t captionStyle;                  // +0xFC
 	uint16_t captionAlign;                 // +0x100
 	uint8_t gutterL, gutterT, gutterR, gutterB;   // +0x102
-	cRZAutoRefCountA_009B1541<cIGZFont_009B1541> font;       // +0x108
+	cRZAutoRefCountA_009B1541<cIGZFont> font;       // +0x108
 	uint32_t fontStyle;                    // +0x10C
 	uint32_t fontColors[6];                // +0x110 (0x8000000: unset)
 	uint32_t soundIDs[3];                  // +0x128
@@ -1078,12 +1048,12 @@ void cGZWinBtn_009B1541::btn_paint_label()
 				rect.bottom = textH + rect.top;
 				if (rect.top < rect24.top)
 					rect.top = rect24.top;
-				font->DrawTextParagraph((cIGZWinDraw_009B1541 *)member68, &rect, CaptionString().data(), text.size(), captionAlign, foreground,
+				font->DrawTextParagraph((cIGZWinDraw_009B1541 *)member68, rect, CaptionString().data(), text.size(), captionAlign, foreground,
 					background, &rect24, 0);
 			}
 			else
 			{
-				font->DrawString((cIGZWinDraw_009B1541 *)member68, textX + rect24.left + shift, textY + rect24.top + shift, CaptionString().data(),
+				font->DrawTextLine((cIGZWinDraw_009B1541 *)member68, textX + rect24.left + shift, textY + rect24.top + shift, CaptionString().data(),
 					text.size(), foreground, background, &rect24, 0);
 			}
 		}

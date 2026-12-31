@@ -17,6 +17,7 @@
 #include "cIGZCursor.h"
 #include "cIGZDrawContext.h"
 #include "cIGZDrawSystem.h"
+#include "cIGZFont.h"
 #include "cIGZGraphicSystem.h"
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
@@ -633,28 +634,6 @@ cIGZPieFontSvc_009B83CD *RZGetPieFontSvc_009B83CD();   // 0x00913D22
 
 #pragma code_seg()
 
-class cIGZPieFont_009B83CD : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0; virtual void U18() = 0;
-	virtual void U19() = 0; virtual void U20() = 0; virtual void U21() = 0; virtual void U22() = 0;
-	virtual void U23() = 0; virtual void U24() = 0; virtual void U25() = 0; virtual void U26() = 0;
-	virtual void U27() = 0; virtual void U28() = 0; virtual void U29() = 0; virtual void U30() = 0;
-	virtual void U31() = 0; virtual void U32() = 0; virtual void U33() = 0; virtual void U34() = 0;
-	virtual void U35_009B83CD() = 0; virtual void U36_009B83CD() = 0;
-	virtual int32_t GetHeight(int32_t a, int32_t b) = 0;   // 37
-	virtual void U38_009B83CD() = 0; virtual void U39_009B83CD() = 0; virtual void U40_009B83CD() = 0; virtual void U41_009B83CD() = 0;
-	virtual void U42_009B83CD() = 0; virtual void U43_009B83CD() = 0; virtual void U44_009B83CD() = 0; virtual void U45_009B83CD() = 0;
-	virtual void U46_009B83CD() = 0; virtual void U47_009B83CD() = 0;
-	virtual int32_t GetWidth(const char *text, int32_t length) = 0;   // 48
-	virtual void U49_009B83CD() = 0; virtual void U50_009B83CD() = 0; virtual void U51_009B83CD() = 0;
-	virtual void DrawText(cIGZPieCanvas_009B83CD *c, cRZRect *r, const char *text, int32_t length, int32_t a,
-		int32_t color, int32_t backColor, int32_t d, int32_t e) = 0;   // 52
-};
-
 #pragma code_seg(".text$009B83CD")
 void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 {
@@ -666,11 +645,11 @@ void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 			cGZWinPie_009B83CD::V156(c, 2);
 		if ((flags & 1) && flags7D[0] && rows.size() != 0)
 		{
-			cIGZPieFont_009B83CD *font = static_cast<cIGZPieFont_009B83CD *>(obj12C[0]);
+			cIGZFont *font = static_cast<cIGZFont *>(obj12C[0]);
 			if (font)
 			{
 				color = i134[0];
-				height = font->GetHeight(0, 0);
+				height = font->CharHeight(0, 0);
 				margin = V169_009B83CD(0);
 				i = 0;
 				uint32_t labelCount = labels.size();
@@ -682,7 +661,7 @@ void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 					if (label.size() != 0)
 					{
 						cRZRect r;
-						width = font->GetWidth(label.c_str(), label.size());
+						width = font->GetStringWidth(label.c_str(), label.size());
 						r.top = rect08.bottom + margin;
 						r.bottom = r.top + height;
 						r.left = C30_009B83CD(i) - width / 2 - 1;
@@ -700,9 +679,9 @@ void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 							r.right += d;
 						}
 						if (color == 0x80000000)
-							font->DrawText(c, &r, label.c_str(), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
+							font->DrawTextParagraph(c, r, label.c_str(), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
 						else
-							font->DrawText(c, &r, label.c_str(), label.size(), 1, color, 0x8000000, 0, 0);
+							font->DrawTextParagraph(c, r, label.c_str(), label.size(), 1, color, 0x8000000, 0, 0);
 					}
 				}
 			}
@@ -714,11 +693,11 @@ void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 			cGZWinPie_009B83CD::V156(c, 1);
 		if ((flags & 2) && flags7D[1] && rows.size() != 0)
 		{
-			cIGZPieFont_009B83CD *font = static_cast<cIGZPieFont_009B83CD *>(obj12C[1]);
+			cIGZFont *font = static_cast<cIGZFont *>(obj12C[1]);
 			if (font)
 			{
 				color = i134[1];
-				height = font->GetHeight(0, 0);
+				height = font->CharHeight(0, 0);
 				margin = V169_009B83CD(1);
 				i = 0;
 				uint32_t labelCount = labels.size();
@@ -730,7 +709,7 @@ void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 					if (label.size() != 0)
 					{
 						cRZRect r;
-						width = font->GetWidth(label.c_str(), label.size());
+						width = font->GetStringWidth(label.c_str(), label.size());
 						r.right = rect08.left - margin;
 						r.left = r.right - width;
 						r.top = C30_009B83CD(i) - height / 2;
@@ -748,9 +727,9 @@ void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
 							r.bottom += d;
 						}
 						if (color == 0x80000000)
-							font->DrawText(c, &r, label.c_str(), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
+							font->DrawTextParagraph(c, r, label.c_str(), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
 						else
-							font->DrawText(c, &r, label.c_str(), label.size(), 1, color, 0x8000000, 0, 0);
+							font->DrawTextParagraph(c, r, label.c_str(), label.size(), 1, color, 0x8000000, 0, 0);
 					}
 				}
 			}
