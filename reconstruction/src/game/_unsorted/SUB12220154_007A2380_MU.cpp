@@ -1,6 +1,8 @@
 #include <vector>
 #include <numeric>
 #include <algorithm>
+#include "cISC4City.h"
+#include "cISC4Lot.h"
 
 // The game's STLport takes the fill value of resize by reference (0x461120
 // receives a pointer); the shared header takes it by value.
@@ -36,32 +38,6 @@ struct cISC4MapView_007A2380
 	virtual void vfn_0x84_007A2380();
 	virtual char *GetPixels();                        // +0x88
 	virtual int GetPitch();                           // +0x8c
-};
-struct cISC4City_007A2380
-{
-	virtual void vfn_0x00_007A2380(); virtual void vfn_0x04_007A2380(); virtual void vfn_0x08_007A2380(); virtual void vfn_0x0c_007A2380(); virtual void vfn_0x10_007A2380();
-	virtual void vfn_0x14_007A2380(); virtual void vfn_0x18_007A2380(); virtual void vfn_0x1c_007A2380(); virtual void vfn_0x20_007A2380(); virtual void vfn_0x24_007A2380();
-	virtual void vfn_0x28_007A2380(); virtual void vfn_0x2c_007A2380(); virtual void vfn_0x30_007A2380(); virtual void vfn_0x34_007A2380(); virtual void vfn_0x38_007A2380();
-	virtual void vfn_0x3c_007A2380(); virtual void vfn_0x40_007A2380(); virtual void vfn_0x44_007A2380(); virtual void vfn_0x48_007A2380(); virtual void vfn_0x4c_007A2380();
-	virtual void vfn_0x50_007A2380(); virtual void vfn_0x54_007A2380(); virtual void vfn_0x58_007A2380(); virtual void vfn_0x5c_007A2380(); virtual void vfn_0x60_007A2380();
-	virtual void vfn_0x64_007A2380(); virtual void vfn_0x68_007A2380(); virtual void vfn_0x6c_007A2380(); virtual void vfn_0x70_007A2380(); virtual void vfn_0x74_007A2380();
-	virtual void vfn_0x78_007A2380(); virtual void vfn_0x7c(); virtual void vfn_0x80_007A2380(); virtual void vfn_0x84_007A2380(); virtual void vfn_0x88_007A2380();
-	virtual void vfn_0x8c_007A2380(); virtual void vfn_0x90_007A2380(); virtual void vfn_0x94_007A2380(); virtual void vfn_0x98_007A2380(); virtual void vfn_0x9c_007A2380();
-	virtual void vfn_0xa0_007A2380(); virtual void vfn_0xa4_007A2380(); virtual void vfn_0xa8_007A2380(); virtual void vfn_0xac_007A2380(); virtual void vfn_0xb0_007A2380();
-	virtual void vfn_0xb4_007A2380(); virtual void vfn_0xb8_007A2380(); virtual void vfn_0xbc_007A2380(); virtual void vfn_0xc0_007A2380(); virtual void vfn_0xc4_007A2380();
-	virtual void vfn_0xc8_007A2380(); virtual void vfn_0xcc_007A2380(); virtual void vfn_0xd0_007A2380(); virtual void vfn_0xd4_007A2380(); virtual void vfn_0xd8_007A2380();
-	virtual void vfn_0xdc_007A2380(); virtual void vfn_0xe0_007A2380(); virtual void vfn_0xe4_007A2380(); virtual void vfn_0xe8_007A2380(); virtual void vfn_0xec_007A2380();
-	virtual void vfn_0xf0_007A2380(); virtual void vfn_0xf4_007A2380(); virtual void vfn_0xf8_007A2380(); virtual void vfn_0xfc_007A2380(); virtual void vfn_0x100_007A2380();
-	virtual void vfn_0x104_007A2380(); virtual void vfn_0x108_007A2380(); virtual void vfn_0x10c_007A2380(); virtual void vfn_0x110_007A2380(); virtual void vfn_0x114_007A2380();
-	virtual void vfn_0x118_007A2380(); virtual void vfn_0x11c_007A2380(); virtual void vfn_0x120_007A2380(); virtual void vfn_0x124_007A2380(); virtual void vfn_0x128_007A2380();
-	virtual void vfn_0x12c_007A2380(); virtual void vfn_0x130_007A2380(); virtual void vfn_0x134_007A2380(); virtual void vfn_0x138_007A2380(); virtual void vfn_0x13c_007A2380();
-	virtual void vfn_0x140_007A2380(); virtual void vfn_0x144_007A2380(); virtual void vfn_0x148_007A2380(); virtual void vfn_0x14c_007A2380(); virtual void vfn_0x150_007A2380();
-	virtual void vfn_0x154_007A2380(); virtual void vfn_0x158_007A2380(); virtual void vfn_0x15c_007A2380(); virtual void vfn_0x160_007A2380(); virtual void vfn_0x164_007A2380();
-	virtual void vfn_0x168_007A2380();
-	virtual float CellWidthX();                         // +0x16c
-	virtual float CellWidthZ();                         // +0x170
-	virtual int CellCountX();                      // +0x174
-	virtual int CellCountZ();                      // +0x178
 };
 typedef std::pair<int, int> tCell_007A2380;   // x, z
 struct cMarkedCells_007A2380
@@ -124,7 +100,7 @@ inline __declspec(noinline) void ResampleGrid_007A2380(cUint8Grid_007A2380 *targ
 		positionX += stepX;
 	}
 }
-extern cISC4City_007A2380 *gCity_007A2380;                        // 0xB43CEC
+extern cISC4City *gCity_007A2380;                        // 0xB43CEC
 
 struct cSC4WinMapView_007A2380
 {
@@ -147,20 +123,8 @@ struct cSC4WinMapView_007A2380
 	void DisplayGrid(std::vector<std::vector<short> > *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ);
 };
 
-struct cISC4Lot_007A2380
-{
-	virtual void vfn_0x00_007A2380(); virtual void vfn_0x04_007A2380(); virtual void vfn_0x08_007A2380(); virtual void vfn_0x0c_007A2380(); virtual void vfn_0x10_007A2380();
-	virtual void vfn_0x14_007A2380(); virtual void vfn_0x18_007A2380(); virtual void vfn_0x1c_007A2380(); virtual void vfn_0x20_007A2380(); virtual void vfn_0x24_007A2380();
-	virtual void vfn_0x28_007A2380(); virtual void vfn_0x2c_007A2380(); virtual void vfn_0x30_007A2380(); virtual void vfn_0x34_007A2380();
-	virtual void GetBoundingRect(tRect_007A2380 *out);             // +0x38
-	virtual void vfn_0x3c_007A2380(); virtual void vfn_0x40_007A2380(); virtual void vfn_0x44_007A2380(); virtual void vfn_0x48_007A2380(); virtual void vfn_0x4c_007A2380();
-	virtual void vfn_0x50_007A2380(); virtual void vfn_0x54_007A2380(); virtual void vfn_0x58_007A2380(); virtual void vfn_0x5c_007A2380(); virtual void vfn_0x60_007A2380();
-	virtual void vfn_0x64_007A2380(); virtual void vfn_0x68_007A2380(); virtual void vfn_0x6c_007A2380(); virtual void vfn_0x70_007A2380(); virtual void vfn_0x74_007A2380();
-	virtual void vfn_0x78_007A2380();
-	virtual int vfn_0x7c();
-};
 struct cOccupantIterator_007A2380;
-struct tOccupantNode_007A2380 { tOccupantNode_007A2380 *next, *previous; cISC4Lot_007A2380 *occupant; };
+struct tOccupantNode_007A2380 { tOccupantNode_007A2380 *next, *previous; cISC4Lot *occupant; };
 struct tIteratorNode_007A2380 { tIteratorNode_007A2380 *next, *previous; cOccupantIterator_007A2380 *iterator; };
 struct cOccupantList_007A2380 { tOccupantNode_007A2380 *head; tIteratorNode_007A2380 *iterators; };
 struct cOccupantIterator_007A2380
@@ -186,7 +150,7 @@ void FillPixels_007A2380(char *target, unsigned long color, int count);   // 0x9
 // the bodies of 0x79FEF0 and 0x79ED90 follow the callees' code but are not byte-verified here.
 inline __declspec(noinline) void QuantizeGrid_007A2380(cUint8Grid_007A2380 *target, cUint8Grid_007A2380 *source, int base, int kindMask)   // 0x79FEF0
 {
-	cISC4City_007A2380 *terrain = gCity_007A2380;
+	cISC4City *terrain = gCity_007A2380;
 	terrain->CellCountX();
 	terrain->CellCountZ();
 	cOccupantIterator_007A2380 *iterator = gLotManager_007A2380->CreateIterator();
@@ -194,11 +158,11 @@ inline __declspec(noinline) void QuantizeGrid_007A2380(cUint8Grid_007A2380 *targ
 	{
 		tOccupantNode_007A2380 *node = iterator->current;
 		iterator->current = node->next;
-		cISC4Lot_007A2380 *occupant = node->occupant;
-		if (((1 << occupant->vfn_0x7c()) & kindMask) == 0)
+		cISC4Lot *occupant = node->occupant;
+		if (((1 << occupant->GetZoneType()) & kindMask) == 0)
 			continue;
 		tRect_007A2380 cells;
-		occupant->GetBoundingRect(&cells);
+		occupant->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 		int area = (cells.bottom - cells.top + 1) * (cells.right - cells.left + 1);
 		int sum = 0;
 		for (int x = cells.left; x <= cells.right; ++x)
@@ -335,7 +299,7 @@ void cSC4WinMapView_007A2380::DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapVie
 	int columnCount = (*shown)[0].size();
 	if (resample)
 	{
-		cISC4City_007A2380 *terrain = gCity_007A2380;
+		cISC4City *terrain = gCity_007A2380;
 		int countX = terrain->CellCountX();
 		int countZ = terrain->CellCountZ();
 		if (rowCount < countX || columnCount < countZ)
@@ -351,7 +315,7 @@ void cSC4WinMapView_007A2380::DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapVie
 	cUint8Grid_007A2380 quantized;
 	if (quantize)
 	{
-		cISC4City_007A2380 *terrain = gCity_007A2380;
+		cISC4City *terrain = gCity_007A2380;
 		terrain->CellCountX();
 		int countZ = terrain->CellCountZ();
 		quantized.resize(rowCount, tGridRow_007A2380());

@@ -1,11 +1,12 @@
 //@@block 007F6D10
+#include "cS3DVector3.h"
+
 typedef unsigned int uint;
 typedef unsigned int undefined4;
 void  FUN_007f6d10_007F6D10(undefined4 *arg1, uint arg2);
 
 #pragma code_seg(".text$007F6D10")
-struct V3_7F6D10_007F6D10 { float x, y, z; };
-void FUN_007f6d10_007F6D10(V3_7F6D10_007F6D10 *v, int edge)
+void FUN_007f6d10_007F6D10(cS3DVector3 *v, int edge)
 {
     v->y = 0.0f;
     switch (edge % 4)

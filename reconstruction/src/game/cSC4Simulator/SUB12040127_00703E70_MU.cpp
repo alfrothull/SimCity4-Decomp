@@ -1,13 +1,13 @@
+#include "cRZTimer.h"
 //@@block 00703E70
-struct cRZTimer8_00703E70 { int d; unsigned int GetElapsedTime(); void Restart(); };
 struct Calib8_00703E70 { float v; void Tick(); };
 struct SimFull8_00703E70 { void SimulateTimePassage(); void SimulateAgents(); void SimulateIdleTime(); };
 extern float DAT_00b0a840_00703E70;
 extern float DAT_00b0a83c_00703E70;
 struct SimT8_00703E70 {
     char pad_u1[0x24]; char m24; char m25; char pad_0x26[2]; int m28; int m2c; char pad_0x30[0x28];
-    cRZTimer8_00703E70 tmr; char pad_0x5c[0x14]; unsigned int m70; char pad_0x74[8]; int m7c; Calib8_00703E70 cal;
-    char pad_0x84[0x10c]; cRZTimer8_00703E70 tmr2;
+    cRZTimer tmr;  unsigned int m70; char pad_0x74[8]; int m7c; Calib8_00703E70 cal;
+    char pad_0x84[0x10c]; cRZTimer tmr2;
     char OnTick(int dt);
 };
 #pragma code_seg(".text$00703E70")

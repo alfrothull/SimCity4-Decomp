@@ -11,6 +11,8 @@
 #include <string>
 #include <list>
 #include "cRZString.h"
+#include "cRZRandom.h"
+#include "cIGZPersistDBRecord.h"
 
 struct cGZPersistResourceKey
 {
@@ -19,16 +21,9 @@ struct cGZPersistResourceKey
 	uint32_t instance;
 };
 
-class cIGZPersistDBRecord_0097A926;
 class cIGZPersistResourceKeyFilter_0097A926;
 class cIGZPersistResourceKeyList_0097A926;
 class cIGZPersistRESIDtoExtensionMap_0097A926;
-
-class cIGZPersistDBRecord_0097A926 : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey_0097A926() = 0;
-};
 
 struct tRecNode_0097A926;
 
@@ -80,12 +75,12 @@ public:
 	virtual uint32_t GetResourceKeyList_0097A926(cIGZPersistResourceKeyList_0097A926 &list) = 0;
 	virtual bool TestForRecord_0097A926(cGZPersistResourceKey const &key) = 0;
 	virtual int32_t GetRecordSize_0097A926(cGZPersistResourceKey const &key) = 0;
-	virtual bool OpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **out, uint32_t flags) = 0;
-	virtual bool CreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **out) = 0;
-	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord_0097A926 *record) = 0;
-	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord_0097A926 **record) = 0;
-	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord_0097A926 *record) = 0;
-	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord_0097A926 **record) = 0;
+	virtual bool OpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out, uint32_t flags) = 0;
+	virtual bool CreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out) = 0;
+	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord *record) = 0;
+	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord **record) = 0;
+	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord *record) = 0;
+	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord **record) = 0;
 	virtual bool DeleteRecord_0097A926(cGZPersistResourceKey const &key) = 0;
 	virtual uint32_t ReadRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
@@ -130,12 +125,12 @@ public:
 
 	virtual bool TestForRecord_0097A926(cGZPersistResourceKey const &key);
 	virtual int32_t GetRecordSize_0097A926(cGZPersistResourceKey const &key);
-	virtual bool OpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **out, uint32_t flags);
-	virtual bool CreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **out);
-	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord_0097A926 *record);
-	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord_0097A926 **recordPtr);
-	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord_0097A926 *record);
-	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord_0097A926 **recordPtr);
+	virtual bool OpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out, uint32_t flags);
+	virtual bool CreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out);
+	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord *record);
+	virtual bool CloseRecord_0097A926(cIGZPersistDBRecord **recordPtr);
+	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord *record);
+	virtual bool AbortRecord_0097A926(cIGZPersistDBRecord **recordPtr);
 	virtual bool DeleteRecord_0097A926(cGZPersistResourceKey const &key);
 	virtual uint32_t ReadRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t &length);
 	virtual bool WriteRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t length);
@@ -144,10 +139,10 @@ public:
 
 	virtual bool DoTestForRecord_0097A926(cGZPersistResourceKey const &key) = 0;
 	virtual int32_t DoGetRecordSize_0097A926(cGZPersistResourceKey const &key) = 0;
-	virtual bool DoOpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **outPtr, uint32_t flags) = 0;
-	virtual bool DoCreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **outPtr) = 0;
-	virtual bool DoCloseRecord_0097A926(cIGZPersistDBRecord_0097A926 *record) = 0;
-	virtual bool DoAbortRecord_0097A926(cIGZPersistDBRecord_0097A926 *record) = 0;
+	virtual bool DoOpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t flags) = 0;
+	virtual bool DoCreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr) = 0;
+	virtual bool DoCloseRecord_0097A926(cIGZPersistDBRecord *record) = 0;
+	virtual bool DoAbortRecord_0097A926(cIGZPersistDBRecord *record) = 0;
 	virtual bool DoDeleteRecord_0097A926(cGZPersistResourceKey const &key) = 0;
 	virtual uint32_t DoReadRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool DoWriteRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
@@ -233,14 +228,6 @@ public:
 	char d[0x34];
 };
 
-class cRZRandom_0097A926
-{
-public:
-	cRZRandom_0097A926(int seed);
-	int RandomSint32RangeUniform(int lo, int hi);   // 0x009136CA
-	char d[0xC];
-};
-
 class cGZDBSegmentDirectoryFiles_0097A926 : public cIDirFiles_0097A926, public cGZPersistDBSegment_0097A926
 {
 public:
@@ -248,10 +235,10 @@ public:
 	virtual uint32_t GetRecordCount_0097A926(cIGZPersistResourceKeyFilter_0097A926 *filter);
 	virtual uint32_t GetResourceKeyList_0097A926(cIGZPersistResourceKeyList_0097A926 *list, cIGZPersistResourceKeyFilter_0097A926 *filter);
 	virtual bool DoTestForRecord_0097A926(cGZPersistResourceKey const &key);
-	virtual bool DoOpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **outPtr, uint32_t flags);
-	virtual bool DoCreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **outPtr);
-	virtual bool DoCloseRecord_0097A926(cIGZPersistDBRecord_0097A926 *record);
-	virtual bool DoAbortRecord_0097A926(cIGZPersistDBRecord_0097A926 *record);
+	virtual bool DoOpenRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t flags);
+	virtual bool DoCreateNewRecord_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
+	virtual bool DoCloseRecord_0097A926(cIGZPersistDBRecord *record);
+	virtual bool DoAbortRecord_0097A926(cIGZPersistDBRecord *record);
 	virtual bool DoDeleteRecord_0097A926(cGZPersistResourceKey const &key);
 	virtual int32_t DoGetRecordSize_0097A926(cGZPersistResourceKey const &key);
 
@@ -294,8 +281,8 @@ public:
 	virtual bool GenerateNewKey_0097A926(uint32_t typeId, cGZPersistResourceKey &outKey);
 	virtual uint32_t EnumerateRecordFiles_0097A926(cIGZString **outFileNames, uint32_t maxCount);
 	virtual bool DoFileChangeCheck();                 // 0x0097A926
-	virtual bool DoOpenRecordForWrite_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **outPtr);
-	virtual bool OpenRecordInternal_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097A926 **outPtr, uint32_t mode);
+	virtual bool DoOpenRecordForWrite_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
+	virtual bool OpenRecordInternal_0097A926(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t mode);
 	virtual bool BuildKeyList_0097A926();                 // 0x0097B813
 	virtual bool AddFile_0097A926(cIGZString *name, bool added);   // 0x0097B9DF
 	virtual bool getFileNameFromKey_0097A926(cGZPersistResourceKey const *key, cIGZString *name, cIGZString *ext);
@@ -319,7 +306,7 @@ private:
 	bool changeDetect;      // +0x60 (abs +0x64)
 	uint32_t interval;      // +0x64 (abs +0x68)
 	cRZSyncObj_0097A926 sync;        // +0x68 (abs +0x6C)
-	cRZRandom_0097A926 random;      // +0x94 (abs +0x98)
+	cRZRandom random;      // +0x94 (abs +0x98)
 };
 
 // index of the name in the list of known files, or count when it is not there

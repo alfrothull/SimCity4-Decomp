@@ -3,6 +3,7 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cFPUGuard.h"
 
 struct lua_State;
 extern "C" {
@@ -10,25 +11,7 @@ void *lua_touserdata(lua_State *L, int idx);
 void *lua_newuserdata(lua_State *L, size_t sz);
 }
 
-int FPUGetPrecision();       // 0x00892A0A
-void FPUSetPrecision(int p); // 0x008929E0
-
 // scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard
-{
-	cFPUGuard() : prev(FPUGetPrecision()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision(1);
-	}
-	~cFPUGuard()
-	{
-		if (changed)
-			FPUSetPrecision(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 // ---- SC4's Lua 4 style "tag" compatibility functions (names from the
 // registered Lua names). Each C function runs under the FPU precision guard.

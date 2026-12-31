@@ -4,13 +4,12 @@
 #define _STLP_NEEDS_EXTRA_TEMPLATE_CONSTRUCTORS 1
 #include <vector>
 #include "gzcom.h"
+#include "cRZRandom.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
+#include "cISC4View3DWin.h"
 
-class cRZRandom_005E0B20
-{
-public:
-	uint32_t RandomUint32Uniform(uint32_t upper);
-};
-extern cRZRandom_005E0B20 gLotTextureRandom_005E0B20;   // 0xB23078
+extern cRZRandom gLotTextureRandom_005E0B20;   // 0xB23078
 
 int GetFrameCountInLotBaseTexture_005E0B20(uint32_t iid);   // 0x5E08F0
 
@@ -23,24 +22,7 @@ struct LotBaseTextureSpecification_005E0B20 {
 	unsigned char be, bf;
 };
 
-class cISC4Occupant_005E0B20;
-class cISC4OccupantFilter_005E0B20 {
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsOccupantIncluded(cISC4Occupant_005E0B20 *occupant);
-};
-class cISC4View3DWin_005E0B20 {
-public:
-	virtual void vfn_0x00_005E0B20(); virtual void vfn_0x04_005E0B20(); virtual void vfn_0x08_005E0B20(); virtual void vfn_0x0c_005E0B20();
-	virtual void vfn_0x10_005E0B20(); virtual void vfn_0x14_005E0B20(); virtual void vfn_0x18_005E0B20(); virtual void vfn_0x1c_005E0B20();
-	virtual void vfn_0x20_005E0B20(); virtual void vfn_0x24_005E0B20(); virtual void vfn_0x28_005E0B20(); virtual void vfn_0x2c_005E0B20();
-	virtual void vfn_0x30_005E0B20(); virtual void vfn_0x34_005E0B20(); virtual void vfn_0x38_005E0B20(); virtual void vfn_0x3c_005E0B20();
-	virtual void vfn_0x40_005E0B20(); virtual void vfn_0x44_005E0B20();
-	virtual bool GetCurrentViewFilterInfo(cISC4OccupantFilter_005E0B20 **out);   // +0x48
-};
-extern cISC4View3DWin_005E0B20 *DAT_00b43dc4_005E0B20;   // slot name of GetCurrentViewFilterInfo inferred
+extern cISC4View3DWin *DAT_00b43dc4_005E0B20;   // slot name of GetCurrentViewFilterInfo inferred
 
 class cISC4LotBaseTextureOccupant_005E0B20 {
 public:
@@ -57,12 +39,8 @@ public:
 	virtual bool LoadModels_005E0B20(bool visible);     // +0x28
 	virtual void UnloadModels_005E0B20();              // +0x2c
 };
-class cISC4Occupant_005E0B20 {
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-};
 
-class cSC4LotBaseTextureOccupant_005E0B20 : public cISC4LotBaseTextureOccupant_005E0B20, public cISC4Occupant_005E0B20
+class cSC4LotBaseTextureOccupant_005E0B20 : public cISC4LotBaseTextureOccupant_005E0B20, public cISC4Occupant
 {
 public:
 	virtual void SetTextureSpecification(const LotBaseTextureSpecification_005E0B20 *specs, uint32_t count, bool b);
@@ -129,10 +107,10 @@ void cSC4LotBaseTextureOccupant_005E0B20::SetTextureSpecification(const LotBaseT
 			mSpecs.clear();
 			for (i = 0; i < count; i++)
 				mSpecs.push_back(newSpecs_005E0B20[i]);
-			cISC4OccupantFilter_005E0B20 *filter = 0;
-			DAT_00b43dc4_005E0B20->GetCurrentViewFilterInfo(&filter);
+			cISC4OccupantFilter *filter = 0;
+			DAT_00b43dc4_005E0B20->GetCurrentViewFilterInfo(reinterpret_cast<cSC4ViewFilterInformation &>(filter));
 			if (filter) {
-				LoadModels_005E0B20(filter->IsOccupantIncluded(static_cast<cISC4Occupant_005E0B20 *>(this)));
+				LoadModels_005E0B20(filter->IsOccupantIncluded(static_cast<cISC4Occupant *>(this)));
 				filter->Release();
 			}
 		}

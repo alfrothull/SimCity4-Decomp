@@ -1,34 +1,12 @@
 #pragma once
 // Declarations shared by the modules' COM directors (cRZCOMDllDirector
-// subclasses): the parts of cIGZCOM and cIGZFramework they use, and a way to
-// declare a factory-created class known only by its size and by where its
+// subclasses): a way to declare a factory-created class known only by its size and by where its
 // cIGZUnknown base sits.
 #include "cRZCOMDllDirector.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZSystemService.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-};
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(cIGZSystemService *service) = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual bool AddHook(cIGZFrameworkHooks *hooks) = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual bool Unknown11(cIGZSystemService *service) = 0;
-};
 
 cIGZFramework *RZGetFramework();  // 0x008793EC
 

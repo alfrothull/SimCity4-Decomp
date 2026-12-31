@@ -1,5 +1,6 @@
-struct V3_5AF950_005AF950 { float x, y, z; V3_5AF950_005AF950 &operator=(const V3_5AF950_005AF950 &s) { x = s.x; y = s.y; z = s.z; return *this; } };
-struct E_5AF950_005AF950 { int a; V3_5AF950_005AF950 b, c; };
+#include "cS3DVector3.h"
+
+struct E_5AF950_005AF950 { int a; cS3DVector3 b, c; };
 #pragma code_seg(".text$005AF950")
 E_5AF950_005AF950 *__cdecl CopyBack_5AF950_005AF950(E_5AF950_005AF950 *first, E_5AF950_005AF950 *last, E_5AF950_005AF950 *result)
 {

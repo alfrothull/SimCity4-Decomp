@@ -1,5 +1,6 @@
 //@@block 004859E0
 #include <string>
+#include "cS3DVector2.h"
 #define D1(a) virtual void a();
 #define D4_004859E0(a) D1(a##0) D1(a##1) D1(a##2) D1(a##3)
 extern char PTR_FUN_00a80810_004859E0[];
@@ -10,7 +11,6 @@ struct Str_004859E0_004859E0 {
     Str_004859E0_004859E0() { vt = PTR_FUN_00a80810_004859E0; rc = 0; }
     ~Str_004859E0_004859E0() { vt = PTR_FUN_00a80810_004859E0; }
 };
-struct V2_004859E0_004859E0 { float x, y; V2_004859E0_004859E0(float a, float b) : x(a), y(b) {} };
 extern char DAT_00a8e224_004859E0[];
 int __cdecl FUN_0090f574_004859E0(Str_004859E0_004859E0 *s, const char *fmt, ...);
 struct L_004859E0_004859E0 { D4_004859E0(a) virtual void V4(Str_004859E0_004859E0 *); };
@@ -34,7 +34,7 @@ bool W_004859E0_004859E0::DoEditMouseMove(int a, int b, int c)
 {
     if (flag && GZAmCapturing_004859E0())
     {
-        V2_004859E0_004859E0 pt_004859E0((float)a * sc, (float)b * sc);
+        cS3DVector2 pt_004859E0((float)a * sc, (float)b * sc);
         pt_004859E0.x -= p->f4;
         pt_004859E0.y -= p->fc;
         pt_004859E0.x -= o1bc;

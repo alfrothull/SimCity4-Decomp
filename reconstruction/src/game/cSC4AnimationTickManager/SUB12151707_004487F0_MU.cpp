@@ -1,5 +1,6 @@
 //@@block 004487F0
 #include <hash_set>
+#include "cRZTimer.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,15 +10,14 @@ typedef unsigned int uint;
 struct Unit_004487F0 { V1 V1 V1 virtual void s3(void*); };
 struct PtrHash_004487F0 { uint operator()(Unit_004487F0* p) const { return (uint)p; } };
 typedef std::hash_set<Unit_004487F0*, PtrHash_004487F0> Set;
-struct Timer_004487F0 { char _[0x18]; uint FUN_00890198(); void FUN_0088ff0a(); };
 struct Aud_004487F0 { V16 virtual void s16(uint); V4 virtual void s21(float); };
 struct LNode_004487F0 { LNode_004487F0* next; };
 template<class T> __forceinline const T& minr_004487F0(const T& a, const T& b) { return b < a ? b : a; }
 template<class T> __forceinline const T& maxr_004487F0(const T& a, const T& b) { return a < b ? b : a; }
 struct Am_004487F0 {
-  char _0[0x2d]; char busy; char _2e[2]; Aud_004487F0* aud; int _34; Timer_004487F0 t38;
+  char _0[0x2d]; char busy; char _2e[2]; Aud_004487F0* aud; int _34; cRZTimer t38;
   uint x50, x54, x58, x5c; float x60; uint x64[8]; uint x84, x88; char x8c, x8d; char _8e[2];
-  uint x90; int _94; Timer_004487F0 t98; LNode_004487F0* xb0; Set sb4; Set sets[4]; uint x118[4];
+  uint x90; int _94; cRZTimer t98; LNode_004487F0* xb0; Set sb4; Set sets[4]; uint x118[4];
   void FUN_00448730_004487F0();
   uint DoAnimationTick();
 };
@@ -39,7 +39,7 @@ uint Am_004487F0::DoAnimationTick()
             idx = (x5c = x5c + 1) & 7;
             busy = 1;
             try {
-    x58 = t38.FUN_00890198();
+    x58 = t38.GetElapsedTime();
     if (idx == 0) {
       float r = 1000000.0f / (float)(x58 - prev + 3);
       x60 = (r - x60) * 0.125f + x60;
@@ -47,9 +47,9 @@ uint Am_004487F0::DoAnimationTick()
     if (x8d) {
       if (x84 == 0)
         goto all;
-      if (t98.FUN_00890198() >= x90) {
+      if (t98.GetElapsedTime() >= x90) {
         x8c = 1;
-        t98.FUN_0088ff0a();
+        t98.Reset();
       }
     }
     if (x84 != 0 && !x8c)

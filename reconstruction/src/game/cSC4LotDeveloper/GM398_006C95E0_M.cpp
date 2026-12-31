@@ -1,3 +1,4 @@
+#include "cS3DVector3.h"
 #define V1(a) virtual void a();
 #define V4(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3)
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
@@ -11,8 +12,7 @@ struct B_006C95E0 { V1(b0) V1(b1) virtual void Release(); V4(bx) V1(by) V1(bz) v
 struct U_006C95E0 { virtual bool Qi(unsigned id, B_006C95E0 **out); V1(u1) virtual void Release(); };
 struct Nd_006C95E0 { Nd_006C95E0 *next, *prev; U_006C95E0 *val; };
 struct L_006C95E0 { Nd_006C95E0 *h; void Dtor_00413e60(); };
-struct V3_006C95E0 { float x, y, z; };
-struct Q_006C95E0 { V1(a0) virtual void AddRef(); V16(b) V16(c) V1(d0) V1(d1) V1(d2) virtual bool Find(L_006C95E0 *l, V3_006C95E0 *a, V3_006C95E0 *b, unsigned id, int n); };
+struct Q_006C95E0 { V1(a0) virtual void AddRef(); V16(b) V16(c) V1(d0) V1(d1) V1(d2) virtual bool Find(L_006C95E0 *l, cS3DVector3 *a, cS3DVector3 *b, unsigned id, int n); };
 extern Q_006C95E0 *g_B43D0C;
 struct S_006C95E0 {
 	char pad_0xad[0x28];
@@ -28,7 +28,7 @@ B_006C95E0 *S_006C95E0::GetFoundationByPosition(unsigned k, float x, float z)
 	Nd_006C95E0 *n = (Nd_006C95E0 *)g_B207E4->Alloc(0xc);
 	n->next = n; n->prev = n;
 	l.h = n;
-	V3_006C95E0 mn, mx;
+	cS3DVector3 mn, mx;
 	mx.x = x - 0.05f;
 	mx.y = -3.4028234663852886e+38f;
 	mn.y = 3.4028234663852886e+38f;

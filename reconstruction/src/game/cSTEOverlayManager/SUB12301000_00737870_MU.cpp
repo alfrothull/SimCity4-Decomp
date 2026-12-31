@@ -1,8 +1,7 @@
 // cSTEOverlayManager::DrawShadowsRough: draws the shadow overlays in "visible" with the mask texture only.
 #include <vector>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC43DRender.h"
+#include "cISC4LightingManager.h"
 
 // Vector, matrix and overlay record as in the integrated 0x00738A10
 extern float DAT_00b4b3c8_00737870;                           // start value of the vectors
@@ -101,40 +100,7 @@ public:
 	virtual bool IsEnabled(uint32_t state) = 0;            // +0xb8
 };
 
-class cISC4LightingManager_00737870
-{
-public:
-	virtual void vfn_0x00() = 0;
-	virtual void vfn_0x04() = 0;
-	virtual void vfn_0x08() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual void vfn_0x24() = 0;
-	virtual void vfn_0x28() = 0;
-	virtual void vfn_0x2c() = 0;
-	virtual void vfn_0x30() = 0;
-	virtual void vfn_0x34() = 0;
-	virtual void GetShadowParams(float &strength, float &referenceFactor, cS3DVector4_00737870 &color) = 0;   // +0x38
-};
-class cISC43DRender_00737870
-{
-public:
-	virtual void vfn_0x00() = 0;
-	virtual void vfn_0x04() = 0;
-	virtual void vfn_0x08() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual cISC4LightingManager_00737870 *GetLightingManager() = 0;   // +0x24
-};
-extern cISC43DRender_00737870 *DAT_00b43dd0_00737870;
+extern cISC43DRender *DAT_00b43dd0_00737870;
 
 struct tRenderState_00737870 { int field_0x00, field_0x04; };
 struct tTextureCombiner_00737870
@@ -213,7 +179,7 @@ void cSTEOverlayManager_00737870::DrawShadowsRough(const cS3DMatrix4_00737870 &v
 	cS3DVector4_00737870 color;
 	float &strength = color.w;
 	float referenceFactor;
-	DAT_00b43dd0_00737870->GetLightingManager()->GetShadowParams(strength, referenceFactor, color);
+	DAT_00b43dd0_00737870->GetLightingManager()->GetShadowParams(strength, referenceFactor, reinterpret_cast<cS3DVector3 &>(color));   // 0x007D6B70 writes three floats
 	context->SetTexColor(color);
 	if (referenceFactor > 0.0)
 	{

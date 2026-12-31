@@ -4,15 +4,11 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZUnknown.h"
-#include "models/RZCriticalSection.h"
+#include "cRZCriticalSection.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSystemService.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
-
-class cIGZMessageTarget2_008F9BED : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message) = 0;
-};
 
 // (names of the slots below follow the integrated methods; the others are unknown)
 class cIGZWWWSystem_008F9BED : public cIGZUnknown
@@ -49,21 +45,6 @@ public:
 	virtual void vfn_0x7c_008F9BED() = 0;
 };
 
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_008F9BED() = 0;
-	virtual void SetServiceID_008F9BED(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_008F9BED() = 0;
-	virtual bool IsServiceRunning_008F9BED() = 0;
-	virtual void SetServiceRunning_008F9BED(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_008F9BED(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_008F9BED(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_008F9BED() = 0;
-};
-
 class cRZSystemService_008F9BED : public cIGZSystemService, public cRZUnknown
 {
 public:
@@ -74,16 +55,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual uint32_t GetServiceID_008F9BED();
-	virtual void SetServiceID_008F9BED(uint32_t id);
-	virtual int32_t GetServicePriority_008F9BED();
-	virtual bool IsServiceRunning_008F9BED();
-	virtual void SetServiceRunning_008F9BED(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_008F9BED(int32_t totalTickFrames);
-	virtual bool OnIdle_008F9BED(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_008F9BED();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 
 protected:
 	uint32_t serviceId;        // +0x0c
@@ -134,7 +115,7 @@ class cRZHTTPClient_008F9BED
 {
 public:
 	cRZHTTPClient_008F9BED();   // 0x00818210
-	void SetNotificationTarget(cIGZMessageTarget2_008F9BED *target);   // 0x00817A40
+	void SetNotificationTarget(cIGZMessageTarget2 *target);   // 0x00817A40
 	virtual void vfn_0x00_008F9BED();
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();
@@ -146,7 +127,7 @@ class cRZFTPClient_008F9BED
 {
 public:
 	cRZFTPClient_008F9BED();   // 0x00813D70
-	void SetNotificationTarget(cIGZMessageTarget2_008F9BED *target);   // 0x008120B0
+	void SetNotificationTarget(cIGZMessageTarget2 *target);   // 0x008120B0
 	virtual void vfn_0x00_008F9BED();
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();
@@ -154,7 +135,7 @@ public:
 	char pad_0x04[0x48];
 };
 
-class cGZWWWSystem_008F9BED : public cIGZMessageTarget2_008F9BED, public cIGZWWWSystem_008F9BED, public cRZSystemService_008F9BED
+class cGZWWWSystem_008F9BED : public cIGZMessageTarget2, public cIGZWWWSystem_008F9BED, public cRZSystemService_008F9BED
 {
 public:
 	cGZWWWSystem_008F9BED();
@@ -163,7 +144,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoMessage(void *message);   // 0x008F698B
+	virtual bool DoMessage(cIGZMessage2 *pMessage);   // 0x008F698B
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual void vfn_0x14_008F9BED();
@@ -212,7 +193,7 @@ private:
 	uint32_t field_0x28_008F9BED;
 	uint32_t nextJobID_008F9BED;                      // +0x2c
 	cRZCriticalSection jobLock;              // +0x30
-	cIGZMessageTarget2_008F9BED *defaultNotificationTarget_008F9BED; // +0x38
+	cIGZMessageTarget2 *defaultNotificationTarget_008F9BED; // +0x38
 	uint32_t defaultCustomData_008F9BED;              // +0x3c
 	std::list<cWWWJob_008F9BED> pendingJobs;          // +0x40
 	std::list<cWWWJob_008F9BED> finishedJobs;         // +0x44

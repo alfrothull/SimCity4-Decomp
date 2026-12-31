@@ -2,24 +2,8 @@
 // enumerator call are descriptive. The bodies of 0x4F20C0 (constructor) and 0x4F20A0 (AsPPVoid) are visible in the original:
 // the source pointer stays in ebx over the calls (not byte-verified here).
 #include <list>
+#include "cRZAutoRefCount.h"
 struct cISC4AudioSoundVisitor_004F83E0 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); virtual bool OnSound(unsigned); };
-template <class T> struct cRZAutoRefCount {
-    cRZAutoRefCount() : p(0) {}
-    cRZAutoRefCount(T* q) : p(q) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    void** AsPPVoid()
-    {
-        if (p)
-        {
-            T* old = p;
-            p = 0;
-            old->Release();
-        }
-        return (void**)&p;
-    }
-    T* operator->() const { return p; }
-    T* p;
-};
 struct cSoundRequest_004F83E0 { virtual void v00_004F83E0(); virtual void v01_004F83E0(); virtual void v02_004F83E0(); virtual void v03_004F83E0(); virtual void v04_004F83E0(); virtual void v05_004F83E0(); virtual void v06_004F83E0(); virtual void v07_004F83E0();
   virtual void v08_004F83E0(); virtual void v09_004F83E0(); virtual void v10_004F83E0(); virtual void v11_004F83E0(); virtual void v12_004F83E0(); virtual void v13_004F83E0(); virtual void v14_004F83E0(); virtual void v15_004F83E0();
   virtual void v16_004F83E0(); virtual void v17_004F83E0(); virtual void v18_004F83E0(); virtual void v19_004F83E0(); virtual void v20_004F83E0(); virtual void v21_004F83E0(); virtual void v22_004F83E0(); virtual void v23_004F83E0();

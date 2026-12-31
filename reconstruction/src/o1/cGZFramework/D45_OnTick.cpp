@@ -11,6 +11,10 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZCriticalSection.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZSystemService.h"
 
 class cIGZApp;
 class cIGZCOM;
@@ -18,41 +22,9 @@ class cIGZDebugStream;
 class cIGZFrameworkHooks : public cIGZUnknown
 {
 };
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() { return 0; }
-};
 class cIGZUnknownEnumerator;
 class cRZCmdLine;
 class cRZExceptionNotification;
-
-class cIGZOStream : public cIGZUnknown
-{
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 
 enum FrameworkState
 {

@@ -8,19 +8,14 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
+#include "cIGZGraphicSystem2.h"
 
 // (the game's copy of this template function, 0x00408AE0, is used, not a new one)
 namespace _STL {
 template <> string operator+<char, char_traits<char>, allocator<char> >(const string &, const string &);
 }
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);   // +0x0C
-	virtual void vfn_0x10_00990210();
-	virtual void AddLibrary(const cIGZString &path);                         // +0x14
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 bool RZFileExists_00990210(const cIGZString &path);           // 0x00919E96
@@ -152,13 +147,6 @@ public:
 	char pad_0x4[0x1c];
 };
 
-class cIGZGraphicSystem2 : public cIGZUnknown   // interface 0xc47b747c, at +0x20; TODO(layout): only the slots used here
-{
-public:
-	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cIGZGDriver *GetGDriverByID(uint32_t id);   // +0x18
-	virtual void SetGDriver(cIGZGDriver *driver);   // +0x1c
-};
 
 class cGZGraphicSystem : public cGZGraphicSystemBase, public cIGZGraphicSystem2
 {

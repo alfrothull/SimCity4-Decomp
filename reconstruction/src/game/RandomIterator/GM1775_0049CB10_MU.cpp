@@ -1,4 +1,7 @@
 #include <vector>
+#include "cRZTimer.h"
+#include "cS3DVector3.h"
+
 // Visits every cell of a rectangle once: from a list that can be shuffled, or with a fixed stride
 class RandomIterator_0049CB10
 {
@@ -20,18 +23,6 @@ private:
 typedef unsigned int uint32_t;
 
 struct CellPoint_0049CB10 { int x, z; };
-struct Vector3_0049CB10 { float x, y, z; };
-
-class cRZTimer
-{
-public:
-    uint32_t GetElapsedTime();     // 0x00890198
-};
-class cSpinTimer : public cRZTimer
-{
-public:
-    void Start();                  // 0x0089058F
-};
 
 class cISC4Occupant_0049CB10;
 typedef bool (*OccupantCallback_0049CB10)(void *context, cISC4Occupant_0049CB10 *occupant);
@@ -52,7 +43,7 @@ public:
     virtual bool HandleCell(int x, int z);
     virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual void vfn_0x60(); virtual void vfn_0x64();
-    virtual void Update(uint32_t elapsed, const Vector3_0049CB10 &position, const Vector3_0049CB10 &direction);
+    virtual void Update(uint32_t elapsed, const cS3DVector3 &position, const cS3DVector3 &direction);
 };
 typedef std::list<cSC4AudioAmbienceLayer_0049CB10 *> LayerList_0049CB10;
 
@@ -68,12 +59,12 @@ private:
     cISC4OccupantFilter_0049CB10 *mOccupantFilter;     // +0x28
     LayerList_0049CB10 mLayers;                        // +0x2c
     char pad_0x30[4];
-    Vector3_0049CB10 mPosition;                        // +0x34
-    Vector3_0049CB10 mDirection;                       // +0x40
+    cS3DVector3 mPosition;                        // +0x34
+    cS3DVector3 mDirection;                       // +0x40
     char pad_0x4c[0x68];
     RandomIterator_0049CB10 mCellIterator;             // +0xb4
     char pad_0xe4[4];
-    cSpinTimer mTimer;                        // +0xe8
+    cRZTimer mTimer;                        // +0xe8
 };
 #pragma code_seg(".text$0049CB10")
 bool RandomIterator_0049CB10::GetNext(int *x, int *y)
@@ -109,7 +100,7 @@ bool RandomIterator_0049CB10::GetNext(int *x, int *y)
 #pragma code_seg(".text$004E94E0")
 bool cSC4AudioAmbienceManager_0049CB10::UpdateLayers(uint32_t elapsed)
 {
-    mTimer.Start();
+    mTimer.Restart();
     bool done = false;
     while (mTimer.GetElapsedTime() < 1000)
     {

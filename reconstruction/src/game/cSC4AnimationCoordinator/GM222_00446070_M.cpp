@@ -1,4 +1,5 @@
-struct G222V_00446070 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G222O_00446070 {
     virtual void d0();
     virtual void d1();
@@ -8,7 +9,7 @@ struct G222O_00446070 {
     virtual void d5();
     virtual void d6();
     virtual void d7();
-    virtual void V8(G222V_00446070 *v);
+    virtual void V8(cS3DVector3 *v);
 };
 struct G222_00446070 {
     char pad_0xad[0x4c];
@@ -19,7 +20,7 @@ struct G222_00446070 {
 #pragma code_seg(".text$00446070")
 void G222_00446070::F(G222O_00446070 *o, int *px, int *pz)
 {
-    G222V_00446070 v;
+    cS3DVector3 v;
     o->V8(&v);
     G222FLR(*px, v.x);
     G222FLR(*pz, v.z);

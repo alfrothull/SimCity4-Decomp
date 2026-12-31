@@ -1,17 +1,9 @@
 // Reads 16-bit samples from the ring buffer of a sound source (class of the matched 0x00811BB0; names inferred).
 #include <string.h>
 #include <vector>
+#include "cRZCriticalSection.h"
 #pragma intrinsic(memcpy)
 
-class cRZCriticalSection
-{
-public:
-	virtual void vfn_0x00();
-	virtual void Lock();                            // +0x04
-	virtual void Unlock();                          // +0x08
-private:
-	int mCount;                                     // +0x04
-};
 class cClass00ABF478
 {
 public:

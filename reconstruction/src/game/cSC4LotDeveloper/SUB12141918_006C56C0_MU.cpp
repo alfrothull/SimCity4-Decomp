@@ -1,20 +1,6 @@
+#include "cISTETerrain.h"
 struct SC4MetreRect_006C56C0 { float x0, z0, x1, z1; };
 struct SC4CellRect_006C56C0 { int x0, z0, x1, z1; };   // vertex indices on the 16 m grid
-
-class cISTETerrain_006C56C0 {
-public:
-    virtual void vfn_0x00_006C56C0(); virtual void vfn_0x04_006C56C0(); virtual void vfn_0x08_006C56C0(); virtual void vfn_0x0c_006C56C0();
-    virtual void vfn_0x10_006C56C0(); virtual void vfn_0x14_006C56C0(); virtual void vfn_0x18_006C56C0(); virtual void vfn_0x1c_006C56C0();
-    virtual void vfn_0x20_006C56C0(); virtual void vfn_0x24_006C56C0(); virtual void vfn_0x28_006C56C0(); virtual void vfn_0x2c_006C56C0();
-    virtual void vfn_0x30_006C56C0();
-    virtual float GetAltitude(float x, float z);
-    virtual void vfn_0x38_006C56C0(); virtual void vfn_0x3c_006C56C0();
-    virtual void vfn_0x40_006C56C0(); virtual void vfn_0x44_006C56C0(); virtual void vfn_0x48_006C56C0(); virtual void vfn_0x4c_006C56C0();
-    virtual void vfn_0x50_006C56C0(); virtual void vfn_0x54_006C56C0(); virtual void vfn_0x58_006C56C0(); virtual void vfn_0x5c_006C56C0();
-    virtual void vfn_0x60_006C56C0(); virtual void vfn_0x64_006C56C0(); virtual void vfn_0x68_006C56C0(); virtual void vfn_0x6c_006C56C0();
-    virtual void vfn_0x70_006C56C0(); virtual void vfn_0x74_006C56C0();
-    virtual float GetWaterLevel(float x, float z);
-};
 
 class cSC4LotDeveloper_006C56C0 {
 public:
@@ -26,7 +12,7 @@ public:
     virtual float GetLowestOrHighestAreaAltitude(const SC4MetreRect_006C56C0* area, bool lowest, bool includeWater) const;
 
     char pad_0x04[0x38];
-    cISTETerrain_006C56C0* terrain;      // +0x3c
+    cISTETerrain* terrain;      // +0x3c
     char pad_0x40[4];
     float citySizeX;            // +0x44
     float citySizeZ;            // +0x48

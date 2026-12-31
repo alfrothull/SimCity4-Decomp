@@ -1,14 +1,13 @@
 //@@block 005704D0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 template <class T> struct W_prmw_005704D0 { T v; W_prmw_005704D0() {} W_prmw_005704D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005704D0 &operator=(T x) { v = x; return *this; } };
-struct Vec3_005704D0 { float x, y, z; Vec3_005704D0() {} Vec3_005704D0(float a, float b, float c) : x(a), y(b), z(c) {} };
-struct IStation_005704D0 { V1 V1 virtual void Release(); V4 V4 V4 virtual void GetPos(Vec3_005704D0 *p); };
+struct IStation_005704D0 { V1 V1 virtual void Release(); V4 V4 V4 virtual void GetPos(cS3DVector3 *p); };
 struct StInfo_005704D0 { IStation_005704D0 *p; void *buf; char pad_0xad[0x2c]; };
 void __cdecl FUN_0090cf63_005704D0(void *p);
 struct WMgr_005704D0 {
@@ -18,16 +17,16 @@ struct WMgr_005704D0 {
 struct IWSrc_005704D0 { V16 V16 V4 V4 V4 V1 V1 virtual WMgr_005704D0 *Get(); };
 extern IWSrc_005704D0 *DAT_00b43cec_005704D0;
 extern float DAT_00b22a80_005704D0;
-__forceinline float Dist_005704D0(const Vec3_005704D0 &a, const Vec3_005704D0 &b)
+__forceinline float Dist_005704D0(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-    Vec3_005704D0 d;
+    cS3DVector3 d;
     d.x = a.x - b.x; d.y = a.y - b.y; d.z = a.z - b.z;
     return (float)sqrt(d.x * d.x + d.y * d.y + d.z * d.z);
 }
 struct Watercraft_005704D0 {
     V16 V16 V16 V4 virtual void SetState_005704D0(int s, int a, float b, int c, int d, bool e, int f);
     virtual void Dock_005704D0(); V4 V1 virtual int GetState_005704D0();
-    char pad_0x4[0x40 - 4]; Vec3_005704D0 pos; char pad_0x4c[0x3d4 - 0x4c]; W_prmw_005704D0<float> range;
+    char pad_0x4[0x40 - 4]; cS3DVector3 pos; char pad_0x4c[0x3d4 - 0x4c]; W_prmw_005704D0<float> range;
     StInfo_005704D0 *Ferry_OtherStationInformation_005704D0(StInfo_005704D0 *out);
     void Ferry_DockRequests();
 };
@@ -48,7 +47,7 @@ void Watercraft_005704D0::Ferry_DockRequests()
         }
         if (st)
         {
-            Vec3_005704D0 sp_005704D0(DAT_00b22a80_005704D0, DAT_00b22a80_005704D0, DAT_00b22a80_005704D0);
+            cS3DVector3 sp_005704D0(DAT_00b22a80_005704D0, DAT_00b22a80_005704D0, DAT_00b22a80_005704D0);
             st->GetPos(&sp_005704D0);
             if (Dist_005704D0(pos, sp_005704D0) < range)
             {

@@ -1,3 +1,4 @@
+#include "cRZFile.h"
 // STLport 4.5.3 vector<unsigned char> (the project's 4.6 headers take resize's value by copy)
 struct ByteVector_004E2120 {
     unsigned char *_M_start, *_M_finish, *_M_end_of_storage;
@@ -5,13 +6,6 @@ struct ByteVector_004E2120 {
     void resize(unsigned n) { resize(n, (unsigned char)0); }
     unsigned char* begin() { return _M_start; }
     unsigned char& operator[](unsigned i) { return _M_start[i]; }
-};
-struct cIGZFile {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual unsigned Length();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual bool Read(void* buf, unsigned size);
 };
 extern "C" __declspec(dllimport) void __stdcall ImpBegin_004E2120();
 extern "C" __declspec(dllimport) int __cdecl ImpLoad_004E2120(void* buf);

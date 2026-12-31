@@ -1,12 +1,13 @@
-struct G146C_006BF560 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G146L_006BF560 {
     char pad_0xad[0x20];
     unsigned char x0, z0, x1, z1;
     float y;
-    void GetCenter(G146C_006BF560 *c);
+    void GetCenter(cS3DVector3 *c);
 };
 #pragma code_seg(".text$006BF560")
-void G146L_006BF560::GetCenter(G146C_006BF560 *c)
+void G146L_006BF560::GetCenter(cS3DVector3 *c)
 {
     float A = (float)(z0 << 4);
     float B = (float)((z1 + 1) * 16);

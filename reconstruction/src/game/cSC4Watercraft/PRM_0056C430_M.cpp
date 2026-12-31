@@ -1,18 +1,16 @@
 //@@block 0056C430
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct V3 { float x, y, z; __forceinline V3() {} __forceinline V3(float a, float b, float c) : x(a), y(b), z(c) {} __forceinline V3& operator=(const V3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
-__forceinline float Len(const V3& a) { return (float)sqrt(a.x * a.x + a.y * a.y + a.z * a.z); }
-__forceinline void Normalize(V3& a) { float il = 1.0f / Len(a); a.x *= il; a.y *= il; a.z *= il; }
+__forceinline void Normalize(cS3DVector3& a) { float il = 1.0f / a.Length(); a.x *= il; a.y *= il; a.z *= il; }
 __forceinline float Clamp(float x, float lo, float hi) { if (x < lo) return lo; if (x > hi) return hi; return x; }
 struct Xf {
-    unsigned char cnt; unsigned char flags; short pad; float m[9]; V3 t; float scale;
+    unsigned char cnt; unsigned char flags; short pad; float m[9]; cS3DVector3 t; float scale;
     __forceinline Xf() {
         m[0] = 1.0f; m[3] = 0.0f; m[6] = 0.0f;
         m[1] = 0.0f; m[4] = 1.0f; m[7] = 0.0f;
@@ -35,12 +33,12 @@ struct cSC4Watercraft {
     virtual void F104();
     V1 V1
     virtual void F107();
-    char _4[0x3c]; V3 pos; char _4c[0xc]; V3 dir;
+    char _4[0x3c]; cS3DVector3 pos; char _4c[0xc]; cS3DVector3 dir;
     char _64[0x2dc - 0x64]; float rot; float spd; char _2e4[4];
-    V3 prevPos; V3 cur; V3 prevDir; V3 dir2;
+    cS3DVector3 prevPos; cS3DVector3 cur; cS3DVector3 prevDir; cS3DVector3 dir2;
     char _318[0x35c - 0x318]; float rotMin, rotMax, spdMin, spdMax;
-    void MoveTurn(int, Xf *, V3 *, Xf *);
-    void Movement_PositionStraight(int, Xf *, V3 *);
+    void MoveTurn(int, Xf *, cS3DVector3 *, Xf *);
+    void Movement_PositionStraight(int, Xf *, cS3DVector3 *);
     void Movement_Rotation(Xf *);
     void Movement_PositionNew(int *p);
 };
@@ -49,7 +47,7 @@ void cSC4Watercraft::Movement_PositionNew(int *p)
 {
     Xf T;
     GetTransform(&T);
-    V3 np;
+    cS3DVector3 np;
     np = cur;
     float r1 = Clamp(spd, spdMin, spdMax);
     spd = r1;
@@ -62,7 +60,7 @@ void cSC4Watercraft::Movement_PositionNew(int *p)
             Xf T2;
             MoveTurn(*p, &T, &np, &T2);
             prevDir = dir2;
-            V3 nd;
+            cS3DVector3 nd;
             nd.x = T2.m[0] * dir2.x + T2.m[1] * dir2.y + T2.m[2] * dir2.z;
             nd.y = T2.m[3] * dir2.x + T2.m[4] * dir2.y + T2.m[5] * dir2.z;
             nd.z = T2.m[6] * dir2.x + T2.m[7] * dir2.y + T2.m[8] * dir2.z;

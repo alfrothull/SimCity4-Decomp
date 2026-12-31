@@ -1,7 +1,7 @@
 #include <string.h>
-struct Surf_0085FCB0 { int p; int pitch; unsigned w, h; int e, f; };
+#include "GZDrawSoftRender.h"
 #pragma code_seg(".text$0085FCB0")
-void FUN_0085fcb0_0085FCB0(unsigned *r, int n, Surf_0085FCB0 ds)
+void FUN_0085fcb0_0085FCB0(unsigned *r, int n, cGZBufferSurfaceDesc ds)
 {
     do {
         unsigned a = r[0];
@@ -9,7 +9,7 @@ void FUN_0085fcb0_0085FCB0(unsigned *r, int n, Surf_0085FCB0 ds)
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
         r += 2;
-        unsigned char *d = (unsigned char *)(ds.p + y * ds.pitch) + x;
+        unsigned char *d = (unsigned char *)(ds.bits + y * ds.stride) + x;
         unsigned c = b - a;
         while (c) {
             memset(d, 0xff, c);

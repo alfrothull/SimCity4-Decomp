@@ -1,9 +1,10 @@
 //@@block 00512860
 #include <hash_map>
 #include <vector>
-struct D_2860_00512860 { float x, y; };
+#include "SC4Point.h"
+
 struct Curve_2860_00512860 {
-    std::vector<D_2860_00512860> v;
+    std::vector<SC4Point<float> > v;
     int f;
     Curve_2860_00512860();
     Curve_2860_00512860(const Curve_2860_00512860 &o);

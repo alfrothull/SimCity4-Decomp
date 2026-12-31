@@ -1,95 +1,11 @@
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZMessage2.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "gzcom.h"
 
-typedef unsigned int uint32_t;
-
-struct cS3DVector3_004EEC10
-{
-	float x, y, z;
-	cS3DVector3_004EEC10() {}
-	cS3DVector3_004EEC10(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **result) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class cISC4Occupant_004EEC10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004EEC10() = 0;
-	virtual void vfn_0x10_004EEC10() = 0;
-	virtual void vfn_0x14_004EEC10() = 0;
-	virtual void vfn_0x18_004EEC10() = 0;
-	virtual void vfn_0x1c_004EEC10() = 0;
-	virtual void GetPosition(cS3DVector3_004EEC10 &position) = 0;
-};
-
-class cISC4NetworkOccupant_004EEC10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004EEC10() = 0;
-	virtual void vfn_0x10_004EEC10() = 0;
-	virtual void vfn_0x14_004EEC10() = 0;
-	virtual void vfn_0x18_004EEC10() = 0;
-	virtual void vfn_0x1c_004EEC10() = 0;
-	virtual void vfn_0x20_004EEC10() = 0;
-	virtual void vfn_0x24_004EEC10() = 0;
-	virtual void vfn_0x28_004EEC10() = 0;
-	virtual void vfn_0x2c_004EEC10() = 0;
-	virtual void vfn_0x30_004EEC10() = 0;
-	virtual void vfn_0x34_004EEC10() = 0;
-	virtual void vfn_0x38_004EEC10() = 0;
-	virtual void vfn_0x3c() = 0;
-	virtual void vfn_0x40_004EEC10() = 0;
-	virtual void vfn_0x44_004EEC10() = 0;
-	virtual void vfn_0x48_004EEC10() = 0;
-	virtual void vfn_0x4c_004EEC10() = 0;
-	virtual void vfn_0x50_004EEC10() = 0;
-	virtual void vfn_0x54_004EEC10() = 0;
-	virtual void vfn_0x58_004EEC10() = 0;
-	virtual void vfn_0x5c_004EEC10() = 0;
-	virtual void vfn_0x60_004EEC10() = 0;
-	virtual void vfn_0x64_004EEC10() = 0;
-	virtual void vfn_0x68_004EEC10() = 0;
-	virtual void vfn_0x6c_004EEC10() = 0;
-	virtual void vfn_0x70_004EEC10() = 0;
-	virtual void vfn_0x74_004EEC10() = 0;
-	virtual void vfn_0x78_004EEC10() = 0;
-	virtual void vfn_0x7c_004EEC10() = 0;
-	virtual void vfn_0x80_004EEC10() = 0;
-	virtual void vfn_0x84_004EEC10() = 0;
-	virtual void vfn_0x88_004EEC10() = 0;
-	virtual void vfn_0x8c_004EEC10() = 0;
-	virtual void vfn_0x90_004EEC10() = 0;
-	virtual void vfn_0x94_004EEC10() = 0;
-	virtual void vfn_0x98_004EEC10() = 0;
-	virtual void vfn_0x9c_004EEC10() = 0;
-	virtual void vfn_0xa0_004EEC10() = 0;
-	virtual void vfn_0xa4_004EEC10() = 0;
-	virtual void vfn_0xa8_004EEC10() = 0;
-	virtual void vfn_0xac_004EEC10() = 0;
-	virtual void vfn_0xb0_004EEC10() = 0;
-	virtual void vfn_0xb4_004EEC10() = 0;
-	virtual void vfn_0xb8_004EEC10() = 0;
-	virtual void vfn_0xbc_004EEC10() = 0;
-	virtual cISC4Occupant_004EEC10 *AsOccupant() = 0;   // +0xc0
-};
-
-class cIGZMessage2_004EEC10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004EEC10() = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void vfn_0x14_004EEC10() = 0;
-	virtual void vfn_0x18_004EEC10() = 0;
-	virtual void vfn_0x1c_004EEC10() = 0;
-};
-
-class cIGZMessage2Standard_004EEC10 : public cIGZMessage2_004EEC10   // interface 0x65297976
+class cIGZMessage2Standard_004EEC10 : public cIGZMessage2   // interface 0x65297976
 {
 public:
 	virtual bool GetHasData1() const = 0;
@@ -136,15 +52,15 @@ public:
 	virtual void vfn_0x28_004EEC10() = 0;
 	virtual void vfn_0x2c_004EEC10() = 0;
 	virtual void vfn_0x30_004EEC10() = 0;
-	virtual void Play(uint32_t sound, void *owner, const cS3DVector3_004EEC10 &position, float radius) = 0;
+	virtual void Play(uint32_t sound, void *owner, const cS3DVector3 &position, float radius) = 0;
 	virtual void Stop(uint32_t sound, void *owner) = 0;
-	virtual void vfn_0x3c(uint32_t sound, void *owner, const cS3DVector3_004EEC10 &position, float radius) = 0;
+	virtual void vfn_0x3c(uint32_t sound, void *owner, const cS3DVector3 &position, float radius) = 0;
 };
 
 class cSC4AudioEventHandler_004EEC10
 {
 public:
-	bool HandleConstructionMessages(cIGZMessage2_004EEC10 *genericMessage);
+	bool HandleConstructionMessages(cIGZMessage2 *genericMessage);
 
 	char pad_0x00[0x18];
 	cRZAutoRefCount<cISoundServer_004EEC10> soundServer;   // +0x18
@@ -152,7 +68,7 @@ public:
 
 #pragma code_seg(".text$004EEC10")
 // 0x004EEC10
-bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2_004EEC10 *genericMessage)
+bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2 *genericMessage)
 {
 	if (!soundServer)
 		return false;
@@ -175,13 +91,13 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2_004
 			sound = 0xaa62c82a;
 		if (hasPosition)
 		{
-			cRZAutoRefCount<cISC4NetworkOccupant_004EEC10> networkOccupant;
+			cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
 			message->GetIGZUnknown()->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
 			if (networkOccupant)
 			{
-				cS3DVector3_004EEC10 position;
-				networkOccupant->AsOccupant()->GetPosition(position);
-				soundServer->Play(sound, owner, cS3DVector3_004EEC10(position.x, position.y, position.z), 0.0f);
+				cS3DVector3 position;
+				networkOccupant->AsOccupant()->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
+				soundServer->Play(sound, owner, cS3DVector3(position.x, position.y, position.z), 0.0f);
 			}
 		}
 		else
@@ -192,14 +108,14 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2_004
 	{
 		if (!message->GetIGZUnknown())
 			return false;
-		cRZAutoRefCount<cISC4Occupant_004EEC10> occupant;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		if (!message->GetIGZUnknown()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
 			return false;
 		if (!soundServer)
 			return false;
-		cS3DVector3_004EEC10 position;
-		occupant->GetPosition(position);
-		soundServer->Play(0xc9dc0a61, occupant, cS3DVector3_004EEC10(position.x, position.y, position.z), 0.0f);
+		cS3DVector3 position;
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
+		soundServer->Play(0xc9dc0a61, occupant, cS3DVector3(position.x, position.y, position.z), 0.0f);
 		break;
 	}
 	case 0xa9f10e45:
@@ -208,20 +124,20 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2_004
 			return false;
 		void *owner = (void *)message->GetData1();
 		uint32_t flags = message->GetData3();
-		cRZAutoRefCount<cISC4NetworkOccupant_004EEC10> networkOccupant;
+		cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
 		message->GetIGZUnknown()->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
 		if (networkOccupant)
 		{
 			if (!soundServer)
 				return false;
-			cS3DVector3_004EEC10 position;
-			networkOccupant->AsOccupant()->GetPosition(position);
+			cS3DVector3 position;
+			networkOccupant->AsOccupant()->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 			uint32_t sound;
 			if (flags & 2)
 				sound = 0xea62c800;
 			else
 				sound = 0xaa62c82a;
-			soundServer->vfn_0x3c(sound, owner, cS3DVector3_004EEC10(position.x, position.y, position.z), 0.0f);
+			soundServer->vfn_0x3c(sound, owner, cS3DVector3(position.x, position.y, position.z), 0.0f);
 		}
 		break;
 	}
@@ -229,7 +145,7 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2_004
 	{
 		if (!message->GetIGZUnknown())
 			return false;
-		cRZAutoRefCount<cISC4Occupant_004EEC10> occupant;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		if (!message->GetIGZUnknown()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
 			return false;
 		if (!soundServer)
@@ -237,10 +153,10 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2_004
 		if (!message->GetHasData1())
 			return false;
 		bool isStarting = message->GetData1() != 0;
-		cS3DVector3_004EEC10 position;
-		occupant->GetPosition(position);
+		cS3DVector3 position;
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 		if (isStarting)
-			soundServer->Play(0x49e7b4b0, occupant, cS3DVector3_004EEC10(position.x, position.y, position.z), 0.0f);
+			soundServer->Play(0x49e7b4b0, occupant, cS3DVector3(position.x, position.y, position.z), 0.0f);
 		else
 			soundServer->Stop(0x49e7b4b0, occupant);
 		break;

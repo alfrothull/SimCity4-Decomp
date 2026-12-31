@@ -2,28 +2,18 @@
 #include <math.h>
 #include <new>
 #include <stddef.h>
+#include "cS3DVector2.h"
 
 typedef unsigned int uint32_t;
 
 extern const float DAT_00aa0f98_005BBFD0;	// 1.5 * 2^23: adding it leaves the rounded integer in the low bits of the float
 
-struct cVector2D_005BBFD0
-{
-	cVector2D_005BBFD0() {}
-	cVector2D_005BBFD0(float newX, float newY) : x(newX), y(newY) {}
-	cVector2D_005BBFD0 &operator=(const cVector2D_005BBFD0 &other) { x = other.x; y = other.y; return *this; }
-	cVector2D_005BBFD0 &operator+=(const cVector2D_005BBFD0 &other) { x += other.x; y += other.y; return *this; }
-	float X() const { return x; }
-	float Y() const { return y; }
-	float x;
-	float y;
-};
+inline float X(const cS3DVector2 &v) { return v.x; }
+inline float Y(const cS3DVector2 &v) { return v.y; }
 
-inline cVector2D_005BBFD0 operator+(const cVector2D_005BBFD0 &a, const cVector2D_005BBFD0 &b) { return cVector2D_005BBFD0(a.x + b.x, a.y + b.y); }
-inline cVector2D_005BBFD0 operator*(const cVector2D_005BBFD0 &v, float factor) { return cVector2D_005BBFD0(v.x * factor, v.y * factor); }
-inline cVector2D_005BBFD0 operator*(float factor, const cVector2D_005BBFD0 &v) { return cVector2D_005BBFD0(factor * v.x, factor * v.y); }
+inline cS3DVector2 operator*(float factor, const cS3DVector2 &v) { return cS3DVector2(factor * v.x, factor * v.y); }
 // A running sum. As one expression the extents_005BBFD0 of 0x005BBC10 come out in another order (11 rows differ).
-inline float Dot_005BBFD0(const cVector2D_005BBFD0 &a, const cVector2D_005BBFD0 &b)
+inline float Dot_005BBFD0(const cS3DVector2 &a, const cS3DVector2 &b)
 {
 	float sum = a.x * b.x;
 	sum += a.y * b.y;
@@ -57,23 +47,23 @@ inline cRotation2D_005BBFD0 GetRotation_005BBFD0(float angle)
 // what a caller sets up
 struct cRigidBodyDescription_005BBFD0
 {
-	cVector2D_005BBFD0 mPosition;
-	cVector2D_005BBFD0 mVelocity;
+	cS3DVector2 mPosition;
+	cS3DVector2 mVelocity;
 	float mHeight;
 	float mVerticalSpeed;
 	float mAngle;
 	float mAngularSpeed;
-	cVector2D_005BBFD0 mSize;	// half extents_005BBFD0
+	cS3DVector2 mSize;	// half extents_005BBFD0
 	float field_0x28;
 	float mMass;
-	cVector2D_005BBFD0 mFriction;
+	cS3DVector2 mFriction;
 	float mAngularFriction;
 	bool mHasFriction;
-	cVector2D_005BBFD0 mAcceleration;
+	cS3DVector2 mAcceleration;
 	float mLimit1;
 	float mLimit2;
 	float mLimit3;
-	cVector2D_005BBFD0 field_0x54;
+	cS3DVector2 field_0x54;
 	float field_0x5c;
 };
 struct cRigidBody_005BBFD0 : public cRigidBodyDescription_005BBFD0
@@ -83,10 +73,10 @@ struct cRigidBody_005BBFD0 : public cRigidBodyDescription_005BBFD0
 	{
 		float sine = fabsf(mRotation.sine);
 		float cosine = fabsf(mRotation.cosine);
-		cVector2D_005BBFD0 extents_005BBFD0(Dot_005BBFD0(cVector2D_005BBFD0(cosine, sine), mSize), Dot_005BBFD0(cVector2D_005BBFD0(sine, cosine), mSize));
+		cS3DVector2 extents_005BBFD0(Dot_005BBFD0(cS3DVector2(cosine, sine), mSize), Dot_005BBFD0(cS3DVector2(sine, cosine), mSize));
 		mExtents = extents_005BBFD0;
 	}
-	cVector2D_005BBFD0 mExtents;	// half extents_005BBFD0 of the axis aligned box around the rotated body
+	cS3DVector2 mExtents;	// half extents_005BBFD0 of the axis aligned box around the rotated body
 	float mInverseInertia;
 	cRotation2D_005BBFD0 mRotation;
 	bool mWeightless;
@@ -157,13 +147,13 @@ void cSC4RigidBodySimulator2D_005BBFD0::MoveObjects(BodyList_005BBFD0 &bodies, f
 		body->mVelocity += time * body->mAcceleration;
 		if (body->mHasFriction)
 		{
-			cVector2D_005BBFD0 forward(body->mRotation.cosine, body->mRotation.sine);
-			cVector2D_005BBFD0 sideways_005BBFD0(-body->mRotation.sine, body->mRotation.cosine);
+			cS3DVector2 forward(body->mRotation.cosine, body->mRotation.sine);
+			cS3DVector2 sideways_005BBFD0(-body->mRotation.sine, body->mRotation.cosine);
 			// written out: through Dot_005BBFD0 these two products differ from the binary
-			float forwardSpeed = (forward.x * body->mVelocity.x + forward.y * body->mVelocity.y) - time * body->mFriction.X();
+			float forwardSpeed = (forward.x * body->mVelocity.x + forward.y * body->mVelocity.y) - time * X(body->mFriction);
 			if (forwardSpeed < 0.0f)
 				forwardSpeed = 0.0f;
-			float sidewaysSpeed = (sideways_005BBFD0.x * body->mVelocity.x + sideways_005BBFD0.y * body->mVelocity.y) - time * body->mFriction.Y();
+			float sidewaysSpeed = (sideways_005BBFD0.x * body->mVelocity.x + sideways_005BBFD0.y * body->mVelocity.y) - time * Y(body->mFriction);
 			if (sidewaysSpeed < 0.0f)
 				sidewaysSpeed = 0.0f;
 			body->mVelocity = forward * forwardSpeed + sideways_005BBFD0 * sidewaysSpeed;
@@ -172,8 +162,8 @@ void cSC4RigidBodySimulator2D_005BBFD0::MoveObjects(BodyList_005BBFD0 &bodies, f
 				body->mAngularSpeed = 0.0f;
 		}
 		body->UpdateExtents();
-		int sectorZ = FloorToInt_005BBFD0((body->mPosition.Y() - body->mExtents.Y()) * mInverseSectorSize);
-		int sectorX = FloorToInt_005BBFD0((body->mPosition.X() - body->mExtents.X()) * mInverseSectorSize);
+		int sectorZ = FloorToInt_005BBFD0((Y(body->mPosition) - Y(body->mExtents)) * mInverseSectorSize);
+		int sectorX = FloorToInt_005BBFD0((X(body->mPosition) - X(body->mExtents)) * mInverseSectorSize);
 		int sectorKey = (sectorX << 16) + sectorZ + 0x40004000;
 		if (sectorKey != body->mSectorKey)
 		{

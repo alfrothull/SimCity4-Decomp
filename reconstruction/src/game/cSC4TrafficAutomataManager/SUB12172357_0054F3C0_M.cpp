@@ -1,3 +1,5 @@
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
 // @place 0054F3C0 ?SpawnAutomaton@cSC4TrafficAutomataManager@@UAEXPAUcISC4NetworkOccupant@@PAUTileInfo@@HEEM@Z
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -14,20 +16,6 @@ struct ListNode { ListNode* next; ListNode* prev; cISC4Automaton* data; };
 struct cCell { char pad_0x00[0x1c]; ListNode* list; char pad_0x20[0x34]; cCell* next; };
 struct cTemplate { char pad_0x00[0x10]; int ex[3]; };
 
-struct cIFootprint {
-    virtual void vfn_0x0();
-    virtual void vfn_0x4();
-    virtual void vfn_0x8();
-    virtual void vfn_0xc();
-    virtual void vfn_0x10();
-    virtual void vfn_0x14();
-    virtual void vfn_0x18();
-    virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual void vfn_0x24();
-    virtual void vfn_0x28();
-    virtual void GetBounds(cRect* r); // 0x2c
-};
 struct cIGroupMgr {
     virtual void vfn_0x0();
     virtual void vfn_0x4();
@@ -42,62 +30,6 @@ struct cIGroupMgr {
     virtual void vfn_0x28();
     virtual void vfn_0x2c();
     virtual unsigned char Count(int type, unsigned char dir, unsigned char x); // 0x30
-};
-struct cISC4NetworkOccupant {
-    virtual void vfn_0x0();
-    virtual void vfn_0x4();
-    virtual void vfn_0x8();
-    virtual void vfn_0xc();
-    virtual void vfn_0x10();
-    virtual void vfn_0x14();
-    virtual void vfn_0x18();
-    virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual void vfn_0x24();
-    virtual void vfn_0x28();
-    virtual void vfn_0x2c();
-    virtual void vfn_0x30();
-    virtual void vfn_0x34();
-    virtual void vfn_0x38();
-    virtual void vfn_0x3c();
-    virtual void vfn_0x40();
-    virtual void vfn_0x44();
-    virtual void vfn_0x48();
-    virtual void vfn_0x4c();
-    virtual void vfn_0x50();
-    virtual void vfn_0x54();
-    virtual void vfn_0x58();
-    virtual void vfn_0x5c();
-    virtual void vfn_0x60();
-    virtual void vfn_0x64();
-    virtual void vfn_0x68();
-    virtual void vfn_0x6c();
-    virtual void vfn_0x70();
-    virtual void vfn_0x74();
-    virtual void vfn_0x78();
-    virtual void vfn_0x7c();
-    virtual void vfn_0x80();
-    virtual void vfn_0x84();
-    virtual void vfn_0x88();
-    virtual void vfn_0x8c();
-    virtual void vfn_0x90();
-    virtual void vfn_0x94();
-    virtual void vfn_0x98();
-    virtual void vfn_0x9c();
-    virtual void vfn_0xa0();
-    virtual void vfn_0xa4();
-    virtual void vfn_0xa8();
-    virtual void vfn_0xac();
-    virtual void vfn_0xb0();
-    virtual void vfn_0xb4();
-    virtual void vfn_0xb8();
-    virtual void vfn_0xbc();
-    virtual cIFootprint* AsOccupant(); // 0xc0
-    virtual cIGroupMgr* GetGroups(); // 0xc4
-    virtual void vfn_0xc8();
-    virtual void vfn_0xcc();
-    virtual void vfn_0xd0();
-    virtual bool PathConnectionExists(int type, unsigned char dir, unsigned char x); // 0xd4
 };
 struct cISC4Automaton {
     virtual void vfn_0x0();
@@ -380,7 +312,7 @@ struct cSC4TrafficAutomataManager {
 
 void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileInfo* tile, int layer, unsigned char dir, unsigned char x, float f)
 {
-    cIGroupMgr* groups = occ->GetGroups();
+    cIGroupMgr* groups = reinterpret_cast<cIGroupMgr *>(occ->GetPathInfo());
     unsigned char sel = 0;
     if (!groups)
         return;
@@ -410,7 +342,7 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     unsigned id = (((((unsigned)type << 8) | sel) << 8 | dir) << 8) | x;
     if (layer == 6 || layer == 4 || layer == 5 || layer == 9 || layer == 10) {
         cRect r;
-        occ->AsOccupant()->GetBounds(&r);
+        occ->AsOccupant()->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(r));
         for (int cx = r.x1 - 2; cx <= r.x2 + 2; cx++) {
             for (int cz = r.z1 - 2; cz <= r.z2 + 2; cz++) {
                 for (cCell* cell = grid->At(cx, cz); cell; cell = cell->next) {
@@ -442,7 +374,7 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     ex[0] = 0; ex[1] = 0; ex[2] = 0;
     {
         cRect r;
-        occ->AsOccupant()->GetBounds(&r);
+        occ->AsOccupant()->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(r));
         cTemplate* t = ChooseRandomExemplar(kind, layer, r.x1, r.z1);
         if (t) {
             ex[0] = t->ex[0];

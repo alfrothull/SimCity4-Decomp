@@ -1,13 +1,6 @@
 #include <vector>
-
-class cS3DVector3_00756D20
-{
-public:
-    float &operator[](int index) { return (&x)[index]; }
-    float operator[](int index) const { return (&x)[index]; }
-
-    float x, y, z;
-};
+#include "cS3DVector3.h"
+#include "cIGZBuffer.h"
 
 struct cWaterVertex_00756D20
 {
@@ -20,33 +13,6 @@ class cSTESurfaceWater_00756D20
 public:
     char pad_0x00[0x18];
     std::vector<cWaterVertex_00756D20> vertices;   // +0x18
-};
-
-class cIGZBuffer
-{
-public:
-    virtual void vfn_0x00_00756D20();
-    virtual void vfn_0x04_00756D20();
-    virtual void vfn_0x08_00756D20();
-    virtual void vfn_0x0C_00756D20();
-    virtual void vfn_0x10_00756D20();
-    virtual void vfn_0x14_00756D20();
-    virtual void vfn_0x18_00756D20();
-    virtual void vfn_0x1C_00756D20();
-    virtual void vfn_0x20_00756D20();
-    virtual int Width();                          // +0x24
-    virtual int Height();                           // +0x28
-    virtual void vfn_0x2C_00756D20();
-    virtual void vfn_0x30_00756D20();
-    virtual void vfn_0x34_00756D20();
-    virtual void vfn_0x38_00756D20();
-    virtual void vfn_0x3C_00756D20();
-    virtual void vfn_0x40_00756D20();
-    virtual void vfn_0x44_00756D20();
-    virtual void vfn_0x48_00756D20();
-    virtual void vfn_0x4C_00756D20();
-    virtual void vfn_0x50_00756D20();
-    virtual unsigned GetPixel(int row, int column);   // +0x54
 };
 
 struct cWaterSurfaceVertex_00756D20
@@ -71,7 +37,7 @@ public:
 };
 
 extern cSC4AppView_00756D20 *gAppView_00756D20;                 // 0x00B43CC4
-extern cS3DVector3_00756D20 gBlendTint_00756D20;                  // 0x00B4C618
+extern cS3DVector3 gBlendTint_00756D20;                  // 0x00B4C618
 extern cIGZBuffer *gGlareMap_00756D20;                 // 0x00B4C7B8
 extern cIGZBuffer *gWaterPalette_00756D20;             // 0x00B4C7A8
 extern unsigned gWaterPaletteMax_00756D20;             // 0x00B4C7AC
@@ -125,7 +91,7 @@ void cSTETerrainView3D_00756D20::SetColorOfWaterSurface()
     static float sNearLimit = RunTimeFloat_00756D20(7.6f);
     static float sLimitRange = sFarLimit - sNearLimit;
 
-    cS3DVector3_00756D20 tint;
+    cS3DVector3 tint;
     if (blended)
     {
         tint[0] = 1.0f - (1.0f - gBlendTint_00756D20[0]) * blend;

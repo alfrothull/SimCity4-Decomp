@@ -3,62 +3,13 @@
 #include <stddef.h>
 #include "cRZString.h"
 #include "cIGZVariant.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIGZWin.h"
 
 // the shared header version, with AsPPVoid()
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)   // 0x54DB10
-	{
-		if (this != &other)
-			*this = other.p;
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()   // 0x4F20A0
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -135,13 +86,6 @@ public:
 	V4
 	virtual cISCPropertyHolder_007A49B0 *AsISCPropertyHolder();   // +0x1c
 };
-struct cGZPersistResourceKey { uint32_t type, group, instance; };
-class cIGZPersistResourceManager_007A49B0
-{
-public:
-	V2 V1
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t flags, void *segment);   // +0x0c
-};
 class cISC4View3DWin_007A49B0
 {
 public:
@@ -178,14 +122,6 @@ public:
 	V16 V16 V4
 	virtual cISC4Renderer_007A49B0 *GetLotDeveloper();           // +0x90
 };
-class cIGZWin
-{
-public:
-	V16 V8 V8 V4 V1
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **out);   // +0x94
-	V16 V16 V16 V4 V2
-	virtual void InvalidateSelfAndParents();        // +0x170
-};
 class cViewColorSink_007A49B0 : public cIGZUnknown
 {
 public:
@@ -207,12 +143,6 @@ public:
 	virtual bool Init();                            // +0x0c
 	virtual bool Shutdown();                        // +0x10
 };
-class cIGZCOM
-{
-public:
-	V2 V1
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);   // +0x0c
-};
 cIGZCOM *RZGetGZCOM_007A49B0();                              // 0x0090DDF1
 class cMarkedCellView_007A49B0
 {
@@ -226,7 +156,7 @@ extern cISC4View3DWin_007A49B0 *gView3DWin_007A49B0;                            
 extern cISTETerrainView_007A49B0 *gTerrainView_007A49B0;              // 0x00B43CF4
 extern cISC4ZoneManager_007A49B0 *DAT_00b43d14_007A49B0;
 extern cISC4BuildingDevelopmentSimulator_007A49B0 *gBuildingDevelopmentSimulator_007A49B0;                              // 0x00B43D68
-extern cIGZPersistResourceManager_007A49B0 *gResourceManager_007A49B0;   // 0x00B43CA8
+extern cIGZPersistResourceManager *gResourceManager_007A49B0;   // 0x00B43CA8
 
 class cSC4WinMapView_007A49B0
 {
@@ -325,7 +255,7 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 	}
 
 	cRZAutoRefCount<cISCResExemplar_007A49B0> exemplar;
-	cGZPersistResourceKey key = { 0x6534284a, 0x690f693f, view };
+	cGZPersistResourceKey key(0x6534284a, 0x690f693f, view);
 	if (gResourceManager_007A49B0->GetResource(key, 0xa52160f5, (void **)&exemplar.p, 0, 0))
 	{
 		cRZAutoRefCount<cDataMapFilter_007A49B0> filter(new cDataMapFilter_007A49B0());

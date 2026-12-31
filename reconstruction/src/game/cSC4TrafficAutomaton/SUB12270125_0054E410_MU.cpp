@@ -1,3 +1,4 @@
+#include "cISC4City.h"
 // 0x0054E410 (names inferred): walks from this occupant along at most 50 neighbours with the flags 0x10 and 0x20. When more than
 // two of them are free of flag 0x01, the last one of a watched type decides: false when fewer than `count` fit there.
 class cISC4OccupantType_0054E410
@@ -35,7 +36,7 @@ public:
     virtual void vfn_0x124_0054E410(); virtual void vfn_0x128_0054E410();
     virtual double GetScale(int id);                                        // +0x12c
 };
-class cISC4TrafficNetwork_0054E410
+class cISC4TrafficNetwork
 {
 public:
     virtual void vfn_0x00_0054E410(); virtual void vfn_0x04_0054E410(); virtual void vfn_0x08_0054E410(); virtual void vfn_0x0c_0054E410();
@@ -44,22 +45,7 @@ public:
     virtual void vfn_0x30_0054E410(); virtual void vfn_0x34_0054E410(); virtual void vfn_0x38_0054E410(); virtual void vfn_0x3c_0054E410();
     virtual int GetTileInfoByNetwork(sOccupantCell_0054E410 *cell);                               // +0x40
 };
-class cISC4City_0054E410
-{
-public:
-    virtual void vfn_0x00_0054E410(); virtual void vfn_0x04_0054E410(); virtual void vfn_0x08_0054E410(); virtual void vfn_0x0c_0054E410();
-    virtual void vfn_0x10_0054E410(); virtual void vfn_0x14_0054E410(); virtual void vfn_0x18_0054E410(); virtual void vfn_0x1c_0054E410();
-    virtual void vfn_0x20_0054E410(); virtual void vfn_0x24_0054E410(); virtual void vfn_0x28_0054E410(); virtual void vfn_0x2c_0054E410();
-    virtual void vfn_0x30_0054E410(); virtual void vfn_0x34_0054E410(); virtual void vfn_0x38_0054E410(); virtual void vfn_0x3c_0054E410();
-    virtual void vfn_0x40_0054E410(); virtual void vfn_0x44_0054E410(); virtual void vfn_0x48_0054E410(); virtual void vfn_0x4c_0054E410();
-    virtual void vfn_0x50_0054E410(); virtual void vfn_0x54_0054E410(); virtual void vfn_0x58_0054E410(); virtual void vfn_0x5c_0054E410();
-    virtual void vfn_0x60_0054E410(); virtual void vfn_0x64_0054E410(); virtual void vfn_0x68_0054E410(); virtual void vfn_0x6c_0054E410();
-    virtual void vfn_0x70_0054E410(); virtual void vfn_0x74_0054E410(); virtual void vfn_0x78_0054E410(); virtual void vfn_0x7c_0054E410();
-    virtual void vfn_0x80_0054E410(); virtual void vfn_0x84_0054E410(); virtual void vfn_0x88_0054E410(); virtual void vfn_0x8c_0054E410();
-    virtual void vfn_0x90_0054E410(); virtual void vfn_0x94_0054E410(); virtual void vfn_0x98_0054E410(); virtual void vfn_0x9c_0054E410();
-    virtual cISC4TrafficNetwork_0054E410 *GetTrafficNetwork();                                 // +0xa0
-};
-extern cISC4City_0054E410 *g_b43cec_0054E410;
+extern cISC4City *g_b43cec_0054E410;
 extern const float DAT_00a84d2c_0054E410;            // 0.5f
 extern const float DAT_00a9bcf8_0054E410;            // 1.5 * 2^23
 extern float DAT_00a94d50_0054E410;                  // 10.0f; a literal swaps the two factors

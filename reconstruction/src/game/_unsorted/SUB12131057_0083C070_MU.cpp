@@ -1,6 +1,5 @@
 #include "sc4_mmx.h"
-
-struct SpanSurface_0083C070 { int bits; int stride; unsigned w, h; int f4, f5; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -11,7 +10,6 @@ inline unsigned G8_0083C070(unsigned g) { return (g + (g >> 6)) & 0xff00; }
 #define RGB565X(v) (G8_0083C070(((v) & 0x7e0) << 5) + (((((v) & 0xf800) + 0xff0000) << 5) + ((v) & 0x1f)) * 8)
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
-struct ARGB_0083C070 { unsigned a, r, g, b; };
 __forceinline unsigned To565_0083C070(unsigned m)
 {
     return ((m & 0xfc00) * 8 + (m & 0xf800f8) * 0x21) >> 8;
@@ -38,10 +36,10 @@ __forceinline unsigned Blend4444_0083C070(unsigned d, unsigned s, int a)
     unsigned rb = ((s & 0xf0f) - (d & 0xf0f)) * a + ((d & 0xffffff0f) << 4) + 0x808;
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
-__forceinline unsigned To1555_0083C070(unsigned m) { ARGB_0083C070 p; p.a = (m >> 16) & 0x8000; p.r = (m >> 9) & 0x7c00; p.g = (m >> 6) & 0x3e0; p.b = (m >> 3) & 0x1f; unsigned s = (p.g & 0x3e0) + (p.b & 0x1f); s += p.a & 0x8000; s += p.r & 0x7c00; return s; }
+__forceinline unsigned To1555_0083C070(unsigned m) { cPixelChannels p; p.a = (m >> 16) & 0x8000; p.r = (m >> 9) & 0x7c00; p.g = (m >> 6) & 0x3e0; p.b = (m >> 3) & 0x1f; unsigned s = (p.g & 0x3e0) + (p.b & 0x1f); s += p.a & 0x8000; s += p.r & 0x7c00; return s; }
 #define BODY unsigned t = *s & 0xffffff; if (t != key) { unsigned m = MulColor(t + 0xff000000, color); *d = (unsigned short)To1555_0083C070(m); }
 #pragma code_seg(".text$0083C070")
-extern "C" void __cdecl FUN_0083C070_0083C070(unsigned *spans, int count, SpanSurface_0083C070 dst, SpanSurface_0083C070 src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color, unsigned key)
+extern "C" void __cdecl FUN_0083C070_0083C070(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color, unsigned key)
 {
     do {
         unsigned a = spans[0];
@@ -49,10 +47,10 @@ extern "C" void __cdecl FUN_0083C070_0083C070(unsigned *spans, int count, SpanSu
         spans += 2;
         unsigned x = a & 0xffff, y = a >> 16;
         unsigned short *d = (unsigned short *)(dst.bits + dst.stride * y) + x;
-        unsigned sx = (x + x0) % src.w; unsigned *row = (unsigned *)(src.bits + (y + y0) % src.h * src.stride); unsigned *s = row + sx;
+        unsigned sx = (x + x0) % src.width; unsigned *row = (unsigned *)(src.bits + (y + y0) % src.height * src.stride); unsigned *s = row + sx;
         for (int n = b - a; n != 0; --n) {
             BODY
-            ++d; ++s; if (++sx >= src.w) { sx = 0; s = row; }
+            ++d; ++s; if (++sx >= src.width) { sx = 0; s = row; }
         }
     } while (--count);
     SC4_EMMS();

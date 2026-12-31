@@ -1,51 +1,10 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cS3DTransform.h"
+
 typedef unsigned int uint32_t;
 
-struct cS3DVector3_007B1900
-{
-	float x, y, z;
-	cS3DVector3_007B1900() {}
-	cS3DVector3_007B1900(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_007B1900(const cS3DVector3_007B1900 &v) : x(v.x), y(v.y), z(v.z) {}
-	cS3DVector3_007B1900 &operator=(const cS3DVector3_007B1900 &v) { x = v.x; y = v.y; z = v.z; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-};
-struct cS3DMatrix3_007B1900
-{
-	cS3DVector3_007B1900 rows[3];
-	void SetColumn_007B1900(int i, const cS3DVector3_007B1900 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_007B1900(0, cS3DVector3_007B1900(1.0f, 0.0f, 0.0f));
-		SetColumn_007B1900(1, cS3DVector3_007B1900(0.0f, 1.0f, 0.0f));
-		SetColumn_007B1900(2, cS3DVector3_007B1900(0.0f, 0.0f, 1.0f));
-	}
-};
 // changeFlags: 1 = translated, 2 = scaled
-struct cS3DTransform_007B1900
-{
-	unsigned char changeCount;
-	unsigned char changeFlags;
-	cS3DMatrix3_007B1900 rotation;    // +0x04
-	cS3DVector3_007B1900 position;    // +0x28
-	float scale;             // +0x34
-	cS3DTransform_007B1900() { SetIdentity(); }
-	void SetIdentity()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position = cS3DVector3_007B1900(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	void SetPosition(const cS3DVector3_007B1900 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= 1;
-		++changeCount;
-	}
-};
 struct cGZPersistResourceKey
 {
 	uint32_t type, group, instance;
@@ -289,7 +248,7 @@ public:
 	virtual uint32_t Release();   // +0x08
 	virtual void SetVisible(int state);   // +0x0C
 	virtual void vfn_0x10_007B1900(); virtual void vfn_0x14_007B1900(); virtual void vfn_0x18();
-	virtual void SetTransform(const cS3DTransform_007B1900 &transform);   // +0x1C
+	virtual void SetTransform(const cS3DTransform &transform);   // +0x1C
 };
 class cISceneModelManager_007B1900
 {
@@ -503,8 +462,8 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		{
 			cIS3DCamera_007B1900 *camera = gCamera_007B1900;
 			float unitsPerPixel = camera->GetUnitsPerPixel();
-			cS3DVector3_007B1900 position(camera->GetViewportWidth() * unitsPerPixel * 0.5f, 0.0f, camera->GetViewportHeight() * unitsPerPixel * 0.5f);
-			cS3DTransform_007B1900 transform;
+			cS3DVector3 position(camera->GetViewportWidth() * unitsPerPixel * 0.5f, 0.0f, camera->GetViewportHeight() * unitsPerPixel * 0.5f);
+			cS3DTransform transform;
 			transform.SetPosition(position);
 			mGlobalModel->SetTransform(transform);
 			mGlobalModel->SetVisible(0);

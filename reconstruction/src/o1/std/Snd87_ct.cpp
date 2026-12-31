@@ -6,31 +6,13 @@
 #include <string>
 #include "cRZString.h"
 #include <string.h>
+#include "cRZCriticalSection.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
 template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
 
 struct IComBase
 {

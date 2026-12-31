@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 #undef VP_
 #undef VP
 #undef V1
@@ -23,7 +24,6 @@ struct Gr7A_007A9D60 {
 };
 struct Src7A_007A9D60 { V1 V1 V1 virtual Gr7A_007A9D60 *Get(); };
 extern Src7A_007A9D60 *DAT_00b43ca0_007A9D60;
-struct Tm7A_007A9D60 { char Running(); void Start(); int Elapsed(); void Restart(); };
 struct Rn7A_007A9D60 { double Uniform(); };
 struct Cl7A_007A9D60 { float x, y, vx, vy; unsigned type; unsigned char alpha; };
 struct Nd7A_007A9D60 { Nd7A_007A9D60 *next; Nd7A_007A9D60 *prev; Cl7A_007A9D60 c; };
@@ -62,15 +62,15 @@ bool cSC4WinRegionClouds_007A9D60::GZPaint()
     {
         return true;
     }
-    Tm7A_007A9D60 *tm = (Tm7A_007A9D60 *)(&unknown_0x0d8);
+    cRZTimer *tm = (cRZTimer *)(&unknown_0x0d8);
     float dt = 0.0f;
-    if (!tm->Running())
+    if (!tm->IsTimerRunning())
     {
         tm->Start();
     }
     else
     {
-        int el = tm->Elapsed(); int lim = 200;
+        int el = tm->GetElapsedTime(); int lim = 200;
         dt = (float)mn7A_007A9D60(el, lim) * 0.001f;
         tm->Restart();
     }

@@ -6,26 +6,18 @@
 // cIGZWinCtrlMgr_00997DD1 interface at +0x1C, so `this` arrives adjusted.
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
+#include "cIGZFont.h"
 
 template <int N> struct Idx_00997DD1 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00997DD1<N>); };
 template <> struct Fill<0> {};
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 // a window as the factory styles it (slots by offset)
 class cIGZWin : public cIGZUnknown
 {
-};
-class cIGZFont_00997DD1 : public Fill<0x94 / 4>
-{
-public:
-	virtual int32_t CharHeight(uint32_t a, uint32_t b);   // +0x94
 };
 class cIGZWinBMPImage_00997DD1 : public Fill<0x2C / 4>
 {
@@ -51,7 +43,7 @@ public:
 	virtual void vfn_0x70_00997DD1(); virtual void vfn_0x74_00997DD1(); virtual void vfn_0x78_00997DD1(); virtual void vfn_0x7c_00997DD1();
 	virtual void vfn_0x80_00997DD1(); virtual void vfn_0x84_00997DD1(); virtual void vfn_0x88_00997DD1(); virtual void vfn_0x8c_00997DD1();
 	virtual void vfn_0x90_00997DD1(); virtual void vfn_0x94_00997DD1();
-	virtual void SetFont(cIGZFont_00997DD1 *font);                   // +0x98
+	virtual void SetFont(cIGZFont *font);                   // +0x98
 	virtual void SetColor(uint32_t which, uint32_t color);  // +0x9C
 	virtual void vfn_0xa0_00997DD1(); virtual void vfn_0xa4_00997DD1();
 	virtual void SetBackgroundColor(uint32_t color);        // +0xA8
@@ -71,7 +63,7 @@ public:
 	virtual void vfn_0xc_00997DD1(); virtual void vfn_0x10_00997DD1(); virtual void vfn_0x14_00997DD1();
 	virtual void SetArea(int32_t l, int32_t t, int32_t r, int32_t b);   // +0x18
 	virtual void vfn_0x1c_00997DD1(); virtual void vfn_0x20_00997DD1();
-	virtual void SetFont(cIGZFont_00997DD1 *font);                    // +0x24
+	virtual void SetFont(cIGZFont *font);                    // +0x24
 	virtual void vfn_0x28_00997DD1(); virtual void vfn_0x2c_00997DD1();
 	virtual void SetColor(uint32_t which, uint32_t color);   // +0x30
 	virtual void SetFontColor(uint32_t color);              // +0x34
@@ -123,7 +115,7 @@ public:
 	virtual void SetStyle(uint32_t states, cIGZWinBMPImage_00997DD1 *image, int32_t *rect);   // +0x30
 	virtual void vfn_0x34_00997DD1(); virtual void vfn_0x38_00997DD1(); virtual void vfn_0x3c_00997DD1();
 	virtual void vfn_0x40_00997DD1(); virtual void vfn_0x44_00997DD1(); virtual void vfn_0x48_00997DD1();
-	virtual void SetFont(cIGZFont_00997DD1 *font);                    // +0x4C
+	virtual void SetFont(cIGZFont *font);                    // +0x4C
 	virtual void vfn_0x50_00997DD1(); virtual void vfn_0x54_00997DD1(); virtual void vfn_0x58_00997DD1();
 	virtual void SetFontColor(uint32_t which, uint32_t color);   // +0x5C
 	virtual void vfn_0x60_00997DD1(); virtual void vfn_0x64_00997DD1(); virtual void vfn_0x68_00997DD1();
@@ -194,8 +186,8 @@ class cIGZWinCtrlMgr_00997DD1 : public cIGZUnknown
 public:
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual cIGZFont_00997DD1 *SystemFont(uint32_t id);
-	virtual void SetSystemFont_00997DD1(uint32_t id, cIGZFont_00997DD1 *font);
+	virtual cIGZFont *SystemFont(uint32_t id);
+	virtual void SetSystemFont_00997DD1(uint32_t id, cIGZFont *font);
 	virtual cIGZWinBMPImage_00997DD1 *SystemBMP_00997DD1(uint32_t id);
 	virtual void SetSystemBMP_00997DD1(uint32_t id, cIGZWinBMPImage_00997DD1 *bmp);
 	// (overloads: cl puts the later declaration first, so the 6-argument one is +0x28)
@@ -240,7 +232,7 @@ class cGZWinCtrlMgrBase4_00997DD1 { public: virtual void vfn_0_00997DD1(); char 
 class cGZWinCtrlMgr_00997DD1 : public cGZWinCtrlMgrBase0_00997DD1, public cGZWinCtrlMgrBase4_00997DD1, public cIGZWinCtrlMgr_00997DD1
 {
 public:
-	cIGZFont_00997DD1 *GetFont(uint32_t id);   // 0x00996D25
+	cIGZFont *GetFont(uint32_t id);   // 0x00996D25
 	virtual bool CreateDefaultCtrl(uint32_t id, uint32_t riid, void **out);
 };
 
@@ -390,7 +382,7 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 			result = edit->QueryInterface(riid, out);
 			if (result)
 			{
-				cIGZFont_00997DD1 *font = SystemFont(0x68963C4C);
+				cIGZFont *font = SystemFont(0x68963C4C);
 				int32_t height;
 				if (font)
 					height = (int32_t)(font->CharHeight(0, 0) * 1.5f);
@@ -418,7 +410,7 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 		if (result)
 		{
 			cIGZWinBMPImage_00997DD1 *image = SystemBMP_00997DD1(id == 0x68963E48 ? 0xA8963EF3 : 0xC8963EF6);
-			cIGZFont_00997DD1 *font = GetFont(0xC8963C5C);
+			cIGZFont *font = GetFont(0xC8963C5C);
 			int32_t rect[4];
 			if (image)
 				image->GetRect(rect);

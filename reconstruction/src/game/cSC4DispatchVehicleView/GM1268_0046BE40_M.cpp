@@ -4,15 +4,7 @@
 #include <set>
 #include <map>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-
-class cISC4Occupant
-{
-public:
-    virtual bool QueryInterface(uint32_t iid, void **result);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-};
+#include "cISC4Occupant.h"
 
 struct sDispatchVehicle                     // 0x110 bytes, node +0x14
 {

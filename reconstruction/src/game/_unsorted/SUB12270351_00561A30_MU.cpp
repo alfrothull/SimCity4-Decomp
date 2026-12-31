@@ -1,4 +1,5 @@
 //@@block 00561A30
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,10 +7,8 @@
 #define V4 V2 V2
 #define V8 V4 V4
 #define V16 V8 V8
-extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-struct Vec3_561A30_00561A30 { float x, y, z; };
-struct BBox_561A30_00561A30 { Vec3_561A30_00561A30 mn, mx; BBox_561A30_00561A30(); };
+struct BBox_561A30_00561A30 { cS3DVector3 mn, mx; BBox_561A30_00561A30(); };
 struct Occ_561A30_00561A30;
 struct Node_561A30_00561A30 { Node_561A30_00561A30* next; Node_561A30_00561A30* prev; Occ_561A30_00561A30* item; };
 struct OList_561A30_00561A30 { Node_561A30_00561A30* head; OList_561A30_00561A30(); ~OList_561A30_00561A30(); };
@@ -28,7 +27,7 @@ struct OccMgr_561A30_00561A30 {
     virtual bool Query(OList_561A30_00561A30*, Pt_561A30_00561A30*, Pt_561A30_00561A30*, unsigned, int);
 };
 struct Terr_561A30_00561A30 { V8 V4 V1 virtual float Alt(int, int); V16 V4 virtual bool Blocked(int, int); };
-struct Ent_561A30_00561A30 { V8 V2 virtual void Bounds(Vec3_561A30_00561A30*, Vec3_561A30_00561A30*); };
+struct Ent_561A30_00561A30 { V8 V2 virtual void Bounds(cS3DVector3*, cS3DVector3*); };
 struct Ent2_561A30_00561A30 { V2 V1 virtual Ent_561A30_00561A30* F3(); };
 struct Net3_00561A30 {
     V4 V2 virtual Net3_00561A30* Get(int, int, int);

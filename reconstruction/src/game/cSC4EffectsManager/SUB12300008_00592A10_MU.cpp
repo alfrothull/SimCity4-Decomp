@@ -4,11 +4,18 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cIGZCOM.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4PropOccupantVisualEffect.h"
+#include "cISC4View3DWin.h"
+#include "cISC4VisualEffect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct cS3DVector2_00592A10
 {
     float x, y;
@@ -16,38 +23,29 @@ struct cS3DVector2_00592A10
     cS3DVector2_00592A10(float px, float py) : x(px), y(py) {}
 };
 extern float gUnsetComponent_00592A10;                 // 0x00B22C5C: value of an unset vector component, as in 0x0058F720
-struct cS3DVector3_00592A10
-{
-    float x, y, z;
-    cS3DVector3_00592A10() : x(gUnsetComponent_00592A10), y(gUnsetComponent_00592A10), z(gUnsetComponent_00592A10) {}   // stored for the prop position at 0x00592CB0
-    cS3DVector3_00592A10(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    cS3DVector3_00592A10(const cS3DVector3_00592A10 &o) : x(o.x), y(o.y), z(o.z) {}
-    cS3DVector3_00592A10 &operator=(const cS3DVector3_00592A10 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    float &operator[](int i) { return (&x)[i]; }
-};
 struct cS3DMatrix3_00592A10
 {
-    cS3DVector3_00592A10 rows[3];
+    cS3DVector3 rows[3];
     // codegen-only: __forceinline because plain inline leaves a call here; the original expands it (as in 0x0058F720)
     __forceinline cS3DMatrix3_00592A10() {}
-    void SetColumn(int i, const cS3DVector3_00592A10 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+    void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
     void SetIdentity()
     {
-        SetColumn(0, cS3DVector3_00592A10(1.0f, 0.0f, 0.0f));
-        SetColumn(1, cS3DVector3_00592A10(0.0f, 1.0f, 0.0f));
-        SetColumn(2, cS3DVector3_00592A10(0.0f, 0.0f, 1.0f));
+        SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+        SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+        SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
     }
 };
 // codegen-only: __forceinline on the transform helpers, because plain inline leaves calls
 // (tested); the original has them expanded.
-struct cS3DTransform_00592A10
+struct cS3DTransform
 {
     unsigned char changeCount;     // +0x0
     unsigned char changeFlags;     // +0x1; 1: moved
     cS3DMatrix3_00592A10 rotation;       // +0x4
-    cS3DVector3_00592A10 position;          // +0x28
+    cS3DVector3 position;          // +0x28
     float scale;            // +0x34
-    __forceinline cS3DTransform_00592A10()
+    __forceinline cS3DTransform()
     {
         rotation.SetIdentity();
         scale = 1.0f;
@@ -55,7 +53,7 @@ struct cS3DTransform_00592A10
         changeFlags = 0;
         changeCount = 0;
     }
-    __forceinline void SetTranslation(const cS3DVector3_00592A10 &p)
+    __forceinline void SetTranslation(const cS3DVector3 &p)
     {
         position = p;
         changeFlags |= 1;
@@ -73,29 +71,8 @@ public:
     virtual const cRZString &operator[](int index) const; // +0x40, cRZCmdLine
 };
 struct cLockable_00592A10 { V1 V1 V1 virtual void Lock(); virtual void Unlock(); };   // +0x0c, +0x10
-struct cISC4VisualEffect : cIGZUnknown
-{
-    virtual void Start(int transition);      // +0x0c
-    virtual void Stop(int transition);       // +0x10
-    V1 V1 V1
-    virtual void SetTransform(const cS3DTransform_00592A10 &transform);   // +0x20
-    V1 V1 V1
-    virtual void SetParameter(int id, const float *values, int count);   // +0x30
-};
 struct cEffectResource_00592A10 : cIGZUnknown { V1 V1 virtual void Apply(cLockable_00592A10 *target); };   // +0x14
-struct cISC4Occupant { V4 V4 V1 virtual void SetPosition(const cS3DVector3_00592A10 &position); };   // +0x24
-struct cISC4PropOccupantVisualEffect : cIGZUnknown
-{
-    virtual cISC4Occupant *AsOccupant();     // +0x0c
-    V1 V1
-    virtual void vfn_0x18(const char *name);   // the meaning is not proven
-    virtual void vfn_0x1c(int value);
-};
-struct cIGZCOM { V1 V1 V1 virtual bool GetClassObject(unsigned clsid, unsigned iid, void **object); };   // +0x0c
-struct cResourceKey_00592A10 { unsigned type, group, instance; cResourceKey_00592A10(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {} };
-struct cIGZPersistResourceManager { V4 virtual bool GetResource(const cResourceKey_00592A10 &key, unsigned iid, void **object, unsigned flags, void *context); };   // +0x10
-struct cISC4View3DWin { V16 V16 V4 V4 V4 V1 virtual void SetErrorReportString(const char *text); };   // +0xb4
-struct cISC4OccupantManager { V16 V4 virtual bool InsertOccupant(cISC4Occupant *occupant, int flags); };   // +0x50
+struct cGZPersistResourceKey { unsigned type, group, instance; cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {} };
 struct cEffectReplay_00592A10 { V1 virtual void Toggle(); };   // +0x04
 struct cEffectFile_00592A10 { V4 V4 virtual bool IsRecording(); V1 virtual const char *GetFileName(); };   // +0x20, +0x28
 class cSC4EffectMaps { public: void ClearMaps(); };   // 0x586700
@@ -121,7 +98,7 @@ inline void SetEffectRect_00592A10(cISC4VisualEffect *effect, const cEffectRect_
     values[1] = (float)rect.top;
     values[2] = (float)rect.right;
     values[3] = (float)rect.bottom;
-    effect->SetParameter(12, values, 4);
+    effect->SetFloatParams(12, values, 4);
 }
 // codegen-only: the getter; with the global used directly rel is 0.033
 inline cISC4OccupantManager *GetOccupantManager_00592A10() { return gOccupantManager_00592A10; }
@@ -146,7 +123,7 @@ public:
     char pad_0xddc[0xde4 - 0xddc];
     cS3DVector2_00592A10 cheatPosition;                      // +0xde4
     void KillOrphanedEffects();              // 0x58DCE0
-    cS3DVector3_00592A10 SurfacePointTo3D(const cS3DVector2_00592A10 &point);   // 0x58DE30
+    cS3DVector3 SurfacePointTo3D(const cS3DVector2_00592A10 &point);   // 0x58DE30
     bool DoEffectCheat(cRZCmdLine *arguments);
 };
 #pragma code_seg(".text$00592A10")
@@ -174,9 +151,9 @@ bool cSC4EffectsManager::DoEffectCheat(cRZCmdLine *arguments)
         }
         if ((*arguments)[0] == "load")
         {
-            cResourceKey_00592A10 key(0xea5118b0, 0xea5118b1, 1);
+            cGZPersistResourceKey key(0xea5118b0, 0xea5118b1, 1);
             cRZAutoRefCount<cEffectResource_00592A10> resource;
-            gResourceManager_00592A10->GetResource(key, 0xca51189b, reinterpret_cast<void **>(&resource.p), 0, 0);
+            gResourceManager_00592A10->GetPrivateResource(key, 0xca51189b, reinterpret_cast<void **>(&resource.p), 0, 0);
             lock.Lock();
             resource->Apply(&lock);
             lock.Unlock();
@@ -199,17 +176,17 @@ bool cSC4EffectsManager::DoEffectCheat(cRZCmdLine *arguments)
             if (prop)
             {
                 if (arguments->argc() > 1)
-                    prop->vfn_0x18((*arguments)[1].ToChar());
+                    prop->SetEffectType((*arguments)[1].ToChar());
                 else
-                    prop->vfn_0x18("pothole");
-                cS3DVector3_00592A10 position;
+                    prop->SetEffectType("pothole");
+                cS3DVector3 position(gUnsetComponent_00592A10);
                 if (arguments->argc() > 3)
                     position = SurfacePointTo3D(cS3DVector2_00592A10((float)RZStringToDoubleA_00592A10(arguments->argv(2)), (float)RZStringToDoubleA_00592A10(arguments->argv(3))));
                 else
                     position = SurfacePointTo3D(cheatPosition);
-                prop->AsOccupant()->SetPosition(position);
+                prop->AsOccupant()->SetPosition(reinterpret_cast<const cS3DVector3 *>(&position));
                 GetOccupantManager_00592A10()->InsertOccupant(prop->AsOccupant(), 0);
-                prop->vfn_0x1c(1);
+                prop->StartEffect(1);
             }
             return true;
         }
@@ -262,25 +239,25 @@ bool cSC4EffectsManager::DoEffectCheat(cRZCmdLine *arguments)
     {
         if (arguments->argc() > 3)
         {
-            cS3DTransform_00592A10 transform;
-            cS3DVector3_00592A10 pos;
+            cS3DTransform transform;
+            cS3DVector3 pos(gUnsetComponent_00592A10);
             pos.x = (float)RZStringToDoubleA_00592A10(arguments->argv(1));
             pos.y = (float)RZStringToDoubleA_00592A10(arguments->argv(2));
             pos.z = (float)RZStringToDoubleA_00592A10(arguments->argv(3));
             transform.SetTranslation(pos);
-            cheatEffects[index]->SetTransform(transform);
+            cheatEffects[index]->SetSourceTransform(transform);
         }
         else
         {
-            cS3DTransform_00592A10 transform;
-            cS3DVector3_00592A10 pos;
+            cS3DTransform transform;
+            cS3DVector3 pos(gUnsetComponent_00592A10);
             if (arguments->argc() > 2)
                 pos = SurfacePointTo3D(cS3DVector2_00592A10((float)RZStringToDoubleA_00592A10(arguments->argv(1)), (float)RZStringToDoubleA_00592A10(arguments->argv(2))));
             else
                 pos = SurfacePointTo3D(cheatPosition);
             pos.y += 4.0f;
             transform.SetTranslation(pos);
-            cheatEffects[index]->SetTransform(transform);
+            cheatEffects[index]->SetSourceTransform(transform);
         }
     }
     cheatEffects[index]->Start(0);

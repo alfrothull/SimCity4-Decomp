@@ -3,22 +3,8 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
 
-// cRZFile as far as it is used here
-class cRZFile
-{
-public:
-	cRZFile(const cRZString &path);   // 0x918C00
-	~cRZFile();                       // 0x918C70
-	bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);   // 0x919B00
-	bool SetLength(uint32_t length);              // 0x9188F1
-	int32_t SeekToPosition(int32_t position);     // 0x918374
-	bool Write(const void *data, uint32_t size);  // 0x9183AD
-	bool Close();                                 // 0x9188A5
-private:
-	char pad_0x00[0x80];
-};
 bool RZFileRemove_007BA580(const cRZString &path);         // 0x91A1A6
 void RZSplitPath_007BA580(const char *path, char *drive, char *directory, char *name, char *extension);   // 0x917BCB
 extern const char *gDescriptionExtension_00B0DBEC_007BA580;

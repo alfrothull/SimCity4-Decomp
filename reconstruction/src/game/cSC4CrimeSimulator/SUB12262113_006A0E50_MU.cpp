@@ -3,29 +3,15 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4City.h"
+#include "gzcom.h"
 
-typedef unsigned int uint32_t;
-
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-struct cIGZFramework : cIGZUnknown
-{
-	virtual void vfn_0x0c_006A0E50();
-	virtual void vfn_0x10_006A0E50();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006A0E50 : cIGZUnknown
-{
-	virtual void *Allocate(uint32_t size);
-	virtual void Deallocate(void *block);
-};
-struct AllocHold_006A0E50 { cIGZAllocatorService_006A0E50 *p; ~AllocHold_006A0E50(); };	// 0x411870
-extern cIGZAllocatorService_006A0E50 *gOccupantListAllocService_006A0E50;	// 0xB207E4
+struct AllocHold_006A0E50 { cIGZAllocatorService *p; ~AllocHold_006A0E50(); };	// 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_006A0E50;	// 0xB207E4
 
 // Standard allocator over the framework's allocator service.
 template <class T> class ListAlloc_006A0E50
@@ -40,7 +26,7 @@ public:
 	template <class U> ListAlloc_006A0E50(const ListAlloc_006A0E50<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006A0E50 *Service_006A0E50()
+	static cIGZAllocatorService *Service_006A0E50()
 	{
 		if (gOccupantListAllocService_006A0E50 == 0)
 		{
@@ -79,7 +65,6 @@ struct cS3DVector3_006A0E50
 	}
 	float x, y, z;
 };
-struct cPoint3_006A0E50 { float x, y, z; };
 
 struct cISC4Occupant_006A0E50 : cIGZUnknown
 {
@@ -137,7 +122,7 @@ struct cSC4CrimePropFilter_006A0E50 : cSC4OccupantFilter_006A0E50
 	virtual bool vfn_0x14_006A0E50(uint32_t type);
 };
 
-struct cISC4OccupantManager_006A0E50 : cIGZUnknown
+struct cISC4OccupantManager : cIGZUnknown
 {
 	virtual void vfn_0x0c_006A0E50();
 	virtual void vfn_0x10_006A0E50();
@@ -172,7 +157,7 @@ struct cISC4OccupantManager_006A0E50 : cIGZUnknown
 	virtual void vfn_0x84_006A0E50();
 	virtual void vfn_0x88_006A0E50();
 	virtual void vfn_0x8c_006A0E50();
-	virtual bool GetOccupants(OccupantList_006A0E50 *occupants, const cPoint3_006A0E50 *minimum, const cPoint3_006A0E50 *maximum,
+	virtual bool GetOccupants(OccupantList_006A0E50 *occupants, const cS3DVector3 *minimum, const cS3DVector3 *maximum,
 		cISC4OccupantFilter_006A0E50 *filter, int limit);
 	virtual void vfn_0x94_006A0E50();
 	virtual void vfn_0x98_006A0E50();
@@ -187,42 +172,7 @@ struct cISC4OccupantManager_006A0E50 : cIGZUnknown
 	virtual void vfn_0xbc_006A0E50();
 	virtual void ReleaseOccupantList(OccupantList_006A0E50 *occupants);
 };
-struct cISC4City_006A0E50 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006A0E50();
-	virtual void vfn_0x10_006A0E50();
-	virtual void vfn_0x14_006A0E50();
-	virtual void vfn_0x18_006A0E50();
-	virtual void vfn_0x1c_006A0E50();
-	virtual void vfn_0x20_006A0E50();
-	virtual void vfn_0x24_006A0E50();
-	virtual void vfn_0x28_006A0E50();
-	virtual void vfn_0x2c_006A0E50();
-	virtual void vfn_0x30_006A0E50();
-	virtual void vfn_0x34_006A0E50();
-	virtual void vfn_0x38_006A0E50();
-	virtual void vfn_0x3c_006A0E50();
-	virtual void vfn_0x40_006A0E50();
-	virtual void vfn_0x44_006A0E50();
-	virtual void vfn_0x48_006A0E50();
-	virtual void vfn_0x4c_006A0E50();
-	virtual void vfn_0x50_006A0E50();
-	virtual void vfn_0x54_006A0E50();
-	virtual void vfn_0x58_006A0E50();
-	virtual void vfn_0x5c_006A0E50();
-	virtual void vfn_0x60_006A0E50();
-	virtual void vfn_0x64_006A0E50();
-	virtual void vfn_0x68_006A0E50();
-	virtual void vfn_0x6c_006A0E50();
-	virtual void vfn_0x70_006A0E50();
-	virtual void vfn_0x74_006A0E50();
-	virtual void vfn_0x78_006A0E50();
-	virtual void vfn_0x7c_006A0E50();
-	virtual void vfn_0x80_006A0E50();
-	virtual void vfn_0x84_006A0E50();
-	virtual cISC4OccupantManager_006A0E50 *GetOccupantManager();
-};
-extern cISC4City_006A0E50 *gCity_006A0E50;	// 0xB43CEC
+extern cISC4City *gCity_006A0E50;	// 0xB43CEC
 
 class cSC4CrimeSimulator_006A0E50
 {
@@ -232,7 +182,7 @@ public:
 #pragma code_seg(".text$006A0E50")
 cISC4CrimeProp_006A0E50 *cSC4CrimeSimulator_006A0E50::GetNearestCrimeProp(const cS3DVector3_006A0E50 &position, float radius)
 {
-	cPoint3_006A0E50 maximum, minimum;
+	cS3DVector3 maximum, minimum;
 	minimum.y = -3.4028235e+38f;
 	maximum.y = 3.4028235e+38f;
 	cISC4CrimeProp_006A0E50 *nearest = 0;
@@ -240,7 +190,7 @@ cISC4CrimeProp_006A0E50 *cSC4CrimeSimulator_006A0E50::GetNearestCrimeProp(const 
 	minimum.z = position.z - radius;
 	maximum.x = radius + position.x;
 	maximum.z = radius + position.z;
-	cRZAutoRefCount<cISC4OccupantManager_006A0E50> manager_006A0E50(gCity_006A0E50->GetOccupantManager());
+	cRZAutoRefCount<cISC4OccupantManager> manager_006A0E50(gCity_006A0E50->GetOccupantManager());
 	float nearestDistance = radius;
 	cS3DVector3_006A0E50 offset;
 	cRZAutoRefCount<cISC4OccupantFilter_006A0E50> filter(new cSC4CrimePropFilter_006A0E50);

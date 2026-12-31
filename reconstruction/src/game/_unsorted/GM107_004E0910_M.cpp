@@ -1,8 +1,8 @@
-struct G107T_004E0910 { char b[0x18]; unsigned Elapsed(); void Reset(); };
+#include "cRZTimer.h"
 extern const float DAT_00a867ac;
 struct G107_004E0910 {
     char pad_0xad[0x100];
-    G107T_004E0910 timer;
+    cRZTimer timer;
     float fps;
     char pad_0x11c[0x150 - 0x11c];
     int frames;
@@ -11,9 +11,9 @@ struct G107_004E0910 {
 #pragma code_seg(".text$004E0910")
 bool G107_004E0910::GZPaint() {
     frames++;
-    unsigned e = timer.Elapsed();
+    unsigned e = timer.GetElapsedTime();
     fps = DAT_00a867ac / (float)e;
-    timer.Reset();
+    timer.Restart();
     return true;
 }
 #pragma code_seg()

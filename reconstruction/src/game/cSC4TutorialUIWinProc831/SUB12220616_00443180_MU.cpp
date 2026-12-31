@@ -1,55 +1,6 @@
 #include <map>
-typedef unsigned int uint32_t;
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *object)                 // 0x005447B0
-	{
-		T *old = p;
-		if (object != old)
-		{
-			if (object)
-				object->AddRef();
-			p = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)   // 0x0054DB10
-	{
-		if (&other != this)
-			*this = other.p;
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	void **AsPPVoid()                                     // 0x004F20A0
-	{
-		T *old = p;
-		if (old)
-		{
-			p = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&p);
-	}
-private:
-	T *p;
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
+#include "cRZAutoRefCount.h"
+#include "gzcom.h"
 class cIGZWin : public cIGZUnknown
 {
 public:
@@ -78,12 +29,12 @@ public:
 	virtual void vfn_0x84_00443180(); virtual void vfn_0x88_00443180(); virtual void vfn_0x8c_00443180(); virtual void vfn_0x90_00443180();
 	virtual bool vfn_0x94(int windowId, uint32_t id, void **object);   // +0x94
 };
-class cISC4App_00443180 : public cIGZUnknown
+class cISC4App : public cIGZUnknown
 {
 public:
 	virtual cIGZWinMgr *GetWindowManager();               // +0x0c
 };
-extern cISC4App_00443180 *DAT_00b43dc4_00443180;
+extern cISC4App *DAT_00b43dc4_00443180;
 extern std::map<unsigned long, uint32_t> DAT_00b2140c_00443180;   // window id -> number of hints shown
 void FUN_00442ef0_00443180(uint32_t, uint32_t, cIGZWin *window, cIGZWin *uiWindow);
 class cSC4TutorialUIWinProc_00443180
@@ -101,7 +52,7 @@ public:
 void cSC4TutorialUIWinProc_00443180::ShowUIHintsForUsers()
 {
 	cIGZWin *window = GetWindow_00443180();
-	cISC4App_00443180 *app = DAT_00b43dc4_00443180;
+	cISC4App *app = DAT_00b43dc4_00443180;
 	if (window && app)
 	{
 		DAT_00b2140c_00443180.clear();

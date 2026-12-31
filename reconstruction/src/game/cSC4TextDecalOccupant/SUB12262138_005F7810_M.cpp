@@ -1,39 +1,17 @@
 //@@block 005F7810
 #include <stddef.h>
 #include <algorithm>
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZSerializable.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "gzcom.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	T *p;
-};
-
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct cS3DVector2 { float x, z; };
 struct cTextureSize { unsigned int width, height; };
 
@@ -55,8 +33,6 @@ public:
 class cISTETerrain { public: V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };     // +0x34
 struct cSC4ViewInfo { int pad_0x00[6]; long zoom; };
 class cISC4View { public: V4 V4 V1 V1 virtual cSC4ViewInfo *GetInfo(); };                    // +0x28
-class cISC4Occupant;
-class cISC4OccupantManager { public: V16 V4 V4 virtual void MoveOccupant(cISC4Occupant *occupant, int); };   // +0x60
 extern cISTETerrain *gTerrain;
 extern cISC4View *gView;
 extern cISC4OccupantManager *gOccupantManager;
@@ -64,8 +40,6 @@ extern float gDecalHeights[][4];
 
 class cISC4TextDecalOccupant : public cIGZUnknown {};
 class cISCPropertyHolder : public cIGZUnknown {};
-class cIGZSerializable : public cIGZUnknown {};
-class cISC4Occupant : public cIGZUnknown { public: V16 V4 V4 V4 V1 virtual bool IsFlagSet(int flag); };   // +0x80
 class cSC4Occupant : public cISCPropertyHolder, public cIGZSerializable, public cISC4Occupant
 {
 public:

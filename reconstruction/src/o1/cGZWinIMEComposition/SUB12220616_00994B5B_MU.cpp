@@ -2,9 +2,51 @@
 // cGZWinIMEComposition_00994B5B::GZPaint: underlines the characters of the composition text.
 #include <vector>
 #include "models/GZWinCore.h"
-#include "cIGZFont.h"
 
 uint32_t RZCharLength_00994B5B(const char *text, uint32_t length, int32_t codePage);   // 0x009106A9
+
+class cIGZFont_00994B5B : public cIGZUnknown
+{
+public:
+	virtual void Slot03() = 0;
+	virtual void Slot04() = 0;
+	virtual void Slot05() = 0;
+	virtual void Slot06() = 0;
+	virtual void Slot07() = 0;
+	virtual void Slot08() = 0;
+	virtual void Slot09() = 0;
+	virtual void Slot10() = 0;
+	virtual void Slot11() = 0;
+	virtual void Slot12() = 0;
+	virtual void Slot13() = 0;
+	virtual void Slot14() = 0;
+	virtual void Slot15() = 0;
+	virtual void Slot16() = 0;
+	virtual void Slot17() = 0;
+	virtual void Slot18() = 0;
+	virtual void Slot19() = 0;
+	virtual void Slot20() = 0;
+	virtual void Slot21() = 0;
+	virtual void Slot22() = 0;
+	virtual void Slot23() = 0;
+	virtual void Slot24() = 0;
+	virtual void Slot25() = 0;
+	virtual void Slot26_00994B5B() = 0;
+	virtual void Slot27() = 0;
+	virtual void Slot28() = 0;
+	virtual void Slot29_00994B5B() = 0;
+	virtual void Slot30_00994B5B() = 0;
+	virtual void Slot31() = 0;
+	virtual void Slot32() = 0;
+	virtual void Slot33() = 0;
+	virtual void Slot34() = 0;
+	virtual void Slot35_00994B5B() = 0;
+	virtual void Slot36_00994B5B() = 0;
+	virtual uint32_t CharHeight(cIGZString *text, uint32_t flags) = 0;   // slot 37 (meaning not known)
+	virtual uint32_t GetSizeAboveBaseline() = 0;                                 // slot 38 (meaning not known)
+	virtual void Slot39_00994B5B() = 0;
+	virtual int32_t GetAdvanceWidth(const char *text, uint32_t length) = 0;   // slot 40
+};
 
 // (the string object at +0xD8 of a text window: the text at +0xDC and the slots used here)
 class cGZWinTextView_00994B5B
@@ -81,7 +123,7 @@ public:
 protected:
 	cRZString text;                 // +0xDC
 	uint8_t unknownF0[0x1A0 - 0xF0];
-	cIGZFont *font;                 // +0x1A0
+	cIGZFont_00994B5B *font;                 // +0x1A0
 	uint8_t unknown1A4[0x2BC - 0x1A4];
 };
 

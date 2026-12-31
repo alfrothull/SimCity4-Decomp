@@ -1,14 +1,7 @@
 #include <deque>
 #include <list>
+#include "cRZAutoRefCount.h"
 struct PathTexture_007DDC50 { unsigned int AddRef(); int Release(); };   // 0x4664A0, 0x8090E0
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *p;
-};
 struct PathVertex_007DDC50 { float x, y, z; };
 struct Path
 {

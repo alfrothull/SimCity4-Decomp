@@ -3,11 +3,7 @@
 #include <set>
 #include <hash_set>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t id, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-};
+#include "gzcom.h"
 struct tCellPoint_0062CD50
 {
 	int x; int z;

@@ -12,24 +12,13 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "cIGZPersistDBRecord.h"
 
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistDBRecord;
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
 class cIGZPersistRESIDtoExtensionMap;
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-};
 
 // an open record object: the first base is 8 bytes and has the Close/Abort
 // slots, cIGZPersistDBRecord is its second base (+8)
@@ -180,26 +169,6 @@ public:
 	virtual uint32_t ReadRecord(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);   // 0x0048C9F0
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 class cGZPersistDBSegment : public cIGZPersistDBSegment

@@ -1,4 +1,6 @@
 //@@block 005E3070
+#include "cS3DVector3.h"
+
 typedef unsigned long u32_005E3070;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,7 +8,6 @@ typedef unsigned long u32_005E3070;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Rect833f_005E3070 { int x0, z0, x1, z1; };
-struct V3_833f_005E3070 { float x, y, z; };
 struct ILot833f_005E3070 {
     V4 V4 V4 virtual u32_005E3070 GetFlags();     // slot 12
     virtual void SetFlags(u32_005E3070 f);        // slot 13
@@ -15,10 +16,10 @@ struct ILot833f_005E3070 {
     V4 virtual void GetCell(int *x, int *z);   // slot 21
 };
 struct IUnk833f_005E3070 { V1 virtual void AddRef(); virtual void Release(); };
-struct IBox833f_005E3070 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(V3_833f_005E3070 *p); };
+struct IBox833f_005E3070 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(cS3DVector3 *p); };
 struct Occ833f_005E3070 {
     V1 virtual void AddRef(); virtual void Release(); virtual void *Get(int i);
-    virtual void SetSize(V3_833f_005E3070 *s); V1 virtual void SetLot(ILot833f_005E3070 *l);
+    virtual void SetSize(cS3DVector3 *s); V1 virtual void SetLot(ILot833f_005E3070 *l);
     V1 virtual void SetEdges(u32_005E3070 m); V1 virtual void SetEdgeArr(int *e); V1 virtual void SetType(u32_005E3070 t);
     IBox833f_005E3070 box;
     Occ833f_005E3070 *Init();   // 0x005E2F40
@@ -59,7 +60,7 @@ bool __cdecl AddRetainingWallOccupant833f_005E3070(ILot833f_005E3070 *lot, bool 
                 {
                     struct { u32_005E3070 edge0, edge1, edge2, edge3; } used = { edges[0] != 0, edges[1] != 0, edges[2] != 0, edges[3] != 0 };
                     wall->SetEdges(((used.edge3 << 1 | used.edge2) << 1 | used.edge1) << 1 | used.edge0);
-                    V3_833f_005E3070 pos, size;
+                    cS3DVector3 pos, size;
                     pos.x = (float)((rect.x0 + rect.x1 + 1) * 16) * 0.5f;
                     pos.y = height;
                     pos.z = (float)((rect.z1 + rect.z0 + 1) * 16) * 0.5f;

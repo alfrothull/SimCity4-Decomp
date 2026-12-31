@@ -10,54 +10,13 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZOStream.h"
+#include "cIGZPersistResource.h"
 
-class cIGZSerializable;
 class cIGZPersistResource2;
 class cIGZVariant;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(cRZAutoRefCount const &other)
-	{
-		p = other.p;
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);
-	T *operator->() const { return p; }
-	T &operator*() const { return *p; }
-	operator T *() const { return p; }
-	void **AsPPVoid() { return (void **)&p; }
-
-	T *p;
-};
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-};
 
 // cIGZOStream's float and double setters are called through these free
 // functions (operator<<-style, returning the stream).
@@ -85,19 +44,6 @@ class cIGZPersistSerializableReferent : public cIGZPersistSerializable2
 {
 public:
 	virtual cIGZPersistResource2 *Resource() const = 0;   // (inferred)
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() const = 0;
 };
 
 class cIGZPersistSerializableReferent;

@@ -20,6 +20,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -28,18 +30,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -71,12 +61,6 @@ public:
 	cIGZWin *p;
 };
 
-// (the same reference copy without the destructor: the code releases by hand)
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 // (the message box window object: the interface sits 0xDC into it)

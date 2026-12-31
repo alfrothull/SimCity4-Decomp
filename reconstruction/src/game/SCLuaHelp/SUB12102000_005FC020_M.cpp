@@ -1,26 +1,6 @@
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned int iid, void** out);
-    virtual unsigned int AddRef();
-    virtual unsigned int Release();
-};
+#include "cISCLua.h"
+#include "gzcom.h"
 struct lua_State;
-struct cISCLua : cIGZUnknown {
-    virtual void S03(); virtual void S04(); virtual void S05();
-    virtual int GetTop();                              // +0x18
-    virtual void S07(); virtual void S08(); virtual void S09(); virtual void S10();
-    virtual void Pop(int n);                           // +0x2C
-    virtual int Type(int index);                       // +0x30
-    virtual void S13();
-    virtual bool IsNumber(int index);                  // +0x38
-    virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
-    virtual double ToNumber(int index);                // +0x5c
-    virtual const char* ToString(int index);           // +0x60
-    virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
-    virtual void PushNil();                            // +0x78
-    virtual void PushNumber(double v);                 // +0x7c
-    virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36();
-    virtual void GetField(const char* name);           // +0x94
-};
 struct sLuaRef {
     cISCLua* p;
     sLuaRef(lua_State* L) : p(0)
@@ -40,7 +20,7 @@ int LuaSetText(lua_State* L)
     sLuaRef lua(L);
     if (lua->GetTop() > 0 && lua->Type(-1) == 4) {
         int id = 0;
-        lua->GetField(kIdField);
+        lua->GetGlobal(kIdField);
         if (lua->IsNumber(-1))
             id = (int)lua->ToNumber(-1);
         lua->Pop(1);

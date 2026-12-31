@@ -2266,7 +2266,7 @@ if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
         print(__doc__)
         sys.exit(USAGE)
-    if any(x in ('-h', '--help') for x in sys.argv[2:]):
+    if sys.argv[1] != 'struct' and any(x in ('-h', '--help') for x in sys.argv[2:]):     # struct lists its options itself
         cmd = sys.argv[1]
         print('\n'.join(l for l in __doc__.splitlines() if l.strip().startswith('./sc4 ' + cmd)) or __doc__)
         if COMMANDS[cmd].__doc__:

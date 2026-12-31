@@ -2,6 +2,7 @@
 #include <list>
 #include <map>
 #include "gzcom.h"
+#include "cIGZWinProc.h"
 
 class cGZMessage;
 class cIGZMessage2_0041DB50;
@@ -25,15 +26,6 @@ public:
 	T *mpObject_0041DB50;
 };
 
-// vtable 0x00A83548
-// codegen-only: novtable, the constructor stores no vtable pointer of this interface; its code is the same without the mark, but cl then also emits an unused vtable
-class __declspec(novtable) cIGZWinProc_0041DB50_0041DB50 : public cIGZUnknown
-{
-public:
-	virtual bool DoWinProcMessage_0041DB50(cIGZWin *window, cGZMessage &message) = 0;                                  // +0x0c
-	virtual bool DoWinMsg_0041DB50(cIGZWin *window, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0; // +0x10
-};
-
 // vtable 0x00A81174, in the object 0x00A83538
 class cIGZMessageTarget_0041DB50_0041DB50
 {
@@ -44,15 +36,16 @@ public:
 	virtual bool DoMessage(cIGZMessage2_0041DB50 *message);                                                              // +0x0c
 };
 
-class cSC4AdvisorUIAdvisorWinProc_0041DB50 : public cIGZWinProc_0041DB50_0041DB50, public cIGZMessageTarget_0041DB50_0041DB50
+// vtable 0x00A83548 (as cIGZWinProc)
+class cSC4AdvisorUIAdvisorWinProc_0041DB50 : public cIGZWinProc, public cIGZMessageTarget_0041DB50_0041DB50
 {
 public:
 	cSC4AdvisorUIAdvisorWinProc_0041DB50();
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoWinProcMessage_0041DB50(cIGZWin *window, cGZMessage &message);
-	virtual bool DoWinMsg_0041DB50(cIGZWin *window, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
+	virtual bool DoWinProcMessage(cIGZWin *pWin, cGZMessage &pMsg);
+	virtual bool DoWinMsg(cIGZWin *pWin, uint32_t dwMessageID, uint32_t data1, uint32_t data2, uint32_t data3);
 	virtual void vfn_0x14_0041DB50(int value);
 	virtual bool DoMessage(cIGZMessage2_0041DB50 *message);
 

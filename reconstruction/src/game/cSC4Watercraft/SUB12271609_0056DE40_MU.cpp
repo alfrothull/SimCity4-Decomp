@@ -3,62 +3,37 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
+
 extern const float g_one_b0a18c_0056DE40;
 #define SLOT_(n) virtual void vfn_##n() = 0;
 #define SLOT_0056DE40(n) SLOT_(n)
 #define SLOT4_0056DE40(n) SLOT_0056DE40(n##0) SLOT_0056DE40(n##4) SLOT_0056DE40(n##8) SLOT_0056DE40(n##c)
 
-struct cS3DVector3_0056DE40
+// sqrt takes a float in Length(), so it is the float overload of <math.h>; with a plain double sqrt the last push and mov ecx
+// (0x0056E27A) come three stores later. The matched 0x005A9FF0 needs a float version for the same Length() too.
+inline void Normalize(cS3DVector3 &v)
 {
-	float x, y, z;
-	cS3DVector3_0056DE40 &operator=(const cS3DVector3_0056DE40 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	// sqrt takes a float here, so this is the float overload of <math.h>; with a plain double sqrt the last push and mov ecx
-	// (0x0056E27A) come three stores later. The matched 0x005A9FF0 needs a float version for the same Length() too.
-	float Length() const { return sqrt(x * x + y * y + z * z); }
-	void Normalize()
-	{
-		float scale = g_one_b0a18c_0056DE40 / Length();
-		x *= scale;
-		y *= scale;
-		z *= scale;
-	}
-};
-class cISC4VisualEffect_0056DE40 : public cIGZUnknown {};
-class cISC4EffectsManager_0056DE40 : public cIGZUnknown
-{
-public:
-	SLOT_0056DE40(0x0c) SLOT_0056DE40(0x10) SLOT_0056DE40(0x14) SLOT_0056DE40(0x18)
-	virtual bool CreateVisualEffect(const char *name, void **effect) = 0;        // +0x1c
-};
-class cISC4City_0056DE40
-{
-public:
-	SLOT4_0056DE40(0x0) SLOT4_0056DE40(0x1) SLOT4_0056DE40(0x2) SLOT4_0056DE40(0x3) SLOT4_0056DE40(0x4) SLOT4_0056DE40(0x5) SLOT4_0056DE40(0x6) SLOT4_0056DE40(0x7)
-	SLOT4_0056DE40(0x8) SLOT4_0056DE40(0x9) SLOT4_0056DE40(0xa) SLOT4_0056DE40(0xb) SLOT4_0056DE40(0xc) SLOT4_0056DE40(0xd) SLOT4_0056DE40(0xe) SLOT4_0056DE40(0xf)
-	SLOT4_0056DE40(0x10) SLOT4_0056DE40(0x11) SLOT4_0056DE40(0x12) SLOT4_0056DE40(0x13) SLOT4_0056DE40(0x14) SLOT_0056DE40(0x150)
-	virtual cISC4EffectsManager_0056DE40 *GetEffectsManager() = 0;                         // +0x154
-};
-class cIGZMessageTarget2_0056DE40 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message) = 0;
-};
-class cIGZMessageServer2_0056DE40                                                         // 0x00B43CCC
-{
-public:
-	SLOT4_0056DE40(0x0) SLOT_0056DE40(0x10)
-	virtual bool AddNotification(cIGZMessageTarget2_0056DE40 *target, uint32_t type) = 0;  // +0x14
-};
-extern cISC4City_0056DE40 *g_b43cec_0056DE40;
-extern cIGZMessageServer2_0056DE40 *g_b43ccc_0056DE40;
+	float scale = g_one_b0a18c_0056DE40 / v.Length();
+	v.x *= scale;
+	v.y *= scale;
+	v.z *= scale;
+}
+extern cISC4City *g_b43cec_0056DE40;
+extern cIGZMessageServer2 *g_b43ccc_0056DE40;
 
 typedef std::vector<uint8_t> RouteBytes_0056DE40;
 struct FerryStruct_0056DE40                                                               // copied by 0x0056D920
 {
 	cRZAutoRefCount<cIGZUnknown> station;                                        // +0x00
 	RouteBytes_0056DE40 route;                                                            // +0x04
-	cS3DVector3_0056DE40 position;                                                        // +0x10
-	cS3DVector3_0056DE40 direction;                                                       // +0x1c
+	cS3DVector3 position;                                                        // +0x10
+	cS3DVector3 direction;                                                       // +0x1c
 	bool field_0x28;
 	int cellsTravelled;                                                          // +0x2c
 	bool field_0x30;
@@ -89,12 +64,12 @@ class cSC4AutomatonData0x3c_0056DE40
 {
 public:
 	int field_0x3c;
-	cS3DVector3_0056DE40 position;                                                        // +0x40
+	cS3DVector3 position;                                                        // +0x40
 	char pad_0x4c[0x58 - 0x4c];
-	cS3DVector3_0056DE40 forward;                                                         // +0x58
+	cS3DVector3 forward;                                                         // +0x58
 	char pad_0x64[0x1e4 - 0x64];
 };
-class cSC4Watercraft_0056DE40 : public cSC4Automaton_0056DE40, public cSC4Occupant_0056DE40, public cIGZMessageTarget2_0056DE40,
+class cSC4Watercraft_0056DE40 : public cSC4Automaton_0056DE40, public cSC4Occupant_0056DE40, public cIGZMessageTarget2,
 	public cSC4AutomatonData0x3c_0056DE40
 {
 public:
@@ -113,15 +88,15 @@ public:
 	int field_0x2d0, field_0x2d4;
 	bool field_0x2d8;
 	int field_0x2dc, field_0x2e0, field_0x2e4;
-	cS3DVector3_0056DE40 lastPosition, targetPosition;                                    // +0x2e8, +0x2f4
-	cS3DVector3_0056DE40 lastForward, targetForward;                                      // +0x300, +0x30c
+	cS3DVector3 lastPosition, targetPosition;                                    // +0x2e8, +0x2f4
+	cS3DVector3 lastForward, targetForward;                                      // +0x300, +0x30c
 	cRZAutoRefCount<cIGZUnknown> field_0x318;
 	char pad_0x31c[0x340 - 0x31c];
 	bool field_0x340;
 	char pad_0x341[0xdac - 0x341];
 	int field_0xdac;
-	cRZAutoRefCount<cISC4VisualEffect_0056DE40> cloudEffect, groundingEffect, splashEffect;      // +0xdb0
-	cRZAutoRefCount<cISC4VisualEffect_0056DE40> ropeThrowEffect, ropeConnectionEffect, waterskiEffect;   // +0xdbc
+	cRZAutoRefCount<cISC4VisualEffect> cloudEffect, groundingEffect, splashEffect;      // +0xdb0
+	cRZAutoRefCount<cISC4VisualEffect> ropeThrowEffect, ropeConnectionEffect, waterskiEffect;   // +0xdbc
 };
 #pragma code_seg(".text$0056DE40")
 bool cSC4Watercraft_0056DE40::Init()
@@ -132,19 +107,19 @@ bool cSC4Watercraft_0056DE40::Init()
 		LoadDriveParameters_00567310_0056DE40();
 		field_0x280.AsPPVoid();
 		field_0x284.AsPPVoid();
-		cISC4EffectsManager_0056DE40 *effects = g_b43cec_0056DE40->GetEffectsManager();
+		cISC4EffectsManager *effects = g_b43cec_0056DE40->GetEffectsManager();
 		cRZString cloudName_0056DE40("SMLmushroomcloud");
 		cRZString groundingName_0056DE40("boat_grounding");
 		cRZString splashName_0056DE40("boat_splash");
 		cRZString ropeThrowName_0056DE40("tugropethrow");
 		cRZString ropeConnectionName_0056DE40("tugropeconnection");
 		cRZString waterskiName_0056DE40("waterski");
-		effects->CreateVisualEffect(cloudName_0056DE40.ToChar(), cloudEffect.AsPPVoid());
-		effects->CreateVisualEffect(groundingName_0056DE40.ToChar(), groundingEffect.AsPPVoid());
-		effects->CreateVisualEffect(splashName_0056DE40.ToChar(), splashEffect.AsPPVoid());
-		effects->CreateVisualEffect(ropeThrowName_0056DE40.ToChar(), ropeThrowEffect.AsPPVoid());
-		effects->CreateVisualEffect(ropeConnectionName_0056DE40.ToChar(), ropeConnectionEffect.AsPPVoid());
-		effects->CreateVisualEffect(waterskiName_0056DE40.ToChar(), waterskiEffect.AsPPVoid());
+		effects->CreateVisualEffect(cloudName_0056DE40.ToChar(), reinterpret_cast<cISC4VisualEffect **>(cloudEffect.AsPPVoid()));
+		effects->CreateVisualEffect(groundingName_0056DE40.ToChar(), reinterpret_cast<cISC4VisualEffect **>(groundingEffect.AsPPVoid()));
+		effects->CreateVisualEffect(splashName_0056DE40.ToChar(), reinterpret_cast<cISC4VisualEffect **>(splashEffect.AsPPVoid()));
+		effects->CreateVisualEffect(ropeThrowName_0056DE40.ToChar(), reinterpret_cast<cISC4VisualEffect **>(ropeThrowEffect.AsPPVoid()));
+		effects->CreateVisualEffect(ropeConnectionName_0056DE40.ToChar(), reinterpret_cast<cISC4VisualEffect **>(ropeConnectionEffect.AsPPVoid()));
+		effects->CreateVisualEffect(waterskiName_0056DE40.ToChar(), reinterpret_cast<cISC4VisualEffect **>(waterskiEffect.AsPPVoid()));
 		SetAutomataFlag_0056DE40(0x8000, true);
 		SetAutomataFlag_0056DE40(0x2000, true);
 		SetAutomataFlag_0056DE40(0x20000, true);
@@ -183,8 +158,8 @@ bool cSC4Watercraft_0056DE40::Init()
 		lastPosition = position;
 		targetPosition = position;
 		field_0x2ca = true;
-		lastForward.Normalize();
-		targetForward.Normalize();
+		Normalize(lastForward);
+		Normalize(targetForward);
 		field_0x2bc = 0;
 		EnableActiveSound_0056DE40(true);
 	}

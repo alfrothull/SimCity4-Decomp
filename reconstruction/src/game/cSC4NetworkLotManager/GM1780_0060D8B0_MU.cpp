@@ -1,12 +1,12 @@
 #include <hash_map>
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V60_0060D8B0 { float x; float y; float z; };
-struct Occ60_0060D8B0 { V4 V4 virtual void GetPos(V60_0060D8B0* p); };
+struct Occ60_0060D8B0 { V4 V4 virtual void GetPos(cS3DVector3* p); };
 struct Msg60_0060D8B0 { V16 V16 V16 virtual Occ60_0060D8B0* GetOcc(); };
 struct Grid60_0060D8B0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual bool ToCell(float x, float z, int* cx, int* cz); };
 struct Net60_0060D8B0 { V16 V16 V1 virtual void Notify(int cx, int cz); };
@@ -22,7 +22,7 @@ struct NL60_0060D8B0 { char p[0xc]; HM60_0060D8B0 ht; void DoNetworkOccupantRemo
 #pragma code_seg(".text$0060D8B0")
 void NL60_0060D8B0::DoNetworkOccupantRemoved(Msg60_0060D8B0* m)
 {
-    V60_0060D8B0 pos;
+    cS3DVector3 pos;
     m->GetOcc()->GetPos(&pos);
     int cx, cz;
     g_b43cec_0060D8B0->ToCell(pos.x, pos.z, &cx, &cz);

@@ -3,6 +3,7 @@
 // blocks that do not take part in that is not known.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cISC4ViewInputControl.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_007F3510(n) virtual void vfn_0x##n();
@@ -19,28 +20,96 @@ public:
 	virtual const cRZString &GetArgument(int index);   // +0x40
 };
 
-class cISC4ViewInputControl_007F3510 : public cIGZUnknown {};
-class cViewInputControl0x38_007F3510 : public cISC4ViewInputControl_007F3510
+class cViewInputControl0x38_007F3510 : public cISC4ViewInputControl
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cViewInputControl0x38_007F3510();                           // 0x004D9E80
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char pad_0x04[0x34];
 };
-class cViewInputControl0x88_007F3510 : public cISC4ViewInputControl_007F3510
+class cViewInputControl0x88_007F3510 : public cISC4ViewInputControl
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cViewInputControl0x88_007F3510();                           // 0x004BC310
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char pad_0x04[0x84];
 };
-class cViewInputControl0x158_007F3510 : public cISC4ViewInputControl_007F3510
+class cViewInputControl0x158_007F3510 : public cISC4ViewInputControl
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cViewInputControl0x158_007F3510(int mode, int a, int b, int c);   // 0x004C0430
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -48,7 +117,7 @@ public:
 	char pad_0x04[0x154];
 };
 
-class cISC4OccupantFilter_007F3510 : public cIGZUnknown
+class cISC4OccupantFilter : public cIGZUnknown
 {
 public:
 	SLOT_007F3510(0c) SLOT_007F3510(10)
@@ -59,7 +128,7 @@ class cFilterInterface0x4_007F3510
 public:
 	virtual void vfn_b_0x00_007F3510();
 };
-class cSC4OccupantFilter_007F3510 : public cISC4OccupantFilter_007F3510, public cFilterInterface0x4_007F3510
+class cSC4OccupantFilter_007F3510 : public cISC4OccupantFilter, public cFilterInterface0x4_007F3510
 {
 public:
 	cSC4OccupantFilter_007F3510();                              // 0x005EA080
@@ -92,9 +161,9 @@ class cSC4View3DWin_007F3510
 {
 public:
 	SLOT4_007F3510(0) SLOT4_007F3510(1) SLOT4_007F3510(2) SLOT4_007F3510(3) SLOT_007F3510(40) SLOT_007F3510(44) SLOT_007F3510(48)
-	virtual void SetCurrentViewFilterInfo_007F3510(cISC4OccupantFilter_007F3510 **filter);   // +0x4c
+	virtual void SetCurrentViewFilterInfo_007F3510(cISC4OccupantFilter **filter);   // +0x4c
 	SLOT4_007F3510(5) SLOT_007F3510(60)
-	virtual void SetCurrentViewInputControl_007F3510(cISC4ViewInputControl_007F3510 *control, int mode);   // +0x64
+	virtual void SetCurrentViewInputControl_007F3510(cISC4ViewInputControl *control, int mode);   // +0x64
 	SLOT_007F3510(68) SLOT_007F3510(6c) SLOT4_007F3510(7) SLOT4_007F3510(8) SLOT4_007F3510(9) SLOT_007F3510(a0) SLOT_007F3510(a4) SLOT_007F3510(a8) SLOT_007F3510(ac) SLOT_007F3510(b0)
 	virtual void SetErrorReportString_007F3510(const char *text);        // +0xb4
 	char pad_0x04[0xec];
@@ -102,7 +171,7 @@ public:
 	char pad_0xf4[0x30];
 	bool field_0x124, field_0x125, field_0x126, field_0x127;
 	char pad_0x128[0x1f8];
-	cISC4OccupantFilter_007F3510 *occupantFilter;               // +0x320
+	cISC4OccupantFilter *occupantFilter;               // +0x320
 	char pad_0x324[0x122];
 	bool field_0x446;
 
@@ -153,9 +222,9 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 		break;
 	case 0x6a7a276e:
 	{
-		cISC4OccupantFilter_007F3510 *current = occupantFilter;
+		cISC4OccupantFilter *current = occupantFilter;
 		cRZAutoRefCount<cViewOccupantFilter_007F3510> filter(new cViewOccupantFilter_007F3510);
-		cRZAutoRefCount<cISC4OccupantFilter_007F3510> viewFilter;
+		cRZAutoRefCount<cISC4OccupantFilter> viewFilter;
 		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetType() == 0x8a7a1c2c)
 		{
 			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(current);
@@ -168,9 +237,9 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 	}
 	case 0xaa7a2746:
 	{
-		cISC4OccupantFilter_007F3510 *current = occupantFilter;
+		cISC4OccupantFilter *current = occupantFilter;
 		cRZAutoRefCount<cViewOccupantFilter_007F3510> filter(new cSC4RealisticOccupantFilter_007F3510);
-		cRZAutoRefCount<cISC4OccupantFilter_007F3510> viewFilter;
+		cRZAutoRefCount<cISC4OccupantFilter> viewFilter;
 		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetType() == 0x8a7a1c2c)
 		{
 			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(current);
@@ -184,25 +253,25 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 	}
 	case 0x8973a69c:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x88_007F3510);
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x88_007F3510);
 		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x4ac096c6:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x158_007F3510(0, 0, 0, 0));
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x158_007F3510(0, 0, 0, 0));
 		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x4ac096ca:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x158_007F3510(1, 0, 0, 0));
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x158_007F3510(1, 0, 0, 0));
 		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x0bfd8064:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x38_007F3510);
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x38_007F3510);
 		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}

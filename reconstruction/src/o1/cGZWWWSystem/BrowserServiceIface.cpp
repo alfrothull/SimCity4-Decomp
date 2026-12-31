@@ -6,25 +6,8 @@
 #include <algorithm>
 #include "gzcom.h"
 #include <string>
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZWin.h"
 
 struct cBrowserString
 {
@@ -35,15 +18,6 @@ struct cBrowserString
 	__forceinline cBrowserString(const cBrowserString &o) { CopyFrom(o, 0, (uint32_t)-1); }
 	~cBrowserString();  // 0x00414250 (cRZString's)
 	cBrowserString &operator=(const cBrowserString &o);   // 0x00424380 (cRZString's)
-};
-class cIGZWin
-{
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
 };
 // std::string whose copy constructor is the game-code copy (0x00408A20)
 struct sStr30 : public std::string
@@ -299,8 +273,8 @@ void cA::s26(cIGZWin *w)
 	if (it != l58.end())
 	{
 		((L2 &)l58).erase(*(L2::iterator *)&it);
-		w->v4();
-		w->v2();
+		w->Init();
+		w->Release();
 	}
 }
 #pragma code_seg(".text$008F6CD6")
@@ -310,8 +284,8 @@ void cA::s27()
 	for (std::list<cIGZWin *>::iterator it = l58.begin(); it != e; ++it)
 	{
 		cIGZWin *w = *it;
-		w->v4();
-		w->v2();
+		w->Init();
+		w->Release();
 	}
 	l58.clear();
 }

@@ -1,9 +1,10 @@
 // flags: game
 #include <vector>
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cISC4City.h"
 
-struct sPathPoint_0054E920 { float x, y, z; };
-typedef std::vector<sPathPoint_0054E920> PathPoints_0054E920;
+typedef std::vector<cS3DVector3> PathPoints_0054E920;
 
 // The paths of one network piece, looked up by path key.
 class cPathSet_0054E920
@@ -28,7 +29,7 @@ public:
 	virtual cPathSet_0054E920 *GetPaths();                    // +0xc4
 };
 
-class cISC4TrafficNetwork_0054E920
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x0_0054E920(); virtual void vfn_0x4_0054E920(); virtual void vfn_0x8_0054E920(); virtual void vfn_0xc_0054E920(); virtual void vfn_0x10_0054E920(); virtual void vfn_0x14_0054E920(); virtual void vfn_0x18_0054E920(); virtual void vfn_0x1c_0054E920();
@@ -37,17 +38,7 @@ public:
 	virtual int *GetLaneTick(cNetworkOccupant_0054E920 *occupant, int kind, uint32_t travelType, uint8_t exitEdge, uint32_t key);   // +0x4c
 };
 
-class cISC4City_0054E920
-{
-public:
-	virtual void vfn_0x0_0054E920(); virtual void vfn_0x4_0054E920(); virtual void vfn_0x8_0054E920(); virtual void vfn_0xc_0054E920(); virtual void vfn_0x10_0054E920(); virtual void vfn_0x14_0054E920(); virtual void vfn_0x18_0054E920(); virtual void vfn_0x1c_0054E920();
-	virtual void vfn_0x20_0054E920(); virtual void vfn_0x24_0054E920(); virtual void vfn_0x28_0054E920(); virtual void vfn_0x2c_0054E920(); virtual void vfn_0x30_0054E920(); virtual void vfn_0x34_0054E920(); virtual void vfn_0x38_0054E920(); virtual void vfn_0x3c_0054E920();
-	virtual void vfn_0x40_0054E920(); virtual void vfn_0x44_0054E920(); virtual void vfn_0x48_0054E920(); virtual void vfn_0x4c_0054E920(); virtual void vfn_0x50_0054E920(); virtual void vfn_0x54_0054E920(); virtual void vfn_0x58_0054E920(); virtual void vfn_0x5c_0054E920();
-	virtual void vfn_0x60_0054E920(); virtual void vfn_0x64_0054E920(); virtual void vfn_0x68_0054E920(); virtual void vfn_0x6c_0054E920(); virtual void vfn_0x70_0054E920(); virtual void vfn_0x74_0054E920(); virtual void vfn_0x78_0054E920(); virtual void vfn_0x7c_0054E920();
-	virtual void vfn_0x80_0054E920(); virtual void vfn_0x84_0054E920(); virtual void vfn_0x88_0054E920(); virtual void vfn_0x8c_0054E920(); virtual void vfn_0x90_0054E920(); virtual void vfn_0x94_0054E920(); virtual void vfn_0x98_0054E920(); virtual void vfn_0x9c_0054E920();
-	virtual cISC4TrafficNetwork_0054E920 *GetTrafficNetwork();   // +0xa0
-};
-extern cISC4City_0054E920 *DAT_00b43cec_0054E920;
+extern cISC4City *DAT_00b43cec_0054E920;
 
 class cSC4PathAutomaton_0054E920
 {
@@ -85,7 +76,7 @@ bool cSC4PathAutomaton_0054E920::StartTrip(cNetworkOccupant_0054E920 *occupant, 
 	bool started = false;
 	cPathSet_0054E920 *paths = occupant->GetPaths();
 	uint32_t pathKey = key;
-	cISC4TrafficNetwork_0054E920 *traffic = DAT_00b43cec_0054E920->GetTrafficNetwork();
+	cISC4TrafficNetwork *traffic = DAT_00b43cec_0054E920->GetTrafficNetwork();
 	uint32_t travelType = (key >> 24) & 0xf;
 	uint8_t exitEdge = (uint8_t)(key >> 8);
 	if (paths)

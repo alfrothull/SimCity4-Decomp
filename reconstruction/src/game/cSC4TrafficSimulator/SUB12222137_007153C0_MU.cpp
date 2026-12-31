@@ -1,4 +1,5 @@
 #include <map>
+#include "cISC4NeighborConnection.h"
 #define SLOT_007153C0(n) virtual void vfn_0x##n();
 #define SLOT4_007153C0(n) SLOT_007153C0(n##0) SLOT_007153C0(n##4) SLOT_007153C0(n##8) SLOT_007153C0(n##c)
 
@@ -15,7 +16,7 @@ public:
 	char pad_0x04[0x10];
 };
 class cISC4Occupant_007153C0 { public: SLOT_007153C0(00) SLOT_007153C0(04) SLOT_007153C0(08) virtual cISCPropertyHolder_007153C0 *AsPropertyHolder(); };
-class cISC4RegionalCity_007153C0
+class cISC4RegionalCity
 {
 public:
 	SLOT4_007153C0(0) SLOT_007153C0(10)
@@ -23,19 +24,13 @@ public:
 	SLOT_007153C0(18) SLOT_007153C0(1c) SLOT4_007153C0(2) SLOT4_007153C0(3) SLOT4_007153C0(4) SLOT4_007153C0(5) SLOT4_007153C0(6) SLOT4_007153C0(7) SLOT4_007153C0(8) SLOT4_007153C0(9) SLOT_007153C0(a0) SLOT_007153C0(a4) SLOT_007153C0(a8)
 	virtual bool GetEstablished();                      // +0xac
 };
-class cISC4NeighborConnection_007153C0
-{
-public:
-	SLOT4_007153C0(0) SLOT4_007153C0(1) SLOT_007153C0(20)
-	virtual cISC4RegionalCity_007153C0 *GetCityOnOtherSideOfConnection();       // +0x24
-};
 class cISC4NetworkManager_007153C0
 {
 public:
 	SLOT4_007153C0(0) SLOT4_007153C0(1) SLOT_007153C0(20) SLOT_007153C0(24) SLOT_007153C0(28)
-	virtual cISC4NeighborConnection_007153C0 *GetNeighborConnection(int network, int x, int z);   // +0x2c
+	virtual cISC4NeighborConnection *GetNeighborConnection(int network, int x, int z);   // +0x2c
 	SLOT_007153C0(30)
-	virtual cISC4Occupant_007153C0 *GetConnectionOccupant(cISC4NeighborConnection_007153C0 *connection);   // +0x34
+	virtual cISC4Occupant_007153C0 *GetConnectionOccupant(cISC4NeighborConnection *connection);   // +0x34
 };
 extern cISC4NetworkManager_007153C0 *gNetworkManager_007153C0;            // 0xB43D8C
 
@@ -59,7 +54,7 @@ public:
 #pragma code_seg(".text$007153C0")
 void cSC4TrafficSimulator_007153C0::AddNeighborConnection(int network, int x, int z)
 {
-	cISC4NeighborConnection_007153C0 *connection = gNetworkManager_007153C0->GetNeighborConnection(network, x, z);
+	cISC4NeighborConnection *connection = gNetworkManager_007153C0->GetNeighborConnection(network, x, z);
 	if (connection)
 	{
 		cTrafficNeighborConnection_007153C0 *trafficConnection = GetTrafficNeighborConnection_007153C0(x, z);
@@ -72,7 +67,7 @@ void cSC4TrafficSimulator_007153C0::AddNeighborConnection(int network, int x, in
 				GetPropertyValue_007153C0(occupant->AsPropertyHolder(), 0xca947077, cost);
 			if (trafficConnection->commuteCost < cost)
 				trafficConnection->commuteCost = cost;
-			cISC4RegionalCity_007153C0 *city = connection->GetCityOnOtherSideOfConnection();
+			cISC4RegionalCity *city = connection->GetCityOnOtherSideOfConnection();
 			if (city && city->GetEstablished())
 			{
 				unsigned long cityX, cityZ;

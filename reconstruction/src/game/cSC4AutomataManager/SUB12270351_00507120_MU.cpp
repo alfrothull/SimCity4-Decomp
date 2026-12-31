@@ -1,17 +1,9 @@
-struct cS3DVector3_00507120 {
-    float x, y, z;
-    cS3DVector3_00507120() {}
-    cS3DVector3_00507120(float a, float b, float c) : x(a), y(b), z(c) {}
-    float &operator[](int i) { return (&x)[i]; }
-    cS3DVector3_00507120& operator=(const cS3DVector3_00507120& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    cS3DVector3_00507120 operator-(const cS3DVector3_00507120& o) const { return cS3DVector3_00507120(x - o.x, y - o.y, z - o.z); }
-    cS3DVector3_00507120 operator+(const cS3DVector3_00507120& o) const { return cS3DVector3_00507120(x + o.x, y + o.y, z + o.z); }
-    cS3DVector3_00507120 operator*(float s) const { return cS3DVector3_00507120(x * s, y * s, z * s); }
-};
+#include "cS3DVector3.h"
+
 struct IDispatchTarget_00507120 {
     virtual void s0_00507120(); virtual void s1(); virtual void s2(); virtual void s3_00507120();
     virtual void s4_00507120(); virtual void s5_00507120(); virtual void s6_00507120(); virtual void s7_00507120();
-    virtual void GetPosition(cS3DVector3_00507120* out);
+    virtual void GetPosition(cS3DVector3* out);
 };
 struct ICity_00507120 {
     virtual void s0_00507120(); virtual void s1(); virtual void s2(); virtual void s3_00507120(); virtual void s4_00507120();
@@ -58,10 +50,10 @@ extern float gScale_00507120;   // 0x00B09978
 struct cSC4AutomataManager_00507120 {
     char p0[0xa7c];
     ITerrain_00507120* terrain;   // 0xa7c
-    bool TranslateDispatchLocation(const DispatchLocation_00507120* location, cS3DVector3_00507120* out);
+    bool TranslateDispatchLocation(const DispatchLocation_00507120* location, cS3DVector3* out);
 };
 #pragma code_seg(".text$00507120")
-bool cSC4AutomataManager_00507120::TranslateDispatchLocation(const DispatchLocation_00507120* location, cS3DVector3_00507120* out)
+bool cSC4AutomataManager_00507120::TranslateDispatchLocation(const DispatchLocation_00507120* location, cS3DVector3* out)
 {
     bool ok = true;
     switch (location->type) {
@@ -81,8 +73,8 @@ bool cSC4AutomataManager_00507120::TranslateDispatchLocation(const DispatchLocat
         (*out)[1] = terrain->GetAltitude((*out)[0], (*out)[2]);
         break;
     case 3: {
-        cS3DVector3_00507120 a(gDefaultCoordinate_00507120, gDefaultCoordinate_00507120, gDefaultCoordinate_00507120);
-        cS3DVector3_00507120 b(gDefaultCoordinate_00507120, gDefaultCoordinate_00507120, gDefaultCoordinate_00507120);
+        cS3DVector3 a(gDefaultCoordinate_00507120, gDefaultCoordinate_00507120, gDefaultCoordinate_00507120);
+        cS3DVector3 b(gDefaultCoordinate_00507120, gDefaultCoordinate_00507120, gDefaultCoordinate_00507120);
         g_city_00507120->CellCenterToPosition(location->cells.x1, location->cells.z1, &a[0], &a[2]);
         g_city_00507120->CellCenterToPosition(location->cells.x2, location->cells.z2, &b[0], &b[2]);
         *out = a + (b - a) * (gScale_00507120 * 0.5f);

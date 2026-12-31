@@ -8,13 +8,10 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZWinProc.h"
 
 class cIGZWin;
-class cIGZWinProc_004827D0
-{
-public:
-	virtual void vfn_0x00_004827D0();
-};
 struct tGridSelection_004827D0 { int column, row; };
 class cIGZWinGrid_004827D0                                                // iid 0xDAA6B9BE
 {
@@ -86,8 +83,8 @@ public:
 	virtual void vfn_0x198_004827D0(); virtual void vfn_0x19c_004827D0(); virtual void vfn_0x1a0_004827D0(); virtual void vfn_0x1a4_004827D0(); virtual void vfn_0x1a8_004827D0();
 	virtual void vfn_0x1ac_004827D0(); virtual void vfn_0x1b0_004827D0(); virtual void vfn_0x1b4_004827D0(); virtual void vfn_0x1b8_004827D0(); virtual void vfn_0x1bc_004827D0();
 	virtual void vfn_0x1c0_004827D0(); virtual void vfn_0x1c4_004827D0(); virtual void vfn_0x1c8_004827D0(); virtual void vfn_0x1cc_004827D0();
-	virtual void AddMessageFilter(cIGZWinProc_004827D0 *proc);                  // +0x1D0
-	virtual void RemoveMessageFilter(cIGZWinProc_004827D0 *proc);               // +0x1D4
+	virtual void AddMessageFilter(cIGZWinProc *proc);                  // +0x1D0
+	virtual void RemoveMessageFilter(cIGZWinProc *proc);               // +0x1D4
 };
 typedef std::vector<unsigned long> IdVector_004827D0;
 typedef std::hash_set<unsigned long> IdSet_004827D0;
@@ -127,11 +124,6 @@ public:
 	virtual void vfn_0x98_004827D0(); virtual void vfn_0x9c_004827D0(); virtual void vfn_0xa0_004827D0();
 	virtual unsigned DoModalWin(cIGZWin *window);                // +0xA4
 };
-struct cGZPersistResourceKey
-{
-	unsigned type, group, instance;
-	cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {}
-};
 extern cIGZWin *gMainWindow_004827D0;                                        // 0xB43DC8
 extern cISC4BuildingDevelopmentSimulator_004827D0 *gBuildingDevelopmentSimulator_004827D0;            // 0xB43D68
 extern cModalWindowHost_004827D0 *gModalWindowHost_004827D0;                       // 0xB43CE0
@@ -150,7 +142,7 @@ public:
 	cIGZWinMgr *windowManager;                                         // +0x04
 	char pad_0x08[0x128 - 8];
 };
-class cSC4WinLotConfigurationEditor_004827D0 : public cSC4LotEditorBase_004827D0, public cIGZWinProc_004827D0
+class cSC4WinLotConfigurationEditor_004827D0 : public cSC4LotEditorBase_004827D0, public cIGZWinProc
 {
 public:
 	bool DoSelectBuildingFamiliesUI(IdVector_004827D0 &chosen, const IdVector_004827D0 *current);

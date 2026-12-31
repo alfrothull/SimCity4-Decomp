@@ -4,61 +4,13 @@
 // SimGL side (interface 0xEB4D101F). Class and method names from the Mac symbols.
 #include <stddef.h>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 // As cRZAutoRefCount.h, plus the assignment from another pointer object that the header leaves out
 // (0x0054DB10, a body cl sees and calls here).
 // codegen-only: operator=(T *) tests the member before it reads the old pointer, the header's version
 // reads it first; plain form (the header's) tested: 0.31, esi and edi swapped in the whole function.
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (&other != this)
-			*this = other.p;
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 #pragma optimize("ty", on)
 
 class cIGZBuffer : public cIGZUnknown

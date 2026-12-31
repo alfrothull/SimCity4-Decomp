@@ -1,4 +1,6 @@
 #include <list>
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -10,41 +12,6 @@ struct cGZPersistResourceKey
 	cGZPersistResourceKey() {}
 	cGZPersistResourceKey(const cGZPersistResourceKey &other) : type(other.type), group(other.group), instance(other.instance) {}
 	bool operator==(const cGZPersistResourceKey &other) const { return type == other.type && group == other.group && instance == other.instance; }
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	cRZAutoRefCount(T *object) : pointer(object) { if (pointer) pointer->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : pointer(other.pointer) { if (pointer) pointer->AddRef(); }
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	void **AsPPVoid()
-	{
-		if (pointer)
-		{
-			T *old = pointer;
-			pointer = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&pointer);
-	}
-	cRZAutoRefCount &operator=(T *object)
-	{
-		if (object != pointer)
-		{
-			T *old = pointer;
-			if (object)
-				object->AddRef();
-			pointer = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other) { return *this = other.pointer; }
-	operator T *() const { return pointer; }
-	T *operator->() const { return pointer; }
-	T *pointer;
 };
 struct cIGZFreshnessScore_004E6E00 { V1 virtual void AddRef(); virtual void Release(); };
 struct cIGZSoundSettings_004E6E00
@@ -70,7 +37,6 @@ struct cIGZSoundSystem_004E6E00
 	virtual void Submit(cIGZSoundRequest_004E6E00 *request);   // +0x30
 	virtual bool CreateRequest(unsigned classID, unsigned iid, void **request, int, int, int, int);   // +0x34
 };
-struct cIGZCOM { V1 V1 V1 virtual bool GetClassObject(unsigned classID, unsigned iid, void **object); };   // +0x0c
 cIGZCOM *GetCOM_004E6E00();                                    // 0x0090DDF1
 extern cIGZSoundSystem_004E6E00 *gSoundSystem_004E6E00;                 // 0x00B21954
 struct cFreshnessEntry_004E6E00

@@ -2,8 +2,8 @@
 // of its parent lot or of the nearest active lot of the same type in one of the four directions.
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
 struct cDeadline_0070FEF0 { __int64 ticks; };
 __int64 ReadTimeStamp_0070FEF0();
@@ -66,40 +66,7 @@ struct cSC4Rect_0070FEF0
 	int left, top, right, bottom;
 };
 
-class cISC4Lot_0070FEF0                                      // TODO(names)
-{
-public:
-	virtual void vfn_0x00_0070FEF0(); virtual void vfn_0x04_0070FEF0(); virtual void vfn_0x08_0070FEF0(); virtual void vfn_0x0c_0070FEF0();
-	virtual void vfn_0x10_0070FEF0(); virtual void vfn_0x14_0070FEF0(); virtual void vfn_0x18_0070FEF0(); virtual void vfn_0x1c_0070FEF0();
-	virtual void vfn_0x20_0070FEF0(); virtual void vfn_0x24_0070FEF0(); virtual void vfn_0x28_0070FEF0(); virtual void vfn_0x2c_0070FEF0();
-	virtual uint32_t GetFlags();                    // +0x30
-	virtual void SetFlags(uint32_t flags);          // +0x34
-	virtual void GetBoundingRect(cSC4Rect_0070FEF0 &rect);   // +0x38
-	virtual void vfn_0x3c_0070FEF0(); virtual void vfn_0x40_0070FEF0(); virtual void vfn_0x44_0070FEF0(); virtual void vfn_0x48_0070FEF0();
-	virtual void vfn_0x4c_0070FEF0(); virtual void vfn_0x50_0070FEF0();
-	virtual void GetLocation(int &x, int &z);       // +0x54
-	virtual void vfn_0x58_0070FEF0(); virtual void vfn_0x5c_0070FEF0(); virtual void vfn_0x60_0070FEF0(); virtual void vfn_0x64_0070FEF0();
-	virtual void vfn_0x68_0070FEF0(); virtual void vfn_0x6c_0070FEF0();
-	virtual bool HasRoadAccess();                        // +0x70
-	virtual void vfn_0x74_0070FEF0(); virtual void vfn_0x78_0070FEF0();
-	virtual int GetType();                          // +0x7c
-	virtual void vfn_0x80_0070FEF0(); virtual void vfn_0x84_0070FEF0(); virtual void vfn_0x88_0070FEF0(); virtual void vfn_0x8c_0070FEF0();
-	virtual void vfn_0x90_0070FEF0(); virtual void vfn_0x94_0070FEF0(); virtual void vfn_0x98_0070FEF0(); virtual void vfn_0x9c_0070FEF0();
-	virtual void vfn_0xa0_0070FEF0(); virtual void vfn_0xa4_0070FEF0(); virtual void vfn_0xa8_0070FEF0(); virtual void vfn_0xac_0070FEF0();
-	virtual void vfn_0xb0_0070FEF0(); virtual void vfn_0xb4_0070FEF0(); virtual void vfn_0xb8_0070FEF0(); virtual void vfn_0xbc_0070FEF0();
-	virtual void vfn_0xc0_0070FEF0(); virtual void vfn_0xc4_0070FEF0(); virtual void vfn_0xc8_0070FEF0(); virtual void vfn_0xcc_0070FEF0();
-	virtual void vfn_0xd0_0070FEF0(); virtual void vfn_0xd4_0070FEF0(); virtual void vfn_0xd8_0070FEF0(); virtual void vfn_0xdc_0070FEF0();
-	virtual void vfn_0xe0_0070FEF0(); virtual void vfn_0xe4_0070FEF0(); virtual void vfn_0xe8_0070FEF0();
-	virtual cISC4Lot_0070FEF0 *GetTravelDesignate();               // +0xec
-};
-class cISC4LotManager_0070FEF0
-{
-public:
-	virtual void vfn_0x00_0070FEF0(); virtual void vfn_0x04_0070FEF0(); virtual void vfn_0x08_0070FEF0(); virtual void vfn_0x0c_0070FEF0();
-	virtual void vfn_0x10_0070FEF0(); virtual void vfn_0x14_0070FEF0();
-	virtual cISC4Lot_0070FEF0 *GetLot(int x, int z, bool unknown);   // +0x18
-};
-extern cISC4LotManager_0070FEF0 *gLotManager_0070FEF0;                // 0xB43D08
+extern cISC4LotManager *gLotManager_0070FEF0;                // 0xB43D08
 
 class cSC4SimGridUint8_0070FEF0
 {
@@ -116,9 +83,9 @@ public:
 // walks a list of lots
 struct cLotCursor_0070FEF0
 {
-	std::list<cISC4Lot_0070FEF0 *>::iterator next;
-	std::list<cISC4Lot_0070FEF0 *> *lots;                    // +0x04
-	bool Next(cISC4Lot_0070FEF0 *&lot)
+	std::list<cISC4Lot *>::iterator next;
+	std::list<cISC4Lot *> *lots;                    // +0x04
+	bool Next(cISC4Lot *&lot)
 	{
 		if (lots == 0 || next == lots->end())
 			return false;
@@ -171,11 +138,11 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 	static cTimeSlice_0070FEF0 slice;
 	cTimeBudget_0070FEF0 budget_0070FEF0(limit, &slice);
 	std::vector<std::vector<uint8_t> > &grid = lotGrid->GetData();
-	cISC4LotManager_0070FEF0 *lotManager = gLotManager_0070FEF0;
+	cISC4LotManager *lotManager = gLotManager_0070FEF0;
 	int skipped = 0;
 	while (!budget_0070FEF0.Tick())
 	{
-		cISC4Lot_0070FEF0 *lot;
+		cISC4Lot *lot;
 		if (!lotCursor->Next(lot))
 			return true;
 		lot->SetFlags(lot->GetFlags() & ~0x80);
@@ -183,11 +150,11 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 		lot->GetLocation(x, z);
 		currentX = x;
 		currentZ = z;
-		int type = lot->GetType();
+		int type = lot->GetZoneType();
 		if ((type == 9 || type == 8) && !lot->HasRoadAccess())
 		{
 			uint8_t value = 0;
-			cISC4Lot_0070FEF0 *parent = lot->GetTravelDesignate();
+			cISC4Lot *parent = lot->GetTravelDesignate();
 			if (parent)
 			{
 				int parentX, parentZ;
@@ -208,8 +175,8 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 					int otherZ = lotZ + kDirectionZ_0070FEF0[direction] * distance;
 					if (cityRect.Contains(otherX, otherZ))
 					{
-						cISC4Lot_0070FEF0 *other = lotManager->GetLot(otherX, otherZ, false);
-						if (other && other->GetType() == type)
+						cISC4Lot *other = lotManager->GetLot(otherX, otherZ, false);
+						if (other && other->GetZoneType() == type)
 						{
 							if (other == lot || !other->HasRoadAccess())
 								continue;
@@ -221,7 +188,7 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 				}
 			}
 			cSC4Rect_0070FEF0 bounds;
-			lot->GetBoundingRect(bounds);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			for (x = bounds.left; x <= bounds.right; x++)
 			{
 				for (z = bounds.top; z <= bounds.bottom; z++)

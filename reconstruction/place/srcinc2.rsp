@@ -84,7 +84,7 @@
 /INCLUDE:??_7cIGZWinOptGrp@@6B@
 /INCLUDE:??_7cIGZWinPanel@@6B@
 /INCLUDE:??_7cIGZWinPie@@6B@
-/INCLUDE:??_7cIGZWinScrollbarX@@6B@
+/INCLUDE:??_7cIGZWinScrollbar@@6B@
 /INCLUDE:??_7cIGZWinSlider@@6B@
 /INCLUDE:??_7cIGZWinSpinner@@6B@
 /INCLUDE:??_7cIGZWinText@@6B@
@@ -105,7 +105,7 @@
 /INCLUDE:??_7cISC4AdviceSubject2@@6B@
 /INCLUDE:??_7cISC4Advice_004085D0@@6B@
 /INCLUDE:??_7cISC4Advisor@@6B@
-/INCLUDE:??_7cISC4AdvisorSystem_0041A990@@6B@
+/INCLUDE:??_7cISC4AdvisorSystem@@6B@
 /INCLUDE:??_7cISC4Automaton_005140A0@@6B@
 /INCLUDE:??_7cISC4City_00459F30@@6B@
 /INCLUDE:??_7cISC4ConstructionOccupant@@6B@
@@ -346,7 +346,7 @@
 /INCLUDE:??_7cSC4AdvisorTraffic@@6BcISC4Advisor@@@
 /INCLUDE:??_7cSC4AdvisorTraffic@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZMessageTarget_0041DB50_0041DB50@@@
-/INCLUDE:??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZWinProc_0041DB50_0041DB50@@@
+/INCLUDE:??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZWinProc@@@
 /INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIA_00420B70@@@
 /INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIB_00420B70@@@
 /INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZMessageTarget@@@
@@ -438,7 +438,7 @@
 /INCLUDE:??_7cSC4MeshNetworkOccupant_0065C330@@6BcS3DModelInstanceBase_0065C330@@@
 /INCLUDE:??_7cSC4MeshNetworkOccupant_0065C330@@6BcS3DModelInstanceBasic_0065C330@@@
 /INCLUDE:??_7cSC4MissingPluginPacksDialog_0048C6D0@@6B@
-/INCLUDE:??_7cSC4MySimWinProc_0076F160@@6BcIGZMessageTarget2_0076F160@@@
+/INCLUDE:??_7cSC4MySimWinProc_0076F160@@6BcIGZMessageTarget2@@@
 /INCLUDE:??_7cSC4MySimWinProc_0076F160@@6BcIGZWinProc_0076F160@@@
 /INCLUDE:??_7cSC4MySimWinProc_0076F160@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4MySim_00429890@@6B@
@@ -495,8 +495,8 @@
 /INCLUDE:??_7cSC4PowerPoleOccupant_0064DFC0@@6BcS3DModelInstanceBasic_0064DFC0@@@
 /INCLUDE:??_7cSC4ProgressScreen776_00776F90@@6BcIGZWin776_00776F90@@@
 /INCLUDE:??_7cSC4ProgressScreen776_00776F90@@6BcRZRefCount@@@
-/INCLUDE:??_7cSC4PropDeveloper_006F3410@@6BcIGZMessageTarget2_006F3410@@@
-/INCLUDE:??_7cSC4PropDeveloper_006F3410@@6BcIGZSerializable_006F3410@@@
+/INCLUDE:??_7cSC4PropDeveloper_006F3410@@6BcIGZMessageTarget2@@@
+/INCLUDE:??_7cSC4PropDeveloper_006F3410@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC4PropDeveloper_006F3410@@6BcISC4PropDeveloper_006F3410@@@
 /INCLUDE:??_7cSC4PropOccupantTerrainDecal_005EE360@@6B@
 /INCLUDE:??_7cSC4PropOccupantTerrainDecal_005EE360@@6BcBase0_005EE360@@@
@@ -2302,3 +2302,5 @@
 /INCLUDE:??_C@_07IEGIENHA@?$CFI64u?0?5?$AA@
 /INCLUDE:??_C@_07IGKLDJHO@MinZoom?$AA@
 /INCLUDE:??_C@_07IHKKODPD@Georgia?$AA@
+/INCLUDE:??_C@_07IJCJPMEE@Logging?$AA@
+/INCLUDE:??_C@_07ILALEAGF@bluebar?$AA@

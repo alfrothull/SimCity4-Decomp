@@ -1,25 +1,22 @@
 #include "sc4_mmx.h"
-struct Surf_0085E870_0085E870 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_0085E870_0085E870 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 __forceinline unsigned Expand_0085E870(unsigned v) { unsigned e = ((((((v & 0xfffff000) << 4) + (v & 0xf00)) << 4) + (v & 0xf0)) << 4) + (v & 0xf); e <<= 4; return ((e >> 4) & 0xf0f0f0f) + e; }
 
-// 8888 component struct: the alpha-only destination unpacks the coloured texel and keeps its a
-struct ARGB8888_0085E870_0085E870 { unsigned a, r, g, b; };
-__forceinline void Unpack8888_0085E870_0085E870(ARGB8888_0085E870_0085E870 &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }
+__forceinline void Unpack8888_0085E870_0085E870(cPixelChannels &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }
 
 #pragma code_seg(".text$0085E870")
-void FUN_0085E870_0085E870(unsigned *r, int n, Surf_0085E870_0085E870 ds, Surf_0085E870_0085E870 ss, Fl_0085E870_0085E870 fl)
+void FUN_0085E870_0085E870(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
         unsigned b = r[1];
         r += 2;
         unsigned x = a & 0xffff, y = a >> 16;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned short *s = (unsigned short *)(ss.pitch * y + ss.p) + x;
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned short *s = (unsigned short *)(ss.stride * y + ss.bits) + x;
         for (int k = b - a; k != 0; --k) {
-            ARGB8888_0085E870_0085E870 p;
-            Unpack8888_0085E870_0085E870(p, MulColor(Expand_0085E870(*s), fl.col));
+            cPixelChannels p;
+            Unpack8888_0085E870_0085E870(p, MulColor(Expand_0085E870(*s), fl.color));
             *d = (unsigned char)p.a;
             ++d; ++s;
         }

@@ -1,5 +1,12 @@
 //@@block 005655D0
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4Automaton.h"
+#include "cISC4City.h"
+#include "cISC4CitySituationManager.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "gzcom.h"
 #define SLOT_(a, b) a##b
 #define SLOT(a, b) SLOT_(a, b)
 #define S1 virtual void SLOT(slot_, __COUNTER__)();
@@ -9,62 +16,11 @@
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B229AC_005655D0;
 
-struct cS3DVector3_005655D0
-{
-	float x, y, z;
-	cS3DVector3_005655D0() : x(gUnsetComponent_00B229AC_005655D0), y(gUnsetComponent_00B229AC_005655D0), z(gUnsetComponent_00B229AC_005655D0) {}
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
-class cISC4Occupant_005655D0 : public cIGZUnknown
-{
-public:
-	S4 S1
-	virtual void GetPosition(cS3DVector3_005655D0 &position);          // +0x20
-	S4 S4 S4 S1
-	virtual bool IsOccupantGroup(unsigned int group);         // +0x58
-};
-class cISC4NetworkOccupant_005655D0 : public cIGZUnknown               // iid 0xA821EF94
-{
-public:
-	S16 S16 S4 S4 S4 S1
-	virtual cISC4Occupant_005655D0 *AsOccupant();                      // +0xc0
-	S4 S4 S1 S1
-	virtual void GetOccupiedCell(int &cellX, int &cellZ);             // +0xec
-};
-class cISC4Automaton_005655D0 : public cIGZUnknown                     // iid 0xA9B40F05
-{
-public:
-	S1 S1
-	virtual cISC4Occupant_005655D0 *AsOccupant();                       // +0x14
-	S16 S4 S4 S1
-	virtual bool CheckAutomataFlag(unsigned int flag);                  // +0x7c
-	S16 S4 S4 S4
-	virtual void HandlePlayerDriveCommand(int state, int argument);           // +0xf0
-};
 class cISC4Situation_005655D0
 {
 public:
 	S16 S16 S4 S4 S1 S1
-	virtual bool IsTarget(cISC4NetworkOccupant_005655D0 *occupant) ;         // +0xa8
-};
-class cISC4SimulatorSettings_005655D0
-{
-public:
-	S16 S16
-	virtual bool IsPaused();                                  // +0x80
-};
-class cISC4City_005655D0
-{
-public:
-	S16 S16 S16 S1
-	virtual cISC4SimulatorSettings_005655D0 *GetCitySituationManager();           // +0xc4
+	virtual bool IsTarget(cISC4NetworkOccupant *occupant) ;         // +0xa8
 };
 class cISC4ViewControls_005655D0
 {
@@ -96,7 +52,7 @@ struct cDriveGoal_005655D0
 cSoundManager_005655D0 *GetSoundManager_005655D0();        // 0x004BB9E0
 int NewSoundInstance_005655D0();                  // 0x004F7BB0
 cISC4ViewControls_005655D0 *GetViewControls_005655D0();    // 0x00602640
-extern cISC4City_005655D0 *gCity_00B43CEC_005655D0;
+extern cISC4City *gCity_00B43CEC_005655D0;
 
 class cISC4HitTest_005655D0;
 class cISC4PickResult_005655D0 : public cIGZUnknown
@@ -118,7 +74,7 @@ class cSC4ViewInputControlPlayerDrive_005655D0
 public:
 	virtual void vfn_0x00_005655D0();
 	char pad_0x04[0x2c];
-	cRZAutoRefCount<cISC4Automaton_005655D0> driven;          // +0x30
+	cRZAutoRefCount<cISC4Automaton> driven;          // +0x30
 	char pad_0x34[0x50];
 	cISC4HitTest_005655D0 *automatonHitTest;  // +0x84
 	cISC4HitTest_005655D0 *targetHitTest;     // +0x88
@@ -129,7 +85,7 @@ public:
 
 	// codegen-only: visible body (integrated at 0x005630C0), noinline because the original calls it; without it
 	// the picked pointer is reloaded after every call; copy not byte-verified, declared-only form tested
-	__declspec(noinline) bool PickTarget_005655D0(int x, int y, cISC4NetworkOccupant_005655D0 **target)
+	__declspec(noinline) bool PickTarget_005655D0(int x, int y, cISC4NetworkOccupant **target)
 	{
 		cISC4View_005655D0 *view = gView_00B43DD0_005655D0;
 		bool found = false;
@@ -138,7 +94,7 @@ public:
 		if (view->PickOccupant(x, y, targetHitTest, &result))
 		{
 			cIGZUnknown *object = result->GetObject();
-			cISC4NetworkOccupant_005655D0 *occupant = 0;
+			cISC4NetworkOccupant *occupant = 0;
 			if (object && object->QueryInterface(0xA821EF94, reinterpret_cast<void **>(&occupant)))
 			{
 				*target = occupant;
@@ -150,7 +106,7 @@ public:
 	}
 	// codegen-only: visible body (integrated at 0x00563140), noinline because the original calls it; without it
 	// the picked pointer is reloaded after every call; copy not byte-verified, declared-only form tested
-	__declspec(noinline) bool PickAutomaton_005655D0(int x, int y, cISC4Automaton_005655D0 **target)
+	__declspec(noinline) bool PickAutomaton_005655D0(int x, int y, cISC4Automaton **target)
 	{
 		cISC4View_005655D0 *view = gView_00B43DD0_005655D0;
 		cISC4PickResult_005655D0 *result = 0;
@@ -159,7 +115,7 @@ public:
 		if (view->PickOccupant(x, y, automatonHitTest, &result))
 		{
 			cIGZUnknown *object = result->GetObject();
-			cISC4Automaton_005655D0 *automaton = 0;
+			cISC4Automaton *automaton = 0;
 			if (object && object->QueryInterface(0xA9B40F05, reinterpret_cast<void **>(&automaton)))
 			{
 				*target = automaton;
@@ -170,14 +126,14 @@ public:
 		return found;
 	}
 	bool CanStopDriving_005655D0();                                         // 0x00562ED0
-	void StartDriving_005655D0(cISC4Automaton_005655D0 *automaton, int mode);        // 0x00565160
+	void StartDriving_005655D0(cISC4Automaton *automaton, int mode);        // 0x00565160
 	bool OnMouseDownL(int x, int y, unsigned long modifiers);
 };
 #pragma code_seg(".text$005655D0")
 bool cSC4ViewInputControlPlayerDrive_005655D0::OnMouseDownL(int x, int y, unsigned long modifiers)
 {
-	cISC4Automaton_005655D0 *automaton = 0;
-	cISC4NetworkOccupant_005655D0 *target = 0;
+	cISC4Automaton *automaton = 0;
+	cISC4NetworkOccupant *target = 0;
 	if (PickTarget_005655D0(x, y, &target))
 	{
 		if (situation->IsTarget(target))
@@ -187,13 +143,13 @@ bool cSC4ViewInputControlPlayerDrive_005655D0::OnMouseDownL(int x, int y, unsign
 			{
 				int instance = NewSoundInstance_005655D0();
 				sounds->Play(0x8BE8D9AC, instance);
-				cS3DVector3_005655D0 position;
-				target->AsOccupant()->GetPosition(position);
+				cS3DVector3 position(gUnsetComponent_00B229AC_005655D0);
+				target->AsOccupant()->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 				sounds->SetPosition(instance, position.x, position.y, position.z);
 			}
 			target->Release();
 			int cellX, cellZ;
-			target->GetOccupiedCell(cellX, cellZ);
+			target->GetOccupiedCell(reinterpret_cast<uint32_t &>(cellX), reinterpret_cast<uint32_t &>(cellZ));
 			goal->SetCell(cellX, cellZ);
 			return true;
 		}
@@ -201,7 +157,7 @@ bool cSC4ViewInputControlPlayerDrive_005655D0::OnMouseDownL(int x, int y, unsign
 	}
 	if (driven && !driven->CheckAutomataFlag(0x8000000) && !driven->CheckAutomataFlag(1))
 	{
-		if (!gCity_00B43CEC_005655D0->GetCitySituationManager()->IsPaused() && driven->AsOccupant()->IsOccupantGroup(0x4006) && CanStopDriving_005655D0())
+		if (!gCity_00B43CEC_005655D0->GetCitySituationManager()->CountdownIsInProgress() && driven->AsOccupant()->IsOccupantGroup(0x4006) && CanStopDriving_005655D0())
 		{
 			driven->HandlePlayerDriveCommand(7, 1);
 			GetViewControls_005655D0()->SetMode(4);

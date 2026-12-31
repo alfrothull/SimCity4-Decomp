@@ -2,6 +2,7 @@
 // cSC4Train_00558510::DoPathTick: moves the engine of a train along its path, the rear end follows the front.
 #include <math.h>
 #include <vector>
+#include "cISC4City.h"
 #pragma intrinsic(fabs, sqrt)
 
 extern const float DAT_00b0a090_00558510;    // 1.0f
@@ -35,14 +36,8 @@ typedef std::vector<cS3DVector3_00558510> cPathPoints_00558510;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4AutomataManager_00558510;
-class cISC4City_00558510
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4AutomataManager_00558510 *GetAutomataManager();                         // +0xa0
-};
-extern cISC4City_00558510 *DAT_00b43cec_00558510;
+class cISC4TrafficNetwork;
+extern cISC4City *DAT_00b43cec_00558510;
 class cISC4PathFollower_00558510
 {
 public:
@@ -114,7 +109,7 @@ public:
 bool cSC4Train_00558510::DoPathTick(float elapsed)
 {
 	bool result = true;
-	DAT_00b43cec_00558510->GetAutomataManager();
+	DAT_00b43cec_00558510->GetTrafficNetwork();
 	float currentSpeed = GetCurrentSpeed_00558510();
 	float step = GetSpeedModifier_00558510() * currentSpeed * elapsed;
 	speed = currentSpeed;

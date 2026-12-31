@@ -37,7 +37,7 @@ R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV
 R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
 R ??4cRZString@@QAEAAV0@ABV0@@Z
-R ?GetPropFamilyName_004832E0@cSC4WinLotConfigurationEditor_004832E0@@QAEXIAAVcRZString@@PAVcISC4PropManager_004832E0@@@Z
+R ?GetPropFamilyName_004832E0@cSC4WinLotConfigurationEditor_004832E0@@QAEXIAAVcRZString@@PAVcISC4PropManager@@@Z
 R ??_C@_08FIJNFNAN@?$DMFamily?$DO?$AA@
 R ??_C@_05IGKLAONO@?0?5?4?4?4?$AA@
 R ??_C@_02KEGNLNML@?0?5?$AA@

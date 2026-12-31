@@ -1,8 +1,9 @@
-struct G199V_006C4590 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G199A_006C4590 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
   virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-  virtual void Get(G199V_006C4590 *p, G199V_006C4590 *q);
+  virtual void Get(cS3DVector3 *p, cS3DVector3 *q);
 };
 struct G199C_006C4590 {
   virtual void v0();
@@ -18,7 +19,7 @@ struct G199L_006C4590 {
 #pragma code_seg(".text$006C4590")
 void G199L_006C4590::GetOccupantCellCoverage(G199A_006C4590 *a, float *r)
 {
-  G199V_006C4590 p, q;
+  cS3DVector3 p, q;
   a->Get(&p, &q);
   p.x += 0.05f;
   p.z += 0.05f;

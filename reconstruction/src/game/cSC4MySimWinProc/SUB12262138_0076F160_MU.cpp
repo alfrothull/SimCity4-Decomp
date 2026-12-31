@@ -4,9 +4,10 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include <string.h>
+#include "cIGZMessageTarget2.h"
 
 class cIGZWin;
-class cIGZMessage2_0076F160;
+class cIGZMessage2;
 class cISC4AdviceMessage_0076F160 : public cIGZUnknown {};
 
 class cIGZWinProc_0076F160 : public cIGZUnknown                   // vtable 0x00A83524
@@ -14,11 +15,6 @@ class cIGZWinProc_0076F160 : public cIGZUnknown                   // vtable 0x00
 public:
 	virtual bool DoWinProcMessage_0076F160(cIGZWin *window, void *message) { return false; }
 	virtual bool DoWinMsg_0076F160(cIGZWin *window, uint32_t type, uint32_t a, uint32_t b, uint32_t c) { return false; }
-};
-class cIGZMessageTarget2_0076F160 : public cIGZUnknown            // vtable 0x00A81174
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_0076F160 *message) = 0;
 };
 
 // The five referenced objects at +0x1C. The constructor 0x0076F160 clears them all together (a memset of 20 bytes, in
@@ -46,7 +42,7 @@ struct tSimReferences_0076F160
 
 // cSC4MySimWinProc_0076F160 (member types: the destructor 0x0076F010 releases +0x10, +0x14, +0x18, the five pointers at +0x1C
 // and +0x78, and clears the list and the tree)
-class cSC4MySimWinProc_0076F160 : public cIGZWinProc_0076F160, public cIGZMessageTarget2_0076F160, public cRZUnknown
+class cSC4MySimWinProc_0076F160 : public cIGZWinProc_0076F160, public cIGZMessageTarget2, public cRZUnknown
 {
 public:
 	cSC4MySimWinProc_0076F160(cIGZUnknown *owner);
@@ -55,7 +51,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool DoWinProcMessage_0076F160(cIGZWin *window, void *message);   // 0x00771B90
-	virtual bool DoMessage(cIGZMessage2_0076F160 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 private:
 	cRZAutoRefCount<cIGZUnknown> owner;                  // +0x10

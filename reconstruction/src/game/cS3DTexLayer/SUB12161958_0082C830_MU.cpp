@@ -1,3 +1,4 @@
+#include "cIS3DTextureBindingFactory.h"
 //@@block 0082C830
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -5,7 +6,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct S3DRect16_0082C830 { int a, b, c, d; };
-struct cIS3DTexture_0082C830
+struct cS3DTextureBufferInfo
 {
     virtual void v0_0082C830();
     virtual void AddRef();
@@ -18,7 +19,7 @@ struct cIS3DTextureBinding_0082C830
     virtual void v0_0082C830();
     virtual void v1_0082C830();
     virtual void Release();
-    virtual void SetTexture(cIS3DTexture_0082C830 *t);
+    virtual void SetTexture(cS3DTextureBufferInfo *t);
     virtual void Unbind();
     virtual void SetMatrix(void *m);
     virtual void SetRect(S3DRect16_0082C830 *r);
@@ -30,11 +31,6 @@ struct cIS3DTextureBinding_0082C830
     virtual void SetOffset(float a, float b, float c);
     virtual void SetBounds(float a, float b, float c, float d, float e, int *out);
 };
-struct cIS3DTextureBindingFactory_0082C830
-{
-    V4
-    virtual void GetBinding(cIS3DTexture_0082C830 *t, cIS3DTextureBinding_0082C830 **out);
-};
 struct cIGZFrameWork_0082C830
 {
     V4 V1
@@ -43,7 +39,7 @@ struct cIGZFrameWork_0082C830
 cIGZFrameWork_0082C830 *RZGetFramework();
 struct cRZSysServPtrTBF_0082C830
 {
-    cIS3DTextureBindingFactory_0082C830 *p;
+    cIS3DTextureBindingFactory *p;
     __forceinline cRZSysServPtrTBF_0082C830()
     {
         p = 0;
@@ -52,11 +48,11 @@ struct cRZSysServPtrTBF_0082C830
             fw->GetSystemService(0xeb2ea3cb, 0x4b2ea3b3, (void **)&p);
     }
     ~cRZSysServPtrTBF_0082C830();
-    cIS3DTextureBindingFactory_0082C830 *operator->() { return p; }
+    cIS3DTextureBindingFactory *operator->() { return p; }
 };
-__forceinline void AssignTex_0082C830(cIS3DTexture_0082C830 *&p, cIS3DTexture_0082C830 *t)
+__forceinline void AssignTex_0082C830(cS3DTextureBufferInfo *&p, cS3DTextureBufferInfo *t)
 {
-    cIS3DTexture_0082C830 *old = p;
+    cS3DTextureBufferInfo *old = p;
     if (t != old)
     {
         if (t)
@@ -70,7 +66,7 @@ struct cS3DTexLayer_0082C830
 {
     int m0;
     int m4[8];
-    cIS3DTexture_0082C830 *mTexture;
+    cS3DTextureBufferInfo *mTexture;
     cIS3DTextureBinding_0082C830 *mBinding;
     int m2c;
     int m30;
@@ -86,12 +82,12 @@ struct cS3DTexLayer_0082C830
     bool m75;
     char p76[2];
     float m78;
-    void SetTexture(cIS3DTexture_0082C830 *t);
+    void SetTexture(cS3DTextureBufferInfo *t);
 };
 template <class T> inline void Rel_prm_0082C830(T *&p) { if (p) { T *t = p; p = 0; t->Release(); } }
 __forceinline cIS3DTextureBinding_0082C830 **AsPP_0082C830(cIS3DTextureBinding_0082C830 *&p) { Rel_prm_0082C830(p); return &p; }
 #pragma code_seg(".text$0082C830")
-void cS3DTexLayer_0082C830::SetTexture(cIS3DTexture_0082C830 *t)
+void cS3DTexLayer_0082C830::SetTexture(cS3DTextureBufferInfo *t)
 {
     if (mTexture != t)
     {
@@ -109,7 +105,7 @@ void cS3DTexLayer_0082C830::SetTexture(cIS3DTexture_0082C830 *t)
             int bounds[4];
             {
                 cRZSysServPtrTBF_0082C830 factory;
-                factory->GetBinding(t, AsPP_0082C830(mBinding));
+                factory->GetBinding(t, reinterpret_cast<cS3DTextureBinding **>(AsPP_0082C830(mBinding)));
             }
             mBinding->SetTexture(t);
             mBinding->SetRect(&mRect);

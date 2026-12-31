@@ -7,64 +7,17 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZIStream.h"
+#include "cIGZLanguageManager.h"
+#include "cISC4NeighborDeal.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : pointer(0) {}
-    cRZAutoRefCount(T *source) : pointer(source) { if (pointer) pointer->AddRef(); }
-    cRZAutoRefCount(const cRZAutoRefCount &other) : pointer(other.pointer) { if (pointer) pointer->AddRef(); }
-    ~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-    cRZAutoRefCount &operator=(T *source)
-    {
-        if (source != pointer)
-        {
-            T *old = pointer;
-            if (source)
-                source->AddRef();
-            pointer = source;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-    T *operator->() const { return pointer; }
-    operator T *() const { return pointer; }
-    void **AsPPVoid()
-    {
-        if (pointer)
-        {
-            T *old = pointer;
-            pointer = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void **>(&pointer);
-    }
-    T *pointer;
-};
-class cIGZIStream_004AC5B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004AC5B0();
-	virtual bool GetSint8(char &value);   // +0x10
-	virtual bool GetUint8(uint8_t &value);   // +0x14
-	virtual void vfn_0x18_004AC5B0();
-	virtual bool GetUint16(uint16_t &value);   // +0x1C
-	virtual bool GetSint32(int &value);   // +0x20
-	virtual bool GetUint32(uint32_t &value);   // +0x24
-	virtual void vfn_0x28_004AC5B0(); virtual void vfn_0x2c_004AC5B0();
-	virtual bool GetFloat32(float &value);   // +0x30
-	virtual bool GetFloat64(double &value);   // +0x34
-	virtual void vfn_0x38_004AC5B0();
-	virtual bool GetGZStr(cIGZString &value);   // +0x3C
-	virtual void vfn_0x40_004AC5B0(); virtual void vfn_0x44_004AC5B0();
-	virtual bool GetError();   // +0x48
-};
 class cIGZSerializable_004AC5B0 : public cIGZUnknown
 {
 public:
 	virtual bool Write(void *stream);   // +0xC
-	virtual bool Read(cIGZIStream_004AC5B0 *stream);   // +0x10
+	virtual bool Read(cIGZIStream *stream);   // +0x10
 };
 
 class cSC4RegionalConnection_004AC5B0 : public cIGZUnknown
@@ -78,15 +31,47 @@ public:
 private:
 	char pad_0x04[0x40];
 };
-class cISC4NeighborDeal_004AC5B0 : public cIGZUnknown
+class cSC4NeighborDeal_004AC5B0 : public cISC4NeighborDeal, public cIGZSerializable_004AC5B0
 {
 public:
-	virtual void vfn_0x0c_004AC5B0(); virtual void vfn_0x10_004AC5B0(); virtual void vfn_0x14_004AC5B0(); virtual void vfn_0x18_004AC5B0(); virtual void vfn_0x1c_004AC5B0(); virtual void vfn_0x20_004AC5B0(); virtual void vfn_0x24_004AC5B0(); virtual void vfn_0x28_004AC5B0(); virtual void vfn_0x2c_004AC5B0(); virtual void vfn_0x30_004AC5B0(); virtual void vfn_0x34_004AC5B0(); virtual void vfn_0x38_004AC5B0(); virtual void vfn_0x3c_004AC5B0(); virtual void vfn_0x40_004AC5B0(); virtual void vfn_0x44_004AC5B0(); virtual void vfn_0x48_004AC5B0(); virtual void vfn_0x4c_004AC5B0(); virtual void vfn_0x50_004AC5B0(); virtual void vfn_0x54_004AC5B0(); virtual void vfn_0x58_004AC5B0(); virtual void vfn_0x5c_004AC5B0(); virtual void vfn_0x60_004AC5B0(); virtual void vfn_0x64_004AC5B0(); virtual void vfn_0x68_004AC5B0(); virtual void vfn_0x6c_004AC5B0(); virtual void vfn_0x70_004AC5B0(); virtual void vfn_0x74_004AC5B0(); virtual void vfn_0x78_004AC5B0(); virtual void vfn_0x7c_004AC5B0(); virtual void vfn_0x80_004AC5B0(); virtual void vfn_0x84_004AC5B0(); virtual void vfn_0x88_004AC5B0(); virtual void vfn_0x8c_004AC5B0(); virtual void vfn_0x90_004AC5B0();
-	virtual void SetFlags(uint32_t flag, bool on);   // +0x94
-};
-class cSC4NeighborDeal_004AC5B0 : public cISC4NeighborDeal_004AC5B0, public cIGZSerializable_004AC5B0
-{
-public:
+	virtual void SetRegionCellOnCitySideOfConnection(int32_t x, int32_t z);
+	virtual void GetRegionCellOnCitySideOfConnection(int32_t &x, int32_t &z) const;
+	virtual void SetRegionCellOnOtherSideOfConnection(int32_t x, int32_t z);
+	virtual void GetRegionCellOnOtherSideOfConnection(int32_t &x, int32_t &z) const;
+	virtual cISC4RegionalCity *GetCityOnOtherSideOfConnection() const;
+	virtual int32_t GetType() const;
+	virtual void SetType(int32_t type);
+	virtual int32_t GetAmount() const;
+	virtual void SetAmount(int32_t param_1);
+	virtual int32_t GetLastAmount() const;
+	virtual void SetLastAmount(int32_t param_1);
+	virtual int32_t GetLastIncAmount() const;
+	virtual void SetLastIncAmount(int32_t param_1);
+	virtual int32_t GetIncAmount() const;
+	virtual void SetIncAmount(int32_t param_1);
+	virtual int32_t GetIncAmount2() const;
+	virtual void SetIncAmount2(int32_t param_1);
+	virtual int32_t GetAmountUsed() const;
+	virtual void SetAmountUsed(int32_t param_1);
+	virtual int64_t GetCost() const;
+	virtual void UpdateCost();
+	virtual void GetStartDate(cIGZDate &date) const;
+	virtual void SetStartDate(const cIGZDate &date);
+	virtual void GetExpirationDate(cIGZDate &date) const;
+	virtual void SetExpirationDate(const cIGZDate &date);
+	virtual void GetCurrentDate(cIGZDate &date);
+	virtual void SetCurrentDate(const cIGZDate &date);
+	virtual void GetSuspensionDate(cIGZDate &date);
+	virtual void SetSuspensionDate(const cIGZDate &date);
+	virtual void Copy(const cISC4NeighborDeal &copyFrom);
+	virtual void UpdateState();
+	virtual void Cancel();
+	virtual bool Activate();
+	virtual int32_t GetFlags() const;
+	virtual bool SetFlags(int32_t flags, bool value);
+	virtual bool CheckFlagsAnd(int32_t flags) const;
+	virtual bool CheckFlagsOr(int32_t flags) const;
+	virtual bool Clone(cISC4NeighborDeal **outCopy, bool skipDealStatusBroadcasts) const;
 	cSC4NeighborDeal_004AC5B0();                            // 0x006CF270
 	static void *operator new(unsigned int size);  // 0x005E55E0
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
@@ -96,12 +81,6 @@ private:
 	char pad_0x08[0x78];
 };
 
-class cIGZAllocatorService_004AC5B0 : public cIGZUnknown
-{
-public:
-	virtual void *Allocate(uint32_t size);   // +0xC
-	virtual void Deallocate(void *block);   // +0x10
-};
 class cIGZFrameWork_004AC5B0 : public cIGZUnknown
 {
 public:
@@ -111,15 +90,15 @@ public:
 cIGZFrameWork_004AC5B0 *RZGetFramework();   // 0x008793EC
 struct cAllocatorServiceHolder_004AC5B0
 {
-	cIGZAllocatorService_004AC5B0 *service;
+	cIGZAllocatorService *service;
 	cAllocatorServiceHolder_004AC5B0() : service(0) {}
 	~cAllocatorServiceHolder_004AC5B0();   // 0x00411870
 };
-extern cIGZAllocatorService_004AC5B0 *gConnectionAllocator_004AC5B0;
-extern cIGZAllocatorService_004AC5B0 *gDealAllocator_004AC5B0;
+extern cIGZAllocatorService *gConnectionAllocator_004AC5B0;
+extern cIGZAllocatorService *gDealAllocator_004AC5B0;
 
 // Node allocator of the game's lists: one allocator service per element type.
-template <class T, cIGZAllocatorService_004AC5B0 **S> class cListAllocator_004AC5B0
+template <class T, cIGZAllocatorService **S> class cListAllocator_004AC5B0
 {
 public:
 	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
@@ -129,7 +108,7 @@ public:
 	cListAllocator_004AC5B0() {}
 	cListAllocator_004AC5B0(const cListAllocator_004AC5B0 &) {}
 	template <class U> cListAllocator_004AC5B0(const cListAllocator_004AC5B0<U, S> &) {}
-	static cIGZAllocatorService_004AC5B0 *Service_004AC5B0()
+	static cIGZAllocatorService *Service_004AC5B0()
 	{
 		if (*S == 0)
 		{
@@ -147,8 +126,8 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 };
-template <class T, class U, cIGZAllocatorService_004AC5B0 **S> inline bool operator==(const cListAllocator_004AC5B0<T, S> &, const cListAllocator_004AC5B0<U, S> &) { return true; }
-template <class T, class U, cIGZAllocatorService_004AC5B0 **S> inline bool operator!=(const cListAllocator_004AC5B0<T, S> &, const cListAllocator_004AC5B0<U, S> &) { return false; }
+template <class T, class U, cIGZAllocatorService **S> inline bool operator==(const cListAllocator_004AC5B0<T, S> &, const cListAllocator_004AC5B0<U, S> &) { return true; }
+template <class T, class U, cIGZAllocatorService **S> inline bool operator!=(const cListAllocator_004AC5B0<T, S> &, const cListAllocator_004AC5B0<U, S> &) { return false; }
 
 struct cCityTrade_004AC5B0
 {
@@ -189,15 +168,9 @@ extern cISC4App_004AC5B0 *gApp_004AC5B0;   // 0x00B43C94
 // The pointer is read before the argument of the outer call is pushed: an accessor, not a plain read of the global
 // (tested: rel 0.007). The matching setter is the function 0x00601C00, which stores the pointer without AddRef.
 inline cISC4App_004AC5B0 *SC4GetApp_004AC5B0() { return gApp_004AC5B0; }
-void ReadGUID_004AC5B0(cIGZIStream_004AC5B0 *stream, int *guid);   // 0x005D9FA0
+void ReadGUID_004AC5B0(cIGZIStream *stream, int *guid);   // 0x005D9FA0
 bool SC4LoadString_004AC5B0(cRZString *text, uint32_t group, uint32_t instance, int arg4);
-class cIGZLanguageManager_004AC5B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004AC5B0(); virtual void vfn_0x10_004AC5B0(); virtual void vfn_0x14_004AC5B0(); virtual void vfn_0x18_004AC5B0();
-	virtual int GetCurrentLanguage();   // +0x1C
-};
-cIGZLanguageManager_004AC5B0 *RZGetLanguageManager_004AC5B0();
+cIGZLanguageManager *RZGetLanguageManager_004AC5B0();
 class cIGZPersistDBSegment_004AC5B0;
 class cIGZPersistDBRecord_004AC5B0 : public cIGZUnknown
 {
@@ -215,7 +188,7 @@ bool SC4ReadStringRecord_004AC5B0(cIGZPersistDBSegment_004AC5B0 *segment, uint32
 class cSC4RegionalCity_004AC5B0
 {
 public:
-	bool Read(cIGZIStream_004AC5B0 *stream);
+	bool Read(cIGZIStream *stream);
 private:
 	char pad_0x00[0xc];
 	int field_0x0c;
@@ -257,13 +230,13 @@ private:
 	double field_0x168;
 	double field_0x170;
 	BudgetStatsMap_004AC5B0 mBudgetStats;      // +0x178
-	std::list<cRZAutoRefCount<cISC4NeighborDeal_004AC5B0>, cListAllocator_004AC5B0<cRZAutoRefCount<cISC4NeighborDeal_004AC5B0>, &gDealAllocator_004AC5B0> > mDeals;   // +0x184
+	std::list<cRZAutoRefCount<cISC4NeighborDeal>, cListAllocator_004AC5B0<cRZAutoRefCount<cISC4NeighborDeal>, &gDealAllocator_004AC5B0> > mDeals;   // +0x184
 	int field_0x188;
 	std::map<long, PointList_004AC5B0> mPointLists;        // +0x18c
 };
 
 #pragma code_seg(".text$004AC5B0")
-bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
+bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream *stream)
 {
 	uint16_t version;
 	stream->GetUint16(version);
@@ -290,7 +263,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 	}
 	else
 		field_0x28 = 0.5f;
-	stream->GetSint8(field_0x2c);
+	stream->GetSint8(reinterpret_cast<signed char &>(field_0x2c));
 	int cityType = 2;
 	if (version >= 13)
 	{
@@ -374,7 +347,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 		cSC4RegionalConnection_004AC5B0 *connection = new cSC4RegionalConnection_004AC5B0();
 		mConnections.push_back(cRZAutoRefCount<cSC4RegionalConnection_004AC5B0>(connection));
 		cRZAutoRefCount<cIGZSerializable_004AC5B0> serializable;
-		if (connection->QueryInterface(0xe4fda3d4, (void **)&serializable.pointer))
+		if (connection->QueryInterface(0xe4fda3d4, (void **)&serializable.p))
 			serializable->Read(stream);
 	}
 
@@ -418,7 +391,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 	{
 		cRZAutoRefCount<cSC4NeighborDeal_004AC5B0> deal(new cSC4NeighborDeal_004AC5B0());
 		if (deal->Read(stream))
-			mDeals.push_back(cRZAutoRefCount<cISC4NeighborDeal_004AC5B0>(deal));
+			mDeals.push_back(cRZAutoRefCount<cISC4NeighborDeal>(deal));
 		deal->SetFlags(0x80, true);
 	}
 	stream->GetSint32(dealCount);
@@ -426,7 +399,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 	{
 		cRZAutoRefCount<cSC4NeighborDeal_004AC5B0> deal(new cSC4NeighborDeal_004AC5B0());
 		if (deal->Read(stream))
-			mDeals.push_back(cRZAutoRefCount<cISC4NeighborDeal_004AC5B0>(deal));
+			mDeals.push_back(cRZAutoRefCount<cISC4NeighborDeal>(deal));
 		deal->SetFlags(0x80, true);
 	}
 
@@ -458,7 +431,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 	cIGZDBStream_004AC5B0 *dbStream;
 	{
 		cRZAutoRefCount<cIGZDBStream_004AC5B0> holder;
-		stream->QueryInterface(0x4999a8f5, (void **)&holder.pointer);
+		stream->QueryInterface(0x4999a8f5, (void **)&holder.p);
 		dbStream = holder;   // used after the holder has released it
 	}
 	cIGZPersistDBSegment_004AC5B0 *segment;

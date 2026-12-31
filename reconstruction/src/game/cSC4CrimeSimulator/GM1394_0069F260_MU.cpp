@@ -1,15 +1,15 @@
 //@@block 0069F260
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V1 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V69_0069F260 { float x, y, z; };
 struct Q69_0069F260 { V64 V16 V4 V4 V1  V1 virtual unsigned char* Data(); };
 struct P69_0069F260 { V4 V1 virtual Q69_0069F260* Get(); };
 struct A69_0069F260 { V4 V4 V1 virtual P69_0069F260* Find(unsigned); };
-struct O69_0069F260 { V4 V1 V1 virtual A69_0069F260* Prop(); V1 virtual void GetPos(V69_0069F260*); };
+struct O69_0069F260 { V4 V1 V1 virtual A69_0069F260* Prop(); V1 virtual void GetPos(cS3DVector3*); };
 struct G69_0069F260 {
     V4 V4 V1 V1 virtual int Size(); V1 virtual int S30(); virtual int S34();
     V4 V1 virtual void ToCell(float, float, int*, int*); V4 virtual int S60();
@@ -34,7 +34,7 @@ void T69_0069F260::DoOccupantChanged(O69_0069F260* occ, bool add)
         }
         float r = (float)(int)d[1];
         r = r / (float)m60->Size();
-        V69_0069F260 pos;
+        cS3DVector3 pos;
         occ->GetPos(&pos);
         int x, z;
         m60->ToCell(pos.x, pos.z, &x, &z);

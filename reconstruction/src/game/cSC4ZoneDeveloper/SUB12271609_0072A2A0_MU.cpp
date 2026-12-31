@@ -1,4 +1,4 @@
-typedef unsigned int uint32_t;
+#include "cISC4NetworkTool.h"
 struct tCellRect_0072A2A0 { int left, top, right, bottom; };
 // one bit per cell, a column of 32-bit words for each x (class of matched 0x0072B180)
 class cRZCellMapBool_0072A2A0
@@ -26,23 +26,11 @@ public:
 	tCellRect_0072A2A0 mBounds;
 	cRZCellMapBool_0072A2A0 mCells;                             // +0x10
 };
-class cISC4NetworkTool_0072A2A0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0072A2A0();
-	virtual void vfn_0x10_0072A2A0();
-	virtual void vfn_0x14_0072A2A0();
-	virtual void vfn_0x18_0072A2A0();
-	virtual bool PlaceNetworkOccupants(int x1, int z1, int x2, int z2, uint32_t flags, cISC4NetworkTool_0072A2A0 *tool, bool flag, int cost);   // +0x1c
-};
 class cSC4ZoneDeveloper_0072A2A0
 {
 public:
 	char pad_0x0[0x48];
-	cISC4NetworkTool_0072A2A0 *networkTool;                     // +0x48
+	cISC4NetworkTool *networkTool;                     // +0x48
 	char pad_0x4c[0x99 - 0x4c];
 	bool field_0x99;                                   // +0x99
 	char pad_0x9a[0xa4 - 0x9a];

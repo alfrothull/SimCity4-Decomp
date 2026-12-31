@@ -1,6 +1,6 @@
 #include <vector>
-struct cIGZUnknown { virtual bool QueryInterface(unsigned riid, void **ppvObj) = 0; virtual unsigned AddRef() = 0; virtual unsigned Release() = 0; };
-template<class T> struct cRZAutoRefCount { cRZAutoRefCount() : p(0) {} ~cRZAutoRefCount() { if (p) p->Release(); } T *p; };
+#include "cRZAutoRefCount.h"
+#include "gzcom.h"
 struct cIGZMessageTarget2_0043F5A0 { virtual void vfn0_0x00_0043F5A0(); };
 struct cIGZWinProc_0043F5A0 { virtual void vfn1_0x00_0043F5A0(); };
 struct cISC4TutorialSystem_0043F5A0 { virtual void vfn2_0x00_0043F5A0(); };

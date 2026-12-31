@@ -1,14 +1,11 @@
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-struct cGZPersistResourceKey { unsigned long type, group, instance;
-    cGZPersistResourceKey() : type(0), group(0), instance(0) {} };
-struct cIGZUnknown { virtual bool QueryInterface(unsigned long, void**); virtual unsigned long AddRef(); virtual unsigned long Release(); };
-struct cIGZPersistResourceManager_005FF420 { V1 V1 V1
-    virtual bool GetResource(const cGZPersistResourceKey&, unsigned long iid, void** out, int, int); };
-extern cIGZPersistResourceManager_005FF420 *g_resMgr_00B43CA8_005FF420;
-struct IGZIStream_005FF420 { V4 V1 V1 V1 virtual bool GetUint16(unsigned short&); V1 virtual bool GetUint32(unsigned long&); V4 V4 virtual bool GetError(); };
+extern cIGZPersistResourceManager *g_resMgr_00B43CA8_005FF420;
+struct IGZIStream_005FF420 { V4 V1 V1 V1 virtual bool GetUint16(unsigned short&); V1 virtual bool GetUint32(uint32_t &); V4 V4 virtual bool GetError(); };
 struct AutoRef_005447B0_005FF420 { cIGZUnknown *p; AutoRef_005447B0_005FF420& operator=(cIGZUnknown *o); };
 struct cSCPropertyHolder_005FF420 { char pad_0xad[0x18]; bool Read(IGZIStream_005FF420*); };
 struct PropHolderRes_005FF420_005FF420 : cSCPropertyHolder_005FF420 {

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
+#include "cIGZLua5.h"
 
 struct sLuaGlobal;
 struct lua_State { char pad_0xad0[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
@@ -12,18 +13,6 @@ struct sLuaGlobal { char pad[0x50]; lua_State *mainthread; };
 typedef void (*LuaErrFn)(cIGZLua5Thread *self, int status, const char *msg);
 
 // host object of the Lua state (name inferred): AddRef/Release and a error callback
-class cIGZLua5
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cIGZLua5Thread *CreateLua(); virtual void H4(); virtual void H5(); virtual void H6(); virtual void H7();
-	virtual void H8(); virtual void H9(); virtual void H10(); virtual void H11(); virtual void H12();
-	virtual void H13();
-	virtual LuaErrFn GetErrorHandler();   // slot 14
-};
-
 struct sLuaThread
 {
 	lua_State *state;
@@ -91,7 +80,7 @@ int AlertFn8B8D70(lua_State *L)
 		cIGZLua5 *h = s->GetLua();
 		if (h)
 		{
-			LuaErrFn fn = h->GetErrorHandler();
+			LuaErrFn fn = h->GetErrorReporter();
 			if (fn && s->Type(-1) == 4)
 				fn(s, 1, s->ToString(-1));
 		}

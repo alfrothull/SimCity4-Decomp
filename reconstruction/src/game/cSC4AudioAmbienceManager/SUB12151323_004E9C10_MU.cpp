@@ -1,9 +1,9 @@
 #include "cRZString.h"
+#include "cISC4App.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 void* RZSTLAlloc_004E9C10(unsigned);
 void RZSTLFree_004E9C10(void*);
 struct cRZStringBase_004E9C10 {
@@ -23,10 +23,8 @@ struct cSC4AudioAmbienceLayer_004E9C10 {
     cSC4AudioAmbienceLayer_004E9C10(unsigned id);
     char pad_0x4[0x258];
 };
-struct AudioSettings_004E9C10 { char pad_0x0[4]; bool ambienceEnabled; char pad_0x5[3]; int ambienceVolume; };
-// TODO(layout): only the slot of the settings getter (+0x98) is known
-struct cISC4App_004E9C10 { V16 V16 V4 V1 V1 virtual AudioSettings_004E9C10* GetPreferences(); };
-extern cISC4App_004E9C10* DAT_00b43c94_004E9C10;
+struct SC4Preferences { char pad_0x0[4]; bool ambienceEnabled; char pad_0x5[3]; int ambienceVolume; };
+extern cISC4App* DAT_00b43c94_004E9C10;
 struct LayerRef_004E9C10 { cSC4AudioAmbienceLayer_004E9C10* p; LayerRef_004E9C10(cSC4AudioAmbienceLayer_004E9C10* q) : p(q) {} };
 inline void* operator new(unsigned int, LayerRef_004E9C10* p) { return p; }
 struct LayerNode_004E9C10 { LayerNode_004E9C10* next; LayerNode_004E9C10* prev; LayerRef_004E9C10 val; };

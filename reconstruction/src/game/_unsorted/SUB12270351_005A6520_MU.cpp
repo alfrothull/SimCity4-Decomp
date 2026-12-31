@@ -3,37 +3,22 @@
 #include <vector>
 #include <math.h>
 #pragma intrinsic(exp, sqrt)
-
-struct cS3DVector3_005A6520
-{
-	float x, y, z;
-
-	cS3DVector3_005A6520() {}
-	cS3DVector3_005A6520(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005A6520(const cS3DVector3_005A6520 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005A6520 &operator=(const cS3DVector3_005A6520 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005A6520 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	cS3DVector3_005A6520 &operator+=(const cS3DVector3_005A6520 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3_005A6520 operator*(float factor) const { return cS3DVector3_005A6520(x * factor, y * factor, z * factor); }
-	cS3DVector3_005A6520 operator+(const cS3DVector3_005A6520 &o) const { return cS3DVector3_005A6520(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_005A6520 operator-(const cS3DVector3_005A6520 &o) const { return cS3DVector3_005A6520(x - o.x, y - o.y, z - o.z); }
-	float LengthSquared() const { return x * x + y * y + z * z; }
-};
+#include "cS3DVector3.h"
 
 struct cSC4EffectsParticle_005A6520
 {
 	bool active;
 	float age;                                                  // +0x04
 	float lifetime;                                             // +0x08
-	cS3DVector3_005A6520 position;                                       // +0x0c
+	cS3DVector3 position;                                       // +0x0c
 	float field_0x18;
-	cS3DVector3_005A6520 velocity;                                       // +0x1c
+	cS3DVector3 velocity;                                       // +0x1c
 };
 
 struct tParticlesDescription_005A6520
 {
 	unsigned char pad_0x000[0xe0];
-	cS3DVector3_005A6520 acceleration;                                   // +0xe0
+	cS3DVector3 acceleration;                                   // +0xe0
 	float windStrength;                                         // +0xec
 	unsigned char pad_0x0f0[0x100 - 0xf0];
 	float drag;                                                 // +0x100
@@ -83,7 +68,7 @@ protected:
 	unsigned char pad_0x028[0x120 - 0x28];
 	double mCyclePosition;                                      // +0x120
 	unsigned char pad_0x128[0x1b8 - 0x128];
-	cS3DVector3_005A6520 mWind;                                          // +0x1b8
+	cS3DVector3 mWind;                                          // +0x1b8
 	unsigned char pad_0x1c4[0x25c - 0x1c4];
 };
 
@@ -93,7 +78,7 @@ public:
 	bool UpdateParticlePhysics(cSC4EffectsParticle_005A6520 *particle, float deltaTime);
 
 private:
-	cS3DVector3_005A6520 mCenter;                                        // +0x25c
+	cS3DVector3 mCenter;                                        // +0x25c
 	float field_0x268;
 	float mWaveFront;                                           // +0x26c
 	float mPreviousWaveFront;                                   // +0x270
@@ -116,7 +101,7 @@ bool cSC4GeometrySourcedParticlesEffect_005A6520::UpdateParticlePhysics(cSC4Effe
 		mWaveStrength = EvaluateCurve_005A6520(mDescription->waveStrength, position);
 	}
 
-	cS3DVector3_005A6520 offset = particle->position - mCenter;
+	cS3DVector3 offset = particle->position - mCenter;
 	float distance = sqrt(Max(offset.LengthSquared(), 0.0001f));
 	if (particle->age > 0.0f || mWaveFront > distance)
 	{
@@ -138,8 +123,8 @@ bool cSC4GeometrySourcedParticlesEffect_005A6520::UpdateParticlePhysics(cSC4Effe
 		if (end < 0.0f)
 			end = 0.0f;
 
-		cS3DVector3_005A6520 &velocity = particle->velocity;
-		cS3DVector3_005A6520 oldVelocity = velocity;
+		cS3DVector3 &velocity = particle->velocity;
+		cS3DVector3 oldVelocity = velocity;
 		velocity += description->acceleration * deltaTime;
 		velocity += mWind * mDescription->windStrength * deltaTime;
 		float bias = decayScale - 1.0f;

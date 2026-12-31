@@ -2,6 +2,7 @@
 #include <hash_map>
 #include <vector>
 #include <algorithm>
+#include "cRZAutoRefCount.h"
 extern "C" int __cdecl tolower(int);
 class cSC4ParticlesDescription_58A_0058A980 {
 public:
@@ -11,18 +12,7 @@ public:
     cSC4ParticlesDescription_58A_0058A980 &operator=(const cSC4ParticlesDescription_58A_0058A980 &o);
     char pad_0x0[0x208];
 };
-template <class T> class cRZAutoRefCount_58A_0058A980
-{
-public:
-    cRZAutoRefCount_58A_0058A980(T *q) : p(q) { if (p) p->AddRef(); }
-    cRZAutoRefCount_58A_0058A980(const cRZAutoRefCount_58A_0058A980 &o) : p(o.p) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount_58A_0058A980() { if (p) p->Release(); }
-    cRZAutoRefCount_58A_0058A980 &operator=(const cRZAutoRefCount_58A_0058A980 &o);
-    T *operator->() const { return p; }
-    T &operator*() const { return *p; }
-    T *p;
-};
-typedef cRZAutoRefCount_58A_0058A980<cSC4ParticlesDescription_58A_0058A980> ParticleRef_58A_0058A980;
+typedef cRZAutoRefCount<cSC4ParticlesDescription_58A_0058A980> ParticleRef_58A_0058A980;
 typedef std::hash_map<std::string, int> NameIndexMap_58A_0058A980;
 class cSC4EffectsCollection_58A_0058A980 {
 public:

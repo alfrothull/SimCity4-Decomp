@@ -5,8 +5,8 @@ S ??_C@_08MLBFOAMB@showMaps?$AA@ .rdata$00A9F2C4
 S ??_C@_04EONOHKEP@load?$AA@ .rdata$00A9F2D0
 S ??_C@_04BJJEOANI@kill?$AA@ .rdata$00A9F2D8
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
-R ?SetEffectRect_00592A10@@YAXPAUcISC4VisualEffect@@ABUcEffectRect_00592A10@@@Z
-R ?AsPPVoid@?$cRZAutoRefCount@UcISC4PropOccupantVisualEffect@@@@QAEPAPAXXZ
+R ?SetEffectRect_00592A10@@YAXPAVcISC4VisualEffect@@ABUcEffectRect_00592A10@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4PropOccupantVisualEffect@@@@QAEPAPAXXZ
 R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
 R __real@40800000
 R ??_C@_0P@ICEEHPEE@No?5such?5effect?$AA@

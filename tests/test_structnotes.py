@@ -199,6 +199,10 @@ class Scanner(unittest.TestCase):
         self.assertEqual(dead('__declspec(selectany) T g(1);\nstatic const std::string s("-");\ntemplate <> struct Q<char> { int a; };\n'
                               'struct R<int *> { int a; };\nenum E { kOne, kTwo };\nint x = kTwo;\ntypedef struct S { int a; } SS;\nSS *p;\n'
                               'struct O { int a; } object;\n#define G(a) DAT_##a()\nint DAT_00b43d44();\nint y = G(00b43d44);\n'), [])
+        date = 'struct Date { int Year(); };\n'
+        self.assertEqual(dead(date + 'int f() { return sim->GetDate()->Year(); }'), [])
+        self.assertEqual(dead(date + 'int f() { return sim->Year(); }'), ['Date'])
+        self.assertEqual(dead(date + 'struct Day { int Year(); };\nDay *GetDay();\nint f() { return GetDay()->Year(); }'), ['Date'])
 
 
 class Refactors(Base):

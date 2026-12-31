@@ -2,7 +2,9 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZFile.h"
+#include "cIGZWin.h"
 
 struct cRZPathParts_00685D70 {
     cRZPathParts_00685D70(const cRZString& path);
@@ -10,11 +12,6 @@ struct cRZPathParts_00685D70 {
     const cRZString& GetExtension();
     cRZString GetDriveAndDirectory();
     cRZString drive, directory, name, extension, full;
-};
-struct cRZFile { static bool Rename(const cIGZString& from, const cIGZString& to); };
-struct cGZPersistResourceKey {
-    unsigned type, group, instance;
-    cGZPersistResourceKey() : type(0), group(0), instance(0) {}
 };
 struct cISCResourceNamer_00685D70 : cIGZUnknown {
     virtual void vfn_0xc_00685D70(); virtual void vfn_0x10_00685D70(); virtual void vfn_0x14_00685D70(); virtual void vfn_0x18_00685D70(); virtual void vfn_0x1c_00685D70();
@@ -38,21 +35,6 @@ struct cIGZPersistResourceManager_00685D70 : cIGZUnknown {
     virtual bool GetDBSegmentForKey(const cGZPersistResourceKey& key, cIGZUnknown** out);   // +0x80
 };
 extern cIGZPersistResourceManager_00685D70* DAT_00b43ca8_00685D70;
-struct cIGZWin : cIGZUnknown {
-    virtual cIGZWin* DoMessage();   // +0xc
-    virtual void vfn_0x10_00685D70(); virtual void vfn_0x14_00685D70(); virtual void vfn_0x18_00685D70(); virtual void vfn_0x1c_00685D70();
-    virtual void vfn_0x20_00685D70(); virtual void vfn_0x24_00685D70(); virtual void vfn_0x28_00685D70(); virtual void vfn_0x2c_00685D70();
-    virtual void vfn_0x30_00685D70(); virtual void vfn_0x34_00685D70(); virtual void vfn_0x38_00685D70(); virtual void vfn_0x3c_00685D70();
-    virtual void vfn_0x40_00685D70(); virtual void vfn_0x44_00685D70(); virtual void vfn_0x48_00685D70(); virtual void vfn_0x4c_00685D70();
-    virtual void vfn_0x50_00685D70(); virtual void vfn_0x54_00685D70(); virtual void vfn_0x58_00685D70(); virtual void vfn_0x5c_00685D70();
-    virtual void vfn_0x60_00685D70(); virtual void vfn_0x64_00685D70(); virtual void vfn_0x68_00685D70(); virtual void vfn_0x6c_00685D70();
-    virtual void vfn_0x70_00685D70(); virtual void vfn_0x74_00685D70(); virtual void vfn_0x78_00685D70(); virtual void vfn_0x7c_00685D70();
-    virtual void vfn_0x80_00685D70(); virtual void vfn_0x84_00685D70(); virtual void vfn_0x88_00685D70(); virtual void vfn_0x8c_00685D70();
-    virtual void vfn_0x90_00685D70(); virtual void vfn_0x94_00685D70(); virtual void vfn_0x98_00685D70(); virtual void vfn_0x9c_00685D70();
-    virtual void vfn_0xa0_00685D70();
-    virtual int GetW();   // +0xa4
-    virtual int GetH();   // +0xa8
-};
 struct cIGZWinMgr : cIGZUnknown {
     virtual cIGZWin* GetMainWindow();   // +0xc
     virtual void vfn_0x10_00685D70(); virtual void vfn_0x14_00685D70(); virtual void vfn_0x18_00685D70(); virtual void vfn_0x1c_00685D70();

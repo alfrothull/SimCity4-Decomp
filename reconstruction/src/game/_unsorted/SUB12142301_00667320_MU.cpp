@@ -1,8 +1,9 @@
+#include "cIGZWin.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinText.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_pad,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
 extern char PTR_FUN_00a80810_00667320_00667320;
 void* __cdecl RZSTLAlloc_00667320_00667320(unsigned int size);
@@ -42,38 +43,6 @@ struct cRZVariant {
     __forceinline ~cRZVariant() { Destruct_00667320(); }
 };
 
-class cIGZWin {
-public:
-    V4                                                  // 0x00
-    virtual bool Init();                                // 0x10
-    V4 V4 V1                                            // 0x14
-    virtual bool ChildAdd(cIGZWin* child);              // 0x38
-    V16 V4 V4 V1 V1                                     // 0x3c
-    virtual int GetW();                                 // 0xa4
-    virtual int GetH();                                 // 0xa8
-    V4 V4 V4                                            // 0xac
-    virtual bool SetArea(int l, int t, int r, int b);   // 0xdc
-    virtual bool GZWinMoveTo(int x, int y);                  // 0xe0
-    V4 V4 V1 V1 V1                                      // 0xe4
-    virtual bool SetFlag(unsigned int flag, bool on);   // 0x110
-    V16 V16 V4 V1 V1 V1                                 // 0x114
-    virtual unsigned int vfn_0x1b0_00667320(int a, int b, int c);// 0x1b0
-};
-
-struct cIGZWinBtn_00667320 {
-    V1 V1
-    virtual int Release();                              // 0x08
-    virtual cIGZWin* AsIGZWin();                        // 0x0c
-};
-
-struct cIGZWinText_00667320 {
-    V1 V1
-    virtual int Release();                              // 0x08
-    virtual cIGZWin* AsIGZWin();                        // 0x0c
-    V1 V1 V1
-    virtual void SetWinTextFlag(int a, int b);            // 0x1c
-};
-
 struct cSCPropertyHolder_00667320 {
     V1 V1 V1
     virtual unsigned int GetID();                       // 0x0c
@@ -87,10 +56,10 @@ struct cIGZValueEditor_00667320 {
     virtual cIGZWin* AsIGZWin();                        // 0x0c
 };
 
-void __cdecl createButton_00667320_00667320(cIGZWinBtn_00667320*& btn, unsigned int instance, unsigned int group, unsigned int id, const cRZString& text);
+void __cdecl createButton_00667320_00667320(cIGZWinBtn*& btn, unsigned int instance, unsigned int group, unsigned int id, const cRZString& text);
 bool __cdecl HasGenericEditor_00667320_00667320(unsigned int id);
 bool __cdecl GetHelpText_00667320_00667320(unsigned int id, cRZString& text);
-void __cdecl createLabel_00667320_00667320(cIGZWinText_00667320*& label, const cRZString& text, unsigned int style, void* font);
+void __cdecl createLabel_00667320_00667320(cIGZWinText*& label, const cRZString& text, unsigned int style, void* font);
 bool __cdecl GetValueEditor_00667320_00667320(unsigned int id, cRZVariant* value, unsigned int iid, void** editor);
 
 class cGZWin : public cIGZWin {
@@ -119,7 +88,7 @@ bool cSCEditValueDlg_00667320::Init()
     int x = GetW() - 5;
     int y = GetH() - 5;
 
-    cIGZWinBtn_00667320* btn;
+    cIGZWinBtn* btn;
     cRZString okText_00667320((const char*)0xaad974);
     createButton_00667320_00667320(btn, 0x2001, 0x22dec92d, 0x26c10a3b, okText_00667320);
     y -= btn->AsIGZWin()->GetH();
@@ -157,8 +126,8 @@ bool cSCEditValueDlg_00667320::Init()
 
     cRZString helpText;
     GetHelpText_00667320_00667320(mpProperty->GetID(), helpText);
-    cIGZWinText_00667320* label;
-    unsigned int style = vfn_0x1b0_00667320(0, 0, 0);
+    cIGZWinText* label;
+    unsigned int style = MakeFillColor(0, 0, 0);
     createLabel_00667320_00667320(label, helpText, style, 0);
     cIGZWin* labelWin = label->AsIGZWin();
     labelWin->SetArea(5, y, x, GetH() - 5);

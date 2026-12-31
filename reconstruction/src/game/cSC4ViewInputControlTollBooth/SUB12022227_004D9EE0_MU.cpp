@@ -1,21 +1,10 @@
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cGZPersistResourceKey.h"
+#include "cS3DVector3.h"
+#include "cISC4LotConfigurationManager.h"
 
 extern float kInvalidCoordinate;   // 0xB2192C
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 struct cS3DTransform
 {
 	uint8_t changeCount;      // +0x00
@@ -40,7 +29,6 @@ struct cS3DTransform
 		++changeCount;
 	}
 };
-struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct cISC4View3DWin
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
@@ -103,17 +91,12 @@ struct sBuildingModel
 	char pad_0x10[0x18];         // TODO(layout)
 	int *ids;                    // +0x28
 };
-struct cISC4BuildingInfo
+struct cISC4LotConfiguration
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(uint32_t *width, uint32_t *depth);   // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual sBuildingModel *GetModel();                       // +0x60
-};
-struct cISC4LotConfigurationManager
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4BuildingInfo *GetLotConfiguration(uint32_t id);          // +0x20
 };
 struct cISC4PropManager
 {
@@ -317,7 +300,7 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 			}
 			if (previewLotId)
 			{
-				cISC4BuildingInfo *info = gLotManager->GetLotConfiguration(previewLotId);
+				cISC4LotConfiguration *info = gLotManager->GetLotConfiguration(previewLotId);
 				if (info)
 				{
 					uint32_t width, depth;

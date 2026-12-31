@@ -1,57 +1,14 @@
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
 
 // smart pointer with the copy operations that the location records use
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &src) : p(src.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &src)
-	{
-		if (this != &src)
-			*this = src.p;
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
 
 struct cCellRect_00432F50
 {
 	int left, top, right, bottom;
-};
-class cISC4Occupant_00432F50 : public cIGZUnknown
-{
-public:
-};
-class cISC4BuildingOccupant_00432F50 : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant_00432F50 *AsOccupant();   // 0x0c
 };
 class cISC4OccupantHit_00432F50 : public cIGZUnknown
 {
@@ -101,9 +58,9 @@ public:
 	virtual void vfn_0xb4_00432F50();
 	virtual void vfn_0xb8_00432F50();
 	virtual void vfn_0xbc_00432F50();
-	virtual cISC4BuildingOccupant_00432F50 *AsBuildingOccupant();   // 0xc0
+	virtual cISC4BuildingOccupant *AsBuildingOccupant();   // 0xc0
 };
-class cISC4OccupantManager_00432F50
+class cISC4OccupantManager
 {
 public:
 	virtual void vfn_0x00_00432F50();
@@ -114,7 +71,7 @@ public:
 	virtual void vfn_0x14_00432F50();
 	virtual cISC4OccupantHit_00432F50 *GetOccupantAt(int cellX_00432F50, int cellZ_00432F50, int which);   // 0x18
 };
-class cISC4NeighborConnection_00432F50
+class cISC4NeighborConnection
 {
 public:
 	virtual void vfn_0x00_00432F50();
@@ -139,111 +96,7 @@ public:
 	virtual void vfn_0x24_00432F50();
 	virtual void vfn_0x28_00432F50();
 	virtual void vfn_0x2c_00432F50();
-	virtual cISC4NeighborConnection_00432F50 *GetConnectionAt(int cellX_00432F50, int cellZ_00432F50);   // 0x30
-};
-class cISC4City_00432F50
-{
-public:
-	virtual void vfn_0x00_00432F50();
-	virtual void vfn_0x04_00432F50();
-	virtual void vfn_0x08_00432F50();
-	virtual void vfn_0x0c_00432F50();
-	virtual void vfn_0x10_00432F50();
-	virtual void vfn_0x14_00432F50();
-	virtual void vfn_0x18_00432F50();
-	virtual void vfn_0x1c_00432F50();
-	virtual void vfn_0x20_00432F50();
-	virtual void vfn_0x24_00432F50();
-	virtual void vfn_0x28_00432F50();
-	virtual void vfn_0x2c_00432F50();
-	virtual void vfn_0x30_00432F50();
-	virtual void vfn_0x34_00432F50();
-	virtual void vfn_0x38_00432F50();
-	virtual void vfn_0x3c_00432F50();
-	virtual void vfn_0x40_00432F50();
-	virtual void vfn_0x44_00432F50();
-	virtual void vfn_0x48_00432F50();
-	virtual void vfn_0x4c_00432F50();
-	virtual void vfn_0x50_00432F50();
-	virtual void vfn_0x54_00432F50();
-	virtual void vfn_0x58_00432F50();
-	virtual void vfn_0x5c_00432F50();
-	virtual void vfn_0x60_00432F50();
-	virtual void vfn_0x64_00432F50();
-	virtual void vfn_0x68_00432F50();
-	virtual void vfn_0x6c_00432F50();
-	virtual void vfn_0x70_00432F50();
-	virtual void vfn_0x74_00432F50();
-	virtual void vfn_0x78_00432F50();
-	virtual void vfn_0x7c_00432F50();
-	virtual void vfn_0x80_00432F50();
-	virtual void vfn_0x84_00432F50();
-	virtual void vfn_0x88_00432F50();
-	virtual void vfn_0x8c_00432F50();
-	virtual void vfn_0x90_00432F50();
-	virtual void vfn_0x94_00432F50();
-	virtual void vfn_0x98_00432F50();
-	virtual void vfn_0x9c_00432F50();
-	virtual void vfn_0xa0_00432F50();
-	virtual void vfn_0xa4_00432F50();
-	virtual void vfn_0xa8_00432F50();
-	virtual void vfn_0xac_00432F50();
-	virtual void vfn_0xb0_00432F50();
-	virtual void vfn_0xb4_00432F50();
-	virtual void vfn_0xb8_00432F50();
-	virtual void vfn_0xbc_00432F50();
-	virtual void vfn_0xc0_00432F50();
-	virtual void vfn_0xc4_00432F50();
-	virtual void vfn_0xc8_00432F50();
-	virtual void vfn_0xcc_00432F50();
-	virtual void vfn_0xd0_00432F50();
-	virtual void vfn_0xd4_00432F50();
-	virtual void vfn_0xd8_00432F50();
-	virtual void vfn_0xdc_00432F50();
-	virtual void vfn_0xe0_00432F50();
-	virtual void vfn_0xe4_00432F50();
-	virtual void vfn_0xe8_00432F50();
-	virtual void vfn_0xec_00432F50();
-	virtual void vfn_0xf0_00432F50();
-	virtual void vfn_0xf4_00432F50();
-	virtual void vfn_0xf8_00432F50();
-	virtual void vfn_0xfc_00432F50();
-	virtual void vfn_0x100_00432F50();
-	virtual void vfn_0x104_00432F50();
-	virtual void vfn_0x108_00432F50();
-	virtual void vfn_0x10c_00432F50();
-	virtual void vfn_0x110_00432F50();
-	virtual void vfn_0x114_00432F50();
-	virtual void vfn_0x118_00432F50();
-	virtual void vfn_0x11c_00432F50();
-	virtual void vfn_0x120_00432F50();
-	virtual void vfn_0x124_00432F50();
-	virtual void vfn_0x128_00432F50();
-	virtual void vfn_0x12c_00432F50();
-	virtual void vfn_0x130_00432F50();
-	virtual void vfn_0x134_00432F50();
-	virtual void vfn_0x138_00432F50();
-	virtual void vfn_0x13c_00432F50();
-	virtual void vfn_0x140_00432F50();
-	virtual void vfn_0x144_00432F50();
-	virtual void vfn_0x148_00432F50();
-	virtual void vfn_0x14c_00432F50();
-	virtual void vfn_0x150_00432F50();
-	virtual void vfn_0x154_00432F50();
-	virtual void vfn_0x158_00432F50();
-	virtual void vfn_0x15c_00432F50();
-	virtual void vfn_0x160_00432F50();
-	virtual void vfn_0x164_00432F50();
-	virtual void vfn_0x168_00432F50();
-	virtual void vfn_0x16c_00432F50();
-	virtual void vfn_0x170_00432F50();
-	virtual int CellCountX();   // 0x174
-	virtual int CellCountZ();   // 0x178
-	virtual void vfn_0x17c_00432F50();
-	virtual void vfn_0x180_00432F50();
-	virtual void vfn_0x184_00432F50();
-	virtual void vfn_0x188_00432F50();
-	virtual bool CellIsInBounds(int cellX_00432F50, int cellZ_00432F50);   // 0x18c
+	virtual cISC4NeighborConnection *GetConnectionAt(int cellX_00432F50, int cellZ_00432F50);   // 0x30
 };
 class cISC4CellPicker_00432F50 : public cIGZUnknown
 {
@@ -309,7 +162,7 @@ class cSC4MySim_00432F50 : public cMySimData_00432F50, public cMySimTraveler_004
 // where a commute starts or ends; copied and assigned member by member (0x00425890, 0x00425F80)
 struct cLocation_00432F50
 {
-	cRZAutoRefCount<cISC4Occupant_00432F50> occupant;   // 0x00
+	cRZAutoRefCount<cISC4Occupant> occupant;   // 0x00
 	float x;                                   // 0x04
 	float z;                                   // 0x08
 	int cellX_00432F50;                                 // 0x0c
@@ -328,12 +181,12 @@ struct cLocation_00432F50
 		z = -16.0f;
 	}
 	void SetCell(int cellX_00432F50, int cellZ_00432F50);         // 0x004311B0
-	bool SetByOccupant(cISC4Occupant_00432F50 *source);  // 0x00431430
+	bool SetByOccupant(cISC4Occupant *source);  // 0x00431430
 };
 
-extern cISC4City_00432F50 *DAT_00b43cec_00432F50;
+extern cISC4City *DAT_00b43cec_00432F50;
 extern cISC4RegionManager_00432F50 *DAT_00b43d8c_00432F50;
-extern cISC4OccupantManager_00432F50 *DAT_00b43d08_00432F50;
+extern cISC4OccupantManager *DAT_00b43d08_00432F50;
 
 class cSC4MySimDispatch_00432F50
 {
@@ -385,12 +238,12 @@ bool cSC4MySimDispatch_00432F50::ValidateCommuteLocation(cLocation_00432F50 &loc
 		picker->SetCaption(0x1cf, 1);
 		if (picker->Run() != 1)
 			return false;
-		cISC4City_00432F50 *city = DAT_00b43cec_00432F50;
+		cISC4City *city = DAT_00b43cec_00432F50;
 		int cellX_00432F50, cellZ_00432F50;
 		picker->GetSelectedCell(&cellX_00432F50, &cellZ_00432F50);
 		if (!city->CellIsInBounds(cellX_00432F50, cellZ_00432F50))
 		{
-			cISC4NeighborConnection_00432F50 *connection = DAT_00b43d8c_00432F50->GetConnectionAt(cellX_00432F50, cellZ_00432F50);
+			cISC4NeighborConnection *connection = DAT_00b43d8c_00432F50->GetConnectionAt(cellX_00432F50, cellZ_00432F50);
 			if (!connection)
 				return false;
 			if (cellX_00432F50 < 0)
@@ -410,7 +263,7 @@ bool cSC4MySimDispatch_00432F50::ValidateCommuteLocation(cLocation_00432F50 &loc
 		cISC4OccupantHit_00432F50 *hit = DAT_00b43d08_00432F50->GetOccupantAt(cellX_00432F50, cellZ_00432F50, 0);
 		if (hit)
 		{
-			cISC4BuildingOccupant_00432F50 *building = hit->AsBuildingOccupant();
+			cISC4BuildingOccupant *building = hit->AsBuildingOccupant();
 			if (building)
 			{
 				cLocation_00432F50 previous(location);

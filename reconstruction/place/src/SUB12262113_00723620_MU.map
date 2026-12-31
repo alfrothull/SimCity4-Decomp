@@ -6,7 +6,7 @@ R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
 R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
 R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
 R ??1?$_List_base@PAVcISC4Occupant_00723620@@V?$OccupantListAlloc_00723620@PAVcISC4Occupant_00723620@@@@@_STL@@QAE@XZ
-R ??1?$_List_base@PAVcISC4NeighborConnection_00723620@@V?$ConnectionListAlloc_00723620@PAVcISC4NeighborConnection_00723620@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAVcISC4NeighborConnection@@V?$ConnectionListAlloc_00723620@PAVcISC4NeighborConnection@@@@@_STL@@QAE@XZ
 R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
 R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
 R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z

@@ -1,4 +1,4 @@
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -51,7 +51,6 @@ public:
 
 inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

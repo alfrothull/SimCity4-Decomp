@@ -10,10 +10,9 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt, sin, cos)
-
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
+#include "cS3DVector2.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
 
 extern float DAT_00b0a664_005B3DA0;                                     // 1.0f, the w of a vector made from three components
 extern float DAT_00b22d70_005B3DA0;                                     // fill value of an unset vector component (see 0x005B2B50)
@@ -235,20 +234,12 @@ private:
 	int mVerticesPerPrimitive;                                  // +0x08
 	uint32_t pad_0x0c[13];
 };
-struct cS3DVector2_005B4B90
-{
-	float x, y;
-
-	cS3DVector2_005B4B90(float ax, float ay) : x(ax), y(ay) {}
-	cS3DVector2_005B4B90(const cS3DVector2_005B4B90 &o) : x(o.x), y(o.y) {}
-	cS3DVector2_005B4B90 &operator=(const cS3DVector2_005B4B90 &o) { x = o.x; y = o.y; return *this; }
-};
 struct tParticleVertex_005B4B90                                         // 32 bytes
 {
 	cS3DVector3_005B3DA0 position;
 	tColor_005B3DA0 color;                                               // +0x0c
-	cS3DVector2_005B4B90 texCoord;                                       // +0x10
-	cS3DVector2_005B4B90 texCoord1;                                      // +0x18, not written here
+	cS3DVector2 texCoord;                                       // +0x10
+	cS3DVector2 texCoord1;                                      // +0x18, not written here
 };
 
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
@@ -274,17 +265,12 @@ struct tEffectsQuality_005B3DA0
 	float maxParticleSize;                                      // +0x34
 };
 
-class cISC4VisualEffect_005B3DA0
-{
-public:
-	virtual void vfn_0x00_005B3DA0();
-};
 class cIParticleHandler_005B3DA0
 {
 public:
 	virtual void vfn_0x00_005B3DA0();
 };
-class cSC4ParticlesEffect_005B3DA0 : public cISC4VisualEffect_005B3DA0, public cIParticleHandler_005B3DA0
+class cSC4ParticlesEffect_005B3DA0 : public cISC4VisualEffect, public cIParticleHandler_005B3DA0
 {
 public:
 	void RenderActiveParticles(SC4DrawContext_005B3DA0 *context);
@@ -508,10 +494,10 @@ void cSC4ParticlesEffect_005B3DA0::RenderActiveParticlesVB(SC4DrawContext_005B3D
 		return;
 	context->SetTexture(mTexture, 0);
 	mBounds.SetEmpty();
-	cS3DVector2_005B4B90 topLeft(0.0f, 0.0f);
-	cS3DVector2_005B4B90 bottomLeft(0.0f, 1.0f);
-	cS3DVector2_005B4B90 bottomRight(1.0f, 1.0f);
-	cS3DVector2_005B4B90 topRight(1.0f, 0.0f);
+	cS3DVector2 topLeft(0.0f, 0.0f);
+	cS3DVector2 bottomLeft(0.0f, 1.0f);
+	cS3DVector2 bottomRight(1.0f, 1.0f);
+	cS3DVector2 topRight(1.0f, 0.0f);
 	if (mDescription->HasFlag(30))
 	{
 		topLeft.y = 1.0f;
@@ -602,22 +588,10 @@ inline cS3DVector3_005AD890 operator-(const cS3DVector3_005AD890& a, const cS3DV
 inline float Dot_005AD890(const cS3DVector3_005AD890& a, const cS3DVector3_005AD890& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 struct cCameraView_005AD890 { char p0[0x3c]; cS3DVector3_005AD890 eye; char p48[0x54 - 0x48]; cS3DVector3_005AD890 fwd; cS3DVector3_005AD890 right; cS3DVector3_005AD890 up; };
 struct cPerspectiveSettings_005AD890 { char p0[0x20]; float minScale, scaleRange, nearDistance, bounceFactor, focalLength; };
-struct cS3DTransform_005AD890 { unsigned char a, b; short pad; float m[9]; cS3DVector3_005AD890 t; float s;
-    __forceinline cS3DTransform_005AD890() { a = 0; b = 0; m[0] = 1.0f; m[3] = 0.0f; m[6] = 0.0f; m[1] = 0.0f; m[4] = 1.0f; m[7] = 0.0f; m[2] = 0.0f; m[5] = 0.0f; m[8] = 1.0f; s = 1.0f; } };
-struct cISC4VisualEffect_005AD890
-{
-	virtual bool QueryInterface(unsigned iid, void **object);
-	virtual void AddRef();
-	virtual void Release();
-	virtual void Start(int mode);
-	virtual void Stop(int mode);
-	virtual bool IsStarted();
-	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetSourceTransform(cS3DTransform_005AD890 *transform);   // +0x20
-};
-struct cISC4EffectsManager_005AD890 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual bool CreateVisualEffect(const char *name, void **effect); };
-struct cFollowedObject_005AD890 { char p0[0x1c]; cS3DVector3_005AD890 vel; char p28[0x44 - 0x28]; cISC4VisualEffect_005AD890* effect; };
-extern cISC4EffectsManager_005AD890* DAT_00b43d1c;
+struct cS3DTransform { unsigned char a, b; short pad; float m[9]; cS3DVector3_005AD890 t; float s;
+    __forceinline cS3DTransform() { a = 0; b = 0; m[0] = 1.0f; m[3] = 0.0f; m[6] = 0.0f; m[1] = 0.0f; m[4] = 1.0f; m[7] = 0.0f; m[2] = 0.0f; m[5] = 0.0f; m[8] = 1.0f; s = 1.0f; } };
+struct cFollowedObject_005AD890 { char p0[0x1c]; cS3DVector3_005AD890 vel; char p28[0x44 - 0x28]; cISC4VisualEffect* effect; };
+extern cISC4EffectsManager* DAT_00b43d1c;
 struct cSC4FakePerspective_005AD890 { char p0[0x188]; int startMode; int stopMode; char p190[0x1e8 - 0x190]; cPerspectiveSettings_005AD890* settings;
     bool ApplyFakePerspective(float bias, cCameraView_005AD890* cam, cFollowedObject_005AD890* object, cS3DVector3_005AD890* pos, float* scale); };
 #pragma code_seg(".text$005AD890")
@@ -648,15 +622,15 @@ bool cSC4FakePerspective_005AD890::ApplyFakePerspective(float bias, cCameraView_
             object->vel -= 2.0f * v * cam->fwd;
             object->vel += settings->bounceFactor * cam->right * rx;
             object->vel += settings->bounceFactor * cam->up * ry;
-            cRZAutoRefCount<cISC4VisualEffect_005AD890> effect;
-            cISC4EffectsManager_005AD890 *effects = DAT_00b43d1c;
-            if (effects->CreateVisualEffect("camera_collision", effect.AsPPVoid()))
+            cRZAutoRefCount<cISC4VisualEffect> effect;
+            cISC4EffectsManager *effects = DAT_00b43d1c;
+            if (effects->CreateVisualEffect("camera_collision", reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid())))
             {
-                cS3DTransform_005AD890 transform;
+                cS3DTransform transform;
                 transform.t = *pos;
                 transform.b = 1;
                 transform.a = 1;
-                effect->SetSourceTransform(&transform);
+                effect->SetSourceTransform(transform);
                 effect->Start(startMode);
             }
         }
@@ -665,7 +639,7 @@ bool cSC4FakePerspective_005AD890::ApplyFakePerspective(float bias, cCameraView_
             if (object->effect && object->effect->IsStarted())
             {
                 object->effect->Stop(stopMode);
-                cISC4VisualEffect_005AD890* e = object->effect;
+                cISC4VisualEffect* e = object->effect;
                 if (e)
                 {
                     object->effect = 0;

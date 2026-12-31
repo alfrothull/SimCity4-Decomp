@@ -1,3 +1,3 @@
 # COMDATs of src/game/cSC4TractDeveloper/SUB12270125_0070A9B0_MU.cpp placed at their original addresses (tools/check.py)
 R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
-R ?find@?$_Rb_tree@PAUcISC4Lot_0070A9B0_0070A9B0@@U?$pair@QAUcISC4Lot_0070A9B0_0070A9B0@@H@_STL@@U?$_Select1st@U?$pair@QAUcISC4Lot_0070A9B0_0070A9B0@@H@_STL@@@3@U?$less@PAUcISC4Lot_0070A9B0_0070A9B0@@@3@V?$allocator@U?$pair@QAUcISC4Lot_0070A9B0_0070A9B0@@H@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAUcISC4Lot_0070A9B0_0070A9B0@@H@_STL@@U?$_Nonconst_traits@U?$pair@QAUcISC4Lot_0070A9B0_0070A9B0@@H@_STL@@@2@@2@ABQAUcISC4Lot_0070A9B0_0070A9B0@@@Z
+R ?find@?$_Rb_tree@PAVcISC4Lot@@U?$pair@QAVcISC4Lot@@H@_STL@@U?$_Select1st@U?$pair@QAVcISC4Lot@@H@_STL@@@3@U?$less@PAVcISC4Lot@@@3@V?$allocator@U?$pair@QAVcISC4Lot@@H@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVcISC4Lot@@H@_STL@@U?$_Nonconst_traits@U?$pair@QAVcISC4Lot@@H@_STL@@@2@@2@ABQAVcISC4Lot@@@Z

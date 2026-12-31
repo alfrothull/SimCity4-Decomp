@@ -2,10 +2,10 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ??0cGZPersistResourceKey@@QAE@XZ
-R ??4?$cRZAutoRefCount@VcISC4Occupant_0052B200@@@@QAEAAV0@PAVcISC4Occupant_0052B200@@@Z
+R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ??$fill@PAII@_STL@@YAXPAI0ABI@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
-R ?CallTargetScriptFunction_0052B200@cSC4CitySituationManager_0052B200@@QAEPAVcISC4Occupant_0052B200@@HABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
+R ?CallTargetScriptFunction_0052B200@cSC4CitySituationManager_0052B200@@QAEPAVcISC4Occupant@@HABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
 R __real@41f0000000000000
 R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
 R ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__true_type@0@@Z

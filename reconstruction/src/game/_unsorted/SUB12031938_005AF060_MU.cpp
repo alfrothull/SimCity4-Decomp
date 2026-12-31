@@ -1,5 +1,6 @@
 //@@block 005AF060
 #include <string>
+#include "cRZRandom.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -24,8 +25,7 @@ struct IModel_005AF060 {
 };
 struct Mgr_005AF060 { V4 V1 V1 V1 virtual bool Create(const char *name, IModel_005AF060 **r); };
 extern Mgr_005AF060 *g_mgr_b43d1c_005AF060;
-struct cRZRandom_005AF060 { double RandomDoubleRangeUniform(double a, double b); };
-extern cRZRandom_005AF060 g_rng_b22df8_005AF060;
+extern cRZRandom g_rng_b22df8_005AF060;
 struct Vec3I_005AF060 { int x, y, z; Vec3I_005AF060 &operator=(const Vec3I_005AF060 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Spawn_005AF060 { bool active; int f4; float f8; char pad_u1[0x10]; Vec3I_005AF060 pos; char pad_0x28[0x1c]; IModel_005AF060 *model; };
 struct Desc_005AF060 {

@@ -1,13 +1,14 @@
 #include <vector>
 #include <list>
+#include "cS3DVector3.h"
+
 struct P_CB90_0057CB90 { int x, z; P_CB90_0057CB90() {} P_CB90_0057CB90(const P_CB90_0057CB90& o) : x(o.x), z(o.z) {} };
-struct V3_CB90_0057CB90 { float x, y, z; V3_CB90_0057CB90(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern float g_K_CB90_0057CB90;          // 0xB22B5C
 extern int g_dx_CB90_0057CB90[4];        // 0xA9E700
 extern int g_dz_CB90_0057CB90[4];        // 0xA9E6F0
 extern char g_tbl_CB90_0057CB90[];       // 0xA9E710
 struct Unk_CB90_0057CB90 { virtual bool QueryInterface(unsigned iid, void* out); virtual void AddRef(); virtual void Release(); };
-struct Sec_CB90_0057CB90 { virtual void v0_0057CB90(); virtual void v1_0057CB90(); virtual void v2_0057CB90(); virtual void v3(); virtual void v4(); virtual void v5_0057CB90(); virtual void v6_0057CB90(); virtual void v7_0057CB90(); virtual void SetColor(V3_CB90_0057CB90* c); };
+struct Sec_CB90_0057CB90 { virtual void v0_0057CB90(); virtual void v1_0057CB90(); virtual void v2_0057CB90(); virtual void v3(); virtual void v4(); virtual void v5_0057CB90(); virtual void v6_0057CB90(); virtual void v7_0057CB90(); virtual void SetColor(cS3DVector3* c); };
 struct Occ_CB90_0057CB90 : Unk_CB90_0057CB90 {
     virtual void o3_0057CB90(); virtual void o4_0057CB90(); virtual void o5_0057CB90(); virtual void o6_0057CB90(); virtual void o7_0057CB90(); virtual void o8_0057CB90(); virtual void o9_0057CB90();
     virtual void o10_0057CB90(); virtual void o11_0057CB90(); virtual void o12_0057CB90(); virtual void o13_0057CB90(); virtual void o14_0057CB90(); virtual void o15_0057CB90(); virtual void o16_0057CB90(); virtual void o17_0057CB90(); virtual void o18_0057CB90(); virtual void o19_0057CB90();
@@ -44,7 +45,7 @@ struct Burst_0057CB90 {
     char pad24[8];
     int w, h;
     std::list<Entry_CB90_0057CB90> entries;
-    void Apply(char* tbl, V3_CB90_0057CB90* c, int, int* out);
+    void Apply(char* tbl, cS3DVector3* c, int, int* out);
     void Msg_0057CB90(unsigned id, int x, int z, int);
     void Done_0057CB90(int x, int z);
     void BurstPipe(int x, int z);
@@ -59,7 +60,7 @@ void Burst_0057CB90::BurstPipe(int x, int z)
     Occ_CB90_0057CB90* occ = AsOcc_CB90_0057CB90(u);
     u->Release();
     if (occ) {
-        V3_CB90_0057CB90 c(g_K_CB90_0057CB90, g_K_CB90_0057CB90, g_K_CB90_0057CB90);
+        cS3DVector3 c(g_K_CB90_0057CB90, g_K_CB90_0057CB90, g_K_CB90_0057CB90);
         occ->sec.SetColor(&c);
         int out;
         Apply(g_tbl_CB90_0057CB90, &c, 0, &out);

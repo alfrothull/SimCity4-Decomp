@@ -3,6 +3,8 @@
 #include <limits.h>
 #include <stdlib.h>
 #include "gzcom.h"
+#include "cISC4Demand.h"
+#include "cISC4LotConfiguration.h"
 
 template <class T> struct SC4Rect_00732BF0
 {
@@ -14,14 +16,6 @@ public:
 	SC4Rect_00732BF0<int32_t> mBounds;
 };
 
-class cISC4Demand_00732BF0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual float QueryActiveDemandValue();   // +0x30
-};
 class cISC4TractGrid_00732BF0
 {
 public:
@@ -52,7 +46,7 @@ public:
 	virtual void vfn_0x30();
 	virtual cISC4TractGrid_00732BF0 *GetDesirabilityMap();   // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual cISC4Demand_00732BF0 *GetSourceDemand();   // +0x48
+	virtual cISC4Demand *GetSourceDemand();   // +0x48
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70();
@@ -80,29 +74,18 @@ public:
 	virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual const sBuildingRecord_00732BF0 *GetBuildingProfile(uint32_t building);   // +0x9C
 };
-struct cISC4LotConfigurationObject_00732BF0
+struct cSC4LotConfigurationObject
 {
 	uint8_t pad_0x00[0x28];
 	std::vector<uint32_t> families;   // +0x28
-};
-class cISC4LotConfiguration_00732BF0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void GetSize(uint32_t &width, uint32_t &depth);   // +0x1C
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual cISC4LotConfigurationObject_00732BF0 *GetPrimaryBuildingConfigurationObject();   // +0x60
 };
 
 // The original divides the address, shifted right by 2, by the number of buckets.
 namespace std
 {
-template <> struct hash<cISC4LotConfiguration_00732BF0 *>
+template <> struct hash<cISC4LotConfiguration *>
 {
-	size_t operator()(cISC4LotConfiguration_00732BF0 *lot) const { return reinterpret_cast<size_t>(lot) >> 2; }
+	size_t operator()(cISC4LotConfiguration *lot) const { return reinterpret_cast<size_t>(lot) >> 2; }
 };
 }
 
@@ -125,7 +108,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool IsLotConfigurationSuitable(cISC4LotConfiguration_00732BF0 *lot);
+	virtual bool IsLotConfigurationSuitable(cISC4LotConfiguration *lot);
 protected:
 	uint32_t mRefCount;
 };
@@ -134,7 +117,7 @@ class cSC4LotConfigurationFilterDeveloper_00732BF0 : public cSC4LotConfiguration
 public:
 	cSC4LotConfigurationFilterDeveloper_00732BF0(int32_t purpose, int32_t wealth, int32_t level)
 		: mPurpose(purpose), mWealth(wealth), mLevel(level) {}
-	virtual bool IsLotConfigurationSuitable(cISC4LotConfiguration_00732BF0 *lot);
+	virtual bool IsLotConfigurationSuitable(cISC4LotConfiguration *lot);
 private:
 	int32_t mPurpose, mWealth, mLevel;
 };
@@ -144,7 +127,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20();
-	virtual void GetLotConfigurationsByFilter(std::hash_set<cISC4LotConfiguration_00732BF0 *> &lots, cSC4LotConfigurationFilterBase_00732BF0 &filter);   // +0x24
+	virtual void GetLotConfigurationsByFilter(std::hash_set<cISC4LotConfiguration *> &lots, cSC4LotConfigurationFilterBase_00732BF0 &filter);   // +0x24
 };
 extern cISC4LotConfigurationManager_00732BF0 *gLotConfigurationManager_00732BF0;   // 0x00B43D18
 
@@ -286,7 +269,7 @@ void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
 	}
 
 	cISC4LotConfigurationManager_00732BF0 *lotConfigurations = gLotConfigurationManager_00732BF0;
-	std::hash_set<cISC4LotConfiguration_00732BF0 *> lots;
+	std::hash_set<cISC4LotConfiguration *> lots;
 	if (bestDeveloper)
 	{
 		cSC4LotConfigurationFilterDeveloper_00732BF0 filter(bestDeveloper->GetPurpose(), bestDeveloper->GetWealth(), level);
@@ -294,13 +277,13 @@ void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
 	}
 
 	int32_t bestDifference = INT_MAX;
-	cISC4LotConfiguration_00732BF0 *bestLot = 0;
+	cISC4LotConfiguration *bestLot = 0;
 	// Both iterators are assigned, not constructed, from begin(): the original copies the result out of a temporary.
-	std::hash_set<cISC4LotConfiguration_00732BF0 *>::iterator it;
+	std::hash_set<cISC4LotConfiguration *>::iterator it;
 	for (it = lots.begin(); it != lots.end(); ++it)
 	{
-		cISC4LotConfiguration_00732BF0 *lot = *it;
-		cISC4LotConfigurationObject_00732BF0 *lotBuildings = lot->GetPrimaryBuildingConfigurationObject();
+		cISC4LotConfiguration *lot = *it;
+		cSC4LotConfigurationObject *lotBuildings = lot->GetPrimaryBuildingConfigurationObject();
 		if (!lotBuildings)
 			continue;
 		uint32_t width, depth;
@@ -356,7 +339,7 @@ void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
 
 	for (it = lots.begin(); it != lots.end(); ++it)
 	{
-		cISC4LotConfiguration_00732BF0 *lot = *it;
+		cISC4LotConfiguration *lot = *it;
 		uint32_t width, depth;
 		lot->GetSize(width, depth);
 		if (mLotWidth % width == 0)

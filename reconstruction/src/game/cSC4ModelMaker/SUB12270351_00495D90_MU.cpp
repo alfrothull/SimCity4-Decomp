@@ -1,7 +1,8 @@
 #include <list>
 #include <stddef.h>
 #include <new>
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
+#include "cISC4Occupant.h"
 #define VFN4_00495D90(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
 class cIGZCOM
@@ -11,21 +12,14 @@ public:
 	virtual void vfn_0x10_00495D90();
 	virtual int GetClassObject(uint32_t classID, uint32_t interfaceID, void *object);
 };
-class cIGZAllocatorService_00495D90
-{
-public:
-	virtual void vfn_0x0_00495D90(); virtual void vfn_0x4_00495D90(); virtual void vfn_0x8_00495D90();
-	virtual void *Allocate(int size);
-	virtual void Deallocate(void *memory);
-};
 struct cAllocatorServicePtr_00495D90
 {
-	cIGZAllocatorService_00495D90 *service;
+	cIGZAllocatorService *service;
 	~cAllocatorServicePtr_00495D90();                                                  // 0x00411870
 };
 cIGZCOM *__cdecl GetSrv_8793EC_00495D90();
-extern cIGZAllocatorService_00495D90 *DAT_00b207e4_00495D90;
-inline cIGZAllocatorService_00495D90 *GetAllocatorService_00495D90()
+extern cIGZAllocatorService *DAT_00b207e4_00495D90;
+inline cIGZAllocatorService *GetAllocatorService_00495D90()
 {
 	if (DAT_00b207e4_00495D90 == 0)
 	{
@@ -59,14 +53,7 @@ public:
 template <class T, class U> inline bool operator==(const cGZAllocator_00495D90<T> &, const cGZAllocator_00495D90<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cGZAllocator_00495D90<T> &, const cGZAllocator_00495D90<U> &) { return false; }
 
-class cISC4Occupant_00495D90
-{
-public:
-	virtual bool QueryInterface(uint32_t interfaceID, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-struct OccupantList_00495D90 : std::list<cISC4Occupant_00495D90 *, cGZAllocator_00495D90<cISC4Occupant_00495D90 *> >
+struct OccupantList_00495D90 : std::list<cISC4Occupant *, cGZAllocator_00495D90<cISC4Occupant *> >
 {
 	~OccupantList_00495D90();                                                          // 0x00413FE0
 };
@@ -92,7 +79,7 @@ public:
 	void LoadVisibleModels();
 private:
 	void RefocusBackgroundLoader_00495D90();                                           // 0x0048EAE0
-	void ChangeOccupantModel_00495D90(cISC4Occupant_00495D90 *occupant, int rotation, int zoom);   // 0x00495430
+	void ChangeOccupantModel_00495D90(cISC4Occupant *occupant, int rotation, int zoom);   // 0x00495430
 
 	char pad_0x00[0x54];
 	cISC4OccupantManager_00495D90 *occupants;                      // +0x54
@@ -146,7 +133,7 @@ void cSC4ModelMaker_00495D90::LoadVisibleModels()
 		OccupantList_00495D90::iterator end = visible.end();
 		for (OccupantList_00495D90::iterator it = visible.begin(); it != end; ++it)
 		{
-			cISC4Occupant_00495D90 *occupant = *it;
+			cISC4Occupant *occupant = *it;
 			ChangeOccupantModel_00495D90(occupant, rotation, zoom);
 			occupant->Release();
 		}

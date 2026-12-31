@@ -7,21 +7,14 @@
 #include <math.h>
 #include <new>
 #include <list>
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
 #pragma intrinsic(fabs)
-typedef unsigned int uint32_t;
 
-struct cIGZFramework {
-	virtual void vfn_0x00_005620E0(); virtual void vfn_0x04_005620E0(); virtual void vfn_0x08_005620E0(); virtual void vfn_0x0c_005620E0(); virtual void vfn_0x10_005620E0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_005620E0 {
-	virtual void vfn_0x00_005620E0(); virtual void vfn_0x04_005620E0(); virtual void vfn_0x08_005620E0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_005620E0 { cIGZAllocatorService_005620E0 *p; ~AllocHold_005620E0(); };   // 0x411870
-extern cIGZAllocatorService_005620E0 *DAT_00b207e4_005620E0;   // 0xB207E4
+struct AllocHold_005620E0 { cIGZAllocatorService *p; ~AllocHold_005620E0(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_005620E0;   // 0xB207E4
 
 template <class T> class ListAlloc_005620E0
 {
@@ -35,7 +28,7 @@ public:
 	template <class U> ListAlloc_005620E0(const ListAlloc_005620E0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_005620E0 *Service_005620E0()
+	static cIGZAllocatorService *Service_005620E0()
 	{
 		if (DAT_00b207e4_005620E0 == 0)
 		{
@@ -56,7 +49,6 @@ public:
 };
 template <class T, class U> inline bool operator==(const ListAlloc_005620E0<T> &, const ListAlloc_005620E0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_005620E0<T> &, const ListAlloc_005620E0<U> &) { return false; }
-
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -88,16 +80,7 @@ struct cS3DVector3_005620E0
 struct cS3DVector2_005620E0 { float x, z; };
 
 class cSC4Vehicle_005620E0;
-class cISC4Occupant_005620E0
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	V4 V1 V1 V1
-	virtual void GetBoundingBox(float *minimum, float *maximum);             // +0x28
-};
-typedef std::list<cISC4Occupant_005620E0 *, ListAlloc_005620E0<cISC4Occupant_005620E0 *> > cOccupantList_005620E0;
+typedef std::list<cISC4Occupant *, ListAlloc_005620E0<cISC4Occupant *> > cOccupantList_005620E0;
 class cISC4OccupantManager_005620E0
 {
 public:
@@ -151,7 +134,7 @@ public:
 	V4 V4 V4 V1 V1 V1
 	virtual bool ShouldCollide_005620E0(cISC4Automaton_005620E0 *other);                       // +0x124
 };
-class cSC4Vehicle_005620E0 : public cVehicleBase_005620E0, public cISC4Occupant_005620E0
+class cSC4Vehicle_005620E0 : public cVehicleBase_005620E0, public cISC4Occupant
 {
 public:
 	char DoCollisionCheck(cS3DVector3_005620E0 &difference, float &sizeRatio);
@@ -179,7 +162,7 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 		velocity_005620E0 *= ownSpeed;
 	}
 	float ownMin[3], ownMax[3], searchMin[3], searchMax[3];
-	GetBoundingBox(ownMin, ownMax);
+	GetBoundingBox(reinterpret_cast<cS3DVector3 *>(ownMin), reinterpret_cast<cS3DVector3 *>(ownMax));
 	// codegen-only: a small counter type, as in 0050F9C0 and 0051AD20; with int cl unrolls the loop
 	for (unsigned char i = 0; i < 3; ++i)
 	{
@@ -195,10 +178,10 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 			cOccupantList_005620E0::iterator end = occupants.end();
 			for (cOccupantList_005620E0::iterator it = occupants.begin(); it != end; ++it)
 			{
-				cISC4Occupant_005620E0 *occupant = *it;
-				if (occupant == static_cast<cISC4Occupant_005620E0 *>(this))
+				cISC4Occupant *occupant = *it;
+				if (occupant == static_cast<cISC4Occupant *>(this))
 					continue;
-				occupant->GetBoundingBox(searchMin, searchMax);
+				occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(searchMin), reinterpret_cast<cS3DVector3 *>(searchMax));
 				float commonMin[3], commonMax[3];
 				if (!IntersectBoxes_005620E0(ownMin, ownMax, searchMin, searchMax, commonMin, commonMax))
 					continue;

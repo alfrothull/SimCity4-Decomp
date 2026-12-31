@@ -1,6 +1,7 @@
 // flags: o1
 // Lazy service acquisition of a window-like object (names inferred).
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -8,16 +9,6 @@ template <> struct Fill<0> {};
 
 class cISrcU;
 class cIGZServiceC1085722;
-template <class T, unsigned iid, unsigned srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();     // 0x004D7BB0
-	~cRZSysServPtrGame();    // 0x004D7B60
-	operator T *() const { return srv; }
-protected:
-	T *srv;
-};
 struct RefH { cISrcU *p; RefH &Assign5447B0(cISrcU *q); };
 cISrcU *GetSvc913BC3();
 

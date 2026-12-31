@@ -1,3 +1,5 @@
+#include "cS3DVector3.h"
+#include "cISC4City.h"
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
 #define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
@@ -5,24 +7,6 @@
 #define V4 V2 V2
 #define V8 V4 V4
 #define V16 V8 V8
-#define V32 V16 V16
-#define V64 V32 V32
-
-struct cS3DVector3_004BCB00
-{
-	float x, y, z;
-	cS3DVector3_004BCB00(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	cS3DVector3_004BCB00 &operator+=(const cS3DVector3_004BCB00 &v) { x += v.x; y += v.y; z += v.z; return *this; }
-};
-
-class cISC4City_004BCB00
-{
-public:
-	V64 V16 V4 V4 V4 V2 V1
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
-	V1
-	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z) = 0;   // +0x184
-};
 
 class cISC4Occupant_004BCB00
 {
@@ -40,18 +24,18 @@ public:
 	virtual cISC4Occupant_004BCB00 *GetOccupant(int cellX, int cellZ, unsigned type, int which) = 0;   // +0x20
 };
 
-extern cISC4City_004BCB00 *DAT_00b43cec_004BCB00;
+extern cISC4City *DAT_00b43cec_004BCB00;
 extern cISC4OccupantGrid_004BCB00 *DAT_00b43d54_004BCB00;
 
 #pragma code_seg(".text$004BCB00")
-void __stdcall FUN_004bcb00_004BCB00(cS3DVector3_004BCB00 *pos, int *orientation)
+void __stdcall FUN_004bcb00_004BCB00(cS3DVector3 *pos, int *orientation)
 {
 	int cellX, cellZ;
 	bool has[4];
 	bool corner[4];
 	*orientation = 1;
-	DAT_00b43cec_004BCB00->PositionToCell(pos->x, pos->z, &cellX, &cellZ);
-	cS3DVector3_004BCB00 offset(0.0f, 0.0f, 0.0f);
+	DAT_00b43cec_004BCB00->PositionToCell(pos->x, pos->z, cellX, cellZ);
+	cS3DVector3 offset(0.0f, 0.0f, 0.0f);
 	cISC4Occupant_004BCB00 *occupant = DAT_00b43d54_004BCB00->GetOccupant(cellX, cellZ, 0x40b, 0);
 	if (occupant)
 	{
@@ -112,7 +96,7 @@ void __stdcall FUN_004bcb00_004BCB00(cS3DVector3_004BCB00 *pos, int *orientation
 			}
 		}
 	}
-	DAT_00b43cec_004BCB00->CellCenterToPosition(cellX, cellZ, &pos->x, &pos->z);
+	DAT_00b43cec_004BCB00->CellCenterToPosition(cellX, cellZ, pos->x, pos->z);
 	*pos += offset;
 }
 #pragma code_seg()

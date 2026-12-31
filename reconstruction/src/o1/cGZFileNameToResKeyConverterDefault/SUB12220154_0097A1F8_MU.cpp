@@ -7,15 +7,9 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
 
 unsigned long __cdecl RZHexToULong_0097A1F8(const char *hex);   // 0x0090FCEF
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
 
 class cGZFileNameToResKeyConverterDefault_0097A1F8
 {

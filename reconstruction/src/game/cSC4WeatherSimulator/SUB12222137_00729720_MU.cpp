@@ -1,5 +1,8 @@
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector2.h"
+#include "cIGZSerializable.h"
+#include "cISC4WeatherSimulator.h"
 #define SLOT_00729720(n) virtual void vfn_0x##n();
 #define SLOT4_00729720(n) SLOT_00729720(n##0) SLOT_00729720(n##4) SLOT_00729720(n##8) SLOT_00729720(n##c)
 
@@ -23,25 +26,10 @@ public:
 	int Year();                                         // 0x9128A3
 	unsigned int date;
 };
-struct cVector2_00729720
-{
-	float x, y;
-	cVector2_00729720() {}
-	cVector2_00729720(float x_, float y_) : x(x_), y(y_) {}
-	cVector2_00729720 &operator=(const cVector2_00729720 &other) { x = other.x; y = other.y; return *this; }
-	cVector2_00729720 operator+(const cVector2_00729720 &other) const { return cVector2_00729720(x + other.x, y + other.y); }
-	cVector2_00729720 operator-(const cVector2_00729720 &other) const { return cVector2_00729720(x - other.x, y - other.y); }
-	cVector2_00729720 operator*(float scale) const { return cVector2_00729720(x * scale, y * scale); }
-	float Length() const
-	{
-		float sum = x * x + y * y;
-		return static_cast<float>(sqrt(sum));
-	}
-};
 struct cWind_00729720
 {
 	float speed;
-	cVector2_00729720 direction;
+	cS3DVector2 direction;
 	// codegen-only: forceinline, plain form tested (cl then calls Normalize out of line; the original has it inlined)
 	__forceinline void Normalize()
 	{
@@ -54,15 +42,8 @@ struct cWind_00729720
 		}
 	}
 };
-class cISC4WeatherSimulator_00729720
-{
-public:
-	SLOT4_00729720(0) SLOT_00729720(10)
-	virtual void DoPostCityInit();                               // +0x14
-};
-class cIGZSerializable_00729720 { public: virtual void vfn_0x00_00729720(); };
 class cIGZMessageTarget2_00729720 { public: SLOT_00729720(00) SLOT_00729720(04) SLOT_00729720(08) virtual bool DoMessage(cIGZMessage2Standard_00729720 *message); };
-class cSC4WeatherSimulator_00729720 : public cISC4WeatherSimulator_00729720, public cIGZSerializable_00729720, public cIGZMessageTarget2_00729720
+class cSC4WeatherSimulator_00729720 : public cISC4WeatherSimulator, public cIGZSerializable, public cIGZMessageTarget2_00729720
 {
 public:
 	virtual bool DoMessage(cIGZMessage2Standard_00729720 *message);
@@ -85,8 +66,8 @@ bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard_00729720 *mes
 		if (date.Month() == windMonth)
 		{
 			float progress = static_cast<float>(date.DayOfMonth() - 1) * (1.0 / 30);
-			cVector2_00729720 end = monthEndWind.direction * monthEndWind.speed;
-			cVector2_00729720 start = monthStartWind.direction * monthStartWind.speed;
+			cS3DVector2 end = monthEndWind.direction * monthEndWind.speed;
+			cS3DVector2 start = monthStartWind.direction * monthStartWind.speed;
 			wind.direction = (end - start) * progress + start;
 			wind.Normalize();
 			float startSpeed = monthStartWind.speed;

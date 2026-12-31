@@ -1,13 +1,9 @@
+#include "gzcom.h"
 //@@block 00675F50
-struct cIGZUnknown_675F50_00675F50 {
-    virtual bool QueryInterface(unsigned riid, void **ppv);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-struct cIGZOther_675F50_00675F50 : public virtual cIGZUnknown_675F50_00675F50 {
+struct cIGZOther_675F50_00675F50 : public virtual cIGZUnknown {
     virtual bool Other();
 };
-struct Impl_675F50_00675F50 : public virtual cIGZUnknown_675F50_00675F50, public virtual cIGZOther_675F50_00675F50 {
+struct Impl_675F50_00675F50 : public virtual cIGZUnknown, public virtual cIGZOther_675F50_00675F50 {
     virtual void Own();
     char data[0x88];
     bool QueryInterface(unsigned riid, void **ppv);
@@ -23,7 +19,7 @@ bool Impl_675F50_00675F50::QueryInterface(unsigned riid, void **ppv)
     else {
         switch (riid) {
         case 1:
-            *ppv = static_cast<cIGZUnknown_675F50_00675F50 *>(this);
+            *ppv = static_cast<cIGZUnknown *>(this);
             break;
         case 0x95035F4:
             *ppv = static_cast<cIGZOther_675F50_00675F50 *>(this);

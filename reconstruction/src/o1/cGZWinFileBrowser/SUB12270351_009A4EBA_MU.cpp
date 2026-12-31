@@ -7,6 +7,8 @@
 #include "cIGZString.h"
 #include "cIGZWin.h"
 #include "cRZString.h"
+#include "cIGZWinCombo.h"
+#include "cIGZWinGrid.h"
 
 // (a directory listing; declarations as in cRZDirectory_009A4EBA/RZDirectory.cpp)
 struct cRZDirectoryEntry_009A4EBA;
@@ -51,14 +53,8 @@ extern const char *gRZAllFilesPattern_009A4EBA;   // 0x00B17B08
 class cIGZBuffer;
 class cIGZFont_009A4EBA;
 
-class cIGZWinCombo_009A4EBA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // +0x0C
-};
-
 // (the text settings of one column: 0x24 bytes)
-struct cFileBrowserField_009A4EBA
+struct CellFormat
 {
 	cIGZFont_009A4EBA *font;
 	uint32_t colors[6];
@@ -68,55 +64,6 @@ struct cFileBrowserField_009A4EBA
 };
 
 void __cdecl FitStringIntoWidth_009A4EBA(cRZString &text, int32_t maxWidth, cIGZFont_009A4EBA *font);   // 0x009A3B67
-
-class cIGZWinGrid_009A4EBA : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_009A4EBA(); virtual void vfn_0x10_009A4EBA();
-	virtual cIGZWin *AsIGZWin();   // +0x14
-	virtual void Refresh();   // +0x18
-	virtual void vfn_0x1C_009A4EBA(); virtual void vfn_0x20_009A4EBA(); virtual void vfn_0x24_009A4EBA(); virtual void vfn_0x28_009A4EBA();
-	virtual void vfn_0x2C_009A4EBA(); virtual void vfn_0x30_009A4EBA(); virtual void vfn_0x34_009A4EBA(); virtual void vfn_0x38_009A4EBA();
-	virtual void vfn_0x3C_009A4EBA(); virtual void vfn_0x40_009A4EBA(); virtual void vfn_0x44_009A4EBA(); virtual void vfn_0x48_009A4EBA();
-	virtual void vfn_0x4C_009A4EBA(); virtual void vfn_0x50_009A4EBA(); virtual void vfn_0x54_009A4EBA(); virtual void vfn_0x58_009A4EBA();
-	virtual void vfn_0x5C_009A4EBA(); virtual void vfn_0x60_009A4EBA(); virtual void vfn_0x64_009A4EBA(); virtual void vfn_0x68_009A4EBA();
-	virtual void vfn_0x6C_009A4EBA(); virtual void vfn_0x70_009A4EBA(); virtual void vfn_0x74_009A4EBA(); virtual void vfn_0x78_009A4EBA();
-	virtual void vfn_0x7C_009A4EBA(); virtual void vfn_0x80_009A4EBA(); virtual void vfn_0x84_009A4EBA(); virtual void vfn_0x88_009A4EBA();
-	virtual void vfn_0x8C_009A4EBA();
-	virtual void ScrollToRow(int32_t row);   // +0x90
-	virtual void vfn_0x94_009A4EBA(); virtual void vfn_0x98_009A4EBA(); virtual void vfn_0x9C_009A4EBA(); virtual void vfn_0xA0_009A4EBA();
-	virtual void vfn_0xA4_009A4EBA(); virtual void vfn_0xA8_009A4EBA(); virtual void vfn_0xAC_009A4EBA();
-	virtual void AddCellToSelection(int32_t column, int32_t row, bool select);   // +0xB0
-	virtual void vfn_0xB4_009A4EBA();
-	virtual void ClearSelection();   // +0xB8
-	virtual void vfn_0xBC_009A4EBA(); virtual void vfn_0xC0_009A4EBA(); virtual void vfn_0xC4_009A4EBA(); virtual void vfn_0xC8_009A4EBA();
-	virtual void vfn_0xCC_009A4EBA(); virtual void vfn_0xD0_009A4EBA(); virtual void vfn_0xD4_009A4EBA(); virtual void vfn_0xD8_009A4EBA();
-	virtual void vfn_0xDC_009A4EBA(); virtual void vfn_0xE0_009A4EBA(); virtual void vfn_0xE4_009A4EBA(); virtual void vfn_0xE8_009A4EBA();
-	virtual void vfn_0xEC_009A4EBA(); virtual void vfn_0xF0_009A4EBA(); virtual void vfn_0xF4_009A4EBA(); virtual void vfn_0xF8_009A4EBA();
-	virtual void vfn_0xFC_009A4EBA(); virtual void vfn_0x100_009A4EBA();
-	virtual void SetColumnWidth(int32_t column, int32_t count, int32_t width);   // +0x104
-	virtual void vfn_0x108_009A4EBA();
-	virtual void SetRowHeight(int32_t row, int32_t count, int32_t height);   // +0x10C
-	virtual void vfn_0x110_009A4EBA(); virtual void vfn_0x114_009A4EBA(); virtual void vfn_0x118_009A4EBA(); virtual void vfn_0x11C_009A4EBA();
-	virtual void vfn_0x120_009A4EBA(); virtual void vfn_0x124_009A4EBA(); virtual void vfn_0x128_009A4EBA(); virtual void vfn_0x12C_009A4EBA();
-	virtual void vfn_0x130_009A4EBA(); virtual void vfn_0x134_009A4EBA(); virtual void vfn_0x138_009A4EBA(); virtual void vfn_0x13C_009A4EBA();
-	virtual void vfn_0x140_009A4EBA(); virtual void vfn_0x144_009A4EBA(); virtual void vfn_0x148_009A4EBA(); virtual void vfn_0x14C_009A4EBA();
-	virtual void vfn_0x150_009A4EBA();
-	virtual void SetCellFormat(int32_t column, int32_t row, cFileBrowserField_009A4EBA *field);   // +0x154
-	virtual void vfn_0x158_009A4EBA(); virtual void vfn_0x15C_009A4EBA(); virtual void vfn_0x160_009A4EBA(); virtual void vfn_0x164_009A4EBA();
-	virtual void vfn_0x168_009A4EBA(); virtual void vfn_0x16C_009A4EBA(); virtual void vfn_0x170_009A4EBA(); virtual void vfn_0x174_009A4EBA();
-	virtual void vfn_0x178_009A4EBA(); virtual void vfn_0x17C_009A4EBA(); virtual void vfn_0x180_009A4EBA(); virtual void vfn_0x184_009A4EBA();
-	virtual void ClearAllCells();   // +0x188
-	virtual void vfn_0x18C_009A4EBA(); virtual void vfn_0x190_009A4EBA(); virtual void vfn_0x194_009A4EBA(); virtual void vfn_0x198_009A4EBA();
-	virtual void vfn_0x19C_009A4EBA();
-	virtual bool IsCellVisible(int32_t column, int32_t row);   // +0x1A0
-	virtual void vfn_0x1A4_009A4EBA(); virtual void vfn_0x1A8_009A4EBA(); virtual void vfn_0x1AC_009A4EBA();
-	virtual void SetFirstVisibleCell(int32_t column, int32_t row);   // +0x1B0
-	virtual void vfn_0x1B4_009A4EBA(); virtual void vfn_0x1B8_009A4EBA(); virtual void vfn_0x1BC_009A4EBA();
-	virtual void SetCellTextValue(int32_t column, int32_t row, const char *text, int32_t length, bool redraw, uint32_t format);   // +0x1C0
-	virtual void vfn_0x1C4_009A4EBA();
-	virtual void SetCellBitmap(int32_t column, int32_t row, cIGZBuffer *image, bool redraw);   // +0x1C8
-};
 
 // (one row of the list: 0x48 bytes)
 struct cBrowserEntryA_009A4EBA
@@ -209,9 +156,9 @@ protected:
 	uint8_t pad_0x04[0xD8];                  // (cGZWin)
 	std::vector<cBrowserEntryA_009A4EBA *> entries;   // +0xDC
 	uint8_t pad_0xE8[0xC];
-	cIGZWinCombo_009A4EBA *directoryControl;          // +0xF4
+	cIGZWinCombo *directoryControl;          // +0xF4
 	uint8_t pad_0xF8[4];
-	cIGZWinGrid_009A4EBA *grid;                       // +0xFC
+	cIGZWinGrid *grid;                       // +0xFC
 	uint8_t pad_0x100[0x2C];
 	cBrowserEntryCompare_009A4EBA entryCompare;       // +0x12C
 	std::vector<std::vector<cBrowserEntryC_009A4EBA *> > filterSets;   // +0x13C
@@ -235,10 +182,10 @@ protected:
 	cFileListColumn_009A4EBA gutterColumn;            // +0x218
 	uint32_t rowHeight;                      // +0x224
 	uint8_t pad_0x228[0x10];
-	cFileBrowserField_009A4EBA nameField;             // +0x238
-	cFileBrowserField_009A4EBA typeField;             // +0x25C
-	cFileBrowserField_009A4EBA iconField;             // +0x280
-	cFileBrowserField_009A4EBA driveField;            // +0x2A4
+	CellFormat nameField;             // +0x238
+	CellFormat typeField;             // +0x25C
+	CellFormat iconField;             // +0x280
+	CellFormat driveField;            // +0x2A4
 	cIGZFont_009A4EBA *defaultFont;                   // +0x2C8
 	cIGZBuffer *iconBuffers[7];              // +0x2CC (parent directory, directory, file, ..)
 	uint8_t pad_0x2E8[0x2C];
@@ -357,7 +304,7 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 	for (std::vector<cBrowserEntryA_009A4EBA *>::iterator entryIt = entries.begin(); entryIt != entries.end(); ++entryIt, ++row)
 	{
 		cBrowserEntryA_009A4EBA *entry = *entryIt;
-		grid->SetCellFormat(gutterColumn.order, row, &iconField);
+		grid->SetCellFormat(gutterColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(iconField));
 		// (each case fills all three columns; the binary shows the shared tails merged)
 		switch (entry->type)
 		{
@@ -388,7 +335,7 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 					grid->SetCellBitmap(iconColumn.order, row, entry->icon, true);
 				else if (iconBuffers[2])
 					grid->SetCellBitmap(iconColumn.order, row, iconBuffers[2], true);
-				grid->SetCellFormat(iconColumn.order, row, &iconField);
+				grid->SetCellFormat(iconColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(iconField));
 			}
 			if (typeColumn.visible)
 			{
@@ -401,7 +348,7 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 				else
 					FitStringIntoWidth_009A4EBA(text, typeColumn.width - 2, defaultFont);
 				grid->SetCellTextValue(typeColumn.order, row, text.data(), -1, true, 0);
-				grid->SetCellFormat(typeColumn.order, row, &typeField);
+				grid->SetCellFormat(typeColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(typeField));
 			}
 			text = entry->name;
 			if (nameField.font)
@@ -409,7 +356,7 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 			else
 				FitStringIntoWidth_009A4EBA(text, nameColumn.width - 2, defaultFont);
 			grid->SetCellTextValue(nameColumn.order, row, text.data(), -1, true, 0);
-			grid->SetCellFormat(nameColumn.order, row, &nameField);
+			grid->SetCellFormat(nameColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(nameField));
 			break;
 
 		case kEntryDirectory:
@@ -437,17 +384,17 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 			{
 				if (iconBuffers[1])
 					grid->SetCellBitmap(iconColumn.order, row, iconBuffers[1], true);
-				grid->SetCellFormat(iconColumn.order, row, &iconField);
+				grid->SetCellFormat(iconColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(iconField));
 			}
 			if (typeColumn.visible)
-				grid->SetCellFormat(typeColumn.order, row, &typeField);
+				grid->SetCellFormat(typeColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(typeField));
 			text = entry->name;
 			if (nameField.font)
 				FitStringIntoWidth_009A4EBA(text, nameColumn.width - 2, nameField.font);
 			else
 				FitStringIntoWidth_009A4EBA(text, nameColumn.width - 2, defaultFont);
 			grid->SetCellTextValue(nameColumn.order, row, text.data(), -1, true, 0);
-			grid->SetCellFormat(nameColumn.order, row, &nameField);
+			grid->SetCellFormat(nameColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(nameField));
 			break;
 
 		case kEntryParentDirectory:
@@ -455,17 +402,17 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 			{
 				if (iconBuffers[0])
 					grid->SetCellBitmap(iconColumn.order, row, iconBuffers[0], true);
-				grid->SetCellFormat(iconColumn.order, row, &iconField);
+				grid->SetCellFormat(iconColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(iconField));
 			}
 			if (typeColumn.visible)
-				grid->SetCellFormat(typeColumn.order, row, &typeField);
+				grid->SetCellFormat(typeColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(typeField));
 			text = entry->name;
 			if (nameField.font)
 				FitStringIntoWidth_009A4EBA(text, nameColumn.width - 2, nameField.font);
 			else
 				FitStringIntoWidth_009A4EBA(text, nameColumn.width - 2, defaultFont);
 			grid->SetCellTextValue(nameColumn.order, row, text.data(), -1, true, 0);
-			grid->SetCellFormat(nameColumn.order, row, &nameField);
+			grid->SetCellFormat(nameColumn.order, row, reinterpret_cast<const cIGZWinGrid::CellFormat &>(nameField));
 			break;
 		}
 	}

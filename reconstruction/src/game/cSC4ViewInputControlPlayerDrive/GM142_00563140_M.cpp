@@ -1,3 +1,8 @@
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4View3DWin.h"
+#include "gzcom.h"
+
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -20,18 +25,6 @@ public:
 
 extern float DAT_00b229ac;   // 0xB229AC, not in the image: set at start-up
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **out);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
 class cISC4PickResult
 {
 public:
@@ -49,23 +42,6 @@ public:
 	virtual bool Pick(int screenX, int screenY, int mode, cISC4PickResult **result);   // +0x104
 };
 extern cISC4Renderer *DAT_00b43dd0;   // 0xB43DD0
-class cISC4View3DWin
-{
-public:
-	VFN4(0x0) VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN4(0x4) VFN4(0x5) VFN4(0x6) VFN4(0x7) VFN4(0x8)
-	virtual bool PickTerrain(int screenX, int screenY, cS3DVector3 *position, bool allowOutside);   // +0x90
-	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual void ClearCursorText(unsigned int cursorId);        // +0xa4
-};
-class cISC4City
-{
-public:
-	VFN4(0x00) VFN4(0x01) VFN4(0x02) VFN4(0x03) VFN4(0x04) VFN4(0x05) VFN4(0x06) VFN4(0x07)
-	VFN4(0x08) VFN4(0x09) VFN4(0x0a) VFN4(0x0b) VFN4(0x0c) VFN4(0x0d) VFN4(0x0e) VFN4(0x0f)
-	VFN4(0x10) VFN4(0x11) VFN4(0x12) VFN4(0x13) VFN4(0x14) VFN4(0x15) VFN4(0x16)
-	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
-};
 extern cISC4City *DAT_00b43cec;   // 0xB43CEC
 
 struct tDriveTarget { char pad_0x00[0x214]; int screenX, screenY; };
@@ -141,10 +117,10 @@ bool cSC4ViewInputControlPlayerDrive::PickOccupant(int screenX, int screenY, voi
 bool cSC4ViewInputControlPlayerDrive::OnMouseMove(int screenX, int screenY, unsigned int modifiers)
 {
 	cS3DVector3 position(DAT_00b229ac, DAT_00b229ac, DAT_00b229ac);
-	if (mView->PickTerrain(screenX, screenY, &position, false))
+	if (mView->PickTerrain(screenX, screenY, reinterpret_cast<float *>(&position), false))
 	{
 		int cellX, cellZ;
-		DAT_00b43cec->PositionToCell(position.x, position.z, &cellX, &cellZ);
+		DAT_00b43cec->PositionToCell(position.x, position.z, cellX, cellZ);
 		mHoverCell->Set(cellX, cellZ);
 	}
 	else

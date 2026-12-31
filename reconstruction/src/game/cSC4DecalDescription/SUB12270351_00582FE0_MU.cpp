@@ -1,5 +1,6 @@
 // cSC4DecalDescription_00582FE0 constructor (class name from the neighbours in this area; members named after their offset).
 #include <vector>
+#include "cS3DVector3.h"
 
 // One component of a vector: a float with its own assignment (inferred; the binary copies it through integer registers
 // and keeps the by-value copy of the fill value on the stack, which a plain float never does; same in 005A8ED0, 005EE360).
@@ -20,13 +21,7 @@ struct cS3DVector2_00582FE0
 			component[i] = value;
 	}
 };
-struct cS3DVector3_00582FE0
-{
-	float x, y, z;
-	cS3DVector3_00582FE0() {}
-	cS3DVector3_00582FE0(const cS3DVector3_00582FE0 &other) : x(other.x), y(other.y), z(other.z) {}
-};
-extern cS3DVector3_00582FE0 DAT_00b0a214_00582FE0;
+extern cS3DVector3 DAT_00b0a214_00582FE0;
 
 struct cSC4DecalDescription_00582FE0
 {
@@ -34,7 +29,7 @@ struct cSC4DecalDescription_00582FE0
 	bool field_0x08_00582FE0, field_0x09_00582FE0;
 	float field_0x0c_00582FE0;
 	std::vector<float> field_0x10_00582FE0, field_0x1c_00582FE0, field_0x28_00582FE0;
-	std::vector<cS3DVector3_00582FE0> field_0x34_00582FE0;
+	std::vector<cS3DVector3> field_0x34_00582FE0;
 	std::vector<float> field_0x40_00582FE0;
 	int field_0x4c_00582FE0, field_0x50_00582FE0, field_0x54_00582FE0;
 	float field_0x58_00582FE0;

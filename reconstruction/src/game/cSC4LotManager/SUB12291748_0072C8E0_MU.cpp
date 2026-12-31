@@ -1,41 +1,16 @@
 #include "cRZRect.h"
 #include <hash_map>
-struct cISC4Lot_0072C8E0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
-struct cISC4LotConfiguration_0072C8E0
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4Lot.h"
+#include "cISC4LotConfiguration.h"
+#include "cISC4LotConfigurationManager.h"
+typedef std::hash_map<unsigned int, cISC4LotConfiguration *> LotConfigurationMap_0072C8E0;
+extern cISC4LotConfigurationManager *gLotConfigurationManager_0072C8E0;   // 0x00B43D18
+struct cISC4LotDeveloper
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void GetSize(int &width, int &depth);              // +0x1c
-};
-typedef std::hash_map<unsigned int, cISC4LotConfiguration_0072C8E0 *> LotConfigurationMap_0072C8E0;
-struct cISC4LotConfigurationManager_0072C8E0
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual LotConfigurationMap_0072C8E0 *GetLotConfigurationMap();   // +0x50
-};
-extern cISC4LotConfigurationManager_0072C8E0 *gLotConfigurationManager_0072C8E0;   // 0x00B43D18
-struct cISC4LotDeveloper_0072C8E0
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool ConstructDefaultLot(cISC4Lot_0072C8E0 *lot, cISC4LotConfiguration_0072C8E0 *configuration, unsigned long, bool);   // +0x1c
-};
-struct cISC4BuildingDevelopmentSimulator_0072C8E0
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual cISC4LotDeveloper_0072C8E0 *GetLotDeveloper();   // +0x90
+	virtual bool ConstructDefaultLot(cISC4Lot *lot, cISC4LotConfiguration *configuration, unsigned long, bool);   // +0x1c
 };
 struct cISC4ZoneDeveloper_0072C8E0 { virtual void vfn_0x00(); };
 struct cISC4LotManager_0072C8E0
@@ -46,7 +21,7 @@ struct cISC4LotManager_0072C8E0
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool CreateLot(int x, int z, int width, int depth, unsigned int facing, cISC4Lot_0072C8E0 **lot, int, int, cISC4LotConfiguration_0072C8E0 *configuration);   // +0x58
+	virtual bool CreateLot(int x, int z, int width, int depth, unsigned int facing, cISC4Lot **lot, int, int, cISC4LotConfiguration *configuration);   // +0x58
 };
 void GameDelay_0072C8E0(int amount, bool isTime);   // 0x005F9140, milliseconds, or frames when isTime is false
 // walks the cells of an area row by row
@@ -101,7 +76,7 @@ class cSC4ZoneDeveloper_0072C8E0 : public cISC4ZoneDeveloper_0072C8E0, public cI
 {
 public:
 	char pad_0x08[0x20 - 8];
-	cISC4BuildingDevelopmentSimulator_0072C8E0 *developmentSimulator;   // +0x20
+	cISC4BuildingDevelopmentSimulator *developmentSimulator;   // +0x20
 	void *city;                                  // +0x24
 	int cellCountX;                              // +0x28
 	int cellCountZ;                              // +0x2c
@@ -111,19 +86,19 @@ public:
 // Builds one lot of every known configuration, row by row, wherever there is room.
 void cSC4ZoneDeveloper_0072C8E0::CreateAllLots()
 {
-	LotConfigurationMap_0072C8E0 *configurations = gLotConfigurationManager_0072C8E0->GetLotConfigurationMap();
+	LotConfigurationMap_0072C8E0 *configurations = reinterpret_cast<LotConfigurationMap_0072C8E0 *>(gLotConfigurationManager_0072C8E0->GetLotConfigurationMap());
 	cCellIterator_0072C8E0 cells;
 	cells.SetArea(cRZRect(0, 0, cellCountX - 1, cellCountZ - 1));
 	int count = 0;
 	for (LotConfigurationMap_0072C8E0::iterator it = configurations->begin(); it != configurations->end(); ++it)
 	{
-		cISC4LotConfiguration_0072C8E0 *configuration = it->second;
+		cISC4LotConfiguration *configuration = it->second;
 		int width, depth;
-		configuration->GetSize(width, depth);
+		configuration->GetSize(reinterpret_cast<uint32_t &>(width), reinterpret_cast<uint32_t &>(depth));
 		bool hasCell = cells.GetNext();
 		if (!hasCell)
 			return;
-		cISC4Lot_0072C8E0 *lot;
+		cISC4Lot *lot;
 		do
 		{
 			lot = 0;

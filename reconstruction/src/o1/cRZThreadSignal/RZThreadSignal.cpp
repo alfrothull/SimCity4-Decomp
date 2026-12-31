@@ -6,43 +6,7 @@
 #include <windows.h>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
-
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
+#include "cRZCriticalSection.h"
 
 struct SignalPlatformData
 {

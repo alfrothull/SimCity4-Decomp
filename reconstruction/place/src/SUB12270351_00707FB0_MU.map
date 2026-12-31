@@ -3,4 +3,4 @@ R ??1?$allocator@G@_STL@@QAE@XZ
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
-R ?insert_unique@?$_Rb_tree@PAVcISC4Lot_00707FB0@@PAV1@U?$_Identity@PAVcISC4Lot_00707FB0@@@_STL@@U?$less@PAVcISC4Lot_00707FB0@@@3@V?$allocator@PAVcISC4Lot_00707FB0@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcISC4Lot_00707FB0@@U?$_Nonconst_traits@PAVcISC4Lot_00707FB0@@@_STL@@@_STL@@_N@2@ABQAVcISC4Lot_00707FB0@@@Z
+R ?insert_unique@?$_Rb_tree@PAVcISC4Lot@@PAV1@U?$_Identity@PAVcISC4Lot@@@_STL@@U?$less@PAVcISC4Lot@@@3@V?$allocator@PAVcISC4Lot@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcISC4Lot@@U?$_Nonconst_traits@PAVcISC4Lot@@@_STL@@@_STL@@_N@2@ABQAVcISC4Lot@@@Z

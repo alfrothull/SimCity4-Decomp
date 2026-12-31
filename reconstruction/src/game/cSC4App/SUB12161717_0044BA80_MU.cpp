@@ -2,16 +2,14 @@
 #define SC4_MODEL_RZSTRING_NV
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #include "models/RZString.h"
+#include "cIGZFramework.h"
 template<int N> struct Idx_0044BA80_0044BA80 {};
 template<int N> struct Slots_0044BA80_0044BA80 : Slots_0044BA80_0044BA80<N-1> { virtual void f(Idx_0044BA80_0044BA80<N>); };
 template<> struct Slots_0044BA80_0044BA80<0> { virtual void f(Idx_0044BA80_0044BA80<0>); };
-struct cIGZIni_0044BA80_0044BA80 : Slots_0044BA80_0044BA80<7> {
+struct cIGZCmdLine : Slots_0044BA80_0044BA80<7> {
     virtual bool GetString(cRZString* key, cRZString* value, bool caseInsensitive);   // +0x20
 };
-struct cIGZFramework_0044BA80_0044BA80 : Slots_0044BA80_0044BA80<20> {
-    virtual cIGZIni_0044BA80_0044BA80* GetIni();     // +0x54 TODO(layout): role guessed
-};
-cIGZFramework_0044BA80_0044BA80* RZGetFramework_0044BA80_0044BA80();   // 008793EC
+cIGZFramework* RZGetFramework_0044BA80_0044BA80();   // 008793EC
 struct cSC4App_0044BA80_0044BA80 {
     bool IsStartupResolutionOK(unsigned width, unsigned height);
 };
@@ -20,7 +18,7 @@ bool cSC4App_0044BA80_0044BA80::IsStartupResolutionOK(unsigned width, unsigned h
 {
     cRZString value;
     cRZString key("CustomResolution");
-    if (RZGetFramework_0044BA80_0044BA80()->GetIni()->GetString(&key, &value, true))
+    if (RZGetFramework_0044BA80_0044BA80()->CommandLine()->GetString(&key, &value, true))
     {
         value.MakeLower();
         if (value == "on" || value == "enabled")

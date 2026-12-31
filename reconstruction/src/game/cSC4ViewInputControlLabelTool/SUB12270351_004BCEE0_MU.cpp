@@ -1,64 +1,41 @@
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
 #define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
 #define V2 V1 V1
 #define V4 V2 V2
-#define V8 V4 V4
-#define V16 V8 V8
-#define V32 V16 V16
-#define V64 V32 V32
 
-struct cS3DVector3_004BCEE0
-{
-	float x, y, z;
-	cS3DVector3_004BCEE0(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	cS3DVector3_004BCEE0 &operator+=(const cS3DVector3_004BCEE0 &v) { x += v.x; y += v.y; z += v.z; return *this; }
-};
 struct cPoint2_004BCEE0
 {
 	float x, z;
 	cPoint2_004BCEE0(float px, float pz) : x(px), z(pz) {}
 };
 
-class cISC4City_004BCEE0
-{
-public:
-	V64 V16 V4 V4 V4 V2 V1
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
-	V1
-	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z) = 0;   // +0x184
-};
-
-class cISC4NetworkOccupant_004BCEE0
-{
-public:
-	V32 V4 V2
-	virtual unsigned GetEdgeTypesFlag(int network) = 0;   // +0x98, one byte per edge
-};
-
 class cISC4TrafficNetwork_004BCEE0
 {
 public:
 	V4 V2 V1
-	virtual cISC4NetworkOccupant_004BCEE0 *GetOccupant(cS3DVector3_004BCEE0 *pos, unsigned type, int which) = 0;   // +0x1c
+	virtual cISC4NetworkOccupant *GetOccupant(cS3DVector3 *pos, unsigned type, int which) = 0;   // +0x1c
 };
 
-extern cISC4City_004BCEE0 *DAT_00b43cec_004BCEE0;
+extern cISC4City *DAT_00b43cec_004BCEE0;
 extern cISC4TrafficNetwork_004BCEE0 *DAT_00b43d54_004BCEE0;
 
 #pragma code_seg(".text$004BCEE0")
 // chooses the orientation for a piece on a network 6 tile and moves the position
 // from the tile's centre to the middle of the sides that the network uses
-void __stdcall FUN_004bcee0_004BCEE0(cS3DVector3_004BCEE0 *pos, int *orientation)
+void __stdcall FUN_004bcee0_004BCEE0(cS3DVector3 *pos, int *orientation)
 {
 	*orientation = 1;
 	int cellX, cellZ;
-	DAT_00b43cec_004BCEE0->PositionToCell(pos->x, pos->z, &cellX, &cellZ);
-	cISC4NetworkOccupant_004BCEE0 *occupant = DAT_00b43d54_004BCEE0->GetOccupant(pos, 0x40, 1);
+	DAT_00b43cec_004BCEE0->PositionToCell(pos->x, pos->z, cellX, cellZ);
+	cISC4NetworkOccupant *occupant = DAT_00b43d54_004BCEE0->GetOccupant(pos, 0x40, 1);
 	if (!occupant)
 		return;
 
-	cS3DVector3_004BCEE0 offset(0.0f, 0.0f, 0.0f);
+	cS3DVector3 offset(0.0f, 0.0f, 0.0f);
 	int usedCount = 0;
 	int cornerCount = 0;
 	bool isOpen[4];
@@ -153,7 +130,7 @@ void __stdcall FUN_004bcee0_004BCEE0(cS3DVector3_004BCEE0 *pos, int *orientation
 		offset.x = 8.0f;
 		offset.z = -8.0f;
 	}
-	DAT_00b43cec_004BCEE0->CellCenterToPosition(cellX, cellZ, &pos->x, &pos->z);
+	DAT_00b43cec_004BCEE0->CellCenterToPosition(cellX, cellZ, pos->x, pos->z);
 	*pos += offset;
 }
 #pragma code_seg()

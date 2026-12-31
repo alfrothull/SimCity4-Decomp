@@ -10,9 +10,6 @@ S ??1?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@XZ .t
 S ?clear@?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ .text$009A841F
 S ?pop_front@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ .text$009D6185
 S ??_7cGZMessageQueue@@6B@ .rdata$00AD1C60
-R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
-R ??_7cRZCriticalSectionHolder@@6B@
-R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??$_Construct@UcGZMessage@@U1@@_STL@@YAXPAUcGZMessage@@ABU1@@Z
 R ?_M_create_node@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@IAEPAU?$_List_node@UcGZMessage@@@2@ABUcGZMessage@@@Z

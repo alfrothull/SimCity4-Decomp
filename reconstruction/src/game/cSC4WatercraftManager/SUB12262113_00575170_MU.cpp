@@ -1,30 +1,9 @@
 // cSC4WatercraftManager_00575170: an occupant was added to the city. Piers and other water occupants are registered.
 #include <vector>
 #include <hash_map>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
-typedef int int32_t;
-typedef short int16_t;
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISCPropertyHolder_00575170 : public cIGZUnknown
-{
-public:
-	virtual bool HasProperty(uint32_t property);           // +0x0c
-};
-class cISC4Occupant_00575170 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00575170(); virtual void vfn_0x10_00575170(); virtual void vfn_0x14_00575170();
-	virtual cISCPropertyHolder_00575170 *AsPropertyHolder();        // +0x18
-};
+#include "cISC4Occupant.h"
+#include "cISCPropertyHolder.h"
+#include "gzcom.h"
 
 extern float DAT_00b22a80_00575170;   // coordinate of a point that was not set yet
 
@@ -40,14 +19,14 @@ class cOccupantRef_00575170
 {
 public:
 	cOccupantRef_00575170() : p(0) {}
-	cOccupantRef_00575170(cISC4Occupant_00575170 *object) : p(object) { if (p) p->AddRef(); }
+	cOccupantRef_00575170(cISC4Occupant *object) : p(object) { if (p) p->AddRef(); }
 	cOccupantRef_00575170(const cOccupantRef_00575170 &other) : p(other.p) { if (p) p->AddRef(); }
 	~cOccupantRef_00575170() { if (p) p->Release(); }
-	cOccupantRef_00575170 &operator=(cISC4Occupant_00575170 *object)
+	cOccupantRef_00575170 &operator=(cISC4Occupant *object)
 	{
 		if (object != p)
 		{
-			cISC4Occupant_00575170 *old = p;
+			cISC4Occupant *old = p;
 			if (object)
 				object->AddRef();
 			p = object;
@@ -63,7 +42,7 @@ public:
 		return *this;
 	}
 	bool operator==(const cOccupantRef_00575170 &other) const { return p == other.p; }
-	cISC4Occupant_00575170 *p;
+	cISC4Occupant *p;
 };
 struct cOccupantRefHash_00575170
 {
@@ -113,9 +92,9 @@ public:
 class cSC4WatercraftManager_00575170 : public cSC4AutomataManager_00575170, public cAutomataSerializable_00575170
 {
 public:
-	cISC4Occupant_00575170 *GetVehicle_00575170(cISC4Occupant_00575170 *occupant);           // 0x00567C90, does not use "this"
-	bool GetPierPosition_00575170(cISC4Occupant_00575170 *occupant, cS3DVector3_00575170 &position, cS3DVector3_00575170 &direction, int flags);   // 0x00568CE0
-	void HandleOccupantInserted(cISC4Occupant_00575170 *occupant);
+	cISC4Occupant *GetVehicle_00575170(cISC4Occupant *occupant);           // 0x00567C90, does not use "this"
+	bool GetPierPosition_00575170(cISC4Occupant *occupant, cS3DVector3_00575170 &position, cS3DVector3_00575170 &direction, int flags);   // 0x00568CE0
+	void HandleOccupantInserted(cISC4Occupant *occupant);
 	char pad_0x0c[0xa80];
 	WatercraftMap_00575170 mWatercraft;               // +0xa8c
 	OccupantMap_00575170 mVehicles;                   // +0xaa0
@@ -124,13 +103,13 @@ public:
 };
 
 #pragma code_seg(".text$00575170")
-void cSC4WatercraftManager_00575170::HandleOccupantInserted(cISC4Occupant_00575170 *occupant)
+void cSC4WatercraftManager_00575170::HandleOccupantInserted(cISC4Occupant *occupant)
 {
 	if (!occupant)
 		return;
 	if (occupant->AsPropertyHolder()->HasProperty(0xec39dd14))
 	{
-		cISC4Occupant_00575170 *vehicle = GetVehicle_00575170(occupant);
+		cISC4Occupant *vehicle = GetVehicle_00575170(occupant);
 		WatercraftMap_00575170::iterator it = mWatercraft.find(vehicle);
 		if (it == mWatercraft.end())
 		{

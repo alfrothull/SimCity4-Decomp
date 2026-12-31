@@ -7,6 +7,8 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cIGZFont.h"
+#include "cIGZWinGrid.h"
 
 uint32_t RZTextToString_0079CA90(const void *text, uint32_t length, int encoding, cIGZString *dest);
 
@@ -53,70 +55,6 @@ public:
 	virtual void InvalidateSelfAndParents();   // +0x170
 };
 
-class cIGZWinGrid_0079CA90
-{
-public:
-	virtual void vfn_0x00_0079CA90(); virtual void vfn_0x04_0079CA90(); virtual void vfn_0x08_0079CA90(); virtual void vfn_0x0C_0079CA90();
-	virtual void vfn_0x10_0079CA90();
-	virtual cIGZWin *AsIGZWin();   // +0x14
-	virtual void vfn_0x18_0079CA90(); virtual void vfn_0x1C_0079CA90(); virtual void vfn_0x20_0079CA90(); virtual void vfn_0x24_0079CA90();
-	virtual void vfn_0x28_0079CA90(); virtual void vfn_0x2C_0079CA90(); virtual void vfn_0x30_0079CA90(); virtual void vfn_0x34_0079CA90();
-	virtual void vfn_0x38_0079CA90(); virtual void vfn_0x3C_0079CA90(); virtual void vfn_0x40_0079CA90(); virtual void vfn_0x44_0079CA90();
-	virtual void vfn_0x48_0079CA90(); virtual void vfn_0x4C_0079CA90(); virtual void vfn_0x50_0079CA90(); virtual void vfn_0x54_0079CA90();
-	virtual void vfn_0x58_0079CA90(); virtual void vfn_0x5C_0079CA90(); virtual void vfn_0x60_0079CA90(); virtual void vfn_0x64_0079CA90();
-	virtual bool SetCellGutters(int left, int top, int right, int bottom);   // +0x68
-	virtual void vfn_0x6C_0079CA90(); virtual void vfn_0x70_0079CA90(); virtual void vfn_0x74_0079CA90(); virtual void vfn_0x78_0079CA90();
-	virtual void vfn_0x7C_0079CA90(); virtual void vfn_0x80_0079CA90(); virtual void vfn_0x84_0079CA90(); virtual void vfn_0x88_0079CA90();
-	virtual void vfn_0x8C_0079CA90(); virtual void vfn_0x90_0079CA90(); virtual void vfn_0x94_0079CA90(); virtual void vfn_0x98_0079CA90();
-	virtual void vfn_0x9C_0079CA90(); virtual void vfn_0xA0_0079CA90(); virtual void vfn_0xA4_0079CA90(); virtual void vfn_0xA8_0079CA90();
-	virtual void SetSelection(int column, int row);   // +0xAC
-	virtual void vfn_0xB0_0079CA90(); virtual void vfn_0xB4_0079CA90(); virtual void vfn_0xB8_0079CA90(); virtual void vfn_0xBC_0079CA90();
-	virtual void vfn_0xC0_0079CA90(); virtual void vfn_0xC4_0079CA90();
-	virtual bool GetCellUsedRange(cRZRect &range);   // +0xC8
-	virtual void vfn_0xCC_0079CA90(); virtual void vfn_0xD0_0079CA90(); virtual void vfn_0xD4_0079CA90(); virtual void vfn_0xD8_0079CA90();
-	virtual void vfn_0xDC_0079CA90(); virtual void vfn_0xE0_0079CA90(); virtual void vfn_0xE4_0079CA90(); virtual void vfn_0xE8_0079CA90();
-	virtual void vfn_0xEC_0079CA90(); virtual void vfn_0xF0_0079CA90(); virtual void vfn_0xF4_0079CA90(); virtual void vfn_0xF8_0079CA90();
-	virtual void vfn_0xFC_0079CA90(); virtual void vfn_0x100_0079CA90();
-	virtual void SetColumnWidth(int firstColumn, int count, int width);   // +0x104
-	virtual bool SetDefaultRowHeight(int height);   // +0x108
-	virtual void vfn_0x10C_0079CA90(); virtual void vfn_0x110_0079CA90(); virtual void vfn_0x114_0079CA90(); virtual void vfn_0x118_0079CA90();
-	virtual void vfn_0x11C_0079CA90(); virtual void vfn_0x120_0079CA90(); virtual void vfn_0x124_0079CA90(); virtual void vfn_0x128_0079CA90();
-	virtual void vfn_0x12C_0079CA90(); virtual void vfn_0x130_0079CA90(); virtual void vfn_0x134_0079CA90(); virtual void vfn_0x138_0079CA90();
-	virtual void vfn_0x13C_0079CA90(); virtual void vfn_0x140_0079CA90(); virtual void vfn_0x144_0079CA90(); virtual void vfn_0x148_0079CA90();
-	virtual void vfn_0x14C_0079CA90(); virtual void vfn_0x150_0079CA90(); virtual void vfn_0x154_0079CA90(); virtual void vfn_0x158_0079CA90();
-	virtual void vfn_0x15C_0079CA90(); virtual void vfn_0x160_0079CA90(); virtual void vfn_0x164_0079CA90(); virtual void vfn_0x168_0079CA90();
-	virtual bool SetCellColors(int column, int row, int which, uint32_t color);   // +0x16C
-	virtual void vfn_0x170_0079CA90(); virtual void vfn_0x174_0079CA90(); virtual void vfn_0x178_0079CA90(); virtual void vfn_0x17C_0079CA90();
-	virtual void vfn_0x180_0079CA90(); virtual void vfn_0x184_0079CA90(); virtual void vfn_0x188_0079CA90(); virtual void vfn_0x18C_0079CA90();
-	virtual void vfn_0x190_0079CA90();
-	virtual void DeleteRows(int firstRow, int count, int flags);   // +0x194
-	virtual void vfn_0x198_0079CA90(); virtual void vfn_0x19C_0079CA90(); virtual void vfn_0x1A0_0079CA90();
-	virtual void MakeCellVisible(int column, int row);   // +0x1A4
-	virtual void vfn_0x1A8_0079CA90(); virtual void vfn_0x1AC_0079CA90(); virtual void vfn_0x1B0_0079CA90(); virtual void vfn_0x1B4_0079CA90();
-	virtual void vfn_0x1B8_0079CA90(); virtual void vfn_0x1BC_0079CA90();
-	virtual bool SetCellTextValue(int column, int row, const char *text, uint32_t length, int flags, bool redraw);   // +0x1C0
-};
-
-class cIGZFont_0079CA90
-{
-public:
-	virtual void vfn_0x00_0079CA90(); virtual void vfn_0x04_0079CA90(); virtual void vfn_0x08_0079CA90(); virtual void vfn_0x0C_0079CA90();
-	virtual void vfn_0x10_0079CA90(); virtual void vfn_0x14_0079CA90(); virtual void vfn_0x18_0079CA90(); virtual void vfn_0x1C_0079CA90();
-	virtual void vfn_0x20_0079CA90(); virtual void vfn_0x24_0079CA90(); virtual void vfn_0x28_0079CA90(); virtual void vfn_0x2C_0079CA90();
-	virtual void vfn_0x30_0079CA90(); virtual void vfn_0x34_0079CA90(); virtual void vfn_0x38_0079CA90(); virtual void vfn_0x3C_0079CA90();
-	virtual void vfn_0x40_0079CA90(); virtual void vfn_0x44_0079CA90(); virtual void vfn_0x48_0079CA90(); virtual void vfn_0x4C_0079CA90();
-	virtual void vfn_0x50_0079CA90(); virtual void vfn_0x54_0079CA90(); virtual void vfn_0x58_0079CA90(); virtual void vfn_0x5C_0079CA90();
-	virtual void vfn_0x60_0079CA90(); virtual void vfn_0x64_0079CA90(); virtual void vfn_0x68_0079CA90(); virtual void vfn_0x6C_0079CA90();
-	virtual void vfn_0x70_0079CA90(); virtual void vfn_0x74_0079CA90(); virtual void vfn_0x78_0079CA90(); virtual void vfn_0x7C_0079CA90();
-	virtual void vfn_0x80_0079CA90(); virtual void vfn_0x84_0079CA90(); virtual void vfn_0x88_0079CA90(); virtual void vfn_0x8C_0079CA90();
-	virtual void vfn_0x90_0079CA90();
-	virtual int CharHeight(const void *text, uint32_t length);   // +0x94
-	virtual void vfn_0x98_0079CA90(); virtual void vfn_0x9C_0079CA90(); virtual void vfn_0xA0_0079CA90(); virtual void vfn_0xA4_0079CA90();
-	virtual void vfn_0xA8_0079CA90(); virtual void vfn_0xAC_0079CA90(); virtual void vfn_0xB0_0079CA90(); virtual void vfn_0xB4_0079CA90();
-	virtual void vfn_0xB8_0079CA90(); virtual void vfn_0xBC_0079CA90();
-	virtual int GetStringWidth(const void *text, uint32_t length);   // +0xC0
-};
-
 struct cGZIMECandidateListData_0079CA90
 {
 	const unsigned short **mCandidates;
@@ -149,8 +87,8 @@ public:
 	virtual void SetupWindow(cGZIMECandidateListData_0079CA90 *data);
 
 	// +0x14C and +0x150 are members of the base cGZWinIMECandidateList (its GetFont 0x009949E4 reads +0x150), flattened here
-	cIGZWinGrid_0079CA90 *mGrid;   // +0x14C
-	cIGZFont_0079CA90 *mFont;      // +0x150
+	cIGZWinGrid *mGrid;   // +0x14C
+	cIGZFont *mFont;      // +0x150
 	uint32_t mDefaultFontColor;  // +0x154, MakeFillColor(0x30, 0x3e, 0x59) in Init
 	uint32_t mCellColor;  // +0x158, MakeFillColor(0xff, 0xff, 0xff) in Init (0x0079C800)
 };
@@ -174,14 +112,14 @@ void cSC4WinIMECandidateList_0079CA90::SetupWindow(cGZIMECandidateListData_0079C
 		cRZString text;
 		text.Sprintf("%d", i % 9 + 1);
 		mGrid->SetCellTextValue(0, i, text.data(), text.size(), 1, false);
-		int width = mFont->GetStringWidth(text.data(), text.size()) + 2;
+		int width = mFont->GetStringWidth(const_cast<char *>(text.data()), text.size()) + 2;
 		if (numberWidth < width)
 			numberWidth = width;
 
 		std::basic_string<unsigned short> candidate_0079CA90(data->mCandidates[i]);
 		RZTextToString_0079CA90(candidate_0079CA90.data(), candidate_0079CA90.size(), 0x10, &text);
 		mGrid->SetCellTextValue(2, i, text.data(), text.size(), 1, false);
-		width = mFont->GetStringWidth(text.data(), text.size()) + 2;
+		width = mFont->GetStringWidth(const_cast<char *>(text.data()), text.size()) + 2;
 		if (textWidth < width)
 			textWidth = width;
 

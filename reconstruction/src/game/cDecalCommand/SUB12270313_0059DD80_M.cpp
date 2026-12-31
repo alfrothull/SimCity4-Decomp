@@ -2,6 +2,7 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cS3DVector3.h"
 // codegen-only: the string copy constructor stays out of line (0x00408A20) in this whole unit: its only callers
 // are 0x0059DB00-0x005A1920; written as in the integrated sibling 0x005A0D40 (not byte-verified here)
 namespace std
@@ -42,11 +43,6 @@ typedef std::vector<cRZString> ArgumentList;   // not const, as in the integrate
 
 struct cScriptBase1 { virtual void vfn_0x00(); };
 struct cScriptBase2 { virtual void vfn_0x00(); };
-
-struct cS3DVector3
-{
-	float x, y, z;
-};
 
 class cSC4DecalDescription                               // members from the constructor 0x00582FE0
 {

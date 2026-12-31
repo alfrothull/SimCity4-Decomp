@@ -1,5 +1,6 @@
 //@@block 004B0A00
 #include <hash_map>
+#include "cS3DVector3.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,8 +10,7 @@
 #define V64 V16 V16 V16 V16
 #endif
 template <class T> struct W_prmw_004B0A00 { T v; W_prmw_004B0A00() {} W_prmw_004B0A00(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004B0A00 &operator=(T x) { v = x; return *this; } };
-struct P_4B0A00_004B0A00 { float x, y, z; P_4B0A00_004B0A00(float a, float b, float c) { x = a; y = b; z = c; } };
-struct Q_4B0A00_004B0A00 { V4 V4 virtual void f8(P_4B0A00_004B0A00 *); };
+struct Q_4B0A00_004B0A00 { V4 V4 virtual void f8(cS3DVector3 *); };
 struct Occ_4B0A00_004B0A00 { V1 V1 V1 virtual Q_4B0A00_004B0A00 *f3(); };
 struct Lt_4B0A00_004B0A00 { int type; bool on; float a; float b; float cur; };
 struct LA_4B0A00_004B0A00 { Lt_4B0A00_004B0A00 lt[4]; };
@@ -30,7 +30,7 @@ void cSC4TrafficNetworkMap_004B0A00::SwitchStoplightStates(Occ_4B0A00_004B0A00 *
     {
         return;
     }
-    P_4B0A00_004B0A00 p(DAT_00b217f0_004B0A00, DAT_00b217f0_004B0A00, DAT_00b217f0_004B0A00);
+    cS3DVector3 p(DAT_00b217f0_004B0A00, DAT_00b217f0_004B0A00, DAT_00b217f0_004B0A00);
     o->f3()->f8(&p);
     int a = (int)(p.x * 0.0625f);
     int b = (int)(p.z * 0.0625f);

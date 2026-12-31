@@ -1,28 +1,23 @@
+#include "cS3DVector3.h"
+
 extern "C" double sin(double);
 extern "C" double cos(double);
 #pragma intrinsic(sin, cos)
 
-struct Vec3_007DA7E0 {
-    float x, y, z;
-    __forceinline Vec3_007DA7E0() {}
-    __forceinline Vec3_007DA7E0(float a, float b, float c) { x = a; y = b; z = c; }
-    __forceinline Vec3_007DA7E0& operator=(const Vec3_007DA7E0& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    __forceinline Vec3_007DA7E0 operator-() const { return Vec3_007DA7E0(-x, -y, -z); }
-};
-__forceinline Vec3_007DA7E0 operator*(float s, const Vec3_007DA7E0 &v) { return Vec3_007DA7E0(s * v.x, s * v.y, s * v.z); }
+__forceinline cS3DVector3 operator*(float s, const cS3DVector3 &v) { return cS3DVector3(s * v.x, s * v.y, s * v.z); }
 
-Vec3_007DA7E0 *CopyV3_007DA7E0(Vec3_007DA7E0 *first, Vec3_007DA7E0 *last, Vec3_007DA7E0 *dest, void *tag, int b);
+cS3DVector3 *CopyV3_007DA7E0(cS3DVector3 *first, cS3DVector3 *last, cS3DVector3 *dest, void *tag, int b);
 void *MoveBytes_007DA7E0(void *d, const void *s, unsigned n);
 
 struct VecV3_007DA7E0 {
-    Vec3_007DA7E0 *start, *finish, *cap;
-    void Overflow(Vec3_007DA7E0 *pos, const Vec3_007DA7E0 &x, char *tag, unsigned n, int atend);
-    __forceinline void erase(Vec3_007DA7E0 *f, Vec3_007DA7E0 *l) {
+    cS3DVector3 *start, *finish, *cap;
+    void Overflow(cS3DVector3 *pos, const cS3DVector3 &x, char *tag, unsigned n, int atend);
+    __forceinline void erase(cS3DVector3 *f, cS3DVector3 *l) {
         char tag;
         finish = CopyV3_007DA7E0(l, finish, f, &tag, 0);
     }
     __forceinline void clear() { erase(start, finish); }
-    __forceinline void push_back(const Vec3_007DA7E0 &x) {
+    __forceinline void push_back(const cS3DVector3 &x) {
         char tag;
         if (finish != cap) {
             if (finish) *finish = x;
@@ -65,7 +60,7 @@ extern char g_c54, g_e32c, g_e32d_007DA7E0;
 extern float g_e330_007DA7E0;
 extern int g_c7c_007DA7E0;
 extern float g_e344[2], g_e34c_007DA7E0[3];
-extern Vec3_007DA7E0 g_cbc, g_cc8, g_cd4_007DA7E0;
+extern cS3DVector3 g_cbc, g_cc8, g_cd4_007DA7E0;
 
 struct LightingMgr_007DA7E0 {
     char pad_u1[0x10];
@@ -75,12 +70,12 @@ struct LightingMgr_007DA7E0 {
     VecF_007DA7E0 v34;
     VecV3_007DA7E0 v40;
     char pad_0x4c[0x24];
-    Vec3_007DA7E0 v70;
+    cS3DVector3 v70;
     char pad_0x7c[0x10];
-    Vec3_007DA7E0 v8c;
-    Vec3_007DA7E0 v98;
+    cS3DVector3 v8c;
+    cS3DVector3 v98;
     char pad_0xa4[0x34];
-    Vec3_007DA7E0 vd8;
+    cS3DVector3 vd8;
     char pad_0xe4[0x80];
     float f164;
     void ReadProperties();
@@ -147,7 +142,7 @@ void LightingMgr_007DA7E0::ReadProperties()
     float pitch = g_c88 * 0.017453292f;
     float yaw = g_c84 * 0.017453292f;
     float cp = (float)cos(pitch);
-    Vec3_007DA7E0 dir(-((float)sin(yaw) * cp), (float)sin(pitch), (float)cos(yaw) * cp);
+    cS3DVector3 dir(-((float)sin(yaw) * cp), (float)sin(pitch), (float)cos(yaw) * cp);
     vd8 = -dir;
 }
 #pragma code_seg()

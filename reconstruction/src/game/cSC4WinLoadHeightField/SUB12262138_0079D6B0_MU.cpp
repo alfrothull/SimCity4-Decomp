@@ -1,33 +1,5 @@
 #include "cRZRect.h"
-
-typedef unsigned int uint32_t;
-
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_0079D6B0();
-	virtual void vfn_0x04_0079D6B0();
-	virtual void vfn_0x08_0079D6B0();
-	virtual void vfn_0x0c_0079D6B0();
-	virtual void vfn_0x10_0079D6B0();
-	virtual void vfn_0x14_0079D6B0();
-	virtual bool Lock(uint32_t flags);	// 0x18
-	virtual void Unlock(uint32_t flags);
-	virtual void vfn_0x20_0079D6B0();
-	virtual void vfn_0x24_0079D6B0();
-	virtual void vfn_0x28_0079D6B0();
-	virtual void vfn_0x2c_0079D6B0();
-	virtual void vfn_0x30_0079D6B0();
-	virtual void vfn_0x34_0079D6B0();
-	virtual void vfn_0x38_0079D6B0();
-	virtual void vfn_0x3c_0079D6B0();
-	virtual void vfn_0x40_0079D6B0();
-	virtual void vfn_0x44_0079D6B0();
-	virtual void vfn_0x48_0079D6B0();
-	virtual void vfn_0x4c_0079D6B0();
-	virtual void Fill(uint32_t color, const cRZRect *area, int flags);	// 0x50
-};
-
+#include "cIGZBuffer.h"
 
 class cSC4WinLoadHeightField_0079D6B0
 {
@@ -149,7 +121,7 @@ bool cSC4WinLoadHeightField_0079D6B0::GZPaint()
 {
 	if (mBuffer->Lock(0x8001))
 	{
-		mBuffer->Fill(GetFillColorNative(), &mArea, 0);
+		mBuffer->Fill(GetFillColorNative(), mArea, 0);
 		mBuffer->Unlock(0x8001);
 	}
 	return true;

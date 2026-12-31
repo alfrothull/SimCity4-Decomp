@@ -40,3 +40,4 @@ R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
+N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F

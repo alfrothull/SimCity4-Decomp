@@ -1,16 +1,9 @@
+#include "cISC4CitySituationAdvice.h"
 //@@block 00524660
-struct cISC4CitySituationAdvice_0052BC50 {
-	virtual void v0_0052BC50(); virtual void v1_0052BC50(); virtual void v2_0052BC50(); virtual void v3_0052BC50(); virtual void v4_0052BC50(); virtual void v5_0052BC50(); virtual void v6_0052BC50();
-	virtual float GetSuccessDistance();   // +0x1c
-	virtual void v8_0052BC50(); virtual void v9_0052BC50();
-	virtual float GetSuccessTimeout();        // +0x28
-	virtual void v11_0052BC50(); virtual void v12_0052BC50(); virtual void v13_0052BC50(); virtual void v14_0052BC50(); virtual void v15_0052BC50(); virtual void v16_0052BC50(); virtual void v17_0052BC50(); virtual void v18_0052BC50(); virtual void v19_0052BC50(); virtual void v20_0052BC50(); virtual void v21_0052BC50(); virtual void v22_0052BC50(); virtual void v23_0052BC50(); virtual void v24_0052BC50(); virtual void v25_0052BC50(); virtual void v26_0052BC50(); virtual void v27_0052BC50(); virtual void v28_0052BC50(); virtual void v29_0052BC50(); virtual void v30_0052BC50(); virtual void v31_0052BC50(); virtual void v32_0052BC50(); virtual void v33_0052BC50(); virtual void v34_0052BC50(); virtual void v35_0052BC50(); virtual void v36_0052BC50(); virtual void v37_0052BC50(); virtual void v38_0052BC50(); virtual void v39_0052BC50(); virtual void v40_0052BC50(); virtual void v41_0052BC50(); virtual void v42_0052BC50(); virtual void v43_0052BC50(); virtual void v44_0052BC50(); virtual void v45_0052BC50(); virtual void v46_0052BC50(); virtual void v47_0052BC50(); virtual void v48_0052BC50(); virtual void v49_0052BC50(); virtual void v50_0052BC50(); virtual void v51_0052BC50();
-	virtual float GetActiveRadius();  // +0xd0
-};
 struct cSC4AdviceView_0052BC50 { void FlashIndicator(int indicator, int on, float period); };
 struct G84F_00524660_00524660 {
 	char pad_0x000[0x9f4];
-	cISC4CitySituationAdvice_0052BC50 *situation;  // +0x9f4
+	cISC4CitySituationAdvice *situation;  // +0x9f4
 	char pad_0x9f8[0xa2c - 0x9f8];
 	cSC4AdviceView_0052BC50 *view;      // +0xa2c
 	int indicator;                      // +0xa30

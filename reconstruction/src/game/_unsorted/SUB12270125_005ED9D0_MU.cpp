@@ -1,14 +1,4 @@
-typedef unsigned long uint32_t;
-
-class cISC4VisualEffect_005ED9D0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(bool);   // called when the flag is set
-	virtual void vfn_0x10(bool);   // called when the flag is cleared
-};
+#include "cISC4VisualEffect.h"
 
 class cSC4Occupant_005ED9D0
 {
@@ -27,7 +17,7 @@ public:
 	void SetAllFlags(uint32_t flags);
 
 private:
-	cISC4VisualEffect_005ED9D0 *mEffect;         // +0x60
+	cISC4VisualEffect *mEffect;         // +0x60
 	char pad_0x64[0x20];
 	bool mActive;                       // +0x84
 	bool mFirst;                        // +0x85, cleared after the first call
@@ -41,13 +31,13 @@ void cSC4PropOccupantVisualEffect_005ED9D0::SetAllFlags(uint32_t flags)
 		if (flags & 2)
 		{
 			if (mFirst)
-				mEffect->vfn_0x0c(false);
+				mEffect->Start(false);
 			else
-				mEffect->vfn_0x0c(true);
+				mEffect->Start(true);
 			mFirst = false;
 		}
 		else
-			mEffect->vfn_0x10(true);
+			mEffect->Stop(true);
 	}
 	cSC4Occupant_005ED9D0::SetAllFlags(flags);
 }

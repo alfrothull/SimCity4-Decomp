@@ -2,21 +2,9 @@
 #include <map>
 #include <list>
 #include <hash_map>
-class cIGZOStream_00697800
-{
-public:
-    virtual void v00_00697800(); virtual void v04_00697800(); virtual void v08_00697800(); virtual void v0c_00697800(); virtual void v10_00697800();
-    virtual bool SetUint8(unsigned char v);
-    virtual void v18_00697800();
-    virtual bool SetUint16(unsigned short v);
-    virtual bool SetSint32(long v);
-    virtual bool SetUint32(unsigned long v);
-    virtual void v28_00697800(); virtual void v2c_00697800(); virtual void v30_00697800(); virtual void v34_00697800(); virtual void v38_00697800(); virtual void v3c_00697800();
-    virtual void v40_00697800(); virtual void v44_00697800();
-    virtual bool GetError();
-};
-bool WriteID_00697800(cIGZOStream_00697800 *s, unsigned long id);
-cIGZOStream_00697800 *WriteBool_00697800(cIGZOStream_00697800 *s, bool b);
+#include "cIGZOStream.h"
+bool WriteID_00697800(cIGZOStream *s, unsigned long id);
+cIGZOStream *WriteBool_00697800(cIGZOStream *s, bool b);
 struct CellKey_00697800
 {
     long x;
@@ -54,10 +42,10 @@ struct C689_00697800
     std::hash_map<CellKey_00697800, unsigned long, CellKeyHash_00697800, CellKeyEq_00697800> cells;
     char _d[0xd1 - 0xa4];
     bool bd1, bd2, bd3;
-    bool Write(cIGZOStream_00697800 *s);
+    bool Write(cIGZOStream *s);
 };
 #pragma code_seg(".text$00697800")
-bool C689_00697800::Write(cIGZOStream_00697800 *s)
+bool C689_00697800::Write(cIGZOStream *s)
 {
     bool ok = false;
     if (!s->GetError())

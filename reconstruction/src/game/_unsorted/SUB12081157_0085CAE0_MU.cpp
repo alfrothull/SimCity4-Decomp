@@ -1,6 +1,7 @@
-struct Surf_0085CAE0 { int p; int pitch; unsigned w, h; int e, f; };
+#include "GZDrawSoftRender.h"
+
 #pragma code_seg(".text$0085CAE0")
-void F0085CAE0_0085CAE0(unsigned *r, int n, Surf_0085CAE0 ds, Surf_0085CAE0 ss, int, int, int, int, int, int, unsigned key)
+void F0085CAE0_0085CAE0(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, int, int, int, int, int, int, unsigned key)
 {
     do {
         unsigned a = r[0];
@@ -8,10 +9,10 @@ void F0085CAE0_0085CAE0(unsigned *r, int n, Surf_0085CAE0 ds, Surf_0085CAE0 ss, 
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
         r += 2;
-        unsigned *d = (unsigned *)(ds.pitch * y + ds.p) + x;
+        unsigned *d = (unsigned *)(ds.stride * y + ds.bits) + x;
         int c = b - a;
         if (c) {
-            unsigned *s = (unsigned *)(ss.pitch * y + ss.p) + x;
+            unsigned *s = (unsigned *)(ss.stride * y + ss.bits) + x;
             do {
                 unsigned v = *s & 0xffffff;
                 if (v != key) *d = v + 0xff000000;

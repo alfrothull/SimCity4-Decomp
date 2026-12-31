@@ -1,3 +1,4 @@
+#include "cISC4City.h"
 // cSC4Automaton_00572CF0 (cSC4Pedestrian/vehicle-like) per-tick update.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -32,23 +33,14 @@ public:
 	virtual void SetTransform(cS3DTransform_00572CF0* t);  // +0x20
 };
 
-class cISC4AutoManager_00572CF0
+class cISC4AutomataManager
 {
 public:
 	V32 V8 V1
 	virtual bool Contains(void* a);               // +0xa4
 };
 
-class cISC4City_00572CF0
-{
-public:
-	V32 V8 V4 V2
-	virtual cISC4AutoManager_00572CF0* GetWatercraftManager();   // +0xb8
-	V32 V8 V4
-	virtual float CellWidthX();                  // +0x16c
-};
-
-extern cISC4City_00572CF0* gCity_00572CF0;
+extern cISC4City* gCity_00572CF0;
 extern float gIdleLimit_00572CF0;       // 0xb0a178
 extern float gStopTime_00572CF0;        // 0xb0a17c
 extern float gStopDistance_00572CF0;    // 0xb0a180
@@ -111,7 +103,6 @@ public:
 	char pad_0x3d4[0xdc0 - 0x3d4];
 	cISC4AutoController_00572CF0* mController; // +0xdc0
 };
-
 
 #pragma code_seg(".text$00572CF0")
 bool cSC4Automaton_00572CF0::DoAnimationTick(int a, float dt)
@@ -199,7 +190,7 @@ bool cSC4Automaton_00572CF0::DoAnimationTick(int a, float dt)
 
 	if (mLifeLimit != 0.0f && mLife > mLifeLimit)
 	{
-		cISC4AutoManager_00572CF0* mgr = gCity_00572CF0->GetWatercraftManager();
+		cISC4AutomataManager* mgr = gCity_00572CF0->GetWatercraftManager();
 		if (mgr && mgr->Contains(this) && !HasFlag_00572CF0(0x4c))
 		{
 			SetAutomataFlag(0x10000, 0);

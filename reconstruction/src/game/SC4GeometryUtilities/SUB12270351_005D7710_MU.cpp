@@ -2,27 +2,19 @@
 // RotateAbout_005D7710: turns a point about an origin in the plane of the two other axes.
 #include <math.h>
 #pragma intrinsic(sin, cos)
-struct cS3DVector3_005D7710
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+
+inline void Rotate(cS3DVector2 &v, float angle)
 {
-	float x, y, z;
-	float operator[](int index) const { return (&x)[index]; }
-	float &operator[](int index) { return (&x)[index]; }
-};
-struct Vec2_005D7710
-{
-	float x, y;
-	Vec2_005D7710(float x_, float y_) : x(x_), y(y_) {}
-	void Rotate(float angle)
-	{
-		float cosine = (float)cos(angle);
-		float sine = (float)sin(angle);
-		float oldX = x;
-		x = cosine * x - sine * y;
-		y = oldX * sine + cosine * y;
-	}
-};
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
+	float oldX = v.x;
+	v.x = cosine * v.x - sine * v.y;
+	v.y = oldX * sine + cosine * v.y;
+}
 #pragma code_seg(".text$005D7710")
-void RotateAbout_005D7710(const cS3DVector3_005D7710 &origin, const cS3DVector3_005D7710 &point, float angle, int axis, cS3DVector3_005D7710 *result)
+void RotateAbout_005D7710(const cS3DVector3 &origin, const cS3DVector3 &point, float angle, int axis, cS3DVector3 *result)
 {
 	int first, second = 2;
 	if (axis == 0)
@@ -33,8 +25,8 @@ void RotateAbout_005D7710(const cS3DVector3_005D7710 &origin, const cS3DVector3_
 			second = 1;
 		first = 0;
 	}
-	Vec2_005D7710 delta(point[first] - origin[first], point[second] - origin[second]);
-	delta.Rotate(angle);
+	cS3DVector2 delta(point[first] - origin[first], point[second] - origin[second]);
+	Rotate(delta, angle);
 	delta.x += origin[first];
 	delta.y += origin[second];
 	(*result)[first] = delta.x;

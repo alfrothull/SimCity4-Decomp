@@ -1,3 +1,5 @@
+#include "cS3DVector3.h"
+
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_0061D790; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_0061D790;
@@ -255,11 +257,10 @@ struct V5_0061D790 { virtual int s0_0061D790(int,int,int,int,int); virtual int s
 template <int N> struct Idx_D790_0061D790 {};
 template <int N> struct Fill_D790_0061D790 : Fill_D790_0061D790<N - 1> { virtual void f(Idx_D790_0061D790<N>) = 0; };
 template <> struct Fill_D790_0061D790<0> {};
-struct V3_D790_0061D790 { float x, y, z; };
-struct F75_D790_0061D790 : Fill_D790_0061D790<75> { virtual void GetPosition(V3_D790_0061D790 *) = 0; };
+struct F75_D790_0061D790 : Fill_D790_0061D790<75> { virtual void GetPosition(cS3DVector3 *) = 0; };
 struct Occ_D790_0061D790 : Fill_D790_0061D790<8> {
     virtual bool HasFlag_0061D790(unsigned) = 0;
-    void GetPosition(V3_D790_0061D790 *v) { ((F75_D790_0061D790 *)this)->GetPosition(v); }
+    void GetPosition(cS3DVector3 *v) { ((F75_D790_0061D790 *)this)->GetPosition(v); }
     char pad_0x4[0x184 - 4];
     float a0, a1, a2, b0, b1, b2;
     float Height(float x, float z);
@@ -267,7 +268,7 @@ struct Occ_D790_0061D790 : Fill_D790_0061D790<8> {
 #pragma code_seg(".text$0061D790")
 float Occ_D790_0061D790::Height(float x, float z)
 {
-    V3_D790_0061D790 o;
+    cS3DVector3 o;
     GetPosition(&o);
     x -= o.x;
     z -= o.z;

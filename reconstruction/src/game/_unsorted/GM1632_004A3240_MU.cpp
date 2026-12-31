@@ -1,12 +1,12 @@
 //@@block 004A3240
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V3_881_004A3240 { float x, y, z; };
-struct Occ881_004A3240 { V1 V1 virtual void Release(); V4 V1 virtual void GetPos(V3_881_004A3240* p); };
+struct Occ881_004A3240 { V1 V1 virtual void Release(); V4 V1 virtual void GetPos(cS3DVector3* p); };
 struct LNode881_004A3240 { LNode881_004A3240* next; LNode881_004A3240* prev; Occ881_004A3240* d; };
 struct It881_004A3240 { LNode881_004A3240* n; __forceinline It881_004A3240() {} __forceinline It881_004A3240(const It881_004A3240& o) : n(o.n) {} };
 struct List881_004A3240 { LNode881_004A3240* head; It881_004A3240 erase(It881_004A3240 it); };
@@ -42,7 +42,7 @@ bool Sys881_004A3240::Prune(List881_004A3240* l, Src881_004A3240* s)
             while (it.n != l->head)
             {
                 Occ881_004A3240* o = it.n->d;
-                V3_881_004A3240 p;
+                cS3DVector3 p;
                 o->GetPos(&p);
                 if ((p.x >= W[0] && p.z >= W[1] && p.x <= W[2] && p.z <= W[3]) == 0)
                 {

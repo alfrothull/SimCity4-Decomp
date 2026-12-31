@@ -1,7 +1,8 @@
 #include <vector>
 #include <algorithm>
-typedef unsigned long uint32_t;
-typedef unsigned char uint8_t;
+#include "cGZPersistResourceKey.h"
+#include "cIGZFramework.h"
+#include "cIGZPersistResourceManager.h"
 
 // The game's vector differs from the build's STLport in two members: resize takes the fill value by reference,
 // and operator[] indexes the start pointer directly (also declared this way in the integrated files of 0x004E2120,
@@ -19,10 +20,6 @@ template <class T> struct cGameVector_00492CC0 : std::vector<T> {
 	}
 };
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00492CC0(); virtual void vfn_0x04_00492CC0(); virtual void vfn_0x08_00492CC0(); virtual void vfn_0x0c_00492CC0(); virtual void vfn_0x10_00492CC0();
-	virtual bool GetSystemService(uint32_t serviceId, uint32_t iid, void **out); // +0x14
-};
 cIGZFramework *RZGetFramework();                        // 0x8793EC
 template <class T, uint32_t kServiceId, uint32_t kInterfaceId> struct cRZSysServPtr {
 	T *object;
@@ -42,10 +39,6 @@ template <class T> struct cRZAutoRefCount {
 	T **AsPP() { if (object) { T *old = object; object = 0; old->Release(); } return &object; }
 	operator T *() const { return object; }
 	T *operator->() const { return object; }
-};
-struct cGZPersistResourceKey {
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 };
 struct tTextureDescription_00492CC0 {
 	int i0x00;
@@ -69,10 +62,6 @@ struct cIGZTextureFactory_00492CC0 {
 	virtual void UpdateTexture(cIGZTexture_00492CC0 *texture, const tTextureDescription_00492CC0 *description); // +0x1c
 	virtual void vfn_0x20_00492CC0(); virtual void vfn_0x24_00492CC0(); virtual void vfn_0x28_00492CC0();
 	virtual uint32_t GetTextureGroup();                 // +0x2c
-};
-struct cIGZPersistResourceManager_00492CC0 {
-	virtual void vfn_0x00_00492CC0(); virtual void vfn_0x04_00492CC0(); virtual void vfn_0x08_00492CC0();
-	virtual bool GetResource(const cGZPersistResourceKey *key, uint32_t iid, void **out, int a, int b); // +0x0c
 };
 typedef void (*tTintFunction)(void *to, int a, const void *from, int b, uint32_t rows, int columns, uint32_t color);
 void Tint8888_00492CC0(void *, int, const void *, int, uint32_t, int, uint32_t);      // 0x8D08E0
@@ -104,11 +93,11 @@ struct cSC4ModelMaker_00492CC0 {
 #pragma code_seg(".text$00492CC0")
 void cSC4ModelMaker_00492CC0::RebuildDynamicTexture(uint32_t index)
 {
-	cRZSysServPtr<cIGZPersistResourceManager_00492CC0, 0x056b906e, 0x656b8efc> resources;
+	cRZSysServPtr<cIGZPersistResourceManager, 0x056b906e, 0x656b8efc> resources;
 	cRZSysServPtr<cIGZTextureFactory_00492CC0, 0x1ac0e11a, 0xfac0e219> factory;
 	cGZPersistResourceKey key(0x7ab50e44, factory->GetTextureGroup(), instanceBase + kTextureInstances_00492CC0[index]);
 	cRZAutoRefCount<cIGZTextureImage_00492CC0> image;
-	if (resources->GetResource(&key, 0x1ab50c3f, (void **)image.AsPP(), 0, 0))
+	if (resources->GetResource(key, 0x1ab50c3f, (void **)image.AsPP(), 0, 0))
 	{
 		const tTextureDescription_00492CC0 *source = image->GetDescription();
 		int total = 0;

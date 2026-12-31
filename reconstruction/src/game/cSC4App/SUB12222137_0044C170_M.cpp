@@ -1,5 +1,7 @@
 // SC4Main: creates the framework and the application object, runs them and tears them down
 #include "gzcom.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
 
 struct _EXCEPTION_POINTERS;
 extern "C" struct _EXCEPTION_POINTERS *__cdecl _exception_info(void);
@@ -37,8 +39,6 @@ public:
 	cSC4Framework();   // 0x00472E10
 };
 
-class cIGZMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(cGZMessage &message) = 0; };
-class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2 *message) = 0; };
 class cIGZWinMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(void *window, cGZMessage &message) = 0; };
 
 class cISC4App : public cIGZUnknown

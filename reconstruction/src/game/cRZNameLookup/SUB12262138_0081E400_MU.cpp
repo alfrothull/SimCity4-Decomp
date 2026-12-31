@@ -3,13 +3,8 @@
 
 #include <list>
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	uint32_t Lock();     // 0x00930B35
-	uint32_t Unlock();   // 0x00930B6D
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessageTarget.h"
 
 struct hostent_0081E400
 {
@@ -21,10 +16,6 @@ struct hostent_0081E400
 };
 hostent_0081E400 *__stdcall SKT_gethostbyname_0081E400(const char *name);   // 0x00823EF4
 int __stdcall SKT_WSAGetLastError_0081E400();                      // 0x00823EFA
-
-class cIGZMessageTarget_0081E400 : public cIGZUnknown
-{
-};
 
 struct CachedAddress_0081E400
 {
@@ -44,7 +35,7 @@ public:
 	virtual void vfn_0x0c();   // called when a lookup is queued (vfn_0x10_0081E400 when it is finished)
 	virtual void vfn_0x10_0081E400();
 
-	int DoLookup(const cRZString *name, uint32_t *id, cIGZMessageTarget_0081E400 *target, uint32_t *address);
+	int DoLookup(const cRZString *name, uint32_t *id, cIGZMessageTarget *target, uint32_t *address);
 
 	static bool GetNameFromCache_0081E400(const cRZString *name, CachedAddress_0081E400 *cached);              // 0x0081DCB0
 	static bool AddNameToCache_0081E400(cRZString *name, uint32_t address, uint32_t lifetime);        // 0x0081E020
@@ -56,7 +47,7 @@ struct cRZNameLookupEntry_0081E400
 	uint32_t id;
 	cRZString name;
 	uint32_t field_0x1c;
-	cIGZMessageTarget_0081E400 *target;
+	cIGZMessageTarget *target;
 	uint32_t field_0x24;
 	uint32_t field_0x28;
 };
@@ -70,7 +61,7 @@ extern std::list<cRZNameLookupEntry_0081E400> DAT_00b4fe2c_0081E400;   // the qu
 extern uint32_t DAT_00b4fdb4_0081E400;                        // last lookup ID
 
 #pragma code_seg(".text$0081E400")
-int cRZNameLookup_0081E400::DoLookup(const cRZString *name, uint32_t *id, cIGZMessageTarget_0081E400 *target, uint32_t *address)
+int cRZNameLookup_0081E400::DoLookup(const cRZString *name, uint32_t *id, cIGZMessageTarget *target, uint32_t *address)
 {
 	const char *hostName = name->c_str();
 	if (IsNumericAddress_0081E400(hostName))

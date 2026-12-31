@@ -4,6 +4,9 @@
 #include <algorithm>
 #include <hash_map>
 #include "models/RZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZWinProc.h"
+#include "cISC4PropManager.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004832E0(n) virtual void vfn_0x##n();
@@ -11,11 +14,6 @@
 
 typedef std::vector<uint32_t> IDVector_004832E0;
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 struct cGridCell_004832E0
 {
 	uint32_t column;
@@ -40,11 +38,6 @@ public:
 	SLOT_004832E0(1c4) SLOT_004832E0(1c8) SLOT_004832E0(1cc) SLOT4_004832E0(1d) SLOT4_004832E0(1e) SLOT4_004832E0(1f) SLOT_004832E0(200) SLOT_004832E0(204) SLOT_004832E0(208)
 	virtual void vfn_0x20c(int a, int b, int c, int d);                                // +0x20c
 };
-class cIGZWinProc_004832E0
-{
-public:
-	SLOT_004832E0(00)
-};
 class cIGZWin : public cIGZUnknown
 {
 public:
@@ -55,8 +48,8 @@ public:
 	SLOT_004832E0(94) SLOT_004832E0(98) SLOT_004832E0(9c) SLOT4_004832E0(a) SLOT4_004832E0(b) SLOT4_004832E0(c) SLOT4_004832E0(d) SLOT4_004832E0(e) SLOT4_004832E0(f)
 	SLOT4_004832E0(10) SLOT4_004832E0(11) SLOT4_004832E0(12) SLOT4_004832E0(13) SLOT4_004832E0(14) SLOT4_004832E0(15) SLOT4_004832E0(16) SLOT4_004832E0(17) SLOT4_004832E0(18) SLOT4_004832E0(19)
 	SLOT4_004832E0(1a) SLOT4_004832E0(1b) SLOT4_004832E0(1c)
-	virtual void AddMessageFilter(cIGZWinProc_004832E0 *winProc);                                     // +0x1d0
-	virtual void RemoveMessageFilter(cIGZWinProc_004832E0 *winProc);                                  // +0x1d4
+	virtual void AddMessageFilter(cIGZWinProc *winProc);                                     // +0x1d0
+	virtual void RemoveMessageFilter(cIGZWinProc *winProc);                                  // +0x1d4
 };
 class cModalWindowHost_004832E0   // DAT_00b43ce0_004832E0
 {
@@ -65,16 +58,6 @@ public:
 	virtual void RemoveWindow(cIGZWin *window);                                        // +0x18
 	SLOT_004832E0(1c) SLOT_004832E0(20) SLOT_004832E0(24)
 	virtual void AddWindow(cIGZWin *window, int unknown);                              // +0x28
-};
-class cISC4PropManager_004832E0   // DAT_00b43d10_004832E0
-{
-public:
-	SLOT4_004832E0(0) SLOT_004832E0(10)
-	virtual void GetAllPropTypes(IDVector_004832E0 &ids);                                            // +0x14
-	virtual void GetAllPropFamilyTypes(IDVector_004832E0 &ids);                                      // +0x18
-	SLOT_004832E0(1c)
-	virtual bool IsPropTypeValid_004832E0(uint32_t id);                                                 // +0x20
-	virtual int GetPropTypesByFamily(IDVector_004832E0 &ids, uint32_t familyID);                    // +0x24
 };
 class cSC4WinLotConfigurationEditor_004832E0;
 class cIGZWinMgr
@@ -91,7 +74,7 @@ typedef std::hash_map<uint32_t, cRZString> NameMap_004832E0;
 extern NameMap_004832E0 gPropFamilyNames_004832E0;                                                       // 0xB2167C
 extern cModalWindowHost_004832E0 *DAT_00b43ce0_004832E0;
 extern cIGZWin *DAT_00b43dc8_004832E0;
-extern cISC4PropManager_004832E0 *DAT_00b43d10_004832E0;
+extern cISC4PropManager *DAT_00b43d10_004832E0;
 
 inline bool ContainsID_004832E0(const IDVector_004832E0 &ids, uint32_t id)
 {
@@ -105,14 +88,14 @@ public:
 	cIGZWinMgr *windowManager;            // +0x04
 	char pad_0x08[0x120];
 };
-class cSC4WinLotConfigurationEditor_004832E0 : public cSC4WinLotConfigurationEditorBase_004832E0, public cIGZWinProc_004832E0
+class cSC4WinLotConfigurationEditor_004832E0 : public cSC4WinLotConfigurationEditorBase_004832E0, public cIGZWinProc
 {
 public:
-	void GetPropName_004832E0(uint32_t id, cRZString &name, cISC4PropManager_004832E0 *manager);         // 0x47FA00
+	void GetPropName_004832E0(uint32_t id, cRZString &name, cISC4PropManager *manager);         // 0x47FA00
 	// 0x47FA80 (integrated in GM1733_0047FA80_MU.cpp)
 	// Body visible so cl knows that the name string does not escape in the family loop;
 	// follows 0x47FA80, not byte-verified here (tested: worse when only declared)
-	void GetPropFamilyName_004832E0(uint32_t id, cRZString &name, cISC4PropManager_004832E0 *manager)
+	void GetPropFamilyName_004832E0(uint32_t id, cRZString &name, cISC4PropManager *manager)
 	{
 		IDVector_004832E0 props;
 		NameMap_004832E0::iterator found = gPropFamilyNames_004832E0.find(id);
@@ -159,7 +142,7 @@ bool cSC4WinLotConfigurationEditor_004832E0::ChooseProps(IDVector_004832E0 &chos
 			grid->ActLikeAListbox(2, 0x20, 0);
 			grid->vfn_0xb8();
 			IDVector_004832E0 ids;
-			cISC4PropManager_004832E0 *manager = DAT_00b43d10_004832E0;
+			cISC4PropManager *manager = DAT_00b43d10_004832E0;
 			if (showFamilies)
 			{
 				manager->GetAllPropFamilyTypes(ids);

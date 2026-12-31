@@ -2,23 +2,7 @@
 // Row converter of a bitmap loader (siblings 0097768C, 0097758B and 009776FD): 24-bit rows, stored bottom up, to 16-bit
 // pixels with four bits per channel; the low four bits of each channel are carried over to the neighbouring pixels.
 #include "gzcom.h"
-
-// (only the slots below are known)
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_0097822A();
-	virtual void vfn_0x10_0097822A();	virtual void vfn_0x14_0097822A();	virtual void vfn_0x18_0097822A();	virtual void vfn_0x1c_0097822A();
-	virtual void vfn_0x20_0097822A();	virtual void vfn_0x24_0097822A();	virtual void vfn_0x28_0097822A();	virtual void vfn_0x2c_0097822A();
-	virtual void vfn_0x30_0097822A();	virtual void vfn_0x34_0097822A();	virtual void vfn_0x38_0097822A();	virtual void vfn_0x3c_0097822A();
-	virtual void vfn_0x40_0097822A();	virtual void vfn_0x44_0097822A();	virtual void vfn_0x48_0097822A();	virtual void vfn_0x4c_0097822A();
-	virtual void vfn_0x50_0097822A();	virtual void vfn_0x54_0097822A();	virtual void vfn_0x58_0097822A();	virtual void vfn_0x5c_0097822A();
-	virtual void vfn_0x60_0097822A();	virtual void vfn_0x64_0097822A();	virtual void vfn_0x68_0097822A();	virtual void vfn_0x6c_0097822A();
-	virtual void vfn_0x70_0097822A();	virtual void vfn_0x74_0097822A();	virtual void vfn_0x78_0097822A();	virtual void vfn_0x7c_0097822A();
-	virtual void vfn_0x80_0097822A();	virtual void vfn_0x84_0097822A();
-	virtual uint8_t *GetColorSurfaceBits();   // +0x88
-	virtual int32_t GetColorSurfaceStride();   // +0x8c
-};
+#include "cIGZBuffer.h"
 
 struct cBitmapInfoHeader_0097822A
 {

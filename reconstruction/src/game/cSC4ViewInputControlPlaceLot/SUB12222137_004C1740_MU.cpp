@@ -2,10 +2,13 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
+#include "cISCPropertyHolder.h"
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
 
-typedef unsigned char uint8_t;
 #include "cRZAutoRefCount.h"
 
 template <class T> struct SC4Rect_004C1740
@@ -222,7 +225,7 @@ public:
 	virtual const tCellRect_004C1740 *GetAllowedCells();   // +0x14
 };
 
-class cISC4Tutorial_004C1740
+class cISC4TutorialSystem
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
@@ -230,39 +233,6 @@ public:
 	virtual bool IsRunning();   // +0x20
 	virtual void vfn_0x24_004C1740();
 	virtual cISC4TutorialArea_004C1740 *GetArea();   // +0x28
-};
-
-class cISC4City_004C1740
-{
-public:
-	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
-	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
-	virtual void vfn_0x20_004C1740(); virtual void vfn_0x24_004C1740(); virtual void vfn_0x28_004C1740(); virtual void vfn_0x2C_004C1740();
-	virtual void vfn_0x30_004C1740(); virtual void vfn_0x34_004C1740(); virtual void vfn_0x38_004C1740(); virtual void vfn_0x3C_004C1740();
-	virtual void vfn_0x40_004C1740(); virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740(); virtual void vfn_0x4C_004C1740();
-	virtual void vfn_0x50_004C1740(); virtual void vfn_0x54_004C1740(); virtual void vfn_0x58_004C1740(); virtual void vfn_0x5C_004C1740();
-	virtual void vfn_0x60_004C1740(); virtual void vfn_0x64_004C1740(); virtual void vfn_0x68_004C1740(); virtual void vfn_0x6C_004C1740();
-	virtual void vfn_0x70_004C1740(); virtual void vfn_0x74_004C1740(); virtual void vfn_0x78_004C1740(); virtual void vfn_0x7C_004C1740();
-	virtual void vfn_0x80_004C1740(); virtual void vfn_0x84_004C1740(); virtual void vfn_0x88_004C1740(); virtual void vfn_0x8C_004C1740();
-	virtual void vfn_0x90_004C1740(); virtual void vfn_0x94_004C1740(); virtual void vfn_0x98_004C1740(); virtual void vfn_0x9C_004C1740();
-	virtual void vfn_0xA0_004C1740(); virtual void vfn_0xA4_004C1740(); virtual void vfn_0xA8_004C1740(); virtual void vfn_0xAC_004C1740();
-	virtual void vfn_0xB0_004C1740(); virtual void vfn_0xB4_004C1740(); virtual void vfn_0xB8_004C1740(); virtual void vfn_0xBC_004C1740();
-	virtual void vfn_0xC0_004C1740(); virtual void vfn_0xC4_004C1740(); virtual void vfn_0xC8_004C1740(); virtual void vfn_0xCC_004C1740();
-	virtual void vfn_0xD0_004C1740(); virtual void vfn_0xD4_004C1740(); virtual void vfn_0xD8_004C1740(); virtual void vfn_0xDC_004C1740();
-	virtual void vfn_0xE0_004C1740(); virtual void vfn_0xE4_004C1740(); virtual void vfn_0xE8_004C1740(); virtual void vfn_0xEC_004C1740();
-	virtual void vfn_0xF0_004C1740(); virtual void vfn_0xF4_004C1740(); virtual void vfn_0xF8_004C1740(); virtual void vfn_0xFC_004C1740();
-	virtual void vfn_0x100_004C1740(); virtual void vfn_0x104_004C1740(); virtual void vfn_0x108_004C1740(); virtual void vfn_0x10C_004C1740();
-	virtual void vfn_0x110_004C1740(); virtual void vfn_0x114_004C1740(); virtual void vfn_0x118_004C1740(); virtual void vfn_0x11C_004C1740();
-	virtual void vfn_0x120_004C1740(); virtual void vfn_0x124_004C1740(); virtual void vfn_0x128_004C1740(); virtual void vfn_0x12C_004C1740();
-	virtual void vfn_0x130_004C1740(); virtual void vfn_0x134_004C1740(); virtual void vfn_0x138_004C1740(); virtual void vfn_0x13C_004C1740();
-	virtual void vfn_0x140_004C1740(); virtual void vfn_0x144_004C1740();
-	virtual cISC4Tutorial_004C1740 *GetTutorialSystem();   // +0x148
-	virtual void vfn_0x14C_004C1740(); virtual void vfn_0x150_004C1740(); virtual void vfn_0x154_004C1740(); virtual void vfn_0x158_004C1740();
-	virtual void vfn_0x15C_004C1740(); virtual void vfn_0x160_004C1740(); virtual void vfn_0x164_004C1740(); virtual void vfn_0x168_004C1740();
-	virtual void vfn_0x16C_004C1740(); virtual void vfn_0x170_004C1740(); virtual void vfn_0x174_004C1740(); virtual void vfn_0x178_004C1740();
-	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17C
-	virtual void vfn_0x180_004C1740();
-	virtual bool CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
 };
 
 class cISTETerrain_004C1740
@@ -299,16 +269,6 @@ public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
 	virtual cISC4NetworkOccupant_004C1740 *GetOccupant(int cellX, int cellZ, int networks, int flag);   // +0x20
-};
-
-class cISC4BudgetSimulator_004C1740
-{
-public:
-	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
-	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740();
-	virtual int64_t GetTotalFunds();   // +0x18
-	virtual bool DepositFunds(int64_t amount);   // +0x1C
-	virtual bool WithdrawFunds(int64_t amount);   // +0x20
 };
 
 class cISC4OccupantManager_004C1740
@@ -402,14 +362,6 @@ public:
 	virtual bool SetParameter(uint32_t id, int value);   // +0x28
 };
 
-class cISC4EffectsManager_004C1740
-{
-public:
-	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
-	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740();
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1C
-};
-
 class cSC4LotToolOptions_004C1740
 {
 public:
@@ -428,21 +380,21 @@ public:
 	virtual cSC4LotToolOptions_004C1740 *GetOptions();   // +0x0C
 };
 
-extern cISC4City_004C1740 *gpCity_004C1740;                              // 0x00B43CEC
+extern cISC4City *gpCity_004C1740;                              // 0x00B43CEC
 extern cISC4OccupantManager_004C1740 *gpOccupantManager_004C1740;        // 0x00B43D00
 extern cISC4LotManager_004C1740 *gpLotManager_004C1740;                  // 0x00B43D08
 extern cISC4EffectOccupantManager_004C1740 *gpEffectOccupants_004C1740;  // 0x00B43D0C
 extern cISC4ZoneManager_004C1740 *gpZoneManager_004C1740;                // 0x00B43D14
-extern cISC4EffectsManager_004C1740 *gpEffectsManager_004C1740;          // 0x00B43D1C
+extern cISC4EffectsManager *gpEffectsManager_004C1740;          // 0x00B43D1C
 extern cISTETerrain_004C1740 *gpTerrain_004C1740;                        // 0x00B43CF4
 extern cISC4NetworkManager_004C1740 *gpNetworkManager_004C1740;          // 0x00B43D54
 extern const uint32_t kNetworkLotIDs_004C1740[];                // 0x00A90650
-extern cISC4BudgetSimulator_004C1740 *gpBudgetSimulator_004C1740;        // 0x00B43D64
+extern cISC4BudgetSimulator *gpBudgetSimulator_004C1740;        // 0x00B43D64
 extern cISC4Simulators68_004C1740 *gpSimulators68_004C1740;              // 0x00B43D68
 
 // (the original reads the global and the vtable only after the arguments are pushed, so the object is an expression of
 // its own; naming the global directly loads both first)
-inline cISC4City_004C1740 *City_004C1740() { return gpCity_004C1740; }
+inline cISC4City *City_004C1740() { return gpCity_004C1740; }
 
 class cSC4ViewInputControlPlaceLot_004C1740
 {
@@ -669,7 +621,7 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 		bool covered;
 		if (mIsNetworkLot)
 		{
-			cISC4City_004C1740 *city = gpCity_004C1740;
+			cISC4City *city = gpCity_004C1740;
 			uint32_t lotID;
 			int kind;
 			covered = FindNetworkLot(lotID, kind, center_004C1740, cells);
@@ -693,7 +645,7 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 		bool allowed = true;
 		if (gpCity_004C1740)
 		{
-			cISC4Tutorial_004C1740 *tutorial = gpCity_004C1740->GetTutorialSystem();
+			cISC4TutorialSystem *tutorial = gpCity_004C1740->GetTutorialSystem();
 			if (tutorial && tutorial->IsRunning())
 			{
 				if (cISC4TutorialArea_004C1740 *area = tutorial->GetArea())
@@ -702,7 +654,7 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 		}
 		if (covered && allowed)
 		{
-			cISC4BudgetSimulator_004C1740 *budget = gpBudgetSimulator_004C1740;
+			cISC4BudgetSimulator *budget = gpBudgetSimulator_004C1740;
 			cRZAutoRefCount<cISC4LotOccupant_004C1740> lot;
 			bool isFree = cost == 0;
 			if (isFree || budget->GetTotalFunds() >= cost)
@@ -778,7 +730,7 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 					cRZAutoRefCount<cISC4VisualEffect_004C1740> placementEffect;
 					cRZAutoRefCount<cISC4VisualEffect_004C1740> buildingEffect;
 					int size = std::max(cells.right - cells.left, cells.bottom - cells.top) + 1;
-					cISC4EffectsManager_004C1740 *effects = gpEffectsManager_004C1740;
+					cISC4EffectsManager *effects = gpEffectsManager_004C1740;
 					const char *effectName;
 					if (size <= 1)
 						effectName = "placement_effects_1x1";
@@ -788,14 +740,14 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 						effectName = "placement_effects_3x3";
 					else
 						effectName = "placement_effects_4x4";
-					if (effects->CreateVisualEffect(effectName, placementEffect.AsPPVoid()))
+					if (effects->CreateVisualEffect(effectName, reinterpret_cast<cISC4VisualEffect **>(placementEffect.AsPPVoid())))
 					{
 						cS3DTransform_004C1740 transform;
 						transform.SetPosition(center_004C1740);
 						placementEffect->SetSourceTransform(transform);
 						placementEffect->Start(0);
 					}
-					if (effects->CreateVisualEffect(mBuildingEffect.ToChar(), buildingEffect.AsPPVoid()))
+					if (effects->CreateVisualEffect(mBuildingEffect.ToChar(), reinterpret_cast<cISC4VisualEffect **>(buildingEffect.AsPPVoid())))
 					{
 						cS3DTransform_004C1740 transform;
 						mEffectShown = true;

@@ -1,4 +1,4 @@
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 void* __cdecl RZSTLAlloc_005AA3A0(unsigned n);
 void __cdecl RZSTLFree_005AA3A0(void* p);
@@ -21,10 +21,9 @@ struct E15Vec_005AA3A0
     }
     void clear() { erase(begin(), end()); }
 };
-struct Pos_005AA3A0 { float x, y, z; };
-struct PosVec_005AA3A0 // vector<Pos_005AA3A0>(n), constructor at 0x490b80
+struct PosVec_005AA3A0 // vector<cS3DVector3>(n), constructor at 0x490b80
 {
-    Pos_005AA3A0 *s, *f, *e;
+    cS3DVector3 *s, *f, *e;
     PosVec_005AA3A0(unsigned n);
     ~PosVec_005AA3A0() { if (s) RZSTLFree_005AA3A0(s); }
 };

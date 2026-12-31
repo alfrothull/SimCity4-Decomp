@@ -1,6 +1,7 @@
 #include <hash_set>
 #include <set>
 #include <vector>
+#include "cIGZPersistResourceManager.h"
 
 struct cGZPersistResourceKey { unsigned long type, group, instance; };
 
@@ -15,12 +16,7 @@ struct cISC4LotConfiguration_0048AD40
     virtual cISCPropertyHolder_0048AD40 *AsPropertyHolder();     // +0x1c
 };
 
-struct cIGZPersistResourceManager_0048AD40
-{
-    virtual void vfn_0x00_0048AD40(); virtual void vfn_0x04_0048AD40(); virtual void vfn_0x08_0048AD40();
-    virtual bool GetResource(const cGZPersistResourceKey &key, unsigned long iid, void *out, int a, int b);  // +0x0c
-};
-extern cIGZPersistResourceManager_0048AD40 *DAT_00b43ca8_0048AD40;
+extern cIGZPersistResourceManager *DAT_00b43ca8_0048AD40;
 
 struct cBuildingSize_0048AD40 { char pad_0x00[8]; unsigned short size; };
 
@@ -97,7 +93,7 @@ void cLotSizer_0048AD40::Fill(cLotInfo_0048AD40 *info)
                 lots.insert(ids.begin(), ids.end());
                 bool flag = false;
                 cISC4LotConfiguration_0048AD40 *cfg = 0;
-                if (DAT_00b43ca8_0048AD40->GetResource(key, 0xa52160f5, &cfg, 0, 0))
+                if (DAT_00b43ca8_0048AD40->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&cfg), 0, 0))
                 {
                     cfg->AsPropertyHolder();
                     GetPropertyBool_0048AD40(cfg->AsPropertyHolder(), 0x2781283f, &flag);

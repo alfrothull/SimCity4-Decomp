@@ -1,13 +1,8 @@
 //@@block 00547630
 #include <string>
-typedef unsigned int uint32_t;
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZRandom.h"
+#include "cISC4App.h"
 class cIGZString : public cIGZUnknown
 {
 public:
@@ -55,17 +50,7 @@ protected:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
-class cRZRandomMT_00547630
-{
-public:
-	uint32_t RandInt(uint32_t range);   // 0x913A06
-};
-extern cRZRandomMT_00547630 DAT_00b21d78_00547630;
+extern cRZRandomSuper DAT_00b21d78_00547630;
 extern float DAT_00b21cd0_00547630[];            // strike level thresholds
 extern uint32_t DAT_00a9ae28_00547630[];         // model instance per strike level
 extern uint32_t DAT_00a9ae38_00547630[];         // model instance per type and variation
@@ -76,19 +61,13 @@ public:
 	V16 V16 V4 V4 V4
 	virtual cModelRecord_00547630 *Find(cGZPersistResourceKey *key);     // +0xb0
 };
-class cEffectManager_00547630
+class cISCLua
 {
 public:
 	V4 V1
 	virtual void StartEffect(void *owner, const cIGZString &name, int arg3);   // +0x14
 };
-class cISC4App_00547630
-{
-public:
-	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cEffectManager_00547630 *GetLuaInterpreter();             // +0xbc
-};
-extern cISC4App_00547630 *DAT_00b43cec_00547630;
+extern cISC4App *DAT_00b43cec_00547630;
 class cSituationSource_00547630
 {
 public:
@@ -154,8 +133,8 @@ bool cSC4RiotPolice_00547630::Init()
 			break;
 		case 1:
 		{
-			mVariation = (unsigned char)DAT_00b21d78_00547630.RandInt(6);
-			uint32_t model = DAT_00b21d78_00547630.RandInt(3);
+			mVariation = (unsigned char)DAT_00b21d78_00547630.RandomUint32Uniform(6);
+			uint32_t model = DAT_00b21d78_00547630.RandomUint32Uniform(3);
 			key.type = 0x5ad0e817;
 			key.group = 0xbadb57f1;
 			key.instance = DAT_00a9ae38_00547630[(unsigned char)(mVariation * 3 + model)];
@@ -163,7 +142,7 @@ bool cSC4RiotPolice_00547630::Init()
 			break;
 		}
 		}
-		cEffectManager_00547630 *effects = DAT_00b43cec_00547630->GetLuaInterpreter();
+		cISCLua *effects = DAT_00b43cec_00547630->GetLuaInterpreter();
 		if (effects)
 		{
 			cRZString name("riot_police_repulsor");

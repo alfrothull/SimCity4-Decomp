@@ -1,12 +1,12 @@
 //@@block 004E8720
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V3_4E8 { float x, y, z; };
-struct Occ4E8 { V4 V1 V1 virtual void *Props(); V1 virtual void Pos(V3_4E8 *); };
+struct Occ4E8 { V4 V1 V1 virtual void *Props(); V1 virtual void Pos(cS3DVector3 *); };
 struct Msg4E8 { V4 V4 V1 V1 V1 virtual void Send(unsigned, int, int, int, int); };
 extern float DAT_00b21974;
 char __cdecl FUN_005fd480(void *, unsigned, int *);
@@ -33,7 +33,7 @@ void C4E8::F(Occ4E8 *o, char flag)
         m->Send(0x6a451908, v + (int)o, 0, 0, 0);
         return;
     }
-    V3_4E8 pos;
+    cS3DVector3 pos;
     pos.x = DAT_00b21974;
     pos.y = DAT_00b21974;
     pos.z = DAT_00b21974;

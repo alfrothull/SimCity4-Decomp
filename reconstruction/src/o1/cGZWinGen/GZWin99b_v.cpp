@@ -1,21 +1,12 @@
 // flags: o1
 // BaseInit of a cGZWin-derived window class (names inferred; offsets only).
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-template <class T, unsigned iid, unsigned srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-protected:
-	T *srv;
-};
 class cISvcB : public Fill<0x1c / 4> { public: virtual void *m1c(unsigned id) = 0; };
 class cISvcA : public Fill<0x14 / 4> { public: virtual void m14(void *who, unsigned id) = 0; };
 class cIMsgSink : public Fill<0xc / 4>

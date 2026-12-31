@@ -1,8 +1,6 @@
 // span loop: 16-bit 565 destination blended (alpha = result >> 27) with 32-bit texture * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_008440E0_008440E0 { int bits; int stride; unsigned w, h; int f4, f5; };
-struct Fl_008440E0_008440E0 { unsigned u0, v0; int du, dv, e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 
 __forceinline unsigned Pack565_008440E0_008440E0(unsigned c)
 {
@@ -15,8 +13,8 @@ __forceinline unsigned Blend565_008440E0_008440E0(unsigned d, unsigned s, unsign
 }
 
 #pragma code_seg(".text$008440E0")
-extern "C" void __cdecl FUN_008440E0_008440E0(unsigned *spans, int count, SpanSurface_008440E0_008440E0 dst, SpanSurface_008440E0_008440E0 src,
-                                     Fl_008440E0_008440E0 fl)
+extern "C" void __cdecl FUN_008440E0_008440E0(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
+                                     cSpanImageInfo fl)
 {
     do {
         unsigned a = spans[0];
@@ -24,16 +22,16 @@ extern "C" void __cdecl FUN_008440E0_008440E0(unsigned *spans, int count, SpanSu
         spans += 2;
         unsigned x = a & 0xffff, y = a >> 16;
         unsigned short *d = (unsigned short *)(dst.bits + dst.stride * y) + x;
-        unsigned u = (x + fl.u0) % src.w;
-        unsigned vv = (y + fl.v0) % src.h;
+        unsigned u = (x + fl.u) % src.width;
+        unsigned vv = (y + fl.v) % src.height;
         unsigned *row = (unsigned *)(vv * src.stride + src.bits);
         unsigned *s = row + u;
         for (int n = b - a; n != 0; --n) {
-            unsigned c = MulColor(*s, fl.col);
+            unsigned c = MulColor(*s, fl.color);
             unsigned pk = Pack565_008440E0_008440E0(c);
             *d = (unsigned short)Blend565_008440E0_008440E0(*d, pk, c >> 27);
             ++d; ++s;
-            if (++u >= src.w) { u = 0; s = row; }
+            if (++u >= src.width) { u = 0; s = row; }
         }
     } while (--count);
     SC4_EMMS();

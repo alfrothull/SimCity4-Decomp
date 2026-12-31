@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
 
 class cRZPathParts_00878041
 {
@@ -15,11 +16,6 @@ public:
 	cRZString drive, directory, name, extension, full;
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 class cISndLoader_00878041 : public cIGZUnknown

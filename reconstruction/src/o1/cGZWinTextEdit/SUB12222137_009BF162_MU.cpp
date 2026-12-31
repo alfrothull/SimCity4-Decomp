@@ -25,6 +25,7 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -33,18 +34,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -363,11 +352,6 @@ public:
 	void Reset();   // 0x0088FF0A
 private:
 	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer_009BF162
-{
-public:
-	void Start();   // 0x0089058F
 };
 struct cTEBtnSvc_009BF162 : Fill<17> { virtual cIGZPieScroll_009BF162 *Create(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0; };
 struct cTERemFlag_009BF162 : Fill<78> { virtual void RemoveEditFlag_009BF162(uint32_t f) = 0; };

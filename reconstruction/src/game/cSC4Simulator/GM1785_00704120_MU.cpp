@@ -1,10 +1,10 @@
 #include <vector>
 #include <map>
+#include "cRZTimer.h"
 //@@block 00704120
 void *__cdecl RZAlloc_70_00704120(unsigned int);
 template <class T> struct W_prmw_00704120 { T v; W_prmw_00704120() {} W_prmw_00704120(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00704120 &operator=(T x) { v = x; return *this; } };
 template <class T> struct Z_prmz_00704120 { T v; Z_prmz_00704120() : v(0) {} Z_prmz_00704120(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } Z_prmz_00704120 &operator=(T x) { v = x; return *this; } };
-struct Timer_70_00704120 { int d[6]; Timer_70_00704120(int); };
 struct Calib_70_00704120 { float rate; int d[9]; Calib_70_00704120(); };
 struct Date_70_00704120 { int d[4]; Date_70_00704120(unsigned int, unsigned int, unsigned int); };
 struct TNode_70_00704120 { Z_prmz_00704120<char> color; char pad_0xad[3]; Z_prmz_00704120<TNode_70_00704120 *> parent; TNode_70_00704120 *left; TNode_70_00704120 *right; int kv[8]; };
@@ -51,8 +51,8 @@ struct Sim_70_00704120 : IA_70_00704120, IB_70_00704120, Svc_70_00704120, IC_70_
     char m2c_00704120, m2d_00704120, m2e_00704120;
     int m30_00704120, m34_00704120, m38_00704120, m3c_00704120, m40_00704120;
     char m44_00704120;
-    Timer_70_00704120 t48_00704120;
-    Timer_70_00704120 t60_00704120;
+    cRZTimer t48_00704120;
+    cRZTimer t60_00704120;
     int m78_00704120, m7c_00704120, m80_00704120, m84_00704120;
     Calib_70_00704120 cal;
     int mb0[11];
@@ -61,7 +61,7 @@ struct Sim_70_00704120 : IA_70_00704120, IB_70_00704120, Svc_70_00704120, IC_70_
     int mf8_00704120, mfc, m100, m104;
     std::vector<unsigned> vec;
     std::map<int, V28_70_00704120> maps[11];
-    Timer_70_00704120 t198_00704120;
+    cRZTimer t198_00704120;
     float m1b0[11];
     virtual void a0_00704120();
     virtual void b0_00704120();

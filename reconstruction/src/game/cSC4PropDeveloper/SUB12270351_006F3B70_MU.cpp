@@ -3,39 +3,22 @@
 #include <list>
 #include <vector>
 #include "cIGZVariant.h"
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+#include "cISCPropertyHolder.h"
+
 extern float DAT_00b4a5b8_006F3B70;
-struct cS3DVector3_006F3B70
-{
-	float x, y, z;
-	cS3DVector3_006F3B70() {}
-	cS3DVector3_006F3B70(float a, float b, float c) : x(a), y(b), z(c) {}
-};
-struct cISCProperty_006F3B70
+struct cISCProperty
 {
 	virtual void vfn_0x00_006F3B70(); virtual void vfn_0x04_006F3B70(); virtual void vfn_0x08_006F3B70(); virtual void vfn_0x0c_006F3B70(); virtual void vfn_0x10_006F3B70();
 	virtual cIGZVariant *GetPropertyValue();   // +0x14
-};
-struct cISCPropertyHolder_006F3B70
-{
-	virtual void vfn_0x00_006F3B70(); virtual void vfn_0x04_006F3B70(); virtual void vfn_0x08_006F3B70();
-	virtual bool HasProperty(unsigned id);   // +0x0c
-	virtual void vfn_0x10_006F3B70(); virtual void vfn_0x14_006F3B70(); virtual void vfn_0x18_006F3B70(); virtual void vfn_0x1c_006F3B70(); virtual void vfn_0x20_006F3B70();
-	virtual cISCProperty_006F3B70 *GetProperty(unsigned id);   // +0x24
-};
-struct cISC4Occupant_006F3B70
-{
-	virtual bool QueryInterface(unsigned iid, void **object);   // +0x00
-	virtual void vfn_0x04_006F3B70(); virtual void vfn_0x08_006F3B70(); virtual void vfn_0x0c_006F3B70(); virtual void vfn_0x10_006F3B70(); virtual void vfn_0x14_006F3B70();
-	virtual cISCPropertyHolder_006F3B70 *AsPropertyHolder();   // +0x18
-	virtual void vfn_0x1c_006F3B70();
-	virtual void GetPosition(cS3DVector3_006F3B70 *position);   // +0x20
 };
 struct cISC4PropOccupant_006F3B70
 {
 	virtual void vfn_0x00_006F3B70();
 	virtual void AddRef();   // +0x04
 	virtual void Release();   // +0x08
-	virtual cISC4Occupant_006F3B70 *AsOccupant();   // +0x0c
+	virtual cISC4Occupant *AsOccupant();   // +0x0c
 	virtual void vfn_0x10_006F3B70(); virtual void vfn_0x14_006F3B70(); virtual void vfn_0x18_006F3B70();
 	virtual unsigned GetPropType();   // +0x1c
 	virtual void vfn_0x20_006F3B70(); virtual void vfn_0x24_006F3B70(); virtual void vfn_0x28_006F3B70();
@@ -74,9 +57,9 @@ struct cISC4ZoneGrid_006F3B70
 	virtual void vfn_0x90_006F3B70();
 	virtual bool IsCellSet(int x, int z);   // +0x94
 };
-bool GetPropertyValue(cISCPropertyHolder_006F3B70 *holder, unsigned id, unsigned char &value);   // 0x005FD3C0
-bool GetPropertyValue(cISCPropertyHolder_006F3B70 *holder, unsigned id, unsigned long &value);        // 0x005FD480
-bool GetPropertyFlag_006F3B70(cISCPropertyHolder_006F3B70 *holder, unsigned id, bool &value);             // 0x005FD390
+bool GetPropertyValue(cISCPropertyHolder *holder, unsigned id, unsigned char &value);   // 0x005FD3C0
+bool GetPropertyValue(cISCPropertyHolder *holder, unsigned id, unsigned long &value);        // 0x005FD480
+bool GetPropertyFlag_006F3B70(cISCPropertyHolder *holder, unsigned id, bool &value);             // 0x005FD390
 extern cIGZWin *gApplication_006F3B70;           // 0x00B43DC8
 typedef std::list<cISC4PropOccupant_006F3B70 *> PropList_006F3B70;
 typedef std::hash_map<unsigned long, PropList_006F3B70> PropMap_006F3B70;
@@ -95,12 +78,12 @@ struct cSC4PropDeveloper_006F3B70
 	PropList_006F3B70 gridProps;                          // +0xa64
 	bool field_0xa68;
 	PropList_006F3B70 otherProps;                         // +0xa6c
-	void HandleInsertOccupant(cISC4Occupant_006F3B70 *occupant);
+	void HandleInsertOccupant(cISC4Occupant *occupant);
 };
 #pragma code_seg(".text$006F3B70")
-void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant_006F3B70 *occupant)
+void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant *occupant)
 {
-	cISCPropertyHolder_006F3B70 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	if (properties->HasProperty(0x29244db))
 		return;
 	unsigned char switched;
@@ -115,7 +98,7 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant_006F3B70 *oc
 			{
 				if (state == 1)
 				{
-					cS3DVector3_006F3B70 position;
+					cS3DVector3 position;
 					occupant->GetPosition(&position);
 					if (grid->IsCellSet((int)(position.x * 0.0625f), (int)(position.z * 0.0625f)))
 						switchedProp->SetState(1);
@@ -159,7 +142,7 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant_006F3B70 *oc
 		}
 		else
 			prop->SetPropTimerState(4, true);
-		cISCProperty_006F3B70 *property = properties->GetProperty(0x4a149631);
+		cISCProperty *property = properties->GetProperty(0x4a149631);
 		if (property)
 		{
 			cIGZVariant *value = property->GetPropertyValue();
@@ -202,7 +185,7 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant_006F3B70 *oc
 		GetPropertyFlag_006F3B70(properties, 0x6a959e71, usesGrid);
 		if (usesGrid)
 		{
-			cS3DVector3_006F3B70 position(DAT_00b4a5b8_006F3B70, DAT_00b4a5b8_006F3B70, DAT_00b4a5b8_006F3B70);
+			cS3DVector3 position(DAT_00b4a5b8_006F3B70, DAT_00b4a5b8_006F3B70, DAT_00b4a5b8_006F3B70);
 			prop->AsOccupant()->GetPosition(&position);
 			bool met = grid && grid->IsCellSet((int)(position.x * 0.0625f), (int)(position.z * 0.0625f));
 			prop->SetPropTimerState(8, met);

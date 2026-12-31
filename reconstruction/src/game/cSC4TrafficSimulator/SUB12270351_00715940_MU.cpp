@@ -3,26 +3,13 @@
 #include <vector>
 #include <stddef.h>
 #include <new>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940(); virtual void vfn_0x08_00715940(); virtual void vfn_0x0c_00715940();
-	virtual void vfn_0x10_00715940();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);   // +0x14
-};
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
 cIGZFramework *RZGetFramework();
-class cIGZAllocatorService_00715940
-{
-public:
-	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940(); virtual void vfn_0x08_00715940();
-	virtual void *Allocate(uint32_t size);        // +0x0c
-	virtual void Deallocate(void *p);                // +0x10
-};
-struct AllocHold_00715940 { cIGZAllocatorService_00715940 *p; ~AllocHold_00715940(); };   // 0x411870
-extern cIGZAllocatorService_00715940 *gOccupantListAllocService_00715940;        // 0xB207E4
+struct AllocHold_00715940 { cIGZAllocatorService *p; ~AllocHold_00715940(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_00715940;        // 0xB207E4
 template <class T> class OccupantListAlloc_00715940
 {
 public:
@@ -35,7 +22,7 @@ public:
 	template <class U> OccupantListAlloc_00715940(const OccupantListAlloc_00715940<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00715940 *Service_00715940()
+	static cIGZAllocatorService *Service_00715940()
 	{
 		if (gOccupantListAllocService_00715940 == 0)
 		{
@@ -96,27 +83,8 @@ public:
 	virtual void vfn_0xb8_00715940(); virtual void vfn_0xbc_00715940(); virtual void vfn_0xc0_00715940();
 	virtual cPathInfo_00715940 *GetPathInfo();          // +0xc4
 };
-class cISC4Occupant_00715940
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();                // +0x08
-};
-typedef std::list<cISC4Occupant_00715940 *, OccupantListAlloc_00715940<cISC4Occupant_00715940 *> > OccupantList_00715940;
-class cISC4OccupantManager_00715940
-{
-public:
-	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940(); virtual void vfn_0x08_00715940(); virtual void vfn_0x0c_00715940(); virtual void vfn_0x10_00715940(); virtual void vfn_0x14_00715940();
-	virtual void vfn_0x18_00715940(); virtual void vfn_0x1c_00715940(); virtual void vfn_0x20_00715940(); virtual void vfn_0x24_00715940(); virtual void vfn_0x28_00715940(); virtual void vfn_0x2c_00715940();
-	virtual void vfn_0x30_00715940(); virtual void vfn_0x34_00715940(); virtual void vfn_0x38_00715940(); virtual void vfn_0x3c_00715940(); virtual void vfn_0x40_00715940(); virtual void vfn_0x44_00715940();
-	virtual void vfn_0x48_00715940(); virtual void vfn_0x4c_00715940(); virtual void vfn_0x50_00715940(); virtual void vfn_0x54_00715940(); virtual void vfn_0x58_00715940(); virtual void vfn_0x5c_00715940();
-	virtual void vfn_0x60_00715940(); virtual void vfn_0x64_00715940(); virtual void vfn_0x68_00715940(); virtual void vfn_0x6c_00715940(); virtual void vfn_0x70_00715940(); virtual void vfn_0x74_00715940();
-	virtual void vfn_0x78_00715940(); virtual void vfn_0x7c_00715940(); virtual void vfn_0x80_00715940(); virtual void vfn_0x84_00715940(); virtual void vfn_0x88_00715940(); virtual void vfn_0x8c_00715940();
-	virtual void vfn_0x90_00715940(); virtual void vfn_0x94_00715940(); virtual void vfn_0x98_00715940(); virtual void vfn_0x9c_00715940(); virtual void vfn_0xa0_00715940();
-	virtual void GetOccupants(OccupantList_00715940 *out, const int *from, const int *to, uint32_t type, int flags);   // +0xa4
-};
-extern cISC4OccupantManager_00715940 *gOccupantManager_00715940;  // 0xB43D0C
+typedef std::list<cISC4Occupant *, OccupantListAlloc_00715940<cISC4Occupant *> > OccupantList_00715940;
+extern cISC4OccupantManager *gOccupantManager_00715940;  // 0xB43D0C
 extern int gEdgeStepX_00715940[];                        // 0xAB325C
 extern int gEdgeStepZ_00715940[];                        // 0xAB326C
 
@@ -160,12 +128,12 @@ void cSC4TrafficSimulator_00715940::MarkStationLanes(int x, int z, cPathSource_0
 		cell[0] = gEdgeStepX_00715940[edge] + x;
 		cell[1] = gEdgeStepZ_00715940[edge] + z;
 		OccupantList_00715940 occupants;
-		gOccupantManager_00715940->GetOccupants(&occupants, cell, cell, 0xc772bf98, -1);
+		gOccupantManager_00715940->GetOccupantsByStandardCityCells(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), reinterpret_cast<const SC4Point<int32_t> *>(cell), reinterpret_cast<SC4Point<int32_t> *>(cell), 0xc772bf98, -1);
 		OccupantList_00715940::iterator it = occupants.begin();
 		OccupantList_00715940::iterator end = occupants.end();
 		for (; it != end; ++it)
 		{
-			cISC4Occupant_00715940 *occupant = *it;
+			cISC4Occupant *occupant = *it;
 			cISC4LotOccupant_00715940 *lot;
 			if (occupant->QueryInterface(0xa821ef94, (void **)&lot))
 			{

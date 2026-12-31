@@ -1,14 +1,15 @@
 //@@block 005B2730
+#include "cRZRandom.h"
+
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, sin, cos, atan2)
-struct cRZRandom_005B2730 { double RandomDoubleRangeUniform(double lo, double hi); };
-extern cRZRandom_005B2730 g_rand_b22df8_005B2730;
+extern cRZRandom g_rand_b22df8_005B2730;
 extern const float DAT_00aa0d04_005B2730;
 struct P1V2_005B2730 { float x, y; P1V2_005B2730() {} };
-P1V2_005B2730 __cdecl RandomDirection2_005B2730(cRZRandom_005B2730& r);
+P1V2_005B2730 __cdecl RandomDirection2_005B2730(cRZRandom& r);
 struct P1V3_005B2730 { float x, y, z;
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; } };

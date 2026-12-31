@@ -6,6 +6,12 @@
 #include "cRZAutoRefCount.h"
 #include <vector>
 #include "cRZRect.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZFont.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIGZWin.h"
+#include "cIGZWinText.h"
+#include "cISCResExemplar.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -26,38 +32,6 @@ public:
 	uint32_t type, group, instance;
 };
 
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	V32
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // +0x8c
-	V4 V1
-	virtual int GetW();   // +0xa4
-	virtual int GetH();   // +0xa8
-	V8 V2 V1
-	virtual void SetArea(const cRZRect *area);   // +0xd8
-	V8 V4
-	virtual bool GetFlag(bool b);   // +0x10c
-	virtual void SetFlag(bool show, bool invalidate);   // +0x110
-	V16 V4 V2 V1
-	virtual void InvalidateSelfAndParents();   // +0x170
-};
-
-class cIGZWinText_007A04F0_007A04F0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	V1
-	virtual void SetCaption(const cIGZString &caption);   // +0x10
-	V16 V2 V1
-	virtual void GetGutters(char *x, char *y);   // +0x60
-};
-
 class cIColorMaker_007A04F0_007A04F0
 {
 public:
@@ -75,50 +49,22 @@ public:
 	virtual void SetColor(uint32_t color);   // +0x10
 };
 
-class cIGZFont_007A04F0_007A04F0
-{
-public:
-	V32 V8 V4 V2
-	virtual void CalculateTextArea(const char *text, uint32_t length, cRZRect *area, int a, int b);   // +0xb8
-};
-
 class cIGZFontManager_007A04F0_007A04F0
 {
 public:
 	V4 V1
-	virtual cIGZFont_007A04F0_007A04F0 *GetFont(uint32_t id);   // +0x14
+	virtual cIGZFont *GetFont(uint32_t id);   // +0x14
 };
 class cIGZService22C2EB1F;
 cIGZService22C2EB1F *RZGetService22C2EB1F_007A04F0();
 
-class cISCPropertyHolder_007A04F0_007A04F0;
+class cISCPropertyHolder;
 
-class cISCResExemplar_007A04F0_007A04F0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	V4
-	virtual cISCPropertyHolder_007A04F0_007A04F0 *AsISCPropertyHolder();   // +0x1c
-};
-
-struct cGZPersistResourceKey_007A04F0_007A04F0
-{
-	uint32_t type, group, instance;
-};
-
-class cIGZPersistResourceManager_007A04F0_007A04F0
-{
-public:
-	V2 V1
-	virtual bool GetResource(const cGZPersistResourceKey_007A04F0_007A04F0 *key, uint32_t iid, void **out, int a, int b);   // +0xc
-};
-extern cIGZPersistResourceManager_007A04F0_007A04F0 *DAT_00b43ca8_007A04F0_007A04F0;
+extern cIGZPersistResourceManager *DAT_00b43ca8_007A04F0_007A04F0;
 
 typedef std::vector<uint32_t> Uint32Vector_007A04F0_007A04F0;
-bool GetPropertyArray_007A04F0_007A04F0(cISCPropertyHolder_007A04F0_007A04F0 *holder, uint32_t id, Uint32Vector_007A04F0_007A04F0 &out);   // 0x005FF510
-bool GetPropertyUint32_007A04F0_007A04F0(cISCPropertyHolder_007A04F0_007A04F0 *holder, uint32_t id, uint32_t &out);              // 0x005FD480
+bool GetPropertyArray_007A04F0_007A04F0(cISCPropertyHolder *holder, uint32_t id, Uint32Vector_007A04F0_007A04F0 &out);   // 0x005FF510
+bool GetPropertyUint32_007A04F0_007A04F0(cISCPropertyHolder *holder, uint32_t id, uint32_t &out);              // 0x005FD480
 
 bool __cdecl nsGZWinUtils_SetWindowVisible_007A04F0(cIGZWin *win, uint32_t id, bool visible, bool invalidate);
 
@@ -159,7 +105,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 
 	if (mode == 0)
 	{
-		cRZAutoRefCount<cIGZWinText_007A04F0_007A04F0> title;
+		cRZAutoRefCount<cIGZWinText> title;
 		cIGZWin *win = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909d6a);
 		if (win->QueryInterface(0x212cdc1f, title.AsPPVoid()))
 		{
@@ -171,14 +117,14 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 	else
 	{
 		mode += 0x4a0b6800;
-		cRZAutoRefCount<cISCResExemplar_007A04F0_007A04F0> exemplar;
-		cGZPersistResourceKey_007A04F0_007A04F0 key;
+		cRZAutoRefCount<cISCResExemplar> exemplar;
+		cGZPersistResourceKey key;
 		key.type = 0x6534284a;
 		key.group = 0x690f693f;
 		key.instance = mode;
-		if (DAT_00b43ca8_007A04F0_007A04F0->GetResource(&key, 0xa52160f5, (void **)&exemplar.p, 0, 0))
+		if (DAT_00b43ca8_007A04F0_007A04F0->GetResource(key, 0xa52160f5, (void **)&exemplar.p, 0, 0))
 		{
-			cISCPropertyHolder_007A04F0_007A04F0 *props = exemplar->AsISCPropertyHolder();
+			cISCPropertyHolder *props = exemplar->AsISCPropertyHolder();
 			Uint32Vector_007A04F0_007A04F0 colors;
 			Uint32Vector_007A04F0_007A04F0 captions;
 			uint32_t titleId = 0x2a5e854f;
@@ -186,7 +132,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 			GetPropertyArray_007A04F0_007A04F0(props, 0x4a0b47f3, captions);
 			GetPropertyUint32_007A04F0_007A04F0(props, 0x4a0b47f4, titleId);
 
-			cRZAutoRefCount<cIGZWinText_007A04F0_007A04F0> title;
+			cRZAutoRefCount<cIGZWinText> title;
 			cIGZWin *win = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909d6a);
 			if (win->QueryInterface(0x212cdc1f, title.AsPPVoid()))
 			{
@@ -195,11 +141,11 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 			}
 
 			uint32_t top = 0;
-			cIGZFont_007A04F0_007A04F0 *font = ((cIGZFontManager_007A04F0_007A04F0 *)RZGetService22C2EB1F_007A04F0())->GetFont(0xe9c86b5f);
+			cIGZFont *font = ((cIGZFontManager_007A04F0_007A04F0 *)RZGetService22C2EB1F_007A04F0())->GetFont(0xe9c86b5f);
 			if (colors.size() != 0)
 			{
 				cRZAutoRefCount<cIGZWinFlatRect_007A04F0_007A04F0> swatch;
-				cRZAutoRefCount<cIGZWinText_007A04F0_007A04F0> label;
+				cRZAutoRefCount<cIGZWinText> label;
 				for (uint32_t i = 0; i < colors.size(); i++)
 				{
 					if (colors[i] != 0)
@@ -213,7 +159,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 							area.right = swatchWin->GetW() + 0x173;
 							area.bottom = swatchWin->GetH() + top + 0x3d;
 							swatchWin->SetFlag(true, true);
-							swatchWin->SetArea(&area);
+							swatchWin->SetArea(area);
 							uint32_t b = colors[i] & 0xff;
 							uint32_t g = (colors[i] >> 8) & 0xff;
 							uint32_t r = (colors[i] >> 16) & 0xff;
@@ -225,7 +171,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 							if (labelWin->QueryInterface(0x212cdc1f, label.AsPPVoid()))
 							{
 								char marginX, marginY;
-								label->GetGutters(&marginX, &marginY);
+								label->GetGutters(reinterpret_cast<signed char &>(marginX), reinterpret_cast<signed char &>(marginY));
 								cRZRect area;
 								area.left = 0x116;
 								area.top = top + 0x18;
@@ -233,12 +179,12 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 								area.bottom = labelWin->GetH() + top + 0x18;
 								cSC4LocaleString_007A04F0_007A04F0 caption(0x6a231eaa, captions[i], true);
 								labelWin->SetFlag(true, true);
-								labelWin->SetArea(&area);
+								labelWin->SetArea(area);
 								label->SetCaption(caption);
 								area.right -= marginX * 2;
 								area.bottom -= marginY * 2;
 								caption.Trim();
-								font->CalculateTextArea(caption.ToChar(), caption.size(), &area, 1, 1);
+								font->CalculateTextArea(const_cast<char *>(caption.ToChar()), caption.size(), area, 1, 1);
 								top += (uint32_t)(area.bottom - area.top + 17) / 18 * 18;
 							}
 						}

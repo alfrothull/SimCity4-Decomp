@@ -1,19 +1,16 @@
 // span loop: 16-bit 1555 destination blended (alpha = result >> 27) with wrapped (tiled) 24-bit texture (alpha forced to 0xff) * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct Surf_0083B2E0_0083B2E0 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_0083B2E0_0083B2E0 { unsigned uo, vo; int c, d, e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 
 // 8888 -> 1555 through a component struct (unpack, then pack: both mask, as the original does)
-struct ARGB1555_0083B2E0 { unsigned a, r, g, b; };
-__forceinline void Unpack1555_0083B2E0(ARGB1555_0083B2E0 &p, unsigned c)
+__forceinline void Unpack1555_0083B2E0(cPixelChannels &p, unsigned c)
 {
     p.a = (c >> 16) & 0x8000;
     p.r = (c >> 9) & 0x7c00;
     p.g = (c >> 6) & 0x3e0;
     p.b = (c >> 3) & 0x1f;
 }
-__forceinline unsigned Pack1555_0083B2E0(const ARGB1555_0083B2E0 &p)
+__forceinline unsigned Pack1555_0083B2E0(const cPixelChannels &p)
 {
     return (p.a & 0xffff8000) + (p.r & 0x7c00) + (p.g & 0x3e0) + (p.b & 0x1f) | 0xffff0000;
 }
@@ -24,7 +21,7 @@ __forceinline unsigned Blend1555_0083B2E0(unsigned d, unsigned s, unsigned a)
 }
 
 #pragma code_seg(".text$0083B2E0")
-void FUN_0083B2E0_0083B2E0(unsigned *r, int n, Surf_0083B2E0_0083B2E0 ds, Surf_0083B2E0_0083B2E0 ss, Fl_0083B2E0_0083B2E0 fl)
+void FUN_0083B2E0_0083B2E0(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
@@ -32,18 +29,18 @@ void FUN_0083B2E0_0083B2E0(unsigned *r, int n, Surf_0083B2E0_0083B2E0 ds, Surf_0
         r += 2;
         unsigned y = a >> 16;
         unsigned x = a & 0xffff;
-        unsigned short *d = (unsigned short *)(ds.pitch * y + ds.p) + x;
-        unsigned u = (x + fl.uo) % ss.w;
-        unsigned v = (y + fl.vo) % ss.h;
-        unsigned *row = (unsigned *)(v * ss.pitch + ss.p);
+        unsigned short *d = (unsigned short *)(ds.stride * y + ds.bits) + x;
+        unsigned u = (x + fl.u) % ss.width;
+        unsigned v = (y + fl.v) % ss.height;
+        unsigned *row = (unsigned *)(v * ss.stride + ss.bits);
         unsigned *s = row + u;
         for (int k = b - a; k; --k) {
-            unsigned c = MulColor((*s & 0xffffff) + 0xff000000, fl.col);
-            ARGB1555_0083B2E0 p;
+            unsigned c = MulColor((*s & 0xffffff) + 0xff000000, fl.color);
+            cPixelChannels p;
             Unpack1555_0083B2E0(p, c);
             *d = (unsigned short)Blend1555_0083B2E0(*d, Pack1555_0083B2E0(p), c >> 27);
             ++d; ++s;
-            if (++u >= ss.w) { u = 0; s = row; }
+            if (++u >= ss.width) { u = 0; s = row; }
         }
     } while (--n);
     SC4_EMMS();

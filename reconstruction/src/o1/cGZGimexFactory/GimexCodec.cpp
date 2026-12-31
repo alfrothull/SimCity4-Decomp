@@ -8,12 +8,9 @@
 #include <vector>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 struct GRect { int left, top, right, bottom; };
@@ -115,16 +112,6 @@ public:
 	virtual bool CreateSurface(cIGimexSurface **out);
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 extern cIGimexFileService *gGimexFileService;         // 0x00B62594
 extern cIGimexSurfaceService *gGimexSurfaceService;   // 0x00B62598

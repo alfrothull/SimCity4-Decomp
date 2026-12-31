@@ -1,5 +1,6 @@
 ﻿#include <vector>
 #include <hash_map>
+#include "cRZAutoRefCount.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -16,30 +17,7 @@ struct cISC4Automaton_0056F800_0056F800 {
     V16 V16 V16 V4 V4 V4 V1
     virtual Type_0056F800_0056F800 *GetType();
 };
-template <class T> class cRZAutoRefCount_0056F800_0056F800
-{
-public:
-    cRZAutoRefCount_0056F800_0056F800() : p(0) {}
-    cRZAutoRefCount_0056F800_0056F800(const cRZAutoRefCount_0056F800_0056F800 &o) : p(o.p) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount_0056F800_0056F800() { if (p) p->Release(); }
-    cRZAutoRefCount_0056F800_0056F800 &operator=(T *q)
-    {
-        T *old = p;
-        if (q != old)
-        {
-            if (q)
-                q->AddRef();
-            p = q;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-    cRZAutoRefCount_0056F800_0056F800 &operator=(const cRZAutoRefCount_0056F800_0056F800 &o) { return *this = o.p; }
-    operator T *() const { return p; }
-    T *p;
-};
-typedef cRZAutoRefCount_0056F800_0056F800<cISC4Automaton_0056F800_0056F800> AutoRef_0056F800_0056F800;
+typedef cRZAutoRefCount<cISC4Automaton_0056F800_0056F800> AutoRef_0056F800_0056F800;
 struct Ent_0056F800_0056F800 { AutoRef_0056F800_0056F800 automaton; char pad_0x4[0x38]; };
 struct Group_0056F800_0056F800 { int p0, p4; std::vector<Ent_0056F800_0056F800> ents; unsigned val; };
 typedef std::hash_map<unsigned, Group_0056F800_0056F800> GroupMap_0056F800_0056F800;

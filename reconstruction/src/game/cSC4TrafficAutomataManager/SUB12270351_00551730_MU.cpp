@@ -1,3 +1,4 @@
+#include "cISC4City.h"
 //@@block 00551730
 typedef unsigned int uint; typedef unsigned char uchar;
 #define VP_(a,b) a##b
@@ -5,7 +6,6 @@ typedef unsigned int uint; typedef unsigned char uchar;
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 struct Vec3_00551730 { float x, y, z; void Set(float a){x=a;y=a;z=a;} };
 struct Rect_00551730 { int x1, z1, x2, z2; };
@@ -24,7 +24,6 @@ struct Auto_00551730 {
   char pad[0x228];
   Clk_00551730 clk;
 };
-struct cISC4City_00551730 { V64 V16 V4 V4 V4 V1 virtual int CellCountX(); virtual int CellCountZ(); };
 struct Path {
   V1 V1 virtual void Release();
   V1 V1 virtual void Add(int);
@@ -40,7 +39,7 @@ struct Path {
   virtual int Find();
 };
 struct PathSys_00551730 { V4 V1 V1 virtual void Get(Path**); };
-extern cISC4City_00551730* DAT_00b43cec_00551730;
+extern cISC4City* DAT_00b43cec_00551730;
 extern float DAT_00b2293c_00551730;
 __forceinline int CellOf_00551730(float v) {
   float x = v * 0.0625f;
@@ -71,7 +70,7 @@ Auto_00551730* Mgr_00551730::Dispatch(Auto_00551730* a, Ident_00551730* from, Id
     if (!a) return 0;
     if (!ToRect_00551730(from, &r1)) {
         a->GetPos(&pos);
-        cISC4City_00551730* g = DAT_00b43cec_00551730;
+        cISC4City* g = DAT_00b43cec_00551730;
         if (!g) return 0;
         int cx = CellOf_00551730(pos.x);
         r1.x2 = cx; r1.x1 = cx;

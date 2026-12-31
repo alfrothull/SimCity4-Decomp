@@ -1,17 +1,13 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct cIGZUnknown { V1 V1 virtual bool Release(); };
-struct cIGZMessageTarget_004929F0;
-struct cIGZMessageServer_004929F0 { V1 V1 V1 V1 V1 V1 virtual bool RemoveNotification(cIGZMessageTarget_004929F0 *, unsigned); };
-struct cIGZMessageTarget_004929F0 { V1 };
+#include "cIGZMessageServer.h"
+#include "cIGZMessageTarget.h"
+#include "gzcom.h"
 struct Sub74_004929F0 : cIGZUnknown { void Shutdown(); };
 struct SubBC_004929F0 : cIGZUnknown { void Shutdown(); };
 struct PtrVec_004929F0 { int *b, *e; int *begin() { return b; } int *end() { return e; } int *Erase(int *f, int *l); void clear() { Erase(begin(), end()); } };
-extern cIGZMessageServer_004929F0 *DAT_00b43ccc_004929F0;
-cIGZMessageServer_004929F0 *FUN_00602600_004929F0();
+extern cIGZMessageServer *DAT_00b43ccc_004929F0;
+cIGZMessageServer *FUN_00602600_004929F0();
 void FUN_0048eea0_004929F0(void *, PtrVec_004929F0 *, int *);
-struct C004929F0_004929F0 : cIGZMessageTarget_004929F0 {
+struct C004929F0_004929F0 : cIGZMessageTarget {
     int m4;
     char m8; char m9; char pad_u1[2]; int mc;
     cIGZUnknown *m10; cIGZUnknown *m14; int m18; cIGZUnknown *m1c;
@@ -41,11 +37,11 @@ bool C004929F0_004929F0::Shutdown()
         if (m10) { m10->Release(); m10 = 0; }
         int zero = 0;
         FUN_0048eea0_004929F0(md0, &me4, &zero);
-        cIGZMessageServer_004929F0 *ms = DAT_00b43ccc_004929F0;
+        cIGZMessageServer *ms = DAT_00b43ccc_004929F0;
         if (m9)
         {
             m9 = 0;
-            cIGZMessageServer_004929F0 *p = FUN_00602600_004929F0();
+            cIGZMessageServer *p = FUN_00602600_004929F0();
             if (p)
                 p->RemoveNotification(this, 0xc0);
             if (ms)

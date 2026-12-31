@@ -1,24 +1,10 @@
 // cSC4NetworkTool::IdentifyTunnelCells: looks along the steps of a planned network for a place where the
 // ground rises too fast and marks the steps from there to the far end as a tunnel.
 #include <vector>
+#include "cISTETerrain.h"
 extern "C" double fabs(double);
 extern "C" double tan(double);
 #pragma intrinsic(fabs, tan)
-class cISTETerrain_00638770
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual float GetAltitude(int vertex);
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual bool CellHasWater(int x, int z);         // +0x88
-};
 struct Cell_00638770 { int x, z; };
 struct PathStep_00638770 { unsigned int firstCell; unsigned int secondCell; int kind; };        // kind: 0 free, 2 tunnel end, 3 inside a tunnel
 struct TunnelSpan_00638770 { float startAltitude; float endAltitude; int first; int last; };
@@ -30,7 +16,7 @@ public:
 	SLOTS16(a) SLOTS16(b) SLOTS16(c) SLOTS4(d) SLOTS4(e) SLOTS4(f) virtual void vfn_0xf0(); virtual void vfn_0xf4();
 	virtual bool AllowTunnels();
 	char pad_0x04[0x40];
-	cISTETerrain_00638770 *terrain;                 // 0x44
+	cISTETerrain *terrain;                 // 0x44
 	char pad_0x48[0x0c];
 	std::vector<PathStep_00638770> steps;           // 0x54
 	std::vector<Cell_00638770> cells;               // 0x60

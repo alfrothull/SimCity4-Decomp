@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include "SC4DrawContext.h"
 
 struct cSpan_0075B460
 {
@@ -60,16 +61,8 @@ struct cSTETerrain_0075B460
 	char pad_0x00[0x6c];
 	cTerrainVertex_0075B460 *vertices;                           // +0x6c
 };
-class SC4DrawContext_0075B460
-{
-public:
-	void SetTexture(void *texture, unsigned int stage);                     // 0x7D4070
-	void SetVertexBuffer(int format, int count, void *vertices);            // 0x7D2970
-	void SetIndexBuffer(int count, unsigned short *indices);                // 0x7D2980
-	void DrawPrimsIndexed(int primitiveType, int start, int count);         // 0x7D29C0
-};
 extern int gTextureDetail_0075B460;                              // 0xB4C70C
-extern void ****gTexturesByDetail_0075B460[];                    // 0xB4C670
+extern int ***gTexturesByDetail_0075B460[];                    // 0xB4C670
 extern int gVertexCountX_0075B460;                               // 0xB4C74C
 extern cSurfaceVertex_0075B460 *gSurfaceVertices_0075B460;                // 0xB4C758
 extern int gRowIndexCount_0075B460;                              // 0xB4C700
@@ -81,7 +74,7 @@ extern std::list<cTextureSpans_0075B460> *gTextureSpansOfRow_0075B460;    // 0xB
 class cSTETerrainView3D_0075B460
 {
 public:
-	void DrawTerrainSurfaceRows(SC4DrawContext_0075B460 *context, const tRowVector_0075B460 &rows);
+	void DrawTerrainSurfaceRows(SC4DrawContext *context, const tRowVector_0075B460 &rows);
 private:
 	// Bodies of 0x75B010 and 0x75B1D0 (same behaviour as the integrated ones, not byte-exact here). The caller must see them: it keeps rowSpans.begin() in a register across the calls
 	// although the vector is passed by reference.
@@ -141,12 +134,12 @@ private:
 			}
 		}
 	}
-	static void *GetTexture(unsigned long texture) { return (*gTexturesByDetail_0075B460[gTextureDetail_0075B460][texture & 0xffff0fff])[(texture >> 12) & 0xf]; }
+	static int GetTexture(unsigned long texture) { return (*gTexturesByDetail_0075B460[gTextureDetail_0075B460][texture & 0xffff0fff])[(texture >> 12) & 0xf]; }
 	char pad_0x00[0x20];
 	cSTETerrain_0075B460 *terrain;                               // +0x20
 };
 #pragma code_seg(".text$0075B460")
-void cSTETerrainView3D_0075B460::DrawTerrainSurfaceRows(SC4DrawContext_0075B460 *context, const tRowVector_0075B460 &rows)
+void cSTETerrainView3D_0075B460::DrawTerrainSurfaceRows(SC4DrawContext *context, const tRowVector_0075B460 &rows)
 {
 	tTextureSet_0075B460 drawnTextures;
 	const cTerrainVertex_0075B460 *vertices = terrain->vertices;

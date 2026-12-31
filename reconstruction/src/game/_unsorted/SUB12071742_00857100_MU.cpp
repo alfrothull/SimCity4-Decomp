@@ -1,7 +1,7 @@
-struct Surf_00857100 { unsigned char* base; int pitch; unsigned w; unsigned h; int x; int y; };
+#include "GZDrawSoftRender.h"
 
 #pragma code_seg(".text$00857100")
-void FUN_00857100_00857100(unsigned* spans, int n, Surf_00857100 dst, Surf_00857100 src, unsigned ox, unsigned oy)
+void FUN_00857100_00857100(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, unsigned ox, unsigned oy)
 {
     do {
         unsigned s = spans[0];
@@ -9,9 +9,9 @@ void FUN_00857100_00857100(unsigned* spans, int n, Surf_00857100 dst, Surf_00857
         spans += 2;
         unsigned y = s >> 16;
         unsigned x = s & 0xffff;
-        unsigned* d = (unsigned*)(dst.base + dst.pitch * y) + x;
-        unsigned sx = (x + ox) % src.w;
-        unsigned short* row = (unsigned short*)(src.base + ((y + oy) % src.h) * src.pitch);
+        unsigned* d = (unsigned*)(dst.bits + dst.stride * y) + x;
+        unsigned sx = (x + ox) % src.width;
+        unsigned short* row = (unsigned short*)(src.bits + ((y + oy) % src.height) * src.stride);
         unsigned short* p = row + sx;
         int cnt = e - s;
         for (; cnt != 0; cnt--) {
@@ -21,7 +21,7 @@ void FUN_00857100_00857100(unsigned* spans, int n, Surf_00857100 dst, Surf_00857
                 *d = (v >> 5 & 0x70707) + v;
                 d++;
                 p++;
-                if (++sx >= src.w) { sx = 0; p = row; }
+                if (++sx >= src.width) { sx = 0; p = row; }
         }
     } while (--n);
 }

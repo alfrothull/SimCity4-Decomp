@@ -3,8 +3,11 @@
 #include "gzcom.h"
 #include "cIGZWinMgr.h"
 #include "cRZString.h"
-
-struct cGZPersistResourceKey { uint32_t type, group, instance; };
+#include "cGZPersistResourceKey.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
 
 class cIGZPersistDBSegmentDirectoryFiles_0066AE50   // 0x856c8cf7: a segment that serves the files of a directory
 {
@@ -44,22 +47,6 @@ public:
 	virtual void vfn_0x14(cIGZUnknown *resource);                          // +0x14
 };
 
-class cIGZMessage2Standard_0066AE50
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetType(uint32_t type);                                    // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void SetData1(uint32_t data);                                   // +0x2c
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void SetData2(uint32_t data);                                   // +0x40
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void SetExtra(void *object);                                 // +0x90, cIGZSerializable * in the program
-};
-class cIGZMessageServer2_0066AE50 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool MessagePost(cIGZMessage2Standard_0066AE50 *message, bool pushFront); };   // +0x10
-class cIGZCOM { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClassObject(uint32_t clsid, uint32_t riid, void **ppvObj); };
-class cIGZFramework { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool GetSystemService(uint32_t clsid, uint32_t riid, void **ppvObj); };   // +0x14
 cIGZCOM *__cdecl GZCOM();                       // 0x0090DDF1
 cIGZFramework *__cdecl RZGetFramework();       // 0x008793EC
 
@@ -77,21 +64,21 @@ public:
 private:
 	T *service;
 };
-typedef cServicePtr_0066AE50<cIGZMessageServer2_0066AE50, 0x4fa845b, 0x652294c7> cMessageServerPtr_0066AE50;
+typedef cServicePtr_0066AE50<cIGZMessageServer2, 0x4fa845b, 0x652294c7> cMessageServerPtr_0066AE50;
 typedef cServicePtr_0066AE50<cISCExemplarCache_0066AE50, 0x2533df21, 0xa52ea0c8> cExemplarCachePtr_0066AE50;   // dtor 0x006627C0
 
 #pragma code_seg(".text$00669470")
 static __declspec(noinline) void SendResourceMessage_0066AE50(uint32_t type, uint32_t group, uint32_t instance, cIGZUnknown *resource)
 {
-	cIGZMessage2Standard_0066AE50 *message;
+	cIGZMessage2Standard *message;
 	if (GZCOM()->GetClassObject(0x46df45e7, 0x65297976, (void **)&message))
 	{
 		cMessageServerPtr_0066AE50 server;
 		message->SetType(type);
-		message->SetData1(group);
-		message->SetData2(instance);
+		message->SetData1(reinterpret_cast<void *>(group));
+		message->SetData2(reinterpret_cast<void *>(instance));
 		if (resource)
-			message->SetExtra(resource);
+			message->SetExtra(reinterpret_cast<cIGZSerializable *>(resource));
 		server->MessagePost(message, false);
 		message->Release();
 	}

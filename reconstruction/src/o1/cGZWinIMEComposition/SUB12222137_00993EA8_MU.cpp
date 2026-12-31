@@ -4,23 +4,9 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZWin;
-
-class cIGZWinMgr : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00993EA8(); virtual void vfn_0x10_00993EA8(); virtual void vfn_0x14_00993EA8(); virtual void vfn_0x18_00993EA8();
-	virtual void vfn_0x1C_00993EA8(); virtual void vfn_0x20_00993EA8(); virtual void vfn_0x24_00993EA8(); virtual void vfn_0x28_00993EA8();
-	virtual void vfn_0x2C_00993EA8(); virtual void vfn_0x30_00993EA8(); virtual void vfn_0x34_00993EA8(); virtual void vfn_0x38_00993EA8();
-	virtual void vfn_0x3C_00993EA8(); virtual void vfn_0x40_00993EA8(); virtual void vfn_0x44_00993EA8(); virtual void vfn_0x48_00993EA8();
-	virtual void vfn_0x4C_00993EA8(); virtual void vfn_0x50_00993EA8(); virtual void vfn_0x54_00993EA8(); virtual void vfn_0x58_00993EA8();
-	virtual void vfn_0x5C_00993EA8(); virtual void vfn_0x60_00993EA8(); virtual void vfn_0x64_00993EA8(); virtual void vfn_0x68_00993EA8();
-	virtual void vfn_0x6C_00993EA8(); virtual void vfn_0x70_00993EA8(); virtual void vfn_0x74_00993EA8(); virtual void vfn_0x78_00993EA8();
-	virtual void vfn_0x7C_00993EA8(); virtual void vfn_0x80_00993EA8(); virtual void vfn_0x84_00993EA8(); virtual void vfn_0x88_00993EA8();
-	virtual void vfn_0x8C_00993EA8();
-	virtual cIGZWin *GZGetFocus();   // +0x90
-};
+#include "models/RZSysServPtr.h"
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
 
 class cIGZWinIMEComposition_00993EA8
 {
@@ -46,37 +32,6 @@ public:
 	virtual void imeSlot_0x7C_00993EA8() = 0;   // +0x7C
 	virtual void vfn_0x80_00993EA8();
 	virtual void imeSlot_0x84_00993EA8() = 0;   // +0x84
-};
-
-// (slots as far as they are called here)
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00993EA8();
-	virtual bool Init();   // +0x10
-	virtual void vfn_0x14_00993EA8(); virtual void vfn_0x18_00993EA8(); virtual void vfn_0x1C_00993EA8(); virtual void vfn_0x20_00993EA8();
-	virtual void vfn_0x24_00993EA8(); virtual void vfn_0x28_00993EA8(); virtual void vfn_0x2C_00993EA8(); virtual void vfn_0x30_00993EA8();
-	virtual void vfn_0x34_00993EA8(); virtual void vfn_0x38_00993EA8(); virtual void vfn_0x3C_00993EA8(); virtual void vfn_0x40_00993EA8();
-	virtual void vfn_0x44_00993EA8(); virtual void vfn_0x48_00993EA8(); virtual void vfn_0x4C_00993EA8(); virtual void vfn_0x50_00993EA8();
-	virtual void vfn_0x54_00993EA8(); virtual void vfn_0x58_00993EA8(); virtual void vfn_0x5C_00993EA8(); virtual void vfn_0x60_00993EA8();
-	virtual void vfn_0x64_00993EA8(); virtual void vfn_0x68_00993EA8(); virtual void vfn_0x6C_00993EA8(); virtual void vfn_0x70_00993EA8();
-	virtual void vfn_0x74_00993EA8(); virtual void vfn_0x78_00993EA8(); virtual void vfn_0x7C_00993EA8(); virtual void vfn_0x80_00993EA8();
-	virtual void vfn_0x84_00993EA8(); virtual void vfn_0x88_00993EA8(); virtual void vfn_0x8C_00993EA8(); virtual void vfn_0x90_00993EA8();
-	virtual void vfn_0x94_00993EA8(); virtual void vfn_0x98_00993EA8(); virtual void vfn_0x9C_00993EA8(); virtual void vfn_0xA0_00993EA8();
-	virtual int32_t GetW();   // +0xA4
-	virtual int32_t GetH();   // +0xA8
-	virtual void vfn_0xAC_00993EA8(); virtual void vfn_0xB0_00993EA8(); virtual void vfn_0xB4_00993EA8(); virtual void vfn_0xB8_00993EA8();
-	virtual void vfn_0xBC_00993EA8(); virtual void vfn_0xC0_00993EA8(); virtual void vfn_0xC4_00993EA8(); virtual void vfn_0xC8_00993EA8();
-	virtual void vfn_0xCC_00993EA8();
-	virtual void SetH(int32_t height);   // +0xD0
-	virtual void vfn_0xD4_00993EA8(); virtual void vfn_0xD8_00993EA8(); virtual void vfn_0xDC_00993EA8();
-	virtual void GZWinMoveTo(int32_t x, int32_t y);   // +0xE0
-	virtual void vfn_0xE4_00993EA8(); virtual void vfn_0xE8_00993EA8(); virtual void vfn_0xEC_00993EA8(); virtual void vfn_0xF0_00993EA8();
-	virtual bool WindowToWindowCoordinates(cIGZWin *other, int32_t &x, int32_t &y);   // +0xF4
-	virtual void vfn_0xF8_00993EA8(); virtual void vfn_0xFC_00993EA8();
-	virtual void SetID(uint32_t id);   // +0x100
-	virtual void vfn_0x104_00993EA8(); virtual void vfn_0x108_00993EA8(); virtual void vfn_0x10C_00993EA8();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);   // +0x110
 };
 
 class cGZWin : public cIGZWin
@@ -157,18 +112,6 @@ public:
 	virtual bool RemoveNotification_00993EA8(cIGZWin *target, uint32_t messageType);   // +0x18
 };
 
-// a framework service looked up by its IDs
-template <class T, uint32_t serviceId, uint32_t iid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();    // 0x007B2480, 0x004D7BB0
-	~cRZSysServPtrGame();   // 0x007B24B0, 0x004D7B60
-	operator T *() const { return service; }
-	T *operator->() const { return service; }
-protected:
-	T *service;
-};
 typedef cRZSysServPtrGame<cIGZFontSystem_00993EA8, 0x22C2EB1F, 0xC2C2EB0F> tFontSystemPtr_00993EA8;
 typedef cRZSysServPtrGame<cIGZMessageServer2_00993EA8, 0xC1085722, 0x64063387> tMessageServerPtr_00993EA8;
 

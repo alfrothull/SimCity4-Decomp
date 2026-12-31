@@ -4,16 +4,14 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include <map>
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISC4ZoneManager.h"
+#include "cISTETerrain.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
 #define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
-#define V2 V1 V1
-#define V4 V2 V2
-#define V8 V4 V4
-#define V16 V8 V8
-#define V32 V16 V16
-#define V64 V32 V32
 
 // a localised string (group, instance), loaded on construction
 class cSC4LocaleString_004D6C70_004D6C70 : public cRZString
@@ -23,43 +21,13 @@ public:
 	uint32_t type, group, instance;
 };
 
-class cISC4Lot_004D6C70_004D6C70;
+class cISC4Lot;
 
-class cISTETerrain_004D6C70_004D6C70
-{
-public:
-	V32 V2
-	virtual bool CellHasWater(int cellX, int cellZ) = 0;   // +0x88
-};
+extern cISC4City *DAT_00b43cec_004D6C70_004D6C70;
+extern cISC4ZoneManager *DAT_00b43d14_004D6C70_004D6C70;
+extern cISC4LotManager *DAT_00b43d08_004D6C70_004D6C70;
 
-class cISC4City_004D6C70_004D6C70
-{
-public:
-	V64 V16 V4
-	virtual cISTETerrain_004D6C70_004D6C70 *GetTerrain() = 0;   // +0x150
-	V8 V2
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
-};
-
-class cISC4ZoneManager_004D6C70_004D6C70
-{
-public:
-	V8 V4
-	virtual int GetZoneType(int cellX, int cellZ) = 0;   // +0x30
-};
-
-class cISC4LotManager_004D6C70_004D6C70
-{
-public:
-	V4 V2
-	virtual cISC4Lot_004D6C70_004D6C70 *GetLot(int cellX, int cellZ, bool flag) = 0;   // +0x18
-};
-
-extern cISC4City_004D6C70_004D6C70 *DAT_00b43cec_004D6C70_004D6C70;
-extern cISC4ZoneManager_004D6C70_004D6C70 *DAT_00b43d14_004D6C70_004D6C70;
-extern cISC4LotManager_004D6C70_004D6C70 *DAT_00b43d08_004D6C70_004D6C70;
-
-void GetLotHeadlines_004D6C70_004D6C70(cISC4Lot_004D6C70_004D6C70 *lot, std::map<unsigned long, cRZString> *headlines);   // 0x004D4FD0
+void GetLotHeadlines_004D6C70_004D6C70(cISC4Lot *lot, std::map<unsigned long, cRZString> *headlines);   // 0x004D4FD0
 
 class cSC4ViewInputControlQuery_004D6C70_004D6C70
 {
@@ -74,7 +42,7 @@ public:
 void cSC4ViewInputControlQuery_004D6C70_004D6C70::GetTerrainSummaryInfo(cRZString &title, cRZString &text)
 {
 	int cellZ, cellX;
-	DAT_00b43cec_004D6C70_004D6C70->PositionToCell(position[0], position[2], &cellX, &cellZ);
+	DAT_00b43cec_004D6C70_004D6C70->PositionToCell(position[0], position[2], cellX, cellZ);
 	if (!DAT_00b43cec_004D6C70_004D6C70->GetTerrain()->CellHasWater(cellX, cellZ))
 	{
 		int zone = DAT_00b43d14_004D6C70_004D6C70->GetZoneType(cellX, cellZ);
@@ -99,7 +67,7 @@ void cSC4ViewInputControlQuery_004D6C70_004D6C70::GetTerrainSummaryInfo(cRZStrin
 		case 15: title.Assign(cSC4LocaleString_004D6C70_004D6C70(0xea5524eb, 0x2a5bbe85, true)); break;
 		}
 
-		cISC4Lot_004D6C70_004D6C70 *lot = DAT_00b43d08_004D6C70_004D6C70->GetLot(cellX, cellZ, false);
+		cISC4Lot *lot = DAT_00b43d08_004D6C70_004D6C70->GetLot(cellX, cellZ, false);
 		if (lot)
 		{
 			std::map<unsigned long, cRZString> headlines;

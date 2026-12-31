@@ -1,11 +1,12 @@
 //@@block 00747EC0
+#include "cRZRandom.h"
+
 struct Brush_00747EC0 { int p0; char on; char pad_u1[3]; float ang; char pad_0xc[0x18]; unsigned int c[5]; char pad_0x38[0x28]; int i60; int i64; float rnd; int i6c; };
 struct UVec_00747EC0 { unsigned int* b; unsigned int* e; unsigned int* c; };
 char __cdecl FUN_005fd4f0_00747EC0(void* p, unsigned int id, float* out);
 char __cdecl FUN_005ffcc0_00747EC0(void* p, unsigned int id, UVec_00747EC0* out);
 char __cdecl FUN_005fd480_00747EC0(void* p, unsigned int id, int* out);
-struct cRZRandom_00747EC0 { double RandomDoubleRangeUniform(double lo, double hi); };
-extern cRZRandom_00747EC0 DAT_00b4bc78_00747EC0;
+extern cRZRandom DAT_00b4bc78_00747EC0;
 void __cdecl FUN_0090cf63_00747EC0(void*);
 #pragma code_seg(".text$00747EC0")
 char __cdecl ReadBrushWholeProperties_00747EC0(void* props, Brush_00747EC0* b)

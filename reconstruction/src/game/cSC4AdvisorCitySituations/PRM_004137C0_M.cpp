@@ -11,59 +11,10 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZIStream;
-class cIGZOStream;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;
-	virtual bool GetUint32(uint32_t &v) = 0;
-	virtual bool GetSint64(int64_t &v) = 0;
-	virtual bool GetUint64(uint64_t &v) = 0;
-	virtual bool GetFloat32(float &v) = 0;
-	virtual bool GetFloat64(double &v) = 0;
-	virtual bool GetRZCharStr(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;
-	virtual bool GetGZSerializable(cIGZUnknown &s) = 0;
-	virtual bool GetVoid(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &out) = 0;
-	virtual bool Read(cIGZIStream &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
+#include "cIGZIStream.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZOStream.h"
+#include "cIGZSerializable.h"
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
@@ -187,12 +138,7 @@ public:
 	T *p;
 };
 
-class cIGZMessage2;
-class cIGZMessageTarget : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *msg) = 0;
-};
+class cGZMessage;
 
 class cISC4Advisor : public cIGZUnknown
 {
@@ -265,7 +211,7 @@ public:
 	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
-	virtual bool DoMessage(cIGZMessage2 *msg);
+	virtual bool DoMessage(cGZMessage *msg);
 
 	virtual void simulate_day();             // Mac names
 	virtual void simulate_day_events();
@@ -301,7 +247,7 @@ public:
 
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
-	virtual bool DoMessage(cIGZMessage2 *msg);
+	virtual bool DoMessage(cGZMessage *msg);
 	virtual void simulate_day();
 	virtual void simulate_month();
 	virtual void update_variables();
@@ -537,7 +483,7 @@ public:
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
 	virtual uint32_t GetGZCLSID();
-	virtual bool DoMessage(cIGZMessage2 *msg);
+	virtual bool DoMessage(cGZMessage *msg);
 	virtual bool RetireAdvice(cISC4Advice *advice);
 	virtual void UpdateMySimAdvices();
 };

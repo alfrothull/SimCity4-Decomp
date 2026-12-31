@@ -14,6 +14,7 @@
 #include "sc4_asm.h"
 #include "cIGZVariant.h"
 #include "cRZString.h"
+#include "cIGZPersistDBSegment.h"
 
 class cIGZIStream;
 class cIGZOStream;
@@ -153,8 +154,6 @@ struct cGZPersistResourceKey
 	cGZPersistResourceKey() {}
 	cGZPersistResourceKey(const cGZPersistResourceKey &k) : type(k.type), group(k.group), instance(k.instance) {}
 };
-
-class cIGZPersistDBSegment : public cIGZUnknown {};
 
 class cIGZPersistDBRecord : public cIGZUnknown
 {

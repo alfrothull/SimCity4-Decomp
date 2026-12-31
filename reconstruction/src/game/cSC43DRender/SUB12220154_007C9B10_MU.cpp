@@ -1,11 +1,15 @@
+
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 #include <list>
 #include <vector>
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "SC4DrawContext.h"
 // cSC43DRender_007C9B10::cSC43DRender_007C9B10 (007C9B10)
 struct cISC43DRender_007C9B10                   // vtable 0xABAB60
 {
@@ -41,28 +45,11 @@ struct cIThirdInterface_007C9B10                // vtable 0xABAB38
     virtual uint32_t Release() = 0;
     virtual void vfn_c_0x0c_007C9B10() = 0; virtual void vfn_c_0x10_007C9B10() = 0; virtual void vfn_c_0x14_007C9B10() = 0;
 };
-class cSpinTimer
-{
-public:
-    cSpinTimer(int mode);              // 0x88FEDF
-    int mode;
-    int pad;
-    unsigned __int64 start;
-    unsigned __int64 total;
-};
 class cSC4Camera_007C9B10 { public: cSC4Camera_007C9B10(); char pad_0x000[0x470]; };        // 0x7F6DF0
-class SC4DrawContext_007C9B10 { public: SC4DrawContext_007C9B10(); char pad_0x000[0x200]; }; // 0x7D5F10
 struct ViewRect_007C9B10
 {
     int left, top, right, bottom;
     ViewRect_007C9B10() : left(0), top(0), right(0), bottom(0) {}
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : pointer(0) {}
-    ~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-    T *pointer;
 };
 struct cS3DColor_007C9B10
 {
@@ -135,7 +122,7 @@ public:
     float field_0x10c_007C9B10, field_0x110_007C9B10;
     cSC4Camera_007C9B10 *camera_007C9B10;                // +0x114
     int field_0x118_007C9B10;
-    SC4DrawContext_007C9B10 *drawContext_007C9B10;       // +0x11c
+    SC4DrawContext *drawContext_007C9B10;       // +0x11c
     void *grid;                        // +0x120
     int field_0x124_007C9B10, field_0x128_007C9B10, field_0x12c_007C9B10, field_0x130_007C9B10;
     std::vector<int> drawLists[3];     // +0x134
@@ -164,12 +151,12 @@ public:
     ViewRect_007C9B10 unchangedArea;            // +0x200
     int field_0x210_007C9B10;
     int field_0x214;
-    cSpinTimer frameTimer_007C9B10;             // +0x218
+    cRZTimer frameTimer_007C9B10;             // +0x218
     int field_0x230_007C9B10;
     std::list<cScreenShake_007C9B10> shakes;    // +0x234
     int shakeCount_007C9B10;                    // +0x238
     int field_0x23c;
-    cSpinTimer shakeTimer_007C9B10;             // +0x240
+    cRZTimer shakeTimer_007C9B10;             // +0x240
     int shakeX_007C9B10, shakeY_007C9B10;                // +0x258
     float lastShakeTime;               // +0x260
     int field_0x264_007C9B10;
@@ -202,7 +189,7 @@ cSC43DRender_007C9B10::cSC43DRender_007C9B10()
     for (int i = 0; i < 4; ++i)
         field_0x70[i] = 0;
     camera_007C9B10 = new cSC4Camera_007C9B10;
-    drawContext_007C9B10 = new SC4DrawContext_007C9B10;
+    drawContext_007C9B10 = new SC4DrawContext;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

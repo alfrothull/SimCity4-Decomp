@@ -1,7 +1,8 @@
 #include <list>
+#include "cS3DVector3.h"
+
 extern float DAT_00b2194c_004E69D0;
-struct Tri69_004E69D0 { float x, y, z; Tri69_004E69D0() {} Tri69_004E69D0(const Tri69_004E69D0 &o) : x(o.x), y(o.y), z(o.z) {} };
-struct Loop69_004E69D0 { int id; float st; Tri69_004E69D0 t; float z;
+struct Loop69_004E69D0 { int id; float st; cS3DVector3 t; float z;
   Loop69_004E69D0(int i) : id(i), st(0) { t.x = DAT_00b2194c_004E69D0; t.y = DAT_00b2194c_004E69D0; t.z = DAT_00b2194c_004E69D0; z = 0; } };
 struct Layer69_004E69D0 {
     char pad_0xad[0x184];

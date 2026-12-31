@@ -1,6 +1,8 @@
 #include <string>
 #include <list>
 #include <math.h>
+#include "cS3DVector3.h"
+
 struct PoolItem_004F7850 { PoolItem_004F7850 *next; };
 struct PoolData_004F7850 { int p0, p4; PoolItem_004F7850 *free; int count; };
 struct Pool_004F7850 {
@@ -17,9 +19,8 @@ struct Pool_004F7850 {
     }
 };
 extern Pool_004F7850 g_entPool_004F7850;
-struct Vec3_004F7850 { float x, y, z; };
 struct Ent_004F7850 {
-    Vec3_004F7850 pos;
+    cS3DVector3 pos;
     char pc[0x1c - 0xc];
     int refs;
     float r;

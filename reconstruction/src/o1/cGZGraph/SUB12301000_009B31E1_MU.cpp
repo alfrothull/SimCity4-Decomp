@@ -1,15 +1,12 @@
 // flags: o1
 #include "cRZString.h"
+#include "cRZRect.h"
+#include "cIGZFont.h"
 // 0x009B31E1 RotatedBlit: copies an area of a 8 or 16 bit surface to another one, turned by 0, 90, 180 or 270 degrees
 // 0x009B5B16 cGZGraph::DrawTitles (vtable 0x00ADE188, slot 159): draws the caption and two labels; the second label can be turned
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 template <int N> struct Idx_009B31E1 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009B31E1<N>); };
 template <> struct Fill<0> {};
-struct cRZRect { int left, top, right, bottom; };
-struct cRZPoint { int x, y; };
 struct cGZPixelFormat { int a, b; cGZPixelFormat(int kind); cGZPixelFormat(const cGZPixelFormat &o); };   // 0x0044A490
 // slots up to the first named one of each group are left as fillers
 struct SurfaceSlots0C_009B31E1 : Fill<0x08 / 4>
@@ -39,12 +36,6 @@ struct SurfaceSlots18_009B31E1 : SurfaceSlots0C_009B31E1
 	virtual uint32_t GetColorSurfaceStride();       // +0x8C
 };
 class cIGZBuffer : public SurfaceSlots18_009B31E1 {};
-class cIGZFont : public Fill<0xD0 / 4>
-{
-public:
-	virtual void DrawTextParagraph(cIGZBuffer *canvas, const cRZRect *area, const char *text, int length, int alignment,
-		uint32_t color, uint32_t background, int, int);   // +0xD0
-};
 class cIGZGraphicSystem : public Fill<0x0C / 4>
 {
 public:
@@ -239,18 +230,18 @@ void cGZGraph_009B31E1::DrawTitles(cIGZBuffer *canvas)
 	if (labels[0].size() != 0 && labelFonts[0])
 	{
 		if (labelColors[0] == 0x80000000)
-			labelFonts[0]->DrawTextParagraph(canvas, &labelAreas[0], labels[0].c_str(), labels[0].size(), labelAlignments[0], 0x8000000, 0x8000000, 0, 0);
+			labelFonts[0]->DrawTextParagraph(canvas, labelAreas[0], const_cast<char *>(labels[0].c_str()), labels[0].size(), labelAlignments[0], 0x8000000, 0x8000000, 0, 0);
 		else
-			labelFonts[0]->DrawTextParagraph(canvas, &labelAreas[0], labels[0].c_str(), labels[0].size(), labelAlignments[0], labelColors[0], 0x8000000, 0, 0);
+			labelFonts[0]->DrawTextParagraph(canvas, labelAreas[0], const_cast<char *>(labels[0].c_str()), labels[0].size(), labelAlignments[0], labelColors[0], 0x8000000, 0, 0);
 	}
 	if (labels[1].size() != 0 && labelFonts[1])
 	{
 		if (labelRotation == 0)
 		{
 			if (labelColors[1] == 0x80000000)
-				labelFonts[1]->DrawTextParagraph(canvas, &labelAreas[1], labels[1].c_str(), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
+				labelFonts[1]->DrawTextParagraph(canvas, labelAreas[1], const_cast<char *>(labels[1].c_str()), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
 			else
-				labelFonts[1]->DrawTextParagraph(canvas, &labelAreas[1], labels[1].c_str(), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
+				labelFonts[1]->DrawTextParagraph(canvas, labelAreas[1], const_cast<char *>(labels[1].c_str()), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
 		}
 		else
 		{
@@ -285,9 +276,9 @@ void cGZGraph_009B31E1::DrawTitles(cIGZBuffer *canvas)
 			if (labelFonts[1])
 			{
 				if (labelColors[1] == 0x80000000)
-					labelFonts[1]->DrawTextParagraph(buffer, &area, labels[1].c_str(), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
+					labelFonts[1]->DrawTextParagraph(buffer, area, const_cast<char *>(labels[1].c_str()), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
 				else
-					labelFonts[1]->DrawTextParagraph(buffer, &area, labels[1].c_str(), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
+					labelFonts[1]->DrawTextParagraph(buffer, area, const_cast<char *>(labels[1].c_str()), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
 			}
 			buffer->SetTransparency(labelBackground);
 			if (canvas->Lock(0x8020))
@@ -309,9 +300,9 @@ void cGZGraph_009B31E1::DrawTitles(cIGZBuffer *canvas)
 	if (caption.size() != 0 && captionFont)
 	{
 		if (captionColor == 0x80000000)
-			captionFont->DrawTextParagraph(canvas, &captionArea, caption.c_str(), caption.size(), captionAlignment, 0x8000000, 0x8000000, 0, 0);
+			captionFont->DrawTextParagraph(canvas, captionArea, const_cast<char *>(caption.c_str()), caption.size(), captionAlignment, 0x8000000, 0x8000000, 0, 0);
 		else
-			captionFont->DrawTextParagraph(canvas, &captionArea, caption.c_str(), caption.size(), captionAlignment, captionColor, 0x8000000, 0, 0);
+			captionFont->DrawTextParagraph(canvas, captionArea, const_cast<char *>(caption.c_str()), caption.size(), captionAlignment, captionColor, 0x8000000, 0, 0);
 	}
 }
 #pragma code_seg()

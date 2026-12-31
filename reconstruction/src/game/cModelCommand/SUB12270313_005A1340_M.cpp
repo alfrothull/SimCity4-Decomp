@@ -3,6 +3,8 @@
 #include <vector>
 #include <string>
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 
 class cIGZExceptionBase
 {
@@ -46,17 +48,6 @@ int FindNonSwitchIndices(std::vector<unsigned long> *indices, ArgumentList &args
 bool HasSwitch(std::vector<unsigned long> *indices, ArgumentList &args, const char *name, int parameters);   // 0x0067A7D0
 float ParseFloat(const cRZString &text);   // 0x0067BBA0
 
-struct cS3DVector3 {
-    float x, y, z;
-    explicit cS3DVector3(const float &v) : x(v), y(v), z(v) {}
-    cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-    cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
-};
-struct cS3DVector2 {
-    float x, y;
-    cS3DVector2(float ax, float ay) : x(ax), y(ay) {}
-};
 struct cS3DBox3 {
     cS3DVector3 min;
     cS3DVector3 max;

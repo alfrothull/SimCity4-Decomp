@@ -8,6 +8,7 @@
 #include <math.h>
 #include <vector>
 #include <hash_map>
+#include "cISC43DRender.h"
 #pragma intrinsic(sqrt)
 struct Vec3_0064C800 {
     float x, y, z;
@@ -42,8 +43,7 @@ struct PPOccData_0064C800 {
     void CreateWalls_0064C800();
     void DrawPowerlines_0064C800(DCtx_0064C800 *ctx);
 };
-struct IRend_0064C800 { V16 V4 V1 V1 virtual void Xform(Vec3_0064C800 *out, const Vec3_0064C800 *n, const Vec3_0064C800 *p); };
-struct cISC43DRender_0064C800 { V4 V4 V1 virtual IRend_0064C800 *Get(); };
+struct cISC4LightingManager { V16 V4 V1 V1 virtual void Xform(Vec3_0064C800 *out, const Vec3_0064C800 *n, const Vec3_0064C800 *p); };
 typedef std::hash_map<unsigned int, int **> tTextureMap_0064C800;
 extern tTextureMap_0064C800 DAT_00b46784_0064C800;
 extern int DAT_00b0c0a8_0064C800;
@@ -51,7 +51,7 @@ extern Vec3_0064C800 DAT_00b0c0b0_0064C800;
 extern float DAT_00b0c0ac_0064C800;
 extern float DAT_00b46778_0064C800;
 extern int DAT_00b4677c_0064C800;
-extern cISC43DRender_0064C800 *DAT_00b43dd0_0064C800;
+extern cISC43DRender *DAT_00b43dd0_0064C800;
 void __cdecl GetNormalToTriangle_0064C800(Vec3_0064C800 *a, Vec3_0064C800 *b, Vec3_0064C800 *c, Vec3_0064C800 *n);
 inline void Norm_0064C800(Vec3_0064C800 &v)
 {
@@ -98,7 +98,7 @@ int PPOcc_0064C800::Draw(DCtx_0064C800 *ctx, bool lit)
     tri[2].Set(floorVertices[2].p.x, floorVertices[2].p.y, floorVertices[2].p.z);
     GetNormalToTriangle_0064C800(&tri[0], &tri[1], &tri[2], &normal);
     Norm_0064C800(normal);
-    IRend_0064C800 *renderer = DAT_00b43dd0_0064C800->Get();
+    cISC4LightingManager *renderer = DAT_00b43dd0_0064C800->GetLightingManager();
     Vec3_0064C800 light;
     renderer->Xform(&light, &normal, &tri[0]);
     ctx->SetShade(Modulate_0064C800(color, light));

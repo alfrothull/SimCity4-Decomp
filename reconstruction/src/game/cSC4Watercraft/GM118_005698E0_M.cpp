@@ -4,17 +4,12 @@
 // Engine_MovementPossible only when it has seen that body and the one of OutOfBounds.
 #include <math.h>
 #pragma intrinsic(fabs)
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cS3DVector3_0056C090
-{
-    float x, y, z;
-    cS3DVector3_0056C090(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-    cS3DVector3_0056C090(const cS3DVector3_0056C090 &other) : x(other.x), y(other.y), z(other.z) {}
-};
 struct tBounds_0056C090 { int left, top, right, bottom; };
 // the occupant interface of the boat, at +4
 class cISC4Occupant_0056C090
@@ -52,7 +47,7 @@ public:
     void Crash_DetermineCase();
     bool Engine_DetectCollision();
 };
-struct cWatercraftRegistry_0056C090 { cSC4Watercraft_0056C090 *Find(cSC4Watercraft_0056C090 *self, cS3DVector3_0056C090 offset, float radius); };
+struct cWatercraftRegistry_0056C090 { cSC4Watercraft_0056C090 *Find(cSC4Watercraft_0056C090 *self, cS3DVector3 offset, float radius); };
 struct cAutomataManager_0056C090
 {
     V16 V16 V4 V4 V4 V1 V1 virtual cWatercraftRegistry_0056C090 *vfn_0xb8();
@@ -113,7 +108,7 @@ bool cSC4Watercraft_0056C090::Engine_DetectCollision()
     if (GetState() == 0x10 || (GetState() != 0x10 && !DAT_00b22a7c_0056C090))
     {
         cWatercraftRegistry_0056C090 *registry = DAT_00b43cec_0056C090->vfn_0xb8();
-        cSC4Watercraft_0056C090 *other = registry->Find(this, cS3DVector3_0056C090(0.0f, 0.0f, 0.0f), 1.0f);
+        cSC4Watercraft_0056C090 *other = registry->Find(this, cS3DVector3(0.0f, 0.0f, 0.0f), 1.0f);
         if (other)
         {
             float impact = (float)fabs(speed - other->speed) / maxSpeed;

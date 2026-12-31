@@ -1,33 +1,19 @@
 //@@block 00577810
 #include <vector>
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4DisasterLayer.h"
+#include "cISTETerrain.h"
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-struct cS3DVector3_00577810
-{
-	float x, y, z;
-	cS3DVector3_00577810() {}
-	cS3DVector3_00577810(const cS3DVector3_00577810 &o) : x(o.x), y(o.y), z(o.z) {}
-};
-class cISC4City_00577810
-{
-public:
-	V16 V16 V16 V16 V16 V16 V1
-	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
-};
-class cISTETerrain_00577810
-{
-public:
-	V4 V4 V4 V1
-	virtual float GetAltitude(float x, float z);    // +0x34
-};
 class cSC4CameraControl_00577810
 {
 public:
-	bool SetViewTargetPosition(const cS3DVector3_00577810 &position);   // 0x007CD810
+	bool SetViewTargetPosition(const cS3DVector3 &position);   // 0x007CD810
 	bool SetZoom(float zoom);                       // 0x007CDC50
 	char pad_0x000[0x108];
 	int zoom;                                       // +0x108
@@ -49,8 +35,8 @@ public:
 	char pad_0x00[0xc];
 	cGamePreferences_00577810 *preferences;                  // +0x0c
 };
-extern cISC4City_00577810 *gCity_00B43CEC_00577810;
-extern cISTETerrain_00577810 *gTerrain_00B43CF4_00577810;
+extern cISC4City *gCity_00B43CEC_00577810;
+extern cISTETerrain *gTerrain_00B43CF4_00577810;
 extern cSC43DRender_00577810 *g3DRender_00B43DD0_00577810;
 extern cSC4App_00577810 *gApp_00B43CC4_00577810;
 
@@ -68,12 +54,7 @@ public:
 	virtual void vfn_0x00_00577810();
 	int field_0x04;
 };
-class cISC4DisasterLayer_00577810
-{
-public:
-	virtual bool GoToNextDisaster();
-};
-class cSC4DisasterLayer_00577810 : public cSC4DisasterLayerBase_00577810, public cISC4DisasterLayer_00577810   // cISC4DisasterLayer_00577810 at +0x08
+class cSC4DisasterLayer_00577810 : public cSC4DisasterLayerBase_00577810, public cISC4DisasterLayer   // cISC4DisasterLayer at +0x08
 {
 public:
 	bool GetNextDisasterLocation(int *x, int *z, int *zoom);
@@ -114,10 +95,10 @@ bool cSC4DisasterLayer_00577810::GoToNextDisaster()
 	int zoom;
 	if (GetNextDisasterLocation(&x, &z, &zoom))
 	{
-		cS3DVector3_00577810 position;
+		cS3DVector3 position;
 		gCity_00B43CEC_00577810->CellCenterToPosition(x, z, position.x, position.z);
 		position.y = gTerrain_00B43CF4_00577810->GetAltitude(position.x, position.z);
-		cS3DVector3_00577810 target(position);
+		cS3DVector3 target(position);
 		cSC4CameraControl_00577810 *camera = g3DRender_00B43DD0_00577810->GetCameraControl();
 		if (camera)
 		{

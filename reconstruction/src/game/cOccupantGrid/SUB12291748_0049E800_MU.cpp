@@ -2,37 +2,9 @@
 // First occupant in a range of city cells that passes the filter.
 #include <list>
 #include <vector>
-
-struct cS3DVector3_0049E800
-{
-	float x, y, z;
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-};
-
-class cISC4Occupant_0049E800
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void GetBoundingBox(cS3DVector3_0049E800 *low, cS3DVector3_0049E800 *high);   // 0x28
-};
-
-class cISC4OccupantFilter_0049E800
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual bool IsOccupantIncluded(cISC4Occupant_0049E800 *occupant);      // 0x0c
-};
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
 
 class cLock_0049E800
 {
@@ -76,7 +48,7 @@ public:
 	virtual void vfn_0x38();
 	virtual void PositionToWorldCell(float x, float z, int *cellX, int *cellZ);   // 0x3c
 
-	bool GetFirstOccupantByStandardCityCells(cISC4Occupant_0049E800 **result, const tCell_0049E800 *first, const tCell_0049E800 *last, cISC4OccupantFilter_0049E800 *filter);
+	bool GetFirstOccupantByStandardCityCells(cISC4Occupant **result, const tCell_0049E800 *first, const tCell_0049E800 *last, cISC4OccupantFilter *filter);
 
 private:
 	int pad_0x04[2];
@@ -91,7 +63,7 @@ private:
 };
 
 #pragma code_seg(".text$0049E800")
-bool cSC4OccupantManager_0049E800::GetFirstOccupantByStandardCityCells(cISC4Occupant_0049E800 **result, const tCell_0049E800 *first, const tCell_0049E800 *last, cISC4OccupantFilter_0049E800 *filter)
+bool cSC4OccupantManager_0049E800::GetFirstOccupantByStandardCityCells(cISC4Occupant **result, const tCell_0049E800 *first, const tCell_0049E800 *last, cISC4OccupantFilter *filter)
 {
 	cLockHolder_0049E800 holder(&lock);
 	if (hasOccupants)
@@ -134,7 +106,7 @@ bool cSC4OccupantManager_0049E800::GetFirstOccupantByStandardCityCells(cISC4Occu
 			z1 = cellCountZ;
 		}
 
-		cS3DVector3_0049E800 areaLow, areaHigh;
+		cS3DVector3 areaLow, areaHigh;
 		areaLow.Set((float)(x0 << 4), 0.0f, (float)(z0 << 4));
 		areaHigh.Set((float)((x1 + 1) << 4), 0.0f, (float)((z1 + 1) << 4));
 		areaLow.x += 0.1f;
@@ -152,10 +124,10 @@ bool cSC4OccupantManager_0049E800::GetFirstOccupantByStandardCityCells(cISC4Occu
 				{
 					for (tOccupantList_0049E800::iterator it = occupants->begin(), end = occupants->end(); it != end; ++it)
 					{
-						cISC4Occupant_0049E800 *occupant = reinterpret_cast<cISC4Occupant_0049E800 *>(*it & ~1u);
+						cISC4Occupant *occupant = reinterpret_cast<cISC4Occupant *>(*it & ~1u);
 						if (filter && !filter->IsOccupantIncluded(occupant))
 							continue;
-						cS3DVector3_0049E800 low, high;
+						cS3DVector3 low, high;
 						occupant->GetBoundingBox(&low, &high);
 						if (!(low.x >= areaHigh.x || areaLow.x >= high.x || low.z >= areaHigh.z || areaLow.z >= high.z))
 						{

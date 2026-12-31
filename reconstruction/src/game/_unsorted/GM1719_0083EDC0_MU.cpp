@@ -1,5 +1,4 @@
-struct Surf_0083EDC0 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_0083EDC0 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
+#include "GZDrawSoftRender.h"
 
 inline unsigned Blend555_0083EDC0(unsigned d, unsigned s, int a)
 {
@@ -15,28 +14,28 @@ inline unsigned Blend565_0083EDC0(unsigned d, unsigned s, int a)
 
 inline unsigned Conv_0083EDC0(unsigned c) { return ((c & 0xf800f8) * 0x21 + (c & 0xfc00) * 8) >> 8; }
 #pragma code_seg(".text$0083EDC0")
-void __cdecl BlitKey8888To565_0083EDC0(unsigned* spans, int n, Surf_0083EDC0 dst, Surf_0083EDC0 src, Par_0083EDC0 p)
+void __cdecl BlitKey8888To565_0083EDC0(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
-    int a = p.alpha >> 27;
+    int a = p.color >> 27;
     do {
         unsigned s = spans[0];
         unsigned e = spans[1];
         spans += 2;
         unsigned y = s >> 16;
         unsigned x = s & 0xffff;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned sx = (x + p.x) % src.w;
-        unsigned* row = (unsigned*)(src.base + (y + p.y) % src.h * src.pitch);
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned sx = (x + p.u) % src.width;
+        unsigned* row = (unsigned*)(src.bits + (y + p.v) % src.height * src.stride);
         unsigned* sp = row + sx;
         for (unsigned len = e - s; len; --len) {
-            if ((*sp & 0xffffff) != p.c) {
+            if ((*sp & 0xffffff) != p.colorKey) {
                 unsigned dv = *d;
                 unsigned t = Conv_0083EDC0(*sp);
                 *d = (unsigned short)Blend565_0083EDC0(dv, t, a);
             }
             d++;
             sp++;
-            if (++sx >= src.w) {
+            if (++sx >= src.width) {
                 sx = 0;
                 sp = row;
             }

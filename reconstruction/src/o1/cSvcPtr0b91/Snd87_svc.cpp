@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include <string.h>
+#include "cRZCriticalSection.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
@@ -26,24 +27,6 @@ IFACE(S11p, 11, void, (float *));
 IFACE(S45b, 45, bool, ());
 IFACE(S38b, 38, bool, ());
 
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);   // 0x0048C9F0
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
 struct sStr91 { sStr91 &assign(const char *first, const char *last); };   // 0x0044D3A0
 extern float gSndTab91[];   // 0x00B11DE0 (index 1..10)
 extern cIGZUnknownLike91 *gSnd91A0;   // 0x00B540A0

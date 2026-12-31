@@ -2,6 +2,7 @@
 // DirectSound 3D listener service (class id 0x89D3D983; names inferred). Init gets the DirectSound object
 // from the driver service, creates the listener object 0x1C5F21FE and registers this service with the sound service.
 #include "gzcom.h"
+#include "cIGZCOM.h"
 
 template <int N> struct SlotIdx_00875B2E {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx_00875B2E<N>) = 0; };
@@ -29,7 +30,6 @@ struct cISoundService_00875B2E : public Fill<21>
 	virtual void vfn_0x88() = 0;
 	virtual void vfn_0x8C(void *service) = 0;
 };
-class cIGZCOM : public Fill<3> { public: virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out) = 0; };
 
 struct cSoundServicePtr_00875B2E
 {

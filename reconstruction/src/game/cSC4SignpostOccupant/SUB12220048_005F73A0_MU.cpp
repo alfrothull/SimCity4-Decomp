@@ -1,3 +1,5 @@
+#include "cS3DVector3.h"
+
 typedef unsigned int uint;
 typedef unsigned char uchar;
 struct XB5_005F73A0;
@@ -7,8 +9,6 @@ struct Fac_005F73A0 { virtual void vfn_0x00_005F73A0(); virtual void vfn_0x04_00
 struct Sub8_005F73A0 { virtual void vfn_0x00_005F73A0(); virtual void vfn_0x04_005F73A0(); virtual void vfn_0x08_005F73A0(); virtual void vfn_0x0c_005F73A0(); virtual void vfn_0x10_005F73A0(); virtual void vfn_0x14_005F73A0(); virtual void vfn_0x18_005F73A0(); virtual void vfn_0x1c_005F73A0(); virtual void s8(uint); };
 struct Mgr_005F73A0 { virtual void vfn_0x00_005F73A0(); virtual void vfn_0x04_005F73A0(); virtual void vfn_0x08_005F73A0(); virtual void vfn_0x0c_005F73A0(); virtual void vfn_0x10_005F73A0(); virtual void s5(XB5_005F73A0*, uint); };
 struct RS_005F73A0 { void PackRenderState_007D2B50(char,char,char,char,char,int,char,int,int,int,int,float,int,int); };
-struct Vec3_005F73A0 { float x, y, z;
-    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 extern Fac_005F73A0* DAT_00b43cd4_005F73A0;
 extern Mgr_005F73A0* DAT_00b43ccc_005F73A0;
 extern uint DAT_00aa5214_005F73A0[10];
@@ -21,8 +21,8 @@ struct Sign_005F73A0 {
     virtual void vfn_0x60_005F73A0(); virtual void vfn_0x64_005F73A0(); virtual void vfn_0x68_005F73A0(); virtual void vfn_0x6c_005F73A0(); virtual void vfn_0x70_005F73A0();
     virtual void s29_005F73A0(int);
     char pad_0x04[0x2e - 0x04]; uchar flags; char pad_0x2f[0x40 - 0x2f];
-    Vec3_005F73A0 v40; char pad_0x4c[0xe0 - 0x4c];   // TODO(layout)
-    Vec3_005F73A0 ve0; Vec3_005F73A0 vec; Vec3_005F73A0 vf8; Vec3_005F73A0 v104; char pad_0x110[0x540 - 0x110];
+    cS3DVector3 v40; char pad_0x4c[0xe0 - 0x4c];   // TODO(layout)
+    cS3DVector3 ve0; cS3DVector3 vec; cS3DVector3 vf8; cS3DVector3 v104; char pad_0x110[0x540 - 0x110];
     Binding_005F73A0* bindings[10]; char pad_0x568[0x574 - 0x568]; RS_005F73A0 rs;
     void FUN_005ec940_005F73A0();
     unsigned char Init();

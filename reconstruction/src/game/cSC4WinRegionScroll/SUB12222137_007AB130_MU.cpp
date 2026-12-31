@@ -1,5 +1,4 @@
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cIGZWinMgr.h"
 
 struct cS3DVector2_007AB130
 {
@@ -101,24 +100,9 @@ public:
 };
 extern cSC4App_007AB130 *DAT_00b43cd8_007AB130;
 
-class cSC4WinRegionScroll_007AB130;
+class cIGZWin;
 
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_007AB130(); virtual void vfn_0x04_007AB130(); virtual void vfn_0x08_007AB130(); virtual void vfn_0x0C_007AB130();
-	virtual void vfn_0x10_007AB130(); virtual void vfn_0x14_007AB130(); virtual void vfn_0x18_007AB130(); virtual void vfn_0x1C_007AB130();
-	virtual void vfn_0x20_007AB130(); virtual void vfn_0x24_007AB130(); virtual void vfn_0x28_007AB130(); virtual void vfn_0x2C_007AB130();
-	virtual void vfn_0x30(); virtual void vfn_0x34_007AB130(); virtual void vfn_0x38_007AB130(); virtual void vfn_0x3C_007AB130();
-	virtual void vfn_0x40_007AB130(); virtual void vfn_0x44_007AB130(); virtual void vfn_0x48_007AB130(); virtual void vfn_0x4C_007AB130();
-	virtual void vfn_0x50_007AB130(); virtual void vfn_0x54_007AB130(); virtual void vfn_0x58_007AB130(); virtual void vfn_0x5C_007AB130();
-	virtual void vfn_0x60_007AB130(); virtual void vfn_0x64_007AB130(); virtual void vfn_0x68_007AB130(); virtual void vfn_0x6C_007AB130();
-	virtual void vfn_0x70_007AB130(); virtual void vfn_0x74_007AB130(); virtual void vfn_0x78_007AB130(); virtual void vfn_0x7C_007AB130();
-	virtual void vfn_0x80_007AB130(); virtual void vfn_0x84_007AB130();
-	virtual void GetCursorRelativePosition(cSC4WinRegionScroll_007AB130 *window, int *x, int *y);   // +0x88
-};
-
-class cSC4WinRegionScroll_007AB130
+class cIGZWin
 {
 public:
 	virtual void vfn_0x00_007AB130(); virtual void vfn_0x04_007AB130(); virtual void vfn_0x08_007AB130(); virtual void vfn_0x0C_007AB130();
@@ -181,7 +165,7 @@ public:
 };
 
 #pragma code_seg(".text$007AB130")
-bool cSC4WinRegionScroll_007AB130::GZPaint()
+bool cIGZWin::GZPaint()
 {
 	if (!mTimer.IsTimerRunning())
 	{
@@ -196,7 +180,7 @@ bool cSC4WinRegionScroll_007AB130::GZPaint()
 	{
 		int cursorX;
 		int cursorY;
-		mWindowManager->GetCursorRelativePosition(this, &cursorX, &cursorY);
+		mWindowManager->GetCursorRelativePosition(this, cursorX, cursorY);
 		if (cursorX <= GetL() + 1)
 			scroll[0] -= mEdgeScroll;
 		else if (cursorX >= GetR() - 1)

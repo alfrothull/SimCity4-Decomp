@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include <string.h>
+#include "cS3DVector3.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
@@ -37,12 +38,11 @@ IFACE(S7r, 7, uint32_t, ());
 IFACE(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
 IFACE(S16b, 16, bool, ());
-struct sV3 { float x, y, z; };
 CIFACE(LGetDoppler, 5, long, (float *));
-CIFACE(LGetOrient, 6, long, (sV3 *, sV3 *));
-CIFACE(LGetPos, 7, long, (sV3 *));
+CIFACE(LGetOrient, 6, long, (cS3DVector3 *, cS3DVector3 *));
+CIFACE(LGetPos, 7, long, (cS3DVector3 *));
 CIFACE(LGetRolloff, 8, long, (float *));
-CIFACE(LGetVel, 9, long, (sV3 *));
+CIFACE(LGetVel, 9, long, (cS3DVector3 *));
 CIFACE(LSetDist, 11, long, (float, uint32_t));
 CIFACE(LSetDoppler, 12, long, (float, uint32_t));
 CIFACE(LSetOrient, 13, long, (float, float, float, float, float, float, uint32_t));
@@ -85,7 +85,7 @@ void SVl10::GetPos(float *x, float *y, float *z)
 {
 	if (f_0x10)
 	{
-		sV3 v;
+		cS3DVector3 v;
 		((LGetPos *)f_0x10)->m(&v);
 		*x = v.x;
 		*y = v.y;
@@ -103,7 +103,7 @@ bool SVl10::SetPos(float x, float y, float z)
 #pragma code_seg(".text$0087885D")
 void SVl0c::GetVel(float *x, float *y, float *z)
 {
-	sV3 v;
+	cS3DVector3 v;
 	((LGetVel *)f_0xc)->m(&v);
 	*x = v.x;
 	*y = v.y;
@@ -119,7 +119,7 @@ bool SVl0c::SetVel(float x, float y, float z)
 #pragma code_seg(".text$008788B9")
 void SVl10::GetOrient(float *fx, float *fy, float *fz, float *tx, float *ty, float *tz)
 {
-	sV3 f, t;
+	cS3DVector3 f, t;
 	((LGetOrient *)f_0x10)->m(&f, &t);
 	*fx = f.x;
 	*fy = f.y;
@@ -138,7 +138,7 @@ bool SVl10::SetOrient(float fx, float fy, float fz, float tx, float ty, float tz
 #pragma code_seg(".text$00878947")
 void SVl0c::GetAll(float *px, float *py, float *pz, float *vx, float *vy, float *vz, float *fx, float *fy, float *fz, float *tx, float *ty, float *tz)
 {
-	sV3 v, w;
+	cS3DVector3 v, w;
 	((LGetPos *)f_0xc)->m(&v);
 	*px = v.x;
 	*py = v.y;

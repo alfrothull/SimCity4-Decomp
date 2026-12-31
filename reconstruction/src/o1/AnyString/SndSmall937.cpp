@@ -6,18 +6,8 @@
 #include "cRZAutoRefCount.h"
 #include <new>
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 // ---- an id-to-value table ----
 extern const uint32_t gSndTable50[0x50];   // 0x00B169F8

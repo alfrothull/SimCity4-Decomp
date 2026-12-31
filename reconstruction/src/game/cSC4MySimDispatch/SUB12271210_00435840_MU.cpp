@@ -4,20 +4,17 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00435840(); virtual void vfn_0x04_00435840(); virtual void vfn_0x08_00435840(); virtual void vfn_0x0c_00435840(); virtual void vfn_0x10_00435840();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00435840
-{
-	virtual void vfn_0x00_00435840(); virtual void vfn_0x04_00435840(); virtual void vfn_0x08_00435840();
-	virtual void *Allocate(uint32_t size);
-	virtual void Deallocate(void *block);
-};
-struct cAllocatorHolder_00435840 { cIGZAllocatorService_00435840 *p; ~cAllocatorHolder_00435840(); };   // 0x411870
-extern cIGZAllocatorService_00435840 *gOccupantListAllocService_00435840;                        // 0xB207E4
+struct cAllocatorHolder_00435840 { cIGZAllocatorService *p; ~cAllocatorHolder_00435840(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_00435840;                        // 0xB207E4
 
 template <class T> class ListAlloc_00435840
 {
@@ -31,7 +28,7 @@ public:
 	template <class U> ListAlloc_00435840(const ListAlloc_00435840<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00435840 *Service_00435840()
+	static cIGZAllocatorService *Service_00435840()
 	{
 		if (gOccupantListAllocService_00435840 == 0)
 		{
@@ -78,46 +75,8 @@ public:
 	}
 	T left, top, right, bottom;
 };
-class cIGZMessageTarget2_00435840;
-struct cAutomatonPathInfo_00435840 { int32_t unknown_0x00; int32_t kind; };
-class cISC4Automaton_00435840 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00435840(); virtual void vfn_0x10_00435840(); virtual void vfn_0x14_00435840(); virtual void vfn_0x18_00435840();
-	virtual void vfn_0x1C_00435840(); virtual void vfn_0x20_00435840(); virtual void vfn_0x24_00435840(); virtual void vfn_0x28_00435840();
-	virtual void vfn_0x2C_00435840(); virtual void vfn_0x30_00435840(); virtual void vfn_0x34_00435840(); virtual void vfn_0x38_00435840();
-	virtual void vfn_0x3C_00435840(); virtual void vfn_0x40_00435840(); virtual void vfn_0x44_00435840(); virtual void vfn_0x48_00435840();
-	virtual void PlayAnim(int32_t offset);                    // +0x4c
-	virtual void vfn_0x50_00435840(); virtual void vfn_0x54_00435840(); virtual void vfn_0x58_00435840(); virtual void vfn_0x5C_00435840();
-	virtual void vfn_0x60_00435840(); virtual void vfn_0x64_00435840(); virtual void vfn_0x68_00435840(); virtual void vfn_0x6C_00435840();
-	virtual void vfn_0x70_00435840(); virtual void vfn_0x74_00435840();
-	virtual void SetAutomataFlag(uint32_t flag, bool on);                   // +0x78
-	virtual void vfn_0x7C_00435840(); virtual void vfn_0x80_00435840(); virtual void vfn_0x84_00435840(); virtual void vfn_0x88_00435840();
-	virtual void vfn_0x8C_00435840(); virtual void vfn_0x90_00435840(); virtual void vfn_0x94_00435840(); virtual void vfn_0x98_00435840();
-	virtual bool AddCallback(cIGZMessageTarget2_00435840 *target);           // +0x9c
-	virtual void vfn_0xA0_00435840(); virtual void vfn_0xA4_00435840(); virtual void vfn_0xA8_00435840(); virtual void vfn_0xAC_00435840();
-	virtual void vfn_0xB0_00435840(); virtual void vfn_0xB4_00435840(); virtual void vfn_0xB8_00435840(); virtual void vfn_0xBC_00435840();
-	virtual void vfn_0xC0_00435840(); virtual void vfn_0xC4_00435840(); virtual void vfn_0xC8_00435840(); virtual void vfn_0xCC_00435840();
-	virtual void vfn_0xD0_00435840(); virtual void vfn_0xD4_00435840(); virtual void vfn_0xD8_00435840(); virtual void vfn_0xDC_00435840();
-	virtual const cAutomatonPathInfo_00435840 *GetState();                // +0xe0
-	virtual void vfn_0xE4_00435840(); virtual void vfn_0xE8_00435840(); virtual void vfn_0xEC_00435840(); virtual void vfn_0xF0_00435840();
-	virtual void vfn_0xF4_00435840(); virtual void vfn_0xF8_00435840(); virtual void vfn_0xFC_00435840();
-	virtual void SetPriority(int32_t opacity);                       // +0x100
-};
-struct cS3DVector3_00435840 { float x, y, z; };
-class cISC4Occupant_00435840 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00435840(); virtual void vfn_0x10_00435840(); virtual void vfn_0x14_00435840(); virtual void vfn_0x18_00435840();
-	virtual void vfn_0x1C_00435840();
-	virtual void GetPosition(cS3DVector3_00435840 *position);                // +0x20
-	virtual void vfn_0x24_00435840(); virtual void vfn_0x28_00435840(); virtual void vfn_0x2C_00435840(); virtual void vfn_0x30_00435840();
-	virtual void vfn_0x34_00435840(); virtual void vfn_0x38_00435840(); virtual void vfn_0x3C_00435840(); virtual void vfn_0x40_00435840();
-	virtual void vfn_0x44_00435840(); virtual void vfn_0x48_00435840(); virtual void vfn_0x4C_00435840(); virtual void vfn_0x50_00435840();
-	virtual void vfn_0x54_00435840();
-	virtual bool IsOccupantGroup(uint32_t group);                   // +0x58
-};
-typedef std::list<cISC4Occupant_00435840 *, ListAlloc_00435840<cISC4Occupant_00435840 *> > OccupantList_00435840;
+struct tAutomataState { int32_t unknown_0x00; int32_t kind; };
+typedef std::list<cISC4Occupant *, ListAlloc_00435840<cISC4Occupant *> > OccupantList_00435840;
 
 struct cCellPoint_00435840;
 class cISC4OccupantManager_00435840
@@ -152,14 +111,6 @@ class cISC4MySimDispatch_00435840
 public:
 	virtual void vfn_0x00_00435840();
 };
-class cIGZSerializable_00435840 : public cIGZUnknown
-{
-};
-class cIGZMessageTarget2_00435840 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message);
-};
 
 struct cCellPoint_00435840
 {
@@ -172,7 +123,7 @@ inline bool operator==(const cCellPoint_00435840 &a, const cCellPoint_00435840 &
 	return a.x == b.x && a.z == b.z;
 }
 
-class cSC4MySimDispatch_00435840 : public cISC4MySimDispatch_00435840, public cIGZSerializable_00435840, public cIGZMessageTarget2_00435840
+class cSC4MySimDispatch_00435840 : public cISC4MySimDispatch_00435840, public cIGZSerializable, public cIGZMessageTarget2
 {
 public:
 	// A place a sim travels to: a cell of this city or a cell of the region (a commute to a neighbour city).
@@ -187,7 +138,7 @@ public:
 		void SetCellPosition(int32_t cellX, int32_t cellZ);   // 0x4311B0
 		void SetPosition(float newX, float newZ);             // 0x431400
 
-		cRZAutoRefCount<cISC4Occupant_00435840> occupant;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		float x, z;                                           // +0x04
 		cCellPoint_00435840 cell;                                      // +0x0c
 		cCellPoint_00435840 regionCell;                                // +0x14
@@ -201,17 +152,17 @@ public:
 
 private:
 	void notifyMySim_00435840(uint32_t messageId, uint32_t data1, uint32_t data2, uint32_t data3);   // 0x431A30
-	void setAutomataOccupant_00435840(cISC4Occupant_00435840 *occupant);                                      // 0x432030
-	int32_t basicDispatchOnNewPathLeg_00435840(cISC4Automaton_00435840 *reused, bool switching);              // 0x435540
+	void setAutomataOccupant_00435840(cISC4Occupant *occupant);                                      // 0x432030
+	int32_t basicDispatchOnNewPathLeg_00435840(cISC4Automaton *reused, bool switching);              // 0x435540
 	void setStuck_00435840();                                                                        // 0x4320D0
 
 	bool getAutomaton(void **object);                                                       // 0x4317F0
-	bool getOccupantAsAutomatonFromGroup(cISC4Occupant_00435840 *occupant, uint32_t group, void **object);
+	bool getOccupantAsAutomatonFromGroup(cISC4Occupant *occupant, uint32_t group, void **object);
 	int32_t getModelOffset_00435840(int32_t model);                                                  // 0x432960
 	bool isBuilding_00435840(const cLocation_00435840 &location);                                             // 0x431730
 	int32_t distanceBetweenLocations_00435840(const cLocation_00435840 &a, const cLocation_00435840 &b);               // 0x431900
 	bool snapToNearestRoadTile_00435840(cLocation_00435840 &location);                                        // 0x4332F0
-	int32_t basicDispatch_00435840(Route_00435840 &segment, cISC4Automaton_00435840 *reused, bool switching);          // 0x4352B0
+	int32_t basicDispatch_00435840(Route_00435840 &segment, cISC4Automaton *reused, bool switching);          // 0x4352B0
 	bool advancePathLeg_00435840();                                                                  // 0x434DF0, false at the end of the route
 	bool setTravelType_00435840(int32_t type);                                                       // 0x431270
 	bool setTravelTypeInline(int32_t type);                                                 // the expanded copy of it
@@ -248,7 +199,7 @@ private:
 	cLocation_00435840 currentDestination;                      // +0xac
 	cLocation_00435840 currentCommuteDestination;               // +0xd4
 	char pad_0xfc[0x118 - 0xfc];
-	cRZAutoRefCount<cISC4Occupant_00435840> automaton;          // +0x118
+	cRZAutoRefCount<cISC4Occupant> automaton;          // +0x118
 	char pad_0x11c[0x128 - 0x11c];
 	Route_00435840 route;                                       // +0x128
 	char pad_0x150[0x15c - 0x150];
@@ -275,7 +226,7 @@ inline bool cSC4MySimDispatch_00435840::getAutomaton(void **object)
 		return true;
 	return false;
 }
-inline bool cSC4MySimDispatch_00435840::getOccupantAsAutomatonFromGroup(cISC4Occupant_00435840 *occupant, uint32_t group, void **object)
+inline bool cSC4MySimDispatch_00435840::getOccupantAsAutomatonFromGroup(cISC4Occupant *occupant, uint32_t group, void **object)
 {
 	*object = 0;
 	return occupant && occupant->IsOccupantGroup(group) && occupant->QueryInterface(0xa9b40f05, object);
@@ -315,10 +266,10 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 		newState = -1;
 	else if (isInterrupted_00435840())
 	{
-		cRZAutoRefCount<cISC4Automaton_00435840> vehicle;
+		cRZAutoRefCount<cISC4Automaton> vehicle;
 		if (automaton)
 			automaton->QueryInterface(0xa9b40f05, (void **)&vehicle.p);
-		const cAutomatonPathInfo_00435840 *pathInfo = 0;
+		const tAutomataState *pathInfo = 0;
 		if (vehicle)
 			pathInfo = vehicle->GetState();
 		bool canDispatch = getFlag_00435840(13);
@@ -464,11 +415,11 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 			manager->GetOccupants(stops, min, max, 0, -1);
 			for (OccupantList_00435840::iterator it = stops.begin(), end = stops.end(); it != end; )
 			{
-				cISC4Occupant_00435840 *stop = *it++;
+				cISC4Occupant *stop = *it++;
 				if (stop->IsOccupantGroup(stopGroup))
 				{
 					currentLocation.occupant = stop;
-					cS3DVector3_00435840 position;
+					cS3DVector3 position;
 					currentLocation.occupant->GetPosition(&position);
 					currentLocation.SetPosition(position.x, position.z);
 					waitStartTime = currentTime;
@@ -483,7 +434,7 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 		}
 		if (currentLocation.occupant)
 		{
-			cRZAutoRefCount<cISC4Automaton_00435840> vehicle;
+			cRZAutoRefCount<cISC4Automaton> vehicle;
 			if (currentLocation.endTime < currentTime)
 			{
 				newTravelType = basicDispatchOnNewPathLeg_00435840(0, false);
@@ -504,10 +455,10 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 				occupantManager->GetOccupants(occupants, min, max, 0, -1);
 				for (OccupantList_00435840::iterator it = occupants.begin(), end = occupants.end(); it != end; )
 				{
-					cISC4Occupant_00435840 *occupant = *it++;
+					cISC4Occupant *occupant = *it++;
 					if (getOccupantAsAutomatonFromGroup(occupant, transitGroup, vehicle.AsPPVoid()))
 					{
-						cISC4Automaton_00435840 *found = vehicle;
+						cISC4Automaton *found = vehicle;
 						found->AddCallback(this);
 						found->SetAutomataFlag(0x1000000, true);
 						found->SetAutomataFlag(0x10000, true);
@@ -614,7 +565,7 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 		}
 		else
 		{
-			cRZAutoRefCount<cISC4Automaton_00435840> vehicle;
+			cRZAutoRefCount<cISC4Automaton> vehicle;
 			getAutomaton(vehicle.AsPPVoid());
 			int32_t type = basicDispatchOnNewPathLeg_00435840(vehicle, false);
 			if (type == 0xff)

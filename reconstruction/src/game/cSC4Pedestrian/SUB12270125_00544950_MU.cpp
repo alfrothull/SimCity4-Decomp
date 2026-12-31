@@ -1,78 +1,40 @@
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cS3DVector3_00544950 { float x, y, z; };
 struct cCellRect_00544950
 {
 	int left, top, right, bottom;
 	bool Contains(int x, int z);                                      // 0x43FDE0
 };
-class cISC4Occupant_00544950
-{
-public:
-	V4 V4
-	virtual void GetPosition(cS3DVector3_00544950 *position);                  // +0x20
-};
-class cISC4Building_00544950
+class cISC4Lot
 {
 public:
 	V4 V1 V1
-	virtual cISC4Building_00544950 *GetLot();                                  // +0x18
+	virtual cISC4Lot *GetLot();                                  // +0x18
 	V4
 	virtual void GetPositionOrArea(void *out);                        // +0x2c
 	V1 V1
 	virtual void GetArea(cCellRect_00544950 *area);                            // +0x38
 };
-struct cSourceBuilding_00544950 { int field_0x00, field_0x04; cISC4Building_00544950 *building; };
-class cISC4NetworkOccupant_00544950
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **object);    // +0x00
-	virtual unsigned long AddRef();                                   // +0x04
-	virtual unsigned long Release();                                  // +0x08
-	V1 V4 V4 V4 V16 V16
-	virtual cISC4Occupant_00544950 *AsOccupant();                              // +0xc0
-};
-class cISC4TrafficNetwork_00544950
+struct cSourceBuilding_00544950 { int field_0x00, field_0x04; cISC4Lot *building; };
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual cISC4NetworkOccupant_00544950 **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant_00544950 *occupant, unsigned char edge, int kind, int side);   // +0x3c
-	virtual int GetTileInfoByNetwork(cISC4NetworkOccupant_00544950 *occupant);                         // +0x40
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, int kind, int side);   // +0x3c
+	virtual int GetTileInfoByNetwork(cISC4NetworkOccupant *occupant);                         // +0x40
 };
-class cISC4City_00544950
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_00544950 *GetTrafficNetwork();                       // +0xa0
-	V16 V16 V16 V4 V1 V1
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
-};
-class cISC4LotManager_00544950
-{
-public:
-	V4 V1 V1
-	virtual cISC4Building_00544950 *GetLotAt(int cellX, int cellZ, int arg3);  // +0x18
-};
-extern cISC4City_00544950 *DAT_00b43cec_00544950;
-extern cISC4LotManager_00544950 *DAT_00b43d08_00544950;
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	operator T *() const { return p; }
-
-private:
-	T *p;
-};
+extern cISC4City *DAT_00b43cec_00544950;
+extern cISC4LotManager *DAT_00b43d08_00544950;
 class cSC4Pedestrian_00544950
 {
 public:
@@ -85,7 +47,7 @@ public:
 	V16 V4 V1 V1 V1
 	virtual void vfn_0x204_00544950(int arg);
 	V1
-	virtual bool StartTrip_00544950(cISC4NetworkOccupant_00544950 *occupant, unsigned int pathKey, bool fromStart);   // +0x20c
+	virtual bool StartTrip_00544950(cISC4NetworkOccupant *occupant, unsigned int pathKey, bool fromStart);   // +0x20c
 	V1 V1
 	virtual bool vfn_0x218_00544950();
 	V1
@@ -96,7 +58,7 @@ public:
 	virtual int vfn_0x2b8_00544950();
 	bool DoStrikeTick(int arg);
 	char pad_0x004[0x1e8];
-	cRZAutoRefCount<cISC4NetworkOccupant_00544950> occupant;                   // +0x1ec, as in matched 00554870 and 0055D5A0
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;                   // +0x1ec, as in matched 00554870 and 0055D5A0
 	int field_0x1f0, field_0x1f4;
 	int field_0x1f8;
 };
@@ -122,12 +84,12 @@ bool cSC4Pedestrian_00544950::DoStrikeTick(int arg)
 	{
 		if (!GetState_00544950()->building || !GetState_00544950()->building->GetLot())
 			return false;
-		cS3DVector3_00544950 buildingPosition;
+		cS3DVector3 buildingPosition;
 		GetState_00544950()->building->GetPositionOrArea(&buildingPosition);
 		int cellX, cellZ;
-		DAT_00b43cec_00544950->PositionToCell(buildingPosition.x, buildingPosition.z, &cellX, &cellZ);
+		DAT_00b43cec_00544950->PositionToCell(buildingPosition.x, buildingPosition.z, cellX, cellZ);
 		cCellRect_00544950 area;
-		cISC4Building_00544950 *lot = DAT_00b43d08_00544950->GetLotAt(cellX, cellZ, 0);
+		cISC4Lot *lot = DAT_00b43d08_00544950->GetLot(cellX, cellZ, 0);
 		if (lot)
 			lot->GetArea(&area);
 		else
@@ -137,23 +99,23 @@ bool cSC4Pedestrian_00544950::DoStrikeTick(int arg)
 		area.right++;
 		area.bottom++;
 		bool moved = false;
-		cISC4TrafficNetwork_00544950 *network = DAT_00b43cec_00544950->GetTrafficNetwork();
+		cISC4TrafficNetwork *network = DAT_00b43cec_00544950->GetTrafficNetwork();
 		if (!vfn_0x2b8_00544950() || !occupant || !network->GetTileInfoByNetwork(occupant))
 			return false;
 		unsigned int pathKey = GetPathKey_00544950();
 		unsigned int type;
 		unsigned char fromEdge, toEdge, lane;
 		DecodePathKey_00544950(pathKey, &type, &fromEdge, &toEdge, &lane);
-		cISC4NetworkOccupant_00544950 **neighbour = network->GetTileInfoAtNeighborEdge(occupant, toEdge, 0, 0);
+		cISC4NetworkOccupant **neighbour = network->GetTileInfoAtNeighborEdge(occupant, toEdge, 0, 0);
 		if (!neighbour)
 			return false;
-		cISC4NetworkOccupant_00544950 *next = *neighbour;
+		cISC4NetworkOccupant *next = *neighbour;
 		if (!next)
 			return false;
-		cS3DVector3_00544950 position;
+		cS3DVector3 position;
 		next->AsOccupant()->GetPosition(&position);
 		int nextX, nextZ;
-		DAT_00b43cec_00544950->PositionToCell(position.x, position.z, &nextX, &nextZ);
+		DAT_00b43cec_00544950->PositionToCell(position.x, position.z, nextX, nextZ);
 		if (area.Contains(nextX, nextZ))
 		{
 			unsigned char edge = toEdge;

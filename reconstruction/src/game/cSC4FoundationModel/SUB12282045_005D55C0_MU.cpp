@@ -1,14 +1,9 @@
+#include "cS3DVector3.h"
+
 extern float DAT_00b23030_005D55C0;   // default value of a Vec3 component
-struct Vec3_005D55C0
-{
-    float x, y, z;
-    Vec3_005D55C0() : x(DAT_00b23030_005D55C0), y(DAT_00b23030_005D55C0), z(DAT_00b23030_005D55C0) {}
-    Vec3_005D55C0(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    float &operator[](int i) { return (&x)[i]; }
-};
 struct cS3DBounds_005D55C0
 {
-    Vec3_005D55C0 min, max;
+    cS3DVector3 min, max;
 };
 struct Colour_005D55C0
 {
@@ -20,7 +15,7 @@ struct Vertex_005D55C0
     Colour_005D55C0 colour;   // +0xc
     float u, v;      // +0x10
 };
-void GetSideNormal_005D55C0(Vec3_005D55C0 *normal, int side);   // 0x7f6d10, name inferred
+void GetSideNormal_005D55C0(cS3DVector3 *normal, int side);   // 0x7f6d10, name inferred
 class cLighting_005D55C0   // TODO(layout): only the slot used here is known
 {
 public:
@@ -44,7 +39,7 @@ public:
     virtual void vfn_0x44();
     virtual void vfn_0x48();
     virtual void vfn_0x4c();
-    virtual void GetColour(const Vec3_005D55C0 &normal, unsigned char *red, unsigned char *green, unsigned char *blue);   // +0x50
+    virtual void GetColour(const cS3DVector3 &normal, unsigned char *red, unsigned char *green, unsigned char *blue);   // +0x50
 };
 class cSC4FoundationModel_005D55C0
 {
@@ -163,7 +158,7 @@ void cSC4FoundationModel_005D55C0::SetupVertices(char updateGeometry, char updat
     }
     if (updateColours != 0)
     {
-        Vec3_005D55C0 normal;
+        cS3DVector3 normal(DAT_00b23030_005D55C0);
         for (int side = 0; side <= 3; ++side)
         {
             unsigned char red, green, blue;
@@ -203,7 +198,7 @@ void cSC4FoundationModel_005D55C0::SetupVertices(char updateGeometry, char updat
     }
     if (updateColours != 0)
     {
-        Vec3_005D55C0 normal(0.0f, 1.0f, 0.0f);
+        cS3DVector3 normal(0.0f, 1.0f, 0.0f);
         unsigned char red, green, blue;
         lighting->GetColour(normal, &red, &green, &blue);
         for (int i = 0; i < 4; ++i)

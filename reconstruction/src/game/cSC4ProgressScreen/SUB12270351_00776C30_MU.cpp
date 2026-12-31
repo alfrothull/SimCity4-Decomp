@@ -1,49 +1,11 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZFont.h"
 
 #define SLOT_00776C30(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_00776C30(n) SLOT_00776C30(n##0) SLOT_00776C30(n##4) SLOT_00776C30(n##8) SLOT_00776C30(n##c)
-class cIGZBuffer
-{
-public:
-	SLOT_00776C30(0)
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	SLOT_00776C30(c) SLOT_00776C30(10) SLOT_00776C30(14)
-	virtual bool Lock(unsigned int flags);                 // +0x18
-	virtual void Unlock(unsigned int flags);               // +0x1c
-	SLOT4_00776C30(2)
-	virtual const cRZRect *GetBufferArea();                      // +0x30
-	SLOT_00776C30(34) SLOT_00776C30(38) SLOT_00776C30(3c) SLOT_00776C30(40) SLOT_00776C30(44)
-	virtual void Fill(unsigned int color, const cRZRect *rect);   // +0x48
-	SLOT_00776C30(4c) SLOT_00776C30(50)
-	virtual unsigned int GetPixel(int x, int y);           // +0x54
-	virtual void SetPixel(int x, int y, unsigned int color);   // +0x58
-	SLOT_00776C30(5c) SLOT4_00776C30(6) SLOT_00776C30(70) SLOT_00776C30(74)
-	virtual unsigned int ConvertRGBValueToNative(unsigned char red, unsigned char green, unsigned char blue);   // +0x78
-	virtual void ConvertNativeValueToRGB(unsigned int color, unsigned char *red, unsigned char *green, unsigned char *blue);   // +0x7c
-	SLOT_00776C30(80) SLOT_00776C30(84)
-	virtual void *GetColorSurfaceBits();                               // +0x88
-	virtual int GetColorSurfaceStride();                               // +0x8c
-};
-class cIGZFont_00776C30
-{
-public:
-	SLOT_00776C30(0)
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	SLOT_00776C30(c) SLOT4_00776C30(1) SLOT4_00776C30(2) SLOT4_00776C30(3) SLOT4_00776C30(4) SLOT4_00776C30(5) SLOT4_00776C30(6) SLOT4_00776C30(7) SLOT_00776C30(80) SLOT_00776C30(84) SLOT_00776C30(88)
-	virtual int GetLineHeight();                               // +0x8c
-	SLOT4_00776C30(9) SLOT4_00776C30(a) SLOT4_00776C30(b)
-	virtual int GetStringWidth(const char *text, unsigned int length);   // +0xc0
-	SLOT_00776C30(c4) SLOT_00776C30(c8)
-	virtual void DrawTextLine(cIGZBuffer *buffer, int x, int y, const char *text, unsigned int length, unsigned int color,
-		unsigned int background, int, int);                // +0xcc
-	SLOT_00776C30(d0) SLOT_00776C30(d4) SLOT_00776C30(d8)
-	virtual bool LockSurfaceForFontUse(cIGZBuffer *buffer);            // +0xdc
-	virtual void UnlockSurfaceForFontUse(cIGZBuffer *buffer);              // +0xe0
-};
 class cIGZDisplay_00776C30
 {
 public:
@@ -143,7 +105,7 @@ static __declspec(noinline) void DrawWithMask_00776C30(cIGZBuffer *dest, cIGZBuf
 						{
 							int destX = x + offsetX;
 							unsigned char red, green, blue;
-							dest->ConvertNativeValueToRGB(dest->GetPixel(destX, destY), &red, &green, &blue);
+							dest->ConvertNativeValueToRGB(dest->GetPixel(destX, destY), red, green, blue);
 							unsigned int rest = 255 - opacity;
 							red = static_cast<unsigned char>(((red * rest + 128) >> 8) + (color >> 16));
 							green = static_cast<unsigned char>(((green * rest + 128) >> 8) + (color >> 8));
@@ -173,8 +135,8 @@ private:
 	cRZAutoRefCount<cIGZBuffer> mCanvas;           // +0x0c
 	cRZAutoRefCount<cIGZBuffer> mImage;            // +0x10
 	cRZAutoRefCount<cIGZBuffer> mImageMask;        // +0x14
-	cRZAutoRefCount<cIGZFont_00776C30> mTextFont;           // +0x18
-	cRZAutoRefCount<cIGZFont_00776C30> mTitleFont;          // +0x1c
+	cRZAutoRefCount<cIGZFont> mTextFont;           // +0x18
+	cRZAutoRefCount<cIGZFont> mTitleFont;          // +0x1c
 	char pad_0x20[0xc];
 	cRZString mLines[3];           // +0x2c
 	unsigned int mLineColors[3];   // +0x68
@@ -219,11 +181,11 @@ void cLoadingScreen_00776C30::Draw()
 			int y = mTextArea.top;
 			for (int i = 0; i < 3; ++i)
 			{
-				cIGZFont_00776C30 *font = i != 0 ? mTextFont : mTitleFont;
+				cIGZFont *font = i != 0 ? mTextFont : mTitleFont;
 				if (!mLines[i].empty())
 				{
-					int width = font->GetStringWidth(mLines[i].ToChar(), mLines[i].Strlen());
-					font->DrawTextLine(mCanvas, (mTextArea.Width() - width) / 2, y, mLines[i].ToChar(), mLines[i].Strlen(),
+					int width = font->GetStringWidth(const_cast<char *>(mLines[i].ToChar()), mLines[i].Strlen());
+					font->DrawTextLine(mCanvas, (mTextArea.Width() - width) / 2, y, const_cast<char *>(mLines[i].ToChar()), mLines[i].Strlen(),
 						mLineColors[i], mBackgroundColor, 0, 0);
 				}
 				y += font->GetLineHeight() + 2;

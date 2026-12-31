@@ -1,3 +1,7 @@
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
+#include "cISCResExemplarCohort.h"
 //@@block 0067C380
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -10,11 +14,11 @@ struct C67_0067C380 { V1 V1 V1 virtual bool GetClassObject(unsigned, unsigned, I
 struct Q67_0067C380 { V4 virtual void Post(I67_0067C380*, int); };
 struct M67_0067C380 { V4 V1 virtual bool Get(unsigned, unsigned, Q67_0067C380**); };
 struct SP67_0067C380 { Q67_0067C380* p; void Dtor(); };
-struct S67_0067C380 { int m0; int m4; int m8; };
+struct cGZPersistResourceKey { int m0; int m4; int m8; };
 C67_0067C380* FUN_0090ddf1_0067C380();
 M67_0067C380* FUN_008793ec_0067C380();
 #pragma code_seg(".text$0067C380")
-static __declspec(noinline) void FUN_0067c380_0067C380(int a, S67_0067C380* s, int e)
+static __declspec(noinline) void FUN_0067c380_0067C380(int a, cGZPersistResourceKey* s, int e)
 {
     I67_0067C380* p;
     if (FUN_0090ddf1_0067C380()->GetClassObject(0x46df45e7, 0x65297976, &p)) {
@@ -34,7 +38,7 @@ static __declspec(noinline) void FUN_0067c380_0067C380(int a, S67_0067C380* s, i
 #pragma code_seg()
 struct O67_0067C380 { V1 virtual void AddRef(); virtual void Release(); };
 struct W67_0067C380 {
-    V4 V4 V1 V1 V1 virtual void Fill(S67_0067C380*); V1 V1 V1 virtual void Changed(int);
+    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
     char pad_0xad4[0x2c];
     O67_0067C380* m30;
     void SetParent(O67_0067C380* o, bool notify);
@@ -48,7 +52,7 @@ void W67_0067C380::SetParent(O67_0067C380* o, bool notify)
         m30 = o;
         Changed(0);
         if (notify) {
-            S67_0067C380 s;
+            cGZPersistResourceKey s;
             s.m0 = 0;
             s.m4 = 0;
             s.m8 = 0;
@@ -62,7 +66,7 @@ void W67_0067C380::SetParent(O67_0067C380* o, bool notify)
 //@@block 0067C510
 #pragma code_seg()
 struct W67_0067C510 {
-    V4 V4 V1 V1 V1 virtual void Fill(S67_0067C380*); V1 V1 V1 virtual void Changed(int);
+    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
     char pad_0xad4[0x2c];
     O67_0067C380* m30;
     void SetCohort(O67_0067C380* o, bool notify);
@@ -76,7 +80,7 @@ void W67_0067C510::SetCohort(O67_0067C380* o, bool notify)
         m30 = o;
         Changed(0);
         if (notify) {
-            S67_0067C380 s;
+            cGZPersistResourceKey s;
             s.m0 = 0;
             s.m4 = 0;
             s.m8 = 0;
@@ -91,7 +95,7 @@ void W67_0067C510::SetCohort(O67_0067C380* o, bool notify)
 #include <algorithm>
 #pragma code_seg()
 struct W67_0067C380_0067DA00 {
-    V4 V4 V1 V1 V1 virtual void Fill(S67_0067C380*); V1 V1 V1 virtual void Changed(int);
+    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
     char pad4[0x2c];
     O67_0067C380* m30;
     void Set(O67_0067C380* o, bool notify);
@@ -99,7 +103,7 @@ struct W67_0067C380_0067DA00 {
 #pragma code_seg()
 #pragma code_seg()
 struct W67_0067C510_0067DA00 {
-    V4 V4 V1 V1 V1 virtual void Fill(S67_0067C380*); V1 V1 V1 virtual void Changed(int);
+    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
     char pad4[0x2c];
     O67_0067C380* m30;
     void SetCohort(O67_0067C380* o, bool notify);
@@ -113,7 +117,7 @@ struct Ref5_0067DA00 {
 };
 struct Pair5_0067DA00 { unsigned id; Ref5_0067DA00 ref; };
 struct Less5_0067DA00 { Less5_0067DA00() {} bool operator()(const Pair5_0067DA00 &a, const Pair5_0067DA00 &b) const { return a.id < b.id; } };
-struct Prim5_0067DA00 { V4 V4 V1 V1 V1 virtual void Fill(S67_0067C380 *); char pad[0x18]; };
+struct Prim5_0067DA00 { V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey *); char pad[0x18]; };
 struct Holder5_0067DA00 {
     virtual void AddProperty(Prop5_0067DA00 *p, bool notify);
     char pad[0x14];
@@ -144,7 +148,7 @@ void Outer5_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
             it->ref = p;
         if (notify)
         {
-            S67_0067C380 s;
+            cGZPersistResourceKey s;
             s.m0 = 0;
             s.m4 = 0;
             s.m8 = 0;
@@ -180,7 +184,7 @@ void Outer5b_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
             it->ref = p;
         if (notify)
         {
-            S67_0067C380 s;
+            cGZPersistResourceKey s;
             s.m0 = 0;
             s.m4 = 0;
             s.m8 = 0;
@@ -199,48 +203,18 @@ void Outer5b_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
 //@@block 0067C380
 #pragma code_seg()
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-class cISCProperty_0067C6C0;
-class cISCPropertyHolder_0067C6C0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual bool HasProperty(uint32_t id) = 0;                     // +0x0c
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual cISCProperty_0067C6C0 *GetProperty(uint32_t id) = 0;            // +0x24
-};
-class cISCResExemplarCohort_0067C6C0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual cISCPropertyHolder_0067C6C0 *AsISCPropertyHolder() = 0;            // +0x24
-};
 // smart pointer whose assignment is not inlined
 class cPropertyRef_0067C6C0
 {
 public:
-	cPropertyRef_0067C6C0 &operator=(cISCProperty_0067C6C0 *property);               // 0x005447B0
+	cPropertyRef_0067C6C0 &operator=(cISCProperty *property);               // 0x005447B0
 
-	cISCProperty_0067C6C0 *object;
+	cISCProperty *object;
 };
 struct tPropertyEntry_0067C6C0
 {
 	// codegen-only: assigning to the member directly swaps ebx and ebp in both callers (26 lines)
-	void SetProperty(cISCProperty_0067C6C0 *newProperty) { property = newProperty; }
+	void SetProperty(cISCProperty *newProperty) { property = newProperty; }
 
 	uint32_t id;
 	cPropertyRef_0067C6C0 property;
@@ -262,7 +236,7 @@ public:
 	virtual bool RemoveProperty(uint32_t id, bool notify);         // 0x005FEBC0
 
 	char pad_0x04[0x10];
-	cISCResExemplarCohort_0067C6C0 *cohort;                                       // +0x14
+	cISCResExemplarCohort *cohort;                                       // +0x14
 	std::vector<tPropertyEntry_0067C6C0> properties;                        // +0x18
 };
 class cGZPersistResource_0067C6C0
@@ -271,7 +245,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetKey(S67_0067C380 *key);                   // +0x2c
+	virtual void GetKey(cGZPersistResourceKey *key);                   // +0x2c
 	char pad_0x04[0x18];
 };
 class cSCResExemplarCohort_0067C6C0 : public cGZPersistResource_0067C6C0, public cSCPropertyHolder_0067C6C0
@@ -301,7 +275,7 @@ bool cSCResExemplarCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 		}
 		if (notify)
 		{
-			S67_0067C380 key;     // type, group, instance
+			cGZPersistResourceKey key;     // type, group, instance
 			key.m0 = 0;
 			key.m4 = 0;
 			key.m8 = 0;
@@ -329,7 +303,7 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 		}
 		if (notify)
 		{
-			S67_0067C380 key;     // type, group, instance
+			cGZPersistResourceKey key;     // type, group, instance
 			key.m0 = 0;
 			key.m4 = 0;
 			key.m8 = 0;
@@ -346,60 +320,6 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 
 //@@block 0067C380
 #pragma code_seg()
-class cISCProperty_0067C7B0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t GetPropertyID() = 0;                          // +0x0c
-};
-class cISCPropertyHolder_0067C7B0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual bool HasProperty(uint32_t id) = 0;                     // +0x0c
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual cISCProperty_0067C7B0 *GetProperty(uint32_t id) = 0;            // +0x24
-};
-class cISCResExemplar_0067C7B0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual void vfn_0x24() = 0;
-	virtual void vfn_0x28() = 0;
-	virtual void GetKey(S67_0067C380 *key) = 0;                   // +0x2c
-};
-class cISCResExemplarCohort_0067C7B0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual cISCPropertyHolder_0067C7B0 *AsISCPropertyHolder() = 0;          // +0x24
-	virtual void vfn_0x28() = 0;
-	virtual void GetKey(S67_0067C380 *key) = 0;                    // +0x2c
-};
 // smart pointer with a copy constructor and an assignment that tests for itself
 class cPropertyRef_0067C7B0
 {
@@ -415,9 +335,9 @@ public:
 		if (object)
 			object->Release();
 	}
-	cPropertyRef_0067C7B0 &operator=(cISCProperty_0067C7B0 *property)
+	cPropertyRef_0067C7B0 &operator=(cISCProperty *property)
 	{
-		cISCProperty_0067C7B0 *old = object;
+		cISCProperty *old = object;
 		if (property != old)
 		{
 			if (property)
@@ -435,7 +355,7 @@ public:
 		return *this;
 	}
 
-	cISCProperty_0067C7B0 *object;
+	cISCProperty *object;
 };
 struct tPropertyEntry_0067C7B0
 {
@@ -449,11 +369,11 @@ public:
 
 	char pad_0x04[4];
 	std::vector<tPropertyEntry_0067C7B0> ownProperties;                     // +0x08
-	cISCResExemplarCohort_0067C7B0 *cohort;                                 // +0x14
+	cISCResExemplarCohort *cohort;                                 // +0x14
 	std::vector<tPropertyEntry_0067C7B0> properties;                        // +0x18
 };
 class cGZPersistResource_0067C7B0 { public: virtual void vfn_0x00(); char pad_0x04[0x14]; };   // vtable 0x00AD8BEC, not used here
-class cSCResExemplarCohort_0067C7B0 : public cISCResExemplarCohort_0067C7B0, public cGZPersistResource_0067C7B0, public cSCPropertyHolder_0067C7B0   // property holder at +0x1c
+class cSCResExemplarCohort_0067C7B0 : public cISCResExemplarCohort, public cGZPersistResource_0067C7B0, public cSCPropertyHolder_0067C7B0   // property holder at +0x1c
 {
 public:
 	virtual void RemoveAllProperties(bool notify);
@@ -479,16 +399,16 @@ void cSCResExemplarCohort_0067C7B0::RemoveAllProperties(bool notify)
 	}
 	if (changed && notify)
 	{
-		S67_0067C380 key;     // type, group, instance
+		cGZPersistResourceKey key;     // type, group, instance
 		key.m0 = 0;
 		key.m4 = 0;
 		key.m8 = 0;
-		GetKey(&key);
+		GetKey(key);
 		FUN_0067c380_0067C380(0x853d11f1, &key, reinterpret_cast<int>(this));
 	}
 }
 #pragma code_seg()
-class cSCResExemplar_0067C7B0 : public cISCResExemplar_0067C7B0, public cGZPersistResource_0067C7B0, public cSCPropertyHolder_0067C7B0   // property holder at +0x1c
+class cSCResExemplar_0067C7B0 : public cISCResExemplar, public cGZPersistResource_0067C7B0, public cSCPropertyHolder_0067C7B0   // property holder at +0x1c
 {
 public:
 	virtual void RemoveAllProperties(bool notify);
@@ -510,11 +430,11 @@ void cSCResExemplar_0067C7B0::RemoveAllProperties(bool notify)
 	}
 	if (changed && notify)
 	{
-		S67_0067C380 key;     // type, group, instance
+		cGZPersistResourceKey key;     // type, group, instance
 		key.m0 = 0;
 		key.m4 = 0;
 		key.m8 = 0;
-		GetKey(&key);
+		GetKey(key);
 		FUN_0067c380_0067C380(0xc53d10aa, &key, reinterpret_cast<int>(this));
 	}
 }

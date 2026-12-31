@@ -4,22 +4,15 @@
 #include <new>
 #include <math.h>
 #include <stddef.h>
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
 #pragma intrinsic(sqrt, fabs, acos)
-typedef int int32_t;
-typedef unsigned int uint32_t;
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30(); virtual void vfn_0x0c_00501C30(); virtual void vfn_0x10_00501C30();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00501C30 {
-	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00501C30 { cIGZAllocatorService_00501C30 *p; ~AllocHold_00501C30(); };   // 0x411870
-extern cIGZAllocatorService_00501C30 *DAT_00b207e4_00501C30;   // 0xB207E4
+struct AllocHold_00501C30 { cIGZAllocatorService *p; ~AllocHold_00501C30(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_00501C30;   // 0xB207E4
 
 template <class T> class ListAlloc_00501C30
 {
@@ -33,7 +26,7 @@ public:
 	template <class U> ListAlloc_00501C30(const ListAlloc_00501C30<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00501C30 *Service_00501C30()
+	static cIGZAllocatorService *Service_00501C30()
 	{
 		if (DAT_00b207e4_00501C30 == 0)
 		{
@@ -61,37 +54,37 @@ extern const float DAT_00b098f4_00501C30;  // 1.0f
 inline float LengthSquared(float x, float y, float z) { return x * x + y * y + z * z; }
 
 // codegen-only: __forceinline on Normalize; the binary has it expanded everywhere, the plain inline form stays a call (tested here).
-class cS3DVector3_00501C30
+class cS3DVector3
 {
 public:
-	cS3DVector3_00501C30() {}
-	cS3DVector3_00501C30(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_00501C30(const cS3DVector3_00501C30 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_00501C30 &operator=(const cS3DVector3_00501C30 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	cS3DVector3() {}
+	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
 	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-	cS3DVector3_00501C30 &operator+=(const cS3DVector3_00501C30 &other) { x += other.x; y += other.y; z += other.z; return *this; }
+	cS3DVector3 &operator+=(const cS3DVector3 &other) { x += other.x; y += other.y; z += other.z; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	// a loop over the components, as in 004FD420: the binary keeps the factor on the x87 stack after the last product
-	inline cS3DVector3_00501C30 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (*this)[i] *= factor; return *this; }
-	cS3DVector3_00501C30 operator-() const { return cS3DVector3_00501C30(-x, -y, -z); }
-	float Dot(const cS3DVector3_00501C30 &other) const { return z * other.z + y * other.y + x * other.x; }
-	cS3DVector3_00501C30 Cross(const cS3DVector3_00501C30 &o) const { return cS3DVector3_00501C30(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
+	inline cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (*this)[i] *= factor; return *this; }
+	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
+	float Dot(const cS3DVector3 &other) const { return z * other.z + y * other.y + x * other.x; }
+	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 	float LengthSquared() const { return ::LengthSquared(x, y, z); }
 	inline float Length() const { return (float)sqrt(LengthSquared()); }
 	__forceinline void Normalize() { *this *= DAT_00b098f4_00501C30 / Length(); }
 	float x, y, z;
 };
-inline cS3DVector3_00501C30 operator-(const cS3DVector3_00501C30 &a, const cS3DVector3_00501C30 &b) { return cS3DVector3_00501C30(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_00501C30 operator*(const cS3DVector3_00501C30 &a, float factor) { return cS3DVector3_00501C30(a.x * factor, a.y * factor, a.z * factor); }
-extern const cS3DVector3_00501C30 DAT_00b09904_00501C30;   // (0, 0, 1), the direction of the model
+inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline cS3DVector3 operator*(const cS3DVector3 &a, float factor) { return cS3DVector3(a.x * factor, a.y * factor, a.z * factor); }
+extern const cS3DVector3 DAT_00b09904_00501C30;   // (0, 0, 1), the direction of the model
 
 struct cS3DQuaternion_00501C30
 {
-	cS3DVector3_00501C30 axis;
+	cS3DVector3 axis;
 	float w;
 	// Shortest rotation that turns one direction into the other, expanded in 004FD420 and 00535560 too.
 	// codegen-only: __forceinline, the plain member stays a call (tested), the binary expands it.
-	__forceinline void SetRotationBetween(const cS3DVector3_00501C30 &from, const cS3DVector3_00501C30 &to)
+	__forceinline void SetRotationBetween(const cS3DVector3 &from, const cS3DVector3 &to)
 	{
 		float cosine = from.Dot(to);
 		if (cosine >= 0.9999f)
@@ -111,7 +104,7 @@ struct cS3DQuaternion_00501C30
 		}
 		else
 		{
-			cS3DVector3_00501C30 normal = from.Cross(to);
+			cS3DVector3 normal = from.Cross(to);
 			normal.Normalize();
 			normal *= (float)sqrt((1.0f - cosine) * 0.5f);
 			axis = normal;
@@ -120,16 +113,7 @@ struct cS3DQuaternion_00501C30
 	}
 };
 
-class cISC4Occupant_00501C30
-{
-public:
-	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30(); virtual void vfn_0x0c_00501C30(); virtual void vfn_0x10_00501C30(); virtual void vfn_0x14_00501C30();
-	virtual void vfn_0x18_00501C30(); virtual void vfn_0x1c_00501C30();
-	virtual void GetPosition(cS3DVector3_00501C30 &position);                                    // +0x20
-	virtual void vfn_0x24_00501C30();
-	virtual void GetBoundingBox(cS3DVector3_00501C30 &minimum, cS3DVector3_00501C30 &maximum);             // +0x28
-};
-typedef std::list<cISC4Occupant_00501C30 *, ListAlloc_00501C30<cISC4Occupant_00501C30 *> > OccupantList_00501C30;
+typedef std::list<cISC4Occupant *, ListAlloc_00501C30<cISC4Occupant *> > OccupantList_00501C30;
 
 class cISC4OccupantManager_00501C30
 {
@@ -140,8 +124,8 @@ public:
 	virtual void vfn_0x48_00501C30(); virtual void vfn_0x4c_00501C30(); virtual void vfn_0x50_00501C30(); virtual void vfn_0x54_00501C30(); virtual void vfn_0x58_00501C30(); virtual void vfn_0x5c_00501C30();
 	virtual void vfn_0x60_00501C30(); virtual void vfn_0x64_00501C30(); virtual void vfn_0x68_00501C30(); virtual void vfn_0x6c_00501C30(); virtual void vfn_0x70_00501C30(); virtual void vfn_0x74_00501C30();
 	virtual void vfn_0x78_00501C30(); virtual void vfn_0x7c_00501C30(); virtual void vfn_0x80_00501C30(); virtual void vfn_0x84_00501C30(); virtual void vfn_0x88_00501C30(); virtual void vfn_0x8c_00501C30();
-	virtual void GetOccupantsOfType(OccupantList_00501C30 &list, const cS3DVector3_00501C30 &minimum, const cS3DVector3_00501C30 &maximum, int32_t type, int32_t flags);    // +0x90
-	virtual void GetOccupantsOfGroup(OccupantList_00501C30 &list, const cS3DVector3_00501C30 &minimum, const cS3DVector3_00501C30 &maximum, uint32_t group, int32_t flags);  // +0x94
+	virtual void GetOccupantsOfType(OccupantList_00501C30 &list, const cS3DVector3 &minimum, const cS3DVector3 &maximum, int32_t type, int32_t flags);    // +0x90
+	virtual void GetOccupantsOfGroup(OccupantList_00501C30 &list, const cS3DVector3 &minimum, const cS3DVector3 &maximum, uint32_t group, int32_t flags);  // +0x94
 	virtual void vfn_0x98_00501C30(); virtual void vfn_0x9c_00501C30(); virtual void vfn_0xa0_00501C30(); virtual void vfn_0xa4_00501C30(); virtual void vfn_0xa8_00501C30(); virtual void vfn_0xac_00501C30();
 	virtual void vfn_0xb0_00501C30(); virtual void vfn_0xb4(); virtual void vfn_0xb8_00501C30(); virtual void vfn_0xbc_00501C30();
 	virtual void ReleaseOccupantList(OccupantList_00501C30 &list);                                   // +0xc0
@@ -153,22 +137,9 @@ public:
 	virtual void vfn_0x18_00501C30(); virtual void vfn_0x1c_00501C30(); virtual void vfn_0x20_00501C30(); virtual void vfn_0x24_00501C30(); virtual void vfn_0x28_00501C30();
 	virtual bool LocationIsInBounds(float x, float z);                                     // +0x2c
 };
-struct cCityObject_00501C30 { char pad_0x000[0xa98]; int32_t occupantType; };
-class cISC4City_00501C30
-{
-public:
-	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30(); virtual void vfn_0x0c_00501C30(); virtual void vfn_0x10_00501C30(); virtual void vfn_0x14_00501C30();
-	virtual void vfn_0x18_00501C30(); virtual void vfn_0x1c_00501C30(); virtual void vfn_0x20_00501C30(); virtual void vfn_0x24_00501C30(); virtual void vfn_0x28_00501C30(); virtual void vfn_0x2c_00501C30();
-	virtual void vfn_0x30_00501C30(); virtual void vfn_0x34_00501C30(); virtual void vfn_0x38_00501C30(); virtual void vfn_0x3c_00501C30(); virtual void vfn_0x40_00501C30(); virtual void vfn_0x44_00501C30();
-	virtual void vfn_0x48_00501C30(); virtual void vfn_0x4c_00501C30(); virtual void vfn_0x50_00501C30(); virtual void vfn_0x54_00501C30(); virtual void vfn_0x58_00501C30(); virtual void vfn_0x5c_00501C30();
-	virtual void vfn_0x60_00501C30(); virtual void vfn_0x64_00501C30(); virtual void vfn_0x68_00501C30(); virtual void vfn_0x6c_00501C30(); virtual void vfn_0x70_00501C30(); virtual void vfn_0x74_00501C30();
-	virtual void vfn_0x78_00501C30(); virtual void vfn_0x7c_00501C30(); virtual void vfn_0x80_00501C30(); virtual void vfn_0x84_00501C30(); virtual void vfn_0x88_00501C30(); virtual void vfn_0x8c_00501C30();
-	virtual void vfn_0x90_00501C30(); virtual void vfn_0x94_00501C30(); virtual void vfn_0x98_00501C30(); virtual void vfn_0x9c_00501C30(); virtual void vfn_0xa0_00501C30(); virtual void vfn_0xa4_00501C30();
-	virtual void vfn_0xa8_00501C30(); virtual void vfn_0xac_00501C30(); virtual void vfn_0xb0_00501C30();
-	virtual cCityObject_00501C30 *vfn_0xb4();
-};
+struct cISC4AutomataManager { char pad_0x000[0xa98]; int32_t occupantType; };
 extern cISTETerrain_00501C30 *DAT_00b43cf4_00501C30;
-extern cISC4City_00501C30 *DAT_00b43cec_00501C30;
+extern cISC4City *DAT_00b43cec_00501C30;
 extern cISC4OccupantManager_00501C30 *DAT_00b43d0c_00501C30;
 class cAutomataSoundManager_00501C30
 {
@@ -185,22 +156,22 @@ class cSC4AutomataOccupant_00501C30
 public:
 	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30(); virtual void vfn_0x0c_00501C30(); virtual void vfn_0x10_00501C30(); virtual void vfn_0x14_00501C30();
 	virtual void vfn_0x18_00501C30(); virtual void vfn_0x1c_00501C30(); virtual void vfn_0x20_00501C30(); virtual void vfn_0x24_00501C30();
-	virtual void GetBoundingBox(cS3DVector3_00501C30 &minimum, cS3DVector3_00501C30 &maximum);             // +0x28
+	virtual void GetBoundingBox(cS3DVector3 &minimum, cS3DVector3 &maximum);             // +0x28
 };
 class cSC4Airplane_00501C30 : public cAutomatonBase_00501C30, public cSC4AutomataOccupant_00501C30
 {
 public:
-	float GetAltitude_00501C30(const cS3DVector3_00501C30 &position);   // 0x004FB0B0
+	float GetAltitude_00501C30(const cS3DVector3 &position);   // 0x004FB0B0
 	void DetectCollisions();
 
 	char pad_0x008[0x38];
-	cS3DVector3_00501C30 mPosition;      // +0x40
+	cS3DVector3 mPosition;      // +0x40
 	char pad_0x04c[0xc];
-	cS3DVector3_00501C30 mDirection;     // +0x58
+	cS3DVector3 mDirection;     // +0x58
 	char pad_0x064[0x184];
 	bool mIsJet;                // +0x1e8
 	char pad_0x1e9[0x4b];
-	cS3DVector3_00501C30 mVelocity;      // +0x234
+	cS3DVector3 mVelocity;      // +0x234
 	char pad_0x240[8];
 	float mHeading;             // +0x248
 };
@@ -210,7 +181,7 @@ void cSC4Airplane_00501C30::DetectCollisions()
 {
 	if (!DAT_00b43cf4_00501C30->LocationIsInBounds(mPosition.x, mPosition.z))
 		return;
-	cS3DVector3_00501C30 minimum, maximum;
+	cS3DVector3 minimum, maximum;
 	GetBoundingBox(minimum, maximum);
 	OccupantList_00501C30 occupants;
 	DAT_00b43d0c_00501C30->GetOccupantsOfGroup(occupants, minimum, maximum, 0x278128a0, -1);
@@ -224,7 +195,7 @@ void cSC4Airplane_00501C30::DetectCollisions()
 			if (lowest > maximum.y)
 				minimum.y = maximum.y - 1.0f;
 		}
-		int32_t occupantType = DAT_00b43cec_00501C30->vfn_0xb4()->occupantType;
+		int32_t occupantType = DAT_00b43cec_00501C30->GetAircraftManager()->occupantType;
 		DAT_00b43d0c_00501C30->GetOccupantsOfType(occupants, minimum, maximum, occupantType, -1);
 		if (occupants.empty())
 			DAT_00b43d0c_00501C30->GetOccupantsOfGroup(occupants, minimum, maximum, 0xc772bf98, -1);
@@ -238,16 +209,16 @@ void cSC4Airplane_00501C30::DetectCollisions()
 			sounds->StartSound(7);
 			sounds->StartSound(7);
 		}
-		cISC4Occupant_00501C30 *occupant = occupants.front();
-		cS3DVector3_00501C30 center_00501C30(DAT_00b21b00_00501C30, DAT_00b21b00_00501C30, DAT_00b21b00_00501C30);
-		occupant->GetPosition(center_00501C30);
-		cS3DVector3_00501C30 boxMinimum, boxMaximum;
-		occupant->GetBoundingBox(boxMinimum, boxMaximum);
+		cISC4Occupant *occupant = occupants.front();
+		cS3DVector3 center_00501C30(DAT_00b21b00_00501C30, DAT_00b21b00_00501C30, DAT_00b21b00_00501C30);
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&center_00501C30));
+		cS3DVector3 boxMinimum, boxMaximum;
+		occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&boxMinimum), reinterpret_cast<cS3DVector3 *>(&boxMaximum));
 
 		// Where the line from the occupant through the airplane leaves the bounding box.
-		const cS3DVector3_00501C30 &position = mPosition;
+		const cS3DVector3 &position = mPosition;
 		float scale = 100.0f;
-		cS3DVector3_00501C30 hit;
+		cS3DVector3 hit;
 		hit.x = position.x - center_00501C30.x;
 		hit.y = position.y - center_00501C30.y;
 		hit.z = position.z - center_00501C30.z;
@@ -280,35 +251,35 @@ void cSC4Airplane_00501C30::DetectCollisions()
 		hit += center_00501C30;
 
 		// Normal of the box side nearest to that point.
-		cS3DVector3_00501C30 normal(DAT_00b21b00_00501C30, DAT_00b21b00_00501C30, DAT_00b21b00_00501C30);
+		cS3DVector3 normal(DAT_00b21b00_00501C30, DAT_00b21b00_00501C30, DAT_00b21b00_00501C30);
 		float nearest = 3.4028235e38f;
 		float west = (float)fabs(hit.x - boxMinimum.x);
 		if (west < nearest)
 		{
 			nearest = west;
-			normal = cS3DVector3_00501C30(-1.0f, 0.0f, 0.0f);
+			normal = cS3DVector3(-1.0f, 0.0f, 0.0f);
 		}
 		float east = (float)fabs(hit.x - boxMaximum.x);
 		if (east < nearest)
 		{
 			nearest = east;
-			normal = cS3DVector3_00501C30(1.0f, 0.0f, 0.0f);
+			normal = cS3DVector3(1.0f, 0.0f, 0.0f);
 		}
 		float top = (float)fabs(hit.y - boxMaximum.y);
 		if (top < nearest)
 		{
 			nearest = top;
-			normal = cS3DVector3_00501C30(0.0f, 1.0f, 0.0f);
+			normal = cS3DVector3(0.0f, 1.0f, 0.0f);
 		}
 		float north = (float)fabs(hit.z - boxMinimum.z);
 		if (north < nearest)
 		{
 			nearest = north;
-			normal = cS3DVector3_00501C30(0.0f, 0.0f, -1.0f);
+			normal = cS3DVector3(0.0f, 0.0f, -1.0f);
 		}
 		float south = (float)fabs(hit.z - boxMaximum.z);
 		if (south < nearest)
-			normal = cS3DVector3_00501C30(0.0f, 0.0f, 1.0f);
+			normal = cS3DVector3(0.0f, 0.0f, 1.0f);
 
 		float impact = std::max(0.1f, (-normal).Dot(mVelocity));
 		if (normal[1] == 0.0f)
@@ -324,7 +295,7 @@ void cSC4Airplane_00501C30::DetectCollisions()
 			mDirection = mVelocity;
 			if (mDirection.Length() > 0.0001f)
 				mDirection.Normalize();
-			cS3DVector3_00501C30 level(mDirection.x, 0.0f, mDirection.z);
+			cS3DVector3 level(mDirection.x, 0.0f, mDirection.z);
 			float length = level.Length();
 			if (length > 0.0001f)
 				level *= DAT_00b098f4_00501C30 / length;
@@ -332,7 +303,7 @@ void cSC4Airplane_00501C30::DetectCollisions()
 			rotation.SetRotationBetween(DAT_00b09904_00501C30, level);
 			float sine = (float)sqrt(1.0f - rotation.w * rotation.w);
 			float angle = (float)acos(rotation.w) * 2.0f;
-			cS3DVector3_00501C30 axis = rotation.axis * (fabs(sine) < 0.0001f ? 1.0f : 1.0f / sine);
+			cS3DVector3 axis = rotation.axis * (fabs(sine) < 0.0001f ? 1.0f : 1.0f / sine);
 			if (axis.y < 0.0f)
 				angle = -angle;
 			mHeading = -angle;

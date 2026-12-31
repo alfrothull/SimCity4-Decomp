@@ -1,4 +1,5 @@
-struct G222V_004FAF80 { float x, y, z; G222V_004FAF80() {} G222V_004FAF80(float a, float b, float c) { x = a; y = b; z = c; } };
+#include "cS3DVector3.h"
+
 struct G222S1_004FAF80 {
     virtual void d0();
     virtual void d1();
@@ -121,7 +122,7 @@ struct cSC4Aircraft {
     virtual void d5();
     virtual void d6();
     virtual void d7();
-    virtual void V8(G222V_004FAF80 *v);
+    virtual void V8(cS3DVector3 *v);
     virtual void d9();
     virtual void d10();
     virtual void d11();
@@ -213,7 +214,7 @@ extern const float DAT_00a94810;
 bool cSC4Aircraft::PlaceSelf()
 {
     if (V86()) {
-        G222V_004FAF80 v(DAT_00b21af8, DAT_00b21af8, DAT_00b21af8);
+        cS3DVector3 v(DAT_00b21af8, DAT_00b21af8, DAT_00b21af8);
         G222S2_004FAF80 *s2 = DAT_00b43cf4;
         int n1 = DAT_00b43cec->V93();
         v.x = (float)G222Pow_00913a46(DAT_00b21af4, DAT_00a80990, (double)n1);

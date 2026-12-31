@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 struct G232W_00430680;
 struct G232P_00430680;
 struct G232S_00430680;
@@ -173,7 +174,6 @@ void *__cdecl G232New_009133DA(unsigned n);
 G232S_00430680 *__cdecl G232Svc_0090DDF1();
 extern G232G_00430680 *DAT_00b43dc8;
 extern G232H_00430680 *DAT_00b43ccc;
-struct G232Sub_00430680 { void Sub_0089058F(); };
 struct G232B_00430680 {
     char pad_0xad0[4];
     char sub4[0x1c-4];
@@ -213,7 +213,7 @@ bool G232B_00430680::Init()
         }
         inited = true;
     }
-    ((G232Sub_00430680 *)sub30)->Sub_0089058F();
+    ((cRZTimer *)sub30)->Restart();
     void *m = G232New_009133DA(0x2c);
     G232O_00430680 *o = m ? ((G232M_00430680 *)m)->Ctor_009134D6() : 0;
     o->Setid(0xcb7cb509);

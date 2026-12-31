@@ -1,6 +1,4 @@
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4City.h"
 
 struct cCellRect_004AFCE0 { int left, top, right, bottom; };
 class cISC4NetworkOccupant_004AFCE0
@@ -18,14 +16,7 @@ public:
 	VFN4_004AFCE0(0x0) VFN4_004AFCE0(0x1) VFN4_004AFCE0(0x2) VFN4_004AFCE0(0x3) VFN4_004AFCE0(0x4) VFN4_004AFCE0(0x5) VFN4_004AFCE0(0x6) VFN4_004AFCE0(0x7) VFN4_004AFCE0(0x8) VFN4_004AFCE0(0x9) VFN4_004AFCE0(0xa) VFN4_004AFCE0(0xb)
 	virtual cISC4NetworkOccupant_004AFCE0 *AsNetworkOccupant();    // +0xc0
 };
-class cISC4City_004AFCE0
-{
-public:
-	VFN4_004AFCE0(0x0) VFN4_004AFCE0(0x1) VFN4_004AFCE0(0x2) VFN4_004AFCE0(0x3) VFN4_004AFCE0(0x4) VFN4_004AFCE0(0x5) VFN4_004AFCE0(0x6) VFN4_004AFCE0(0x7)
-	virtual void vfn_0x80_004AFCE0();
-	virtual void *GetLotManager();                   // +0x84
-};
-extern cISC4City_004AFCE0 *DAT_00b43cec_004AFCE0;   // 0xB43CEC
+extern cISC4City *DAT_00b43cec_004AFCE0;   // 0xB43CEC
 
 // field widths as 0x004AEC70 writes them
 struct tRoadNeighborInfo_004AFCE0

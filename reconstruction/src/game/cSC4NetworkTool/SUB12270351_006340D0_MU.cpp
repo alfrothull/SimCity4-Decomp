@@ -1,18 +1,7 @@
 #include <vector>
 #include <map>
 #include <hash_set>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-struct cISC4NetworkOccupant_006340D0
-{
-	virtual void vfn_0x00_006340D0(); virtual void vfn_0x04_006340D0(); virtual void vfn_0x08_006340D0(); virtual void vfn_0x0c_006340D0(); virtual void vfn_0x10_006340D0();
-	virtual void vfn_0x14_006340D0(); virtual void vfn_0x18_006340D0(); virtual void vfn_0x1c_006340D0(); virtual void vfn_0x20_006340D0(); virtual void vfn_0x24_006340D0();
-	virtual void vfn_0x28_006340D0(); virtual void vfn_0x2c_006340D0();
-	virtual uint32_t GetNetworkFlag();                               // +0x30
-	virtual bool GetConnectionNodeEdgeTypes(uint32_t *first, uint32_t *second);      // +0x34
-};
+#include "cISC4NetworkOccupant.h"
 
 bool PiecesAreCompatible_006340D0(uint32_t first, uint32_t second);            // 0x00729EC0
 extern const uint32_t gNetworkFlags_006340D0[13];                              // 0x00AA89C4
@@ -21,7 +10,7 @@ struct tCellInfo_006340D0
 {
 	int x, z;
 	uint32_t networkFlags;            // +0x08
-	cISC4NetworkOccupant_006340D0 *occupant;   // +0x0c
+	cISC4NetworkOccupant *occupant;   // +0x0c
 	char pad_0x10[8];
 	uint32_t edgeFlags[13];           // +0x18
 	char pad_0x4c[0x56 - 0x4c];
@@ -96,7 +85,7 @@ void cSC4NetworkTool_006340D0::SolveCells(CellSet_006340D0 &open, CellSet_006340
 					uint32_t firstPiece, secondPiece;
 					if ((info->occupant->GetNetworkFlag() & 0x1fff) != info->networkFlags)
 						fits = false;
-					else if (info->occupant->GetConnectionNodeEdgeTypes(&firstPiece, &secondPiece))
+					else if (info->occupant->GetConnectionNodeEdgeTypes(firstPiece, secondPiece))
 					{
 						uint32_t edges = info->edgeFlags[network];
 						if ((edges & 0xf8f8f8f8) || !PiecesAreCompatible_006340D0(firstPiece, edges) || !PiecesAreCompatible_006340D0(edges, secondPiece))

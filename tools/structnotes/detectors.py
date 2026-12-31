@@ -68,11 +68,13 @@ HEADER = {'shape-macro': rx(r'^[ \t]*#[ \t]*if(?:n?def)?[ \t]+[^\n]*SC4_MODEL_\w
 OBJECT = re.compile(r'\bselectany\b|^(?:else|return|throw|delete|goto)\b|^[^(]*\w\s*\(\s*["\'\d&-]')     # defines data, or is a statement
 PASTE = re.compile(r'(\w*)\s*##\s*(\w*)')
 WORDS = re.compile(r'\w+')
+RESULT = re.compile(r'\)\s*->\s*(\w+)')
 
 
 def unused_declarations(source):
     """Prototypes and types whose name occurs once in the file. Not: objects, specialisations of a template, types of which another
-    name or an enumerator is used, names a macro puts together with ##."""
+    name or an enumerator is used, names a macro puts together with ##, types that only the result of a call has: GetDate()->Year()
+    uses a member of Date, which no other type of the file has."""
     seen = {}
     for w in WORDS.findall(source.mask):
         seen[w] = seen.get(w, 0) + 1
@@ -84,6 +86,12 @@ def unused_declarations(source):
 
     def pasted(name):
         return any(name.startswith(x) and name.endswith(y) and name[len(x):len(name) - len(y)] in seen for x, y in ends)
+
+    results = set(RESULT.findall(source.mask))
+
+    def result_of_call(name):
+        members = results & set(WORDS.findall(source.mask[slice(*source.types[name][2:4])]))
+        return any(not any(re.search(r'\b%s\b' % m, source.mask[t[2]:t[3]]) for n, t in source.types.items() if n != name) for m in members)
 
     def lives_on(name):
         _, body, a, e = source.types[name]
@@ -97,7 +105,7 @@ def unused_declarations(source):
         return any(seen[w] > 1 for w in WORDS.findall(tail))
     protos = [n for n, t in source.decls.items() if '(' in t and not t.startswith(('typedef', 'template', 'extern template')) and not OBJECT.search(t)]
     return [n for n in protos if seen.get(n) == 1 and not pasted(n)] + \
-        [n for n in source.types if seen.get(n) == 1 and not pasted(n) and not lives_on(n)]
+        [n for n in source.types if seen.get(n) == 1 and not pasted(n) and not lives_on(n) and not result_of_call(n)]
 
 
 def hits(table, names, text, shown, group=None):

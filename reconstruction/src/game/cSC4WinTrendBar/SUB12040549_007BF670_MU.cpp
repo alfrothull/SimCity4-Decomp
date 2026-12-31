@@ -1,7 +1,8 @@
 #include <vector>
+#include "SC4Point.h"
+
 // 2D curve point; the user copy ctor lets cl forward the pushed values
-struct Pt_007BF670 { float x, y; Pt_007BF670() {} Pt_007BF670(float x_, float y_) : x(x_), y(y_) {} Pt_007BF670(const Pt_007BF670 &o) : x(o.x), y(o.y) {} };
-typedef std::vector<Pt_007BF670> PtVec_007BF670;
+typedef std::vector<SC4Point<float> > PtVec_007BF670;
 struct Curve_007BF670 { void SetPoints(const PtVec_007BF670 &); };
 struct cIGZDate_007BF670 { void *vt; };
 struct cGZDate_007BF670 { void *vt; unsigned code; cIGZDate_007BF670 igz; unsigned rc; cGZDate_007BF670(unsigned long); ~cGZDate_007BF670(); };
@@ -37,8 +38,8 @@ void TB843_007BF670::SetDataSource(unsigned id_, float a2, float a3_007BF670)
     id = id_;
     rate = 0.5f;
     PtVec_007BF670 v;
-    v.push_back(Pt_007BF670(a2, 0.0f));
-    v.push_back(Pt_007BF670(a3_007BF670, 1.0f));
+    v.push_back(SC4Point<float>(a2, 0.0f));
+    v.push_back(SC4Point<float>(a3_007BF670, 1.0f));
     curve.SetPoints(v);
     IValues_007BF670 *vals = g_host_007BF670->GetValues();
     cGZDate_007BF670 dt_007BF670(g_clock_007BF670->GetDay());

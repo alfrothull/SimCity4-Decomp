@@ -1,6 +1,8 @@
 #include <list>
 #include <set>
-struct Vec3_0057A7D0 { float x, y, z; };
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+
 struct Rect_0057A7D0 {
     int x0, y0, x1, y1;
     bool Intersect(const Rect_0057A7D0 &a, const Rect_0057A7D0 &b);
@@ -9,7 +11,7 @@ struct Occ_0057A7D0 {
     virtual void a0_0057A7D0(); virtual void a1_0057A7D0(); virtual void a2(); virtual void a3_0057A7D0(); virtual void a4_0057A7D0(); virtual void a5_0057A7D0();
     virtual void *GetProps();
     virtual unsigned long GetType();
-    virtual void GetPosition(Vec3_0057A7D0 *v);
+    virtual void GetPosition(cS3DVector3 *v);
     virtual void a9_0057A7D0(); virtual void a10_0057A7D0();
     virtual void GetBounds(Rect_0057A7D0 *r);
 };
@@ -82,15 +84,6 @@ bool GetPropUInt_5FD480_0057A7D0(void *props, unsigned long id, unsigned long *o
 bool GetPropBool_5FD390_0057A7D0(void *props, unsigned long id, bool *out);
 struct Curve_0057A7D0 { float Eval(float x); };
 struct Rng_0057A7D0 { unsigned long Next(); };
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *p;
-};
 inline int RoundToInt_0057A7D0(float f) { f += 12582912.0f; return *(int *)&f - 0x4B400000; }
 struct B0_0057A7D0 { virtual void b0_0057A7D0(); };
 struct B1_0057A7D0 { virtual void b1_0057A7D0(); };
@@ -131,7 +124,7 @@ bool FireSim_0057A7D0::Ignite(Occ_0057A7D0 *occ, bool force, unsigned long id, b
 	unsigned long type = occ->GetType();
 	if (!force && !g_sim_0057A7D0->IsDisasterAllowed() && g_sim_0057A7D0->IsPaused())
 		return false;
-	Vec3_0057A7D0 pos;
+	cS3DVector3 pos;
 	bool canBurn = (type == 0x74758926 || type == 0xa823821e || type == 0x278128a0) && GetFlammability_0057A7D0(occ) > 0;
 	if (canBurn && !force)
 	{

@@ -10,55 +10,13 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZIStream.h"
 
-class cIGZSerializable;
 class cIGZPersistResource2;
 class cIGZPersistReader;
 
 // (as Scion's: the copy constructor adds a reference)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(cRZAutoRefCount const &other)
-	{
-		p = other.p;
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);   // 0x0094909A (out of line)
-	T *operator->() const { return p; }
-	T &operator*() const { return *p; }
-	operator T *() const { return p; }
-	void **AsPPVoid() { return (void **)&p; }
-
-	T *p;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &out) = 0;
-	virtual bool GetUint8(uint8_t &out) = 0;
-	virtual bool GetSint16(int16_t &out) = 0;
-	virtual bool GetUint16(uint16_t &out) = 0;
-	virtual bool GetSint32(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64(int64_t &out) = 0;
-	virtual bool GetUint64(uint64_t &out) = 0;
-	virtual bool GetFloat32(float &out) = 0;
-	virtual bool GetFloat64(double &out) = 0;
-	virtual bool GetRZCharStr(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &out) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &out) = 0;
-	virtual bool GetVoid(void *buffer, uint32_t size) = 0;
-};
 
 struct cGZPersistTypeInfo
 {

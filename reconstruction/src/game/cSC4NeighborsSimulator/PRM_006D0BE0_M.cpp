@@ -1,12 +1,11 @@
 #include <new>
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZFramework.h"
+#include "gzcom.h"
+
 // List allocator on the game's allocator service.
-class cIGZFramework {
-public:
-    virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0();
-    virtual bool GetSystemService(unsigned int clsid, unsigned int iid, void **out);
-};
 cIGZFramework *RZGetFramework();
 class cIGZAllocatorService_006D42B0 {
 public:
@@ -47,15 +46,8 @@ public:
 };
 template <class T, class U, cIGZAllocatorService_006D42B0 *&service> inline bool operator==(const ServiceAllocator_006D42B0<T, service> &, const ServiceAllocator_006D42B0<U, service> &) { return true; }
 template <class T, class U, cIGZAllocatorService_006D42B0 *&service> inline bool operator!=(const ServiceAllocator_006D42B0<T, service> &, const ServiceAllocator_006D42B0<U, service> &) { return false; }
-class cIGZUnknown_006D42B0 {
-public:
-    virtual bool QueryInterface(unsigned int iid, void **out);
-    virtual unsigned int AddRef();
-    virtual unsigned int Release();
-};
 struct SC4CellRect { int left, top, right, bottom; };
-struct cS3DVector3 { float x, y, z; };
-class cISC4Occupant : public cIGZUnknown_006D42B0 {
+class cISC4Occupant : public cIGZUnknown {
 public:
     virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0();
     virtual void *AsPropertyHolder();                // +0x18
@@ -63,7 +55,7 @@ public:
     virtual void vfn_0x20_006D42B0();
     virtual void SetPosition(const cS3DVector3 *position);   // +0x24
 };
-class cISC4LotOccupant_006D42B0 : public cIGZUnknown_006D42B0 {
+class cISC4LotOccupant_006D42B0 : public cIGZUnknown {
 public:
     virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0();
     virtual bool IsNeighborConnection();             // +0x34
@@ -100,7 +92,7 @@ public:
 typedef std::list<cISC4Occupant *, ServiceAllocator_006D42B0<cISC4Occupant *, DAT_00b207e4> > OccupantList;
 class cISC4RegionalCity_006D42B0;
 class cNeighborDealSet_006D42B0 { public: void Clear(); char data[0x18]; };   // 00421660
-class cISC4RegionalCity_006D42B0 : public cIGZUnknown_006D42B0 {
+class cISC4RegionalCity_006D42B0 : public cIGZUnknown {
 public:
     virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0(); virtual void vfn_0x50_006D42B0(); virtual void vfn_0x54_006D42B0(); virtual void vfn_0x58_006D42B0(); virtual void vfn_0x5C_006D42B0(); virtual void vfn_0x60_006D42B0(); virtual void vfn_0x64_006D42B0(); virtual void vfn_0x68_006D42B0(); virtual void vfn_0x6C_006D42B0(); virtual void vfn_0x70_006D42B0(); virtual void vfn_0x74_006D42B0(); virtual void vfn_0x78_006D42B0(); virtual void vfn_0x7C_006D42B0(); virtual void vfn_0x80_006D42B0(); virtual void vfn_0x84_006D42B0(); virtual void vfn_0x88_006D42B0(); virtual void vfn_0x8C_006D42B0(); virtual void vfn_0x90_006D42B0(); virtual void vfn_0x94_006D42B0(); virtual void vfn_0x98_006D42B0(); virtual void vfn_0x9C_006D42B0(); virtual void vfn_0xA0_006D42B0(); virtual void vfn_0xA4_006D42B0(); virtual void vfn_0xA8_006D42B0(); virtual void vfn_0xAC_006D42B0(); virtual void vfn_0xB0_006D42B0(); virtual void vfn_0xB4_006D42B0(); virtual void vfn_0xB8_006D42B0(); virtual void vfn_0xBC_006D42B0(); virtual void vfn_0xC0_006D42B0(); virtual void vfn_0xC4_006D42B0(); virtual void vfn_0xC8_006D42B0(); virtual void vfn_0xCC_006D42B0(); virtual void vfn_0xD0_006D42B0(); virtual void vfn_0xD4_006D42B0(); virtual void vfn_0xD8_006D42B0(); virtual void vfn_0xDC_006D42B0(); virtual void vfn_0xE0_006D42B0(); virtual void vfn_0xE4_006D42B0(); virtual void vfn_0xE8_006D42B0(); virtual void vfn_0xEC_006D42B0(); virtual void vfn_0xF0_006D42B0(); virtual void vfn_0xF4_006D42B0(); virtual void vfn_0xF8_006D42B0(); virtual void vfn_0xFC_006D42B0(); virtual void vfn_0x100_006D42B0(); virtual void vfn_0x104_006D42B0(); virtual void vfn_0x108_006D42B0(); virtual void vfn_0x10C_006D42B0(); virtual void vfn_0x110_006D42B0();
     virtual void SetLocalDeals(cNeighborDealSet_006D42B0 &deals);   // +0x114

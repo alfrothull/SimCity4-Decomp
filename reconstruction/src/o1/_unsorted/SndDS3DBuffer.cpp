@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include <string.h>
+#include "cS3DVector3.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
@@ -38,11 +39,10 @@ IFACE(S7r, 7, uint32_t, ());
 IFACE(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
 IFACE(S16b, 16, bool, ());
-struct sV3 { float x, y, z; };
 CIFACE(D3GetMax, 7, long, (float *));
 CIFACE(D3GetMin, 8, long, (float *));
-CIFACE(D3GetPos, 10, long, (sV3 *));
-CIFACE(D3GetVel, 11, long, (sV3 *));
+CIFACE(D3GetPos, 10, long, (cS3DVector3 *));
+CIFACE(D3GetVel, 11, long, (cS3DVector3 *));
 CIFACE(D3SetMax, 16, long, (float, uint32_t));
 CIFACE(D3SetMin, 17, long, (float, uint32_t));
 CIFACE(D3SetPos, 19, long, (float, float, float, uint32_t));
@@ -69,7 +69,7 @@ void SVd::GetPos(float *x, float *y, float *z)
 {
 	if (FLD(void *, 4))
 	{
-		sV3 v;
+		cS3DVector3 v;
 		SndCheck(((D3GetPos *)FLD(void *, 4))->m(&v));
 		*x = v.x;
 		*y = v.y;
@@ -94,7 +94,7 @@ void SVd::GetVel(float *x, float *y, float *z)
 {
 	if (FLD(void *, 4))
 	{
-		sV3 v;
+		cS3DVector3 v;
 		SndCheck(((D3GetVel *)FLD(void *, 4))->m(&v));
 		*x = v.x;
 		*y = v.y;
@@ -121,7 +121,7 @@ void SVd::GetBoth(float *px, float *py, float *pz, float *vx, float *vy, float *
 {
 	if (FLD(void *, 4))
 	{
-		sV3 v;
+		cS3DVector3 v;
 		SndCheck(((D3GetPos *)FLD(void *, 4))->m(&v));
 		*px = v.x;
 		*py = v.y;

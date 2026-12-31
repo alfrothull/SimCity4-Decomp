@@ -6,6 +6,9 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZFont.h"
+#include "cIGZPersistResourceManager.h"
 
 extern float DAT_00b21600_0046C8B0;                  // fill value of an unset vector component
 struct cS3DVector3_0046C8B0
@@ -113,25 +116,11 @@ public:
     virtual void Fill(uint32_t color, int); // +0x48
 };
 struct cRZRect;
-struct cRZPoint;
-class cIGZFont_0046C8B0 : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c_0046C8B0(); virtual void vfn_0x10_0046C8B0(); virtual void vfn_0x14_0046C8B0(); virtual void vfn_0x18_0046C8B0(); virtual void vfn_0x1c_0046C8B0(); virtual void vfn_0x20_0046C8B0(); virtual void vfn_0x24_0046C8B0(); virtual void vfn_0x28_0046C8B0(); virtual void vfn_0x2c_0046C8B0(); virtual void vfn_0x30_0046C8B0(); virtual void vfn_0x34_0046C8B0(); virtual void vfn_0x38_0046C8B0();
-    virtual int GetAntialiasing();                 // +0x3c
-    virtual void SetAntialiasing(int mode);       // +0x40
-    virtual void vfn_0x44_0046C8B0(); virtual void vfn_0x48_0046C8B0(); virtual void vfn_0x4c_0046C8B0(); virtual void vfn_0x50_0046C8B0(); virtual void vfn_0x54_0046C8B0(); virtual void vfn_0x58_0046C8B0(); virtual void vfn_0x5c_0046C8B0(); virtual void vfn_0x60_0046C8B0(); virtual void vfn_0x64_0046C8B0(); virtual void vfn_0x68_0046C8B0(); virtual void vfn_0x6c_0046C8B0(); virtual void vfn_0x70_0046C8B0(); virtual void vfn_0x74_0046C8B0(); virtual void vfn_0x78_0046C8B0(); virtual void vfn_0x7c_0046C8B0(); virtual void vfn_0x80_0046C8B0(); virtual void vfn_0x84_0046C8B0(); virtual void vfn_0x88_0046C8B0(); virtual void vfn_0x8c_0046C8B0(); virtual void vfn_0x90_0046C8B0();
-    virtual int CharHeight(const char *text, uint32_t length);  // +0x94
-    virtual void vfn_0x98_0046C8B0(); virtual void vfn_0x9c_0046C8B0(); virtual void vfn_0xa0_0046C8B0(); virtual void vfn_0xa4_0046C8B0(); virtual void vfn_0xa8_0046C8B0(); virtual void vfn_0xac_0046C8B0(); virtual void vfn_0xb0_0046C8B0(); virtual void vfn_0xb4_0046C8B0(); virtual void vfn_0xb8_0046C8B0(); virtual void vfn_0xbc_0046C8B0();
-    virtual int GetStringWidth(const char *text, uint32_t length);   // +0xc0
-    virtual void vfn_0xc4_0046C8B0(); virtual void vfn_0xc8_0046C8B0();
-    virtual void DrawTextLine(cIGZBuffer *buffer, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, const cRZRect *clip, cRZPoint *end); // +0xcc
-};
 class cIGZFontManager_0046C8B0 : public cIGZUnknown
 {
 public:
     virtual void vfn_0x0c_0046C8B0(); virtual void vfn_0x10_0046C8B0();
-    virtual cIGZFont_0046C8B0 *GetFont(uint32_t id); // +0x14
+    virtual cIGZFont *GetFont(uint32_t id); // +0x14
 };
 cIGZFontManager_0046C8B0 *RZGetFontManager_0046C8B0();        // 0x00913C72
 class cIGZGraphicSystem : public cIGZUnknown
@@ -151,20 +140,10 @@ public:
     virtual bool GetClassObject(uint32_t classId, uint32_t iid, void **object);             // +0x0c
 };
 cIGZComponentSystem_0046C8B0 *RZGetComponentSystem_0046C8B0();                    // 0x0090DDF1
-struct cGZPersistResourceKey
-{
-    uint32_t type, group, instance;
-    cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cIGZImageResource_0046C8B0 : public cIGZUnknown
 {
 public:
     virtual cIGZBuffer *GetImage();         // +0x0c
-};
-class cIGZPersistResourceManager_0046C8B0 : public cIGZUnknown
-{
-public:
-    virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t, void *);           // +0x0c
 };
 class cIGZGDriver;
 void DeleteTexture_0046C8B0(cIGZGDriver *driver, uint32_t texture);      // 0x00604690
@@ -173,7 +152,7 @@ int GetNearestPowerOfTwo_0046C8B0(int size);                 // 0x006046B0
 
 extern cIGZGraphicSystem *DAT_00b43c9c_0046C8B0;
 extern cIGZGDriver *DAT_00b43ca4_0046C8B0;
-extern cIGZPersistResourceManager_0046C8B0 *DAT_00b43ca8_0046C8B0;
+extern cIGZPersistResourceManager *DAT_00b43ca8_0046C8B0;
 extern SC4ViewUtilities_0046C8B0 *DAT_00b43dd8_0046C8B0;
 extern float DAT_00a88170_0046C8B0[];                // height of the rectangle above the ground for each zoom
 
@@ -244,13 +223,13 @@ void cSC4DispatchVehicleView_0046C8B0::BuildCallNumberDisplay(TrackInfo_0046C8B0
         if (vehicle.HasFlag(0x02))
         {
             cRZString text;
-            cIGZFont_0046C8B0 *font = RZGetFontManager_0046C8B0()->GetFont(0x68963c4c);
+            cIGZFont *font = RZGetFontManager_0046C8B0()->GetFont(0x68963c4c);
             font->AddRef();
             int oldAntialiasing = font->GetAntialiasing();
             font->SetAntialiasing(3);
             text = RZStringSprintf_0046C8B0(text, "%d", vehicle.imageId);
-            iconRect_0046C8B0.right = font->GetStringWidth(text.c_str(), text.size());
-            iconRect_0046C8B0.bottom = font->CharHeight(text.c_str(), text.size());
+            iconRect_0046C8B0.right = font->GetStringWidth(const_cast<char *>(text.c_str()), text.size());
+            iconRect_0046C8B0.bottom = font->CharHeight(const_cast<char *>(text.c_str()), text.size());
             if (iconRect_0046C8B0.right > 32 || iconRect_0046C8B0.bottom > 32)
             {
                 if (iconRect_0046C8B0.right > iconRect_0046C8B0.bottom)
@@ -269,7 +248,7 @@ void cSC4DispatchVehicleView_0046C8B0::BuildCallNumberDisplay(TrackInfo_0046C8B0
                             image->Fill(0, 0);
                             image->Unlock(0x8001);
                         }
-                        font->DrawTextLine(image, 0, 0, text.c_str(), text.size(), 0xff000000, 0x8000000, 0, 0);
+                        font->DrawTextLine(image, 0, 0, const_cast<char *>(text.c_str()), text.size(), 0xff000000, 0x8000000, 0, 0);
                         if (DAT_00b43ca4_0046C8B0 != 0)
                             SetupTexture_0046C8B0(image, DAT_00b43ca4_0046C8B0, &vehicle.texture, 1, 0, 0, 0);
                     }

@@ -1,4 +1,5 @@
 //@@block 004E5D50
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,8 +7,7 @@
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 extern const float g_eps_4E5D50_004E5D50;
-struct Vec3_4E5D50_004E5D50 { float x, y, z; Vec3_4E5D50_004E5D50& operator=(const Vec3_4E5D50_004E5D50& o) { x = o.x; y = o.y; z = o.z; return *this; } };
-__forceinline bool Near_4E5D50_004E5D50(const Vec3_4E5D50_004E5D50& a, const Vec3_4E5D50_004E5D50& b) { return (float)fabs(a.x - b.x) < 0.0001f && (float)fabs(a.y - b.y) < 0.0001f && (float)fabs(a.z - b.z) < 0.0001f; }
+__forceinline bool Near_4E5D50_004E5D50(const cS3DVector3& a, const cS3DVector3& b) { return (float)fabs(a.x - b.x) < 0.0001f && (float)fabs(a.y - b.y) < 0.0001f && (float)fabs(a.z - b.z) < 0.0001f; }
 struct Msg_4E5D50_004E5D50 { V1 virtual void AddRef(); virtual void Release(); };
 template <class T> struct ARef_4E5D50_004E5D50 {
     ARef_4E5D50_004E5D50() : p(0) {}
@@ -23,18 +23,18 @@ struct Bus_4E5D50_004E5D50 {
   virtual void Make(unsigned, unsigned, void**, int, int, int, int);
 };
 extern Bus_4E5D50_004E5D50* g_bus_4E5D50_004E5D50;
-struct Loop_4E5D50_004E5D50 { Loop_4E5D50_004E5D50* next; Loop_4E5D50_004E5D50* prev; int name; int id; Vec3_4E5D50_004E5D50 pos; int vol; };
+struct Loop_4E5D50_004E5D50 { Loop_4E5D50_004E5D50* next; Loop_4E5D50_004E5D50* prev; int name; int id; cS3DVector3 pos; int vol; };
 struct Snd_4E5D50_004E5D50 {
-  void SetPosition(Vec3_4E5D50_004E5D50*, bool);
+  void SetPosition(cS3DVector3*, bool);
   void SetVolume(int, bool);
-  void Update(Vec3_4E5D50_004E5D50*);
+  void Update(cS3DVector3*);
   int GetVolume();
   void Tick(float);
 };
 int SoundReady_4E5D50_004E5D50();
 int NewSoundId_4E5D50_004E5D50();
 struct Layer_004E5D50 {
-  char pad_0xad0[0xc8]; Vec3_4E5D50_004E5D50 pos; char pad_0xd4[0xe4 - 0xd4]; int vol; Snd_4E5D50_004E5D50 snd; char pad_0xe9[0x184 - 0xe9]; Loop_4E5D50_004E5D50* head;
+  char pad_0xad0[0xc8]; cS3DVector3 pos; char pad_0xd4[0xe4 - 0xd4]; int vol; Snd_4E5D50_004E5D50 snd; char pad_0xe9[0x184 - 0xe9]; Loop_4E5D50_004E5D50* head;
   void Prepare_004E5D50();
   void FUN_004e5d50(unsigned dt);
 };

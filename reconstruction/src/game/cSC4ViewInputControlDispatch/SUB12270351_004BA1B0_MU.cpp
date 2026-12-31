@@ -1,46 +1,14 @@
 //@@block 004BA1B0
-#define V4_004BA1B0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4DispatchManager.h"
+#include "cISC4Occupant.h"
+#include "cISC4PylonOccupant.h"
 
-struct cS3DVector3_004BA1B0 { float x, y, z; };
 struct CellRect_004BA1B0 { int x0, z0, x1, z1; };
 
-class cISC4Occupant_004BA1B0
-{
-public:
-    V4_004BA1B0(0) V4_004BA1B0(1) virtual void GetPosition(cS3DVector3_004BA1B0 *position); virtual void vfn_0x24_004BA1B0(); virtual void vfn_0x28_004BA1B0();
-    virtual void GetBoundingCityCells(CellRect_004BA1B0 *bounds);
-};
-class cISC4PylonOccupant_004BA1B0
-{
-public:
-    virtual void vfn_0x00_004BA1B0(); virtual void vfn_0x04_004BA1B0(); virtual void vfn_0x08_004BA1B0();
-    virtual cISC4Occupant_004BA1B0 *AsOccupant();
-    V4_004BA1B0(1) V4_004BA1B0(2) V4_004BA1B0(3)
-    virtual void vfn_0x40_004BA1B0(); virtual void vfn_0x44_004BA1B0();
-    virtual cISC4Occupant_004BA1B0 *GetSourceOccupant();
-};
-class cISC4DispatchManager_004BA1B0
-{
-public:
-    V4_004BA1B0(0) virtual void vfn_0x10_004BA1B0();
-    virtual bool CanDispatch(int type, float x, float z);
-    virtual int Dispatch(int type, float x, float z);
-    virtual void vfn_0x1c_004BA1B0();
-    virtual void RevokeDispatchByPylon(cISC4PylonOccupant_004BA1B0 *vehicle);
-    virtual void vfn_0x24_004BA1B0(); virtual void vfn_0x28_004BA1B0(); virtual void vfn_0x2c_004BA1B0();
-    V4_004BA1B0(3) virtual void vfn_0x40_004BA1B0(); virtual void vfn_0x44_004BA1B0();
-    virtual cISC4PylonOccupant_004BA1B0 *GetActivePylon();
-    virtual void SetActivePylon(cISC4PylonOccupant_004BA1B0 *vehicle);
-};
-class cISC4City_004BA1B0
-{
-public:
-    V4_004BA1B0(0) V4_004BA1B0(1) V4_004BA1B0(2) V4_004BA1B0(3) V4_004BA1B0(4) V4_004BA1B0(5) V4_004BA1B0(6) V4_004BA1B0(7) V4_004BA1B0(8) V4_004BA1B0(9) V4_004BA1B0(a) V4_004BA1B0(b) V4_004BA1B0(c) V4_004BA1B0(d) V4_004BA1B0(e) V4_004BA1B0(f)
-    V4_004BA1B0(10) V4_004BA1B0(11) V4_004BA1B0(12) V4_004BA1B0(13) V4_004BA1B0(14) V4_004BA1B0(15) V4_004BA1B0(16) V4_004BA1B0(17)
-    virtual void CellCornerToPosition(int cellX, int cellZ, float *x, float *z);
-};
-extern cISC4DispatchManager_004BA1B0 *gDispatchManager_004BA1B0;     // 0x00B43D04
-extern cISC4City_004BA1B0 *gCity_004BA1B0;                           // 0x00B43CEC
+extern cISC4DispatchManager *gDispatchManager_004BA1B0;     // 0x00B43D04
+extern cISC4City *gCity_004BA1B0;                           // 0x00B43CEC
 
 class cSC4ViewInputControlDispatch_004BA1B0
 {
@@ -66,19 +34,19 @@ __forceinline bool DispatchTo_004BA1B0(int type, float x, float z)
 bool cSC4ViewInputControlDispatch_004BA1B0::DropVehicle()
 {
     bool dispatched = false;
-    cISC4PylonOccupant_004BA1B0 *vehicle = gDispatchManager_004BA1B0->GetActivePylon();
+    cISC4PylonOccupant *vehicle = gDispatchManager_004BA1B0->GetActivePylon();
     if (!vehicle)
         return false;
-    cS3DVector3_004BA1B0 position;
+    cS3DVector3 position;
     vehicle->AsOccupant()->GetPosition(&position);
-    cISC4Occupant_004BA1B0 *station = vehicle->GetSourceOccupant();
+    cISC4Occupant *station = vehicle->GetSourceOccupant();
     if (station)
     {
         CellRect_004BA1B0 cells;
-        station->GetBoundingCityCells(&cells);
+        station->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
         float minX, minZ, maxX, maxZ;
-        gCity_004BA1B0->CellCornerToPosition(cells.x0, cells.z0, &minX, &minZ);
-        gCity_004BA1B0->CellCornerToPosition(cells.x1 + 1, cells.z1 + 1, &maxX, &maxZ);
+        gCity_004BA1B0->CellCornerToPosition(cells.x0, cells.z0, minX, minZ);
+        gCity_004BA1B0->CellCornerToPosition(cells.x1 + 1, cells.z1 + 1, maxX, maxZ);
         if (position.x >= minX && position.x <= maxX && position.z >= minZ && position.z <= maxZ)
         {
             gDispatchManager_004BA1B0->RevokeDispatchByPylon(vehicle);

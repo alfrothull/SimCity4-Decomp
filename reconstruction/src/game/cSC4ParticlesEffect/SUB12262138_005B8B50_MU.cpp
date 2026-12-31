@@ -1,5 +1,6 @@
 //@@block 005B8B50
 #include <vector>
+#include "cRZRandom.h"
 
 typedef unsigned int uint32_t;
 
@@ -15,12 +16,7 @@ inline int RoundToInt_005B8B50(float value)
 	return result;
 }
 
-class cRZRandom_005B8B50
-{
-public:
-	double RandomDoubleRangeUniform(double low, double high);   // 0x00913761
-};
-extern cRZRandom_005B8B50 DAT_00b22df8_005B8B50;
+extern cRZRandom DAT_00b22df8_005B8B50;
 // the binary reads both limits before it pushes the first argument, so they are parameters of an expanded helper
 inline double RandomInRange_005B8B50(double low, double high) { return DAT_00b22df8_005B8B50.RandomDoubleRangeUniform(low, high); }
 

@@ -2,27 +2,14 @@
 // dimensional value table from the exemplar.
 #include <vector>
 #include "cIGZVariant.h"
+#include "cISCPropertyHolder.h"
 
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-
-class cISCProperty_006EA3F0 : public cIGZUnknown
+class cISCProperty : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_006EA3F0();
 	virtual void vfn_0x10_006EA3F0();
 	virtual cIGZVariant *GetPropertyValue();   // 0x14
-};
-class cISCPropertyHolder_006EA3F0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EA3F0();
-	virtual void vfn_0x10_006EA3F0();
-	virtual void vfn_0x14_006EA3F0();
-	virtual void vfn_0x18_006EA3F0();
-	virtual void vfn_0x1c_006EA3F0();
-	virtual void vfn_0x20_006EA3F0();
-	virtual cISCProperty_006EA3F0 *GetProperty(uint32_t id);   // 0x24
 };
 
 struct cPortStage_006EA3F0
@@ -61,7 +48,7 @@ struct cPortTable_006EA3F0 : public std::vector<cPortTableRow_006EA3F0>
 class cPortTypeConfig_006EA3F0
 {
 public:
-	bool LoadConfiguration(int type, cISCPropertyHolder_006EA3F0 *properties);
+	bool LoadConfiguration(int type, cISCPropertyHolder *properties);
 
 	char pad_0x00[8];
 	int mType;                 // +0x08
@@ -73,20 +60,20 @@ public:
 };
 
 #pragma code_seg(".text$006EA3F0")
-bool cPortTypeConfig_006EA3F0::LoadConfiguration(int type, cISCPropertyHolder_006EA3F0 *properties)
+bool cPortTypeConfig_006EA3F0::LoadConfiguration(int type, cISCPropertyHolder *properties)
 {
 	uint8_t rowCount, columnCount;
 	bool loaded;
 	rowCount = columnCount = loaded = false;
 	mType = type;
-	cISCProperty_006EA3F0 *property = properties->GetProperty(0xca271780);
+	cISCProperty *property = properties->GetProperty(0xca271780);
 	if (property)
 	{
 		property->GetPropertyValue()->GetValUint32(mStageCount);
-		cISCProperty_006EA3F0 *propertyA = properties->GetProperty(0xca271781);
-		cISCProperty_006EA3F0 *propertyB = properties->GetProperty(0xca271783);
-		cISCProperty_006EA3F0 *propertyC = properties->GetProperty(0xca271784);
-		cISCProperty_006EA3F0 *propertyD = properties->GetProperty(0xca271786);
+		cISCProperty *propertyA = properties->GetProperty(0xca271781);
+		cISCProperty *propertyB = properties->GetProperty(0xca271783);
+		cISCProperty *propertyC = properties->GetProperty(0xca271784);
+		cISCProperty *propertyD = properties->GetProperty(0xca271786);
 		if (propertyA && propertyB && propertyC && propertyD)
 		{
 			const uint32_t *valuesA = propertyA->GetPropertyValue()->RefUint32();

@@ -1,13 +1,9 @@
 #include "cRZUnknown.h"
+#include "cIGZMessageTarget2.h"
 
 void *__cdecl operator new(unsigned int size);   // 0x005E55E0
 
-class cIGZMessage2_00579AE0;
-class cIGZMessageTarget2_00579AE0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_00579AE0 *message);
-};
+class cIGZMessage2;
 
 // +0x08 of every disaster manager (vtable 0x00A9E2F4)
 class cISC4DisasterManager_00579AE0 : public cIGZUnknown
@@ -24,7 +20,7 @@ public:
 	virtual void vfn_0x2c_00579AE0();
 };
 
-class cSC4DisasterManager_00579AE0 : public cRZUnknown, public cISC4DisasterManager_00579AE0, public cIGZMessageTarget2_00579AE0
+class cSC4DisasterManager_00579AE0 : public cRZUnknown, public cISC4DisasterManager_00579AE0, public cIGZMessageTarget2
 {
 public:
 	cSC4DisasterManager_00579AE0();   // 0x00578160
@@ -40,7 +36,7 @@ public:
 	virtual void vfn_0x24_00579AE0();
 	virtual void vfn_0x28_00579AE0();
 	virtual void vfn_0x2c_00579AE0();
-	virtual bool DoMessage(cIGZMessage2_00579AE0 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 private:
 	bool field_0x10;

@@ -3,10 +3,11 @@
 #include <map>
 #include <vector>
 #include "cIGZVariant.h"
+#include "cS3DVector3.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Lot.h"
 
-typedef unsigned int uint32_t;
-
-struct cS3DVector3_0068ECF0 { float x, y, z; };
 struct cCellRect_0068ECF0 { int left, top, right, bottom; };
 
 class cISCProperty_0068ECF0
@@ -16,7 +17,7 @@ public:
 	virtual void vfn_0x10_0068ECF0();
 	virtual cIGZVariant *GetPropertyValue();   // +0x14
 };
-class cISCPropertyHolder_0068ECF0
+class cISCPropertyHolder
 {
 public:
 	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
@@ -29,85 +30,26 @@ class cISC4Occupant_0068ECF0
 public:
 	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
 	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0();
-	virtual cISCPropertyHolder_0068ECF0 *AsPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 	virtual uint32_t GetType();   // +0x1C
-	virtual void GetPosition(cS3DVector3_0068ECF0 *position);   // +0x20
-};
-class cISC4Lot_0068ECF0
-{
-public:
-	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
-	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0(); virtual void vfn_0x18_0068ECF0(); virtual void vfn_0x1C_0068ECF0();
-	virtual void vfn_0x20_0068ECF0(); virtual void vfn_0x24_0068ECF0(); virtual void vfn_0x28_0068ECF0(); virtual void vfn_0x2C_0068ECF0();
-	virtual void vfn_0x30_0068ECF0(); virtual void vfn_0x34_0068ECF0();
-	virtual void GetBoundingRect(cCellRect_0068ECF0 *bounds);   // +0x38
+	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 };
 class cISC4LotManager_0068ECF0
 {
 public:
 	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
 	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0();
-	virtual cISC4Lot_0068ECF0 *GetLot(int x, int z, bool unknown);   // +0x18
+	virtual cISC4Lot *GetLot(int x, int z, bool unknown);   // +0x18
 };
 extern cISC4LotManager_0068ECF0 *gLotManager_0068ECF0;   // 0xB43D08
-class cISC4City_0068ECF0
+struct BudgetItem
 {
-public:
-	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
-	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0(); virtual void vfn_0x18_0068ECF0(); virtual void vfn_0x1C_0068ECF0();
-	virtual void vfn_0x20_0068ECF0(); virtual void vfn_0x24_0068ECF0(); virtual void vfn_0x28_0068ECF0(); virtual void vfn_0x2C_0068ECF0();
-	virtual void vfn_0x30_0068ECF0(); virtual void vfn_0x34_0068ECF0(); virtual void vfn_0x38_0068ECF0(); virtual void vfn_0x3C_0068ECF0();
-	virtual void vfn_0x40_0068ECF0(); virtual void vfn_0x44_0068ECF0(); virtual void vfn_0x48_0068ECF0(); virtual void vfn_0x4C_0068ECF0();
-	virtual void vfn_0x50_0068ECF0(); virtual void vfn_0x54_0068ECF0(); virtual void vfn_0x58_0068ECF0(); virtual void vfn_0x5C_0068ECF0();
-	virtual void vfn_0x60_0068ECF0(); virtual void vfn_0x64_0068ECF0(); virtual void vfn_0x68_0068ECF0(); virtual void vfn_0x6C_0068ECF0();
-	virtual void vfn_0x70_0068ECF0(); virtual void vfn_0x74_0068ECF0(); virtual void vfn_0x78_0068ECF0(); virtual void vfn_0x7C_0068ECF0();
-	virtual void vfn_0x80_0068ECF0(); virtual void vfn_0x84_0068ECF0(); virtual void vfn_0x88_0068ECF0(); virtual void vfn_0x8C_0068ECF0();
-	virtual void vfn_0x90_0068ECF0(); virtual void vfn_0x94_0068ECF0(); virtual void vfn_0x98_0068ECF0(); virtual void vfn_0x9C_0068ECF0();
-	virtual void vfn_0xA0_0068ECF0(); virtual void vfn_0xA4_0068ECF0(); virtual void vfn_0xA8_0068ECF0(); virtual void vfn_0xAC_0068ECF0();
-	virtual void vfn_0xB0_0068ECF0(); virtual void vfn_0xB4_0068ECF0(); virtual void vfn_0xB8_0068ECF0(); virtual void vfn_0xBC_0068ECF0();
-	virtual void vfn_0xC0_0068ECF0(); virtual void vfn_0xC4_0068ECF0(); virtual void vfn_0xC8_0068ECF0(); virtual void vfn_0xCC_0068ECF0();
-	virtual void vfn_0xD0_0068ECF0(); virtual void vfn_0xD4_0068ECF0(); virtual void vfn_0xD8_0068ECF0(); virtual void vfn_0xDC_0068ECF0();
-	virtual void vfn_0xE0_0068ECF0(); virtual void vfn_0xE4_0068ECF0(); virtual void vfn_0xE8_0068ECF0(); virtual void vfn_0xEC_0068ECF0();
-	virtual void vfn_0xF0_0068ECF0(); virtual void vfn_0xF4_0068ECF0(); virtual void vfn_0xF8_0068ECF0(); virtual void vfn_0xFC_0068ECF0();
-	virtual void vfn_0x100_0068ECF0(); virtual void vfn_0x104_0068ECF0(); virtual void vfn_0x108_0068ECF0(); virtual void vfn_0x10C_0068ECF0();
-	virtual void vfn_0x110_0068ECF0(); virtual void vfn_0x114_0068ECF0(); virtual void vfn_0x118_0068ECF0(); virtual void vfn_0x11C_0068ECF0();
-	virtual void vfn_0x120_0068ECF0(); virtual void vfn_0x124_0068ECF0(); virtual void vfn_0x128_0068ECF0(); virtual void vfn_0x12C_0068ECF0();
-	virtual void vfn_0x130_0068ECF0(); virtual void vfn_0x134_0068ECF0(); virtual void vfn_0x138_0068ECF0(); virtual void vfn_0x13C_0068ECF0();
-	virtual void vfn_0x140_0068ECF0(); virtual void vfn_0x144_0068ECF0(); virtual void vfn_0x148_0068ECF0(); virtual void vfn_0x14C_0068ECF0();
-	virtual void vfn_0x150_0068ECF0(); virtual void vfn_0x154_0068ECF0(); virtual void vfn_0x158_0068ECF0(); virtual void vfn_0x15C_0068ECF0();
-	virtual void vfn_0x160_0068ECF0(); virtual void vfn_0x164_0068ECF0(); virtual void vfn_0x168_0068ECF0();
-	virtual float CellWidthX();   // +0x16C
-	virtual float CellWidthZ();   // +0x170
-	virtual int CellCountX();   // +0x174
-	virtual int CellCountZ();   // +0x178
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
-};
-struct BuildingFunding_0068ECF0
-{
-	BuildingFunding_0068ECF0() : fraction_0068ECF0(0.0f) {}
+	BudgetItem() : fraction_0068ECF0(0.0f) {}
 	uint32_t department;
 	char pad_0x04[0x18];
 	float fraction_0068ECF0;   // +0x1C
 };
-class cISC4BudgetSimulator_0068ECF0
-{
-public:
-	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
-	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0(); virtual void vfn_0x18_0068ECF0(); virtual void vfn_0x1C_0068ECF0();
-	virtual void vfn_0x20_0068ECF0(); virtual void vfn_0x24_0068ECF0(); virtual void vfn_0x28_0068ECF0(); virtual void vfn_0x2C_0068ECF0();
-	virtual void vfn_0x30_0068ECF0(); virtual void vfn_0x34_0068ECF0(); virtual void vfn_0x38_0068ECF0(); virtual void vfn_0x3C_0068ECF0();
-	virtual void vfn_0x40_0068ECF0(); virtual void vfn_0x44_0068ECF0(); virtual void vfn_0x48_0068ECF0(); virtual void vfn_0x4C_0068ECF0();
-	virtual void vfn_0x50_0068ECF0(); virtual void vfn_0x54_0068ECF0(); virtual void vfn_0x58_0068ECF0(); virtual void vfn_0x5C_0068ECF0();
-	virtual void vfn_0x60_0068ECF0(); virtual void vfn_0x64_0068ECF0(); virtual void vfn_0x68_0068ECF0(); virtual void vfn_0x6C_0068ECF0();
-	virtual void vfn_0x70_0068ECF0(); virtual void vfn_0x74_0068ECF0(); virtual void vfn_0x78_0068ECF0(); virtual void vfn_0x7C_0068ECF0();
-	virtual void vfn_0x80_0068ECF0(); virtual void vfn_0x84_0068ECF0(); virtual void vfn_0x88_0068ECF0(); virtual void vfn_0x8C_0068ECF0();
-	virtual void vfn_0x90_0068ECF0(); virtual void vfn_0x94_0068ECF0(); virtual void vfn_0x98_0068ECF0(); virtual void vfn_0x9C_0068ECF0();
-	virtual void vfn_0xA0_0068ECF0(); virtual void vfn_0xA4_0068ECF0(); virtual void vfn_0xA8_0068ECF0(); virtual void vfn_0xAC_0068ECF0();
-	virtual void vfn_0xB0_0068ECF0(); virtual void vfn_0xB4_0068ECF0(); virtual void vfn_0xB8_0068ECF0(); virtual void vfn_0xBC_0068ECF0();
-	virtual void vfn_0xC0_0068ECF0(); virtual void vfn_0xC4_0068ECF0(); virtual void vfn_0xC8_0068ECF0();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_0068ECF0 *building, uint32_t line, BuildingFunding_0068ECF0 &funding);   // +0xCC
-};
-extern cISC4BudgetSimulator_0068ECF0 *gBudgetSimulator_0068ECF0;   // 0xB43D64
+extern cISC4BudgetSimulator *gBudgetSimulator_0068ECF0;   // 0xB43D64
 
 template <class T>
 class cISC4SimGrid_0068ECF0
@@ -156,7 +98,7 @@ public:
 	
 	private:
 	char pad_0x04[0x2c];
-	cISC4City_0068ECF0 *mCity;                         // +0x30
+	cISC4City *mCity;                         // +0x30
 	char pad_0x34[8];
 	int mCitySize;                                            // +0x3C
 	char pad_0x40[0x10];
@@ -171,25 +113,25 @@ void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant_0068ECF0 *occu
 {
 	if (added && occupant->GetType() == 0xc772bf98)
 	{
-		cS3DVector3_0068ECF0 position;
+		cS3DVector3 position;
 		occupant->GetPosition(&position);
 		AddTransientEffect_0068ECF0(position.x, position.z, 3);
 	}
-	cISCPropertyHolder_0068ECF0 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	cISCProperty_0068ECF0 *auraProperty = properties->GetProperty(0x27812850);
 	cISCProperty_0068ECF0 *departmentProperty = properties->GetProperty(0x2781284f);
 	if (auraProperty || departmentProperty)
 	{
-		cS3DVector3_0068ECF0 position;
+		cS3DVector3 position;
 		occupant->GetPosition(&position);
 		int cellX, cellZ;
-		mCity->PositionToCell(position.x, position.z, &cellX, &cellZ);
-		cISC4Lot_0068ECF0 *lot = gLotManager_0068ECF0->GetLot(cellX, cellZ, false);
+		mCity->PositionToCell(position.x, position.z, cellX, cellZ);
+		cISC4Lot *lot = gLotManager_0068ECF0->GetLot(cellX, cellZ, false);
 		if (lot)
 		{
 			// the middle of the lot; of two middle cells the one nearer to the occupant
 			cCellRect_0068ECF0 bounds;
-			lot->GetBoundingRect(&bounds);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			int width = bounds.right - bounds.left + 1;
 			if (width % 2 == 1)
 				cellX = width / 2 + bounds.left;
@@ -234,8 +176,8 @@ void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant_0068ECF0 *occu
 			float height = (float)(added ? values[0] : -values[0]);
 			float radius = (float)values[1];
 			uint32_t department = 0;
-			BuildingFunding_0068ECF0 funding;
-			if (gBudgetSimulator_0068ECF0->GetBudgetItemForPurpose(properties, 0xaa59670c, funding))
+			BudgetItem funding;
+			if (gBudgetSimulator_0068ECF0->GetBudgetItemForPurpose(properties, 0xaa59670c, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(funding)))
 				department = funding.department;
 			std::map<uint32_t, cISC4SimGrid_0068ECF0<short> *>::iterator it = mDepartmentGrids.find(department);
 			cISC4SimGrid_0068ECF0<short> *grid;
@@ -269,7 +211,7 @@ departmentDone:
 		int height = added ? values[0] : -values[0];
 		float radius = (float)values[1];
 		radius /= mLandmarkAura->GetTractSize();
-		cS3DVector3_0068ECF0 position;
+		cS3DVector3 position;
 		occupant->GetPosition(&position);
 		int cellX, cellZ;
 		mLandmarkAura->PositionToTract(position.x, position.z, &cellX, &cellZ);

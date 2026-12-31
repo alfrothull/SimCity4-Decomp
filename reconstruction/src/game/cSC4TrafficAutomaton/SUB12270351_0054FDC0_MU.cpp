@@ -2,17 +2,14 @@
 // cSC4TrafficAutomaton_0054FDC0::DoPathTick (slot +0x204): one step along the path. Returns false when the automaton gave up
 // (its removal state was set) because it could not move on.
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 
 extern float DAT_00b2293c_0054FDC0;          // fill value of an unset vector component
 
-struct cS3DVector3_0054FDC0
-{
-	float x, y, z;
-	cS3DVector3_0054FDC0() { x = DAT_00b2293c_0054FDC0; y = DAT_00b2293c_0054FDC0; z = DAT_00b2293c_0054FDC0; }
-};
-
 template <class T> inline T Clamp_0054FDC0(T value, T low, T high) { return value < low ? low : (value > high ? high : value); }
-inline float HorizontalDistance_0054FDC0(const cS3DVector3_0054FDC0 &a, const cS3DVector3_0054FDC0 &b)
+inline float HorizontalDistance_0054FDC0(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	float dx = a.x - b.x;
 	float dz = a.z - b.z;
@@ -25,16 +22,7 @@ inline float HorizontalDistance_0054FDC0(const cS3DVector3_0054FDC0 &a, const cS
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4City_0054FDC0
-{
-public:
-	V16 V16 V4 V4
-	virtual void vfn_0xa0();
-	V16 V16 V16
-	virtual float SizeX();                        // +0x164
-	virtual float SizeZ();                        // +0x168
-};
-class cISC4Automaton_0054FDC0
+class cISC4Automaton
 {
 public:
 	V16 V16 V1 V1
@@ -46,13 +34,7 @@ public:
 	V16
 	virtual bool vfn_0x40();                              // true: the path supplies the height
 };
-class cISC4NetworkOccupant_0054FDC0
-{
-public:
-	V16 V16 V16 V4 V4
-	virtual float GetAltitude(float x, float z);          // +0xe0
-};
-extern cISC4City_0054FDC0 *DAT_00b43cec_0054FDC0;
+extern cISC4City *DAT_00b43cec_0054FDC0;
 
 class cSC4TrafficAutomaton_0054FDC0
 {
@@ -60,7 +42,7 @@ public:
 	V4 V4 V4 V1
 	virtual void vfn_0x34_0054FDC0(int);
 	V1 V1
-	virtual void MoveTo(const cS3DVector3_0054FDC0 *position, const cS3DVector3_0054FDC0 *direction); // +0x40
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction); // +0x40
 	virtual float GetRadius_0054FDC0();                            // +0x44
 	V4 V4 V4
 	virtual void SetAutomataFlag_0054FDC0(int flag, int on);               // +0x78
@@ -78,11 +60,11 @@ public:
 	V16 V4 V1 V1
 	virtual float vfn_0x1f4_0054FDC0();
 	V4 V1 V1 V1
-	virtual bool vfn_0x214_0054FDC0(float distance, cS3DVector3_0054FDC0 *from, cS3DVector3_0054FDC0 *to, int, int, int);
+	virtual bool vfn_0x214_0054FDC0(float distance, cS3DVector3 *from, cS3DVector3 *to, int, int, int);
 	V16 V1
 	virtual float GetSafeDistance_0054FDC0();                      // +0x25c, 0x551300
 	V1 V1 V1
-	virtual void vfn_0x26c_0054FDC0(cS3DVector3_0054FDC0 *position, cS3DVector3_0054FDC0 *direction);
+	virtual void vfn_0x26c_0054FDC0(cS3DVector3 *position, cS3DVector3 *direction);
 	V4 V1
 	virtual void vfn_0x284_0054FDC0();
 	V4 V4 V4
@@ -91,12 +73,12 @@ public:
 	bool DoPathTick(float distance);
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_0054FDC0 mPosition;              // +0x40
-	cS3DVector3_0054FDC0 mNextPosition;          // +0x4c
+	cS3DVector3 mPosition;              // +0x40
+	cS3DVector3 mNextPosition;          // +0x4c
 	char pad_0x058[0xb0 - 0x58];
-	cISC4Automaton_0054FDC0 *mObstacle;          // +0xb0
+	cISC4Automaton *mObstacle;          // +0xb0
 	char pad_0x0b4[0x1ec - 0xb4];
-	cISC4NetworkOccupant_0054FDC0 *mNetworkOccupant;             // +0x1ec
+	cISC4NetworkOccupant *mNetworkOccupant;             // +0x1ec
 	cIPathObject_0054FDC0 *mPathObject;          // +0x1f0
 	char pad_0x1f4[0x204 - 0x1f4];
 	int field_0x204;
@@ -112,8 +94,8 @@ public:
 bool cSC4TrafficAutomaton_0054FDC0::DoPathTick(float distance)
 {
 	bool result = true;
-	cS3DVector3_0054FDC0 direction;
-	DAT_00b43cec_0054FDC0->vfn_0xa0();
+	cS3DVector3 direction(DAT_00b2293c_0054FDC0);
+	DAT_00b43cec_0054FDC0->GetTrafficNetwork();
 	vfn_0x2b8_0054FDC0();
 	float speed = GetCurrentSpeed_0054FDC0();
 	distance = vfn_0x1f4_0054FDC0() * speed * distance;

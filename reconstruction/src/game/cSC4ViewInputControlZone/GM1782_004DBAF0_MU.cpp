@@ -1,4 +1,5 @@
 //@@block 004DBAF0
+#include "cS3DVector3.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,9 +9,8 @@
 #define V64 V16 V16 V16 V16
 #endif
 struct G7Kbd_004DBAF0 { V4 V1 V1 V1 virtual void f7(char, char, char); };
-struct G7Vec_004DBAF0 { float x, y, z; G7Vec_004DBAF0(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct G7View_004DBAF0 {
-    V16 V16 V4 virtual char f36(int, int, G7Vec_004DBAF0 *, int);
+    V16 V16 V4 virtual char f36(int, int, cS3DVector3 *, int);
     V4 virtual void f41(unsigned long);
     V1 V1 virtual void f44(char);
 };
@@ -68,7 +68,7 @@ char G7Ctl_004DBAF0::FUN_004dbaf0(int x, int y, unsigned int fl)
     {
         return 0;
     }
-    G7Vec_004DBAF0 v(DAT_00b21930_004DBAF0, DAT_00b21930_004DBAF0, DAT_00b21930_004DBAF0);
+    cS3DVector3 v(DAT_00b21930_004DBAF0, DAT_00b21930_004DBAF0, DAT_00b21930_004DBAF0);
     if (x1c->f36(x, y, &v, 0))
     {
         const float& d = f6c;

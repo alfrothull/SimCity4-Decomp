@@ -1,6 +1,7 @@
 // cSTETerrain: applies every component of a terrain brush at one point of a stroke and extends the touched rectangle.
 #include <math.h>
 #include "sc4_asm.h"
+#include "cRZRandom.h"
 
 typedef unsigned int uint32_t;
 #pragma intrinsic(atan2)
@@ -89,13 +90,8 @@ public:
 	SLOT(00) SLOT(04) SLOT(08)
 	virtual bool GetResource(const tResourceKey_0074D730 *key, uint32_t interfaceID, void *object, uint32_t, void *);   // +0x0c
 };
-class cRZRandom_0074D730
-{
-public:
-	uint32_t RandomUint32Uniform(uint32_t limit);
-};
 extern cIGZPersistResourceManager_0074D730 *gResourceManager_0074D730;    // 0x00B4BC40
-extern cRZRandom_0074D730 gBrushRandom_0074D730;
+extern cRZRandom gBrushRandom_0074D730;
 extern float gInverseCellSize_0074D730;                          // 0x00B0D688, 1/16
 
 class cISTETerrain_0074D730

@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZGraphicSystem.h"
 
 struct GColor
 {
@@ -13,20 +14,6 @@ struct GColor
 };
 
 void ParseHtmlColor(const cRZString &name, unsigned *out);   // 0x0090AA54
-class cIGZGraphicSystem
-{
-public:
-	virtual void G00(); virtual void G01(); virtual void G02(); virtual void G03();
-	virtual void G04(); virtual void G05(); virtual void G06(); virtual void G07();
-	virtual void G08(); virtual void G09(); virtual void G10(); virtual void G11();
-	virtual void G12(); virtual void G13(); virtual void G14(); virtual void G15();
-	virtual void G16(); virtual void G17(); virtual void G18(); virtual void G19();
-	virtual void G20(); virtual void G21(); virtual void G22(); virtual void G23();
-	virtual void G24(); virtual void G25(); virtual void G26(); virtual void G27();
-	virtual void G28(); virtual void G29(); virtual void G30(); virtual void G31();
-	virtual void G32(); virtual void G33();
-	virtual unsigned ConvertRGBValueToNative(unsigned r, unsigned g, unsigned b);
-};
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 // two attribute setter classes of the HTML items (names inferred)

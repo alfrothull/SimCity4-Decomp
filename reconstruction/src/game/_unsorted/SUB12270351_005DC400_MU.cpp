@@ -1,4 +1,4 @@
-typedef unsigned int uint32_t;
+#include "cIGZSerializable.h"
 #include <string>
 #include <string.h>
 #include "cRZAutoRefCount.h"
@@ -39,7 +39,6 @@ public:
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-
 
 // --- cRZString (work/w2_rzstring_v5.h)
 class cRZString : public cIGZString, public std::string
@@ -152,19 +151,9 @@ private:
 	char pad_0x04[0x1dc - 4];
 };
 
-class cIGZIStream_005DC400;
+class cIGZIStream;
 
 // what a persistent object reads itself from
-class cIGZSerializable_005DC400
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Write(cIGZIStream_005DC400 &stream);
-	virtual bool Read(cIGZIStream_005DC400 &stream);            // +0x10
-};
-
 // one record of a segment, opened for the time of the block
 class cSegmentRecordReader_005DC400
 {
@@ -173,7 +162,7 @@ public:
 	~cSegmentRecordReader_005DC400();                           // 0x005D9C30
 	bool IsOpen();                                     // 0x005D9670
 	uint32_t field_0x00, field_0x04;
-	cIGZIStream_005DC400 *stream;                               // +0x08
+	cIGZIStream *stream;                               // +0x08
 	uint32_t field_0x0c;
 };
 
@@ -207,7 +196,7 @@ inline bool SC4ReadRegionalCity_005DC400(cIGZPersistDBSegment_005DC400 *segment,
 		cRZAutoRefCount<cISC4RegionalCity_005DC400> city;
 		if (!GZCOM()->GetClassObject(0x6a037c24, 0x69d2be1d, city.AsPPVoid()))
 			city = new cSC4RegionalCity_005DC400;
-		cRZAutoRefCount<cIGZSerializable_005DC400> serializable;
+		cRZAutoRefCount<cIGZSerializable> serializable;
 		if (city->QueryInterface(0xe4fda3d4, serializable.AsPPVoid()) && (success = serializable->Read(*record.stream)))
 		{
 			*out = city;

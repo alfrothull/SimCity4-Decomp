@@ -1,7 +1,7 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZWinBtn.h"
 
 class cIGZWinText_0077ADA0
 {
@@ -11,20 +11,6 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual void vfn_0x0c_0077ADA0();
 	virtual void SetCaption(const cRZString& text);   // 0x10
-};
-class cIGZWinBtn_0077ADA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0077ADA0();
-	virtual void vfn_0x10_0077ADA0();
-	virtual void vfn_0x14_0077ADA0();
-	virtual void vfn_0x18_0077ADA0();
-	virtual void vfn_0x1c_0077ADA0();
-	virtual void vfn_0x20_0077ADA0();
-	virtual void SetChecked(bool on);   // 0x24
 };
 class cIGZWin
 {
@@ -225,7 +211,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 					{
 						FormatMoney_0077ADA0(cost * costScale, text);
 						total += cost * costScale;
-						cIGZWinBtn_0077ADA0* button;
+						cIGZWinBtn* button;
 						if (buttons->GetChildWindowFromIDRecursive(buttonID)->QueryInterface(0x8810, (void**)&button))
 						{
 							button->SetChecked(true);
@@ -236,7 +222,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 					else
 					{
 						text.erase();
-						cIGZWinBtn_0077ADA0* button;
+						cIGZWinBtn* button;
 						if (buttons->GetChildWindowFromIDRecursive(buttonID)->QueryInterface(0x8810, (void**)&button))
 						{
 							button->SetChecked(false);
@@ -302,7 +288,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 						label->Release();
 						label = 0;
 					}
-					cIGZWinBtn_0077ADA0* button;
+					cIGZWinBtn* button;
 					if (buttons->GetChildWindowFromIDRecursive(buttonID)->QueryInterface(0x8810, (void**)&button))
 					{
 						if (ordinanceFlags[i].enabled)

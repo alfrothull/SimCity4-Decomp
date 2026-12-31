@@ -3,90 +3,12 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 // cRZAutoRefCount.h with the old pointer taken inside the test of operator=: the original compares the raw
 // pointers, then stores the new one to its slot and releases the old one from the register it was compared in.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007BAD30();
-	virtual void vfn_0x10_007BAD30();
-	virtual void vfn_0x14_007BAD30();
-	virtual void vfn_0x18_007BAD30();
-	virtual void vfn_0x1c_007BAD30();
-	virtual void vfn_0x20_007BAD30();
-	virtual void vfn_0x24_007BAD30();
-	virtual void vfn_0x28_007BAD30();
-	virtual void vfn_0x2c_007BAD30();
-	virtual void vfn_0x30_007BAD30();
-	virtual void vfn_0x34_007BAD30();
-	virtual void vfn_0x38_007BAD30();
-	virtual void vfn_0x3c_007BAD30();
-	virtual void vfn_0x40_007BAD30();
-	virtual void vfn_0x44_007BAD30();
-	virtual void vfn_0x48_007BAD30();
-	virtual void vfn_0x4c_007BAD30();
-	virtual void vfn_0x50_007BAD30();
-	virtual void vfn_0x54_007BAD30();
-	virtual void vfn_0x58_007BAD30();
-	virtual void vfn_0x5c_007BAD30();
-	virtual void vfn_0x60_007BAD30();
-	virtual void vfn_0x64_007BAD30();
-	virtual void vfn_0x68_007BAD30();
-	virtual void vfn_0x6c_007BAD30();
-	virtual void vfn_0x70_007BAD30();
-	virtual void vfn_0x74_007BAD30();
-	virtual void vfn_0x78_007BAD30();
-	virtual void vfn_0x7c_007BAD30();
-	virtual void vfn_0x80_007BAD30();
-	virtual void vfn_0x84_007BAD30();
-	virtual void vfn_0x88_007BAD30();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-};
 class cIGZCanvasInput_007BAD30
 {
 public:

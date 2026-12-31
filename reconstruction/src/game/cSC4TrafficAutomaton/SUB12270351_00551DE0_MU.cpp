@@ -1,28 +1,9 @@
 // cSC4TrafficAutomaton_00551DE0::Write: the automaton's own state, the current path tile and the queued route steps.
 #include <deque>
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
+#include "cIGZOStream.h"
+#include "gzcom.h"
 
-class cIGZOStream_00551DE0
-{
-public:
-	V4 V1
-	virtual bool SetUint8(unsigned char value);     // +0x14
-	V1
-	virtual bool SetUint16(unsigned short value);   // +0x1c
-	V1
-	virtual bool SetUint32(unsigned long value);    // +0x24
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long id, void **object);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
-bool WriteObject_00551DE0(cIGZOStream_00551DE0 *stream, cIGZUnknown *object);   // 0x005d99a0
+bool WriteObject_00551DE0(cIGZOStream *stream, cIGZUnknown *object);   // 0x005d99a0
 
 struct tRouteStep_00551DE0
 {
@@ -33,12 +14,12 @@ struct tRouteStep_00551DE0
 class cSC4Automaton_00551DE0
 {
 public:
-	bool Write(cIGZOStream_00551DE0 *stream);                // 0x0050ac00
+	bool Write(cIGZOStream *stream);                // 0x0050ac00
 };
 class cSC4TrafficAutomaton_00551DE0 : public cSC4Automaton_00551DE0
 {
 public:
-	bool Write(cIGZOStream_00551DE0 *stream);
+	bool Write(cIGZOStream *stream);
 	char pad_0x000[0xa8];
 	cIGZUnknown *field_0x0a8;
 	char pad_0x0ac[0x1dc - 0xac];
@@ -54,7 +35,7 @@ public:
 	std::deque<tRouteStep_00551DE0> route;                   // +0x224
 };
 #pragma code_seg(".text$00551DE0")
-bool cSC4TrafficAutomaton_00551DE0::Write(cIGZOStream_00551DE0 *stream)
+bool cSC4TrafficAutomaton_00551DE0::Write(cIGZOStream *stream)
 {
 	stream->SetUint16(2);
 	bool ok = cSC4Automaton_00551DE0::Write(stream);

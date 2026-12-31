@@ -9,6 +9,9 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCanvas.h"
+#include "cIGZCOM.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -69,36 +72,7 @@ public:
 };
 cIGZFramework *RZGetFramework();                  // 0x008793EC
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();                                 // 0x0090DDF1
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	~cRZAutoRefCount()
-	{
-		if (pointer)
-			pointer->Release();
-	}
-	operator T *() const { return pointer; }
-	T *operator->() const { return pointer; }
-	void **AsPPVoid()
-	{
-		if (pointer)
-		{
-			T *old = pointer;
-			pointer = 0;
-			old->Release();
-		}
-		return (void **)&pointer;
-	}
-	T *pointer;
-};
 
 // the service pointer of the game code; its destructor is out of line
 template <class T, uint32_t iid, uint32_t srvid> class cRZSysServPtrGame
@@ -142,16 +116,6 @@ public:
 	virtual void SetDisplayAdjustment(bool enable, float amount) = 0;   // the name is a guess, +0x48
 };
 struct cGZDisplayMode_0044C320 { int width, height, depth; char pad_0x0c[0x10]; };
-class cIGZCanvas : public cIGZUnknown
-{
-public:
-	SLOT(0x0c) SLOT(0x10)
-	virtual bool IsInitialized() = 0;             // +0x14
-	SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
-	virtual void Show() = 0;                      // +0x2c
-	SLOT(0x30)
-	virtual void SetCaption(const cIGZString &caption) = 0;           // +0x34
-};
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
@@ -623,7 +587,7 @@ bool cSC4App::Init()
 		if (canvas)
 		{
 			canvas->SetCaption(cRZString(gAppName_0044C320));
-			canvas->Show();
+			canvas->ShowWindow();
 		}
 
 		animationCoordinator = new cSC4AnimationCoordinator_0044C320;

@@ -1,53 +1,11 @@
 //@@block 00530AF0
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cISC4App.h"
 
 // (the header cRZAutoRefCount; Release() goes through the cIGZUnknown base because the model instance has it as a virtual base)
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				static_cast<cIGZUnknown *>(old)->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			static_cast<cIGZUnknown *>(old)->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -62,7 +20,7 @@ public:
 	V4 V4 V4 V1
 	virtual void SetTarget(int target);                         // +0x48
 };
-class cEffectManager_00530AF0
+class cISCLua
 {
 public:
 	V4 V1
@@ -70,13 +28,7 @@ public:
 	V1
 	virtual void RemoveEffect(cISC4Effect_00530AF0 *effect);             // +0x1c
 };
-class cISC4App_00530AF0
-{
-public:
-	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cEffectManager_00530AF0 *GetLuaInterpreter();                 // +0xbc
-};
-extern cISC4App_00530AF0 *DAT_00b43cec_00530AF0;
+extern cISC4App *DAT_00b43cec_00530AF0;
 class cAutomataSoundManager_00530AF0
 {
 public:
@@ -112,7 +64,7 @@ void cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights(bool on)
 	bool lit = mLights != 0;
 	if (lit != on)
 	{
-		cEffectManager_00530AF0 *effects = DAT_00b43cec_00530AF0->GetLuaInterpreter();
+		cISCLua *effects = DAT_00b43cec_00530AF0->GetLuaInterpreter();
 		if (mPulloverEffect)
 		{
 			mPulloverEffect->SetTarget(0);

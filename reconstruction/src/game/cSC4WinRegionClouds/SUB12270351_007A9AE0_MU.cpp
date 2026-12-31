@@ -1,4 +1,6 @@
 #include <list>
+#include "cRZTimer.h"
+#include "cRZRandom.h"
 class cGZWin
 {
 public:
@@ -6,19 +8,6 @@ public:
     virtual ~cGZWin();
     unsigned int SetFlag(unsigned int flag, bool on);
     char pad_0x4[0xd4];
-};
-class cRZTimer_007A9AE0
-{
-public:
-    cRZTimer_007A9AE0(int units);
-    void SetUnits(int units);
-    char pad_0x0[0x18];
-};
-class cRZRandom_007A9AE0
-{
-public:
-    cRZRandom_007A9AE0(int seed);
-    char pad_0x0[4];
 };
 class cGDTexture_007A9AE0
 {
@@ -51,7 +40,7 @@ class cSC4WinRegionClouds_007A9AE0 : public cGZWin
 public:
     cSC4WinRegionClouds_007A9AE0();
     virtual ~cSC4WinRegionClouds_007A9AE0();
-    cRZTimer_007A9AE0 timer;             // +0xd8
+    cRZTimer timer;             // +0xd8
     float field_0xf0_007A9AE0;
     float field_0xf4_007A9AE0;
     char pad_0xf8[0x18];
@@ -59,7 +48,7 @@ public:
     unsigned char field_0x111_007A9AE0;
     std::list<Cloud_007A9AE0> clouds;    // +0x114
     cRZAutoRefCount<cGDTexture_007A9AE0> textures[4];   // +0x118
-    cRZRandom_007A9AE0 random;           // +0x128
+    cRZRandom random;           // +0x128
 };
 #pragma code_seg(".text$007A9AE0")
 cSC4WinRegionClouds_007A9AE0::cSC4WinRegionClouds_007A9AE0()

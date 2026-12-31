@@ -2,20 +2,14 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4BuildingOccupant.h"
+#include "gzcom.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_0042A700(); virtual void vfn_0x04_0042A700(); virtual void vfn_0x08_0042A700(); virtual void vfn_0x0c_0042A700(); virtual void vfn_0x10_0042A700();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0042A700 {
-	virtual void vfn_0x00_0042A700(); virtual void vfn_0x04_0042A700(); virtual void vfn_0x08_0042A700();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_0042A700 { cIGZAllocatorService_0042A700 *p; ~AllocHold_0042A700(); };   // 0x411870
-extern cIGZAllocatorService_0042A700 *gOccupantAllocService_0042A700;   // 0xB207E4
+struct AllocHold_0042A700 { cIGZAllocatorService *p; ~AllocHold_0042A700(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantAllocService_0042A700;   // 0xB207E4
 
 template <class T> class OccupantAlloc_0042A700
 {
@@ -29,7 +23,7 @@ public:
 	template <class U> OccupantAlloc_0042A700(const OccupantAlloc_0042A700<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0042A700 *Service_0042A700()
+	static cIGZAllocatorService *Service_0042A700()
 	{
 		if (gOccupantAllocService_0042A700 == 0)
 		{
@@ -51,9 +45,7 @@ public:
 template <class T, class U> inline bool operator==(const OccupantAlloc_0042A700<T> &, const OccupantAlloc_0042A700<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const OccupantAlloc_0042A700<T> &, const OccupantAlloc_0042A700<U> &) { return false; }
 
-struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual void AddRef(); virtual void Release(); };
 struct cISC4Occupant_0042A700 : cIGZUnknown {};
-struct cISC4BuildingOccupant_0042A700 : cIGZUnknown {};
 typedef std::list<cISC4Occupant_0042A700 *, OccupantAlloc_0042A700<cISC4Occupant_0042A700 *> > OccupantList_0042A700;
 struct cISC4OccupantManager_0042A700
 {
@@ -98,14 +90,14 @@ class cResidentBase_0042A700                                  // second base, at
 {
 public:
 	virtual void vfn_0x0_0042A700(); virtual void vfn_0x4_0042A700(); virtual void vfn_0x8_0042A700(); virtual void vfn_0xc_0042A700(); virtual void vfn_0x10_0042A700(); virtual void vfn_0x14_0042A700();
-	virtual bool SetResidence_0042A700(cISC4BuildingOccupant_0042A700 *residence);
-	virtual bool CanMoveInto_0042A700(cISC4BuildingOccupant_0042A700 *residence, int a, int b);
+	virtual bool SetResidence_0042A700(cISC4BuildingOccupant *residence);
+	virtual bool CanMoveInto_0042A700(cISC4BuildingOccupant *residence, int a, int b);
 	// TODO(layout): the slot of this one is not known
 	virtual bool FindNewResidence();
 protected:
 	void LeaveResidence();
 	char pad_0x04[8];
-	cRZAutoRefCount<cISC4BuildingOccupant_0042A700> residence;      // +0xc
+	cRZAutoRefCount<cISC4BuildingOccupant> residence;      // +0xc
 	char pad_0x10[0x14];
 	cRZAutoRefCount<cIGZUnknown> f24;
 	char pad_0x28[0x64];
@@ -151,7 +143,7 @@ bool cSC4MySim_0042A700::FindNewResidence()
 {
 	OccupantList_0042A700 occupants;
 	cISC4OccupantManager_0042A700 *manager = DAT_00b43cec_0042A700->GetOccupantManager();
-	cISC4BuildingOccupant_0042A700 *previous = residence;
+	cISC4BuildingOccupant *previous = residence;
 	cRZAutoRefCount<cIGZUnknown> filter(NewResidenceFilter_0042A700());
 	if (manager->GetOccupants(&occupants, 0, 0, filter, -1))
 	{
@@ -168,7 +160,7 @@ bool cSC4MySim_0042A700::FindNewResidence()
 			if (it == occupants.end())
 				it = occupants.begin();
 			cISC4Occupant_0042A700 *occupant = *it;   // read before the holder is cleared (0x0042A827, 0x0042A82F)
-			cRZAutoRefCount<cISC4BuildingOccupant_0042A700> candidate;
+			cRZAutoRefCount<cISC4BuildingOccupant> candidate;
 			if (occupant->QueryInterface(0x87dda3a9, candidate.AsPPVoid()))
 			{
 				if (CanMoveInto_0042A700(candidate, 0, 0) && SetResidence_0042A700(candidate))

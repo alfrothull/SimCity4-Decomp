@@ -2,10 +2,13 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC43DRender.h"
 
 void RZGameFree_005D0CE0(void *block);   // 0x005E5620
 
-class cIS3DModelInstance_005D0CE0
+class cIS3DModelInstance
 {
 public:
 	virtual void vfn_0x00_005D0CE0();
@@ -17,70 +20,19 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);   // 0x00
 	virtual uint32_t AddRef();                                  // 0x04
 	virtual uint32_t Release();                                 // 0x08
-	virtual cIS3DModelInstance_005D0CE0 *AsModelInstance();              // 0x0c
+	virtual cIS3DModelInstance *AsModelInstance();              // 0x0c
 private:
 	uint32_t pad_0x04[2];
 };
 
 // the model instance interface is the second base: its address is this + 0xc
-class cSC4ConstructionProp_005D0CE0 : public cSC4PropModel_005D0CE0, public cIS3DModelInstance_005D0CE0
+class cSC4ConstructionProp_005D0CE0 : public cSC4PropModel_005D0CE0, public cIS3DModelInstance
 {
 };
 
-class cISC43DRender_005D0CE0
-{
-public:
-	virtual void vfn_0x00_005D0CE0();
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_005D0CE0();
-	virtual void vfn_0x10_005D0CE0();
-	virtual void vfn_0x14_005D0CE0();
-	virtual void vfn_0x18_005D0CE0();
-	virtual void vfn_0x1c_005D0CE0();
-	virtual void vfn_0x20_005D0CE0();
-	virtual void vfn_0x24_005D0CE0();
-	virtual void vfn_0x28_005D0CE0();
-	virtual void vfn_0x2c_005D0CE0();
-	virtual void vfn_0x30_005D0CE0();
-	virtual void vfn_0x34_005D0CE0();
-	virtual void vfn_0x38_005D0CE0();
-	virtual void vfn_0x3c_005D0CE0();
-	virtual void vfn_0x40_005D0CE0();
-	virtual void vfn_0x44_005D0CE0();
-	virtual void vfn_0x48_005D0CE0();
-	virtual void vfn_0x4c_005D0CE0();
-	virtual void vfn_0x50_005D0CE0();
-	virtual void vfn_0x54_005D0CE0();
-	virtual void vfn_0x58_005D0CE0();
-	virtual void vfn_0x5c_005D0CE0();
-	virtual void vfn_0x60_005D0CE0();
-	virtual void vfn_0x64_005D0CE0();
-	virtual void vfn_0x68_005D0CE0();
-	virtual void vfn_0x6c_005D0CE0();
-	virtual void vfn_0x70_005D0CE0();
-	virtual void RemoveModel(cIS3DModelInstance_005D0CE0 *instance);   // 0x74
-};
-extern cRZAutoRefCount<cISC43DRender_005D0CE0> DAT_00b43d10_005D0CE0;
+extern cRZAutoRefCount<cISC43DRender> DAT_00b43d10_005D0CE0;
 
-class cIGZMessageTarget2_005D0CE0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-};
-
-class cIGZMessageServer2_005D0CE0
-{
-public:
-	virtual void vfn_0x00_005D0CE0();
-	virtual void vfn_0x04_005D0CE0();
-	virtual void vfn_0x08_005D0CE0();
-	virtual void vfn_0x0c_005D0CE0();
-	virtual void vfn_0x10_005D0CE0();
-	virtual void vfn_0x14_005D0CE0();
-	virtual void RemoveNotification(cIGZMessageTarget2_005D0CE0 *target, uint32_t message);   // 0x18
-};
-extern cIGZMessageServer2_005D0CE0 *DAT_00b43ccc_005D0CE0;
+extern cIGZMessageServer2 *DAT_00b43ccc_005D0CE0;
 
 class cSC4Timer_005D0CE0
 {
@@ -91,7 +43,7 @@ public:
 	virtual void vfn_0x0c_005D0CE0();
 	virtual void vfn_0x10_005D0CE0();
 	virtual void vfn_0x14_005D0CE0();
-	virtual void RemoveTarget(cIGZMessageTarget2_005D0CE0 *target, uint32_t interval);   // 0x18
+	virtual void RemoveTarget(cIGZMessageTarget2 *target, uint32_t interval);   // 0x18
 };
 cSC4Timer_005D0CE0 *GetTimer_005D0CE0();   // 0x00602600
 
@@ -201,7 +153,7 @@ private:
 	char pad_0x04[0x60 - 4];
 };
 
-class cSC4ConstructionOccupant_005D0CE0 : public cISC4ConstructionOccupant_005D0CE0, public cIGZMessageTarget2_005D0CE0, public cSC4Occupant_005D0CE0
+class cSC4ConstructionOccupant_005D0CE0 : public cISC4ConstructionOccupant_005D0CE0, public cIGZMessageTarget2, public cSC4Occupant_005D0CE0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
@@ -277,7 +229,7 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 			RZGameFree_005D0CE0(craneVertices);
 			craneVertices = 0;
 		}
-		cISC43DRender_005D0CE0 *render = DAT_00b43d10_005D0CE0;
+		cISC43DRender *render = DAT_00b43d10_005D0CE0;
 		for (std::list<cSC4PropModel_005D0CE0 *>::iterator it = occupants.begin(); it != occupants.end(); ++it)
 		{
 			cSC4PropModel_005D0CE0 *model = *it;

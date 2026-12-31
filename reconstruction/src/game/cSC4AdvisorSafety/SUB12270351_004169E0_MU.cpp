@@ -6,64 +6,17 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
 
-class cIGZIStream_004169E0;
-class cIGZOStream_004169E0;
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();
-
-class cIGZOStream_004169E0 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_004169E0(int8_t value) = 0;
-	virtual bool SetUint8_004169E0(uint8_t value) = 0;
-	virtual bool SetSint16_004169E0(int16_t value) = 0;
-	virtual bool SetUint16_004169E0(uint16_t value) = 0;
-	virtual bool SetSint32_004169E0(int32_t value) = 0;
-	virtual bool SetUint32_004169E0(uint32_t value) = 0;
-	virtual bool SetSint64_004169E0(int64_t value) = 0;
-	virtual bool SetUint64_004169E0(uint64_t value) = 0;
-	virtual bool SetFloat32_004169E0(float value) = 0;
-	virtual bool SetFloat64_004169E0(double value) = 0;
-	virtual bool SetRZCharStr_004169E0(const char *str) = 0;
-	virtual bool SetGZStr_004169E0(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable_004169E0(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid_004169E0(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream_004169E0 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_004169E0(int8_t &v) = 0;
-	virtual bool GetUint8_004169E0(uint8_t &v) = 0;
-	virtual bool GetSint16_004169E0(int16_t &v) = 0;
-	virtual bool GetUint16_004169E0(uint16_t &v) = 0;
-	virtual bool GetSint32_004169E0(int32_t &v) = 0;
-	virtual bool GetUint32_004169E0(uint32_t &v) = 0;
-	virtual bool GetSint64_004169E0(int64_t &v) = 0;
-	virtual bool GetUint64_004169E0(uint64_t &v) = 0;
-	virtual bool GetFloat32_004169E0(float &v) = 0;
-	virtual bool GetFloat64_004169E0(double &v) = 0;
-	virtual bool GetRZCharStr_004169E0(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_004169E0(cIGZString &s) = 0;
-	virtual bool GetGZSerializable_004169E0(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_004169E0(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
 
 class cIGZSerializable_004169E0 : public cIGZUnknown
 {
 public:
-	virtual bool Write(cIGZOStream_004169E0 &out) = 0;
-	virtual bool Read(cIGZIStream_004169E0 &in) = 0;
+	virtual bool Write(cIGZOStream &out) = 0;
+	virtual bool Read(cIGZIStream &in) = 0;
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
@@ -326,8 +279,8 @@ public:
 	virtual bool CommandWouldTrigger_004169E0(uint32_t commandID);
 	virtual bool RetireAdvice_004169E0(cISC4Advice_004169E0 *advice);
 
-	virtual bool Write(cIGZOStream_004169E0 &out);
-	virtual bool Read(cIGZIStream_004169E0 &in);
+	virtual bool Write(cIGZOStream &out);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
 	virtual bool DoMessage(cIGZMessage2_004169E0 *msg);

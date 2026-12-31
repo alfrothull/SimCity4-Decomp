@@ -1,10 +1,10 @@
 //@@block 0057DAC0
 #include <list>
+#include "cRZTimer.h"
 struct cRZUnknown { cRZUnknown(); virtual ~cRZUnknown(); virtual void u1(); int rc; };
 struct G312_I0 { virtual void a0(); };
 struct G312_I1 { virtual void b0(); };
 struct G312_I2 { virtual void c0(); };
-struct cRZTimer { cRZTimer(int units); char d[0x18]; };
 struct cSC4ResponseCurve { cSC4ResponseCurve(); char d[0x10]; };
 struct G312_E { int a[5]; };
 struct G312_C : cRZUnknown, G312_I0, G312_I1, G312_I2 {

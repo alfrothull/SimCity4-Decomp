@@ -18,14 +18,8 @@
 #include <string.h>
 #include <list>
 #include "cRZString.h"
-
-struct cGZPersistResourceKey
-{
-	bool IsLess_0097BC17(const cGZPersistResourceKey &o) const;   // 0x00662810
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
 
 class cIGZPersistDBRecord_0097BC17;
 class cIGZPersistResourceKeyFilter_0097BC17;
@@ -207,16 +201,6 @@ public:
 	virtual uint32_t ReadRecord_0097BC17(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord_0097BC17(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
 };
 
 class cGZPersistDBSegment_0097BC17 : public cIGZPersistDBSegment_0097BC17

@@ -1,4 +1,5 @@
 //@@block 00484E10
+#include "cS3DVector3.h"
 #pragma code_seg(".text$00484E10")
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,13 +9,6 @@
 #define V64 V16 V16 V16 V16
 #define M(T,o) (*(T*)((char*)this+(o)))
 
-struct V3_4E10_00484E10 {
-    float x, y, z;
-    __forceinline V3_4E10_00484E10() {}
-    __forceinline V3_4E10_00484E10(float a, float b, float c) : x(a), y(b), z(c) {}
-    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
-    __forceinline V3_4E10_00484E10& operator+=(const V3_4E10_00484E10& v) { x += v.x; y += v.y; z += v.z; return *this; }
-};
 struct V2_4E10_00484E10 {
     float x, z;
     __forceinline V2_4E10_00484E10(float a, float b) : x(a), z(b) {}
@@ -26,7 +20,7 @@ struct Rect_4E10_00484E10 {
 struct LCO_4E10_00484E10 {
     unsigned char type;
     char pad_0xad[3];
-    V3_4E10_00484E10 pos;
+    cS3DVector3 pos;
     Rect_4E10_00484E10 r;
     int f20;
     unsigned id;
@@ -36,7 +30,7 @@ struct LCO_4E10_00484E10 {
     LCO_4E10_00484E10(const LCO_4E10_00484E10&);
     __forceinline void Offset(float dx, float dz)
     {
-        pos += V3_4E10_00484E10(dx, 0.0f, dz);
+        pos += cS3DVector3(dx, 0.0f, dz);
         V2_4E10_00484E10 d(dx, dz);
         r.mx += d;
         r.mn += d;

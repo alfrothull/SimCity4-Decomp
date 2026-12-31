@@ -1,12 +1,9 @@
 #include <stdlib.h>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-struct cGZPersistResourceKey {
-    cGZPersistResourceKey(unsigned int type_, unsigned int group_, unsigned int instance_) : type(type_), group(group_), instance(instance_) {}
-    unsigned int type;
-    unsigned int group;
-    unsigned int instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZPersistResourceManager.h"
 class cIGZStringResource_00603300_00603300 {
 public:
     virtual bool QueryInterface(unsigned int iid, void **out);
@@ -16,16 +13,6 @@ public:
     virtual const char *GetGroup();                  // +0x18
     virtual unsigned int GetInstance();                 // +0x1c
 };
-class cIGZPersistResourceManager_00603300_00603300 {
-public:
-    virtual void vfn_0x00_00603300_00603300(); virtual void vfn_0x04_00603300_00603300(); virtual void vfn_0x08_00603300_00603300(); virtual void vfn_0x0C_00603300_00603300();
-    virtual bool GetPrivateResource(const cGZPersistResourceKey &key, unsigned int iid, void **out, int flags, void *segment);   // +0x10
-};
-class cIGZLanguageManager_00603300_00603300 {
-public:
-    virtual void vfn_0x00_00603300_00603300(); virtual void vfn_0x04_00603300_00603300(); virtual void vfn_0x08_00603300_00603300(); virtual void vfn_0x0C_00603300_00603300(); virtual void vfn_0x10_00603300_00603300(); virtual void vfn_0x14_00603300_00603300(); virtual void vfn_0x18_00603300_00603300();
-    virtual int GetCurrentLanguage();               // +0x1c
-};
 class cIGZStringConverter_00603300_00603300 {
 public:
     virtual void vfn_0x00_00603300_00603300(); virtual void vfn_0x04_00603300_00603300(); virtual void vfn_0x08_00603300_00603300(); virtual void vfn_0x0C_00603300_00603300(); virtual void vfn_0x10_00603300_00603300(); virtual void vfn_0x14_00603300_00603300(); virtual void vfn_0x18_00603300_00603300(); virtual void vfn_0x1C_00603300_00603300(); virtual void vfn_0x20_00603300_00603300();
@@ -33,9 +20,9 @@ public:
     virtual void SetEncoding(char encoding);        // +0x28
     virtual char GetEncoding();                     // +0x2c
 };
-extern cIGZPersistResourceManager_00603300_00603300 *DAT_00b43ca8_00603300;
+extern cIGZPersistResourceManager *DAT_00b43ca8_00603300;
 extern cIGZStringConverter_00603300_00603300 *DAT_00b43cdc_00603300;
-cIGZLanguageManager_00603300_00603300 *RZGetLanguageManager_00603300();   // 00913D7A
+cIGZLanguageManager *RZGetLanguageManager_00603300();   // 00913D7A
 class cSLString_00603300_00603300 : public cRZString {
 public:
     bool Load(bool convert, char encoding);
@@ -53,7 +40,7 @@ void __cdecl Dtor_00A7BFE0_00603300();
 bool cSLString_00603300_00603300::Load(bool convert, char encoding)
 {
     bool loaded = false;
-    cIGZPersistResourceManager_00603300_00603300 *resourceManager = DAT_00b43ca8_00603300;
+    cIGZPersistResourceManager *resourceManager = DAT_00b43ca8_00603300;
     if (resourceManager)
     {
         {

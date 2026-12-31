@@ -5,90 +5,13 @@
 // (vtable 0x00AD97AC), buffer at +0x1C.
 #include <string.h>
 #include "gzcom.h"
-
-class cIGZString;
-class cIGZVariant;
+#include "cIGZPersistDBSerialRecord.h"
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBRecord_0097DDAB : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey_0097DDAB() = 0;
-	virtual int GetAccessFlags_0097DDAB() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid_0097DDAB(void *data, uint32_t size) = 0;
-	virtual bool SetFieldVoid_0097DDAB(const void *data, uint32_t size) = 0;
-	virtual uint32_t GetSize_0097DDAB() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0097DDAB() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-// (each pair is declared value first; MSVC lays overload groups out in reverse)
-class cIGZPersistDBSerialRecord_0097DDAB : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_0097DDAB *AsIGZPersistDBRecord_0097DDAB() = 0;
-	virtual bool GetFieldUint8(uint8_t &value) = 0;
-	virtual bool GetFieldUint8(uint8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint8_0097DDAB(int8_t &value) = 0;
-	virtual bool GetFieldSint8_0097DDAB(int8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint16(uint16_t &value) = 0;
-	virtual bool GetFieldUint16(uint16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint16_0097DDAB(int16_t &value) = 0;
-	virtual bool GetFieldSint16_0097DDAB(int16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint32(uint32_t &value) = 0;
-	virtual bool GetFieldUint32(uint32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint32_0097DDAB(int32_t &value) = 0;
-	virtual bool GetFieldSint32_0097DDAB(int32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint64_0097DDAB(uint64_t &value) = 0;
-	virtual bool GetFieldUint64_0097DDAB(uint64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint64_0097DDAB(int64_t &value) = 0;
-	virtual bool GetFieldSint64_0097DDAB(int64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat32_0097DDAB(float &value) = 0;
-	virtual bool GetFieldFloat32_0097DDAB(float *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat64_0097DDAB(double &value) = 0;
-	virtual bool GetFieldFloat64_0097DDAB(double *values, uint32_t count) = 0;
-	virtual bool GetFieldString_0097DDAB(cIGZString &value) = 0;
-	virtual bool GetFieldResKey_0097DDAB(cGZPersistResourceKey &value) = 0;
-	virtual bool GetFieldVariant_0097DDAB(cIGZVariant **value) = 0;
-	virtual bool GetFieldVoid_0097DDAB(void *data, uint32_t size) = 0;
-	virtual bool SetFieldUint8_0097DDAB(uint8_t value) = 0;
-	virtual bool SetFieldUint8_0097DDAB(const uint8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint8_0097DDAB(int8_t value) = 0;
-	virtual bool SetFieldSint8_0097DDAB(const int8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint16_0097DDAB(uint16_t value) = 0;
-	virtual bool SetFieldUint16_0097DDAB(const uint16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint16_0097DDAB(int16_t value) = 0;
-	virtual bool SetFieldSint16_0097DDAB(const int16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint32_0097DDAB(uint32_t value) = 0;
-	virtual bool SetFieldUint32_0097DDAB(const uint32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint32_0097DDAB(int32_t value) = 0;
-	virtual bool SetFieldSint32_0097DDAB(const int32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint64_0097DDAB(uint64_t value) = 0;
-	virtual bool SetFieldUint64_0097DDAB(const uint64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint64_0097DDAB(int64_t value) = 0;
-	virtual bool SetFieldSint64_0097DDAB(const int64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat32_0097DDAB(float value) = 0;
-	virtual bool SetFieldFloat32_0097DDAB(const float *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat64_0097DDAB(double value) = 0;
-	virtual bool SetFieldFloat64_0097DDAB(const double *values, uint32_t count) = 0;
-	virtual bool SetFieldString_0097DDAB(const cIGZString &value) = 0;
-	virtual bool SetFieldResKey_0097DDAB(const cGZPersistResourceKey &value) = 0;
-	virtual bool SetFieldVariant_0097DDAB(const cIGZVariant *value) = 0;
-	virtual bool SetFieldVoid_0097DDAB(const void *data, uint32_t size) = 0;
-	virtual uint32_t GetSize_0097DDAB() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0097DDAB() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
 };
 
 struct tFmt_0097DDAB
@@ -186,7 +109,7 @@ public:
 	virtual bool SetBuffer_0097DDAB(cIGZUnknown *b) = 0;                     // +0x0C
 	virtual uint32_t GetBuffer_0097DDAB(void **out) = 0;                     // +0x10
 	virtual bool QueryBuffer_0097DDAB(uint32_t iid, void **out) = 0;         // +0x14
-	virtual int Load(cIGZPersistDBSerialRecord_0097DDAB *rec) = 0;          // +0x18
+	virtual int Load(cIGZPersistDBSerialRecord *rec) = 0;          // +0x18
 };
 
 class cGZCursorConv_0097DDAB : public cGZPersistResourceImpl_0097DDAB, public cIGZImgConv3_0097DDAB
@@ -202,14 +125,14 @@ public:
 	virtual bool SetBuffer_0097DDAB(cIGZUnknown *b);                      // 0x0097DCCD
 	virtual uint32_t GetBuffer_0097DDAB(void **out);                      // 0x0097DD91
 	virtual bool QueryBuffer_0097DDAB(uint32_t iid, void **out);          // 0x0097D00B
-	virtual int Load(cIGZPersistDBSerialRecord_0097DDAB *rec);           // 0x0097DDAB
+	virtual int Load(cIGZPersistDBSerialRecord *rec);           // 0x0097DDAB
 
 protected:
 	tBuf3_0097DDAB *buf;        // +0x1C
 };
 
 #pragma code_seg(".text$0097DDAB")
-int cGZCursorConv_0097DDAB::Load(cIGZPersistDBSerialRecord_0097DDAB *rec)
+int cGZCursorConv_0097DDAB::Load(cIGZPersistDBSerialRecord *rec)
 {
     tSurf_0097DDAB *surf = buf->GetSurface();
     int y = 0;

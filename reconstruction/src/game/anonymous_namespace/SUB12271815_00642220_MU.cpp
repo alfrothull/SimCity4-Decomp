@@ -6,6 +6,11 @@
 #include "gzcom.h"
 #include "cIGZVariant.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cS3DVector3.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
 
 // a string that names an entry of a text table
 class cSLString_00642220 : public cRZString
@@ -18,52 +23,19 @@ private:
 };
 
 struct cS3DVector2_00642220 { float x, y; };
-struct cS3DVector3_00642220
-{
-	float x, y, z;
 
-	cS3DVector3_00642220() {}
-	cS3DVector3_00642220(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	cS3DVector3_00642220 &operator=(const cS3DVector3_00642220 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
-
-class cISCProperty_00642220 : public cIGZUnknown
+class cISCProperty : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual cIGZVariant *GetPropertyValue();        // +0x14
 };
-class cISCPropertyHolder_00642220
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual cISCProperty_00642220 *GetProperty(uint32_t propertyID);   // +0x24
-};
-class cISCResExemplar_00642220 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder_00642220 *AsISCPropertyHolder();   // +0x1C
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
+extern cIGZPersistResourceManager *gResourceManager_00642220;   // 0xB43CA8
 
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
-class cIGZPersistResourceManager_00642220 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t unknown, void *context);   // +0x0C
-};
-extern cIGZPersistResourceManager_00642220 *gResourceManager_00642220;   // 0xB43CA8
-
-bool GetPropertyValue(cISCPropertyHolder_00642220 *properties, uint32_t propertyID, bool &value);                  // 0x005FD390
-bool GetPropertyValue(cISCPropertyHolder_00642220 *properties, uint32_t propertyID, uint32_t &value);            // 0x005FD480
-bool GetPropertyValue(cISCPropertyHolder_00642220 *properties, uint32_t propertyID, float &value);                // 0x005FD4F0
-bool GetPropertyValue(cISCPropertyHolder_00642220 *properties, uint32_t propertyID, std::vector<float> &values); // 0x005FFCC0
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t propertyID, bool &value);                  // 0x005FD390
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t propertyID, uint32_t &value);            // 0x005FD480
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t propertyID, float &value);                // 0x005FD4F0
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t propertyID, std::vector<float> &values); // 0x005FFCC0
 uint32_t RZConvertToUint32A_00642220(const char *text);                                                                       // 0x0090FE93
 bool RZParseDelimitedText_00642220(const char *text, uint32_t length, char delimiter, cRZString *parts, uint32_t *partCount);    // 0x00910BD3
 void RotatePoint2D_00642220(const cS3DVector2_00642220 &center, const cS3DVector2_00642220 &point, float angle, cS3DVector2_00642220 &result); // 0x005D77A0
@@ -123,9 +95,9 @@ public:
 	bool mbHasSupports;                        // +0xD8
 	uint32_t field_0xdc;
 	float field_0xe0;
-	cS3DVector3_00642220 field_0xe4[2], field_0xfc[2];
-	cS3DVector3_00642220 field_0x114[2];
-	cS3DVector3_00642220 field_0x12c[2];                // field_0x114 mirrored in x
+	cS3DVector3 field_0xe4[2], field_0xfc[2];
+	cS3DVector3 field_0x114[2];
+	cS3DVector3 field_0x12c[2];                // field_0x114 mirrored in x
 	uint32_t field_0x144, field_0x148, field_0x14c, field_0x150, field_0x154;
 	cRZString mName;                           // +0x158
 	void *pad_0x16c[3];                        // a std::map
@@ -149,7 +121,7 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 	resourceKey.group = RZConvertToUint32A_00642220(parts[1].c_str());
 	resourceKey.instance = RZConvertToUint32A_00642220(parts[2].c_str());
 
-	cISCResExemplar_00642220 *exemplar;
+	cISCResExemplar *exemplar;
 	if (!gResourceManager_00642220->GetResource(resourceKey, 0xa52160f5, (void **)&exemplar, 0, 0))
 	{
 		types.pop_back();
@@ -157,8 +129,8 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 	}
 	info.mName = parts[3];
 
-	cISCPropertyHolder_00642220 *properties = exemplar->AsISCPropertyHolder();
-	cISCProperty_00642220 *property = properties->GetProperty(0x482cb441);
+	cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
+	cISCProperty *property = properties->GetProperty(0x482cb441);
 	if (property)
 		property->GetPropertyValue()->GetValFloat32(info.field_0x5c);
 	if (!GetPropertyValue(properties, 0x482cb45f, info.mWidth))
@@ -403,18 +375,18 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 	if (GetPropertyValue(properties, 0x482cb46b, info.field_0xdc) && GetPropertyValue(properties, 0x482cb46c, info.field_0xe0)
 		&& GetPropertyValue(properties, 0x482cb469, points))
 	{
-		info.field_0xe4[0] = reinterpret_cast<const cS3DVector3_00642220 &>(points[0]);
-		info.field_0xe4[1] = reinterpret_cast<const cS3DVector3_00642220 &>(points[3]);
+		info.field_0xe4[0] = reinterpret_cast<const cS3DVector3 &>(points[0]);
+		info.field_0xe4[1] = reinterpret_cast<const cS3DVector3 &>(points[3]);
 		if (GetPropertyValue(properties, 0x482cb46a, points))
 		{
-			info.field_0xfc[0] = reinterpret_cast<const cS3DVector3_00642220 &>(points[0]);
-			info.field_0xfc[1] = reinterpret_cast<const cS3DVector3_00642220 &>(points[3]);
+			info.field_0xfc[0] = reinterpret_cast<const cS3DVector3 &>(points[0]);
+			info.field_0xfc[1] = reinterpret_cast<const cS3DVector3 &>(points[3]);
 			if (GetPropertyValue(properties, 0x482cb46d, points))
 			{
-				info.field_0x114[0] = reinterpret_cast<const cS3DVector3_00642220 &>(points[0]);
-				info.field_0x114[1] = reinterpret_cast<const cS3DVector3_00642220 &>(points[3]);
-				info.field_0x12c[0] = cS3DVector3_00642220(info.field_0x114[0].x * -1.0f, info.field_0x114[0].y, info.field_0x114[0].z);
-				info.field_0x12c[1] = cS3DVector3_00642220(info.field_0x114[1].x * -1.0f, info.field_0x114[1].y, info.field_0x114[1].z);
+				info.field_0x114[0] = reinterpret_cast<const cS3DVector3 &>(points[0]);
+				info.field_0x114[1] = reinterpret_cast<const cS3DVector3 &>(points[3]);
+				info.field_0x12c[0] = cS3DVector3(info.field_0x114[0].x * -1.0f, info.field_0x114[0].y, info.field_0x114[0].z);
+				info.field_0x12c[1] = cS3DVector3(info.field_0x114[1].x * -1.0f, info.field_0x114[1].y, info.field_0x114[1].z);
 				if (GetPropertyValue(properties, 0x482cb46e, info.field_0x144))
 					info.mbHasSupports = true;
 			}

@@ -1,7 +1,5 @@
 #include "sc4_mmx.h"
-
-struct Surf_00844390 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_00844390 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -40,21 +38,21 @@ __forceinline unsigned Blend4444_00844390(unsigned d, unsigned s, int a)
 }
 __forceinline unsigned To565x_00844390(unsigned m) { unsigned t = m & 0xf800f8; t *= 0x21; m &= 0xfc00; return (t + m * 8) >> 8; }
 __forceinline unsigned To565c_00844390(unsigned m) { unsigned t = m & 0xfc00; m &= 0xf800f8; m *= 0x21; return (m + t * 8) >> 8; }
-#define BODY unsigned v = row[sx >> 16]; if ((v & 0xffffff) != p.c) { unsigned m = MulColor(row[sx >> 16], p.alpha); *d = (unsigned short)Blend565_00844390(*d, To565_00844390(m), m >> 27); }
+#define BODY unsigned v = row[sx >> 16]; if ((v & 0xffffff) != p.colorKey) { unsigned m = MulColor(row[sx >> 16], p.color); *d = (unsigned short)Blend565_00844390(*d, To565_00844390(m), m >> 27); }
 #pragma code_seg(".text$00844390")
-extern "C" void __cdecl FUN_00844390_00844390(unsigned* spans, int n, Surf_00844390 dst, Surf_00844390 src, Par_00844390 p)
+extern "C" void __cdecl FUN_00844390_00844390(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
         unsigned s = spans[0];
         unsigned e = spans[1];
         spans += 2;
         unsigned x = s & 0xffff; unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned* row = (unsigned*)(src.base + ((y * p.a3 + p.y) >> 16) * src.pitch); unsigned sx = x * p.a2 + p.x;
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned* row = (unsigned*)(src.bits + ((y * p.dv + p.v) >> 16) * src.stride); unsigned sx = x * p.du + p.u;
         for (unsigned len = e - s; len; --len) {
             BODY
             d++;
-            sx += p.a2;
+            sx += p.du;
         }
     } while (--n);
     SC4_EMMS();

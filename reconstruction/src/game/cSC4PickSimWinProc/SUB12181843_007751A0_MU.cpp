@@ -1,6 +1,7 @@
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
+#include "cIGZWin.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -22,18 +23,11 @@ public:
 	virtual void vfn_0x10(uint32_t image) = 0;    // +0x10
 };
 
-class cIGZWin_7751A0_007751A0
-{
-public:
-	V32 V4 V1
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void *out) = 0;   // +0x94
-};
-
 class cIPanel_7751A0_007751A0
 {
 public:
 	V8 V2 V1
-	virtual cIGZWin_7751A0_007751A0 *vfn_0x2c() = 0;   // +0x2c
+	virtual cIGZWin *vfn_0x2c() = 0;   // +0x2c
 };
 
 class cIWinHost_7751A0_007751A0
@@ -124,11 +118,11 @@ void Pick_007751A0::Setup(uint32_t start)
 		do
 		{
 			ImageRef_7751A0_007751A0 button;
-			cIGZWin_7751A0_007751A0 *win = host->vfn_0xc()->vfn_0x2c();
+			cIGZWin *win = host->vfn_0xc()->vfn_0x2c();
 			if (records[order[i]].imageKey != 0)
 			{
 				cImageBuffer_7751A0_007751A0 image(0, 0x46a006b0, records[order[i]].imageKey, 1, 0);
-				if (win->GetChildAsRecursive(id, 0xc12cea13, button.AsPPObj()))
+				if (win->GetChildAsRecursive(id, 0xc12cea13, reinterpret_cast<void **>(button.AsPPObj())))
 					button->vfn_0x10(image.handle);
 			}
 			else
@@ -138,7 +132,7 @@ void Pick_007751A0::Setup(uint32_t start)
 				const cRZString &name = records[order[i]].imageName;
 				path += name;
 				cImageBuffer_7751A0_007751A0 image(&path, 8, 0);
-				if (win->GetChildAsRecursive(id, 0xc12cea13, button.AsPPObj()))
+				if (win->GetChildAsRecursive(id, 0xc12cea13, reinterpret_cast<void **>(button.AsPPObj())))
 					button->vfn_0x10(image.handle);
 			}
 			++id;

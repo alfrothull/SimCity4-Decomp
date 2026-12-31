@@ -1,11 +1,11 @@
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct V3f_00511260 { float x, y, z; V3f_00511260() {} V3f_00511260(const float& v) : x(v), y(v), z(v) {} };
 extern float DAT_00b21ba4_00511260;
-struct Aut_00511260 { V4 V1 V1 V1 virtual void Pos(V3f_00511260*); };
+struct Aut_00511260 { V4 V1 V1 V1 virtual void Pos(cS3DVector3*); };
 struct Tab_00511260;
 struct NodeA_00511260 { NodeA_00511260* next; Aut_00511260* val; };
 struct ItA_00511260 {
@@ -22,7 +22,7 @@ struct Tab_00511260 {
     __forceinline Tab_00511260() { b = 0; e = 0; c = 0; n = 0; FUN_00829bc0_00511260(100); }
     __forceinline ~Tab_00511260() { FUN_008eba60_00511260(); if (b) FUN_0090cf63_00511260(b); }
 };
-float FUN_005d6f90_00511260(V3f_00511260*, V3f_00511260*);
+float FUN_005d6f90_00511260(cS3DVector3*, cS3DVector3*);
 struct AM_00511260 {
     V16 V4 V1 V1 virtual char Chase_00511260(Aut_00511260*, Aut_00511260*);
     V4 V4 V1 virtual char GetAll_00511260(unsigned, Tab_00511260*);
@@ -35,8 +35,8 @@ char AM_00511260::F(unsigned type, float rad, Aut_00511260* tg, char multi)
     char res = 0;
     if (tg)
     {
-        V3f_00511260 a(DAT_00b21ba4_00511260);
-        V3f_00511260 b(DAT_00b21ba4_00511260);
+        cS3DVector3 a(DAT_00b21ba4_00511260);
+        cS3DVector3 b(DAT_00b21ba4_00511260);
         tg->Pos(&b);
         Tab_00511260 tab;
         if (GetAll_00511260(type, &tab))

@@ -1,6 +1,12 @@
 //@@block 005DDEC0
 // SC4WriteCityRegionViewThumbnail_005DCAD0 and its file-static helpers 0x005DCAD0 and 0x005DCC00 (register arguments)
 #include "gzcom.h"
+#include "cRZTimer.h"
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4App.h"
 
 // cRZAutoRefCount.h with the copy assignment of the out-of-line instantiation at 0x0054DB10
 template <class T> class cRZAutoRefCount
@@ -39,13 +45,6 @@ public:
 	T *operator->() const { return p; }
 	operator T *() const { return p; }
 	T *p;
-};
-
-struct cS3DVector3_005DCAD0
-{
-	float x, y, z;
-	cS3DVector3_005DCAD0(float ix, float iy, float iz) : x(ix), y(iy), z(iz) {}
-	cS3DVector3_005DCAD0 &operator=(const cS3DVector3_005DCAD0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
 };
 
 struct cImageRect_005DCAD0
@@ -105,14 +104,7 @@ public:
 	virtual bool IsPropertyHolderIncluded_005DCAD0(class cISCPropertyHolder_005DCAD0 *holder);   // +0x14
 	virtual bool Combine_005DCAD0(cISC4OccupantFilter_005DCAD0 *other);   // +0x18
 };
-class cIGZSerializable_005DCAD0 : public cIGZUnknown
-{
-public:
-	virtual bool Write(class cIGZOStream_005DCAD0 &stream);
-	virtual bool Read(class cIGZIStream_005DCAD0 &stream);
-	virtual uint32_t GetGZCLSID();
-};
-class cSC4OccupantFilter_005DCAD0 : public cISC4OccupantFilter_005DCAD0, public cIGZSerializable_005DCAD0
+class cSC4OccupantFilter_005DCAD0 : public cISC4OccupantFilter_005DCAD0, public cIGZSerializable
 {
 public:
 	cSC4OccupantFilter_005DCAD0();                          // 0x005EA080
@@ -132,17 +124,17 @@ public:
 	virtual bool IsOccupantTypeIncluded_005DCAD0(uint32_t type);
 	virtual bool IsPropertyHolderIncluded_005DCAD0(class cISCPropertyHolder_005DCAD0 *holder);
 	virtual bool Combine_005DCAD0(cISC4OccupantFilter_005DCAD0 *other);
-	virtual bool Write(class cIGZOStream_005DCAD0 &stream);
-	virtual bool Read(class cIGZIStream_005DCAD0 &stream);
+	virtual bool Write(class cIGZOStream &stream);
+	virtual bool Read(class cIGZIStream &stream);
 	virtual uint32_t GetGZCLSID();
 private:
 	bool mFlag0_005DCAD0, mFlag1_005DCAD0, mFlag2_005DCAD0;                   // +0x0C
 };
 
-class cRZMessage2Standard_005DCAD0 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_005DCAD0();                         // 0x009134D6
+	cIGZMessage2();                         // 0x009134D6
 	static void *operator new(unsigned int size);  // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
@@ -153,23 +145,10 @@ public:
 private:
 	char pad_0x04[0x2c - 4];
 };
-class cIGZMessageTarget2_005DCAD0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(class cIGZMessage2_005DCAD0 *message) = 0;
-};
-class cIGZMessageServer2_005DCAD0 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_005DCAD0 *message);   // +0x0C
-	virtual void vfn_0x10_005DCAD0();
-	virtual bool AddNotification(cIGZMessageTarget2_005DCAD0 *target, uint32_t type);   // +0x14
-	virtual bool RemoveNotification(cIGZMessageTarget2_005DCAD0 *target, uint32_t type);   // +0x18
-};
 
 bool SC4IsAppActive_005DCAD0();   // 0x005F85F0: is the main window in the foreground
 // remembers whether the application lost the focus while the thumbnail was drawn (vtable 0x00AA2B5C)
-class cFocusWatcher_005DCAD0 : public cIGZMessageTarget2_005DCAD0
+class cFocusWatcher_005DCAD0 : public cIGZMessageTarget2
 {
 public:
 	cFocusWatcher_005DCAD0() : mRefCount_005DCAD0(0), mIsActive_005DCAD0(true), mWasInactive_005DCAD0(false) { Update(); }
@@ -177,7 +156,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoMessage(class cIGZMessage2_005DCAD0 *message);
+	virtual bool DoMessage(cIGZMessage2 *pMessage);
 	bool Update()
 	{
 		mIsActive_005DCAD0 = SC4IsAppActive_005DCAD0();
@@ -197,10 +176,10 @@ class cSC4CameraControl_005DCAD0
 public:
 	float GetCustomMagnification();                          // 0x007624E0
 	bool SetCustomMagnification(float magnification);        // 0x007CD6E0
-	bool SetViewTargetPosition(const cS3DVector3_005DCAD0 &position); // 0x007CD810
+	bool SetViewTargetPosition(const cS3DVector3 &position); // 0x007CD810
 	float GetZoom() const { return static_cast<float>(mZoom); }
 	char pad_0x000[0x44];
-	cS3DVector3_005DCAD0 mViewTarget;   // +0x044
+	cS3DVector3 mViewTarget;   // +0x044
 	char pad_0x050[0x108 - 0x50];
 	int mZoom;                 // +0x108
 	int mRotation;             // +0x10C
@@ -249,12 +228,6 @@ public:
 	virtual void SetOccupantFilter(cISC4OccupantFilter_005DCAD0 **filter);   // +0x4C
 	virtual void GetViewMode(int *mode);   // +0x50
 	virtual void SetViewMode(int *mode);   // +0x54
-};
-class cISC4App_005DCAD0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005DCAD0(); virtual void vfn_0x10_005DCAD0();
-	virtual void RunMessageServer2Pump(int minimumTime, int maximumTime, int count);   // +0x14
 };
 class cISC4City_005DCAD0 : public cIGZUnknown
 {
@@ -313,24 +286,14 @@ struct cGraphicMode_005DCAD0
 	int width;    // +0x28
 	int height;   // +0x2C
 };
-class cRZTimer_005DCAD0
-{
-public:
-	cRZTimer_005DCAD0(int mode);           // 0x0088FEDF
-	~cRZTimer_005DCAD0();                  // 0x00A6D837
-	void Restart();               // 0x008905C4
-	uint32_t GetElapsedTime();    // 0x00890198
-private:
-	char pad_0x00[0x18];
-};
 
 extern int gThumbnailDepth_00B2304C_005DCAD0;
 extern float gDefaultCoordinate_00B23050_005DCAD0;
-extern cIGZMessageServer2_005DCAD0 *gMessageServer_00B43CCC_005DCAD0;
+extern cIGZMessageServer2 *gMessageServer_00B43CCC_005DCAD0;
 extern cIGZGraphicSystem *gGraphicSystem_00B43C9C_005DCAD0;
 extern cISC4ViewInputControl_005DCAD0 *gViewControl_00B43DC4_005DCAD0;
 extern cISC43DRender_005DCAD0 *gRenderer_00B43DD0_005DCAD0;
-extern cISC4App_005DCAD0 *gApp_00B43C94_005DCAD0;
+extern cISC4App *gApp_00B43C94_005DCAD0;
 extern cGraphicMode_005DCAD0 *gGraphicMode_00B43DD8_005DCAD0;
 extern cISC4City_005DCAD0 *gCity_00B43CEC_005DCAD0;
 extern cISC4DrawOptions_005DCAD0 *gDrawOptions_00B43CC4_005DCAD0;
@@ -489,7 +452,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	cIGZGraphicSystem *graphicSystem = gGraphicSystem_00B43C9C_005DCAD0;
 	cISC4ViewInputControl_005DCAD0 *viewControl = gViewControl_00B43DC4_005DCAD0;
 	cISC43DRender_005DCAD0 *renderer = gRenderer_00B43DD0_005DCAD0;
-	cISC4App_005DCAD0 *app = gApp_00B43C94_005DCAD0;
+	cISC4App *app = gApp_00B43C94_005DCAD0;
 	cGraphicMode_005DCAD0 *graphicMode = gGraphicMode_00B43DD8_005DCAD0;
 	cISC4City_005DCAD0 *city = gCity_00B43CEC_005DCAD0;
 	cSC4CameraControl_005DCAD0 *camera = renderer->GetCameraControl();
@@ -499,7 +462,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 
 	int savedViewMode = 0;
 	cISC4OccupantFilter_005DCAD0 *savedFilter = 0;
-	cS3DVector3_005DCAD0 savedPosition_005DCAD0(gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0);
+	cS3DVector3 savedPosition_005DCAD0(gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0);
 	cRZAutoRefCount<cIGZBuffer> savedTarget;
 	SC4SetInterfaceActive_005DCAD0(true, true, true, true, true);
 	app->RunMessageServer2Pump(20, 100, -1);
@@ -540,7 +503,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			cRZAutoRefCount<cSC4FlagOccupantFilter_005DCAD0> filter(new cSC4FlagOccupantFilter_005DCAD0);
 			int viewMode = 1;
 			cISC4OccupantFilter_005DCAD0 *occupantFilter = filter;
-			cRZAutoRefCount<cRZMessage2Standard_005DCAD0> beginMessage_005DCAD0(new cRZMessage2Standard_005DCAD0);
+			cRZAutoRefCount<cIGZMessage2> beginMessage_005DCAD0(new cIGZMessage2);
 			beginMessage_005DCAD0->SetType(0x4ab04cbe);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(beginMessage_005DCAD0);
 			viewControl->SetZoomAndRotation(0, 0);
@@ -549,7 +512,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			app->RunMessageServer2Pump(20, 100, -1);
 			viewControl->SetOccupantFilter(&occupantFilter);
 			app->RunMessageServer2Pump(20, 100, -1);
-			cRZAutoRefCount<cRZMessage2Standard_005DCAD0> endMessage_005DCAD0(new cRZMessage2Standard_005DCAD0);
+			cRZAutoRefCount<cIGZMessage2> endMessage_005DCAD0(new cIGZMessage2);
 			endMessage_005DCAD0->SetType(0x4ab04cbf);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(endMessage_005DCAD0);
 		}
@@ -557,7 +520,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 		{
 			float sizeX = city->SizeX();
 			float sizeZ = city->SizeZ();
-			cS3DVector3_005DCAD0 center_005DCAD0(sizeX * 0.5f, 0.0f, sizeZ * 0.5f);
+			cS3DVector3 center_005DCAD0(sizeX * 0.5f, 0.0f, sizeZ * 0.5f);
 			camera->SetCustomMagnification(0.25f);
 			camera->SetViewTargetPosition(center_005DCAD0);
 		}
@@ -698,8 +661,8 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	focusWatcher_005DCAD0->Update();
 	if (focusWatcher_005DCAD0->WasInactive())
 	{
-		cRZTimer_005DCAD0 timer(5);
-		timer.Restart();
+		cRZTimer timer(5);
+		timer.Start();
 		while (!focusWatcher_005DCAD0->Update() && timer.GetElapsedTime() < 10)
 			RZMicroSleep_005DCAD0(500000);
 		if (focusWatcher_005DCAD0->Update() && gThumbnailDepth_00B2304C_005DCAD0 <= 2)

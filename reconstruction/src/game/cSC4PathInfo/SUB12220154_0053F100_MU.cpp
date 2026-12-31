@@ -2,19 +2,16 @@
 #include <hash_map>
 #include <vector>
 #include <list>
+#include "cS3DVector3.h"
+
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-struct cS3DVector3_0053F100 {
-    float x, y, z;
-    cS3DVector3_0053F100() {}
-    cS3DVector3_0053F100(const cS3DVector3_0053F100 &o) : x(o.x), y(o.y), z(o.z) {}
-};
 struct LaneKey_0053F100 {
     unsigned key;
-    cS3DVector3_0053F100 pt;
-    LaneKey_0053F100(unsigned k, const cS3DVector3_0053F100 &p) : key(k), pt(p) {}
+    cS3DVector3 pt;
+    LaneKey_0053F100(unsigned k, const cS3DVector3 &p) : key(k), pt(p) {}
 };
-typedef std::hash_map<unsigned, std::vector<cS3DVector3_0053F100> > PathMap_0053F100;
+typedef std::hash_map<unsigned, std::vector<cS3DVector3> > PathMap_0053F100;
 struct cSC4PathInfo_0053F100 {
     char pad_0x00[0x1c];
     PathMap_0053F100 paths;
@@ -35,7 +32,7 @@ unsigned cSC4PathInfo_0053F100::GetCenterLane(int pathType, unsigned char entry,
         unsigned key = (*it).first;
         if ((key & 0xff00ffff) == mask && (*it).second.begin() != (*it).second.end())
         {
-            const cS3DVector3_0053F100 &p = *(*it).second.begin();
+            const cS3DVector3 &p = *(*it).second.begin();
             lanes.push_back(LaneKey_0053F100(key, p));
             if (!found)
             {

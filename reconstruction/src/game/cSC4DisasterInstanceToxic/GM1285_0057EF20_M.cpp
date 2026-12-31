@@ -1,9 +1,9 @@
 //@@block 0057EF20
 #include <list>
+#include "cRZTimer.h"
 struct cRZUnknown_57EF20 { cRZUnknown_57EF20(); virtual void u0(); int rc; };
 struct I8_57EF20 { virtual void i8(); };
 struct IC_57EF20 { virtual void ic(); };
-struct cRZTimer_57EF20 { cRZTimer_57EF20(int); char pad_0xad[0x18]; };
 class cSC4DisasterInstanceToxic : public cRZUnknown_57EF20, public I8_57EF20, public IC_57EF20 {
 public:
     cSC4DisasterInstanceToxic();
@@ -14,7 +14,7 @@ public:
     int f14;
     int f18;
     int f1c;
-    cRZTimer_57EF20 timer;
+    cRZTimer timer;
     int f38;
     std::list<int> l;
 };

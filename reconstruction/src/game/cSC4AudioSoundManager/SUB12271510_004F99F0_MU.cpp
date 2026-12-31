@@ -1,5 +1,6 @@
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "cISC4App.h"
 struct cIGZUnknownLike_004F99F0 {
     virtual bool QueryInterface(unsigned iid, void **out);
     virtual unsigned AddRef();
@@ -10,7 +11,7 @@ struct FocusData_004F99F0 : cIGZUnknownLike_004F99F0 {   // TODO(layout): messag
     virtual void vfn_0x1c_004F99F0(); virtual void vfn_0x20_004F99F0();
     virtual int HasFocus();   // +0x24
 };
-struct cIGZMessage2_004F99F0 {
+struct cIGZMessage2 {
     virtual void vfn_0x00_004F99F0(); virtual void vfn_0x04_004F99F0(); virtual void vfn_0x08_004F99F0(); virtual void vfn_0x0c_004F99F0();
     virtual void vfn_0x10_004F99F0(); virtual void vfn_0x14_004F99F0();
     virtual FocusData_004F99F0 *GetVoid1();   // +0x18
@@ -40,21 +41,8 @@ struct Sound_004F99F0 {
         return pauseCount;
     }
 };
-struct AudioConfig_004F99F0 { int pad_0x0; bool enabled; int volume; };
-struct cISC4App_004F99F0 {
-    virtual void vfn_0x00_004F99F0(); virtual void vfn_0x04_004F99F0(); virtual void vfn_0x08_004F99F0(); virtual void vfn_0x0c_004F99F0();
-    virtual void vfn_0x10_004F99F0(); virtual void vfn_0x14_004F99F0(); virtual void vfn_0x18_004F99F0(); virtual void vfn_0x1c_004F99F0();
-    virtual void vfn_0x20_004F99F0(); virtual void vfn_0x24_004F99F0(); virtual void vfn_0x28_004F99F0(); virtual void vfn_0x2c_004F99F0();
-    virtual void vfn_0x30_004F99F0(); virtual void vfn_0x34_004F99F0(); virtual void vfn_0x38_004F99F0(); virtual void vfn_0x3c_004F99F0();
-    virtual void vfn_0x40_004F99F0(); virtual void vfn_0x44_004F99F0(); virtual void vfn_0x48_004F99F0(); virtual void vfn_0x4c_004F99F0();
-    virtual void vfn_0x50_004F99F0(); virtual void vfn_0x54_004F99F0(); virtual void vfn_0x58_004F99F0(); virtual void vfn_0x5c_004F99F0();
-    virtual void vfn_0x60_004F99F0(); virtual void vfn_0x64_004F99F0(); virtual void vfn_0x68_004F99F0(); virtual void vfn_0x6c_004F99F0();
-    virtual void vfn_0x70_004F99F0(); virtual void vfn_0x74_004F99F0(); virtual void vfn_0x78_004F99F0(); virtual void vfn_0x7c_004F99F0();
-    virtual void vfn_0x80_004F99F0(); virtual void vfn_0x84_004F99F0(); virtual void vfn_0x88_004F99F0(); virtual void vfn_0x8c_004F99F0();
-    virtual void vfn_0x90_004F99F0(); virtual void vfn_0x94_004F99F0();
-    virtual AudioConfig_004F99F0 *GetPreferences();   // +0x98
-};
-extern cISC4App_004F99F0 *DAT_00b43c94_004F99F0;
+struct SC4Preferences { int pad_0x0; bool enabled; int volume; };
+extern cISC4App *DAT_00b43c94_004F99F0;
 class cSC4AudioSoundManager_004F99F0 {
 public:
     char pad_0x0[0x30];
@@ -64,10 +52,10 @@ public:
     char pad_0x4c[0x5c - 0x4c];
     int m5c;
     void SetMusicVolume_004F99F0(int volume);   // 0x004F7CB0
-    bool _HandleFocusChangeEvent(cIGZMessage2_004F99F0 *msg);
+    bool _HandleFocusChangeEvent(cIGZMessage2 *msg);
 };
 #pragma code_seg(".text$004F99F0")
-bool cSC4AudioSoundManager_004F99F0::_HandleFocusChangeEvent(cIGZMessage2_004F99F0 *msg)
+bool cSC4AudioSoundManager_004F99F0::_HandleFocusChangeEvent(cIGZMessage2 *msg)
 {
     if (!msg || !m5c)
         return false;
@@ -83,7 +71,7 @@ bool cSC4AudioSoundManager_004F99F0::_HandleFocusChangeEvent(cIGZMessage2_004F99
         else
             sound->Resume();
     }
-    AudioConfig_004F99F0 *cfg = DAT_00b43c94_004F99F0->GetPreferences();
+    SC4Preferences *cfg = DAT_00b43c94_004F99F0->GetPreferences();
     if (cfg->enabled && !lost)
         SetMusicVolume_004F99F0(cfg->volume);
     else

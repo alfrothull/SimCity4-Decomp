@@ -1,26 +1,10 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
+#include "cISC4App.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 //@@block 004DF0A0
-struct cISC4App_004F2B70 {
-    virtual void vfn_0x0_004F2B70(); virtual void vfn_0x4_004F2B70(); virtual void vfn_0x8_004F2B70(); virtual void vfn_0xc_004F2B70();
-    virtual void vfn_0x10_004F2B70(); virtual void vfn_0x14_004F2B70(); virtual void vfn_0x18_004F2B70(); virtual void vfn_0x1c_004F2B70();
-    virtual void vfn_0x20_004F2B70(); virtual void vfn_0x24_004F2B70(); virtual void vfn_0x28_004F2B70(); virtual void vfn_0x2c_004F2B70();
-    virtual void vfn_0x30_004F2B70(); virtual void vfn_0x34_004F2B70(); virtual void vfn_0x38_004F2B70(); virtual void vfn_0x3c_004F2B70();
-    virtual void vfn_0x40_004F2B70(); virtual void vfn_0x44_004F2B70(); virtual void vfn_0x48_004F2B70(); virtual void vfn_0x4c_004F2B70();
-    virtual void vfn_0x50_004F2B70(); virtual void vfn_0x54_004F2B70(); virtual void vfn_0x58_004F2B70(); virtual void vfn_0x5c_004F2B70();
-    virtual void vfn_0x60_004F2B70(); virtual void vfn_0x64_004F2B70(); virtual void vfn_0x68_004F2B70(); virtual void vfn_0x6c_004F2B70();
-    virtual void vfn_0x70_004F2B70(); virtual void vfn_0x74_004F2B70(); virtual void vfn_0x78_004F2B70(); virtual void vfn_0x7c_004F2B70();
-    virtual void vfn_0x80_004F2B70(); virtual void vfn_0x84_004F2B70(); virtual void vfn_0x88_004F2B70(); virtual void vfn_0x8c_004F2B70();
-    virtual void vfn_0x90_004F2B70(); virtual void vfn_0x94_004F2B70(); virtual void vfn_0x98_004F2B70(); virtual void vfn_0x9c_004F2B70();
-    virtual void vfn_0xa0_004F2B70(); virtual void vfn_0xa4_004F2B70(); virtual void vfn_0xa8_004F2B70(); virtual void vfn_0xac_004F2B70();
-    virtual void vfn_0xb0_004F2B70(); virtual void vfn_0xb4_004F2B70(); virtual void vfn_0xb8_004F2B70(); virtual void vfn_0xbc_004F2B70();
-    virtual void vfn_0xc0_004F2B70(); virtual void vfn_0xc4_004F2B70(); virtual void vfn_0xc8_004F2B70(); virtual void vfn_0xcc_004F2B70();
-    virtual void vfn_0xd0_004F2B70();
-    virtual bool GetDataDirectory(cIGZString& out, int which);   // +0xd4
-};
-extern cISC4App_004F2B70* DAT_00b43c94_004F2B70;
+extern cISC4App* DAT_00b43c94_004F2B70;
 struct tSoundEntry_004F2B70 {
     int enabled;          // +0x00
     unsigned instance;    // +0x04

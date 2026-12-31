@@ -2,13 +2,19 @@
 // cRZRadio_008D4687::Init with the declarations of its class.
 // cRZRadio_008D4687 (service id 0x1D07B39F, ctor 0x008D35AB, size 0x90): the radio service.
 // Bases: cRZSystemService_008D4687 (+0, cRZUnknown at +4), cIGZRadio_008D4687 (+0x1C, vtable 0x00ACC310),
-// cIGZMessageTarget_008D4687 (+0x20, vtable 0x00ACC2FC). Methods that override cIGZRadio_008D4687
+// cIGZMessageTarget (+0x20, vtable 0x00ACC2FC). Methods that override cIGZRadio_008D4687
 // virtuals only are compiled with the secondary this. Names from the Mac build / gzcom.
 #include <string>
 #include <vector>
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZUnknown.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZRadioStation.h"
 
 typedef unsigned int u32_008D4687;
 
@@ -18,21 +24,6 @@ template <> struct Fill<0> { };
 
 // a radio station (cRZDiskRadioStation): slots 0-2 cIGZUnknown, then
 class cIGZRadio_008D4687;
-class cIGZRadioStation_008D4687 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnIdle_008D4687() = 0;
-	virtual bool SetRadio_008D4687(cIGZRadio_008D4687 *radio) = 0;
-	virtual bool SetStation_008D4687() = 0;
-	virtual void UnsetStation_008D4687() = 0;
-	virtual void GetStationCallSign_008D4687(char *out) = 0;
-	virtual void GetStationDescription_008D4687(cIGZString *out) = 0;
-	virtual bool IsOnTheAir_008D4687() = 0;
-	virtual void SetPlaylistMode_008D4687(u32_008D4687 mode) = 0;
-	virtual void SetShuffleStrategy_008D4687(u32_008D4687 strategy) = 0;
-};
 
 // the radio sound object (+0x6C) and the interface 0x09D002D2 of it
 template <class B, int N> struct IdxB_008D4687 {};
@@ -118,20 +109,6 @@ public:
 	virtual int32_t GetServiceTickPriority_008D4687() = 0;
 };
 
-class cRZUnknown : public cIGZUnknown
-{
-public:
-	cRZUnknown();             // 0x0090DA1E
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual ~cRZUnknown();    // 0x0090D990
-	virtual uint32_t RemoveRef();
-	virtual uint32_t RefCount() const;
-protected:
-	uint32_t refCount;
-};
-
 class cRZSystemService_008D4687 : public cIGZSystemService, public cRZUnknown
 {
 public:
@@ -171,16 +148,16 @@ public:
 	virtual void PlayNextSong_008D4687(bool toggle) = 0;
 	virtual bool GetCurrentStation_008D4687(u32_008D4687 &id) = 0;
 	virtual bool GetCurrentStation_008D4687(char *name) = 0;
-	virtual cIGZRadioStation_008D4687 *GetStation_008D4687(u32_008D4687 id) = 0;
+	virtual cIGZRadioStation *GetStation_008D4687(u32_008D4687 id) = 0;
 	virtual bool SetStation_008D4687(u32_008D4687 id) = 0;
-	virtual cIGZRadioStation_008D4687 *GetStation_008D4687(const char *name) = 0;
+	virtual cIGZRadioStation *GetStation_008D4687(const char *name) = 0;
 	virtual bool SetStation_008D4687(const char *name, void *fade) = 0;
 	virtual int32_t GetVolume_008D4687() = 0;
 	virtual bool SetVolume_008D4687(u32_008D4687 volume) = 0;
 	virtual int32_t GetStationCount_008D4687() = 0;
 	virtual bool IsStationAvailable_008D4687(const char *name) = 0;
-	virtual bool AddStation_008D4687(cIGZRadioStation_008D4687 *station) = 0;
-	virtual bool RemoveStation_008D4687(cIGZRadioStation_008D4687 *station, bool release) = 0;
+	virtual bool AddStation_008D4687(cIGZRadioStation *station) = 0;
+	virtual bool RemoveStation_008D4687(cIGZRadioStation *station, bool release) = 0;
 	virtual bool RemoveStation_008D4687(const char *name, bool release) = 0;
 	virtual bool RemoveAllStations_008D4687(bool release) = 0;
 	virtual bool TurnOn_008D4687(bool toggle) = 0;
@@ -207,47 +184,6 @@ public:
 };
 
 // message data (slots 9, 14, 28, 29 used) and the message itself
-class cMD0_008D4687 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5_008D4687() = 0;
-	virtual void S6_008D4687() = 0;
-	virtual void S7_008D4687() = 0;
-	virtual void S8() = 0;
-	virtual u32_008D4687 Get9_008D4687() = 0;
-};
-class cMD1_008D4687 : public FillOn_008D4687<cMD0_008D4687, 4>
-{
-public:
-	virtual u32_008D4687 Get14_008D4687(u32_008D4687 a) = 0;
-};
-class cMD2_008D4687 : public FillOn_008D4687<cMD1_008D4687, 13>
-{
-public:
-	virtual bool Is28_008D4687() = 0;
-};
-class cMsgData_008D4687 : public cMD2_008D4687
-{
-public:
-	virtual void Get29_008D4687(u32_008D4687 iid, void **out) = 0;
-	bool IsBusy_008D4687() { return (bool)Get9_008D4687(); }
-};
-class cGZMessage : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual u32_008D4687 GetType_008D4687() = 0;
-	virtual void S5_008D4687() = 0;
-	virtual cMsgData_008D4687 *GetData_008D4687() = 0;
-};
-
-class cIGZMessageTarget_008D4687 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage &message) = 0;
-};
 
 // smart pointers to services (game code instantiations, bound by address)
 struct cSvcPtr91_008D4687
@@ -273,31 +209,14 @@ struct cFinderPtr_008D4687
 	~cFinderPtr_008D4687();   // 0x004EDF00
 	cIFinder_008D4687 *p;
 };
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
-class cIGZService0054B7D5_008D4687;
+cIGZCOM *GZCOM();class cIGZService0054B7D5_008D4687;
 class cIServiceE0203660_008D4687 : public Fill<7>
 {
 public:
 	virtual const char *GetPath() = 0;
 };
 
-class cRZRadio_008D4687 : public cRZSystemService_008D4687, public cIGZRadio_008D4687, public cIGZMessageTarget_008D4687
+class cRZRadio_008D4687 : public cRZSystemService_008D4687, public cIGZRadio_008D4687, public cIGZMessageTarget
 {
 public:
 	cRZRadio_008D4687();
@@ -329,16 +248,16 @@ public:
 	virtual void PlayNextSong_008D4687(bool toggle);
 	virtual bool GetCurrentStation_008D4687(u32_008D4687 &id);
 	virtual bool GetCurrentStation_008D4687(char *name);
-	virtual cIGZRadioStation_008D4687 *GetStation_008D4687(u32_008D4687 id);
+	virtual cIGZRadioStation *GetStation_008D4687(u32_008D4687 id);
 	virtual bool SetStation_008D4687(u32_008D4687 id);
-	virtual cIGZRadioStation_008D4687 *GetStation_008D4687(const char *name);
+	virtual cIGZRadioStation *GetStation_008D4687(const char *name);
 	virtual bool SetStation_008D4687(const char *name, void *fade);
 	virtual int32_t GetVolume_008D4687() { return volume; }
 	virtual bool SetVolume_008D4687(u32_008D4687 volume);
 	virtual int32_t GetStationCount_008D4687();
 	virtual bool IsStationAvailable_008D4687(const char *name);
-	virtual bool AddStation_008D4687(cIGZRadioStation_008D4687 *station);
-	virtual bool RemoveStation_008D4687(cIGZRadioStation_008D4687 *station, bool release);
+	virtual bool AddStation_008D4687(cIGZRadioStation *station);
+	virtual bool RemoveStation_008D4687(cIGZRadioStation *station, bool release);
 	virtual bool RemoveStation_008D4687(const char *name, bool release);
 	virtual bool RemoveAllStations_008D4687(bool release);
 	virtual bool TurnOn_008D4687(bool toggle);
@@ -356,7 +275,7 @@ public:
 	virtual void ReadSettings_008D4687(void *settings);
 	virtual void WriteSettings_008D4687(void *settings);
 
-	// cIGZMessageTarget_008D4687
+	// cIGZMessageTarget
 	virtual bool DoMessage(cGZMessage &message);
 
 	void NotifyStop_008D4687();                 // 0x008D2C20
@@ -371,7 +290,7 @@ protected:
 	bool initialized;                  // +0x24
 	u32_008D4687 refs;                          // +0x28
 	u32_008D4687 f2c;                           // +0x2C
-	std::vector<cIGZRadioStation_008D4687 *> stations;   // +0x30
+	std::vector<cIGZRadioStation *> stations;   // +0x30
 	u32_008D4687 volume;                        // +0x3C
 	u32_008D4687 muteCount;                     // +0x40
 	bool on;                           // +0x44
@@ -436,7 +355,7 @@ bool cRZRadio_008D4687::Init()
 			}
 		}
 		if (messages)
-			messages->Add(static_cast<cIGZMessageTarget_008D4687 *>(this));
+			messages->Add(static_cast<cIGZMessageTarget *>(this));
 	}
 	RZGetFramework()->AddToTick(this);
 	RZGetFramework()->AddToOnIdle(this);

@@ -1,24 +1,17 @@
 #include <list>
 #include <vector>
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
 #define SLOT_006F9BF0(n) virtual void vfn_0x##n();
 #define SLOT4_006F9BF0(n) SLOT_006F9BF0(n##0) SLOT_006F9BF0(n##4) SLOT_006F9BF0(n##8) SLOT_006F9BF0(n##c)
 
-class cSCPropertyHolder_006F9BF0;
-bool GetPropertyValue_006F9BF0(cSCPropertyHolder_006F9BF0 *holder, unsigned int id, float &value);          // 0x5FD4F0
-bool GetPropertyValue_006F9BF0(cSCPropertyHolder_006F9BF0 *holder, unsigned int id, unsigned int &value);   // 0x5FD480
+class cISCPropertyHolder;
+bool GetPropertyValue_006F9BF0(cISCPropertyHolder *holder, unsigned int id, float &value);          // 0x5FD4F0
+bool GetPropertyValue_006F9BF0(cISCPropertyHolder *holder, unsigned int id, unsigned int &value);   // 0x5FD480
 
-struct cS3DVector3_006F9BF0 { float x, y, z; };
 struct cCell_006F9BF0 { int x, z; };
 typedef std::list<cCell_006F9BF0> tCellList_006F9BF0;
 
-class cISC4Occupant_006F9BF0
-{
-public:
-	SLOT4_006F9BF0(0) SLOT_006F9BF0(10) SLOT_006F9BF0(14)
-	virtual cSCPropertyHolder_006F9BF0 *AsPropertyHolder();      // +0x18
-	SLOT_006F9BF0(1c)
-	virtual void GetPosition(cS3DVector3_006F9BF0 &position);    // +0x20
-};
 // grid of coverage strengths, 0 to 255 per cell
 class cCoverageMap_006F9BF0
 {
@@ -43,24 +36,24 @@ public:
 class cSC4ResidentialSimulator_006F9BF0
 {
 public:
-	void GetCellsInRange_006F9BF0(cISC4Occupant_006F9BF0 *occupant, float radius, float cellSize, int cellCountX, int cellCountZ, tCellList_006F9BF0 *cells);   // 0x6F7E00
-	void AddCoverage(std::vector<cCoverageMap_006F9BF0 *> &maps, int mapIndex, cISC4Occupant_006F9BF0 *occupant, unsigned int radiusProperty,
+	void GetCellsInRange_006F9BF0(cISC4Occupant *occupant, float radius, float cellSize, int cellCountX, int cellCountZ, tCellList_006F9BF0 *cells);   // 0x6F7E00
+	void AddCoverage(std::vector<cCoverageMap_006F9BF0 *> &maps, int mapIndex, cISC4Occupant *occupant, unsigned int radiusProperty,
 		float radiusFactor, unsigned int strengthProperty, unsigned int divisor, int *newlyCovered);
 	char pad_0x00[0x48];
 	cPopulationMap_006F9BF0 *populationMaps[3];                  // +0x48, one per wealth level
 };
 #pragma code_seg(".text$006F9BF0")
-void cSC4ResidentialSimulator_006F9BF0::AddCoverage(std::vector<cCoverageMap_006F9BF0 *> &maps, int mapIndex, cISC4Occupant_006F9BF0 *occupant, unsigned int radiusProperty,
+void cSC4ResidentialSimulator_006F9BF0::AddCoverage(std::vector<cCoverageMap_006F9BF0 *> &maps, int mapIndex, cISC4Occupant *occupant, unsigned int radiusProperty,
 	float radiusFactor, unsigned int strengthProperty, unsigned int divisor, int *newlyCovered)
 {
 	cCoverageMap_006F9BF0 *map = maps[mapIndex];
-	cSCPropertyHolder_006F9BF0 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	float radius;
 	unsigned int strength;
 	if (GetPropertyValue_006F9BF0(properties, radiusProperty, radius) && GetPropertyValue_006F9BF0(properties, strengthProperty, strength))
 	{
-		cS3DVector3_006F9BF0 position;
-		occupant->GetPosition(position);
+		cS3DVector3 position;
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 		map->vfn_0x40();
 		radius *= radiusFactor;
 		if (radius > 0.0f)

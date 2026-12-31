@@ -5,28 +5,9 @@
 // are declared here only by size and by where their cIGZUnknown base sits.
 #include "cRZCOMDllDirector.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZSystemService;
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(cIGZSystemService *service) = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual bool AddHook(cIGZFrameworkHooks *hooks) = 0;
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-};
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZSystemService.h"
 
 cIGZFramework *RZGetFramework();  // 0x008793EC
 

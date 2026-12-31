@@ -5,22 +5,13 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
 
 template <int N> struct Idx_0099B0EB {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0099B0EB<N>) = 0; };
 template <> struct Fill<0> {};
 
-template <class T, unsigned iid, unsigned srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();    // 0x007B2480
-	~cRZSysServPtrGame();   // 0x007B24B0
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 // (the service 0x22C2EB1F: slot 0x8C looks up a localised string by id)
 class cISvcB_0099B0EB : public Fill<0x1c / 4>
 {
@@ -34,15 +25,6 @@ public:
 	virtual cIGZString *GetString(unsigned id) = 0;   // +0x8C
 };
 
-// (the title bar's font: slot 0xA8 counts the characters that fit a width, 0xC0 measures a text)
-class cIGZFont_0099B0EB : public Fill<0xa8 / 4>
-{
-public:
-	virtual uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int width, int flags) = 0;   // +0xA8
-	virtual void sac_0099B0EB(); virtual void sb0_0099B0EB(); virtual void sb4_0099B0EB(); virtual void sb8_0099B0EB(); virtual void sbc_0099B0EB();
-	virtual int GetStringWidth(const char *text, uint32_t length) = 0;   // +0xC0
-};
-
 class cGZWinGenTitleBar_0099B0EB : public Fill<0x124 / 4>
 {
 public:
@@ -50,7 +32,7 @@ public:
 	bool calc_display_caption();
 
 	char pad_0x4[0xf8 - 4];
-	cIGZFont_0099B0EB *font;               // +0xF8
+	cIGZFont *font;               // +0xF8
 	int pad_0xfc;
 	cRZAutoRefCount<cRZString> displayCaption;    // +0x100, released by the destructor (0x00999FB2)
 	cRZRect captionArea;          // +0x104
@@ -74,7 +56,7 @@ bool cGZWinGenTitleBar_0099B0EB::calc_display_caption()
 		displayCaption->erase(0, (uint32_t)-1);
 		return true;
 	}
-	uint32_t fit = font->CalculateCharsToFitInWidth(displayCaption->data(), length, width, 0);
+	uint32_t fit = font->CalculateCharsToFitInWidth(const_cast<char *>(displayCaption->data()), length, width, 0);
 	if (fit == 0)
 	{
 		displayCaption->erase(0, (uint32_t)-1);
@@ -89,13 +71,13 @@ bool cGZWinGenTitleBar_0099B0EB::calc_display_caption()
 			ellipsis = strings->GetString(0x5377be31);
 		if (!ellipsis)
 			ellipsis = &dots_0099B0EB;
-		int ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
+		int ellipsisWidth = font->GetStringWidth(const_cast<char *>(ellipsis->Data()), ellipsis->Strlen());
 		if (ellipsisWidth >= width)
 		{
 			displayCaption->erase(0, (uint32_t)-1);
 			return true;
 		}
-		uint32_t keep = font->CalculateCharsToFitInWidth(displayCaption->data(), length, width - ellipsisWidth, 0);
+		uint32_t keep = font->CalculateCharsToFitInWidth(const_cast<char *>(displayCaption->data()), length, width - ellipsisWidth, 0);
 		displayCaption->erase(keep, (uint32_t)-1);
 		displayCaption->RTrim();
 		displayCaption->append(ellipsis->Data(), ellipsis->Strlen());

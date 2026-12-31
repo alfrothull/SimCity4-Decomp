@@ -1,6 +1,7 @@
 #include <hash_map>
 #include <set>
 #include <list>
+#include "cISC4City.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -37,10 +38,9 @@ template <class T> struct GAlloc_004A4CE0 {
 };
 template <class T, class U> inline bool operator==(const GAlloc_004A4CE0<T>&, const GAlloc_004A4CE0<U>&) { return true; }
 template <class T, class U> inline bool operator!=(const GAlloc_004A4CE0<T>&, const GAlloc_004A4CE0<U>&) { return false; }
-struct cISC4City_004A4CE0 { V1 virtual void AddRef(); virtual void Release(); };
 struct CityRef_004A4CE0 {
-    cISC4City_004A4CE0* p;
-    CityRef_004A4CE0(cISC4City_004A4CE0* x) : p(x) { if (p) p->AddRef(); }
+    cISC4City* p;
+    CityRef_004A4CE0(cISC4City* x) : p(x) { if (p) p->AddRef(); }
     CityRef_004A4CE0(const CityRef_004A4CE0& o) : p(o.p) { if (p) p->AddRef(); }
     ~CityRef_004A4CE0() { if (p) p->Release(); }
 };
@@ -49,21 +49,21 @@ struct CityListX_004A4CE0 : CityList_004A4CE0 { void Clear(); };
 struct CityKey_004A4CE0 { unsigned x, z; };
 struct CityKeyHash_004A4CE0 { size_t operator()(const CityKey_004A4CE0& k) const { return (k.z & 0xf) | ((k.x & 0xf) << 4); } };
 struct CityKeyEq_004A4CE0 { bool operator()(const CityKey_004A4CE0& x, const CityKey_004A4CE0& y) const { return x.x == y.x && x.z == y.z; } };
-struct CityInfo_004A4CE0 { cISC4City_004A4CE0* city; };
+struct CityInfo_004A4CE0 { cISC4City* city; };
 typedef std::hash_map<CityKey_004A4CE0, CityInfo_004A4CE0*, CityKeyHash_004A4CE0, CityKeyEq_004A4CE0> CityMap_004A4CE0;
 struct cSC4Region_004A4CE0 { char pad_0x00[0x50]; CityMap_004A4CE0 cityMap; void GetAllCities(CityList_004A4CE0& out); };
 #pragma code_seg(".text$004A4CE0")
 void cSC4Region_004A4CE0::GetAllCities(CityList_004A4CE0& out)
 {
     static_cast<CityListX_004A4CE0&>(out).Clear();
-    std::set<cISC4City_004A4CE0*> cities;
+    std::set<cISC4City*> cities;
     CityMap_004A4CE0::iterator it;
     for (it = cityMap.begin(); it != cityMap.end(); ++it)
     {
-        cISC4City_004A4CE0* city = (*it).second->city;
+        cISC4City* city = (*it).second->city;
         cities.insert(city);
     }
-    std::set<cISC4City_004A4CE0*>::iterator s;
+    std::set<cISC4City*>::iterator s;
     for (s = cities.begin(); s != cities.end(); ++s)
         out.push_back(CityRef_004A4CE0(*s));
 }

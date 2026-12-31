@@ -1,6 +1,7 @@
 // flags: /nologo /c /O2 /MT /TP /GR /GX
 #include <list>
 #include <vector>
+#include "cRZTimer.h"
 
 class cRZCriticalSection
 {
@@ -27,8 +28,6 @@ public:
 private:
     cRZCriticalSection &criticalSection;
 };
-
-struct cRZTimer_0048E170 { char pad[0x18]; void Start(); };
 
 struct cSC4ModelLoadSink_0048E170
 {
@@ -62,7 +61,7 @@ struct cSC4ModelBackgroundLoader_0048E170
     char pad_0x28;
     bool sinkActive;                    // +0x29
     char pad_0x2a[0x1e];
-    cRZTimer_0048E170 timer;                     // +0x48
+    cRZTimer timer;                     // +0x48
     cRZThread_0048E170 thread;                   // +0x60
     char pad_0x68[0x4];
     cRZCriticalSection cs;              // +0x6c
@@ -86,7 +85,7 @@ void cSC4ModelBackgroundLoader_0048E170::ProcessBackgroundThreadToMainThreadComm
     if (!hasCommands)
         return;
     cRZCriticalSectionHolder lock(cs);
-    timer.Start();
+    timer.Restart();
     bool stop = false;
     std::vector<eCommand_0048E170>::iterator it = commands.begin();
     std::vector<eCommand_0048E170>::iterator end = commands.end();

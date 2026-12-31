@@ -1,43 +1,17 @@
 //@@block 004E5370
 #include <vector>
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4Occupant.h"
+#include "gzcom.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Vec3_004E5370
-{
-    float x, y, z;
-    Vec3_004E5370() {}
-    Vec3_004E5370(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
-struct cIGZUnknown
-{
-    virtual bool QueryInterface(unsigned long iid, void **object);
-    virtual void AddRef();
-    virtual void Release();
-};
-template <class T> struct cRZAutoRefCount
-{
-    T *pointer;
-    cRZAutoRefCount() : pointer(0) {}
-    ~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-    void **AsPPVoid()
-    {
-        if (pointer)
-        {
-            T *old = pointer;
-            pointer = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void **>(&pointer);
-    }
-    T *operator->() const { return pointer; }
-};
-struct cISC4Occupant_004E5370 { V4 V4 virtual void GetPosition_004E5370(Vec3_004E5370 *position); };   // +0x20
 struct cAmbienceCellFilter_004E5370 : cIGZUnknown { V1 V1 virtual bool IsMatch(int x, int z); };                 // +0x14
 struct cFilterList_004E5370 { cIGZUnknown **items; char pad_0x4[8]; int count; };
-struct cGroupLayer_004E5370 { bool AddInstance(const Vec3_004E5370 &position, int flags); };   // 0x4F0E80
+struct cGroupLayer_004E5370 { bool AddInstance(const cS3DVector3 &position, int flags); };   // 0x4F0E80
 struct cCoordinateConverter_004E5370 { V16 V16 V16 V16 V16 V16 V1 virtual void CellCornerToPosition(int x, int z, float *px, float *pz); };   // +0x184
 struct cTerrain_004E5370 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };   // +0x34
 extern cCoordinateConverter_004E5370 *gCoordinates_004E5370;   // 0x00B43CEC
@@ -72,7 +46,7 @@ public:
     char pad_0x240[0x24c - 0x240];
     cFilterList_004E5370 optional;                    // +0x24c
     bool HandleCell(int x, int z);
-    bool HandleOccupant_004E5370(cISC4Occupant_004E5370 *occupant);
+    bool HandleOccupant_004E5370(cISC4Occupant *occupant);
 };
 #pragma code_seg(".text$004E5370")
 bool cSC4AudioAmbienceLayer_004E5370::HandleCell(int x, int z)
@@ -135,7 +109,7 @@ bool cSC4AudioAmbienceLayer_004E5370::HandleCell(int x, int z)
             gLastCellX_004E5370 = x;
             gLastCellZ_004E5370 = z;
         }
-        cellGroup->AddInstance(Vec3_004E5370(gCellPositionX_004E5370, gCellAltitude_004E5370, gCellPositionZ_004E5370), 0);
+        cellGroup->AddInstance(cS3DVector3(gCellPositionX_004E5370, gCellAltitude_004E5370, gCellPositionZ_004E5370), 0);
     }
     return false;
 }

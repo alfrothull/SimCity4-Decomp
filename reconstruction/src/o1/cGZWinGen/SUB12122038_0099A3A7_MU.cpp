@@ -1,13 +1,7 @@
 // flags: o1
-typedef unsigned int uint32_t;
+#include "cIGZCursor.h"
 struct Rect_0099A3A7 { int l, t, r, b; };
 class cIGZCursor;
-class cIGZCursorManager
-{
-public:
-	virtual void c0_0099A3A7(); virtual void c1_0099A3A7(); virtual void c2_0099A3A7(); virtual void c3_0099A3A7(); virtual void c4_0099A3A7(); virtual void c5_0099A3A7(); virtual void c6_0099A3A7(); virtual void c7_0099A3A7(); virtual void c8_0099A3A7();
-	virtual cIGZCursor *GetCursor(uint32_t id);   // +0x24
-};
 struct WinA_0099A3A7
 {
 	virtual void v0_0099A3A7(); virtual void v1_0099A3A7(); virtual void v2_0099A3A7(); virtual void v3(); virtual void v4(); virtual void v5_0099A3A7(); virtual void v6_0099A3A7(); virtual void v7_0099A3A7(); virtual void v8_0099A3A7(); virtual void v9_0099A3A7();

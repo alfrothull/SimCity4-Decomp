@@ -1,39 +1,20 @@
 //@@block 005DF9E0
 #include <float.h>
+#include "cS3DVector3.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISTETerrain.h"
 #define SLOT_(a, b) a##b
 #define SLOT(a, b) SLOT_(a, b)
 #define S1 virtual void SLOT(slot_, __COUNTER__)();
 #define S4 S1 S1 S1 S1
 #define S16 S4 S4 S4 S4
 
-struct cS3DVector3_005DF9E0
-{
-	float x, y, z;
-	cS3DVector3_005DF9E0() {}
-	cS3DVector3_005DF9E0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005DF9E0(const cS3DVector3_005DF9E0 &o) : x(o.x), y(o.y), z(o.z) {}
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-	float &operator[](int i) { return (&x)[i]; }
-};
 struct cS3DBox3_005DF9E0
 {
-	cS3DVector3_005DF9E0 min;
-	cS3DVector3_005DF9E0 max;
+	cS3DVector3 min;
+	cS3DVector3 max;
 	void MakeEmpty() { min.Set(FLT_MAX, FLT_MAX, FLT_MAX); max.Set(-FLT_MAX, -FLT_MAX, -FLT_MAX); }
-};
-class cISC4Lot_005DF9E0
-{
-public:
-	S4 S4 S4
-	virtual unsigned int GetFlags();              // +0x30, bit 0: flat foundation
-	S1 S1 S1
-	virtual float GetAltitude();                  // +0x40
-};
-class cISC4LotManager_005DF9E0
-{
-public:
-	S4 S1 S1
-	virtual cISC4Lot_005DF9E0 *GetLot(unsigned int cellX, unsigned int cellZ, bool create);   // +0x18
 };
 class cISC4App_005DF9E0
 {
@@ -41,26 +22,20 @@ public:
 	S16 S16 S4 S4 S4 S1 S1
 	virtual bool vfn_0xb8();                      // true: no flat lot test
 };
-class cISTETerrain_005DF9E0
-{
-public:
-	S16 S1
-	virtual void GetCellCornerAltitudes(unsigned int cellX, unsigned int cellZ, float *altitudes);   // +0x44
-};
 class cISC4Lighting_005DF9E0
 {
 public:
 	S16 S1 S1 S1
-	virtual void GetVertexLight(const cS3DVector3_005DF9E0 &position, const cS3DVector3_005DF9E0 &normal, int &red, int &green, int &blue);   // +0x4c
+	virtual void GetVertexLight(const cS3DVector3 &position, const cS3DVector3 &normal, int &red, int &green, int &blue);   // +0x4c
 };
-extern cISTETerrain_005DF9E0 *gTerrain_00B43CF4_005DF9E0;
-extern cISC4LotManager_005DF9E0 *gLotManager_00B43D08_005DF9E0;
+extern cISTETerrain *gTerrain_00B43CF4_005DF9E0;
+extern cISC4LotManager *gLotManager_00B43D08_005DF9E0;
 extern cISC4App_005DF9E0 *gApp_00B43D20_005DF9E0;
 extern cISC4Lighting_005DF9E0 *gLighting_00B43DDC_005DF9E0;
 
 struct cCellVertex_005DF9E0
 {
-	cS3DVector3_005DF9E0 position;
+	cS3DVector3 position;
 	unsigned char blue, green, red, alpha;
 	float u, v;
 };
@@ -71,7 +46,7 @@ public:
 	virtual void vfn_0x04_005DF9E0();
 	virtual void vfn_0x08_005DF9E0();
 	virtual void vfn_0x0c_005DF9E0();
-	virtual bool SetupVertices(bool updateGeometry, bool updateColors, cISTETerrain_005DF9E0 *terrain, cISC4Lighting_005DF9E0 *lighting);
+	virtual bool SetupVertices(bool updateGeometry, bool updateColors, cISTETerrain *terrain, cISC4Lighting_005DF9E0 *lighting);
 
 	char pad_0x04[0x34];
 	unsigned char cellX;       // +0x38
@@ -87,16 +62,16 @@ public:
 };
 
 #pragma code_seg(".text$005DF9E0")
-bool cSC4CellTextureModel_005DF9E0::SetupVertices(bool updateGeometry, bool updateColors, cISTETerrain_005DF9E0 *terrain, cISC4Lighting_005DF9E0 *lighting)
+bool cSC4CellTextureModel_005DF9E0::SetupVertices(bool updateGeometry, bool updateColors, cISTETerrain *terrain, cISC4Lighting_005DF9E0 *lighting)
 {
 	if (updateGeometry)
 	{
 		if (!terrain)
 			terrain = gTerrain_00B43CF4_005DF9E0;
-		cISC4LotManager_005DF9E0 *lotManager = gLotManager_00B43D08_005DF9E0;
+		cISC4LotManager *lotManager = gLotManager_00B43D08_005DF9E0;
 		unsigned int x = cellX;
 		unsigned int z = cellZ;
-		cISC4Lot_005DF9E0 *lot = 0;
+		cISC4Lot *lot = 0;
 		onFlatLot = !gApp_00B43D20_005DF9E0->vfn_0xb8() && (lot = lotManager->GetLot(x, z, false)) != 0 && (lot->GetFlags() & 1);
 		if (onFlatLot)
 		{
@@ -164,11 +139,11 @@ bool cSC4CellTextureModel_005DF9E0::SetupVertices(bool updateGeometry, bool upda
 	{
 		if (!lighting)
 			lighting = gLighting_00B43DDC_005DF9E0;
-		cS3DVector3_005DF9E0 up(0.0f, 1.0f, 0.0f);
+		cS3DVector3 up(0.0f, 1.0f, 0.0f);
 		unsigned char vertexAlpha = alpha;
 		for (int i = 0; i < 4; ++i)
 		{
-			cS3DVector3_005DF9E0 position(vertices[i].position.x, vertices[i].position.y, vertices[i].position.z);
+			cS3DVector3 position(vertices[i].position.x, vertices[i].position.y, vertices[i].position.z);
 			int red, green, blue;
 			lighting->GetVertexLight(position, up, red, green, blue);
 			vertices[i].blue = (unsigned char)blue;

@@ -21,6 +21,9 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZWinCombo.h"
+#include "cIGZWinTextEdit.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -29,18 +32,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -56,7 +47,7 @@ public:
 #pragma warning(disable: 4716)
 // ---- cGZWinCombo_009CF241 (Mac name; interface id 0x412CE496 at +0xD8): a combo box.
 // Vtables 0xAE2970 (window, own virtuals from slot 151) and 0xAE2BE8
-// (cIGZWinCombo_009CF241, 42 slots). A text edit child (id 0x53430D98) shows the
+// (cIGZWinCombo, 42 slots). A text edit child (id 0x53430D98) shows the
 // selection; the arrow button is drawn by the combo itself.
 
 class cIGZStrX_009CF241 : public cIGZUnknown
@@ -121,91 +112,7 @@ public:
 	virtual void Unused0_009CF241();
 	uint8_t pad[0xd4];
 };
-class cIGZTEditX_009CF241
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void u03_009CF241();
-	virtual void u04_009CF241();
-	virtual cIGZWin *AsIGZWin();
-	virtual void u06_009CF241();
-	virtual void u07_009CF241();
-	virtual void u08_009CF241();
-	virtual void SetFont_009CF241(cIGZUnknown *font);
-	virtual void u10_009CF241();
-	virtual void u11_009CF241();
-	virtual bool SetFontColor_009CF241(int32_t index, uint32_t color);
-	virtual void u13_009CF241();
-	virtual void u14_009CF241();
-	virtual void u15_009CF241();
-	virtual void u16_009CF241();
-	virtual void u17_009CF241();
-	virtual void u18_009CF241();
-	virtual void u19_009CF241();
-	virtual void u20_009CF241();
-	virtual void u21_009CF241();
-	virtual void u22_009CF241();
-	virtual void u23_009CF241();
-	virtual void u24_009CF241();
-	virtual void u25_009CF241();
-	virtual void u26_009CF241();
-	virtual void u27_009CF241();
-	virtual void u28_009CF241();
-	virtual void u29_009CF241();
-	virtual void u30_009CF241();
-	virtual void u31_009CF241();
-	virtual void u32_009CF241();
-	virtual void u33_009CF241();
-	virtual void u34_009CF241();
-	virtual void u35_009CF241();
-	virtual void u36_009CF241();
-	virtual void SetOutline_009CF241(bool on, uint32_t color);
-	virtual void u38_009CF241();
-	virtual void u39_009CF241();
-	virtual void SetGutterA_009CF241(int32_t value);
-	virtual void u41_009CF241();
-	virtual void SetGutterB_009CF241(int32_t value);
-	virtual void u43_009CF241();
-	virtual void u44_009CF241();
-	virtual void u45_009CF241();
-	virtual void u46_009CF241();
-	virtual void u47_009CF241();
-	virtual void u48_009CF241();
-	virtual void SetTextRange_009CF241(const char *text, uint32_t len, bool flag);
-	virtual void u50_009CF241();
-	virtual void u51_009CF241();
-	virtual void u52_009CF241();
-	virtual void u53_009CF241();
-	virtual void u54_009CF241();
-	virtual void u55_009CF241();
-	virtual void u56_009CF241();
-	virtual void u57_009CF241();
-	virtual void u58_009CF241();
-	virtual void u59_009CF241();
-	virtual void u60_009CF241();
-	virtual void u61_009CF241();
-	virtual void u62_009CF241();
-	virtual void u63_009CF241();
-	virtual void u64_009CF241();
-	virtual void u65_009CF241();
-	virtual void u66_009CF241();
-	virtual void u67_009CF241();
-	virtual void u68_009CF241();
-	virtual void u69_009CF241();
-	virtual void u70_009CF241();
-	virtual void u71_009CF241();
-	virtual void u72_009CF241();
-	virtual void u73_009CF241();
-	virtual void u74_009CF241();
-	virtual void u75_009CF241();
-	virtual void SetTextFlag_009CF241(uint32_t flag);
-	virtual void u77_009CF241();
-	virtual void ClearTextFlag_009CF241(uint32_t flag);
-	virtual void u79_009CF241();
-};
-class cTEObjX_009CF241 : public cBaseTEX_009CF241, public cIGZTEditX_009CF241
+class cTEObjX_009CF241 : public cBaseTEX_009CF241, public cIGZWinTextEdit
 {
 public:
 	cTEObjX_009CF241(uint32_t id);   // 0x009C01AF
@@ -285,51 +192,8 @@ public:
 	cLBObjX_009CF241(bool flag);   // 0x009CA883
 	uint8_t pad2[0x168 - 0xdc];
 };
-class cIGZWinCombo_009CF241 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual cIGZUnknown *GetLineInput_009CF241() = 0;
-	virtual cIGZTEditX_009CF241 *GetTextEditAuto_009CF241() = 0;
-	virtual void SetFlagBits_009CF241(uint32_t flags) = 0;
-	virtual void SetFlags_009CF241(uint32_t flags) = 0;
-	virtual void ClearFlag_009CF241(uint32_t flags) = 0;
-	virtual uint32_t IsFlagSet_009CF241(uint32_t flag) = 0;
-	virtual uint32_t GetFlags_009CF241() = 0;
-	virtual void SetFont_009CF241(cIGZUnknown *font) = 0;
-	virtual bool SetFontColor_009CF241(int32_t index, uint32_t color) = 0;
-	virtual bool GetFontColor_009CF241(int32_t index, uint32_t *color) = 0;
-	virtual uint32_t GetFontColorRaw_009CF241(int32_t index) = 0;
-	virtual bool ClearFontColor_009CF241(int32_t index) = 0;
-	virtual bool SetHighlightColor_009CF241(uint32_t color) = 0;
-	virtual bool GetHighlightColor_009CF241(uint32_t *color) = 0;
-	virtual bool SetHighlightFillAlpha_009CF241(float alpha) = 0;
-	virtual bool GetHighlightFillAlpha_009CF241(float *alpha) = 0;
-	virtual bool GetEditable_009CF241() = 0;
-	virtual bool SetEditable_009CF241(bool editable) = 0;
-	virtual bool SetDropDownOutlineColor_009CF241(uint32_t color) = 0;
-	virtual bool GetDropDownOutlineColor_009CF241(uint32_t *color) = 0;
-	virtual bool RemoveString_009CF241(int32_t index) = 0;
-	virtual bool FindString_009CF241(cIGZString *text, int32_t *index) = 0;
-	virtual void RemoveAllStrings_009CF241() = 0;
-	virtual bool InsertString_009CF241(cIGZString *text, int32_t index) = 0;
-	virtual bool SetSelection_009CF241(int32_t index, bool notify) = 0;
-	virtual bool GetSelectionText_009CF241(int32_t *index, cIGZString *text) = 0;
-	virtual int32_t GetSelection_009CF241() = 0;
-	virtual bool GetStringFromIndex_009CF241(int32_t index, cIGZString *text) = 0;
-	virtual bool GetIndexFromString_009CF241(int32_t *index, cIGZString *text) = 0;
-	virtual bool SetComboDownArrow_009CF241(cIGZUnknown *image, const cRZRect *rect) = 0;
-	virtual bool GetComboDownArrow_009CF241(cIGZUnknown **image, cRZRect *rect) = 0;
-	virtual bool SetFieldA_009CF241(int32_t value) = 0;
-	virtual bool GetFieldA_009CF241(int32_t *value) = 0;
-	virtual bool SetBtnGutter_009CF241(int8_t value) = 0;
-	virtual bool GetBtnGutter_009CF241(int8_t *value) = 0;
-	virtual bool SetTextGutters_009CF241(int8_t x, int8_t y) = 0;
-	virtual bool GetTextGutters_009CF241(int8_t *x, int8_t *y) = 0;
-	virtual bool GetMinMaxInfo(int32_t *info) = 0;
-};
 
-class cGZWinCombo_009CF241 : public cGZWin, public cIGZWinCombo_009CF241
+class cGZWinCombo_009CF241 : public cGZWin, public cIGZWinCombo
 {
 public:
 	cGZWinCombo_009CF241(bool editable);   // 0x009CF772
@@ -347,7 +211,7 @@ public:
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);   // 0x009BC237
 	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
 	virtual ~cGZWinCombo_009CF241();
-	virtual cIGZTEditX_009CF241 *GetTextEdit_009CF241();
+	virtual cIGZWinTextEdit *GetTextEdit_009CF241();
 	virtual bool create_text_edit_009CF241();
 	virtual bool get_string_address_from_index_009CF241(int32_t index, void **node);
 	virtual bool layout(int32_t width, int32_t height);
@@ -355,7 +219,7 @@ public:
 	virtual bool send_combo_changed_msg_009CF241();
 	virtual cIGZWin *AsIGZWin();   // 0x0095BA6F
 	virtual cIGZUnknown *GetLineInput_009CF241();   // 0x0092EC14
-	virtual cIGZTEditX_009CF241 *GetTextEditAuto_009CF241();
+	virtual cIGZWinTextEdit *GetTextEditAuto_009CF241();
 	virtual void SetFlagBits_009CF241(uint32_t flags);
 	virtual void SetFlags_009CF241(uint32_t flags);
 	virtual void ClearFlag_009CF241(uint32_t flags);

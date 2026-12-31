@@ -6,21 +6,18 @@
 #define V16 V4 V4 V4 V4
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
+
 struct Chk_00510910 { V16 V4 V1 V1 virtual char Test(unsigned); };
-struct R3_00510910 {
-    float x, y, z;
-    __forceinline R3_00510910() {}
-    __forceinline R3_00510910(const float &a, const float &b, const float &c) : x(a), y(b), z(c) {}
-};
 extern float DAT_00b21ba4_00510910;
 struct M3_00510910 {
-    R3_00510910 r0, r1, r2;
+    cS3DVector3 r0, r1, r2;
     __forceinline M3_00510910() : r0(DAT_00b21ba4_00510910, DAT_00b21ba4_00510910, DAT_00b21ba4_00510910), r1(DAT_00b21ba4_00510910, DAT_00b21ba4_00510910, DAT_00b21ba4_00510910), r2(DAT_00b21ba4_00510910, DAT_00b21ba4_00510910, DAT_00b21ba4_00510910) {}
 };
 struct T3 {
     unsigned char b0; unsigned char b1; unsigned short pad;
-    R3_00510910 r0, r1, r2; R3_00510910 p; float sc;
-    __forceinline T3(const R3_00510910 &pos) : p(pos.x, pos.y, pos.z)
+    cS3DVector3 r0, r1, r2; cS3DVector3 p; float sc;
+    __forceinline T3(const cS3DVector3 &pos) : p(pos.x, pos.y, pos.z)
     {
         r0.x = 1.0f; r1.x = 0.0f; r2.x = 0.0f;
         r0.y = 0.0f; r1.y = 1.0f; r2.y = 0.0f;
@@ -46,7 +43,7 @@ struct EV_00510910 {
     __forceinline ~EV_00510910() { FUN_00510410_00510910(); }
 };
 struct C18_00510910 { V1 virtual void Go(); char FUN_005e7cd0(EV_00510910*); };
-void __cdecl FUN_0080bad0_00510910(R3_00510910*, M3_00510910*);
+void __cdecl FUN_0080bad0_00510910(cS3DVector3*, M3_00510910*);
 extern const char* DAT_00b09958_00510910;
 extern const char* DAT_00b0995c_00510910;
 extern const char* DAT_00b09960_00510910;
@@ -55,7 +52,7 @@ struct Par_00510910 { char p[0x28]; E* e; };
 struct Auto_00510910 {
     V16 V4 V4 V4 V1 V1 virtual void SetFlag(int,int);
     bool Add(Par_00510910* p);
-    char pad_0x4[0x40 - 4]; R3_00510910 pos40; char pad_0x4c[0x58 - 0x4c]; R3_00510910 dir58;
+    char pad_0x4[0x40 - 4]; cS3DVector3 pos40; char pad_0x4c[0x58 - 0x4c]; cS3DVector3 dir58;
     char pad_0x64[0x94 - 0x64]; float f94; char pad_0x98[0x110 - 0x98]; G_00510910** g110; G_00510910** g114;
 };
 #pragma code_seg(".text$00510910")
@@ -78,7 +75,7 @@ bool Auto_00510910::Add(Par_00510910* p)
             FUN_0080bad0_00510910(&dir58, &M);
             T.SetRot(M);
             (*ef)->SetT(&T);
-            R3_00510910 v = dir58;
+            cS3DVector3 v = dir58;
             float l = v.x * v.x + v.y * v.y + v.z * v.z;
             if (l > 0.0f)
             {

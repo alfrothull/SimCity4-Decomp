@@ -2,28 +2,8 @@
 // cGZClipboardManager::Init, vtable slot 3 (names from the integrated GZClipboardManager.cpp).
 #include <map>
 #include "gzcom.h"
+#include "cRZCriticalSection.h"
 
-class cIGZCriticalSection78_00923367
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-};
-class cRZCriticalSection78_00923367 : public cIGZCriticalSection78_00923367
-{
-public:
-	void *data;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection78_00923367 &ref);   // 0x0048C9F0
-	~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection78_00923367 &criticalSection;
-};
 class cClip78_00923367
 {
 public:
@@ -50,7 +30,7 @@ public:
 	bool inited;               // +0x20
 	uint32_t refCount;         // +0x24
 	ClipboardMap_00923367 clipboards;   // +0x28
-	cRZCriticalSection78_00923367 criticalSection;   // +0x34
+	cRZCriticalSection criticalSection;   // +0x34
 };
 
 #pragma code_seg(".text$00923367")

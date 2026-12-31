@@ -2,9 +2,10 @@
 // PlaceOutside keeps pole.occupant in a register across a call although the address of the pole was passed to
 // CreatePowerPole, so the body of CreatePowerPole was visible to the original compiler.
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cISC4OccupantManager.h"
+#include "cISCResExemplar.h"
 
-struct cS3DVector3 { float x, y, z; };
 struct cCell
 {
 	uint32_t x, z;
@@ -12,12 +13,6 @@ struct cCell
 	cCell(uint32_t ax, uint32_t az) : x(ax), z(az) {}
 	cCell(const cCell &other) : x(other.x), z(other.z) {}
 	cCell &operator=(const cCell &other) { x = other.x; z = other.z; return *this; }
-};
-class cISCResExemplar
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04();
-	virtual void Release();
 };
 class cSC4PowerPoleOccupantBase
 {
@@ -74,16 +69,6 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetPosition(int *x, int *z);   // +0x20
-};
-class cISC4OccupantManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void InsertOccupant(cISC4Occupant *occupant, int flags);   // +0x50
 };
 char GetDirection(uint32_t x0, uint32_t z0, uint32_t x1, uint32_t z1);   // 0x0061F4C0
 

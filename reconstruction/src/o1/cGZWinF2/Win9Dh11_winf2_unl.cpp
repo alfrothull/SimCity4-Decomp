@@ -3,6 +3,7 @@
 // the members this function touches.
 #include <stddef.h>
 #include <list>
+#include "cGZWinF2.h"
 
 typedef int int32_t;
 typedef unsigned int uint32_t;
@@ -28,34 +29,6 @@ public:
 	virtual void p52(); virtual void p53(); virtual void p54(); virtual void p55();
 	virtual void p56();
 	virtual void Call(int32_t id);   // slot 57
-};
-
-class cItemF2
-{
-public:
-	int32_t id;                  // +0
-	int32_t f04;
-	char pad_0xad08[0x14];            // +8 (text)
-	int32_t f1C;
-	void *obj;                   // +0x20
-	int32_t f24, f28, f2C, f30;
-	int32_t f34, f38, f3C, f40;
-	bool b44, b45, b46, b47, b48, b49, b4A, b4B;
-	char pad_0xad4c[0x34];
-	cItemF2 *parent;             // +0x80
-	std::list<cItemF2 *> kids;   // +0x84
-	int32_t kidCount;            // +0x88
-};
-
-class cGZWinF2
-{
-public:
-	void UnlinkItem(cItemF2 *item);   // 0x009D1735
-
-protected:
-	void *vptr;
-	char pad_0xad004[0xD4];
-	uint32_t f0DC;
 };
 
 #pragma code_seg(".text$009D1735")

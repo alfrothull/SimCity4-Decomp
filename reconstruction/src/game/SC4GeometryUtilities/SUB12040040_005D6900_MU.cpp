@@ -1,7 +1,7 @@
 //@@block 005D6900
-struct V3_6900_005D6900 { float x, y, z; };
+#include "cS3DVector3.h"
 #pragma code_seg(".text$005D6900")
-void FUN_005d6900_005D6900(V3_6900_005D6900 *pts, int n, V3_6900_005D6900 *mn, V3_6900_005D6900 *mx)
+void FUN_005d6900_005D6900(cS3DVector3 *pts, int n, cS3DVector3 *mn, cS3DVector3 *mx)
 {
     mn->x = pts[0].x; mn->y = pts[0].y; mn->z = pts[0].z;
     mx->x = pts[0].x; mx->y = pts[0].y; mx->z = pts[0].z;

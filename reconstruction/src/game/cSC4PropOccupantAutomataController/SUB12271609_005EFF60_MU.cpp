@@ -7,38 +7,23 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cISC4AutomataController.h"
+#include "cISC4Occupant.h"
+#include "cISC4PropOccupant.h"
 
-class cISCPropertyHolder_005EFF60;
+class cISCPropertyHolder;
 
-struct cS3DVector3_005EFF60
-{
-	float x, y, z;
-	cS3DVector3_005EFF60() {}
-	cS3DVector3_005EFF60(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005EFF60 &operator=(const cS3DVector3_005EFF60 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
 extern float DAT_00b231a0_005EFF60;                                 // fill value of an unset vector component
 
-bool GetPropertyValue_005EFF60(cISCPropertyHolder_005EFF60 *properties, uint32_t id, std::vector<float> &values);   // 0x005FFCC0
-bool GetPropertyValue_005EFF60(cISCPropertyHolder_005EFF60 *properties, uint32_t id, cRZString &value);             // 0x005FD570
-
-class cISC4Occupant_005EFF60 : public cIGZUnknown
-{
-public:
-	virtual bool Init();                                   // +0x0c
-	virtual bool Shutdown();
-	virtual bool IsInitialized() const;                    // +0x14
-	virtual cISCPropertyHolder_005EFF60 *AsPropertyHolder_005EFF60();        // +0x18
-	virtual uint32_t GetType_005EFF60() const;
-	virtual bool GetPosition_005EFF60(float *position);             // +0x20
-	virtual bool SetPosition_005EFF60(const float *position);       // +0x24
-};
+bool GetPropertyValue_005EFF60(cISCPropertyHolder *properties, uint32_t id, std::vector<float> &values);   // 0x005FFCC0
+bool GetPropertyValue_005EFF60(cISCPropertyHolder *properties, uint32_t id, cRZString &value);             // 0x005FD570
 
 class cIOccupantPart0_005EFF60 { public: virtual void vfn_part0_005EFF60(); };
 class cIOccupantPart1_005EFF60 { public: virtual void vfn_part1_005EFF60(); };
 class cIOccupantPart2_005EFF60 { public: virtual void vfn_part2_005EFF60(); };
 
-class cSC4Occupant_005EFF60 : public cISC4Occupant_005EFF60, public cIOccupantPart0_005EFF60, public cIOccupantPart1_005EFF60, public cIOccupantPart2_005EFF60
+class cSC4Occupant_005EFF60 : public cISC4Occupant, public cIOccupantPart0_005EFF60, public cIOccupantPart1_005EFF60, public cIOccupantPart2_005EFF60
 {
 public:
 	virtual bool Init();                                   // 0x005E8C90
@@ -48,48 +33,34 @@ protected:
 	int pad_0x30;
 };
 
-class cISC4PropOccupant_005EFF60 : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant_005EFF60 *AsOccupant_005EFF60();
-};
 class cIPropOccupantPart_005EFF60 { public: virtual void vfn_part_005EFF60(); };
 
-class cSC4PropOccupant_005EFF60 : public cISC4PropOccupant_005EFF60, public cIPropOccupantPart_005EFF60, public cSC4Occupant_005EFF60
+class cSC4PropOccupant_005EFF60 : public cISC4PropOccupant, public cIPropOccupantPart_005EFF60, public cSC4Occupant_005EFF60
 {
 public:
-	void SetSize(const cS3DVector3_005EFF60 &size)                  // 0x005ED220
+	void SetSize(const cS3DVector3 &size)                  // 0x005ED220
 	{
-		cS3DVector3_005EFF60 position(DAT_00b231a0_005EFF60, DAT_00b231a0_005EFF60, DAT_00b231a0_005EFF60);
-		GetPosition_005EFF60(&position.x);
+		cS3DVector3 position(DAT_00b231a0_005EFF60, DAT_00b231a0_005EFF60, DAT_00b231a0_005EFF60);
+		GetPosition(reinterpret_cast<cS3DVector3 *>(&position.x));
 		mBoundsMin.x = 0.0f;
 		mBoundsMin.y = 0.0f;
 		mBoundsMin.z = 0.0f;
 		mSize = size;
-		SetPosition_005EFF60(&position.x);
+		SetPosition(reinterpret_cast<const cS3DVector3 *>(&position.x));
 	}
 protected:
-	cS3DVector3_005EFF60 mBoundsMin;                                // +0x3c
-	cS3DVector3_005EFF60 mSize;                                     // +0x48
+	cS3DVector3 mBoundsMin;                                // +0x3c
+	cS3DVector3 mSize;                                     // +0x48
 	int pad_0x54[5];
 };
 
 class cISC4PropOccupantAutomataController_005EFF60 : public cIGZUnknown
 {
 public:
-	virtual cISC4Occupant_005EFF60 *AsOccupant_005EFF60();
-	virtual cISC4PropOccupant_005EFF60 *AsPropOccupant_005EFF60();
+	virtual cISC4Occupant *AsOccupant_005EFF60();
+	virtual cISC4PropOccupant *AsPropOccupant_005EFF60();
 	virtual bool SetControllerTemplate_005EFF60(const char *name);  // +0x14
 	virtual bool ActivateController_005EFF60(bool active);
-};
-
-class cISC4AutomataController_005EFF60 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_005EFF60(); virtual void vfn_0x10_005EFF60(); virtual void vfn_0x14_005EFF60(); virtual void vfn_0x18_005EFF60(); virtual void vfn_0x1c_005EFF60();
-	virtual void vfn_0x20_005EFF60(); virtual void vfn_0x24_005EFF60(); virtual void vfn_0x28_005EFF60(); virtual void vfn_0x2c_005EFF60(); virtual void vfn_0x30_005EFF60();
-	virtual void vfn_0x34_005EFF60(); virtual void vfn_0x38_005EFF60(); virtual void vfn_0x3c_005EFF60(); virtual void vfn_0x40_005EFF60(); virtual void vfn_0x44_005EFF60();
-	virtual bool Activate(bool active);                    // +0x48
 };
 
 class cSC4PropOccupantAutomataController_005EFF60 : public cISC4PropOccupantAutomataController_005EFF60, public cSC4PropOccupant_005EFF60
@@ -97,7 +68,7 @@ class cSC4PropOccupantAutomataController_005EFF60 : public cISC4PropOccupantAuto
 public:
 	virtual bool Init();
 private:
-	cRZAutoRefCount<cISC4AutomataController_005EFF60> mController;  // +0x6c
+	cRZAutoRefCount<cISC4AutomataController> mController;  // +0x6c
 	cRZString mTemplateName;                               // +0x70
 	bool mHasController;                                   // +0x84
 };
@@ -107,9 +78,9 @@ bool cSC4PropOccupantAutomataController_005EFF60::Init()
 {
 	if (!IsInitialized())
 	{
-		cISCPropertyHolder_005EFF60 *properties = AsPropertyHolder_005EFF60();
+		cISCPropertyHolder *properties = AsPropertyHolder();
 		std::vector<float> values;
-		cS3DVector3_005EFF60 size(16.0f, 16.0f, 16.0f);
+		cS3DVector3 size(16.0f, 16.0f, 16.0f);
 		if (GetPropertyValue_005EFF60(properties, 0x27812810, values))
 		{
 			size.x = values[0];

@@ -1,10 +1,8 @@
-// @place 008456E0 ?Blit_008456E0@@YAXPAIHUSurf_008456E0@@1UPar_008456E0@@@Z
-struct Surf_008456E0 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_008456E0 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
-struct RGB_008456E0 { unsigned r, g, b; };
+// @place 008456E0 ?Blit_008456E0@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
+#include "GZDrawSoftRender.h"
 
-inline unsigned Conv_008456E0(unsigned c) { RGB_008456E0 p; p.r = (c >> 8) & 0xf800; p.g = (c >> 5) & 0x7e0; p.b = (c >> 3) & 0x1f; return (p.r & 0xfffff800) + (p.g & 0x7e0) + (p.b & 0x1f); }
-void __cdecl Blit_008456E0(unsigned* spans, int n, Surf_008456E0 dst, Surf_008456E0 src, Par_008456E0 p)
+inline unsigned Conv_008456E0(unsigned c) { cPixelChannels p; p.r = (c >> 8) & 0xf800; p.g = (c >> 5) & 0x7e0; p.b = (c >> 3) & 0x1f; return (p.r & 0xfffff800) + (p.g & 0x7e0) + (p.b & 0x1f); }
+void __cdecl Blit_008456E0(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
         unsigned s = spans[0];
@@ -12,15 +10,15 @@ void __cdecl Blit_008456E0(unsigned* spans, int n, Surf_008456E0 dst, Surf_00845
         spans += 2;
         unsigned x = s & 0xffff;
         unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned* row = (unsigned*)(src.base + ((y * p.a3 + p.y) >> 16) * src.pitch);
-        unsigned sx = x * p.a2 + p.x;
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned* row = (unsigned*)(src.bits + ((y * p.dv + p.v) >> 16) * src.stride);
+        unsigned sx = x * p.du + p.u;
         for (unsigned len = e - s; len; --len) {
             unsigned v = row[sx >> 16];
-            if ((v & 0xffffff) != p.c)
+            if ((v & 0xffffff) != p.colorKey)
             *d = (unsigned short)Conv_008456E0(v);
             d++;
-            sx += p.a2;
+            sx += p.du;
         }
     } while (--n);
 }

@@ -1,6 +1,9 @@
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZWinSlider.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "cISC4DepartmentBudget.h"
 
 class cSLString_0078BCA0 : public cRZString
 {
@@ -9,57 +12,6 @@ public:
 	uint32_t type, group, instance;
 };
 
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0078BCA0();
-	virtual void vfn_0x10_0078BCA0();
-	virtual void vfn_0x14_0078BCA0();
-	virtual void vfn_0x18_0078BCA0();
-	virtual void vfn_0x1c_0078BCA0();
-	virtual void vfn_0x20_0078BCA0();
-	virtual void vfn_0x24_0078BCA0();
-	virtual void vfn_0x28_0078BCA0();
-	virtual void vfn_0x2c_0078BCA0();
-	virtual void vfn_0x30_0078BCA0();
-	virtual void vfn_0x34_0078BCA0();
-	virtual void vfn_0x38_0078BCA0();
-	virtual bool ChildRemove(cIGZWin* child);   // 0x3c
-	virtual void vfn_0x40_0078BCA0();
-	virtual void vfn_0x44_0078BCA0();
-	virtual void vfn_0x48_0078BCA0();
-	virtual void vfn_0x4c_0078BCA0();
-	virtual void vfn_0x50_0078BCA0();
-	virtual void vfn_0x54_0078BCA0();
-	virtual void vfn_0x58_0078BCA0();
-	virtual void vfn_0x5c_0078BCA0();
-	virtual void vfn_0x60_0078BCA0();
-	virtual void vfn_0x64_0078BCA0();
-	virtual void vfn_0x68_0078BCA0();
-	virtual void vfn_0x6c_0078BCA0();
-	virtual void vfn_0x70_0078BCA0();
-	virtual void vfn_0x74_0078BCA0();
-	virtual void vfn_0x78_0078BCA0();
-	virtual void vfn_0x7c_0078BCA0();
-	virtual void vfn_0x80_0078BCA0();
-	virtual void vfn_0x84_0078BCA0();
-	virtual void vfn_0x88_0078BCA0();
-	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90_0078BCA0();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void** ppv);   // 0x94
-};
-class cIGZWinSlider
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0078BCA0();
-	virtual int GetValue();   // 0x10
-};
 class cIGZWinCombo_0078BCA0
 {
 public:
@@ -122,53 +74,16 @@ public:
 	virtual void vfn_0x98_0078BCA0();
 	virtual bool TestFlag(uint32_t f);   // 0x9c
 };
-struct cSC4FundingRate_0078BCA0
+struct SC4Percentage
 {
-	cSC4FundingRate_0078BCA0(float v) : value(v) {}
+	SC4Percentage(float v) : value(v) {}
 	float value;
-};
-class cISC4DepartmentBudget_0078BCA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0078BCA0();
-	virtual void vfn_0x10_0078BCA0();
-	virtual void vfn_0x14_0078BCA0();
-	virtual void vfn_0x18_0078BCA0();
-	virtual void vfn_0x1c_0078BCA0();
-	virtual void vfn_0x20_0078BCA0();
-	virtual void vfn_0x24_0078BCA0();
-	virtual void vfn_0x28_0078BCA0();
-	virtual void SetFundingPercentage(const cSC4FundingRate_0078BCA0& funding, int a);   // 0x2c
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount& operator=(T* q)
-	{
-		if (p != q)
-		{
-			if (q) q->AddRef();
-			T* old = p;
-			p = q;
-			if (old) old->Release();
-		}
-		return *this;
-	}
-	void** AsPPVoid();
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
 };
 #include <vector>
 struct cSC4BudgetSliderItem_0078BCA0
 {
 	uint32_t id;
-	cRZAutoRefCount<cISC4DepartmentBudget_0078BCA0> department;
+	cRZAutoRefCount<cISC4DepartmentBudget> department;
 };
 struct BudgetRow_0078BCA0      // control id of a table row and what it stands for
 {
@@ -300,7 +215,7 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 						if (item.id == id)
 						{
 							// read before the slider is asked for its value
-							cISC4DepartmentBudget_0078BCA0* department = item.department;
+							cISC4DepartmentBudget* department = item.department;
 							department->SetFundingPercentage((float)slider->GetValue() * 0.01f, 0);
 						}
 					}

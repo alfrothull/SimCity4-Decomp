@@ -6,8 +6,13 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZGraphicSystem.h"
 #include "cIGZWin.h"
+#include "cRZDate.h"
+#include "cIGZWinBtn.h"
+#include "cISC4City.h"
+#include "cISC4HistoryWarehouse.h"
+#include "cISC4Simulator.h"
 
-class cIGZDate_0076BE70 : public cIGZUnknown
+class cIGZDate : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0076BE70();
@@ -19,15 +24,9 @@ public:
 	virtual uint32_t Hash() const;   // +0x48
 	virtual void vfn_0x4C_0076BE70(); virtual void vfn_0x50_0076BE70(); virtual void vfn_0x54_0076BE70(); virtual void vfn_0x58_0076BE70();
 	virtual void vfn_0x5C_0076BE70(); virtual void vfn_0x60_0076BE70(); virtual void vfn_0x64_0076BE70(); virtual void vfn_0x68_0076BE70();
-	virtual int32_t operator<(const cIGZDate_0076BE70 &other) const;   // +0x6C (the callee returns a full int)
+	virtual int32_t operator<(const cIGZDate &other) const;   // +0x6C (the callee returns a full int)
 };
-class cRZDate_0076BE70
-{
-public:
-	virtual ~cRZDate_0076BE70();
-	uint32_t dateCode;
-};
-class cGZDate_0076BE70 : public cRZDate_0076BE70, public cIGZDate_0076BE70
+class cGZDate_0076BE70 : public cRZDate, public cIGZDate
 {
 public:
 	cGZDate_0076BE70();                    // 0x00913177
@@ -108,12 +107,6 @@ public:
 	virtual void vfn_0x78_0076BE70(); virtual void vfn_0x7C_0076BE70(); virtual void vfn_0x80_0076BE70(); virtual void vfn_0x84_0076BE70();
 	virtual float GetMaximum(int axis);   // +0x88
 };
-class cIGZWinBtn_0076BE70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0076BE70();
-	virtual bool GetBtnFlag(int state);   // +0x10
-};
 
 // (the axis settings are the second interface of the graph window)
 class cIGZGraphAxes_0076BE70
@@ -140,36 +133,8 @@ class cGraphWindow_0076BE70 : public cGraphWindowBase_0076BE70, public cIGZGraph
 {
 };
 
-class cISC4Simulator_0076BE70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70();
-	virtual void GetSimStartDate(cIGZDate_0076BE70 &date);   // +0x14
-	virtual void vfn_0x18_0076BE70(); virtual void vfn_0x1C_0076BE70();
-	virtual uint32_t GetSimDateNumber();       // +0x20
-};
-class cISC4DataHistory_0076BE70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70(); virtual void vfn_0x14_0076BE70(); virtual void vfn_0x18_0076BE70();
-	virtual void vfn_0x1C_0076BE70();
-	virtual bool GetValue(uint32_t id, const cIGZDate_0076BE70 &date, float &value);   // +0x20
-};
-class cISC4City_0076BE70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70(); virtual void vfn_0x14_0076BE70(); virtual void vfn_0x18_0076BE70();
-	virtual void vfn_0x1C_0076BE70(); virtual void vfn_0x20_0076BE70(); virtual void vfn_0x24_0076BE70(); virtual void vfn_0x28_0076BE70();
-	virtual void vfn_0x2C_0076BE70(); virtual void vfn_0x30_0076BE70(); virtual void vfn_0x34_0076BE70(); virtual void vfn_0x38_0076BE70();
-	virtual void vfn_0x3C_0076BE70(); virtual void vfn_0x40_0076BE70(); virtual void vfn_0x44_0076BE70(); virtual void vfn_0x48_0076BE70();
-	virtual void vfn_0x4C_0076BE70(); virtual void vfn_0x50_0076BE70(); virtual void vfn_0x54_0076BE70(); virtual void vfn_0x58_0076BE70();
-	virtual void vfn_0x5C_0076BE70(); virtual void vfn_0x60_0076BE70(); virtual void vfn_0x64_0076BE70(); virtual void vfn_0x68_0076BE70();
-	virtual void vfn_0x6C_0076BE70(); virtual void vfn_0x70_0076BE70(); virtual void vfn_0x74_0076BE70(); virtual void vfn_0x78_0076BE70();
-	virtual void vfn_0x7C_0076BE70();
-	virtual cISC4DataHistory_0076BE70 *GetHistoryWarehouse();   // +0x80
-};
-extern cISC4Simulator_0076BE70 *gSimulator_0076BE70;          // 0x00B43D5C
-extern cISC4City_0076BE70 *gCity_0076BE70;                    // 0x00B43CEC
+extern cISC4Simulator *gSimulator_0076BE70;          // 0x00B43D5C
+extern cISC4City *gCity_0076BE70;                    // 0x00B43CEC
 
 struct sTimeScale_0076BE70
 {
@@ -226,7 +191,7 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 				break;
 			cGZDate_0076BE70 today_0076BE70(gSimulator_0076BE70->GetSimDateNumber());
 			cGZDate_0076BE70 firstDay_0076BE70(today_0076BE70.Hash() - 60);
-			cISC4DataHistory_0076BE70 *history = gCity_0076BE70->GetHistoryWarehouse();
+			cISC4HistoryWarehouse *history = gCity_0076BE70->GetHistoryWarehouse();
 			cFloatVector_0076BE70 lines[16];
 			for (uint32_t line = 0; line < mLineCount; line++)
 				lines[line].resize(mSeriesCount, 0.0f);
@@ -234,7 +199,7 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 			{
 				sGraphSeries_0076BE70 &series = mSeries[i];
 				float value;
-				if (!history->GetValue(series.dataID, today_0076BE70, value))
+				if (!history->GetPoint(series.dataID, today_0076BE70, value))
 					value = 0.0f;
 				if (series.operation == kOpLogarithmic && mMaximum != -FLT_MAX && mMinimum != FLT_MAX)
 				{
@@ -311,7 +276,7 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 			for (uint32_t i = 0; i < mSeriesCount; i++)
 			{
 				sGraphSeries_0076BE70 &series = mSeries[i];
-				cIGZWinBtn_0076BE70 *button;
+				cIGZWinBtn *button;
 				if (mpGraph->GetChildAs(0x4000000 + i, 0x8810, (void **)&button))
 				{
 					bool visible = button->GetBtnFlag(1);
@@ -336,7 +301,7 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 			cGZDate_0076BE70 columnDate_0076BE70(gSimulator_0076BE70->GetSimDateNumber() - 4);
 			cGZDate_0076BE70 today_0076BE70;
 			gSimulator_0076BE70->GetSimStartDate(today_0076BE70);
-			cISC4DataHistory_0076BE70 *history = gCity_0076BE70->GetHistoryWarehouse();
+			cISC4HistoryWarehouse *history = gCity_0076BE70->GetHistoryWarehouse();
 			columnDate_0076BE70.Set((columnDate_0076BE70.Hash() + daysPerColumn - 1) / daysPerColumn * daysPerColumn);
 			columnDate_0076BE70.Set(columnDate_0076BE70.Hash() - (columns + 1) * daysPerColumn);
 			int columnsLeft = columns + 1;
@@ -360,9 +325,9 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 						}
 						else
 						{
-							if (!history->GetValue(series.dataID, nextDate_0076BE70, value))
+							if (!history->GetPoint(series.dataID, nextDate_0076BE70, value))
 								value = 0.0f;
-							if (series.operation != kOpNone && !history->GetValue(series.secondDataID, nextDate_0076BE70, secondValue))
+							if (series.operation != kOpNone && !history->GetPoint(series.secondDataID, nextDate_0076BE70, secondValue))
 								secondValue = 0.0f;
 						}
 						switch (series.operation)

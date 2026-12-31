@@ -1,7 +1,7 @@
 // cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice_004121D0 0x8A09F5F5; Mac: cSC4Advice in
 // ext/mac/.../function-details.tsv, method order of the cISC4Advice_004121D0 interface matches
 // the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice_004121D0, +4 cRZUnknown (vtable
-// 0xA8089C), +0xC cIGZSerializable_004121D0 (vtable 0xA80884), members from +0x10.
+// 0xA8089C), +0xC cIGZSerializable (vtable 0xA80884), members from +0x10.
 #include <string>
 #include <list>
 #include <string.h>
@@ -10,59 +10,10 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZIStream_004121D0;
-class cIGZOStream_004121D0;
-
-class cIGZOStream_004121D0 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_004121D0(int8_t value) = 0;
-	virtual bool SetUint8_004121D0(uint8_t value) = 0;
-	virtual bool SetSint16_004121D0(int16_t value) = 0;
-	virtual bool SetUint16_004121D0(uint16_t value) = 0;
-	virtual bool SetSint32_004121D0(int32_t value) = 0;
-	virtual bool SetUint32_004121D0(uint32_t value) = 0;
-	virtual bool SetSint64_004121D0(int64_t value) = 0;
-	virtual bool SetUint64_004121D0(uint64_t value) = 0;
-	virtual bool SetFloat32_004121D0(float value) = 0;
-	virtual bool SetFloat64_004121D0(double value) = 0;
-	virtual bool SetRZCharStr_004121D0(const char *str) = 0;
-	virtual bool SetGZStr_004121D0(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable_004121D0(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid_004121D0(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream_004121D0 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_004121D0(int8_t &v) = 0;
-	virtual bool GetUint8_004121D0(uint8_t &v) = 0;
-	virtual bool GetSint16_004121D0(int16_t &v) = 0;
-	virtual bool GetUint16_004121D0(uint16_t &v) = 0;
-	virtual bool GetSint32_004121D0(int32_t &v) = 0;
-	virtual bool GetUint32_004121D0(uint32_t &v) = 0;
-	virtual bool GetSint64_004121D0(int64_t &v) = 0;
-	virtual bool GetUint64_004121D0(uint64_t &v) = 0;
-	virtual bool GetFloat32_004121D0(float &v) = 0;
-	virtual bool GetFloat64_004121D0(double &v) = 0;
-	virtual bool GetRZCharStr_004121D0(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_004121D0(cIGZString &s) = 0;
-	virtual bool GetGZSerializable_004121D0(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_004121D0(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable_004121D0 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_004121D0 &out) = 0;
-	virtual bool Read(cIGZIStream_004121D0 &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZSerializable.h"
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
@@ -127,7 +78,7 @@ public:
 
 // ---- cSC4Advisor_004121D0 (Mac: cSC4Advisor_004121D0, 0x40D380-0x411000) and its derived class
 // cSC4AdvisorBase_004121D0 (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_004121D0 (0xA811B0), +0xC cIGZSerializable_004121D0
+// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_004121D0 (0xA811B0), +0xC cIGZSerializable
 // (0xA81194), +0x10 cIGZMessageTarget_004121D0 (0xA81184), members from +0x14.
 #include <map>
 #include <set>
@@ -274,7 +225,7 @@ struct cAdviceLess_004121D0
 	bool operator()(const cAdvRef_004121D0<cISC4Advice_004121D0> &a, const cAdvRef_004121D0<cISC4Advice_004121D0> &b) const;   // 0x0040D990
 };
 
-class cSC4Advisor_004121D0 : public cRZUnknown, public cISC4Advisor_004121D0, public cIGZSerializable_004121D0, public cIGZMessageTarget_004121D0
+class cSC4Advisor_004121D0 : public cRZUnknown, public cISC4Advisor_004121D0, public cIGZSerializable, public cIGZMessageTarget_004121D0
 {
 public:
 	cSC4Advisor_004121D0();                           // 0x0040FEA0
@@ -303,8 +254,8 @@ public:
 	virtual bool CommandWouldTrigger_004121D0(uint32_t commandID);
 	virtual bool RetireAdvice_004121D0(cISC4Advice_004121D0 *advice);
 
-	virtual bool Write(cIGZOStream_004121D0 &out);
-	virtual bool Read(cIGZIStream_004121D0 &in);
+	virtual bool Write(cIGZOStream &out);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
 	virtual bool DoMessage(cIGZMessage2_004121D0 *msg);
@@ -425,8 +376,8 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x00411810
 	virtual bool Init(int32_t id);                   // 0x004118C0
 	virtual bool Shutdown();                         // 0x004119F0
-	virtual bool Write(cIGZOStream_004121D0 &out);            // 0x00411C80
-	virtual bool Read(cIGZIStream_004121D0 &in);              // 0x004123E0
+	virtual bool Write(cIGZOStream &out);            // 0x00411C80
+	virtual bool Read(cIGZIStream &in);              // 0x004123E0
 	virtual uint32_t GetGZCLSID();                   // 0x00411800
 	virtual bool DoMessage(cIGZMessage2_004121D0 *msg);       // 0x004121D0
 	virtual void update_variables_004121D0();                 // 0x00412530
@@ -441,11 +392,6 @@ protected:
 	std::map<int32_t, int32_t> mD0;                   // +0xD0
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 class cISC4BuildingOccupant_004121D0 : public cIGZUnknown    // iid 0x87DDA3A9, the slot used here
 {
 public:

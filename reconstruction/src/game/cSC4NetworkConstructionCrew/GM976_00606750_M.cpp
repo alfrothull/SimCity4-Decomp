@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00606750
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -12,10 +13,9 @@ struct IMgr { V4 V4 virtual void Remove(IGZ*, int); };
 struct IApp { V16 V16 V4 V4 V4 virtual IMgr* GetMgr(); };
 extern IApp* DAT_00b43cec;
 struct LNode { LNode* next; LNode* prev; };
-struct Timer { int t; void Stop(); };
 struct Job {
-    int m00; int m04; IGZ* m08; IGZ* m0c; IGZ** vb; IGZ** ve; IGZ** vc; LNode* m1c; Timer m20;
-    char pad_0x24[0x3c - 0x24]; char m3c[0x20]; char m5c[4];
+    int m00; int m04; IGZ* m08; IGZ* m0c; IGZ** vb; IGZ** ve; IGZ** vc; LNode* m1c; cRZTimer m20;
+    char pad_0x24[0x3c - 0x24 - 0x14]; char m3c[0x20]; char m5c[4];
 };
 void __cdecl FUN_00605870(IGZ*);
 void __cdecl FUN_00605b30(LNode**, int);

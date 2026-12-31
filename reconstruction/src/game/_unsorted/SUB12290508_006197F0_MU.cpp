@@ -1,10 +1,11 @@
 // cSC4NetworkOccupant::GetAltitude (0x006197F0): height of the network surface at (x, z), from the
 // triangle of the tile's four corners that holds the point.
-struct cS3DVector3_006197F0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct cNetworkVertex_006197F0
 {
-	cS3DVector3_006197F0 position;
-	cS3DVector3_006197F0 normal;
+	cS3DVector3 position;
+	cS3DVector3 normal;
 };
 
 class cSC4NetworkOccupant_006197F0

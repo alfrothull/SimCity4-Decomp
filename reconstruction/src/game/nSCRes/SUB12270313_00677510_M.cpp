@@ -11,6 +11,7 @@
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -129,12 +130,6 @@ struct cRZColorF
 	cRZColorF(float alpha, float red, float green, float blue) : a(alpha), r(red), g(green), b(blue) {}
 	float a, r, g, b;
 	float &operator[](int i) { return (&r)[i]; }
-};
-struct cS3DVector3
-{
-	cS3DVector3() {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	float x, y, z;
 };
 typedef std::vector<cRZString> tArgumentList;
 typedef std::vector<int> tIndexList;

@@ -1,8 +1,7 @@
 //@@block 006AF380
 #include <vector>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4Occupant.h"
 // codegen-only: visible body of 0x48ED90 as in its integrated source, so that the rectangle does not escape; not byte-verified here
 inline __declspec(noinline) bool cRZRect::Intersect(const cRZRect &a, const cRZRect &b)
 {
@@ -17,13 +16,6 @@ inline __declspec(noinline) bool cRZRect::Intersect(const cRZRect &a, const cRZR
 	bottom = a.bottom < b.bottom ? a.bottom : b.bottom;
 	return true;
 }
-struct cISC4Occupant_006AF380 {
-	virtual void vfn_0x00_006AF380(); virtual void vfn_0x04_006AF380(); virtual void vfn_0x08_006AF380(); virtual void vfn_0x0c_006AF380(); virtual void vfn_0x10_006AF380(); virtual void vfn_0x14_006AF380();
-	virtual void vfn_0x18_006AF380();
-	virtual uint32_t GetType();                         // +0x1c
-	virtual void vfn_0x20_006AF380(); virtual void vfn_0x24_006AF380(); virtual void vfn_0x28_006AF380();
-	virtual void GetBoundingCityCells(cRZRect *cells);      // +0x2c
-};
 typedef std::vector<std::vector<uint8_t> > tCellMap_006AF380;
 struct cSC4SimGridUint8_006AF380 {
 	virtual void vfn_0x00_006AF380(); virtual void vfn_0x04_006AF380(); virtual void vfn_0x08_006AF380(); virtual void vfn_0x0c_006AF380(); virtual void vfn_0x10_006AF380(); virtual void vfn_0x14_006AF380();
@@ -51,12 +43,12 @@ struct cSC4FlammabilitySimulator_006AF380 {
 	cSC4SimGridUint8_006AF380 *flammabilityGrid;                 // +0x5c
 	int i0x60;
 	float displayScale;                                 // +0x64
-	uint8_t GetOccupantFlammability_006AF380(cISC4Occupant_006AF380 *occupant);   // 0x6AE4D0
+	uint8_t GetOccupantFlammability_006AF380(cISC4Occupant *occupant);   // 0x6AE4D0
 	uint8_t CalculateCellFlammability_006AF380(int x, int z);    // 0x6AEE90
-	void DoOccupantUpdate(cISC4Occupant_006AF380 *occupant, bool added);
+	void DoOccupantUpdate(cISC4Occupant *occupant, bool added);
 };
 #pragma code_seg(".text$006AF380")
-void cSC4FlammabilitySimulator_006AF380::DoOccupantUpdate(cISC4Occupant_006AF380 *occupant, bool added)
+void cSC4FlammabilitySimulator_006AF380::DoOccupantUpdate(cISC4Occupant *occupant, bool added)
 {
 	uint32_t type = occupant->GetType();
 	if (type == 0x278128a0 || type == 0xa823821e || type == 0x74758926)
@@ -67,7 +59,7 @@ void cSC4FlammabilitySimulator_006AF380::DoOccupantUpdate(cISC4Occupant_006AF380
 			tCellMap_006AF380 *cells = flammabilityGrid->GetCells();
 			tCellMap_006AF380 *displayCells = displayGrid->GetCells();
 			cRZRect occupied;
-			occupant->GetBoundingCityCells(&occupied);
+			occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(occupied));
 			int shift = flammabilityGrid->GetCellShift();
 			cRZRect area;
 			area.left = occupied.left << shift;

@@ -2,25 +2,17 @@
 #include <vector>
 #include <list>
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4ResidentialSimulator.h"
 
 extern const float DAT_00b09818_004E6340;   // 1.0f
 
-class cS3DVector3_004E6340 {
-public:
-    float fX, fY, fZ;
-    cS3DVector3_004E6340() {}
-    cS3DVector3_004E6340(float x, float y, float z) : fX(x), fY(y), fZ(z) {}
-    cS3DVector3_004E6340 &operator+=(const cS3DVector3_004E6340 &o) { fX += o.fX; fY += o.fY; fZ += o.fZ; return *this; }
-    cS3DVector3_004E6340 &operator=(const cS3DVector3_004E6340 &o) { fX = o.fX; fY = o.fY; fZ = o.fZ; return *this; }
-    cS3DVector3_004E6340 &operator/=(float k) { float inv = DAT_00b09818_004E6340 / k; fX *= inv; fY *= inv; fZ *= inv; return *this; }
-    float Length() const { return (float)sqrt(fX * fX + fY * fY + fZ * fZ); }
-    void Normalize() { float inv = DAT_00b09818_004E6340 / Length(); fX *= inv; fY *= inv; fZ *= inv; }
-    float Dot(const cS3DVector3_004E6340 &o) const { return fX * o.fX + fY * o.fY + fZ * o.fZ; }
-};
-inline cS3DVector3_004E6340 operator-(const cS3DVector3_004E6340 &a, const cS3DVector3_004E6340 &b) { return cS3DVector3_004E6340(a.fX - b.fX, a.fY - b.fY, a.fZ - b.fZ); }
-inline cS3DVector3_004E6340 operator*(float k, const cS3DVector3_004E6340 &a) { return cS3DVector3_004E6340(k * a.fX, k * a.fY, k * a.fZ); }
+inline cS3DVector3 & operator/=(cS3DVector3 &v, float k) { float inv = DAT_00b09818_004E6340 / k; v.x *= inv; v.y *= inv; v.z *= inv; return v; }
+inline void Normalize(cS3DVector3 &v) { float inv = DAT_00b09818_004E6340 / v.Length(); v.x *= inv; v.y *= inv; v.z *= inv; }
+inline cS3DVector3 operator*(float k, const cS3DVector3 &a) { return cS3DVector3(k * a.x, k * a.y, k * a.z); }
 
-typedef std::list<cS3DVector3_004E6340> PositionList_004E6340;
+typedef std::list<cS3DVector3> PositionList_004E6340;
 
 class cISC4City_004E6340 {
 public:
@@ -29,12 +21,6 @@ public:
     virtual unsigned Release();
     unsigned CellCount();   // 0x4E82A0
 };
-template <class T> class cRZAutoRefCount {
-public:
-    T *p;
-    cRZAutoRefCount() : p(0) {}
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-};
 class cSC4CityLayer_004E6340 {   // returned by 0x4ECD60
 public:
     char pad_0x0[0x54];
@@ -42,16 +28,8 @@ public:
 };
 cSC4CityLayer_004E6340 *GetCityLayer_004E6340();               // 0x4ECD60
 
-class cISC4ResidentialSimulator_004E6340 {
-public:
-    virtual void v00_004E6340(); virtual void v04_004E6340(); virtual void v08_004E6340(); virtual void v0c_004E6340();
-    virtual void v10_004E6340(); virtual void v14_004E6340(); virtual void v18_004E6340(); virtual void v1c_004E6340();
-    virtual void v20_004E6340(); virtual void v24_004E6340(); virtual void v28_004E6340(); virtual void v2c_004E6340();
-    virtual void v30_004E6340(); virtual void v34_004E6340(); virtual void v38_004E6340(); virtual void v3c_004E6340();
-    virtual int GetPopulation();   // 0x40
-};
 struct cSC4Counts_004E6340 { int a, b, c, n; };
-extern cISC4ResidentialSimulator_004E6340 *gResidentialSimulator_004E6340;   // 0xB43DA4
+extern cISC4ResidentialSimulator *gResidentialSimulator_004E6340;   // 0xB43DA4
 extern cSC4Counts_004E6340 *g_pCounts_004E6340;          // 0xB43DD8
 extern float g_fAmbienceBias_004E6340;                    // 0xB2194C
 
@@ -72,10 +50,10 @@ public:
     virtual void v40_004E6340(); virtual void v44_004E6340(); virtual void v48_004E6340();
     virtual bool CanHandle_004E6340();   // 0x4c
 
-    void SelectPositions_004E6340(PositionList_004E6340 *list, int count, cS3DVector3_004E6340 *out, int *outCount);   // 0x4E6070
+    void SelectPositions_004E6340(PositionList_004E6340 *list, int count, cS3DVector3 *out, int *outCount);   // 0x4E6070
     void UpdateScores_004E6340(unsigned dt);   // 0x4E5920
     void UpdateLoops_004E6340(unsigned dt);    // 0x4E5D50
-    void Update(unsigned dt, cS3DVector3_004E6340 &listener, cS3DVector3_004E6340 &camera);
+    void Update(unsigned dt, cS3DVector3 &listener, cS3DVector3 &camera);
 
     char pad_0x4[8];
     bool mEnabled;                              // 0x0c
@@ -86,12 +64,12 @@ public:
     cSC4OccupantLayer_004E6340 *mWork;          // 0x30
     unsigned mPositionMode;                     // 0x34
     int mScoreMode;                             // 0x38
-    cS3DVector3_004E6340 mPositions[9];                  // 0x3c
+    cS3DVector3 mPositions[9];                  // 0x3c
     int mPositionCount;                         // 0xa8
     float mScore;                               // 0xac
-    cS3DVector3_004E6340 mListener;                      // 0xb0
-    cS3DVector3_004E6340 mCamera;                        // 0xbc
-    cS3DVector3_004E6340 mAveragePosition;               // 0xc8
+    cS3DVector3 mListener;                      // 0xb0
+    cS3DVector3 mCamera;                        // 0xbc
+    cS3DVector3 mAveragePosition;               // 0xc8
     char pad_0xd4[0x144 - 0xd4];
     std::vector<bool> mA;                       // 0x144
     std::vector<bool> mB;                       // 0x158
@@ -107,7 +85,7 @@ public:
 };
 
 #pragma code_seg(".text$004E6340")
-void cSC4AudioAmbienceLayer_004E6340::Update(unsigned dt, cS3DVector3_004E6340 &listener, cS3DVector3_004E6340 &camera)
+void cSC4AudioAmbienceLayer_004E6340::Update(unsigned dt, cS3DVector3 &listener, cS3DVector3 &camera)
 {
     mListener = listener;
     mCamera = camera;
@@ -173,19 +151,19 @@ void cSC4AudioAmbienceLayer_004E6340::Update(unsigned dt, cS3DVector3_004E6340 &
         if (mPositionCount)
         {
             SelectPositions_004E6340(&positions, mPositionCount, mPositions, &mPositionCount);
-            cS3DVector3_004E6340 sum(g_fAmbienceBias_004E6340, g_fAmbienceBias_004E6340, g_fAmbienceBias_004E6340);
+            cS3DVector3 sum(g_fAmbienceBias_004E6340, g_fAmbienceBias_004E6340, g_fAmbienceBias_004E6340);
             float totalWeight = 0.0f;
             float nearest = 3.4028235e38f;
-            cS3DVector3_004E6340 dir = mListener - mCamera;
-            dir.Normalize();
+            cS3DVector3 dir = mListener - mCamera;
+            Normalize(dir);
             for (int k = 0; k < mPositionCount; ++k)
             {
-                const cS3DVector3_004E6340 &p = mPositions[k];
-                cS3DVector3_004E6340 d = p - mCamera;
+                const cS3DVector3 &p = mPositions[k];
+                cS3DVector3 d = p - mCamera;
                 float len = d.Length();
                 if (len < nearest)
                     nearest = len;
-                d.Normalize();
+                Normalize(d);
                 float dot = fabsf(d.Dot(dir));
                 float weight = dot * (1.0f / (mFalloff - dot));
                 totalWeight += weight;

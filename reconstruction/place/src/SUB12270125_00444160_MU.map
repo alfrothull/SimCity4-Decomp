@@ -1,4 +1,4 @@
 # COMDATs of src/game/cSC4TutorialUIWinProc/SUB12270125_00444160_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0BL@JGCFJIE@sc4?3?1?1action?1next_tutorial?$AA@ .rdata$00A863FC
 R ??0?$cRZAutoRefCount@VcIGZWin@@@@QAE@PAVcIGZWin@@@Z
-R ??0?$cRZAutoRefCount@VcRZMessage2Standard_00444160@@@@QAE@PAVcRZMessage2Standard_00444160@@@Z
+R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z

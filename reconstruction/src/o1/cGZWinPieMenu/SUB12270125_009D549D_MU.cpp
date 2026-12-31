@@ -16,6 +16,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "models/RZSysServPtr.h"
 
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
@@ -253,18 +254,6 @@ public:
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cIGZWinSurfaceFactory : public cIGZUnknown
 {
@@ -864,7 +853,7 @@ public:
 	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual void DrawFrame(int32_t l, int32_t t, int32_t r, int32_t b);   // slot 151, 0x009D4720
+	virtual void DrawLabelFrame(int32_t l, int32_t t, int32_t r, int32_t b);   // slot 151, 0x009D4720
 	virtual void DrawItemText_009D549D(const char *text, int32_t index, uint32_t length, cIVoiceI *font, uint32_t color, uint32_t fill, int32_t l, int32_t t, int32_t r, int32_t b);   // slot 152, 0x009D4899
 	virtual void S03();
 	virtual void S04();

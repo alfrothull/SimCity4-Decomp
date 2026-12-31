@@ -1,24 +1,18 @@
 #include <list>
-typedef unsigned int uint32_t;
+#include "cISC4Demand.h"
+#include "cISC4Simulator.h"
 
 #define SLOT(n) virtual void vfn_##n();   // slots are named after their vtable offset
 
-class cISC4Demand_00696A50
-{
-public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
-	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c)
-	virtual float QueryActiveDemandValue();   // +0x30
-};
 class cISC4Developer_00696A50
 {
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
 	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c)
 	SLOT(0x40) SLOT(0x44)
-	virtual cISC4Demand_00696A50 *GetDemand();         // +0x48
+	virtual cISC4Demand *GetDemand();         // +0x48
 };
-class cIGZDate_00696A50
+class cIGZDate
 {
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
@@ -27,13 +21,7 @@ public:
 	SLOT(0x60) SLOT(0x64)
 	virtual uint32_t DayNumber();             // +0x68
 };
-class cISC4Simulator_00696A50
-{
-public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18)
-	virtual cIGZDate_00696A50 *GetSimDate();           // +0x1c
-};
-extern cISC4Simulator_00696A50 *gSimulator_00696A50;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator_00696A50;   // 0x00B43D5C
 
 struct tScheduledDecline_00696A50
 {

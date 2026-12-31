@@ -1,10 +1,10 @@
 // cSC43DRender_007C1B30 (007C1B30): the screen rectangle that a world box covers in one of the four views, clipped to the window.
-struct cS3DVector3_007C1B30 { float x, y, z; };
+#include "cS3DVector3.h"
 
 class cS3DViewRotation_007C1B30
 {
 public:
-	void Rotate(cS3DVector3_007C1B30 &point);   // 0x007F6710
+	void Rotate(cS3DVector3 &point);   // 0x007F6710
 };
 
 struct cScreenRect_007C1B30 { float left, top, right, bottom; };
@@ -12,7 +12,7 @@ struct cScreenRect_007C1B30 { float left, top, right, bottom; };
 class cSC43DRender_007C1B30
 {
 public:
-	void GetScreenRect(const cS3DVector3_007C1B30 &low, const cS3DVector3_007C1B30 &high, cScreenRect_007C1B30 &rect, int view);
+	void GetScreenRect(const cS3DVector3 &low, const cS3DVector3 &high, cScreenRect_007C1B30 &rect, int view);
 
 private:
 	char pad_0x000[0x114];
@@ -24,11 +24,11 @@ private:
 };
 
 #pragma code_seg(".text$007C1B30")
-void cSC43DRender_007C1B30::GetScreenRect(const cS3DVector3_007C1B30 &low, const cS3DVector3_007C1B30 &high, cScreenRect_007C1B30 &rect, int view)
+void cSC43DRender_007C1B30::GetScreenRect(const cS3DVector3 &low, const cS3DVector3 &high, cScreenRect_007C1B30 &rect, int view)
 {
 	// the two corners of the box that are the outermost ones on the screen
-	cS3DVector3_007C1B30 topLeft;
-	cS3DVector3_007C1B30 bottomRight;
+	cS3DVector3 topLeft;
+	cS3DVector3 bottomRight;
 	switch (view)
 	{
 	case 1:

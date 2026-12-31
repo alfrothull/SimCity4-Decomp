@@ -2,6 +2,6 @@
 S __real@3fe999999999999a .rdata$00AB2880
 S __real@3f800000 .data$00B0D424
 L __real@3f800000
-R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@@_STL@@@_STL@@QAEXXZ
-R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot@@@@@Z
 R __real@00000000

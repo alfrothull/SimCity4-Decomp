@@ -6,28 +6,15 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
 
 struct cGZPersistResourceKey;
-class cISCPropertyHolder_00513A60;
+class cISCPropertyHolder;
 
-class cISCResExemplar_00513A60 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00513A60() = 0;
-	virtual void vfn_0x10_00513A60() = 0;
-	virtual void vfn_0x14_00513A60() = 0;
-	virtual void vfn_0x18_00513A60() = 0;
-	virtual cISCPropertyHolder_00513A60 *AsISCPropertyHolder() = 0;   // +0x1c
-};
+extern cIGZPersistResourceManager *DAT_00b43ca8_00513A60;
 
-class cIGZPersistResourceManager_00513A60 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t unknown, cIGZUnknown *context) = 0;   // +0x0c
-};
-extern cIGZPersistResourceManager_00513A60 *DAT_00b43ca8_00513A60;
-
-bool GetPropertyValue_00513A60(cISCPropertyHolder_00513A60 *properties, uint32_t property, uint32_t &value);   // 0x005FD480
+bool GetPropertyValue_00513A60(cISCPropertyHolder *properties, uint32_t property, uint32_t &value);   // 0x005FD480
 
 // std::vector<uint32_t>, under a name of its own because this file calls the game's copy constructor at 0x00462F00
 // and not the one the build has at 0x008FEC00
@@ -49,7 +36,7 @@ public:
 		uint32_t masks[4];              // +0x00
 		int values[3];                  // +0x10
 		cRZString name;                 // +0x1c
-		cISCResExemplar_00513A60 *exemplar;      // +0x30
+		cISCResExemplar *exemplar;      // +0x30
 		bool flag;                      // +0x34
 		uint32_t field_0x38;
 		uint32_t groups[10];            // +0x3c
@@ -81,7 +68,7 @@ public:
 	virtual void vfn_0xe0_00513A60() = 0; virtual void vfn_0xe4_00513A60() = 0; virtual void vfn_0xe8_00513A60() = 0; virtual void vfn_0xec_00513A60() = 0;
 	virtual void vfn_0xf0_00513A60() = 0; virtual void vfn_0xf4_00513A60() = 0; virtual void vfn_0xf8_00513A60() = 0; virtual void vfn_0xfc_00513A60() = 0;
 	virtual void vfn_0x100_00513A60() = 0; virtual void vfn_0x104_00513A60() = 0; virtual void vfn_0x108_00513A60() = 0;
-	virtual void InitExemplarData(tExemplarData_00513A60 &data, cISCResExemplar_00513A60 *exemplar) = 0;   // +0x10c
+	virtual void InitExemplarData(tExemplarData_00513A60 &data, cISCResExemplar *exemplar) = 0;   // +0x10c
 	static void EnumAutomatonExemplar(const cGZPersistResourceKey &key, cSC4AutomataManager_00513A60 *manager);
 
 	uint8_t pad_0x0004[0xa18 - 0x4];
@@ -96,10 +83,10 @@ void cSC4AutomataManager_00513A60::EnumAutomatonExemplar(const cGZPersistResourc
 {
 	typedef std::map<uint32_t, cExemplarIndexList_00513A60> GroupMap_00513A60;
 
-	cISCResExemplar_00513A60 *exemplar;
+	cISCResExemplar *exemplar;
 	if (DAT_00b43ca8_00513A60->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
 	{
-		cISCPropertyHolder_00513A60 *properties = exemplar->AsISCPropertyHolder();
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 		uint32_t type = 0;
 		if (GetPropertyValue_00513A60(properties, 0x10, type) && type == manager->exemplarType)
 		{

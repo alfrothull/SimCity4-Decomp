@@ -1,17 +1,17 @@
 //@@block 006A07A0
 #include <vector>
+#include "SC4Point.h"
 #define PQ_(a,b) a##b
 #define PQ(a,b) PQ_(a,b)
 #define P1 virtual void PQ(pslot,__COUNTER__)();
 #define P4 P1 P1 P1 P1
-struct PPt_006A07A0 { float x; float y; PPt_006A07A0(float a, float b) : x(a), y(b) {} PPt_006A07A0(const PPt_006A07A0& o) : x(o.x), y(o.y) {} };
 struct PKey_006A07A0 { unsigned t; unsigned g; unsigned i; };
 struct PHolder_006A07A0;
 struct PObj_006A07A0 { P1 P1 virtual void Release(); P4 virtual PHolder_006A07A0* Props(); };
 struct PRes_006A07A0 { P1 P1 P1 virtual char Find(PKey_006A07A0*, unsigned, PObj_006A07A0**, int, int); };
 struct PCurve_006A07A0 {
     char d[0x10];
-    void SetData(const std::vector<PPt_006A07A0>&);
+    void SetData(const std::vector<SC4Point<float> >&);
     char SetData(PKey_006A07A0*, unsigned);
 };
 char FUN_005fd450_006A07A0(PHolder_006A07A0*, unsigned, int*);
@@ -47,13 +47,13 @@ void CSim_006A07A0::ReadTunables()
         mdc.SetData(&key, 0x49a34301);
         FUN_005fd4f0_006A07A0(props, 0x8a0cbaac, &m16c);
         FUN_005fd4f0_006A07A0(props, 0x8a0cbaad, &m170);
-        std::vector<PPt_006A07A0> v1;
-        v1.push_back(PPt_006A07A0(0.0f, 0.1f));
-        v1.push_back(PPt_006A07A0(255.0f, 0.0f));
-        std::vector<PPt_006A07A0> v2;
-        v2.push_back(PPt_006A07A0(1.0f, 0.0f));
-        v2.push_back(PPt_006A07A0(2.0f, 0.1f));
-        v2.push_back(PPt_006A07A0(5.0f, 0.5f));
+        std::vector<SC4Point<float> > v1;
+        v1.push_back(SC4Point<float>(0.0f, 0.1f));
+        v1.push_back(SC4Point<float>(255.0f, 0.0f));
+        std::vector<SC4Point<float> > v2;
+        v2.push_back(SC4Point<float>(1.0f, 0.0f));
+        v2.push_back(SC4Point<float>(2.0f, 0.1f));
+        v2.push_back(SC4Point<float>(5.0f, 0.5f));
         for (int i = 0; i < 3; i++)
         {
             mec[i].SetData(v1);
@@ -61,14 +61,14 @@ void CSim_006A07A0::ReadTunables()
             m11c[i].SetData(v2);
             m11c[i].SetData(&key, 0x8a0cbaa7 + i);
         }
-        std::vector<PPt_006A07A0> v3;
-        v3.push_back(PPt_006A07A0(0.0f, 0.0f));
-        v3.push_back(PPt_006A07A0(1000000.0f, 50000.0f));
+        std::vector<SC4Point<float> > v3;
+        v3.push_back(SC4Point<float>(0.0f, 0.0f));
+        v3.push_back(SC4Point<float>(1000000.0f, 50000.0f));
         m15c.SetData(v3);
         m15c.SetData(&key, 0x8a0cbaaa);
-        std::vector<PPt_006A07A0> v4;
-        v4.push_back(PPt_006A07A0(0.0f, 0.0f));
-        v4.push_back(PPt_006A07A0(255.0f, 1.0f));
+        std::vector<SC4Point<float> > v4;
+        v4.push_back(SC4Point<float>(0.0f, 0.0f));
+        v4.push_back(SC4Point<float>(255.0f, 1.0f));
         m14c.SetData(v4);
         m14c.SetData(&key, 0x8a0cbaab);
         obj->Release();

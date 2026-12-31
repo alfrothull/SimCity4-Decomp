@@ -1,15 +1,7 @@
 #include <list>
+#include "cRZTimer.h"
 // Types as in the matched ProcessDelayedActions (004D9740) of the same class, which pops these records; the vector has
 // user-written copy members as the cS3DVector2_004D9A30 of the integrated 007AB130.
-class cRZTimer_004D9A30
-{
-public:
-	unsigned GetElapsedTime();
-	int mode;
-	int pad;
-	unsigned __int64 start;
-	unsigned __int64 elapsed;
-};
 struct cS3DVector2_004D9A30
 {
 	cS3DVector2_004D9A30() {}
@@ -26,7 +18,7 @@ struct sStrokeSegment_004D9A30 { unsigned time; cS3DVector2_004D9A30 from, to; }
 struct cSC4ViewInputControlTerrainScrubber_004D9A30
 {
 	char pad_0x00[0x108];
-	cRZTimer_004D9A30 timer;                   // +0x108
+	cRZTimer timer;                   // +0x108
 	int delay;                        // +0x120
 	int field_0x124;
 	std::list<sStrokeSegment_004D9A30> acts;   // +0x128

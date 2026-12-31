@@ -6,91 +6,11 @@
 // here. Unlike Scion's, RemoveLastFound is implemented.
 #include <list>
 #include "gzcom.h"
+#include "cRZCriticalSection.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // (as Scion's: the copy constructor adds a reference)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(cRZAutoRefCount const &other)
-	{
-		p = other.p;
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *operator->() const { return p; }
-	T &operator*() const { return *p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-
-private:
-	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref) : criticalSection(ref)
-	{
-		criticalSection.Lock();
-	}
-	virtual ~cRZCriticalSectionHolder()
-	{
-		criticalSection.Unlock();
-	}
-
-private:
-	cRZCriticalSection &criticalSection;
-};
 
 class cIGZThreadSignal
 {

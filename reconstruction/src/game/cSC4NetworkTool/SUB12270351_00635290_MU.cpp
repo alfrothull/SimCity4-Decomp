@@ -1,15 +1,7 @@
 #include <hash_map>
 #include <hash_set>
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-struct cISC4NetworkOccupant_00635290
-{
-	virtual void vfn_0x00_00635290(); virtual void vfn_0x04_00635290(); virtual void vfn_0x08_00635290(); virtual void vfn_0x0c_00635290(); virtual void vfn_0x10_00635290(); virtual void vfn_0x14_00635290(); virtual void vfn_0x18_00635290(); virtual void vfn_0x1c_00635290(); virtual void vfn_0x20_00635290(); virtual void vfn_0x24_00635290(); virtual void vfn_0x28_00635290(); virtual void vfn_0x2c_00635290(); virtual void vfn_0x30_00635290(); virtual void vfn_0x34_00635290(); virtual void vfn_0x38_00635290(); virtual void vfn_0x3c_00635290(); virtual void vfn_0x40_00635290(); virtual void vfn_0x44_00635290(); virtual void vfn_0x48_00635290(); virtual void vfn_0x4c_00635290(); virtual void vfn_0x50_00635290(); virtual void vfn_0x54_00635290(); virtual void vfn_0x58_00635290();
-	virtual uint32_t PieceId();   // +0x5c
-	virtual void vfn_0x60_00635290(); virtual void vfn_0x64_00635290();
-	virtual uint8_t GetRotationAndFlip();   // +0x68
-};
+#include "cISC4NetworkOccupant.h"
 struct sPlacedPiece_00635290
 {
 	unsigned long id;
@@ -25,7 +17,7 @@ struct sRequiredNeighbor_00635290
 struct sNetworkCell_00635290
 {
 	char pad_0x00[0xc];
-	cISC4NetworkOccupant_00635290 *occupant;        // +0x0c
+	cISC4NetworkOccupant *occupant;        // +0x0c
 	char pad_0x10[0xa8];
 	int pieceIndex;                        // +0xb8, index into the placed pieces, negative if none
 };

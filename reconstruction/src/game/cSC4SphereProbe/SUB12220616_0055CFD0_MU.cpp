@@ -6,7 +6,10 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt, fabs)
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
+#include "gzcom.h"
 
 extern const float DAT_00b0a0e8;    // 1.0f
 extern float DAT_00b22978;          // fill value of an unset vector component
@@ -35,46 +38,10 @@ struct cS3DVector3
 inline cS3DVector3 operator*(float f, const cS3DVector3 &v) { return cS3DVector3(f * v.x, f * v.y, f * v.z); }
 typedef std::vector<cS3DVector3> cPathPoints;
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	T *p;
-};
-
 class cISC4PathInfo : public cIGZUnknown
 {
 public:
 	virtual const cPathPoints *GetPath(uint32_t pathKey, int flags);   // +0x0c
-};
-class cISC4NetworkOccupant : public cIGZUnknown
-{
-public:
-	V16 V16 V4 V4 V4 V1 V1
-	virtual cISC4PathInfo *GetPathInfo();   // +0xc4
-};
-class cISC4City
-{
-public:
-	V16 V16 V4 V4
-	virtual void *GetTrafficNetwork();   // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -220,7 +187,7 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 			const tPathNode &node = *(it.base() - 1);
 			if (!node.occupant)
 				break;
-			cISC4PathInfo *info = node.occupant->GetPathInfo();
+			cISC4PathInfo *info = reinterpret_cast<cISC4PathInfo *>(node.occupant->GetPathInfo());
 			if (!info)
 				break;
 			points = info->GetPath(node.pathKey, 0);

@@ -1,4 +1,5 @@
 #include <vector>
+#include "cIGZBuffer.h"
 
 struct cHeightVertex_00756B00
 {
@@ -27,14 +28,6 @@ public:
     virtual float GetSeaLevel();          // +0x74
     char pad_0x04[0x68];
     cHeightVertex_00756B00 *vertices;              // +0x6c
-};
-class cIGZBuffer
-{
-public:
-    V1_00756B00(0x00) V1_00756B00(0x04) V1_00756B00(0x08) V1_00756B00(0x0c) V1_00756B00(0x10) V1_00756B00(0x14) V1_00756B00(0x18) V1_00756B00(0x1c) V1_00756B00(0x20) V1_00756B00(0x24)
-    V1_00756B00(0x28) V1_00756B00(0x2c) V1_00756B00(0x30) V1_00756B00(0x34) V1_00756B00(0x38) V1_00756B00(0x3c) V1_00756B00(0x40) V1_00756B00(0x44) V1_00756B00(0x48) V1_00756B00(0x4c)
-    V1_00756B00(0x50)
-    virtual unsigned GetPixel(int row, int column);   // +0x54
 };
 struct cWaterSurfaceVertex_00756B00
 {

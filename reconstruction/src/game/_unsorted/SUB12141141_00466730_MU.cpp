@@ -1,17 +1,17 @@
-// NM 00466730: 18->16; V3f_00466730(g,g,g) ctor form for position init; left: default-case return 0 tail merged with QI-case return
+// NM 00466730: 18->16; cS3DVector3(g,g,g) ctor form for position init; left: default-case return 0 tail merged with QI-case return
 //@@block 00466730
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V3f_00466730 { float x, y, z; V3f_00466730() {} V3f_00466730(const float &a, const float &b, const float &c) : x(a), y(b), z(c) {} };
 extern float DAT_00b215e8_00466730;
 struct Occ_00466730 {
     virtual char QI(unsigned, void*);
     V4 V1 V1 virtual unsigned Id();
-    virtual void Pos(V3f_00466730*);
+    virtual void Pos(cS3DVector3*);
     V4 V1 virtual char Has(int);
 };
 struct Filt_00466730 { V1 V1 V1 virtual char Ok(Occ_00466730*); };
@@ -46,7 +46,7 @@ char OF::IsOccupantIncluded(Occ_00466730* o)
     }
     if (m10 != 0)
     {
-        V3f_00466730 pos(DAT_00b215e8_00466730, DAT_00b215e8_00466730, DAT_00b215e8_00466730);
+        cS3DVector3 pos(DAT_00b215e8_00466730, DAT_00b215e8_00466730, DAT_00b215e8_00466730);
         o->Pos(&pos);
         if (!(pos.x >= m14 && pos.z >= m18 && pos.x <= m1c && pos.z <= m20))
         {

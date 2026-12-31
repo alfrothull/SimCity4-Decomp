@@ -5,6 +5,8 @@
 // interfaces at +0x1C..+0x2C. Slot names are the slot numbers.
 #include "gzcom.h"
 #include "cRZUnknown.h"
+#include "cRZTimer.h"
+#include "cIGZFramework.h"
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -69,13 +71,6 @@ struct cGfxRect_0098B2A0
 	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
 	int32_t left, top, right, bottom;
 };
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual bool GetSystemService_0098B2A0(uint32_t srvid, uint32_t iid, void **outPtr) = 0;   // slot 5
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 extern bool g_b17add_0098B2A0;   // 0x00B17ADD
@@ -96,7 +91,6 @@ private:
 	void *platformData;
 };
 
-struct cSpinTimer { cSpinTimer(int mode); ~cSpinTimer(); char b[0x18]; };   // 0x0088FEDF, 0x00A6D837
 class cGfxMsgInfo_0098B2A0 : public cIGZUnknown
 {
 public:
@@ -583,8 +577,8 @@ public:
 	uint8_t pad10d[0x110 - 0x10d];
 	int32_t m110;
 	uint8_t pad114[0x118 - 0x114];
-	cSpinTimer timerA;   // +0x118
-	cSpinTimer timerB;   // +0x130
+	cRZTimer timerA;   // +0x118
+	cRZTimer timerB;   // +0x130
 	int32_t m148, m14c, m150, m154;
 	std::vector<float> v158;   // +0x158
 	bool m164;

@@ -1,24 +1,9 @@
 // Copies the pixel spans of a scaled alpha-only (A8) image into an ARGB4444 surface, multiplied by a colour.
 // The colour of the image is white.
 #include "sc4_mmx.h"
-
-struct Span_008538F0 { unsigned start, end; };
-struct Surface_008538F0 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_008538F0 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
-struct Channels_008538F0 { unsigned a, r, g, b; };   // the channels of one pixel, at their place in the target format
+#include "GZDrawSoftRender.h"
 
 // where the channels of a pixel format are
-struct PixelFormat_008538F0 {
-    unsigned aMask, rMask, gMask, bMask;
-    unsigned aShift, rShift, gShift, bShift;
-    unsigned aBits, rBits, gBits, bBits;
-    PixelFormat_008538F0(unsigned aMask_, unsigned rMask_, unsigned gMask_, unsigned bMask_,
-                unsigned aShift_, unsigned rShift_, unsigned gShift_, unsigned bShift_,
-                unsigned aBits_, unsigned rBits_, unsigned gBits_, unsigned bBits_)
-        : aMask(aMask_), rMask(rMask_), gMask(gMask_), bMask(bMask_),
-          aShift(aShift_), rShift(rShift_), gShift(gShift_), bShift(bShift_),
-          aBits(aBits_), rBits(rBits_), gBits(gBits_), bBits(bBits_) {}
-};
 
 inline unsigned ExpandA8_008538F0(unsigned alpha)
 {
@@ -28,7 +13,7 @@ inline unsigned ExpandA8_008538F0(unsigned alpha)
 }
 
 // moves every channel to its place in the target format and drops the low bits that do not fit
-__forceinline void Unpack_008538F0(Channels_008538F0 &p, unsigned c, const PixelFormat_008538F0 &from, const PixelFormat_008538F0 &to)
+__forceinline void Unpack_008538F0(cPixelChannels &p, unsigned c, const cPixelFormat &from, const cPixelFormat &to)
 {
     p.a = ((c & from.aMask) >> (from.aShift + from.aBits - to.aBits)) << to.aShift;
     p.r = ((c & from.rMask) >> (from.rShift + from.rBits - to.rBits)) << to.rShift;
@@ -36,36 +21,37 @@ __forceinline void Unpack_008538F0(Channels_008538F0 &p, unsigned c, const Pixel
     p.b = ((c & from.bMask) >> (from.bShift + from.bBits - to.bBits)) << to.bShift;
 }
 
-__forceinline unsigned Pack_008538F0(const Channels_008538F0 &p, const PixelFormat_008538F0 &to)
+__forceinline unsigned Pack_008538F0(const cPixelChannels &p, const cPixelFormat &to)
 {
     return (p.a & to.aMask) + (p.r & to.rMask) + (p.g & to.gMask) + (p.b & to.bMask);
 }
 
 inline unsigned Convert8888To4444_008538F0(unsigned c)
 {
-    const PixelFormat_008538F0 argb8888(0xff000000, 0xff0000, 0xff00, 0xff, 24, 16, 8, 0, 8, 8, 8, 8);
-    const PixelFormat_008538F0 argb4444(0xf000, 0xf00, 0xf0, 0xf, 12, 8, 4, 0, 4, 4, 4, 4);
-    Channels_008538F0 p;
+    const cPixelFormat argb8888(0xff000000, 0xff0000, 0xff00, 0xff, 24, 16, 8, 0, 8, 8, 8, 8);
+    const cPixelFormat argb4444(0xf000, 0xf00, 0xf0, 0xf, 12, 8, 4, 0, 4, 4, 4, 4);
+    cPixelChannels p;
     Unpack_008538F0(p, c, argb8888, argb4444);
     return Pack_008538F0(p, argb4444);
 }
 
 #pragma code_seg(".text$008538F0")
-void __cdecl FUN_008538F0(Span_008538F0 *spans, int count, Surface_008538F0 dst, Surface_008538F0 src, BlitParams_008538F0 p)
+void __cdecl FUN_008538F0(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
-        Span_008538F0 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned char *row = (unsigned char *)(src.base + ((y * p.dy + p.y) >> 16) * src.pitch);
-        unsigned sx = x * p.dx + p.x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned char *row = (unsigned char *)(src.bits + ((y * p.dv + p.v) >> 16) * src.stride);
+        unsigned sx = x * p.du + p.u;
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = row[sx >> 16];
             *d = (unsigned short)Convert8888To4444_008538F0(MulColor(ExpandA8_008538F0(v), p.color));
             d++;
-            sx += p.dx;
+            sx += p.du;
         }
     } while (--count);
     SC4_EMMS();

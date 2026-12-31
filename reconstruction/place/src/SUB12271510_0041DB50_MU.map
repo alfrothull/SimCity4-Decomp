@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4AdvisorUIAdvisorWinProc/SUB12271510_0041DB50_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZMessageTarget_0041DB50_0041DB50@@@ .rdata$00A83538
-S ??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZWinProc_0041DB50_0041DB50@@@ .rdata$00A83548
+S ??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZWinProc@@@ .rdata$00A83548
 R ??_7cIGZMessageTarget_0041DB50_0041DB50@@6B@
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z

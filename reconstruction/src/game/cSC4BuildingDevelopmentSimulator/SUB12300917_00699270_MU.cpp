@@ -1,15 +1,9 @@
 #include <map>
 #include <list>
-typedef unsigned int uint32_t;
+#include "cIGZDate.h"
+#include "cISC4Demand.h"
+#include "cISC4Simulator.h"
 
-class cISC4Demand_00699270
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual float QueryActiveDemandValue();   // +0x30
-};
 class cISC4Developer_00699270
 {
 public:
@@ -22,28 +16,9 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual cISC4Demand_00699270 *GetDemand();   // +0x48
+	virtual cISC4Demand *GetDemand();   // +0x48
 };
-class cIGZDate_00699270
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual uint32_t DayNumber();   // +0x68
-};
-class cISC4Simulator_00699270
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cIGZDate_00699270 *GetSimDate();   // +0x1c
-};
-extern cISC4Simulator_00699270 *gSimulator_00699270;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator_00699270;   // 0x00B43D5C
 
 struct tGrowthProfile_00699270
 {

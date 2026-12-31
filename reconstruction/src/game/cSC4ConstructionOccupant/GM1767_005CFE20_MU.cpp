@@ -1,4 +1,5 @@
 //@@block 005CFE20
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +8,9 @@
 #define V64 V16 V16 V16 V16
 void __cdecl G998_free_005CFE20(void*);
 template <class T> struct W_prmw_005CFE20 { T v; W_prmw_005CFE20() {} W_prmw_005CFE20(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005CFE20 &operator=(T x) { v = x; return *this; } };
-struct G998_V3_005CFE20 { float x, y, z; };
 struct G998_Rng_005CFE20 { double Range(double, double); };
 extern G998_Rng_005CFE20 g998_b22fb0_005CFE20;
-struct G998_KidC_005CFE20 { V4 V4 V1 virtual void SetPos(G998_V3_005CFE20*); };
+struct G998_KidC_005CFE20 { V4 V4 V1 virtual void SetPos(cS3DVector3*); };
 struct G998_Kid_005CFE20 { V4 V1 V1 V1 virtual void Notify(int); char pad_0xad[8]; G998_KidC_005CFE20 m_c; };
 struct G998_LRI_005CFE20 {
     bool a, b, c; int* vb; int* ve; int* vc; struct { unsigned lo, hi; } n; W_prmw_005CFE20<int> f18; W_prmw_005CFE20<int> f1c;
@@ -50,7 +50,7 @@ void G998_CO_005CFE20::Scatter()
                         }
                     }
                     {
-                        G998_V3_005CFE20 p;
+                        cS3DVector3 p;
                         switch (side)
                         {
                             case 0:
@@ -80,7 +80,7 @@ void G998_CO_005CFE20::Scatter()
                         }
                         p.y = (float)g998_b22fb0_005CFE20.Range(mc4, md0);
                         {
-                            G998_V3_005CFE20* a_789 = &p;
+                            cS3DVector3* a_789 = &p;
                             m130[i]->m_c.SetPos(a_789);
                         }
                     }

@@ -1,48 +1,17 @@
 // cSC4AircraftManager_004FBFE0: an occupant was added to the city. Airports and heliports get their first aircraft, landing pads are remembered.
 #include <list>
 #include <map>
-typedef unsigned int uint32_t;
-typedef int int32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4Occupant.h"
+#include "gzcom.h"
 
 extern float DAT_00b21af8_004FBFE0;   // coordinate of a point that was not set yet
 
-class cS3DVector3_004FBFE0
-{
-public:
-	cS3DVector3_004FBFE0() {}
-	cS3DVector3_004FBFE0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_004FBFE0(const cS3DVector3_004FBFE0 &other) : x(other.x), y(other.y), z(other.z) {}
-	float x, y, z;
-};
+class cISCPropertyHolder;
+bool GetPropertyValue_004FBFE0(cISCPropertyHolder *holder, uint32_t property, uint8_t &value);   // 0x005FD3C0
 
-class cISCPropertyHolder_004FBFE0;
-bool GetPropertyValue_004FBFE0(cISCPropertyHolder_004FBFE0 *holder, uint32_t property, uint8_t &value);   // 0x005FD3C0
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4BuildingOccupant_004FBFE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004FBFE0(); virtual void vfn_0x10_004FBFE0(); virtual void vfn_0x14_004FBFE0();
-	virtual void vfn_0x18_004FBFE0(); virtual void vfn_0x1c_004FBFE0(); virtual void vfn_0x20_004FBFE0();
-	virtual int32_t GetOrientation();                                       // +0x24
-};
-class cISC4Occupant_004FBFE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004FBFE0(); virtual void vfn_0x10_004FBFE0(); virtual void vfn_0x14_004FBFE0();
-	virtual cISCPropertyHolder_004FBFE0 *AsPropertyHolder();                         // +0x18
-	virtual void vfn_0x1c_004FBFE0();
-	virtual void GetPosition(cS3DVector3_004FBFE0 &position);                        // +0x20
-	virtual void vfn_0x24_004FBFE0();
-	virtual void GetBoundingBox(cS3DVector3_004FBFE0 &minimum, cS3DVector3_004FBFE0 &maximum); // +0x28
-};
 class cSC4Aircraft_004FBFE0 : public cIGZUnknown
 {
 public:
@@ -61,24 +30,11 @@ public:
 	virtual void AddState(int32_t state, int32_t a, float duration, int32_t b, int32_t c, int32_t d, int32_t e);   // +0xd0
 };
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *object) : p(object) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	void **AsPPVoid() { return reinterpret_cast<void **>(&p); }
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	T *p;
-};
-
 // The binary expands this query twice, each time with the queried pointer in one slot and the returned holder in another.
 // codegen-only: __forceinline, plain form tested: a plain inline (with a holder or with a raw pointer inside) is called instead of expanded.
-__forceinline cRZAutoRefCount<cISC4BuildingOccupant_004FBFE0> GetBuilding_004FBFE0(cISC4Occupant_004FBFE0 *occupant)
+__forceinline cRZAutoRefCount<cISC4BuildingOccupant> GetBuilding_004FBFE0(cISC4Occupant *occupant)
 {
-	cRZAutoRefCount<cISC4BuildingOccupant_004FBFE0> building;
+	cRZAutoRefCount<cISC4BuildingOccupant> building;
 	occupant->QueryInterface(0xe9793a65, building.AsPPVoid());
 	return building;
 }
@@ -86,7 +42,7 @@ __forceinline cRZAutoRefCount<cISC4BuildingOccupant_004FBFE0> GetBuilding_004FBF
 struct cLandingPad_004FBFE0
 {
 	cLandingPad_004FBFE0() : position(DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0) {}
-	cS3DVector3_004FBFE0 position;
+	cS3DVector3 position;
 	uint8_t kind;
 };
 struct cAutomataModel_004FBFE0 { int32_t pad_0x00[4]; int32_t key; };   // key at +0x10
@@ -98,25 +54,25 @@ public:
 	virtual void vfn_0x10_004FBFE0(); virtual void vfn_0x14_004FBFE0(); virtual void vfn_0x18_004FBFE0(); virtual void vfn_0x1c_004FBFE0();
 	virtual void vfn_0x20_004FBFE0(); virtual void vfn_0x24_004FBFE0(); virtual void vfn_0x28_004FBFE0(); virtual void vfn_0x2c_004FBFE0();
 	virtual void vfn_0x30_004FBFE0(); virtual void vfn_0x34_004FBFE0(); virtual void vfn_0x38_004FBFE0();
-	virtual cSC4Aircraft_004FBFE0 *CreateAircraft_004FBFE0(uint32_t type, const cS3DVector3_004FBFE0 &position, uint32_t flags, const int32_t *model,
-	                                     int32_t a, int32_t b, const cS3DVector3_004FBFE0 &direction_004FBFE0);          // +0x3c
+	virtual cSC4Aircraft_004FBFE0 *CreateAircraft_004FBFE0(uint32_t type, const cS3DVector3 &position, uint32_t flags, const int32_t *model,
+	                                     int32_t a, int32_t b, const cS3DVector3 &direction_004FBFE0);          // +0x3c
 	virtual void vfn_0x40_004FBFE0(); virtual void vfn_0x44_004FBFE0(); virtual void vfn_0x48_004FBFE0(); virtual void vfn_0x4c_004FBFE0();
 	virtual void vfn_0x50_004FBFE0(); virtual void vfn_0x54_004FBFE0(); virtual void vfn_0x58_004FBFE0(); virtual void vfn_0x5c_004FBFE0();
 	virtual void vfn_0x60_004FBFE0();
 	virtual cAutomataModel_004FBFE0 *GetModel_004FBFE0(uint32_t type, int32_t index, int32_t a, int32_t b);                 // +0x64
-	void HandleOccupantInserted(cISC4Occupant_004FBFE0 *occupant);
+	void HandleOccupantInserted(cISC4Occupant *occupant);
 
 	char pad_0x04[0xa84];
-	std::map<cISC4Occupant_004FBFE0 *, cSC4Aircraft_004FBFE0 *> mAircraft;   // +0xa88
+	std::map<cISC4Occupant *, cSC4Aircraft_004FBFE0 *> mAircraft;   // +0xa88
 	std::list<cLandingPad_004FBFE0> mLandingPads;                   // +0xa94
 };
 
 #pragma code_seg(".text$004FBFE0")
-void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant_004FBFE0 *occupant)
+void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant *occupant)
 {
-	const cS3DVector3_004FBFE0 directions[4] =
+	const cS3DVector3 directions[4] =
 	{
-		cS3DVector3_004FBFE0(0.0f, 0.0f, 1.0f), cS3DVector3_004FBFE0(-1.0f, 0.0f, 0.0f), cS3DVector3_004FBFE0(0.0f, 0.0f, -1.0f), cS3DVector3_004FBFE0(1.0f, 0.0f, 0.0f)
+		cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f), cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f)
 	};
 	uint8_t airport = 0;
 	GetPropertyValue_004FBFE0(occupant->AsPropertyHolder(), 0xabb90e58, airport);
@@ -135,15 +91,15 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant_004FBFE0
 			default: type = 0x4300; break;
 		}
 		cAutomataModel_004FBFE0 *model = GetModel_004FBFE0(type, orientation, -1, -1);
-		cS3DVector3_004FBFE0 position(DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0);
-		occupant->GetPosition(position);
-		cS3DVector3_004FBFE0 minimum, maximum;
-		occupant->GetBoundingBox(minimum, maximum);
+		cS3DVector3 position(DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0);
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
+		cS3DVector3 minimum, maximum;
+		occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&minimum), reinterpret_cast<cS3DVector3 *>(&maximum));
 		position.y = minimum.y;
-		cRZAutoRefCount<cISC4BuildingOccupant_004FBFE0> building(GetBuilding_004FBFE0(occupant));
+		cRZAutoRefCount<cISC4BuildingOccupant> building(GetBuilding_004FBFE0(occupant));
 		if (building)
-			orientation = building->GetOrientation();
-		cS3DVector3_004FBFE0 direction_004FBFE0(directions[orientation]);
+			orientation = reinterpret_cast<int32_t>(building->GetCompletionPercent());
+		cS3DVector3 direction_004FBFE0(directions[orientation]);
 		cSC4Aircraft_004FBFE0 *aircraft = CreateAircraft_004FBFE0(0x4300, position, 0x10002, &model->key, 0, 0, direction_004FBFE0);
 		if (aircraft)
 		{
@@ -169,16 +125,16 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant_004FBFE0
 			default: type = 0x4302; break;
 		}
 		cAutomataModel_004FBFE0 *model = GetModel_004FBFE0(type, 0, -1, -1);
-		cS3DVector3_004FBFE0 position(DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0);
-		occupant->GetPosition(position);
-		cS3DVector3_004FBFE0 minimum, maximum;
-		occupant->GetBoundingBox(minimum, maximum);
+		cS3DVector3 position(DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0, DAT_00b21af8_004FBFE0);
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
+		cS3DVector3 minimum, maximum;
+		occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&minimum), reinterpret_cast<cS3DVector3 *>(&maximum));
 		position.y = minimum.y;
 		int32_t orientation = 0;
-		cRZAutoRefCount<cISC4BuildingOccupant_004FBFE0> building(GetBuilding_004FBFE0(occupant));
+		cRZAutoRefCount<cISC4BuildingOccupant> building(GetBuilding_004FBFE0(occupant));
 		if (building)
-			orientation = building->GetOrientation();
-		cS3DVector3_004FBFE0 direction_004FBFE0(directions[orientation]);
+			orientation = reinterpret_cast<int32_t>(building->GetCompletionPercent());
+		cS3DVector3 direction_004FBFE0(directions[orientation]);
 		cSC4Aircraft_004FBFE0 *aircraft = CreateAircraft_004FBFE0(0x4302, position, 0x10002, &model->key, 0, 0, direction_004FBFE0);
 		if (aircraft)
 		{
@@ -192,7 +148,7 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant_004FBFE0
 	if (landingPad > 0)
 	{
 		cLandingPad_004FBFE0 pad;
-		occupant->GetPosition(pad.position);
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&pad.position));
 		pad.kind = landingPad;
 		mLandingPads.push_back(pad);
 	}

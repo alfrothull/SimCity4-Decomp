@@ -1,7 +1,8 @@
 #include <vector>
+#include "cS3DVector3.h"
+
 struct A9Arg_005979B0 { int d[5]; };
 typedef std::vector<A9Arg_005979B0> A9Vec_005979B0;
-struct V3f_005979B0 { float x, y, z; };
 struct Eff_005979B0 {
     char pad_u1[0xf0]; unsigned flags;
     char pad_0xf4[0x264 - 0xf4]; float f264, f268, f26c, f270, f274, f278, f27c, f280, f284;
@@ -10,7 +11,7 @@ extern std::vector<unsigned long> g_b22d2c_005979B0;
 bool __cdecl FindSwitch_005979B0(std::vector<unsigned long> *out, A9Vec_005979B0 *args, const char *name, int n);
 float __cdecl ParseFloat_005979B0(A9Arg_005979B0 *a);
 float __cdecl ParseClamped_005979B0(A9Arg_005979B0 *a, float lo, float hi);
-V3f_005979B0 *__cdecl ParseV3_005979B0(V3f_005979B0 *out, A9Arg_005979B0 *a);
+cS3DVector3 *__cdecl ParseV3_005979B0(cS3DVector3 *out, A9Arg_005979B0 *a);
 #pragma code_seg(".text$005979B0")
 void __stdcall FUN_005979b0_005979B0(A9Vec_005979B0 *a, Eff_005979B0 *o)
 {
@@ -47,8 +48,8 @@ void __stdcall FUN_005979b0_005979B0(A9Vec_005979B0 *a, Eff_005979B0 *o)
         o->flags |= 0x2000000;
     if (FindSwitch_005979B0(&g_b22d2c_005979B0, a, "preferDir", 0))
     {
-        V3f_005979B0 tmp;
-        V3f_005979B0 *r = ParseV3_005979B0(&tmp, &(*a)[g_b22d2c_005979B0[0]]);
+        cS3DVector3 tmp;
+        cS3DVector3 *r = ParseV3_005979B0(&tmp, &(*a)[g_b22d2c_005979B0[0]]);
         o->f27c = r->x;
         o->f280 = r->y;
         o->f284 = r->z;

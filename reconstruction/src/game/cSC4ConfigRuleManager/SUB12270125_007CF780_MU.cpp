@@ -8,6 +8,8 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZFramework.h"
+#include "cIGZGraphicSystem.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007CF780(n) SLOT_(n)
 #define SLOT4_007CF780(n) SLOT_007CF780(n##0) SLOT_007CF780(n##4) SLOT_007CF780(n##8) SLOT_007CF780(n##c)
@@ -35,7 +37,7 @@ private:
 	uint16_t *translation;
 };
 
-struct cDisplayMode_007CF780                        // filled by slot +0x28 of the graphic system
+struct cGZDisplayMetrics                        // filled by slot +0x28 of the graphic system
 {
 	uint32_t width, height, depth;
 	uint32_t pad_0x0c[4];
@@ -68,22 +70,8 @@ public:
 	virtual cIGZGDriver *GetDriver();                                            // +0x0c
 };
 
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	SLOT_007CF780(0x0c) SLOT4_007CF780(0x1) SLOT_007CF780(0x20) SLOT_007CF780(0x24)
-	virtual void GetScreenMetrics(cDisplayMode_007CF780 *mode);                             // +0x28
-	SLOT_007CF780(0x2c) SLOT4_007CF780(0x3) SLOT4_007CF780(0x4) SLOT_007CF780(0x50) SLOT_007CF780(0x54) SLOT_007CF780(0x58)
-	virtual uint32_t VideoMemoryTotal(int kind);                                   // +0x5c
-};
 cIGZGraphicSystem *RZGetGraphicSystem();                                             // 0x00913C1A
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	SLOT_007CF780(0x0c) SLOT_007CF780(0x10)
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **service); // +0x14
-};
 cIGZFramework *RZGetFramework();                                                     // 0x008793EC
 
 template <class T, uint32_t iid, uint32_t srvid> class cRZSysServPtr
@@ -175,8 +163,8 @@ void cSC4ConfigRuleManager_007CF780::GatherInformation()
 	flags.set(4, (features & 1) != 0);
 	values[0] = (float)version.GetProcessorSpeed();
 
-	cDisplayMode_007CF780 mode;
-	graphicSystem->GetScreenMetrics(&mode);
+	cGZDisplayMetrics mode;
+	graphicSystem->GetScreenMetrics(mode);
 	values[3] = (float)mode.width;
 	values[4] = (float)mode.height;
 	values[5] = (float)mode.depth;

@@ -1,4 +1,6 @@
 //@@block 004F9250
+#include "cS3DVector2.h"
+
 struct Obj_004F9250 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); };
 struct Key { unsigned a, b, c; };
 struct Res_004F9250 : Obj_004F9250 { virtual void s3_004F9250(); virtual void s4_004F9250(); virtual void s5_004F9250(); virtual void s6_004F9250(); virtual Obj_004F9250* Props(); };
@@ -10,8 +12,7 @@ void FUN_0090cf63_004F9250(void*);
 void FUN_0090f574_004F9250(void*, const char*);
 void FUN_005fd480_004F9250(Obj_004F9250*, unsigned, void*);
 struct Str_004F9250 { void* vt; char* b; char* e; char* c; long r; };
-struct Pt_004F9250 { float x, y; };
-struct PtVec_004F9250 { Pt_004F9250* b; Pt_004F9250* e; Pt_004F9250* c; void FUN_007c61a0(Pt_004F9250*, Pt_004F9250*, char*, int, int); };
+struct PtVec_004F9250 { cS3DVector2* b; cS3DVector2* e; cS3DVector2* c; void FUN_007c61a0(cS3DVector2*, cS3DVector2*, char*, int, int); };
 struct Curve_004F9250 { void FUN_005f4480(PtVec_004F9250*); char FUN_005f4700(Key*, unsigned); };
 struct cSC4AudioSoundManager_004F9250 {
     char pad_u1[0x64]; int a; int b; int c; Curve_004F9250 curve;
@@ -29,7 +30,7 @@ bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
     pts.c = 0;
     pts.e = 0;
     {
-        Pt_004F9250 pt;
+        cS3DVector2 pt;
         pt.x = 0;
         pt.y = 1024.0f;
         pts.FUN_007c61a0(0, &pt, &dummy, 1, 1);

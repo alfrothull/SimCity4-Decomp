@@ -9,18 +9,14 @@
 // code folding) and are defined there. Names are inferred.
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cRZRandom.h"
 
 // (only the parts of the owner and the cell data used here)
-class cRZRandom_00945AAF
-{
-public:
-	uint32_t RandomUint32();   // 0x00913696
-};
 
 struct cBDD9D7A5Owner_00945AAF
 {
 	uint8_t pad00[0x10];
-	cRZRandom_00945AAF *random;   // +0x10
+	cRZRandom *random;   // +0x10
 	int32_t volume;                 // +0x14
 	uint8_t pad18[4];
 	struct cOwnerData_00945AAF *data;        // +0x1C
@@ -108,7 +104,6 @@ public:
 	virtual int32_t GetValueB_00945AAF() = 0;
 	virtual int32_t GetValueC_00945AAF() = 0;
 };
-
 
 // the voice's other interface (used by Stop): slot 0x50 takes three arguments there
 // the voice's position interface (0x306077D2)
@@ -216,7 +211,7 @@ void cFreshCellPlayer_00945AAF::AutoPan()
 	{
 		if (data->random)
 		{
-			int r = owner->random->RandomUint32() & 3;
+			int r = owner->random->RandomUint32Uniform() & 3;
 			if (gForcePositionCase_00945AAF)
 				r = gPositionCase_00945AAF;
 			switch (r)
@@ -243,9 +238,9 @@ void cFreshCellPlayer_00945AAF::AutoPan()
 	else
 	{
 		if (data->random && data->x == 0x200)
-			fx = (int)(owner->random->RandomUint32() & 1) * 2 - 1;
+			fx = (int)(owner->random->RandomUint32Uniform() & 1) * 2 - 1;
 		if (data->random && data->y == 0x200)
-			fy = (int)(owner->random->RandomUint32() & 1) * 2 - 1;
+			fy = (int)(owner->random->RandomUint32Uniform() & 1) * 2 - 1;
 	}
 	fx *= 100.0;
 	fy *= 100.0;

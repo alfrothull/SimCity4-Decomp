@@ -1,46 +1,9 @@
 // cSC4AudioCOMDirector_004EC2B0::PreAppShutdown: shuts down and releases the objects that PostAppInit (0x004EBF40) created.
 #include "gzcom.h"
 #include "cRZCOMDllDirector.h"
+#include "cRZAutoRefCount.h"
 
 // cRZAutoRefCount as in the matched sibling 004ED750 (the test in operator= is on the member itself).
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (p != q)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 class cIGZSystemService : public cIGZUnknown   // interface id 0x89e51472
 {

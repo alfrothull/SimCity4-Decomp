@@ -5,18 +5,18 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
 
 double __cdecl RZStringToDouble_00540610(const char *text);   // 0x910991
 class cIGZIStream_00540610;
-struct cS3DVector3_00540610 { float x, y, z; };
 class cSC4PathInfoFactory_00540610
 {
 public:
 	bool ReadString_00540610(cIGZIStream_00540610 *stream, cRZString *line, int *bytesLeft);              // 0x53DEB0
-	bool ReadVector3(cIGZIStream_00540610 *stream, cS3DVector3_00540610 *vector, int *bytesLeft);
+	bool ReadVector3(cIGZIStream_00540610 *stream, cS3DVector3 *vector, int *bytesLeft);
 };
 #pragma code_seg(".text$00540610")
-bool cSC4PathInfoFactory_00540610::ReadVector3(cIGZIStream_00540610 *stream, cS3DVector3_00540610 *vector, int *bytesLeft)
+bool cSC4PathInfoFactory_00540610::ReadVector3(cIGZIStream_00540610 *stream, cS3DVector3 *vector, int *bytesLeft)
 {
 	cRZString line;
 	cRZString token;

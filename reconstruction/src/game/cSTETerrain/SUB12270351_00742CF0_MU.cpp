@@ -1,23 +1,9 @@
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
 extern const float DAT_00b0d688_00742CF0;  // cells per metre, 1/16
 extern const float DAT_00b0d684_00742CF0;  // 1.0f
-
-struct cS3DVector3_00742CF0
-{
-	float x, y, z;
-
-	cS3DVector3_00742CF0() {}
-	cS3DVector3_00742CF0(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	cS3DVector3_00742CF0(const cS3DVector3_00742CF0 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_00742CF0 &operator=(const cS3DVector3_00742CF0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-};
-
-inline cS3DVector3_00742CF0 operator*(const cS3DVector3_00742CF0 &v, float s) { return cS3DVector3_00742CF0(v.x * s, v.y * s, v.z * s); }
-inline cS3DVector3_00742CF0 operator+(const cS3DVector3_00742CF0 &a, const cS3DVector3_00742CF0 &b) { return cS3DVector3_00742CF0(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_00742CF0 operator-(const cS3DVector3_00742CF0 &a, const cS3DVector3_00742CF0 &b) { return cS3DVector3_00742CF0(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 // rounds down through the mantissa of a float
 inline int FloorToInt_00742CF0(float value)
@@ -29,7 +15,7 @@ inline int FloorToInt_00742CF0(float value)
 struct cTerrainVertex_00742CF0
 {
 	float mAltitude;
-	cS3DVector3_00742CF0 mNormal;             // +0x04
+	cS3DVector3 mNormal;             // +0x04
 	unsigned char pad_0x10[0x14];
 };
 
@@ -48,7 +34,7 @@ public:
 	virtual void vfn_0x24_00742CF0();
 	virtual void vfn_0x28_00742CF0();
 	virtual bool LocationIsInBounds_00742CF0(float x, float z);
-	void GetLerpedNormal(float x, float z, cS3DVector3_00742CF0 &normal);
+	void GetLerpedNormal(float x, float z, cS3DVector3 &normal);
 
 private:
 	unsigned char pad_0x04[0x34];
@@ -59,7 +45,7 @@ private:
 
 // bilinear blend of the four vertex normals around the point, normalized
 #pragma code_seg(".text$00742CF0")
-void cSTETerrain_00742CF0::GetLerpedNormal(float x, float z, cS3DVector3_00742CF0 &normal)
+void cSTETerrain_00742CF0::GetLerpedNormal(float x, float z, cS3DVector3 &normal)
 {
 	if (!LocationIsInBounds_00742CF0(x, z))
 		return;
@@ -76,16 +62,16 @@ void cSTETerrain_00742CF0::GetLerpedNormal(float x, float z, cS3DVector3_00742CF
 	float fractionZ = gridZ - (float)cellZ;
 
 	unsigned int index = mVertexPitch * cellZ + cellX;
-	cS3DVector3_00742CF0 corners[4] =
+	cS3DVector3 corners[4] =
 	{
 		mVertices[index].mNormal,
 		mVertices[index + 1].mNormal,
 		mVertices[index + mVertexPitch].mNormal,
 		mVertices[index + mVertexPitch + 1].mNormal
 	};
-	cS3DVector3_00742CF0 topNormal = (corners[1] - corners[0]) * fractionX + corners[0];
-	cS3DVector3_00742CF0 bottomNormal = (corners[3] - corners[2]) * fractionX + corners[2];
-	cS3DVector3_00742CF0 result = (bottomNormal - topNormal) * fractionZ + topNormal;
+	cS3DVector3 topNormal = (corners[1] - corners[0]) * fractionX + corners[0];
+	cS3DVector3 bottomNormal = (corners[3] - corners[2]) * fractionX + corners[2];
+	cS3DVector3 result = (bottomNormal - topNormal) * fractionZ + topNormal;
 	float scale = DAT_00b0d684_00742CF0 / result.Length();
 	normal = result * scale;
 }

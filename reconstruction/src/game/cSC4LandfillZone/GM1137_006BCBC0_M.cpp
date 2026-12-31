@@ -1,4 +1,5 @@
 //@@block 006BCBC0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +8,9 @@
 #define V64 V16 V16 V16 V16
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-struct Vec6BC { float x, y, z; };
 struct U6BC { virtual char QI(unsigned, void *); virtual void AddRef(); virtual void Release(); };
-struct Occ6BC : U6BC { V4 V1 V1 virtual void SetPos(Vec6BC *); V4 V1 virtual void Msg(unsigned, int); };
-struct Obj6BC { V4 V4 virtual void GetPos(Vec6BC *); };
+struct Occ6BC : U6BC { V4 V1 V1 virtual void SetPos(cS3DVector3 *); V4 V1 virtual void Msg(unsigned, int); };
+struct Obj6BC { V4 V4 virtual void GetPos(cS3DVector3 *); };
 struct Lot6BC : U6BC { V1 V1 virtual Obj6BC *GetObj(); V1 V1 V1 virtual char Flag(); };
 struct Mgr6BC { V16 V4 V4 virtual void Upd(Occ6BC *, int); V4 V4 virtual char Get(Occ6BC **, int, int, unsigned); };
 struct Ter6BC { V16 V1 V1 V1 virtual float H(float, float); V4 V4 V1 virtual float Top(); };
@@ -38,7 +38,7 @@ void Zone6BC::HandleCellTerrainChange(int x, int z)
         if (mgr->Get(&occ, x, z, 0x6a11bd2b)) {
             if (lot) { Lot6BC *t = lot; lot = 0; t->Release(); }
             if (occ->QI(0x2a15f262, &lot)) {
-                Vec6BC pos;
+                cS3DVector3 pos;
                 lot->GetObj()->GetPos(&pos);
                 float h = ter->H(pos.x, pos.z);
                 float d = pos.y - h;

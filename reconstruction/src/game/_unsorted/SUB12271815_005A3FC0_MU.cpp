@@ -9,30 +9,14 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZOStream.h"
 
-class cIGZOStream_005A3FC0 : public cIGZUnknown
-{
-public:
-	virtual bool Flush();
-	virtual bool SetSint8(signed char value);
-	virtual bool SetUint8(uint8_t value);                       // +0x14
-	virtual bool SetSint16(int16_t value);
-	virtual bool SetUint16(uint16_t value);                     // +0x1c
-	virtual bool SetSint32(int32_t value);
-	virtual bool SetUint32(uint32_t value);                     // +0x24
-	virtual bool SetSint64(__int64 value);
-	virtual bool SetUint64(unsigned __int64 value);
-	virtual bool SetFloat32(float value);                       // +0x30
-	virtual bool SetFloat64(double value);
-	virtual bool SetRZCharStr(const char *text);                // +0x38
-};
-
-inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, uint8_t value) { stream.SetUint8(value); return stream; }
-inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, uint16_t value) { stream.SetUint16(value); return stream; }
-inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, uint32_t value) { stream.SetUint32(value); return stream; }
-inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, float value) { stream.SetFloat32(value); return stream; }
-inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const std::string &text) { stream.SetRZCharStr(text.c_str()); return stream; }
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const std::vector<float> &curve);                   // 0x005DAD50
+inline cIGZOStream &operator<<(cIGZOStream &stream, uint8_t value) { stream.SetUint8(value); return stream; }
+inline cIGZOStream &operator<<(cIGZOStream &stream, uint16_t value) { stream.SetUint16(value); return stream; }
+inline cIGZOStream &operator<<(cIGZOStream &stream, uint32_t value) { stream.SetUint32(value); return stream; }
+inline cIGZOStream &operator<<(cIGZOStream &stream, float value) { stream.SetFloat32(value); return stream; }
+inline cIGZOStream &operator<<(cIGZOStream &stream, const std::string &text) { stream.SetRZCharStr(text.c_str()); return stream; }
+cIGZOStream &operator<<(cIGZOStream &stream, const std::vector<float> &curve);                   // 0x005DAD50
 
 // The game's vector takes the fill value of resize() by reference, the build's by value (as in the matched Read).
 template <class T> class cGameVector_005A3FC0 : public std::vector<T>
@@ -54,7 +38,7 @@ public:
 	void AddRef();                                              // 0x005AF940
 	void Release();                                             // 0x005B1C80
 };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4ParticlesDescription_005A3FC0 &description);       // 0x005AFFF0
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4ParticlesDescription_005A3FC0 &description);       // 0x005AFFF0
 
 class cSC4DynamicParticleDescription_005A3FC0                            // 0x40 bytes
 {
@@ -63,10 +47,10 @@ public:
 	virtual void Release();                                     // +0x04
 	virtual void AddRef();                                      // +0x08
 };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4DynamicParticleDescription_005A3FC0 &description); // 0x00583620
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4DynamicParticleDescription_005A3FC0 &description); // 0x00583620
 
 struct cSC4DecalDescription_005A3FC0 { unsigned char data[0x64]; };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4DecalDescription_005A3FC0 &description);           // 0x005A3E00
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4DecalDescription_005A3FC0 &description);           // 0x005A3E00
 
 struct cSC4ShakeDescription_005A3FC0                                     // 0x28 bytes
 {
@@ -75,7 +59,7 @@ struct cSC4ShakeDescription_005A3FC0                                     // 0x28
 	float field_0x20;
 	int field_0x24;                                             // a byte in the file
 };
-inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4ShakeDescription_005A3FC0 &description)
+inline cIGZOStream &operator<<(cIGZOStream &stream, const cSC4ShakeDescription_005A3FC0 &description)
 {
 	stream << description.field_0x00;
 	stream << description.field_0x04;
@@ -87,20 +71,20 @@ inline cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4
 }
 
 struct cSC4LightDescription_005A3FC0 { unsigned char data[0x1c]; };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4LightDescription_005A3FC0 &description);           // 0x005AB3C0
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4LightDescription_005A3FC0 &description);           // 0x005AB3C0
 
 struct cSC4EffectDescription_005A3FC0 { unsigned char data[0x38]; };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4EffectDescription_005A3FC0 &description);          // 0x005AB590
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4EffectDescription_005A3FC0 &description);          // 0x005AB590
 
 struct cSC4CameraParams_005A3FC0                                         // 0x1c bytes
 {
 	std::vector<float> field_0x00;
 	float field_0x0c, field_0x10, field_0x14, field_0x18;
 };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4CameraParams_005A3FC0 &params);                    // 0x005AB340
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4CameraParams_005A3FC0 &params);                    // 0x005AB340
 
 struct cSC4MessageTriggerDescription_005A3FC0 { unsigned char data[0x10]; };
-cIGZOStream_005A3FC0 &operator<<(cIGZOStream_005A3FC0 &stream, const cSC4MessageTriggerDescription_005A3FC0 &description);  // 0x005AB390
+cIGZOStream &operator<<(cIGZOStream &stream, const cSC4MessageTriggerDescription_005A3FC0 &description);  // 0x005AB390
 
 class cISC4ComponentDescription_005A3FC0
 {
@@ -108,7 +92,7 @@ public:
 	virtual uint32_t GetVersion();
 	virtual void *Clone();
 	virtual void Read(class cIGZIStream_005A3FC0 &stream);               // +0x08
-	virtual void Write(cIGZOStream_005A3FC0 &stream);                    // +0x0c
+	virtual void Write(cIGZOStream &stream);                    // +0x0c
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
@@ -127,7 +111,7 @@ template <class T> struct tDescriptionTable_005A3FC0                     // 0x20
 	cGameVector_005A3FC0<T> descriptions;                                // +0x14
 };
 
-inline void WriteComponents_005A3FC0(cIGZOStream_005A3FC0 &stream, const cGameVector_005A3FC0<cRZAutoRefCount<cISC4ComponentDescription_005A3FC0> > &descriptions)
+inline void WriteComponents_005A3FC0(cIGZOStream &stream, const cGameVector_005A3FC0<cRZAutoRefCount<cISC4ComponentDescription_005A3FC0> > &descriptions)
 {
 	stream << uint32_t(descriptions.size());
 	for (uint32_t i = 0; i < descriptions.size(); ++i)
@@ -162,18 +146,18 @@ public:
 	virtual void SetName(const char *name);
 	virtual const char *Name() const;
 	virtual bool AddToCollection(cISC4EffectsCollection_005A3FC0 *collection);
-	virtual bool Write(cIGZOStream_005A3FC0 &stream);                    // +0x18
+	virtual bool Write(cIGZOStream &stream);                    // +0x18
 	virtual bool Read(cIGZIStream_005A3FC0 &stream);                     // +0x1c, 0x005A51E0
 };
 
 class cSC4EffectsResource_005A3FC0 : public cISC4EffectsResource_005A3FC0, public cSC4EffectsCollection_005A3FC0
 {
 public:
-	virtual bool Write(cIGZOStream_005A3FC0 &stream);
+	virtual bool Write(cIGZOStream &stream);
 };
 
 #pragma code_seg(".text$005A3FC0")
-bool cSC4EffectsResource_005A3FC0::Write(cIGZOStream_005A3FC0 &stream)
+bool cSC4EffectsResource_005A3FC0::Write(cIGZOStream &stream)
 {
 	uint32_t i;
 

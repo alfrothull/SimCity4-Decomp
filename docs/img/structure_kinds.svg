@@ -2,23 +2,23 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>49,058 (60%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>41,655 (56%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
-<rect x='330' y='40' width='91.8' height='18' rx='3' fill='#e8963a'/>
-<text x='429.8' y='54' fill='#8b949e' font-weight='600'>11,845 (15%)</text>
+<rect x='330' y='40' width='108.1' height='18' rx='3' fill='#e8963a'/>
+<text x='446.1' y='54' fill='#8b949e' font-weight='600'>11,847 (16%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='68' width='71.2' height='18' rx='3' fill='#e8963a'/>
-<text x='409.2' y='82' fill='#8b949e' font-weight='600'>9,196 (11%)</text>
+<rect x='330' y='68' width='83.3' height='18' rx='3' fill='#e8963a'/>
+<text x='421.3' y='82' fill='#8b949e' font-weight='600'>9,127 (12%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
-<rect x='330' y='96' width='41.8' height='18' rx='3' fill='#e8963a'/>
-<text x='379.8' y='110' fill='#8b949e' font-weight='600'>5,395 (7%)</text>
+<rect x='330' y='96' width='49.2' height='18' rx='3' fill='#e8963a'/>
+<text x='387.2' y='110' fill='#8b949e' font-weight='600'>5,395 (7%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
-<rect x='330' y='124' width='28.6' height='18' rx='3' fill='#e8963a'/>
-<text x='366.6' y='138' fill='#8b949e' font-weight='600'>3,694 (5%)</text>
+<rect x='330' y='124' width='33.7' height='18' rx='3' fill='#e8963a'/>
+<text x='371.7' y='138' fill='#8b949e' font-weight='600'>3,694 (5%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
-<rect x='330' y='152' width='15.5' height='18' rx='3' fill='#e8963a'/>
-<text x='353.5' y='166' fill='#8b949e' font-weight='600'>2,001 (2%)</text>
+<rect x='330' y='152' width='18.2' height='18' rx='3' fill='#e8963a'/>
+<text x='356.2' y='166' fill='#8b949e' font-weight='600'>1,996 (3%)</text>
 <text x='318' y='194' fill='#8b949e' text-anchor='end'>Unused declarations</text>
-<rect x='330' y='180' width='3.8' height='18' rx='3' fill='#e8963a'/>
-<text x='341.8' y='194' fill='#8b949e' font-weight='600'>487 (1%)</text>
+<rect x='330' y='180' width='4.2' height='18' rx='3' fill='#e8963a'/>
+<text x='342.2' y='194' fill='#8b949e' font-weight='600'>455 (1%)</text>
 </svg>

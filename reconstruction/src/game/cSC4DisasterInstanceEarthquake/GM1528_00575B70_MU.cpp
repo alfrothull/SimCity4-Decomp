@@ -1,4 +1,5 @@
 //@@block 00575B70
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,13 +10,12 @@ struct K8Xf_00575B70 {
 struct K8Terr_00575B70 { V4 V4 V4 V1 virtual float Height(float x, float z); };
 struct K8Eff_00575B70 { V4 V4 virtual void Apply(K8Xf_00575B70 *t); };
 struct K8Pt_00575B70 { float x, z; };
-struct K8V3_00575B70 { float x, y, z; };
 struct K8Dis_00575B70 { char pad_0xad[0x1c]; K8Terr_00575B70 *terr; void Place(K8Eff_00575B70 *e, K8Pt_00575B70 *pt); };
 #pragma code_seg(".text$00575B70")
 void K8Dis_00575B70::Place(K8Eff_00575B70 *e, K8Pt_00575B70 *pt)
 {
     K8Xf_00575B70 t;
-    K8V3_00575B70 v;
+    cS3DVector3 v;
     v.x = pt->x;
     v.z = pt->z;
     v.y = terr->Height(v.x, v.z);

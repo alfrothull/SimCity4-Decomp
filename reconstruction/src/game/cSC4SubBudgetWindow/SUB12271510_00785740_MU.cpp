@@ -1,6 +1,9 @@
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZWinSlider.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "cISC4BudgetSimulator.h"
 
 class cSLString_00785740 : public cRZString
 {
@@ -9,58 +12,6 @@ public:
 	uint32_t type, group, instance;
 };
 
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void vfn_0x14_00785740();
-	virtual void vfn_0x18_00785740();
-	virtual void vfn_0x1c_00785740();
-	virtual void vfn_0x20_00785740();
-	virtual void vfn_0x24_00785740();
-	virtual void vfn_0x28_00785740();
-	virtual void vfn_0x2c_00785740();
-	virtual void vfn_0x30_00785740();
-	virtual void vfn_0x34_00785740();
-	virtual void vfn_0x38_00785740();
-	virtual void vfn_0x3c_00785740();
-	virtual void vfn_0x40_00785740();
-	virtual void vfn_0x44_00785740();
-	virtual void vfn_0x48_00785740();
-	virtual void vfn_0x4c_00785740();
-	virtual void vfn_0x50_00785740();
-	virtual void vfn_0x54_00785740();
-	virtual void vfn_0x58_00785740();
-	virtual void vfn_0x5c_00785740();
-	virtual void vfn_0x60_00785740();
-	virtual void vfn_0x64_00785740();
-	virtual void vfn_0x68_00785740();
-	virtual void vfn_0x6c_00785740();
-	virtual void vfn_0x70_00785740();
-	virtual void vfn_0x74_00785740();
-	virtual void vfn_0x78_00785740();
-	virtual void vfn_0x7c_00785740();
-	virtual void vfn_0x80_00785740();
-	virtual void vfn_0x84_00785740();
-	virtual void vfn_0x88_00785740();
-	virtual void vfn_0x8c_00785740();
-	virtual void vfn_0x90_00785740();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void** ppv);   // 0x94
-};
-class cIGZWinSlider
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void SetValue(int v);   // 0x14
-};
 class cISC4BuildingOccupant_00785740
 {
 public:
@@ -85,19 +36,9 @@ public:
 	virtual void vfn_0x48_00785740();
 	virtual bool GetName(cRZString& out);   // 0x4c
 };
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	void** AsPPVoid() { if (p) { T* old = p; p = 0; old->Release(); } return (void**)&p; }
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
-};
 #include <list>
 #include <vector>
-class cISCPropertyHolder_00785740 : public cIGZUnknown {};
+class cISCPropertyHolder : public cIGZUnknown {};
 class cISC4Occupant_00785740 : public cIGZUnknown {};   // iid 0x26bb767e
 class SC4Percentage_00785740
 {
@@ -122,22 +63,22 @@ struct tQueryData_00785740
 	int pad_0x3c;
 	tQueryData_00785740() {}
 };
-struct BudgetItem_00785740
+struct BudgetItem
 {
 	int pad_0x00[7];
 	SC4Percentage_00785740 funding;      // 0x1c
 };
 struct BudgetItemInfo_00785740
 {
-	cISCPropertyHolder_00785740* item;
+	cISCPropertyHolder* item;
 	float fundingA;
 	float fundingB;
-	BudgetItemInfo_00785740(cISCPropertyHolder_00785740* i, float a, float b) { i->AddRef(); item = i; fundingA = a; fundingB = b; }
+	BudgetItemInfo_00785740(cISCPropertyHolder* i, float a, float b) { i->AddRef(); item = i; fundingA = a; fundingB = b; }
 	BudgetItemInfo_00785740(const BudgetItemInfo_00785740& o) { item = o.item; item->AddRef(); fundingA = o.fundingA; fundingB = o.fundingB; }
 	~BudgetItemInfo_00785740() { item->Release(); }
 	BudgetItemInfo_00785740& operator=(const BudgetItemInfo_00785740& o);
 };
-class cISC4DepartmentBudget_00785740
+class cISC4DepartmentBudget
 {
 public:
 	virtual void vfn_0x00_00785740();
@@ -172,63 +113,7 @@ public:
 	virtual void vfn_0x74_00785740();
 	virtual void vfn_0x78_00785740();
 	virtual void vfn_0x7c_00785740();
-	virtual void GetLocallyFundedItemsByPurpose(uint32_t type, std::list<cRZAutoRefCount<cISCPropertyHolder_00785740> >& out);   // 0x80
-};
-class cISC4BudgetSimulator_00785740
-{
-public:
-	virtual void vfn_0x00_00785740();
-	virtual void vfn_0x04_00785740();
-	virtual void vfn_0x08_00785740();
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void vfn_0x14_00785740();
-	virtual void vfn_0x18_00785740();
-	virtual void vfn_0x1c_00785740();
-	virtual void vfn_0x20_00785740();
-	virtual void vfn_0x24_00785740();
-	virtual void vfn_0x28_00785740();
-	virtual void vfn_0x2c_00785740();
-	virtual void vfn_0x30_00785740();
-	virtual void vfn_0x34_00785740();
-	virtual void vfn_0x38_00785740();
-	virtual void vfn_0x3c_00785740();
-	virtual void vfn_0x40_00785740();
-	virtual void vfn_0x44_00785740();
-	virtual void vfn_0x48_00785740();
-	virtual void vfn_0x4c_00785740();
-	virtual void vfn_0x50_00785740();
-	virtual void vfn_0x54_00785740();
-	virtual void vfn_0x58_00785740();
-	virtual void vfn_0x5c_00785740();
-	virtual void vfn_0x60_00785740();
-	virtual void vfn_0x64_00785740();
-	virtual void vfn_0x68_00785740();
-	virtual void vfn_0x6c_00785740();
-	virtual cISC4DepartmentBudget_00785740* GetDepartmentBudget(uint32_t id);   // 0x70
-	virtual void vfn_0x74_00785740();
-	virtual void vfn_0x78_00785740();
-	virtual void vfn_0x7c_00785740();
-	virtual void vfn_0x80_00785740();
-	virtual void vfn_0x84_00785740();
-	virtual void vfn_0x88_00785740();
-	virtual void vfn_0x8c_00785740();
-	virtual void vfn_0x90_00785740();
-	virtual void vfn_0x94_00785740();
-	virtual void vfn_0x98_00785740();
-	virtual void vfn_0x9c_00785740();
-	virtual void vfn_0xa0_00785740();
-	virtual void vfn_0xa4_00785740();
-	virtual void vfn_0xa8_00785740();
-	virtual void vfn_0xac_00785740();
-	virtual void vfn_0xb0_00785740();
-	virtual void vfn_0xb4_00785740();
-	virtual void vfn_0xb8_00785740();
-	virtual void vfn_0xbc_00785740();
-	virtual void vfn_0xc0_00785740();
-	virtual void vfn_0xc4_00785740();
-	virtual void vfn_0xc8_00785740();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_00785740* holder, uint32_t purpose, BudgetItem_00785740& item);   // 0xcc
+	virtual void GetLocallyFundedItemsByPurpose(uint32_t type, std::list<cRZAutoRefCount<cISCPropertyHolder> >& out);   // 0x80
 };
 class cISC4City_00785740
 {
@@ -285,7 +170,7 @@ public:
 	virtual void vfn_0xc4_00785740();
 	virtual void vfn_0xc8_00785740();
 	virtual void vfn_0xcc_00785740();
-	virtual cISC4BudgetSimulator_00785740* GetBudgetSimulator();   // 0xd0
+	virtual cISC4BudgetSimulator* GetBudgetSimulator();   // 0xd0
 };
 class cISC4ResidentialSimulator_00785740
 {
@@ -447,7 +332,7 @@ public:
 	uint32_t occupantType;      // 0x134
 	uint32_t occupantType2;     // 0x138
 
-	void set_item_00785740(cIGZWin* w, uint32_t id, cISCPropertyHolder_00785740* item);   // 0x007795A0
+	void set_item_00785740(cIGZWin* w, uint32_t id, cISCPropertyHolder* item);   // 0x007795A0
 	void updateIndividualBudget(cIGZWin* w, char rebuild);
 };
 
@@ -460,9 +345,9 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 	uint32_t sliderID = 0xabce400;
 	cRZString nameText;
 	cRZString countText;
-	cISC4BudgetSimulator_00785740* budgetSim = DAT_00b43cec_00785740->GetBudgetSimulator();
-	cISC4DepartmentBudget_00785740* department = budgetSim->GetDepartmentBudget(budgetID);
-	std::list<cRZAutoRefCount<cISCPropertyHolder_00785740> > occupants;
+	cISC4BudgetSimulator* budgetSim = DAT_00b43cec_00785740->GetBudgetSimulator();
+	cISC4DepartmentBudget* department = budgetSim->GetDepartmentBudget(budgetID);
+	std::list<cRZAutoRefCount<cISCPropertyHolder> > occupants;
 	cISC4ResidentialSimulator_00785740* residentialSim = DAT_00b43da4_00785740;
 	cISC4PoliceSimulator_00785740* policeSim = DAT_00b43d98_00785740;
 	cISC4FireProtectionSimulator_00785740* fireSim = DAT_00b43d78_00785740;
@@ -471,14 +356,14 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 	occupantCount = occupants.size();
 	int maxRows = std::min<int>(occupantCount, 9);
 	int shown = 0;
-	std::list<cRZAutoRefCount<cISCPropertyHolder_00785740> >::iterator end = occupants.end();
+	std::list<cRZAutoRefCount<cISCPropertyHolder> >::iterator end = occupants.end();
 	total = 0;
 	uint32_t index = 0;
 	if (rebuild)
 		items.erase(items.begin(), items.end());
-	for (std::list<cRZAutoRefCount<cISCPropertyHolder_00785740> >::iterator it = occupants.begin(); it != end; ++it, ++index)
+	for (std::list<cRZAutoRefCount<cISCPropertyHolder> >::iterator it = occupants.begin(); it != end; ++it, ++index)
 	{
-		cISCPropertyHolder_00785740* item = *it;
+		cISCPropertyHolder* item = *it;
 		cRZAutoRefCount<cISC4Occupant_00785740> occupant;
 		long value = 0;
 		float fundingA = 0;
@@ -575,8 +460,8 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 			}
 			if (occupantType2)
 			{
-				BudgetItem_00785740 budgetItem;
-				if (budgetSim->GetBudgetItemForPurpose(item, occupantType2, budgetItem))
+				BudgetItem budgetItem;
+				if (budgetSim->GetBudgetItemForPurpose(item, occupantType2, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(budgetItem)))
 					enabled = true;
 			}
 			nsGZWinUtils_SetWindowVisible_00785740(w, id, true, false);

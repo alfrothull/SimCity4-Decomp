@@ -1,7 +1,7 @@
-struct Surf_008496E0 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_008496E0 { unsigned uo, vo; int c, d, e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
+
 #pragma code_seg(".text$008496E0")
-void FUN_008496e0_008496E0(unsigned *r, int n, Surf_008496E0 ds, Surf_008496E0 ss, Fl_008496E0 fl)
+void FUN_008496e0_008496E0(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
@@ -9,17 +9,17 @@ void FUN_008496e0_008496E0(unsigned *r, int n, Surf_008496E0 ds, Surf_008496E0 s
         r += 2;
         unsigned y = a >> 16;
         unsigned x = a & 0xffff;
-        unsigned short *d = (unsigned short *)(ds.pitch * y + ds.p) + x;
-        unsigned u = (x + fl.uo) % ss.w;
-        unsigned v = (y + fl.vo) % ss.h;
-        unsigned short *row = (unsigned short *)(v * ss.pitch + ss.p);
+        unsigned short *d = (unsigned short *)(ds.stride * y + ds.bits) + x;
+        unsigned u = (x + fl.u) % ss.width;
+        unsigned v = (y + fl.v) % ss.height;
+        unsigned short *row = (unsigned short *)(v * ss.stride + ss.bits);
         unsigned short *s = row + u;
         for (int c = b - a; c; --c) {
             unsigned w = *s;
-            if ((w & 0xfff) != fl.key)
+            if ((w & 0xfff) != fl.colorKey)
                 *d = w;
             ++d; ++s;
-            if (++u >= ss.w) { u = 0; s = row; }
+            if (++u >= ss.width) { u = 0; s = row; }
         }
     } while (--n);
 }

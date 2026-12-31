@@ -1,14 +1,8 @@
-typedef unsigned int uint32_t;
-struct cIGZUnknown_00882A00_00882A00
-{
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-struct I0_00882A00_00882A00 : cIGZUnknown_00882A00_00882A00 {};
-struct I4_00882A00_00882A00 : cIGZUnknown_00882A00_00882A00 {};
-struct I8_00882A00_00882A00 : cIGZUnknown_00882A00_00882A00 {};
-struct IC_00882A00_00882A00 : cIGZUnknown_00882A00_00882A00 {};
+#include "gzcom.h"
+struct I0_00882A00_00882A00 : cIGZUnknown {};
+struct I4_00882A00_00882A00 : cIGZUnknown {};
+struct I8_00882A00_00882A00 : cIGZUnknown {};
+struct IC_00882A00_00882A00 : cIGZUnknown {};
 struct cRZRefCount_00882A00_00882A00
 {
 	virtual ~cRZRefCount_00882A00_00882A00();
@@ -19,7 +13,7 @@ struct C_00882A00_00882A00 : I0_00882A00_00882A00, I4_00882A00_00882A00, I8_0088
 {
 	bool QueryInterface(uint32_t iid, void **outPtr);
 	int x18;
-	cIGZUnknown_00882A00_00882A00 *m1c;
+	cIGZUnknown *m1c;
 };
 #pragma code_seg(".text$00882A00")
 bool C_00882A00_00882A00::QueryInterface(uint32_t iid, void **outPtr)

@@ -2,16 +2,9 @@
 // f191 near miss: HandleException 0x920415 -- cl merges the zero results (xor eax / xor esi) and orders the epilogue differently
 // f191: cRZCrashReporter::HandleException (the unhandled exception filter body).
 #include <windows.h>
-typedef unsigned long uint32_t;
+#include "cRZTimer.h"
 typedef unsigned char uint8_t;
 
-struct cSpinTimer
-{
-	cSpinTimer(int n);        // 0x0088FEDF
-	~cSpinTimer();            // 0x00A6D837
-	void Wait(int ms);        // 0x0089064D (inferred name)
-	char b[0x18];
-};
 
 bool RZIsDebuggerPresent();   // 0x0091DE4B
 void RZTerminateProcess();    // 0x0091DE96
@@ -43,8 +36,8 @@ LONG cRZCrashReporter::HandleException(EXCEPTION_POINTERS *exception)
     WriteReport(exception);
     Notify(0xB627AD3);
     SetUnhandledExceptionFilter(UnhandledFilter);
-    cSpinTimer timer(4);
-    timer.Wait(1000);
+    cRZTimer timer(4);
+    timer.Delay(1000);
     if (options[7])
         return 1;
     if (RZIsDebuggerPresent())

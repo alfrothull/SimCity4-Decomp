@@ -1,34 +1,23 @@
 // cSC4ConstructionOccupant_005CD710: places a crane on one of the four strips between the building and the lot edge.
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+
 typedef unsigned int uint32_t;
 
 // default fill value of an unset vector component
 extern float g_unsetComponent_00B22F98_005CD710;
 
-struct cS3DVector3_005CD710
-{
-	float x, y, z;
-	cS3DVector3_005CD710() : x(g_unsetComponent_00B22F98_005CD710), y(g_unsetComponent_00B22F98_005CD710), z(g_unsetComponent_00B22F98_005CD710) {}
-	cS3DVector3_005CD710(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005CD710(const cS3DVector3_005CD710 &o) : x(o.x), y(o.y), z(o.z) {}
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-	cS3DVector3_005CD710 &operator=(const cS3DVector3_005CD710 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct cS3DBox3_005CD710
 {
-	cS3DVector3_005CD710 min, max;
-	cS3DBox3_005CD710() { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
-	cS3DBox3_005CD710(const cS3DVector3_005CD710 &low, const cS3DVector3_005CD710 &high) : min(low), max(high) {}
+	cS3DVector3 min, max;
+	cS3DBox3_005CD710() : min(g_unsetComponent_00B22F98_005CD710), max(g_unsetComponent_00B22F98_005CD710) { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
+	cS3DBox3_005CD710(const cS3DVector3 &low, const cS3DVector3 &high) : min(low), max(high) {}
 };
 // The original selects the address of the smaller value and loads through it.
 template <class T> inline const T &Min_005CD710(const T &a, const T &b) { return a < b ? a : b; }
 
-class cRZRandom_005CD710
-{
-public:
-	uint32_t RandomUint32Uniform(uint32_t limit);   // 0x009136B1
-};
-extern cRZRandom_005CD710 gRandom_005CD710;                 // 0x00B22FB0
+extern cRZRandom gRandom_005CD710;                 // 0x00B22FB0
 extern float kCraneMinHeight_005CD710[3];          // 0x00B22F64, 0 = crane type not available
 extern float kCraneReach_005CD710[3];              // 0x00B22F70
 extern float kCraneClearance_005CD710[3];          // 0x00B22F7C
@@ -148,7 +137,7 @@ int cSC4ConstructionOccupant_005CD710::AttemptAddOuterCrane(cS3DBox3_005CD710 *s
 	while (steps--);
 	if (side >= 0 && side <= 3)
 	{
-		cS3DVector3_005CD710 direction;
+		cS3DVector3 direction(g_unsetComponent_00B22F98_005CD710);
 		const cS3DBox3_005CD710 &strip = strips[side];
 		float x = strip.min.x;
 		float x2 = strip.max.x;

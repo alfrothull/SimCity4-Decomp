@@ -2,19 +2,13 @@
 #include <set>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZPersistResourceKey.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 
 class cSC4WinNetworkLotChooser_0049ACD0;
 class cSC4WinLotConfigurationEditor_0049ACD0

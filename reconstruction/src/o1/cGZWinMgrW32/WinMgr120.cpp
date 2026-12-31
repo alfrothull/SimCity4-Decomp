@@ -3,6 +3,7 @@
 // inferred; the object at +0x1D4 takes a packed variant with a slot-19 call).
 #include <stddef.h>
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 
 struct cWmVar120
 {
@@ -44,16 +45,6 @@ public:
 };
 
 class cIGZGraphicSystem;
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 // (the graphic system pointer: constructor 0x00449560, destructor 0x004495C0)
 typedef cRZSysServPtrGame<cWmGfx120, 0x0073283C, 0xC416025C> cWmGfxPtr120;
 

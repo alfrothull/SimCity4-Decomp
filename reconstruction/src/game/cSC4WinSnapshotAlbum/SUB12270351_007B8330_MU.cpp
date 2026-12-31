@@ -5,21 +5,15 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZDate.h"
+#include "cIGZLanguageUtility.h"
+#include "cISC4BudgetSimulator.h"
 
 class cRZTime_007B8330
 {
 public:
 	uint32_t Seconds_007B8330() const;
 	uint32_t mTime;
-};
-
-class cRZDate_007B8330
-{
-public:
-	cRZDate_007B8330();
-	virtual ~cRZDate_007B8330();
-protected:
-	uint32_t dateCode;
 };
 
 class cIGZDate_007B8330 : public cIGZUnknown
@@ -70,13 +64,13 @@ public:
 	virtual int LeapYear_007B8330(uint32_t year) = 0;
 };
 
-class cGZDate_007B8330 : public cRZDate_007B8330, public cIGZDate_007B8330
+class cGZDate_007B8330 : public cRZDate, public cIGZDate_007B8330
 {
 public:
 	cGZDate_007B8330();
 	cGZDate_007B8330(const cIGZDate_007B8330 &d);
 	cGZDate_007B8330(const cGZDate_007B8330 &d);
-	cGZDate_007B8330(const cRZDate_007B8330 &d);
+	cGZDate_007B8330(const cRZDate &d);
 	cGZDate_007B8330(uint32_t month, uint32_t day, uint32_t year);
 	cGZDate_007B8330(uint32_t dateCode);
 	virtual ~cGZDate_007B8330();   // 0x009128BF
@@ -149,18 +143,6 @@ public:
 	uint16_t *info;
 };
 
-class cIGZLanguageUtility_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void vfn_0x14_007B8330();
-	virtual void vfn_0x18_007B8330();
-	virtual void vfn_0x1c_007B8330();
-	virtual void vfn_0x20_007B8330();
-	virtual void vfn_0x24_007B8330();
-	virtual bool MakeDateString(uint32_t month, uint32_t day, uint32_t year, cIGZString &text, uint32_t format);   // 0x28
-};
 class cIGZLanguageManager_007B8330 : public cIGZUnknown
 {
 public:
@@ -199,18 +181,10 @@ public:
 	virtual void vfn_0x8c_007B8330();
 	virtual void vfn_0x90_007B8330();
 	virtual void vfn_0x94_007B8330();
-	virtual cIGZLanguageUtility_007B8330 *GetLanguageUtility(uint32_t language);   // 0x98
+	virtual cIGZLanguageUtility *GetLanguageUtility(uint32_t language);   // 0x98
 };
 cIGZLanguageManager_007B8330 *RZGetLanguageManager_007B8330();   // 0x00913D7A
 
-class cISC4BudgetSimulator_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void vfn_0x14_007B8330();
-	virtual __int64 GetTotalFunds();   // 0x18
-};
 class cISC4City_007B8330 : public cIGZUnknown
 {
 public:
@@ -263,7 +237,7 @@ public:
 	virtual void vfn_0xc4_007B8330();
 	virtual void vfn_0xc8_007B8330();
 	virtual void vfn_0xcc_007B8330();
-	virtual cISC4BudgetSimulator_007B8330 *GetBudgetSimulator();   // 0xd0
+	virtual cISC4BudgetSimulator *GetBudgetSimulator();   // 0xd0
 };
 class cISC4Simulator_007B8330 : public cIGZUnknown
 {
@@ -390,7 +364,7 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 		if (simulator)
 		{
 			cIGZDate_007B8330 *today = simulator->GetSimDate();
-			cIGZLanguageUtility_007B8330 *language = RZGetLanguageManager_007B8330()->GetLanguageUtility(0);
+			cIGZLanguageUtility *language = RZGetLanguageManager_007B8330()->GetLanguageUtility(0);
 			dayNumber.Sprintf("%d", today->DayNumber());
 			cGZDate_007B8330 start;
 			simulator->GetSimStartDate(start);
@@ -403,7 +377,7 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 		if (residential)
 			population.Sprintf("%d", residential->GetPopulation());
 
-		cISC4BudgetSimulator_007B8330 *budget = city->GetBudgetSimulator();
+		cISC4BudgetSimulator *budget = city->GetBudgetSimulator();
 		if (budget)
 			funds.Sprintf("%I64d", budget->GetTotalFunds());
 

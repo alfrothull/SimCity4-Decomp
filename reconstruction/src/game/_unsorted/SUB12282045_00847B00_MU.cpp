@@ -2,10 +2,7 @@
 // The alpha of the image is ignored and its colour is white, so every pixel gives the same colour.
 // The key test does not depend on the pixel: key 0 skips every pixel, any other key copies every pixel.
 #include "sc4_mmx.h"
-
-struct Span_00847B00 { unsigned start, end; };
-struct Surface_00847B00 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_00847B00 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
 
 // an alpha-only pixel as ARGB8888, colour white
 inline unsigned ExpandA8_00847B00(unsigned alpha)
@@ -27,18 +24,19 @@ inline unsigned Pack565_00847B00(unsigned c)
 }
 
 #pragma code_seg(".text$00847B00")
-void __cdecl FUN_00847B00(Span_00847B00 *spans, int count, Surface_00847B00 dst, Surface_00847B00 src, BlitParams_00847B00 p)
+void __cdecl FUN_00847B00(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
-        Span_00847B00 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned char *s = (unsigned char *)(src.base + y * src.pitch) + x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned char *s = (unsigned char *)(src.bits + y * src.stride) + x;
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *s;
-            if (p.key != 0)   // A8 has no colour bits: key 0 skips every pixel, any other key none
+            if (p.colorKey != 0)   // A8 has no colour bits: key 0 skips every pixel, any other key none
                 *d = (unsigned short)Pack565_00847B00(MulColor(Opaque_00847B00(ExpandA8_00847B00(v)), p.color));
             d++;
             s++;

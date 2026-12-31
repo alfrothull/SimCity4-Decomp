@@ -1,86 +1,14 @@
 #include <stdlib.h>
-
-typedef unsigned int uint32_t;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// codegen-only: __forceinline (a plain inline Reset is called out of line in DoMessage, tested)
-	__forceinline void Reset()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	void **AsPPVoid();                       // 0x004F20A0
-
-	T *p;
-};
-
-struct cS3DVector3_004EDE20
-{
-	float x, y, z;
-	cS3DVector3_004EDE20() {}
-	cS3DVector3_004EDE20(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
+#include "cRZTimer.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
 struct tSoundPosition_004EDE20
 {
 	float x, y, z;
-	tSoundPosition_004EDE20(const cS3DVector3_004EDE20 &o) : x(o.x), y(o.y), z(o.z) {}
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **result) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class cISC4Occupant_004EDE20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004EDE20() = 0;
-	virtual void vfn_0x10_004EDE20() = 0;
-	virtual void vfn_0x14_004EDE20() = 0;
-	virtual void vfn_0x18_004EDE20() = 0;
-	virtual void vfn_0x1c_004EDE20() = 0;
-	virtual void GetPosition(cS3DVector3_004EDE20 &position) = 0;
-};
-
-class cISC4Automaton_004EDE20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004EDE20() = 0;
-	virtual void vfn_0x10_004EDE20() = 0;
-	virtual void vfn_0x14_004EDE20() = 0;
-	virtual void vfn_0x18_004EDE20() = 0;
-	virtual void GetPosition(cS3DVector3_004EDE20 &position) = 0;   // +0x1c
+	tSoundPosition_004EDE20(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 };
 
 class cIGZMessage2_004EDE20 : public cIGZUnknown
@@ -158,15 +86,6 @@ public:
 class cSC4AudioSoundManager_004EDE20 { public: static void *CreateOwnerId(); };   // 0x004F7BB0
 cSC4AudioSoundManager_004EDE20 *GetSoundManager_004EDE20();                                // 0x004BB9E0
 
-class cRZTimer_004EDE20
-{
-public:
-	bool IsTimerRunning();                   // 0x0088FEFB
-	uint32_t GetElapsedTime();               // 0x00890198
-	void Start();                          // 0x0089058F
-	char pad_0x00[0x18];
-};
-
 extern float gDefaultCoordinate_004EDE20;             // 0x00B21A04
 
 class cSC4AudioEventHandler_004EDE20
@@ -178,7 +97,7 @@ public:
 	cRZAutoRefCount<cIGZLuaInterface_004EDE20> director;   // +0x14
 	cRZAutoRefCount<cISoundServer_004EDE20> soundServer;   // +0x18
 	char pad_0x1c[0x14];
-	cRZTimer_004EDE20 disasterTimer;                       // +0x30
+	cRZTimer disasterTimer;                       // +0x30
 	uint32_t disasterDelay;                       // +0x48
 };
 
@@ -220,13 +139,13 @@ bool cSC4AudioEventHandler_004EDE20::DoMessage(cIGZMessage2_004EDE20 *genericMes
 		{
 			if (disasterTimer.IsTimerRunning() && disasterTimer.GetElapsedTime() < disasterDelay)
 				break;
-			disasterTimer.Start();
+			disasterTimer.Restart();
 			disasterDelay = (uint32_t)(rand() * 3000) / RAND_MAX + 1000;
 		}
-		cRZAutoRefCount<cISC4Automaton_004EDE20> automaton;
+		cRZAutoRefCount<cISC4Automaton> automaton;
 		if (!message->GetObject()->QueryInterface(0xa9b40f05, automaton.AsPPVoid()))
 			return false;
-		cS3DVector3_004EDE20 position(gDefaultCoordinate_004EDE20, gDefaultCoordinate_004EDE20, gDefaultCoordinate_004EDE20);
+		cS3DVector3 position(gDefaultCoordinate_004EDE20, gDefaultCoordinate_004EDE20, gDefaultCoordinate_004EDE20);
 		automaton->GetPosition(position);
 		director->PostEvent(0xea451903, message->GetData1(), message->GetData2(), 1, 0);
 		director->PostEvent(0xca45190f, message->GetData2(), (int)position.x, (int)position.y, (int)position.z);
@@ -248,11 +167,11 @@ bool cSC4AudioEventHandler_004EDE20::DoMessage(cIGZMessage2_004EDE20 *genericMes
 			break;
 		}
 		uint32_t sound = speed > 0 ? 0x49de8a94 : 0xa9de8b59;
-		cRZAutoRefCount<cISC4Occupant_004EDE20> occupant;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		if (!message->GetObject()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
 			return false;
-		cS3DVector3_004EDE20 position;
-		occupant->GetPosition(position);
+		cS3DVector3 position;
+		occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 		soundServer->Play(sound, message->GetObject(), position, 50.0f);
 		break;
 	}
@@ -263,12 +182,12 @@ bool cSC4AudioEventHandler_004EDE20::DoMessage(cIGZMessage2_004EDE20 *genericMes
 	{
 		int vehicleType = -1;
 		int state = -1;
-		cS3DVector3_004EDE20 position;
-		cRZAutoRefCount<cISC4Occupant_004EDE20> occupant;
+		cS3DVector3 position;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		if (genericMessage->GetObject()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
 		{
-			occupant->GetPosition(position);
-			occupant.Reset();
+			occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
+			occupant = 0;
 		}
 		if (genericMessage->HasData1())
 			state = genericMessage->GetData1();

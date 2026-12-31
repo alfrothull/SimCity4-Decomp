@@ -1,19 +1,19 @@
-struct Surf_008333E0_008333E0 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_008333E0_008333E0 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
+#include "GZDrawSoftRender.h"
+
 unsigned short Blend_83c490_008333E0(unsigned d, unsigned s, unsigned a);
 inline unsigned Conv_008333E0_008333E0(unsigned c) { return c | 0xffff0000; }
 #pragma code_seg(".text$008333E0")
-void __cdecl FUN_008333E0_008333E0(unsigned* spans, int n, Surf_008333E0_008333E0 dst, Surf_008333E0_008333E0 src, Par_008333E0_008333E0 p)
+void __cdecl FUN_008333E0_008333E0(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
-    unsigned a = p.alpha >> 27;
+    unsigned a = p.color >> 27;
     do {
         unsigned s = spans[0];
         unsigned e = spans[1];
         spans += 2;
         unsigned x = s & 0xffff;
         unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned short* sp = (unsigned short*)(src.base + y * src.pitch) + x;
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned short* sp = (unsigned short*)(src.bits + y * src.stride) + x;
         for (unsigned len = e - s; len; --len) {
             unsigned v = *sp;
             unsigned dv = *d;

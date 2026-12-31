@@ -5,6 +5,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 // default fill value of an unset vector component
 extern float g_unsetComponent_00B23B7C_005F1730;
@@ -103,7 +104,6 @@ struct cS3DModelInstanceBasic_005F1730 : public virtual cS3DModelInstanceBase_00
     cS3DModelInstanceBasic_005F1730();          // 0x801CF0
 };
 
-template <class T> struct cRZAutoRefCount { T *p; cRZAutoRefCount() : p(0) {} ~cRZAutoRefCount() { if (p) p->Release(); } };
 struct sTextureVertex_005F1730 { float x, y, z, u, v; };
 
 struct cSC4PylonOccupant_005F1730 : cISC4PylonOccupant_005F1730, cISecondInterface_005F1730, cSC4Occupant_005F1730, cS3DModelInstanceBasic_005F1730 {

@@ -1,5 +1,6 @@
 #include <list>
 #include <string>
+#include "cIGZFramework.h"
 // codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line; without the mark cl also stores the interface vtable
 struct __declspec(novtable) cIGZString_00458100 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
@@ -19,10 +20,6 @@ public:
     cRZString_00458100& operator=(const cRZString_00458100& s) { std::string::operator=(s); return *this; }
     virtual ~cRZString_00458100() {}
     unsigned refCount;
-};
-struct cIGZFramework {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
-    virtual bool GetSystemService(unsigned clsid, unsigned iid, void** out);   // +0x14
 };
 cIGZFramework* RZGetFramework();
 struct cIGZRegistry_00458100 {

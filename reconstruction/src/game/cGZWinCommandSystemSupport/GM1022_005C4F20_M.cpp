@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 005C4F20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +8,6 @@
 #define V64 V16 V16 V16 V16
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct cRZTimer { bool IsTimerRunning(); void Start(); unsigned int GetElapsedTime(); void Restart(); void Delay(unsigned int ms); void Stop(); };
 struct CWin { V16 virtual int GetX(); virtual int GetY(); };
 struct CCb { V4 V4 V1 V1 virtual void Done(int); };
 struct cGZWinCommandSystemSupport {
@@ -21,13 +21,13 @@ void cGZWinCommandSystemSupport::MoveCursorToPosition(int x, int y, float speed,
     float dist = 3.4028235e38f;
     if (speed < 4.0f) speed = 4.0f;
     cRZTimer* t = (cRZTimer*)(CB + 0x28);
-    if (!t->IsTimerRunning()) t->Restart();
+    if (!t->IsTimerRunning()) t->Start();
     do {
         int cx = (*(CWin**)(CB + 0x20))->GetX();
         int cy = (*(CWin**)(CB + 0x20))->GetY();
         float step = (float)t->GetElapsedTime() * speed * 0.001f;
         if (step >= 2.0f) {
-            t->Start();
+            t->Restart();
             int dx = x - cx;
             int dy = y - cy;
             dist = (float)sqrt((double)(dy * dy + dx * dx));

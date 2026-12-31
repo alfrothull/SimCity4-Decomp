@@ -8,7 +8,7 @@ S ??_C@_06HNHMNHCE@g_year?$AA@ .rdata$00A82B7C
 S ??_C@_06DGFOANMH@reload?$AA@ .rdata$00A82B84
 S ??_C@_07HPCLKEG@refresh?$AA@ .rdata$00A82B8C
 S ??_C@_05GHBMPPEB@guids?$AA@ .rdata$00A82B9C
-R ?Set@cMessageHolder_0041AAC0@@QAEPAU1@PAUcRZMessage2Standard_0041AAC0@@@Z
+R ?Set@cMessageHolder_0041AAC0@@QAEPAU1@PAUcIGZMessage2@@@Z
 R __real@41f0000000000000
 R ??_C@_05IJDJACGD@print?$AA@
 R ??_C@_03MCADLMAF@off?$AA@

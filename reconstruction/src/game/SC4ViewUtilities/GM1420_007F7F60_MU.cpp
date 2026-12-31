@@ -1,36 +1,31 @@
 //@@block 007F7F60
+#include "cS3DVector3.h"
+
 typedef unsigned int undefined4;
 extern const float DAT_00b4e658_007F7F60;
-struct V3f_007F7F60 {
-    float x, y, z;
-    inline V3f_007F7F60() : x(DAT_00b4e658_007F7F60), y(DAT_00b4e658_007F7F60), z(DAT_00b4e658_007F7F60) {}
-    inline V3f_007F7F60(const float& a, const float& b, const float& c) : x(a), y(b), z(c) {}
-    inline V3f_007F7F60& operator=(const V3f_007F7F60& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-inline V3f_007F7F60 operator-(const V3f_007F7F60& a, const V3f_007F7F60& b) { return V3f_007F7F60(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct V4f_007F7F60 {
     float a, b, c, d;
     inline V4f_007F7F60(float x, float y, float z, float w) : a(x), b(y), c(z), d(w) {}
 };
 struct P2f_007F7F60 { float x, z; };
-char FUN_005d7360_007F7F60(const V3f_007F7F60*, const V3f_007F7F60*, const V4f_007F7F60&, V3f_007F7F60*);
+char FUN_005d7360_007F7F60(const cS3DVector3*, const cS3DVector3*, const V4f_007F7F60&, cS3DVector3*);
 void FUN_005d79d0_007F7F60(const P2f_007F7F60*, int, const P2f_007F7F60*, int, P2f_007F7F60*, int, int*);
-void FUN_005d6ba0_007F7F60(const P2f_007F7F60*, int, V3f_007F7F60*, V3f_007F7F60*);
+void FUN_005d6ba0_007F7F60(const P2f_007F7F60*, int, cS3DVector3*, cS3DVector3*);
 struct VU7F_007F7F60 {
     char pad_0xad[0x20];
     float m20, m24;
     char pad_0x28[0xa8 - 0x28];
-    V3f_007F7F60 near_[12];
+    cS3DVector3 near_[12];
     char pad_0xad3[0x26c - 0xa8 - 12 * 12];
-    V3f_007F7F60 far_[12];
-    void GetFrustumAABBCityClipped(bool, V3f_007F7F60&, V3f_007F7F60&);
+    cS3DVector3 far_[12];
+    void GetFrustumAABBCityClipped(bool, cS3DVector3&, cS3DVector3&);
 };
 #pragma code_seg(".text$007F7F60")
-void VU7F_007F7F60::GetFrustumAABBCityClipped(bool useNear, V3f_007F7F60& mn, V3f_007F7F60& mx)
+void VU7F_007F7F60::GetFrustumAABBCityClipped(bool useNear, cS3DVector3& mn, cS3DVector3& mx)
 {
-    V3f_007F7F60 hit;
-    V3f_007F7F60 dir;
-    V3f_007F7F60* f = near_;
+    cS3DVector3 hit(DAT_00b4e658_007F7F60);
+    cS3DVector3 dir(DAT_00b4e658_007F7F60);
+    cS3DVector3* f = near_;
     if (!useNear) f = far_;
     P2f_007F7F60 quad[4];
     quad[0].x = f[3].x;

@@ -1,6 +1,7 @@
 //@@block 004402B0
+#include "cS3DVector3.h"
+
 extern float DAT_00b21044_f_004402B0;
-struct G224F_V3_004402B0 { float x, y, z; G224F_V3_004402B0() : x(DAT_00b21044_f_004402B0), y(DAT_00b21044_f_004402B0), z(DAT_00b21044_f_004402B0) {} };
 struct G224F_City_004402B0 {
     virtual void s0_004402B0();
     virtual void s1();
@@ -103,7 +104,7 @@ struct G224F_City_004402B0 {
     virtual void s98_004402B0();
     virtual bool Chk(long a, long b);
 };
-struct G224F_Cam_004402B0 { void Set(G224F_V3_004402B0 *v); };
+struct G224F_Cam_004402B0 { void Set(cS3DVector3 *v); };
 struct G224F_Rend_004402B0 {
     virtual void s0_004402B0();
     virtual void s1();
@@ -167,7 +168,7 @@ void __stdcall G224F_S_004402B0::F(long a, long b)
                 G224F_Cam_004402B0 * c_723 = c;
                 if (c_723)
                 {
-                    G224F_V3_004402B0 v;
+                    cS3DVector3 v(DAT_00b21044_f_004402B0);
                     {
                         G224F_Terr_004402B0 *t;
                         t = (*(G224F_Terr_004402B0 * *)&DAT_00b43cf4_004402B0);
@@ -176,7 +177,7 @@ void __stdcall G224F_S_004402B0::F(long a, long b)
                         *W_addr_004402B0(v.y) = t->Height(v.x, v.z);
                     }
                     {
-                        G224F_V3_004402B0 * a_464 = &v;
+                        cS3DVector3 * a_464 = &v;
                         G224F_Cam_004402B0 * c_489 = c;
                         c_489->Set(a_464);
                     }

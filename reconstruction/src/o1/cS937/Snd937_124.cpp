@@ -4,6 +4,8 @@
 #include <new>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRandom.h"
+#include "models/RZSysServPtr.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -155,7 +157,6 @@ struct cMapH : cTreeH { cItemF2 *&Index(const int &k); };   // 0x009389AA
 class cIDtor { public: virtual ~cIDtor(); };
 struct cTreeClr { RbNode *header; uint32_t cnt; void Clear(); };   // 0x00938C27
 class cIGetId : public cIGZUnknown { public: virtual uint32_t GetId() = 0; };
-struct cRZRandom { uint32_t RandomUint32Uniform(uint32_t n); };   // 0x009136B1
 struct cIIY : cIGZUnknown { virtual void a3() = 0; virtual void a4() = 0; virtual void m5() = 0; };
 class cIResBlock124 : public cIGZUnknown
 {
@@ -166,16 +167,6 @@ class cIGZSvcBB1BD9A8 : public Fill<13>
 {
 public:
 	virtual bool GetResource(uint32_t id, cIResBlock124 **outObject, uint32_t *outOffset) = 0;   // +0x34
-};
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
 };
 struct cResPtrU;
 class cIResMan124 : public Fill<32>
@@ -218,7 +209,6 @@ struct RefPF83
 };
 struct cIObs124 : Fill<5> { virtual bool Q(uint32_t a, uint32_t *b) = 0; };
 struct cLst60 { LNode *head; bool Remove(RefPF83 *r); };   // 0x00937C54
-
 
 struct cS937
 {

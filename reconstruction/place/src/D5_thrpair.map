@@ -1,5 +1,5 @@
 # COMDATs of src/o1/cRZThreadD5/D5_thrpair.cpp placed at their original addresses (tools/check.py)
-S .rdata~3 .rdata$00ACFBD8
+S .rdata~5 .rdata$00ACFBD8
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z

@@ -1,16 +1,14 @@
-extern "C" double __cdecl floor(double);
+#include "cS3DVector3.h"
+#include "cISTETerrain.h"
 
-struct cS3DVector3_005FB360
-{
-	float x, y, z;
-};
+extern "C" double __cdecl floor(double);
 
 struct cS3DTransform_005FB360
 {
 	unsigned char changeCount;
 	unsigned char changeFlags;
 	float rotation[9]; // +0x04
-	cS3DVector3_005FB360 position; // +0x28
+	cS3DVector3 position; // +0x28
 	float scale; // +0x34
 
 	cS3DTransform_005FB360()
@@ -34,7 +32,7 @@ struct cS3DTransform_005FB360
 			changeFlags |= 2;
 		++changeCount;
 	}
-	void SetPosition(const cS3DVector3_005FB360 &newPosition)
+	void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
 		changeFlags |= 1;
@@ -50,19 +48,12 @@ public:
 	virtual void SetTransform(const cS3DTransform_005FB360 &transform); // +0x20
 };
 
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float CellWidth(); // +0x18
-};
 extern cISTETerrain *DAT_00b43cf4_005FB360;
 
 class cSC4LocalGridHelper
 {
 public:
-	void SetPosition(const cS3DVector3_005FB360 &position);
+	void SetPosition(const cS3DVector3 &position);
 
 private:
 	cISC4Effect *mGrid;
@@ -79,13 +70,13 @@ __forceinline float SnapToCell_005FB360(cISTETerrain *terrain, float coordinate)
 
 // Moves the helper grid to the terrain cell under the position.
 #pragma code_seg(".text$005FB360")
-void cSC4LocalGridHelper::SetPosition(const cS3DVector3_005FB360 &position)
+void cSC4LocalGridHelper::SetPosition(const cS3DVector3 &position)
 {
 	if (mGrid)
 	{
 		cISTETerrain *terrain = DAT_00b43cf4_005FB360;
 		cS3DTransform_005FB360 transform;
-		cS3DVector3_005FB360 corner;
+		cS3DVector3 corner;
 		corner.x = SnapToCell_005FB360(terrain, position.x);
 		corner.y = position.y;
 		corner.z = SnapToCell_005FB360(terrain, position.z);

@@ -9,79 +9,16 @@
 #include <vector>
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cRZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCanvasMessaging.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
-
-typedef unsigned int uint32_t;
-typedef int int32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
-typedef short int16_t;
-typedef signed char int8_t;
-typedef __int64 int64_t;
-typedef unsigned __int64 uint64_t;
 
 // cRZUnknown: the framework's reference-counted cIGZUnknown implementation
 // (vtable 0x00ACE638). Constructor and destructor are out of line.
 
-class cRZUnknown : public cIGZUnknown
-{
-public:
-	cRZUnknown();             // 0x0090DA1E
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual ~cRZUnknown();    // 0x0090D990
-	virtual uint32_t RemoveRef();
-	virtual uint32_t RefCount() const;
-protected:
-	uint32_t refCount;
-};
-
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 template <int N> struct F118Idx {};
 template <int N> struct F118Fill : F118Fill<N - 1> { virtual void f(F118Idx<N>) = 0; };
@@ -355,11 +292,6 @@ public:
 	virtual bool AddWinProcFilter(cIGZWinProcFilterW32 *, bool add) = 0;
 };
 class cIGZMessageServer2;
-class cIGZCanvasMessaging : public cIGZUnknown
-{
-public:
-	virtual cIGZMessageServer2 *MessageServer() const = 0;
-};
 class cIGZMessage;
 class cIGZMessageTargetCv : public cIGZUnknown
 {

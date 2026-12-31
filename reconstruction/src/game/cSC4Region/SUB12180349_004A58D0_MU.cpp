@@ -4,7 +4,9 @@
 #include <stddef.h>
 #include <new>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
 
 class cRZDirectory_004A58D0;
 struct cRZDirectoryEntry_004A58D0
@@ -29,16 +31,7 @@ namespace cRZFile {
 	bool SetAttributes(const cIGZString &path, uint32_t attr, bool on);
 }
 
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gListAllocService;   // 0xB207E0
 
@@ -89,14 +82,6 @@ public:
 	virtual void v5c_004A58D0(); virtual void v60_004A58D0(); virtual void v64_004A58D0(); virtual void v68_004A58D0(); virtual void v6c_004A58D0();
 	virtual void v70_004A58D0(); virtual void v74_004A58D0(); virtual void v78_004A58D0(); virtual void v7c_004A58D0();
 	virtual void SetPath(const cRZString &path);
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *p;
 };
 typedef std::list<cRZAutoRefCount<cISC4City_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4City_004A58D0> > > CityList_004A58D0;
 // codegen-only: this is the list's own base destructor (0x411FE0: clear, then free the head node) written

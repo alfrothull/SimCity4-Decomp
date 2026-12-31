@@ -1,24 +1,16 @@
 // cSC4ViewInputControlTerrainScrubber_004D9B90::OnMouseDownL: starts a terraforming stroke at the picked terrain position.
 #include "gzcom.h"
+#include "cRZTimer.h"
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4BudgetSimulator.h"
 
-struct cS3DVector3_004D9B90
-{
-	float x, y, z;
-	cS3DVector3_004D9B90(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 struct cS3DVector2_004D9B90
 {
 	float x, z;
 };
 extern float DAT_00b21928_004D9B90;   // 0x00B21928
-
-class cSpinTimer
-{
-public:
-	void Start();   // 0x0089058F
-private:
-	uint32_t field_0x00[4];
-};
 
 class cIGZWin
 {
@@ -62,27 +54,8 @@ public:
 	virtual void vfn_0x14_004D9B90(); virtual void vfn_0x18_004D9B90(); virtual void vfn_0x1c_004D9B90(); virtual void vfn_0x20_004D9B90(); virtual void vfn_0x24_004D9B90();
 	virtual bool vfn_0x28(int mode);   // +0x28
 };
-class cISC4BudgetSimulator_004D9B90
-{
-public:
-	virtual void vfn_0x00_004D9B90(); virtual void vfn_0x04_004D9B90(); virtual void vfn_0x08_004D9B90(); virtual void vfn_0x0c_004D9B90(); virtual void vfn_0x10_004D9B90();
-	virtual void vfn_0x14_004D9B90();
-	virtual __int64 GetTotalFunds();   // +0x18
-};
-extern cISC4BudgetSimulator_004D9B90 *gBudgetSimulator_004D9B90;   // 0x00B43D64
-class cIGZMessageTarget2_004D9B90
-{
-public:
-	virtual void vfn_0x00_004D9B90(); virtual void vfn_0x04_004D9B90(); virtual void vfn_0x08_004D9B90();
-	virtual bool DoMessage(void *message);
-};
-class cIGZMessageServer2_004D9B90
-{
-public:
-	virtual void vfn_0x00_004D9B90(); virtual void vfn_0x04_004D9B90(); virtual void vfn_0x08_004D9B90(); virtual void vfn_0x0c_004D9B90(); virtual void vfn_0x10_004D9B90();
-	virtual bool AddNotification(cIGZMessageTarget2_004D9B90 *target, uint32_t type);   // +0x14
-};
-cIGZMessageServer2_004D9B90 *GetMessageServer_004D9B90();   // 0x00602600
+extern cISC4BudgetSimulator *gBudgetSimulator_004D9B90;   // 0x00B43D64
+cIGZMessageServer2 *GetMessageServer_004D9B90();   // 0x00602600
 extern uint32_t gDebugLevel_004D9B90;              // 0x00B097A8
 
 class cSC4ViewInputControl_004D9B90
@@ -102,7 +75,7 @@ protected:
 	bool field_0x24;                        // +0x24
 };
 
-class cSC4ViewInputControlTerrainScrubber_004D9B90 : public cSC4ViewInputControl_004D9B90, public cIGZMessageTarget2_004D9B90
+class cSC4ViewInputControlTerrainScrubber_004D9B90 : public cSC4ViewInputControl_004D9B90, public cIGZMessageTarget2
 {
 public:
 	virtual bool OnMouseDownL(int x, int z, uint32_t modifiers);
@@ -110,10 +83,10 @@ public:
 
 private:
 	bool IsOverTerrain_004D9B90(int x, int z);                              // 0x004D8CB0
-	bool PickTerrain_004D9B90(int x, int z, cS3DVector3_004D9B90 *position);         // 0x004D8D10
+	bool PickTerrain_004D9B90(int x, int z, cS3DVector3 *position);         // 0x004D8D10
 	void Apply(uint32_t modifiers);                                // 0x004D8AC0
 	bool UpdateStroke_004D9B90(bool start);                                 // 0x004D8F50
-	void UpdateMarker_004D9B90(cS3DVector3_004D9B90 *position, bool visible);        // 0x004D9160
+	void UpdateMarker_004D9B90(cS3DVector3 *position, bool visible);        // 0x004D9160
 	void AddStrokeSegment_004D9B90(cS3DVector2_004D9B90 *from, cS3DVector2_004D9B90 *to);     // 0x004D9A30
 	void UpdateSound_004D9B90(int state);                                   // 0x004D9740
 
@@ -138,13 +111,13 @@ private:
 	bool field_0xd8;
 	int field_0xdc, field_0xe0, field_0xe4;
 	char pad_0xe8[0x20];
-	cSpinTimer mTimer;                    // +0x108
+	cRZTimer mTimer;                    // +0x108
 };
 
 #pragma code_seg(".text$004D9B90")
 bool cSC4ViewInputControlTerrainScrubber_004D9B90::OnMouseDownL(int x, int z, uint32_t modifiers)
 {
-	cS3DVector3_004D9B90 position(DAT_00b21928_004D9B90, DAT_00b21928_004D9B90, DAT_00b21928_004D9B90);
+	cS3DVector3 position(DAT_00b21928_004D9B90, DAT_00b21928_004D9B90, DAT_00b21928_004D9B90);
 	if (!mWindow)
 		return false;
 	if (IsOverTerrain_004D9B90(x, z) && PickTerrain_004D9B90(x, z, &position))
@@ -153,7 +126,7 @@ bool cSC4ViewInputControlTerrainScrubber_004D9B90::OnMouseDownL(int x, int z, ui
 		bool affordable = true;
 		if (!mFree)
 		{
-			cISC4BudgetSimulator_004D9B90 *budget = gBudgetSimulator_004D9B90;
+			cISC4BudgetSimulator *budget = gBudgetSimulator_004D9B90;
 			__int64 cost = mTerrainTool->GetCost(mTool);
 			if (budget && cost > 0)
 				affordable = budget->GetTotalFunds() > 0;
@@ -183,10 +156,10 @@ bool cSC4ViewInputControlTerrainScrubber_004D9B90::OnMouseDownL(int x, int z, ui
 			UpdateMarker_004D9B90(&position, true);
 			field_0xb8 = 0;
 			field_0xbc = 0;
-			mTimer.Start();
+			mTimer.Restart();
 			AddStrokeSegment_004D9B90(&mLastPosition, &mLastPosition);
 			UpdateSound_004D9B90(0);
-			cIGZMessageServer2_004D9B90 *server = GetMessageServer_004D9B90();
+			cIGZMessageServer2 *server = GetMessageServer_004D9B90();
 			if (server)
 				server->AddNotification(this, 0xc0);
 		}

@@ -1,4 +1,5 @@
-typedef unsigned char uint8_t;
+#include "cISC4Occupant.h"
+#include "cISC4PropOccupant.h"
 
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -10,15 +11,8 @@ public:
 	virtual void SetDynamic(bool on);   // +0x18
 	virtual void SetEditMode(bool on);   // +0x1c
 };
-class cISC4PropOccupant_005F4BA0 { public: SLOT(00) };
 class cPropInterface1_005F4BA0 { public: SLOT(00) };
-class cISC4Occupant_005F4BA0
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7)
-	virtual bool IsFlagSet(int flag);                // +0x80
-};
-class cSC4PropOccupant_005F4BA0 : public cISC4PropOccupant_005F4BA0, public cPropInterface1_005F4BA0, public cISC4Occupant_005F4BA0
+class cSC4PropOccupant_005F4BA0 : public cISC4PropOccupant, public cPropInterface1_005F4BA0, public cISC4Occupant
 {
 public:
 	char pad_0x0c[0x68 - 0x0c];

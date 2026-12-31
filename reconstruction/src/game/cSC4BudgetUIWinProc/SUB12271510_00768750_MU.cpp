@@ -1,40 +1,11 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	T *p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(T *other)
-	{
-		T *old = p;
-		if (other != old)
-		{
-			if (other)
-				other->AddRef();
-			p = other;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&p);
-	}
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-};
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinGen.h"
+#include "cIGZWinProc.h"
 
 #include <stdlib.h>
 struct cGZMessage
@@ -112,26 +83,6 @@ public:
 	virtual void vfn_0xf4_00768750();
 	virtual void vfn_0xf8_00768750();
 	virtual int GetID();   // 0xfc
-};
-class cIGZWinGen_00768750
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-};
-class cIGZWinBtn_00768750
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00768750();
-	virtual void vfn_0x10_00768750();
-	virtual void vfn_0x14_00768750();
-	virtual void ToggleOn();   // 0x18
-	virtual void ToggleOff();   // 0x1c
 };
 class cIGZWinSlider
 {
@@ -406,17 +357,11 @@ public:
 	virtual void vfn_0x1c_00768750();
 	uint32_t refCount;   // 0x04
 };
-class cIGZWinProc_00768750
-{
-public:
-	virtual bool DoWinProcMessage(cIGZWin *window, cGZMessage &message) = 0;
-};
-class cIGZMessageTarget_00768750 { public: virtual bool DoMessage(cGZMessage &message) = 0; };
 
-class cSC4BudgetUIWinProc_00768750 : public cGZWinProcBase_00768750, public cIGZWinProc_00768750, public cIGZMessageTarget_00768750
+class cSC4BudgetUIWinProc_00768750 : public cGZWinProcBase_00768750, public cIGZWinProc, public cIGZMessageTarget
 {
 public:
-	cRZAutoRefCount<cIGZWinGen_00768750> window;                // 0x10
+	cRZAutoRefCount<cIGZWinGen> window;                // 0x10
 	cRZAutoRefCount<cISC4BudgetSimulator_00768750> budgetSim;   // 0x14
 	uint32_t pad_0x18;
 	std::vector<cSC4BudgetLoan_00768750> loans;                 // 0x1c
@@ -560,7 +505,7 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 			case 0x4a8879cc:
 			case 0x4a8879dc:
 			{
-				cRZAutoRefCount<cIGZWinBtn_00768750> button;
+				cRZAutoRefCount<cIGZWinBtn> button;
 				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cc, 0x8810, button.AsPPVoid());
 				button->ToggleOn();
 				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cd, 0x8810, button.AsPPVoid());
@@ -576,7 +521,7 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 			case 0x4a8879cd:
 			case 0x4a8879dd:
 			{
-				cRZAutoRefCount<cIGZWinBtn_00768750> button;
+				cRZAutoRefCount<cIGZWinBtn> button;
 				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cc, 0x8810, button.AsPPVoid());
 				button->ToggleOff();
 				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cd, 0x8810, button.AsPPVoid());

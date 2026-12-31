@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00553370
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned char undefined;
@@ -256,7 +257,6 @@ struct V5_00553370 { virtual int s0_00553370(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_00553370*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_00553370*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct cRZTimer55_00553370 { int d[6]; cRZTimer55_00553370(int); ~cRZTimer55_00553370(); void Start(); void Elapsed(float*); };
 struct Rec55_00553370 { int x; int z; int f8; char fc; char pad_0xad[0xf]; };
 struct RecVec55_00553370 {
     Rec55_00553370* b; Rec55_00553370* e; Rec55_00553370* c;
@@ -273,7 +273,7 @@ bool TAM55_00553370::PopulateCrimeLayer(int a)
 {
     bool timedOut = false;
     float el = 0.0f;
-    cRZTimer55_00553370 tm(4);
+    cRZTimer tm(4);
     Mgr55_00553370* mgr = *(Mgr55_00553370**)&DAT_00b43d70_00553370;
     if (mgr != 0)
     {
@@ -310,7 +310,7 @@ bool TAM55_00553370::PopulateCrimeLayer(int a)
                             mgr->s12(i, 1);
                     }
                 }
-                tm.Elapsed(&el);
+                tm.GetElapsedTime(&el);
                 if (el >= 5.0f)
                 {
                     timedOut = true;

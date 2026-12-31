@@ -3,8 +3,11 @@
 // 0x005CC020 do with them.
 #include <algorithm>
 #include <string.h>
-
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 
 extern float DAT_00b0a7c8_005CAD60;                                     // 3.0f until StaticInit reads the property; height of one floor
 extern float DAT_00b0a7cc_005CAD60;                                     // 1.0f, width of a corner post
@@ -13,25 +16,9 @@ extern float DAT_00b0a7d4_005CAD60;                                     // 2.0f,
 extern float DAT_00b22f88_005CAD60;                                     // texture coordinates per metre
 extern float DAT_00b22f98_005CAD60;                                     // start value of a coordinate; no direct write in the exe (0.0f)
 
-struct cS3DVector3_005CAD60
-{
-	float x, y, z;
-
-	cS3DVector3_005CAD60() {}
-	cS3DVector3_005CAD60(const float &value) : x(value), y(value), z(value) {}
-	cS3DVector3_005CAD60 &operator=(const cS3DVector3_005CAD60 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-};
-struct cS3DVector2_005CAD60
-{
-	float x, y;
-
-	cS3DVector2_005CAD60() {}
-	cS3DVector2_005CAD60(float ax, float ay) : x(ax), y(ay) {}
-};
 struct cS3DBox3_005CAD60
 {
-	cS3DVector3_005CAD60 min, max;
+	cS3DVector3 min, max;
 };
 
 struct tScaffoldVertex_005CAD60                                         // 20 bytes
@@ -39,9 +26,9 @@ struct tScaffoldVertex_005CAD60                                         // 20 by
 	float x, y, z, u, v;
 
 	// a point of the walkway, the texture lies flat on it
-	void Set(const cS3DVector3_005CAD60 &point) { x = point.x; y = point.y; z = point.z; u = point.x * DAT_00b22f88_005CAD60; v = point.z * DAT_00b22f88_005CAD60; }
+	void Set(const cS3DVector3 &point) { x = point.x; y = point.y; z = point.z; u = point.x * DAT_00b22f88_005CAD60; v = point.z * DAT_00b22f88_005CAD60; }
 	// a corner of the box moved by an offset, at the given height
-	void SetPosition(const cS3DVector3_005CAD60 &corner, const cS3DVector2_005CAD60 &offset, const float &height) { x = corner.x + offset.x; y = height; z = corner.z + offset.y; }
+	void SetPosition(const cS3DVector3 &corner, const cS3DVector2 &offset, const float &height) { x = corner.x + offset.x; y = height; z = corner.z + offset.y; }
 };
 struct tPostVertex_005CAD60                                             // 16 bytes
 {
@@ -49,27 +36,7 @@ struct tPostVertex_005CAD60                                             // 16 by
 	unsigned char color[4];                                     // [3] is alpha
 };
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISC4Occupant_005CAD60
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24)
-	virtual void GetBoundingBox(cS3DVector3_005CAD60 *min, cS3DVector3_005CAD60 *max);   // +0x28
-};
-class cISC4BuildingOccupant_005CAD60
-{
-public:
-	SLOT(00) SLOT(04) SLOT(08)
-	virtual cISC4Occupant_005CAD60 *AsOccupant();                        // +0x0c
-};
-class cISTETerrain_005CAD60
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30)
-	virtual float GetAltitude(float x, float z);                // +0x34
-};
-extern cISTETerrain_005CAD60 *DAT_00b43cf4_005CAD60;
+extern cISTETerrain *DAT_00b43cf4_005CAD60;
 
 // corners of a box for the four vertices of each side; corner: bit 0 = the far x side, bit 1 = the far z side
 static const int kSideCorners[4][4] = { { 0, 0, 1, 1 }, { 2, 2, 3, 3 }, { 3, 3, 1, 1 }, { 0, 0, 2, 2 } };   // 0x00AA1FA8
@@ -90,7 +57,7 @@ public:
 
 private:
 	unsigned char pad_0x000[0x6c];
-	cISC4BuildingOccupant_005CAD60 *mBuilding;                           // +0x6c
+	cISC4BuildingOccupant *mBuilding;                           // +0x6c
 	unsigned char pad_0x070[0xa8 - 0x70];
 	cS3DBox3_005CAD60 mOuterBox;                                         // +0xa8, with the corner posts
 	cS3DBox3_005CAD60 mScaffoldBox;                                      // +0xc0
@@ -126,12 +93,12 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 	if (!mPosts)
 		mPosts = new tPostVertex_005CAD60[4 * 20];
 
-	cS3DVector3_005CAD60 min;
-	cS3DVector3_005CAD60 max;
+	cS3DVector3 min;
+	cS3DVector3 max;
 	mBuilding->AsOccupant()->GetBoundingBox(&min, &max);
 
 	// the scaffold stands on the lowest corner of the ground
-	cISTETerrain_005CAD60 *terrain = DAT_00b43cf4_005CAD60;
+	cISTETerrain *terrain = DAT_00b43cf4_005CAD60;
 	float ground = min.y;
 	float altitude = terrain->GetAltitude(min.x, min.z);
 	ground = std::min(ground, altitude);
@@ -154,7 +121,7 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 		mFloorCount = 1;
 	mHeight = mFloorCount * DAT_00b0a7c8_005CAD60;
 
-	cS3DVector3_005CAD60 corners[4];
+	cS3DVector3 corners[4];
 	corners[0] = min;
 	corners[1] = corners[0];
 	corners[1].x = max.x;
@@ -168,7 +135,7 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 		for (int j = 0; j < 4; ++j)
 		{
 			tScaffoldVertex_005CAD60 &vertex = mWalls[side][j];
-			const cS3DVector3_005CAD60 &corner = corners[kSideCorners[side][j]];
+			const cS3DVector3 &corner = corners[kSideCorners[side][j]];
 			vertex.x = corner.x;
 			vertex.z = corner.z;
 			vertex.y = (j == 1 || j == 2) ? max.y : min.y;
@@ -177,7 +144,7 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 
 	for (int i = 0; i < 4; ++i)
 	{
-		cS3DVector3_005CAD60 points[4] = { cS3DVector3_005CAD60(DAT_00b22f98_005CAD60), cS3DVector3_005CAD60(DAT_00b22f98_005CAD60), cS3DVector3_005CAD60(DAT_00b22f98_005CAD60), cS3DVector3_005CAD60(DAT_00b22f98_005CAD60) };
+		cS3DVector3 points[4] = { cS3DVector3(DAT_00b22f98_005CAD60), cS3DVector3(DAT_00b22f98_005CAD60), cS3DVector3(DAT_00b22f98_005CAD60), cS3DVector3(DAT_00b22f98_005CAD60) };
 		switch (i)
 		{
 		case 0:
@@ -210,18 +177,18 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 	}
 
 	const int kTopOrder[4] = { 2, 0, 1, 3 };                    // the corners in the order of the vertices of a horizontal quad
-	static cS3DVector2_005CAD60 insets[4] =
+	static cS3DVector2 insets[4] =
 	{
-		cS3DVector2_005CAD60(DAT_00b0a7d4_005CAD60, -DAT_00b0a7d4_005CAD60),
-		cS3DVector2_005CAD60(DAT_00b0a7d4_005CAD60, DAT_00b0a7d4_005CAD60),
-		cS3DVector2_005CAD60(-DAT_00b0a7d4_005CAD60, DAT_00b0a7d4_005CAD60),
-		cS3DVector2_005CAD60(-DAT_00b0a7d4_005CAD60, -DAT_00b0a7d4_005CAD60)
+		cS3DVector2(DAT_00b0a7d4_005CAD60, -DAT_00b0a7d4_005CAD60),
+		cS3DVector2(DAT_00b0a7d4_005CAD60, DAT_00b0a7d4_005CAD60),
+		cS3DVector2(-DAT_00b0a7d4_005CAD60, DAT_00b0a7d4_005CAD60),
+		cS3DVector2(-DAT_00b0a7d4_005CAD60, -DAT_00b0a7d4_005CAD60)
 	};
 	for (int j = 0; j < 4; ++j)
 		mInnerEdge[j].SetPosition(corners[kTopOrder[j]], insets[j], max.y);
 
 	// each post is centred on its corner of the scaffold
-	cS3DVector2_005CAD60 postOffsets[4];
+	cS3DVector2 postOffsets[4];
 	const float offset = DAT_00b0a7cc_005CAD60 * -0.5f;
 	for (int j = 0; j < 4; ++j)
 	{
@@ -231,7 +198,7 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 	float top = max.y + DAT_00b0a7cc_005CAD60;
 	for (int post = 0; post < 4; ++post)
 	{
-		cS3DVector3_005CAD60 postCorners[4];
+		cS3DVector3 postCorners[4];
 		float x = corners[post].x;
 		float z = corners[post].z;
 		postCorners[0].Set(x + postOffsets[post].x, min.y, z + postOffsets[post].y);
@@ -247,7 +214,7 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 			for (int j = 0; j < 4; ++j)
 			{
 				tPostVertex_005CAD60 &vertex = mPosts[(post * 5 + side) * 4 + j];
-				const cS3DVector3_005CAD60 &corner = postCorners[kSideCorners[side][j]];
+				const cS3DVector3 &corner = postCorners[kSideCorners[side][j]];
 				vertex.x = corner.x;
 				vertex.z = corner.z;
 				vertex.y = (j == 1 || j == 2) ? top : min.y;
@@ -258,7 +225,7 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 		for (int j = 0; j < 4; ++j)
 		{
 			tPostVertex_005CAD60 &vertex = mPosts[post * 20 + 16 + j];
-			const cS3DVector3_005CAD60 &corner = postCorners[kTopOrder[j]];
+			const cS3DVector3 &corner = postCorners[kTopOrder[j]];
 			vertex.x = corner.x;
 			vertex.z = corner.z;
 			vertex.y = top;

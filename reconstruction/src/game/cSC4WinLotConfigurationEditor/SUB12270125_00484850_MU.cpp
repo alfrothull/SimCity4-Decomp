@@ -1,5 +1,7 @@
 #include <stddef.h>
 #include <vector>
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -32,19 +34,13 @@ public:
 			insert(end(), count - size(), value);
 	}
 };
-struct cS3DVector3_00484850
-{
-	float x, y, z;
-	// The original loads x and z before the first store of each object setup (rel 0.12 with three plain assignments).
-	void Set(float newX, float newY, float newZ) { x = newX; y = newY; z = newZ; }
-};
 struct sLotObject_00484850
 {
 	uint8_t type;            // +0x00
 	uint8_t field_0x01;
 	uint8_t orientation;     // +0x02
 	uint8_t field_0x03;
-	cS3DVector3_00484850 position;    // +0x04
+	cS3DVector3 position;    // +0x04
 	sObjectBounds_00484850 bounds;    // +0x10
 	uint32_t flags;          // +0x20
 	uint32_t objectId;       // +0x24

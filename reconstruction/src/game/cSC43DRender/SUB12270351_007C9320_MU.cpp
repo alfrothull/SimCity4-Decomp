@@ -1,4 +1,5 @@
 #include <vector>
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -17,10 +18,9 @@ struct ElementFlags_007C9320
 };
 struct GridElement_007C9320 { int pad_0x00; unsigned short pad_0x04; ElementFlags_007C9320 flags; };
 
-struct Vec3_007C9320 { float x, y, z; };
 struct Box3_007C9320
 {
-	Vec3_007C9320 min, max;
+	cS3DVector3 min, max;
 	// empty box, as in 0x007C9600
 	Box3_007C9320() { min.x = 1.0f; min.y = 1.0f; min.z = 1.0f; max.x = 0.0f; max.y = 0.0f; max.z = 0.0f; }
 };

@@ -21,6 +21,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -29,18 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -73,9 +63,6 @@ struct cBitFlags_009ABC95
 	void Toggle_009ABC95(uint32_t bit) { value = (value & bit) ? (value & ~bit) : (value | bit); }
 };
 
-// (members with destructors, as the grid's destructor shows them; each
-// destructor is a function of its own)
-struct cMember170_009ABC95 { cMember170_009ABC95(uint32_t n); /* 0x0088FEDF */ ~cMember170_009ABC95(); uint8_t d[0x18]; };   // 0x00A6D837
 struct cAllocTemp_009ABC95 { cAllocTemp_009ABC95() {} };
 struct cMember194_009ABC95 { cMember194_009ABC95(const cAllocTemp_009ABC95 &a); /* 0x009A88C4 */ ~cMember194_009ABC95(); uint8_t d[4]; };   // 0x0096EDBC
 struct cGridSet22C_009ABC95 { cGridSet22C_009ABC95(); /* 0x0089508C */ ~cGridSet22C_009ABC95(); uint8_t d[0xC]; };   // 0x009A8FBE
@@ -488,7 +475,7 @@ protected:
 	cIGZUnknown * bitmap164_009ABC95;   // +0x164
 	cIGZUnknown * buffer168_009ABC95;   // +0x168
 	uint8_t pad16C[4];
-	cMember170_009ABC95 m170_009ABC95;   // +0x170
+	cRZTimer m170_009ABC95;   // +0x170
 	int32_t v188_009ABC95;
 	int32_t v18C_009ABC95;
 	int32_t v190_009ABC95;

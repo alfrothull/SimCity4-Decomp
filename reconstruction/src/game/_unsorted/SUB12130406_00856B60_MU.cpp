@@ -1,20 +1,19 @@
 #include "sc4_mmx.h"
-struct Surf_00856B60_00856B60 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_00856B60_00856B60 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 __forceinline unsigned Expand_00856B60(unsigned v) { unsigned t = (-(int)((v >> 15) & 1) & 0xff000000) + (((v & 0x1f) + ((v & 0x3e0) + (v & 0x7c00) * 8) * 8) * 8); return t + ((t >> 5) & 0x70707); }
 
 #pragma code_seg(".text$00856B60")
-void FUN_00856B60_00856B60(unsigned *r, int n, Surf_00856B60_00856B60 ds, Surf_00856B60_00856B60 ss, Fl_00856B60_00856B60 fl)
+void FUN_00856B60_00856B60(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
         unsigned b = r[1];
         r += 2;
         unsigned x = a & 0xffff, y = a >> 16;
-        unsigned *d = (unsigned *)(ds.pitch * y + ds.p) + x;
-        unsigned short *s = (unsigned short *)(ss.pitch * y + ss.p) + x;
+        unsigned *d = (unsigned *)(ds.stride * y + ds.bits) + x;
+        unsigned short *s = (unsigned short *)(ss.stride * y + ss.bits) + x;
         for (int k = b - a; k != 0; --k) {
-            *d = MulColor(Expand_00856B60(*s), fl.col);
+            *d = MulColor(Expand_00856B60(*s), fl.color);
             ++d; ++s;
         }
     } while (--n);

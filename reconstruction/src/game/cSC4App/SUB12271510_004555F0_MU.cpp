@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004555F0(n) virtual void vfn_0x##n();
@@ -30,11 +31,11 @@ public:
 	char pad_0x04[0x1d8];
 };
 
-class cRZMessage2Standard_004555F0 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	void *operator new(size_t size);                  // 0x009133DA
-	cRZMessage2Standard_004555F0();                            // 0x009134D6
+	cIGZMessage2();                            // 0x009134D6
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -47,12 +48,7 @@ public:
 	char pad_0x04[0x28];
 };
 
-class cIGZMessageServer2_004555F0 : public cIGZUnknown
-{
-public:
-	virtual void MessageSend(cRZMessage2Standard_004555F0 *message);   // +0x0c
-};
-extern cIGZMessageServer2_004555F0 *gMessageServer_004555F0;    // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_004555F0;    // 0x00B43CCC
 
 class cIGZPersistResourceManager_004555F0
 {
@@ -178,8 +174,8 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 		{
 			cRZString *pathCopy = new cRZString(path);
 			pathCopy->AddRef();
-			cIGZMessageServer2_004555F0 *messageServer = gMessageServer_004555F0;
-			cRZAutoRefCount<cRZMessage2Standard_004555F0> openMessage_004555F0(new cRZMessage2Standard_004555F0);
+			cIGZMessageServer2 *messageServer = gMessageServer_004555F0;
+			cRZAutoRefCount<cIGZMessage2> openMessage_004555F0(new cIGZMessage2);
 			openMessage_004555F0->SetType(0x26c63340);
 			openMessage_004555F0->SetVoid1(segment);
 			openMessage_004555F0->SetVoid2(pathCopy);
@@ -196,12 +192,12 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 					city->SetCityNameChanged(false);
 					window->DestroyCurrentScreen();
 					window->CreateCityScreen();
-					cRZAutoRefCount<cRZMessage2Standard_004555F0> initMessage_004555F0(new cRZMessage2Standard_004555F0);
+					cRZAutoRefCount<cIGZMessage2> initMessage_004555F0(new cIGZMessage2);
 					initMessage_004555F0->SetType(0x26c63341);
 					initMessage_004555F0->SetVoid1(segment);
 					initMessage_004555F0->SetVoid2(pathCopy);
 					messageServer->MessageSend(initMessage_004555F0);
-					cRZAutoRefCount<cRZMessage2Standard_004555F0> loadedMessage_004555F0(new cRZMessage2Standard_004555F0);
+					cRZAutoRefCount<cIGZMessage2> loadedMessage_004555F0(new cIGZMessage2);
 					loadedMessage_004555F0->SetType(0x26c63342);
 					loadedMessage_004555F0->SetVoid1(segment);
 					loadedMessage_004555F0->SetVoid2(pathCopy);

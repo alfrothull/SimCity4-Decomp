@@ -3,43 +3,32 @@
 #include <stddef.h>
 #include <math.h>
 #include <vector>
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 
 extern float gOne_0059A820;                                      // 0xB0A508, 1.0f
 
-struct cS3DVector3_0059A820
+inline cS3DVector3 & operator/=(cS3DVector3 &v, float divisor) { float factor = gOne_0059A820 / divisor; v.x *= factor; v.y *= factor; v.z *= factor; return v; }
+inline void SetLength(cS3DVector3 &v, float length)
 {
-	float x, y, z;
-	cS3DVector3_0059A820() {}
-	cS3DVector3_0059A820(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0059A820(const cS3DVector3_0059A820 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_0059A820 &operator=(const cS3DVector3_0059A820 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_0059A820 &operator+=(const cS3DVector3_0059A820 &other) { x += other.x; y += other.y; z += other.z; return *this; }
-	cS3DVector3_0059A820 &operator/=(float divisor) { float factor = gOne_0059A820 / divisor; x *= factor; y *= factor; z *= factor; return *this; }
-	cS3DVector3_0059A820 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	void SetLength(float length)
-	{
-		float lengthSquared = x * x;
-		lengthSquared += z * z;
-		lengthSquared += y * y;
-		if (lengthSquared > 0.0f)
-			*this *= length / sqrtf(lengthSquared);
-	}
-	float LengthSquared_0059A820() const { return x * x + y * y + z * z; }
-	float Length() const { return sqrtf(LengthSquared_0059A820()); }
-	cS3DVector3_0059A820 Normalized() const
-	{
-		float factor = gOne_0059A820 / Length();
-		return cS3DVector3_0059A820(factor * x, factor * y, factor * z);
-	}
-};
-inline cS3DVector3_0059A820 operator-(const cS3DVector3_0059A820 &a, const cS3DVector3_0059A820 &b) { return cS3DVector3_0059A820(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_0059A820 operator/(const cS3DVector3_0059A820 &v, float divisor)
+	float lengthSquared = v.x * v.x;
+	lengthSquared += v.z * v.z;
+	lengthSquared += v.y * v.y;
+	if (lengthSquared > 0.0f)
+		v *= length / sqrtf(lengthSquared);
+}
+inline cS3DVector3 Normalized(const cS3DVector3 &v)
+{
+	float factor = gOne_0059A820 / v.Length();
+	return cS3DVector3(factor * v.x, factor * v.y, factor * v.z);
+}
+inline cS3DVector3 operator/(const cS3DVector3 &v, float divisor)
 {
 	float factor = gOne_0059A820 / divisor;
-	return cS3DVector3_0059A820(factor * v.x, factor * v.y, factor * v.z);
+	return cS3DVector3(factor * v.x, factor * v.y, factor * v.z);
 }
-class cS3DBox_0059A820 { public: cS3DVector3_0059A820 GetCenter() const; float bounds[6]; };   // 0x0046FFC0
+class cS3DBox_0059A820 { public: cS3DVector3 GetCenter() const; float bounds[6]; };   // 0x0046FFC0
 
 struct tArgument_0059A820 { char data[0x14]; };
 typedef std::vector<tArgument_0059A820> tArgumentList_0059A820;
@@ -49,12 +38,12 @@ bool FindOption_0059A820(tIndexList_0059A820 &indices, const tArgumentList_0059A
 int GetArgumentCount_0059A820(const tArgument_0059A820 &argument);        // 0x0067A320, number of components in the value
 float GetFloat(const tArgument_0059A820 &argument);              // 0x0067BBA0
 uint32_t GetId_0059A820(const tArgument_0059A820 &argument);              // 0x0067BC70
-cS3DVector3_0059A820 GetVector_0059A820(const tArgument_0059A820 &argument);       // 0x0067C060
+cS3DVector3 GetVector_0059A820(const tArgument_0059A820 &argument);       // 0x0067C060
 
 struct cTractorPoint_0059A820
 {
-	cS3DVector3_0059A820 position;
-	cS3DVector3_0059A820 velocity;                               // +0x0c
+	cS3DVector3 position;
+	cS3DVector3 velocity;                               // +0x0c
 	float startTime;                                    // +0x18
 	float endTime;                                      // +0x1c
 	cTractorPoint_0059A820();                                    // 0x0059B450
@@ -84,10 +73,10 @@ struct cParticlesDescription_0059A820
 	char pad_0x104[0x140 - 0x104];
 	cS3DBox_0059A820 emitBox;                                    // +0x140
 	char pad_0x158[0x1d0 - 0x158];
-	cS3DVector3_0059A820 gravity;                                // +0x1d0
+	cS3DVector3 gravity;                                // +0x1d0
 	float globalWind;                                   // +0x1dc
 	float bombStrength;                                 // +0x1e0
-	cS3DVector3_0059A820 bombPosition;                           // +0x1e4
+	cS3DVector3 bombPosition;                           // +0x1e4
 	float drag;                                         // +0x1f0
 	float screwRate;                                    // +0x1f4
 	char pad_0x1f8[0x22c - 0x1f8];
@@ -124,11 +113,11 @@ void __stdcall ParseMotionOptions_0059A820(const tArgumentList_0059A820 &argumen
 	if (FindOption_0059A820(gArgumentIndices_0059A820, arguments, "gravity", 1))
 	{
 		float strength = GetFloat(VALUE(0));
-		description.gravity += cS3DVector3_0059A820(0.0f, -strength, 0.0f);
+		description.gravity += cS3DVector3(0.0f, -strength, 0.0f);
 	}
 	if (FindOption_0059A820(gArgumentIndices_0059A820, arguments, "wind", 1))
 	{
-		cS3DVector3_0059A820 wind = GetVector_0059A820(VALUE(0)).Normalized();
+		cS3DVector3 wind = Normalized(GetVector_0059A820(VALUE(0)));
 		if (gArgumentIndices_0059A820.size() >= 2)
 			wind *= GetFloat(VALUE(1));
 		description.gravity += wind;
@@ -196,7 +185,7 @@ void __stdcall ParseMotionOptions_0059A820(const tArgumentList_0059A820 &argumen
 				point.velocity = point.position - tractorPoints.back().position;
 			else
 				point.velocity = point.position - description.emitBox.GetCenter();
-			point.velocity.SetLength(speed);
+			SetLength(point.velocity, speed);
 		}
 		else
 			point.velocity = GetVector_0059A820(VALUE(1)) / timeScale;

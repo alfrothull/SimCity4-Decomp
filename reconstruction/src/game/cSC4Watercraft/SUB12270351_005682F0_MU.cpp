@@ -1,22 +1,15 @@
 // cSC4Watercraft_005682F0: turn the draw transform about the target heading, by an angle that follows the speed (member names inferred).
 #include <math.h>
 #pragma intrinsic(sqrt, sin, cos)
+#include "cS3DVector3.h"
+
 extern const float g_one_b0a18c_005682F0;     // 0x00B0A18C (1.0f)
-struct cS3DVector3_005682F0
-{
-	float x, y, z;
-	cS3DVector3_005682F0() {}
-	cS3DVector3_005682F0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_005682F0(const cS3DVector3_005682F0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005682F0 &operator=(const cS3DVector3_005682F0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005682F0 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-};
 inline float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 struct cS3DMatrix3_005682F0
 {
 	float m[9];
 	// codegen-only: __forceinline (left as a call by cl without it)
-	__forceinline void SetRotation_005682F0(const cS3DVector3_005682F0 &q, float w)
+	__forceinline void SetRotation_005682F0(const cS3DVector3 &q, float w)
 	{
 		float yy = q.y * q.y + q.y * q.y;
 		float xx = q.x * q.x + q.x * q.x;
@@ -38,10 +31,10 @@ struct cS3DMatrix3_005682F0
 		m[7] = yz - xw;
 	}
 	// codegen-only: __forceinline (left as a call by cl without it)
-	__forceinline void SetAxisAngle(const cS3DVector3_005682F0 &axis, float angle)
+	__forceinline void SetAxisAngle(const cS3DVector3 &axis, float angle)
 	{
 		angle *= 0.5f;
-		cS3DVector3_005682F0 q(axis);
+		cS3DVector3 q(axis);
 		q *= g_one_b0a18c_005682F0 / Length(axis.x, axis.y, axis.z);
 		q *= (float)sin(angle);
 		SetRotation_005682F0(q, (float)cos(angle));
@@ -60,7 +53,7 @@ struct cSC4Watercraft_005682F0
 	float speed;                 // +0x2dc
 	float field_0x2e0;
 	char pad_0x2e4[0x30c - 0x2e4];
-	cS3DVector3_005682F0 targetHeading;   // +0x30c
+	cS3DVector3 targetHeading;   // +0x30c
 	char pad_0x318[0x360 - 0x318];
 	float field_0x360;
 	char pad_0x364[0x390 - 0x364];

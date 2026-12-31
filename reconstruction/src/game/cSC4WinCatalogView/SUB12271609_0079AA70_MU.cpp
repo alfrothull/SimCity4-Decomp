@@ -2,19 +2,11 @@
 // image holds four frames side by side: disabled, normal, selected and highlighted (under the pointer or flashing).
 #include <vector>
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZLanguageManager.h"
 
 #define SLOT_0079AA70(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_0079AA70(n) SLOT_0079AA70(n##0) SLOT_0079AA70(n##4) SLOT_0079AA70(n##8) SLOT_0079AA70(n##c)
-
-class cIGZBuffer
-{
-public:
-	SLOT4_0079AA70(0) SLOT_0079AA70(10) SLOT_0079AA70(14)
-	virtual bool Lock(unsigned int flags);                  // +0x18
-	virtual void Unlock(unsigned int flags);                // +0x1c
-	SLOT4_0079AA70(2) SLOT4_0079AA70(3) SLOT4_0079AA70(4) SLOT4_0079AA70(5) SLOT4_0079AA70(6) SLOT_0079AA70(70)
-	virtual bool Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &targetArea, int);   // +0x74
-};
 
 class cISC4CatalogItem_0079AA70   // slot names from the class tables (vtable 0x00AB6FE4)
 {
@@ -25,15 +17,9 @@ public:
 	virtual bool GetEnabled() const;                        // +0x24
 };
 
-class cIGZLanguageUtility_0079AA70;
-class cIGZLanguageManager_0079AA70
-{
-public:
-	SLOT4_0079AA70(0) SLOT4_0079AA70(1) SLOT4_0079AA70(2) SLOT4_0079AA70(3) SLOT4_0079AA70(4) SLOT4_0079AA70(5) SLOT4_0079AA70(6) SLOT4_0079AA70(7) SLOT4_0079AA70(8) SLOT_0079AA70(90) SLOT_0079AA70(94)
-	virtual cIGZLanguageUtility_0079AA70 *GetLanguageUtility(unsigned int language);   // +0x98
-};
+class cIGZLanguageUtility;
 class cIGZGraphicSystem;
-cIGZLanguageManager_0079AA70 *RZGetLanguageManager_0079AA70();   // 0x00913D7A
+cIGZLanguageManager *RZGetLanguageManager_0079AA70();   // 0x00913D7A
 cIGZGraphicSystem *RZGetGraphicSystem();       // 0x00913C1A
 
 class cISC4WinCatalogView_0079AA70 { public: SLOT_0079AA70(0) };

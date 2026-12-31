@@ -1,10 +1,11 @@
+#include "cS3DVector3.h"
+
 extern float DAT_00b231a0;
-struct G149Vec3_005ED220 { float x, y, z; };
 struct G149Sec_005ED220 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void GetPos(G149Vec3_005ED220* v);
-    virtual void SetPos(G149Vec3_005ED220* v);
+    virtual void GetPos(cS3DVector3* v);
+    virtual void SetPos(cS3DVector3* v);
 };
 struct G149Prop_005ED220 {
     char pad_0xad[8];
@@ -16,7 +17,7 @@ struct G149Prop_005ED220 {
 #pragma code_seg(".text$005ED220")
 void G149Prop_005ED220::SetSize(const float* p)
 {
-    G149Vec3_005ED220 v;
+    cS3DVector3 v;
     v.x = DAT_00b231a0; v.y = DAT_00b231a0; v.z = DAT_00b231a0;
     sec.GetPos(&v);
     f3c = 0; f40 = 0; f44 = 0;

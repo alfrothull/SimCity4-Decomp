@@ -5,17 +5,11 @@
 #include <math.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISTETerrain.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gListAllocService_006588D0;   // 0xB207E4
 
@@ -97,16 +91,6 @@ public:
 	virtual void SetTerrainHeights(const float *heights);   // +0x17C
 };
 
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual float GetAltitude(uint32_t vertex);   // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
-	virtual void GetCellCornerAltitudes(int32_t x, int32_t z, float *heights);   // +0x44
-};
 extern cISTETerrain *gTerrain;   // 0x00B43CF4
 
 typedef std::list<cISC4UndergroundOccupant *> OccupantList;

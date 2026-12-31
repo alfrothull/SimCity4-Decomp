@@ -1,32 +1,20 @@
 #include "cRZRect.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
 
 //@@block 0057D4C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-class cISC4Occupant_0057D4C0 {
-public:
-    V16 V4 V1 V1
-    virtual bool IsOccupantGroup(unsigned long group);   // +0x58
-};
-class cISC4TrafficNetwork_0057D4C0 {
+class cISC4TrafficNetwork {
 public:
     V4 V4 V4 V1 V1
-    virtual cISC4Occupant_0057D4C0 **SafeGetTileInfoAtCell(int x, int z);        // +0x38
+    virtual cISC4Occupant **SafeGetTileInfoAtCell(int x, int z);        // +0x38
 };
-class cISC4City_0057D4C0 {
-public:
-    V16 V16 V4 V4
-    virtual cISC4TrafficNetwork_0057D4C0 *GetTrafficNetwork();         // +0xa0
-    V16 V16 V16 V4
-    virtual int CellCountX();                          // +0x174
-    virtual int CellCountZ();                          // +0x178
-};
-extern cISC4City_0057D4C0 *gCity_0057D4C0;
+extern cISC4City *gCity_0057D4C0;
 // called twice in one argument list, as in the matched 0x00610120: the binary reads the global once for both size calls
-inline cISC4City_0057D4C0 *City_0057D4C0() { return gCity_0057D4C0; }
+inline cISC4City *City_0057D4C0() { return gCity_0057D4C0; }
 // Walks the cells around a start cell in square rings; class as in the matched 0x006BB3B0.
 class SpiralIterator_0057D4C0
 {
@@ -111,24 +99,24 @@ done:
 
 class cSC4DisasterInstanceRiot_0057D4C0 {
 public:
-    cISC4Occupant_0057D4C0 *FindNearestRoadTile(int *px, int *pz);
+    cISC4Occupant *FindNearestRoadTile(int *px, int *pz);
 };
 #pragma code_seg(".text$0057D4C0")
-cISC4Occupant_0057D4C0 *cSC4DisasterInstanceRiot_0057D4C0::FindNearestRoadTile(int *px, int *pz)
+cISC4Occupant *cSC4DisasterInstanceRiot_0057D4C0::FindNearestRoadTile(int *px, int *pz)
 {
-	cISC4Occupant_0057D4C0 *found = 0;
+	cISC4Occupant *found = 0;
 	int x = *px;
 	int z = *pz;
-	cISC4TrafficNetwork_0057D4C0 *grid = City_0057D4C0()->GetTrafficNetwork();
+	cISC4TrafficNetwork *grid = City_0057D4C0()->GetTrafficNetwork();
 	SpiralIterator_0057D4C0 it;
 	it.SetBounds(0, 0, City_0057D4C0()->CellCountX() - 1, City_0057D4C0()->CellCountZ() - 1);
 	it.Reset(x, z);
 	while (it.ring < 8)
 	{
-		cISC4Occupant_0057D4C0 **cell = grid->SafeGetTileInfoAtCell(x, z);
+		cISC4Occupant **cell = grid->SafeGetTileInfoAtCell(x, z);
 		if (cell)
 		{
-			cISC4Occupant_0057D4C0 *occupant = *cell;
+			cISC4Occupant *occupant = *cell;
 			if (occupant->IsOccupantGroup(0) || occupant->IsOccupantGroup(3) || occupant->IsOccupantGroup(6))
 			{
 				*px = x;

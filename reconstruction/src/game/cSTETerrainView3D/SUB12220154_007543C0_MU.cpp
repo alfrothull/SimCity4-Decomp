@@ -1,19 +1,17 @@
 //@@block 007543C0
 #include <algorithm>
 #include "cRZRect.h"
-struct SC4DrawContext_007543C0 {
-    void SetVertexBuffer(int format, int vertexCount, int address);
-    void SetIndices(int count, int address);
-    void DrawStrip(int primitive, int first, int count);
-    void DrawRange(int primitive, int format, int count, int address);
-};
-struct RowBuffer_007543C0 { int address; int field_0x4; int field_0x8; };
+#include "SC4DrawContext.h"
+struct SurfaceVertex_007543C0 { char pad_0x00[0x20]; };
+struct RowBuffer_007543C0 { SurfaceVertex_007543C0 *vertices; int field_0x4; int field_0x8; };
 extern RowBuffer_007543C0 *DAT_00b4c6b0_007543C0;        // one entry per mesh row
 extern unsigned short *DAT_00b4c6b8_007543C0;   // running count per mesh vertex
 extern bool *DAT_00b4c6c0_007543C0;             // row is dirty
 extern int *DAT_00b4c6c4_007543C0;              // last visible column per row
 extern int *DAT_00b4c6c8_007543C0;              // first visible column per row
-extern int DAT_00b4c6f4, DAT_00b4c700, DAT_00b4c744, DAT_00b4c74c, DAT_00b4c750, DAT_00b4c758_007543C0;
+extern int DAT_00b4c700, DAT_00b4c744, DAT_00b4c74c, DAT_00b4c750;
+extern unsigned short *DAT_00b4c6f4;    // indices, DAT_00b4c700 per row
+extern SurfaceVertex_007543C0 *DAT_00b4c758_007543C0;
 inline int MeshWidth_007543C0() { return DAT_00b4c74c; }
 inline int MeshHeight_007543C0() { return DAT_00b4c750; }
 inline int FirstColumn_007543C0(int row) { return DAT_00b4c6c8_007543C0[row]; }
@@ -24,10 +22,10 @@ struct cSTETerrainView3D_007543C0 {
     int mLastRow;          // +0xc0
     int FirstRow_007543C0() const { return mFirstRow; }
     int LastRow_007543C0() const { return mLastRow; }
-    void DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext_007543C0 *context);
+    void DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context);
 };
 #pragma code_seg(".text$007543C0")
-void cSTETerrainView3D_007543C0::DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext_007543C0 *context)
+void cSTETerrainView3D_007543C0::DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context)
 {
     int y0 = std::max(0, cells.top);
     int y1 = std::min(MeshHeight_007543C0(), cells.bottom);
@@ -45,16 +43,16 @@ void cSTETerrainView3D_007543C0::DrawTerrainMeshSubsetInViewFrustum(cRZRect cell
             int last = std::min(right, LastColumn_007543C0(row));
             if (first < last)
             {
-                context->SetVertexBuffer(0xb, DAT_00b4c74c * 2, DAT_00b4c758_007543C0 + (DAT_00b4c74c * row << 5));
-                context->SetIndices(DAT_00b4c700, DAT_00b4c6f4 + DAT_00b4c700 * row * 2);
+                context->SetVertexBuffer(0xb, DAT_00b4c74c * 2, DAT_00b4c758_007543C0 + DAT_00b4c74c * row);
+                context->SetIndexBuffer(DAT_00b4c700, DAT_00b4c6f4 + DAT_00b4c700 * row);
                 int triangles = (last - first) * 2 - 2;
                 if (triangles > 0)
-                    context->DrawStrip(0, first * 6, triangles * 3);
+                    context->DrawPrimsIndexed(0, first * 6, triangles * 3);
                 int base = (DAT_00b4c744 + 1) * row;
                 int start = DAT_00b4c6b8_007543C0[base + first];
                 int end = DAT_00b4c6b8_007543C0[base + last - 1];
                 if (start < end)
-                    context->DrawRange(6, 0xb, (end - start) * 4, DAT_00b4c6b0_007543C0[row].address + (start << 7));
+                    context->DrawPrims(6, 0xb, (end - start) * 4, DAT_00b4c6b0_007543C0[row].vertices + start * 4);
             }
         }
     }

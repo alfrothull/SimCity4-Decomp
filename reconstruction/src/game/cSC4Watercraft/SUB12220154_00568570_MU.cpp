@@ -1,4 +1,5 @@
 #include <math.h>
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,10 +8,10 @@
 #define V16 V4 V4 V4 V4
 extern float g_zero_b22a80_00568570;
 extern const float g_one_b0a18c_00568570;
-struct cS3DVector3_00568570 {
+struct cS3DVector3 {
     float x, y, z;
-    cS3DVector3_00568570() : x(g_zero_b22a80_00568570), y(g_zero_b22a80_00568570), z(g_zero_b22a80_00568570) {}
-    cS3DVector3_00568570(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    cS3DVector3() : x(g_zero_b22a80_00568570), y(g_zero_b22a80_00568570), z(g_zero_b22a80_00568570) {}
+    cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     __forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
     __forceinline void Normalize()
     {
@@ -19,15 +20,14 @@ struct cS3DVector3_00568570 {
         y *= inv;
         z *= inv;
     }
-    __forceinline float Dot(const cS3DVector3_00568570 &o) const { return x * o.x + y * o.y + z * o.z; }
-    __forceinline cS3DVector3_00568570 operator-() const { return cS3DVector3_00568570(-x, -y, -z); }
+    __forceinline float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
+    __forceinline cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 };
 struct cCellRect_00568570 { long left, top, right, bottom; };
 struct cISC4Occupant_00568570 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cCellRect_00568570 *bounds); };                    // +0x2c
 struct cISC4WaterMap_00568570 { V4 V4 V4 V1 virtual bool IsWaterCell(long cellX, long cellZ); };                           // +0x34
-struct cISTETerrain_00568570 { V16 V4 V4 V1 V1 V1 virtual void GetLerpedNormal(float x, float z, cS3DVector3_00568570 *normal); };   // +0x6c
 extern cISC4WaterMap_00568570 *g_b43cf0_00568570;
-extern cISTETerrain_00568570 *g_b43cf4_00568570;
+extern cISTETerrain *g_b43cf4_00568570;
 struct cSC4Watercraft_00568570 {
     V16 V16 V16 V4
     virtual void PlayAnim_00568570(int anim, int arg1, float duration, int loops, int arg4, int arg5, int arg6);  // +0xd0
@@ -37,9 +37,9 @@ struct cSC4Watercraft_00568570 {
     virtual void SetSound_00568570(int sound, int arg1);                                                         // +0x198
     cISC4Occupant_00568570 occupant;         // +0x004
     char pad_0x008[0x2f4 - 0x8];
-    cS3DVector3_00568570 position;           // +0x2f4
+    cS3DVector3 position;           // +0x2f4
     char pad_0x300[0x30c - 0x300];
-    cS3DVector3_00568570 heading;            // +0x30c
+    cS3DVector3 heading;            // +0x30c
     char pad_0x318[0x398 - 0x318];
     float crashAnimDuration;        // +0x398
     char pad_0x39c[0x3a8 - 0x39c];
@@ -78,9 +78,9 @@ void cSC4Watercraft_00568570::Crash_DetermineCase()
     }
     if (onLand)
     {
-        cS3DVector3_00568570 backward = -heading;
-        cS3DVector3_00568570 normal;
-        g_b43cf4_00568570->GetLerpedNormal(position.x, position.z, &normal);
+        cS3DVector3 backward = -heading;
+        cS3DVector3 normal;
+        g_b43cf4_00568570->GetLerpedNormal(position.x, position.z, normal);
         backward.Normalize();
         normal.Normalize();
         if (acos(normal.Dot(backward)) > maxCrashAngle)

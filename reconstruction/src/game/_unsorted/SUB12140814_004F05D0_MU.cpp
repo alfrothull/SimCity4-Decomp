@@ -1,18 +1,17 @@
 // 004F05D0 C4f_004F05D0::Handle: pos is a float vector built by a 3-float ctor straight from the global float (gives the mov ecx,eax; mov edx,eax copies)
 //@@block 004F05D0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct P34F_004F05D0 { float x, y, z; P34F_004F05D0(float a, float b, float c) { x = a; y = b; z = c; }
- };
 struct Unk_004F05D0 { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); };
-struct Win : Unk_004F05D0 { V4 V1 virtual void SetPos(P34F_004F05D0 *p); };
+struct Win : Unk_004F05D0 { V4 V1 virtual void SetPos(cS3DVector3 *p); };
 struct Msg_004F05D0 : Unk_004F05D0 { V1 virtual unsigned Type(); };
 struct W : Unk_004F05D0 { V16 V4 V4 V4 V1 virtual Unk_004F05D0 *f80(); };
 struct B8_004F05D0 { V1 V1 V1 virtual char Accept(Win *w); };
-struct M20_004F05D0 { V4 V4 V4 V1 virtual void f34(unsigned id, Win *w, P34F_004F05D0 *pos, int z); virtual void f38(unsigned id, Win *w); };
+struct M20_004F05D0 { V4 V4 V4 V1 virtual void f34(unsigned id, Win *w, cS3DVector3 *pos, int z); virtual void f38(unsigned id, Win *w); };
 struct G0c_004F05D0 { V16 V16 V4 V4 V4 virtual void fb0(void *fn, void *ctx, int a, int b, B8_004F05D0 *x); };
 extern G0c_004F05D0 *DAT_00b43d0c_004F05D0; extern float DAT_00b21a1c_004F05D0;
 void FUN_004f04d0_004F05D0();
@@ -46,7 +45,7 @@ bool C4f_004F05D0::Handle(Msg_004F05D0 *m)
                     {
                         if (b8.Accept(win.p))
                         {
-                            P34F_004F05D0 pos(DAT_00b21a1c_004F05D0, DAT_00b21a1c_004F05D0, DAT_00b21a1c_004F05D0);
+                            cS3DVector3 pos(DAT_00b21a1c_004F05D0, DAT_00b21a1c_004F05D0, DAT_00b21a1c_004F05D0);
                             win.p->SetPos(&pos);
                             switch (m->Type())
                             {

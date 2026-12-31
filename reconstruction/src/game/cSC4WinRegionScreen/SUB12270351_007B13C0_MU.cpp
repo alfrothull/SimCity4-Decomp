@@ -8,6 +8,8 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4App.h"
+#include "cISC4Nation.h"
 
 struct cRZRect;
 struct cRZSize_007B13C0
@@ -64,7 +66,7 @@ struct cCityTileOrder_007B13C0
 	bool operator()(const sCityTile_007B13C0 &a, const sCityTile_007B13C0 &b) const;
 };
 
-class cISC4Region_007B13C0
+class cISC4Region
 {
 public:
 	virtual void vfn_0x00_007B13C0(); virtual void vfn_0x04_007B13C0(); virtual void vfn_0x08_007B13C0(); virtual void vfn_0x0c_007B13C0(); virtual void vfn_0x10_007B13C0(); virtual void vfn_0x14_007B13C0(); virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0();
@@ -72,21 +74,8 @@ public:
 	virtual void vfn_0x30_007B13C0(); virtual void vfn_0x34_007B13C0(); virtual void vfn_0x38_007B13C0(); virtual void vfn_0x3c_007B13C0(); virtual void vfn_0x40_007B13C0(); virtual void vfn_0x44_007B13C0(); virtual void vfn_0x48_007B13C0(); virtual void vfn_0x4c_007B13C0(); virtual void vfn_0x50_007B13C0(); virtual void vfn_0x54_007B13C0(); virtual void vfn_0x58_007B13C0();
 	virtual void GetCityLocations(std::vector<sCityTile_007B13C0> &tiles);          // +0x5c
 };
-class cISC4Nation_007B13C0
-{
-public:
-	virtual void vfn_0x00_007B13C0(); virtual void vfn_0x04_007B13C0(); virtual void vfn_0x08_007B13C0(); virtual void vfn_0x0c_007B13C0(); virtual void vfn_0x10_007B13C0(); virtual void vfn_0x14_007B13C0();
-	virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0();
-	virtual cISC4Region_007B13C0 *GetRegion(uint32_t id);                       // +0x2c
-};
 
-class cISC4App_007B13C0
-{
-public:
-	virtual void vfn_0x00_007B13C0(); virtual void vfn_0x04_007B13C0(); virtual void vfn_0x08_007B13C0(); virtual void vfn_0x0c_007B13C0(); virtual void vfn_0x10_007B13C0(); virtual void vfn_0x14_007B13C0(); virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0(); virtual void vfn_0x2c_007B13C0(); virtual void vfn_0x30_007B13C0(); virtual void vfn_0x34_007B13C0(); virtual void vfn_0x38_007B13C0(); virtual void vfn_0x3c_007B13C0(); virtual void vfn_0x40_007B13C0(); virtual void vfn_0x44_007B13C0(); virtual void vfn_0x48_007B13C0(); virtual void vfn_0x4c_007B13C0(); virtual void vfn_0x50_007B13C0(); virtual void vfn_0x54_007B13C0(); virtual void vfn_0x58_007B13C0(); virtual void vfn_0x5c_007B13C0(); virtual void vfn_0x60_007B13C0(); virtual void vfn_0x64_007B13C0(); virtual void vfn_0x68_007B13C0(); virtual void vfn_0x6c_007B13C0(); virtual void vfn_0x70_007B13C0(); virtual void vfn_0x74_007B13C0(); virtual void vfn_0x78_007B13C0(); virtual void vfn_0x7c_007B13C0(); virtual void vfn_0x80_007B13C0(); virtual void vfn_0x84_007B13C0();
-	virtual cISC4Nation_007B13C0 *GetNation();                    // +0x88
-};
-extern cISC4App_007B13C0 *DAT_00b43c94_007B13C0;
+extern cISC4App *DAT_00b43c94_007B13C0;
 
 struct sRegionCityInfo_007B13C0
 {
@@ -156,7 +145,7 @@ template <class T> inline T **Out_007B13C0(cRZAutoRefCount<T> &reference) { retu
 #pragma code_seg(".text$007B13C0")
 void cSC4WinRegionScreen_007B13C0::PutCitiesInView()
 {
-	cISC4Region_007B13C0 *region = DAT_00b43c94_007B13C0->GetNation()->GetRegion(mRegionID);
+	cISC4Region *region = DAT_00b43c94_007B13C0->GetNation()->GetRegion(mRegionID);
 	std::vector<sCityTile_007B13C0> tiles;
 	region->GetCityLocations(tiles);
 	std::sort(tiles.begin(), tiles.end(), cCityTileOrder_007B13C0());

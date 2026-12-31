@@ -3,9 +3,14 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4City.h"
+#include "cISC4Simulator.h"
+#include "cISTESurfaceWater.h"
 
 #define SLOT_0073FE70(n) virtual void vfn_0x##n();
-#define SLOT4_0073FE70(n) SLOT_0073FE70(n##0) SLOT_0073FE70(n##4) SLOT_0073FE70(n##8) SLOT_0073FE70(n##c)
 
 template <class T> struct SC4Rect_0073FE70
 {
@@ -78,44 +83,13 @@ public:
 	virtual void vfn_0x24(int value);
 	char pad_0x04[0x40];
 };
-class cIGZMessageTarget2_0073FE70 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZUnknown *message) = 0;
-};
-class cIGZMessageServer2_0073FE70 : public cIGZUnknown
-{
-public:
-	SLOT_0073FE70(0c) SLOT_0073FE70(10)
-	virtual void AddNotification(cIGZMessageTarget2_0073FE70 *target, uint32_t message);   // +0x14
-};
-class cISC4Simulator_0073FE70
-{
-public:
-	SLOT4_0073FE70(0) SLOT4_0073FE70(1) SLOT4_0073FE70(2) SLOT4_0073FE70(3) SLOT_0073FE70(40) SLOT_0073FE70(44) SLOT_0073FE70(48)
-	virtual void vfn_0x4c(cIGZMessageTarget2_0073FE70 *target, int, const cIGZString &name, int);   // +0x4c
-};
-class cISC4City_0073FE70
-{
-public:
-	SLOT4_0073FE70(0) SLOT4_0073FE70(1) SLOT4_0073FE70(2) SLOT4_0073FE70(3) SLOT4_0073FE70(4) SLOT_0073FE70(50) SLOT_0073FE70(54)
-	virtual void vfn_0x58();
-};
 extern cSTETerrain_0073FE70 *DAT_00b43cf4_0073FE70;
-extern cIGZMessageServer2_0073FE70 *DAT_00b43ccc_0073FE70;
-extern cISC4Simulator_0073FE70 *DAT_00b43d5c_0073FE70;
-extern cISC4City_0073FE70 *DAT_00b43cec_0073FE70;
-cIGZMessageServer2_0073FE70 *__cdecl FUN_00602600_0073FE70();
+extern cIGZMessageServer2 *DAT_00b43ccc_0073FE70;
+extern cISC4Simulator *DAT_00b43d5c_0073FE70;
+extern cISC4City *DAT_00b43cec_0073FE70;
+cIGZMessageServer2 *__cdecl FUN_00602600_0073FE70();
 
-class cISTESurfaceWater_0073FE70 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;                                   // +0x0c
-};
-class cIGZSerializable_0073FE70 : public cIGZUnknown
-{
-};
-class cSTESurfaceWater_0073FE70 : public cISTESurfaceWater_0073FE70, public cIGZSerializable_0073FE70, public cIGZMessageTarget2_0073FE70
+class cSTESurfaceWater_0073FE70 : public cISTESurfaceWater, public cIGZSerializable, public cIGZMessageTarget2
 {
 public:
 	virtual bool Init();
@@ -158,7 +132,7 @@ bool cSTESurfaceWater_0073FE70::Init()
 			field_0x4c->vfn_0x24(1);
 			field_0x4c->vfn_0x18(0x4be3618b);
 		}
-		cIGZMessageServer2_0073FE70 *messageServer = DAT_00b43ccc_0073FE70;
+		cIGZMessageServer2 *messageServer = DAT_00b43ccc_0073FE70;
 		if (messageServer)
 		{
 			messageServer->AddNotification(this, 0x26d31ec1);
@@ -168,17 +142,17 @@ bool cSTESurfaceWater_0073FE70::Init()
 			messageServer->AddNotification(this, 0x99ef1142);
 			messageServer->AddNotification(this, 0x99ef1143);
 		}
-		cISC4Simulator_0073FE70 *simulator = DAT_00b43d5c_0073FE70;
+		cISC4Simulator *simulator = DAT_00b43d5c_0073FE70;
 		if (simulator)
 		{
 			cRZString name("cSTESurfaceWater");
-			simulator->vfn_0x4c(this, 4, name, 2);
+			simulator->AddAgent(this, 4, name, 2);
 		}
-		cIGZMessageServer2_0073FE70 *systemMessageServer = FUN_00602600_0073FE70();
+		cIGZMessageServer2 *systemMessageServer = FUN_00602600_0073FE70();
 		if (systemMessageServer)
 			systemMessageServer->AddNotification(this, 0xc0);
 		ResetWaterToSeaLevel_0073FE70(terrain->vertexBounds);
-		DAT_00b43cec_0073FE70->vfn_0x58();
+		DAT_00b43cec_0073FE70->GetEstablished();
 		initialized = true;
 	}
 	return true;

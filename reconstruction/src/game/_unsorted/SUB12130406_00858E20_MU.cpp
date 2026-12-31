@@ -1,21 +1,20 @@
 #include "sc4_mmx.h"
-struct Surf_00858E20_00858E20 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_00858E20_00858E20 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 __forceinline unsigned Expand_00858E20(unsigned v) { unsigned t = (((v & 0x1f) + ((v & 0x3e0) + (v & 0x7c00) * 8) * 8) * 8) + 0xff000000; return t + ((t >> 5) & 0x70707); }
 
 #pragma code_seg(".text$00858E20")
-void FUN_00858E20_00858E20(unsigned *r, int n, Surf_00858E20_00858E20 ds, Surf_00858E20_00858E20 ss, Fl_00858E20_00858E20 fl)
+void FUN_00858E20_00858E20(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
         unsigned b = r[1];
         r += 2;
         unsigned x = a & 0xffff, y = a >> 16;
-        unsigned *d = (unsigned *)(ds.pitch * y + ds.p) + x;
-        unsigned short *s = (unsigned short *)(ss.pitch * y + ss.p) + x;
+        unsigned *d = (unsigned *)(ds.stride * y + ds.bits) + x;
+        unsigned short *s = (unsigned short *)(ss.stride * y + ss.bits) + x;
         for (int k = b - a; k != 0; --k) {
-            if ((*s & 0x7fff) != fl.key) {
-                *d = MulColor(Expand_00858E20(*s), fl.col);
+            if ((*s & 0x7fff) != fl.colorKey) {
+                *d = MulColor(Expand_00858E20(*s), fl.color);
             }
             ++d; ++s;
         }

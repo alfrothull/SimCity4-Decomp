@@ -2,30 +2,8 @@
 // cGZKeyMessage: keyboard event message (cIGZMessage2 + cIGZKeyMessage).
 // Layout: vptr, reference count, type (+8), event, key, flags, repeat count.
 #include "gzcom.h"
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(const cIGZMessage2 &other) const = 0;
-	virtual bool operator<(const cIGZMessage2 &other) const = 0;
-};
-
-class cIGZKeyMessage : public cIGZMessage2
-{
-public:
-	enum KeyEvent
-	{
-		Unknown = -1
-	};
-	virtual void Initialize(KeyEvent event, uint32_t key, uint32_t keyFlags, uint32_t repeatCount) = 0;
-	virtual KeyEvent EventType() const = 0;
-	virtual uint32_t Key() const = 0;
-	virtual uint32_t KeyFlags() const = 0;
-	virtual uint32_t RepeatCount() const = 0;
-};
+#include "cIGZKeyMessage.h"
+#include "cIGZMessage2.h"
 
 class cGZKeyMessage : public cIGZKeyMessage
 {

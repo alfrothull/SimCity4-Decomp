@@ -1,3 +1,4 @@
+#include "cS3DVector3.h"
 #define V1_006C9AD0(a) virtual void a();
 #define V4_006C9AD0(a) V1_006C9AD0(a##0) V1_006C9AD0(a##1) V1_006C9AD0(a##2) V1_006C9AD0(a##3)
 #define V16_006C9AD0(a) V4_006C9AD0(a##0) V4_006C9AD0(a##1) V4_006C9AD0(a##2) V4_006C9AD0(a##3)
@@ -10,11 +11,10 @@ extern Sb_006C9AD0 *g_B207E4_006C9AD0;
 struct U { V1_006C9AD0(u0) V1_006C9AD0(u1) virtual void Release(); };
 struct Nd_006C9AD0 { Nd_006C9AD0 *next, *prev; U *val; };
 struct L { Nd_006C9AD0 *h; void Dtor_00413e60(); };
-struct V3_006C9AD0 { float x, y, z; };
-struct Box_006C9AD0 { V3_006C9AD0 mn, mx; };
+struct Box_006C9AD0 { cS3DVector3 mn, mx; };
 struct A { V4_006C9AD0(aa) V4_006C9AD0(ab) V4_006C9AD0(ac) V1_006C9AD0(ad) V1_006C9AD0(ae) virtual void GetRect(int *r); };
 struct P8_006C9AD0 { V4_006C9AD0(pa) V4_006C9AD0(pb) virtual void Do(int a, U *u, int b, int c, int d, int e, int f); };
-struct Q_006C9AD0 { V16_006C9AD0(qa) V16_006C9AD0(qb) V4_006C9AD0(qc) virtual void Find(L *l, V3_006C9AD0 *a, V3_006C9AD0 *b, unsigned id, int n); };
+struct Q_006C9AD0 { V16_006C9AD0(qa) V16_006C9AD0(qb) V4_006C9AD0(qc) virtual void Find(L *l, cS3DVector3 *a, cS3DVector3 *b, unsigned id, int n); };
 struct S_006C9AD0_006C9AD0 {
 	V16_006C9AD0(sa) V1_006C9AD0(sb) virtual float H(int *r, int a, int b);
 	char pad_0xad1[0x1c];

@@ -2,21 +2,16 @@
 #include <list>
 #include <new>
 #include <stddef.h>
+#include "cISCPropertyHolder.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4NeighborDeal.h"
+#include "cISC4NeighborsSimulator.h"
 
-typedef unsigned int uint32_t;
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006E7FD0 {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_006E7FD0 { cIGZAllocatorService_006E7FD0 *p; ~AllocHold_006E7FD0(); };   // 0x411870
-extern cIGZAllocatorService_006E7FD0 *gNeighborDealAllocService_006E7FD0;   // 0xB20D58
+struct AllocHold_006E7FD0 { cIGZAllocatorService *p; ~AllocHold_006E7FD0(); };   // 0x411870
+extern cIGZAllocatorService *gNeighborDealAllocService_006E7FD0;   // 0xB20D58
 
 template <class T> class ListAlloc_006E7FD0
 {
@@ -30,7 +25,7 @@ public:
 	template <class U> ListAlloc_006E7FD0(const ListAlloc_006E7FD0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006E7FD0 *Service()
+	static cIGZAllocatorService *Service()
 	{
 		if (gNeighborDealAllocService_006E7FD0 == 0)
 		{
@@ -67,37 +62,9 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder_006E7FD0 *AsPropertyHolder();   // +0x18
 };
-class cISC4NeighborDeal_006E7FD0
-{
-public:
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual int GetAmount();     // +0x28
-	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4C();
-	virtual int GetAmountUsed(); // +0x50
-	virtual void SetAmountUsed(int amount); // +0x54
-};
-typedef std::list<cRZAutoRefCount<cISC4NeighborDeal_006E7FD0>, ListAlloc_006E7FD0<cRZAutoRefCount<cISC4NeighborDeal_006E7FD0> > > NeighborDealList_006E7FD0;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc_006E7FD0<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList_006E7FD0;
 typedef std::list<cISC4Occupant_006E7FD0 *> OccupantList_006E7FD0;
 
-class cISC4NeighborsSimulator_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void FindDeals(uint32_t dealType, NeighborDealList_006E7FD0 *deals);       // +0x78
-};
 class cISC4OrdinanceSimulator_006E7FD0
 {
 public:
@@ -225,7 +192,7 @@ private:
 	cISC4ZoneManager_006E7FD0 *mZoneManager;           // +0x24
 	cISC4TrafficSimulator_006E7FD0 *mTrafficSimulator; // +0x28
 	char pad_0x2C[4];
-	cISC4NeighborsSimulator_006E7FD0 *mNeighborsSimulator; // +0x30
+	cISC4NeighborsSimulator *mNeighborsSimulator; // +0x30
 	char pad_0x34[0xc];
 	cISC4ShortGrid_006E7FD0 *mAirMap;                  // +0x40
 	cISC4ShortGrid_006E7FD0 *mWaterMap;                // +0x44
@@ -317,10 +284,10 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 	NeighborDealList_006E7FD0 deals;
 	NeighborDealList_006E7FD0::iterator it;
 	int imported = 0;
-	mNeighborsSimulator->FindDeals(0x4773ffe5, &deals);
+	mNeighborsSimulator->FindDeals(0x4773ffe5, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborDeal> > &>(deals));
 	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4NeighborDeal_006E7FD0 *deal = *it;
+		cISC4NeighborDeal *deal = *it;
 		float room = (float)(deal->GetAmount() - deal->GetAmountUsed());
 		if (room > 0.0f)
 		{
@@ -330,10 +297,10 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 			mGarbageImported += amount;
 		}
 	}
-	mNeighborsSimulator->FindDeals(0x4773ffe4, &deals);
+	mNeighborsSimulator->FindDeals(0x4773ffe4, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborDeal> > &>(deals));
 	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4NeighborDeal_006E7FD0 *deal = *it;
+		cISC4NeighborDeal *deal = *it;
 		int room = deal->GetAmount() - deal->GetAmountUsed();
 		if (room > 0)
 		{

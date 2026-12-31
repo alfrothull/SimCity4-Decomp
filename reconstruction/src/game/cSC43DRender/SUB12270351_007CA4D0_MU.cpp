@@ -1,16 +1,9 @@
+#include "SC4DrawContext.h"
+
 struct ViewRect_007CA4D0
 {
     int left, top, right, bottom;
     void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
-};
-class SC4DrawContext_007CA4D0
-{
-public:
-    void SetDefaultRenderState();                                       // 007D5230
-    void SetFog(bool on, const float *color, float start, float end);   // 007D32D0
-    void SetLighting(bool on);                                          // 007D30D0
-    char pad_0x0[0x20];
-    int field_0x20;
 };
 class cSC4CameraControl_007CA4D0
 {
@@ -120,7 +113,7 @@ public:
     char pad_0x109[0xb];
     ViewFrustum_007CA4D0 *frustum;           // +0x114
     char pad_0x118[4];
-    SC4DrawContext_007CA4D0 *drawContext;    // +0x11c
+    SC4DrawContext *drawContext;    // +0x11c
     char pad_0x120[0x40];
     bool field_0x160;
     char pad_0x161[0x13];
@@ -157,7 +150,7 @@ void cSC43DRender_007CA4D0::DoTranslatedViewUpdate(int dx, int dy)
     field_0x258 = 0;
     field_0x25c = 0;
     cameraControl->UpdateCameraPosition(cameraX, cameraY);
-    drawContext->SetDefaultRenderState();
+    drawContext->SetDefaultRenderStateUnilaterally();
     Set3DCameraView_007CA4D0();
     if (fogEnabled)
         drawContext->SetFog(true, fogColor, fogStart, fogEnd);

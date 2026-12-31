@@ -1,18 +1,18 @@
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct A1_V3_00425030 { float x, y, z; };
-struct A1_Util_00425030 { void Project(A1_V3_00425030*); };
-struct A1_Obj_00425030 { V4 V4 V1 V1 virtual void GetBounds(A1_V3_00425030*, A1_V3_00425030*); };
+struct A1_Util_00425030 { void Project(cS3DVector3*); };
+struct A1_Obj_00425030 { V4 V4 V1 V1 virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
 struct A1_Sim_00425030 { V1 V1 V1 virtual A1_Obj_00425030* GetObj(); };
 extern A1_Util_00425030* DAT_00b43dd8_00425030;
 #pragma code_seg(".text$00425030")
 static void UpdateResidence_00425030(A1_Sim_00425030* sim, int* x, int* y)
 {
     A1_Util_00425030* u = DAT_00b43dd8_00425030;
-    A1_V3_00425030 a, b;
+    cS3DVector3 a, b;
     sim->GetObj()->GetBounds(&a, &b);
     u->Project(&a);
     u->Project(&b);

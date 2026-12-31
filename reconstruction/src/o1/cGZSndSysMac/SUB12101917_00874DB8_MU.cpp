@@ -1,16 +1,10 @@
 // flags: o1
 #include <stddef.h>
 #include "gzcom.h"
+#include "cRZCriticalSection.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZSystemService.h"
 
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 class cSndLockHolder_00874DB8
 {
 public:
@@ -44,10 +38,6 @@ struct cEax34_00874DB8
 	bool ReleaseCom();   // 0x00879187
 	~cEax34_00874DB8();           // 0x0087919F
 };
-struct cIGZSystemService
-{
-	virtual void s0_00874DB8();
-};
 struct cIGZService106077D2_00874DB8
 {
 	virtual void f00_00874DB8(); virtual void f01_00874DB8(); virtual void f02_00874DB8(); virtual void f03_00874DB8(); virtual void f04(); virtual void f05_00874DB8();
@@ -58,16 +48,7 @@ struct cIGZService106077D2_00874DB8
 	virtual void f30(); virtual void f31(); virtual void f32_00874DB8(); virtual void f33_00874DB8(); virtual void f34(); virtual void f35_00874DB8();
 	virtual void RemoveService(cIGZSystemService *s);
 };
-template <class T, uint32_t iid, uint32_t srv> class cRZSysServPtrGameB_00874DB8
-{
-public:
-	cRZSysServPtrGameB_00874DB8();
-	~cRZSysServPtrGameB_00874DB8();
-	T *operator->() const { return srv; }
-	operator T *() const { return srv; }
-	T *srv;
-};
-typedef cRZSysServPtrGameB_00874DB8<cIGZService106077D2_00874DB8, 0x106077D2, 0x23CECBA0> tSrv106_00874DB8;
+typedef cRZSysServPtrGame<cIGZService106077D2_00874DB8, 0x106077D2, 0x23CECBA0> tSrv106_00874DB8;
 
 struct cIGZSndDriver_00874DB8
 {

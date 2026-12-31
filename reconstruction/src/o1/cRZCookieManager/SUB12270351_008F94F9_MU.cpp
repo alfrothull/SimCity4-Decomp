@@ -5,26 +5,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+#include "cRZCriticalSection.h"
 
 extern "C" long __cdecl time(long *t);
 

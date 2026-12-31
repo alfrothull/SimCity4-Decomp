@@ -10,8 +10,10 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cIGZCOM.h"
+#include "cIGZOStream.h"
+#include "cIGZPersistResource.h"
 
-class cIGZSerializable;
 class cIGZPersistResource2;
 
 template <class T> class cRZAutoRefCount
@@ -38,26 +40,6 @@ public:
 	T *p;
 };
 
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-};
-
 struct cGZPersistTypeInfo
 {
 	cRZAutoRefCount<cIGZString> name;
@@ -75,7 +57,6 @@ public:
 	virtual void WriteTo(cIGZPersistWriter *writer) const = 0;
 };
 
-class cIGZPersistResource;
 class cIGZPersistSerializableReferent : public cIGZPersistSerializable2
 {
 public:
@@ -93,12 +74,6 @@ struct cGZPersistResourceKey
 	uint32_t instance;
 };
 
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() const = 0;
-};
-
 class cIGZPersistSerializableReferent;
 
 class cIGZPersistResource2 : public cIGZPersistSerializable2
@@ -112,11 +87,6 @@ public:
 	virtual uint32_t IndexOfObject(cIGZPersistSerializableReferent const *obj) = 0;      // +0x2C (inferred)
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 class __declspec(novtable) cIGZPersistWriter : public cIGZUnknown

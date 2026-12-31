@@ -1,14 +1,9 @@
 #include <hash_map>
 #include <vector>
-extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
-struct cS3DVector3_005403F0
-{
-    float x, y, z;
-};
-
-__forceinline float Distance_005403F0(const cS3DVector3_005403F0 &a, const cS3DVector3_005403F0 &b)
+__forceinline float Distance_005403F0(const cS3DVector3 &a, const cS3DVector3 &b)
 {
     float dx = a.x - b.x;
     float dy = a.y - b.y;
@@ -16,7 +11,7 @@ __forceinline float Distance_005403F0(const cS3DVector3_005403F0 &a, const cS3DV
     return (float)sqrt(dx * dx + dy * dy + dz * dz);
 }
 
-typedef std::hash_map<unsigned long, std::vector<cS3DVector3_005403F0> > PathMap_005403F0;
+typedef std::hash_map<unsigned long, std::vector<cS3DVector3> > PathMap_005403F0;
 
 struct cSC4PathInfo_005403F0
 {

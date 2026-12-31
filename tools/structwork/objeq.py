@@ -30,6 +30,12 @@ def bare(name):
     return SUFFIX.sub('', name)
 
 
+def alike(a, b):
+    """the same name but for the suffixes of generated types and for `struct` or `class` before a type"""
+    a, b = [re.sub(r'(?<![a-z0-9_])[UV](?=[A-Za-z_?])', 'V', bare(x)) for x in (a, b)]
+    return a == b
+
+
 INPUTS = ['symbols.txt', 'place/libs/externs.txt', 'place/libs/defined.txt', 'decompiled.txt', 'place/gamecopies.txt', 'place/drops.txt', 'place/hhdrops.txt']
 
 
@@ -63,10 +69,13 @@ class Names:
         except OSError:
             return []
 
+    def rows_of(self, stem):
+        return self._lines('place/src/%s.map' % stem)
+
     def map(self, stem):
         """the placement map of a source: ({section label: address}, {names dropped}, {name: alias})"""
         placed, dropped, alias = {}, set(), {}
-        for w in self._lines('place/src/%s.map' % stem):
+        for w in self.rows_of(stem):
             if w[0] == 'S' and len(w) > 2:
                 placed[w[1]] = int(w[2].rsplit('$', 1)[1], 16)
             elif w[0] == 'R':
@@ -74,6 +83,58 @@ class Names:
             elif w[0] == 'N':
                 alias[w[1]] = w[2]
         return placed, dropped, alias
+
+
+def section_of(o, names, label):
+    """the section a row of a placement map means, as section_of in reconstruction/tools/objplace.c finds it: by a symbol, or
+    `.rdata~3`, the third section that has that name now. names: {section: its name}, changed by the rows before"""
+    n, tilde, k = label.partition('~')
+    if tilde and n:
+        s = [s.index for s in o.sections if names[s.index] == n]
+        return s[int(k) - 1] if k.isdigit() and 0 < int(k) <= len(s) else None
+    return next((q.secnum for q in o.symbols.values() if q.name == label and q.secnum > 0), None)
+
+
+def positions(rows, a, b, to):
+    """Rows that name a section by its place, for a new object that has other sections: ({row number: (label, new label)}, [(row number, label)
+    whose section is not found again]). rows: the words of the map; to: {section of the old object a: section of the new object b}"""
+    A, B = [{s.index: s.name for s in o.sections} for o in (a, b)]
+    to, new, lost = dict(to), {}, []
+
+    def alike(i):
+        """for a section nothing led to: the only one with the same contents that is not taken"""
+        look = lambda o, s: (s.name, s.size, s.data, [(r[0], r[2], o.symbols[r[1]].name) for r in s.relocs])
+        s = [t.index for t in b.sections if t.index not in to.values() and look(b, t) == look(a, a.sections[i - 1])]
+        return s[0] if len(s) == 1 else None
+    for i, w in enumerate(rows):
+        if len(w) < 2 or w[0] not in ('S', 'R', 'K', 'L'):
+            continue
+        x = section_of(a, A, w[1])
+        if x is None:
+            continue
+        y = to.get(x) or alike(x)
+        if w[1][0] == '.':                                   # (a row L takes no number: it means the first)
+            if y is None or w[0] == 'L' and section_of(b, B, w[1]) != y:
+                lost.append((i, w[1]))
+            elif section_of(b, B, w[1]) != y:
+                same = [s.index for s in b.sections if B[s.index] == B[y]]
+                new[i] = w[1], '%s~%d' % (B[y], same.index(y) + 1)
+        if w[0] == 'S' and len(w) > 2:
+            A[x] = w[2]
+            if y:
+                to[x], B[y] = y, w[2]
+    return new, lost
+
+
+class OldNames(Names):
+    """The names of the commit the old objects are from. texts: {file below reconstruction/: its text there}, for the files that differ now."""
+
+    def __init__(self, texts):
+        self.texts = texts
+        super().__init__()
+
+    def _lines(self, rel):
+        return [l.split() for l in self.texts[rel].splitlines()] if rel in self.texts else super()._lines(rel)
 
 
 class Side:
@@ -106,8 +167,9 @@ class Side:
 
 
 class Compare:
-    def __init__(self, a, b, names, stem, game):
-        self.a, self.b = Side(a, names, stem, game), Side(b, names, stem, game)
+    def __init__(self, a, b, names, stem, game, before=None, loose=False):
+        """before: the names for the old object where they are not those for the new one (a commit that has its tables changed already)"""
+        self.a, self.b = Side(a, before or names, stem, game), Side(b, names, stem, game)
         self.diff, self.unsure, self.extra, self.ren = [], [], [], collections.defaultdict(set)
         self.note = []                                       # differences that change nothing
         self.bind, self.kind = {}, {}                        # new name -> address; name -> F (called) or D
@@ -115,7 +177,14 @@ class Compare:
         self.functions, self.told, self.unplaced = 0, set(), False
         self.names, self.stem = names, stem
         self.now = {s.name for s in self.b.o.symbols.values()}
+        self.loose, self.taken = loose, {}                   # taken: inline copies to drop that got another name and other code
         self.run()
+        if not loose and (self.diff or any(u.endswith('no address known') for u in self.unsure)):
+            c = Compare(a, b, names, stem, game, before, True)
+            if c.taken and not c.diff and not any(u.endswith('no address known') for u in c.unsure):
+                self.__dict__ = c.__dict__
+                self.unsure += ['%s is %s now, a copy with other code or one that was not here before; the build drops it for the one at %08X' % (x[:60], y[:60], p)
+                                for x, (y, p) in self.taken.items()]
 
     @property
     def verdict(self):
@@ -182,8 +251,27 @@ class Compare:
         elif self.bind.setdefault(new, va) != va:
             self.diff.append('%s: %s stands for %08X and %08X' % (where, new[:60], self.bind[new], va))
 
+    def moved(self, x, y):
+        """a name both objects ask for that has another address in the tables now than before"""
+        if x.name != y.name or self.a.n is self.b.n or self.a.section(x) or self.b.section(y):
+            return False
+        p, q = self.a.by_name(x.name), self.b.by_name(y.name)
+        return bool(p and q) and p != q
+
+    def registered(self):
+        """Drop the renames the tables have already: `b` has the address now that `a` had before, and `a` has another one. To rename once
+        more would undo it (two names that change places)."""
+        was, now = self.a.n.at, self.b.n.at
+        for a in list(self.ren):
+            if a in was and a in now and was[a] != now[a]:
+                self.ren[a] = {b for b in self.ren[a] if now.get(b) != was[a]}
+                if not self.ren[a]:
+                    del self.ren[a]
+
     def same_callee(self, x, y):
         """in code that is not linked: does symbol y of the new object stand for what x stood for?"""
+        if self.moved(x, y):
+            return False
         if x.name == y.name or bare(x.name) == bare(y.name) and x.name not in self.now or y.name in self.ren.get(x.name, ()):
             return True
         p, q = self.a.address(x), self.b.address(y) or self.bind.get(y.name)
@@ -206,12 +294,19 @@ class Compare:
             self.rename(x.name, y.name)
             self.target(self.a.o.symbols[x.weak_default], self.b.o.symbols[y.weak_default], where)
             return
+        if self.loose and t and t.comdat_sel == 2 and x.name != y.name and alike(x.name, y.name) and not x.value and not y.value:
+            p = self.a.by_name(x.name) if not s or x.name in self.a.dropped | self.a.n.drops else None
+            if p:                                            # registered under its new name it goes, like the old one
+                self.taken[x.name] = y.name, p
+                self.name(y.name, p, where)
+                self.rename(x.name, y.name)
+                return
         if s and t:
             if s.is_meta or t.is_meta:
                 self.unsure.append('%s: refers to %s' % (where, t.name))
                 return
             # a copy the build throws away: only the address behind the name counts
-            if x.name in self.a.dropped | self.names.drops and y.name in self.b.dropped | self.names.drops:
+            if x.name in self.a.dropped | self.a.n.drops and y.name in self.b.dropped | self.b.n.drops:
                 p, q = self.a.by_name(x.name), self.b.by_name(y.name)
                 if p and p == q and x.value == y.value == 0:
                     self.rename(x.name, y.name)
@@ -220,6 +315,9 @@ class Compare:
                 self.diff.append('%s: %s+%X, before %s+%X' % (where, t.label()[:50], y.value, s.label()[:50], x.value))
                 return
             self.pair(s, t, where)
+            return
+        if self.moved(x, y):
+            self.diff.append('%s: %s was %08X, is %08X now' % (where, x.name[:60], self.a.by_name(x.name), self.b.by_name(y.name)))
             return
         if x.name == y.name and not s and not t:
             return
@@ -295,8 +393,9 @@ class Compare:
                 self.diff.append('EXTRA %s' % n)
         self.drain()
         # COMDATs the map places that nothing above reached, then those that are not select-any
-        path = next((p for p in self.names.rows if os.path.splitext(p.rsplit('/', 1)[-1])[0] == self.stem), None)
-        own = {n for _, n in self.names.rows.get(path, ())}
+        rows = self.a.n.rows
+        path = next((p for p in rows if os.path.splitext(p.rsplit('/', 1)[-1])[0] == self.stem), None)
+        own = {n for _, n in rows.get(path, ())}
         labels = collections.defaultdict(list)
         for t in b.sections:
             if t.is_comdat and not t.is_meta:
@@ -318,16 +417,18 @@ class Compare:
             if s.index in self.ab and s.is_code:
                 have.add(self.a.placed.get(s.label()))
                 names |= {q.name for q in s.symbols}
-        for va, n in self.names.rows.get(path, ()):
+        for va, n in rows.get(path, ()):
             if va not in have and n not in names:
                 self.unsure.append('%08X %s is in decompiled.txt but was not found in the old object' % (va, n[:60]))
         # nothing that is always linked, no function in decompiled.txt, nothing in the map: other sources supply what it has
-        self.unplaced = not (self.functions or self.ab or self.names.rows.get(path) or self.a.placed)
-        if not self.functions and not self.names.rows.get(path):
+        self.unplaced = not (self.functions or self.ab or rows.get(path) or self.a.placed)
+        if not self.functions and not rows.get(path):
             if self.whole(self.a) == self.whole(self.b):
                 self.note.append('no function of it is linked; the whole object is the same')
             else:
                 self.unsure.append('no function to compare')
+        self.rows, lost = positions(self.names.rows_of(self.stem), a, b, self.ab)
+        self.unsure += ['cannot tell which section the row %s of the placement map means now' % l for _, l in lost]
         x, y = [sorted(w for s in o.sections if s.name == '.drectve' for w in s.data.decode('latin-1').split()) for o in (a, b)]
         lib = set(x) ^ set(y)
         x, y = [[w for w in z if not re.match(r'(?i)[-/]defaultlib:', w)] for z in (x, y)]
@@ -359,7 +460,9 @@ class Compare:
                 else:
                     self.unsure.append('the code of %s changed; the build does not use this copy, so nothing proves it' % t.label()[:70])
         had = {s.name for s in a.symbols.values() if s.external}
-        self.had = sorted(n for n in self.bind if n in had)     # names that are new for an address, but not new in this file
+        # names that are new for an address, but not new in this file (a move the tables have already is no surprise)
+        self.had = sorted(n for n in self.bind if n in had and self.a.n.at.get(n) == self.b.n.at.get(n))
+        self.registered()
         self.undefined = sorted({s.name for s in b.symbols.values() if s.external and s.secnum == 0 and not s.value})
         # names the linker has to find that the old object did not ask for
         was = {s.name for s in a.symbols.values() if s.external and s.secnum == 0 and not s.value}
@@ -372,11 +475,46 @@ class Compare:
                     self.unsure.append('asks the linker for %s, which no name file knows and nothing linked uses' % n[:90])
         self.static = sorted({q.name for t in b.sections for q in t.symbols if not q.external})
         self.weak = sorted({q.name for q in b.symbols.values() if q.weak_default is not None})
+        self.asks = self.asked()
         self.defined = sorted({s.name for t in b.sections for s in t.symbols if s.external})
         self.was_defined = sorted({s.name for t in a.sections for s in t.symbols if s.external})
 
+    def asked(self):
+        """the external names that what the build keeps of the new object refers to: each needs an address after registration (register.plan).
+        Kept are the sections outside COMDATs, the placed copies and what belongs to them; `.CRT$XC*` and the rows R go"""
+        a, b, out = self.a.o, self.b.o, set()
+        names, gone = {s.index: s.name for s in a.sections}, set()
+        for w in self.a.n.rows_of(self.stem):
+            if len(w) > 1 and w[0] in ('R', 'S'):
+                x = section_of(a, names, w[1])
+                if x and w[0] == 'R':
+                    gone.add(self.ab.get(x))
+                elif x and len(w) > 2:
+                    names[x] = w[2]
+        kept = set()
+        for t in b.sections:
+            s = self.ba.get(t.index)
+            if t.is_meta or t.index in gone or t.name.startswith('.CRT$XC'):
+                continue
+            if not t.is_comdat or s and '$' in names[s] and names[s] != a.sections[s - 1].name or TEXT.match(t.name) and t.comdat_sel != 2:
+                kept.add(t.index)
+        for t in b.sections:
+            if t.index in kept or t.comdat_sel == 5 and t.assoc in kept and t.index not in gone and not t.is_meta and not t.name.startswith('.CRT$XC'):
+                for r in t.relocs:
+                    q = b.symbols[r[1]]
+                    if q.external and q.weak_default is None and not (q.secnum > 0 and (q.secnum in kept or not b.sections[q.secnum - 1].is_comdat)):
+                        out.add(q.name)
+        return sorted(out)
 
-_names = None
+
+_names = _before = None
+
+
+def start(texts):
+    """(for a pool) load the names; texts: see OldNames, empty when no table differs"""
+    global _names, _before
+    _names = Names()
+    _before = OldNames(texts) if texts else None
 
 
 def job(args):
@@ -386,10 +524,10 @@ def job(args):
         _names = Names()
     path, a, b, game = args
     try:
-        c = Compare(a, b, _names, os.path.splitext(os.path.basename(path))[0], game)
+        c = Compare(a, b, _names, os.path.splitext(os.path.basename(path))[0], game, _before)
     except Exception as e:                                   # never let a reading error pass as equal
         return dict(path=path, verdict='UNDECIDED', diff=[], unsure=['cannot read the objects: %r' % e], extra=[], ren={},
                     bind={}, kind={}, static=[], weak=[], functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
-    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions, unplaced=c.unplaced,
+    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, asks=c.asks, functions=c.functions, unplaced=c.unplaced,
                 ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, static=c.static, weak=c.weak, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
-                was_defined=c.was_defined)
+                was_defined=c.was_defined, rows=c.rows)

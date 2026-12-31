@@ -3,32 +3,12 @@
 #include "cRZRect.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
-typedef unsigned int uint32_t;
+#include "cIGZWinSlider.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWinText.h"
+#include "cISC4City.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount& o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount& operator=(T* q)
-	{
-		if (p != q)
-		{
-			if (q) q->AddRef();
-			T* old = p;
-			p = q;
-			if (old) old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount& operator=(const cRZAutoRefCount& o) { return *this = o.p; }
-	void** AsPPVoid() { if (p) { T* old = p; p = 0; old->Release(); } return (void**)&p; }
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
-};
-class cIGZFont_007898A0;
+class cIGZFont;
 
 class cIGZWin
 {
@@ -51,7 +31,7 @@ public:
 	virtual void vfn_0x3c_007898A0();
 	virtual void vfn_0x40_007898A0();
 	virtual void vfn_0x44_007898A0();
-	virtual void SetFont(cIGZFont_007898A0* font);   // 0x48
+	virtual void SetFont(cIGZFont* font);   // 0x48
 	virtual void vfn_0x4c_007898A0();
 	virtual void vfn_0x50_007898A0();
 	virtual void vfn_0x54_007898A0();
@@ -149,42 +129,6 @@ public:
 	virtual void vfn_0x1c4_007898A0();
 	virtual void SetParam(uint32_t id, class cRZVariant* value);   // 0x1c8
 };
-class cIGZWinText_007898A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_007898A0();
-	virtual void vfn_0x10_007898A0();
-	virtual void vfn_0x14_007898A0();
-	virtual void vfn_0x18_007898A0();
-	virtual void vfn_0x1c_007898A0();
-	virtual void vfn_0x20_007898A0();
-	virtual void vfn_0x24_007898A0();
-	virtual void vfn_0x28_007898A0();
-	virtual void vfn_0x2c_007898A0();
-	virtual void vfn_0x30_007898A0();
-	virtual void vfn_0x34_007898A0();
-	virtual void vfn_0x38_007898A0();
-	virtual void vfn_0x3c_007898A0();
-	virtual void vfn_0x40_007898A0();
-	virtual void vfn_0x44_007898A0();
-	virtual void SetFont(cIGZFont_007898A0* font);   // 0x48
-};
-class cIGZWinSlider
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_007898A0();
-	virtual void vfn_0x10_007898A0();
-	virtual void SetValue(int v);   // 0x14
-	virtual void SetMinimumValue(int v);   // 0x18
-	virtual void vfn_0x1c_007898A0();
-	virtual void SetMaximumValue(int v);   // 0x20
-};
 class cISC4LineItem_007898A0
 {
 public:
@@ -251,7 +195,7 @@ struct cSC4BudgetGroup_007898A0
 	cRZString name;             // 0x04
 	int pad_0x18[4];
 };
-class cISC4BudgetSimulator_007898A0
+class cISC4BudgetSimulator
 {
 public:
 	virtual void vfn_0x00_007898A0();
@@ -287,63 +231,6 @@ public:
 	virtual void vfn_0x78_007898A0();
 	virtual void GetDepartmentBudgetsInGroup(uint32_t groupID, std::vector<cISC4DepartmentBudget_007898A0*>& departments);   // 0x7c
 };
-class cISC4City_007898A0
-{
-public:
-	virtual void vfn_0x00_007898A0();
-	virtual void vfn_0x04_007898A0();
-	virtual void vfn_0x08_007898A0();
-	virtual void vfn_0x0c_007898A0();
-	virtual void vfn_0x10_007898A0();
-	virtual void vfn_0x14_007898A0();
-	virtual void vfn_0x18_007898A0();
-	virtual void vfn_0x1c_007898A0();
-	virtual void vfn_0x20_007898A0();
-	virtual void vfn_0x24_007898A0();
-	virtual void vfn_0x28_007898A0();
-	virtual void vfn_0x2c_007898A0();
-	virtual void vfn_0x30_007898A0();
-	virtual void vfn_0x34_007898A0();
-	virtual void vfn_0x38_007898A0();
-	virtual void vfn_0x3c_007898A0();
-	virtual void vfn_0x40_007898A0();
-	virtual void vfn_0x44_007898A0();
-	virtual void vfn_0x48_007898A0();
-	virtual void vfn_0x4c_007898A0();
-	virtual void vfn_0x50_007898A0();
-	virtual void vfn_0x54_007898A0();
-	virtual void vfn_0x58_007898A0();
-	virtual void vfn_0x5c_007898A0();
-	virtual void vfn_0x60_007898A0();
-	virtual void vfn_0x64_007898A0();
-	virtual void vfn_0x68_007898A0();
-	virtual void vfn_0x6c_007898A0();
-	virtual void vfn_0x70_007898A0();
-	virtual void vfn_0x74_007898A0();
-	virtual void vfn_0x78_007898A0();
-	virtual void vfn_0x7c_007898A0();
-	virtual void vfn_0x80_007898A0();
-	virtual void vfn_0x84_007898A0();
-	virtual void vfn_0x88_007898A0();
-	virtual void vfn_0x8c_007898A0();
-	virtual void vfn_0x90_007898A0();
-	virtual void vfn_0x94_007898A0();
-	virtual void vfn_0x98_007898A0();
-	virtual void vfn_0x9c_007898A0();
-	virtual void vfn_0xa0_007898A0();
-	virtual void vfn_0xa4_007898A0();
-	virtual void vfn_0xa8_007898A0();
-	virtual void vfn_0xac_007898A0();
-	virtual void vfn_0xb0_007898A0();
-	virtual void vfn_0xb4_007898A0();
-	virtual void vfn_0xb8_007898A0();
-	virtual void vfn_0xbc_007898A0();
-	virtual void vfn_0xc0_007898A0();
-	virtual void vfn_0xc4_007898A0();
-	virtual void vfn_0xc8_007898A0();
-	virtual void vfn_0xcc_007898A0();
-	virtual cISC4BudgetSimulator_007898A0* GetBudgetSimulator();   // 0xd0
-};
 class cIGZFontSystem_007898A0
 {
 public:
@@ -352,14 +239,14 @@ public:
 	virtual void vfn_0x08_007898A0();
 	virtual void vfn_0x0c_007898A0();
 	virtual void vfn_0x10_007898A0();
-	virtual cIGZFont_007898A0* GetFont(uint32_t id);   // 0x14
+	virtual cIGZFont* GetFont(uint32_t id);   // 0x14
 };
-extern cISC4City_007898A0* DAT_00b43cec_007898A0;
+extern cISC4City* DAT_00b43cec_007898A0;
 cIGZFontSystem_007898A0* RZGetFontSystem_007898A0();              // 0x00913C72
 void FormatMoney_007898A0(__int64 value, cRZString& out);   // 0x005F9AB0
 void RZSprintf_007898A0(cRZString* out, const char* format, ...);   // 0x0090F574
 // evidence: the binary reads the window before the text pointer is released
-inline bool GetWinText_007898A0(cIGZWin* w, uint32_t id, cRZAutoRefCount<cIGZWinText_007898A0>& text)
+inline bool GetWinText_007898A0(cIGZWin* w, uint32_t id, cRZAutoRefCount<cIGZWinText>& text)
 {
 	return w->GetChildAs(id, 0x212cdc1f, text.AsPPVoid());
 }
@@ -463,7 +350,7 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 							{
 								departments[d]->GetDepartmentName(departmentName);
 								win->GetChildWindowFromIDRecursive(id)->SetCaption(departmentName);
-								cRZAutoRefCount<cIGZWinText_007898A0> text;
+								cRZAutoRefCount<cIGZWinText> text;
 								if (GetWinText_007898A0(win, id++, text))
 									text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d306));
 								FormatMoney_007898A0(departments[d]->GetTotalIncome() * costScale, valueText);
@@ -487,7 +374,7 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 						{
 							lineItems[item]->GetName(lineItemName);
 							win->GetChildWindowFromIDRecursive(id)->SetCaption(lineItemName);
-							cRZAutoRefCount<cIGZWinText_007898A0> text;
+							cRZAutoRefCount<cIGZWinText> text;
 							if (GetWinText_007898A0(win, id++, text))
 								text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d305));
 							FormatMoney_007898A0(lineItems[item]->GetIncome() * costScale, valueText);
@@ -545,7 +432,7 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 							{
 								departments[d]->GetDepartmentName(departmentName);
 								win->GetChildWindowFromIDRecursive(id)->SetCaption(departmentName);
-								cRZAutoRefCount<cIGZWinText_007898A0> text;
+								cRZAutoRefCount<cIGZWinText> text;
 								if (GetWinText_007898A0(win, id++, text))
 									text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d306));
 								FormatMoney_007898A0(departments[d]->GetTotalExpenses() * costScale, valueText);
@@ -623,7 +510,7 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 						lineItemName.clear();
 						lineItems[item]->GetName(lineItemName);
 						win->GetChildWindowFromIDRecursive(id)->SetCaption(lineItemName);
-						cRZAutoRefCount<cIGZWinText_007898A0> text;
+						cRZAutoRefCount<cIGZWinText> text;
 						if (GetWinText_007898A0(win, id++, text))
 							text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d305));
 						FormatMoney_007898A0(lineItems[item]->GetCurrentExpenses() * costScale, valueText);

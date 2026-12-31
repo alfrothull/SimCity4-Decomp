@@ -1,16 +1,11 @@
 #include <string>
 #include "cIGZVariant.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-struct cS3DVector3_004A34E0
-{
-	float x, y, z;
-	cS3DVector3_004A34E0() {}
-	cS3DVector3_004A34E0(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	cS3DVector3_004A34E0(const cS3DVector3_004A34E0 &src) : x(src.x), y(src.y), z(src.z) {}
-};
 
 // Assignment from another holder, as expanded at 0x004A3720: the source is read again after AddRef.
 template <class T> class cRZAutoRefCount
@@ -93,7 +88,7 @@ public:
 	virtual void vfn_0x14_004A34E0();
 	virtual void SetTextHeight(float opacity);   // 0x18
 	virtual void vfn_0x1c_004A34E0();
-	virtual void SetTextColor(cS3DVector3_004A34E0 color);   // 0x20
+	virtual void SetTextColor(cS3DVector3 color);   // 0x20
 	virtual void vfn_0x24_004A34E0();
 	virtual void SetAlpha(float alpha);   // 0x28
 };
@@ -111,7 +106,7 @@ public:
 	virtual void vfn_0x18_004A34E0();
 	virtual void vfn_0x1c_004A34E0();
 	virtual void vfn_0x20_004A34E0();
-	virtual bool SetPosition(const cS3DVector3_004A34E0 &position);   // 0x24
+	virtual bool SetPosition(const cS3DVector3 &position);   // 0x24
 };
 class cSC4TextDecalOccupant_004A34E0 : public cISC4TextDecal_004A34E0, public cTextDecalBase1_004A34E0, public cTextDecalBase2_004A34E0, public cISC4Occupant_004A34E0
 {
@@ -196,9 +191,9 @@ bool cDecalScriptHandler_004A34E0::DoMessage(cIGZScriptMessage_004A34E0 *message
 			cSC4TextDecalOccupant_004A34E0 *decal = new cSC4TextDecalOccupant_004A34E0;
 			decal->AddRef();
 			SetDecalID_004A34E0(decal->GetID());
-			decal->SetPosition(cS3DVector3_004A34E0(x, gTerrain_004A34E0->GetAltitude(x, z), z));
+			decal->SetPosition(cS3DVector3(x, gTerrain_004A34E0->GetAltitude(x, z), z));
 			decal->SetText(text);
-			decal->SetTextColor(cS3DVector3_004A34E0(red, green, blue));
+			decal->SetTextColor(cS3DVector3(red, green, blue));
 			decal->SetAlpha(alpha);
 			decal->SetTextHeight(opacity);
 		}

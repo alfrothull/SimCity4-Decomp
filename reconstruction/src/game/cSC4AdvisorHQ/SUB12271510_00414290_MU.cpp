@@ -7,76 +7,25 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cISC4AdviceSubject.h"
 
 // As cRZAutoRefCount.h, but operator= compares with the member and saves the old pointer only after the test.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_00414290(); virtual void vfn_0x04_00414290(); virtual void vfn_0x08_00414290(); virtual void vfn_0x0c_00414290(); virtual void vfn_0x10_00414290();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // The list nodes come from the framework's allocator service.
-class cIGZAllocatorService_00414290
-{
-public:
-	virtual void vfn_0x00_00414290(); virtual void vfn_0x04_00414290(); virtual void vfn_0x08_00414290();
-	virtual void *Allocate(uint32_t size);   // +0x0C
-	virtual void Deallocate(void *block);   // +0x10
-};
 class cRZAllocatorServicePtr_00414290   // releases the service, 0x00411870
 {
 public:
 	cRZAllocatorServicePtr_00414290() : service(0) {}
 	~cRZAllocatorServicePtr_00414290();
-	cIGZAllocatorService_00414290 *service;
+	cIGZAllocatorService *service;
 };
-extern cIGZAllocatorService_00414290 *gListAllocatorService_00414290;   // 0x00B207E4
+extern cIGZAllocatorService *gListAllocatorService_00414290;   // 0x00B207E4
 
 template <class T> class cRZListAllocator_00414290
 {
@@ -90,7 +39,7 @@ public:
 	template <class U> cRZListAllocator_00414290(const cRZListAllocator_00414290<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00414290 *Service_00414290()
+	static cIGZAllocatorService *Service_00414290()
 	{
 		if (gListAllocatorService_00414290 == 0)
 		{
@@ -167,12 +116,6 @@ public:
 };
 
 // Handed to the scripts together with a value: the object the text links to.
-class cISC4AdviceSubject_00414290 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00414290(); virtual void vfn_0x10_00414290(); virtual void vfn_0x14_00414290(); virtual void vfn_0x18_00414290();
-	virtual void SetObject(cIGZUnknown *target);   // +0x1c
-};
 class cISC4AdvisorScript_00414290
 {
 public:
@@ -180,12 +123,7 @@ public:
 	virtual void vfn_0x18_00414290(); virtual void vfn_0x1c_00414290(); virtual void vfn_0x20_00414290(); virtual void vfn_0x24_00414290(); virtual void vfn_0x28_00414290(); virtual void vfn_0x2c_00414290();
 	virtual void vfn_0x30_00414290();
 	virtual void SetVariable(const char *name, double value);                             // +0x34
-	virtual void SetLinkVariable(const char *name, double value, cISC4AdviceSubject_00414290 *link); // +0x38
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0c
+	virtual void SetLinkVariable(const char *name, double value, cISC4AdviceSubject *link); // +0x38
 };
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -257,7 +195,7 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 	tOccupantList_00414290 buildings;
 	float localFunding = 0.0f;
 	float departmentFunding = 0.0f;
-	cRZAutoRefCount<cISC4AdviceSubject_00414290> link;
+	cRZAutoRefCount<cISC4AdviceSubject> link;
 	cRZAutoRefCount<cIGZUnknown> target;
 	// One variable each for all five kinds of building: they keep their stack slots in the original.
 	cISC4Occupant_00414290 *leastFunded;

@@ -1,11 +1,8 @@
 //@@block 004D81D0
+#include "cS3DVector3.h"
 #define P4_004D81D0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define P16_004D81D0(a) P4_004D81D0(a##0) P4_004D81D0(a##1) P4_004D81D0(a##2) P4_004D81D0(a##3)
 template <class T> struct W_prmw_004D81D0 { T v; W_prmw_004D81D0() {} W_prmw_004D81D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004D81D0 &operator=(T x) { v = x; return *this; } };
-struct Vec81_004D81D0 {
-    float x, y, z;
-    inline Vec81_004D81D0(const float& a, const float& b, const float& c) : x(a), y(b), z(c) {}
-};
 struct IUnk81_004D81D0 {
     virtual bool QI(unsigned int, void**);
     virtual int AddRef();
@@ -13,8 +10,8 @@ struct IUnk81_004D81D0 {
 };
 struct Prop81_004D81D0 : IUnk81_004D81D0 {
     virtual void f0c_004D81D0(); virtual void f10(); virtual void f14(); virtual void f18(); virtual void f1c();
-    virtual void GetPos(Vec81_004D81D0*);
-    virtual void SetPos(const Vec81_004D81D0*);
+    virtual void GetPos(cS3DVector3*);
+    virtual void SetPos(const cS3DVector3*);
 };
 struct Occ81_004D81D0 : IUnk81_004D81D0 {
     virtual Prop81_004D81D0* GetOcc();
@@ -32,7 +29,7 @@ struct Sel81_004D81D0 : IUnk81_004D81D0 {
 };
 struct Rend81_004D81D0 {
     P16_004D81D0(a) P16_004D81D0(b) P16_004D81D0(c) P4_004D81D0(d0) P4_004D81D0(d1) P4_004D81D0(d2)
-    virtual bool PickRay(int, int, Vec81_004D81D0*, int, int);
+    virtual bool PickRay(int, int, cS3DVector3*, int, int);
     virtual void r61_004D81D0(); virtual void r62_004D81D0(); virtual void r63_004D81D0(); virtual void r64_004D81D0();
     virtual bool Pick(int, int, IUnk81_004D81D0*, Holder81_004D81D0**);
 };
@@ -44,7 +41,7 @@ struct SS81_004D81D0 {
     P4_004D81D0(a) P4_004D81D0(b) virtual void c0_004D81D0(); virtual void c1_004D81D0(); virtual void c2_004D81D0();
     virtual void Post(unsigned int, unsigned int, int, int, int);
 };
-struct VU81_004D81D0 { void Project(Vec81_004D81D0*); };
+struct VU81_004D81D0 { void Project(cS3DVector3*); };
 struct Sp81_004D81D0 { IUnk81_004D81D0* p; void** AsPP(); };
 void* FUN_005e55e0_004D81D0(unsigned int);
 void* FUN_005f5050_004D81D0(unsigned int);
@@ -100,7 +97,7 @@ bool Tool81_004D81D0::OnMouseDownL(int x, int z, unsigned int mod)
         Holder81_004D81D0* res = 0;
         if (!r->Pick(x, z, filt, &res))
         {
-            Vec81_004D81D0 v(DAT_00b21920_004D81D0, DAT_00b21920_004D81D0, DAT_00b21920_004D81D0);
+            cS3DVector3 v(DAT_00b21920_004D81D0, DAT_00b21920_004D81D0, DAT_00b21920_004D81D0);
             if (!r->PickRay(x, z, &v, 0, 1))
             {
                 if (filt)
@@ -148,7 +145,7 @@ bool Tool81_004D81D0::OnMouseDownL(int x, int z, unsigned int mod)
                 {
                     m2c = 1;
                     SetSelection_004D81D0(sp.p);
-                    Vec81_004D81D0 v(DAT_00b21920_004D81D0, DAT_00b21920_004D81D0, DAT_00b21920_004D81D0);
+                    cS3DVector3 v(DAT_00b21920_004D81D0, DAT_00b21920_004D81D0, DAT_00b21920_004D81D0);
                     ((Occ81_004D81D0*)sp.p)->GetOcc()->GetPos(&v);
                     DAT_00b43dd8_004D81D0->Project(&v);
                     m34 = (int)v.x - x;

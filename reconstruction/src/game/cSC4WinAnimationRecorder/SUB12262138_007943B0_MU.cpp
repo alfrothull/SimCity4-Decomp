@@ -1,32 +1,5 @@
 #include "cRZRect.h"
-
-typedef unsigned int uint32_t;
-
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_007943B0();
-	virtual void vfn_0x04_007943B0();
-	virtual void vfn_0x08_007943B0();
-	virtual void vfn_0x0c_007943B0();
-	virtual void vfn_0x10_007943B0();
-	virtual void vfn_0x14_007943B0();
-	virtual bool Lock(uint32_t flags);	// 0x18
-	virtual void Unlock(uint32_t flags);
-	virtual void vfn_0x20_007943B0();
-	virtual void vfn_0x24_007943B0();
-	virtual void vfn_0x28_007943B0();
-	virtual void vfn_0x2c_007943B0();
-	virtual void vfn_0x30_007943B0();
-	virtual void vfn_0x34_007943B0();
-	virtual void vfn_0x38_007943B0();
-	virtual void vfn_0x3c_007943B0();
-	virtual void vfn_0x40_007943B0();
-	virtual void vfn_0x44_007943B0();
-	virtual void vfn_0x48_007943B0();
-	virtual void vfn_0x4c_007943B0();
-	virtual void Fill(uint32_t color, const cRZRect *area, int flags);	// 0x50
-};
+#include "cIGZBuffer.h"
 
 bool DrawRectOutline_007943B0(cIGZBuffer *buffer, const cRZRect *area, uint32_t color, int width);	// 0x931180
 
@@ -152,7 +125,7 @@ bool cSC4WinAnimationRecorder_007943B0::GZPaint()
 {
 	if (mBuffer->Lock(0x8001))
 	{
-		mBuffer->Fill(GetFillColorNative(), &mArea, 0);
+		mBuffer->Fill(GetFillColorNative(), mArea, 0);
 		mBuffer->Unlock(0x8001);
 	}
 	if (mBuffer->Lock(0x8008))

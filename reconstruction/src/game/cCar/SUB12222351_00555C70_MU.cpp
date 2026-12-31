@@ -4,24 +4,10 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
 extern float kVectorDefault_00555C70;                // 00B22954, fill value of an unset vector component
 extern const float kUnitLength_00555C70;             // 00B0A088, 1.0f
-
-struct cS3DVector3_00555C70
-{
-	cS3DVector3_00555C70() : x(kVectorDefault_00555C70), y(kVectorDefault_00555C70), z(kVectorDefault_00555C70) {}
-	cS3DVector3_00555C70(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	cS3DVector3_00555C70(const cS3DVector3_00555C70 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_00555C70 &operator=(const cS3DVector3_00555C70 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_00555C70 &operator+=(const cS3DVector3_00555C70 &other) { x += other.x; y += other.y; z += other.z; return *this; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Scale(const float &factor) { x *= factor; y *= factor; z *= factor; }
-	float x, y, z;
-};
-inline cS3DVector3_00555C70 operator+(const cS3DVector3_00555C70 &a, const cS3DVector3_00555C70 &b) { return cS3DVector3_00555C70(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_00555C70 operator-(const cS3DVector3_00555C70 &a, const cS3DVector3_00555C70 &b) { return cS3DVector3_00555C70(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_00555C70 operator*(const cS3DVector3_00555C70 &a, float s) { return cS3DVector3_00555C70(a.x * s, a.y * s, a.z * s); }
 
 class cISC4NetworkManager_00555C70
 {
@@ -46,11 +32,11 @@ class cSC4Vehicle_00555C70
 public:
 	virtual void vfn_0x00_00555C70(); virtual void vfn_0x04_00555C70(); virtual void vfn_0x08_00555C70(); virtual void vfn_0x0C_00555C70();
 	virtual void vfn_0x10_00555C70(); virtual void vfn_0x14_00555C70(); virtual void vfn_0x18_00555C70();
-	virtual void GetPosition(cS3DVector3_00555C70 &position);   // +0x1C
+	virtual void GetPosition(cS3DVector3 &position);   // +0x1C
 	virtual void vfn_0x20_00555C70(); virtual void vfn_0x24_00555C70(); virtual void vfn_0x28_00555C70(); virtual void vfn_0x2C_00555C70();
 	virtual void vfn_0x30_00555C70(); virtual void vfn_0x34_00555C70(); virtual void vfn_0x38_00555C70();
-	virtual void GetOrientation(cS3DVector3_00555C70 &direction);   // +0x3C
-	virtual void MoveTo(const cS3DVector3_00555C70 &position, const cS3DVector3_00555C70 &direction);   // +0x40
+	virtual void GetOrientation(cS3DVector3 &direction);   // +0x3C
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	virtual float GetRadius();   // +0x44
 	virtual void vfn_0x48_00555C70(); virtual void vfn_0x4C_00555C70(); virtual void vfn_0x50_00555C70(); virtual void vfn_0x54_00555C70();
 	virtual void vfn_0x58_00555C70(); virtual void vfn_0x5C_00555C70(); virtual void vfn_0x60_00555C70(); virtual void vfn_0x64_00555C70();
@@ -99,12 +85,12 @@ public:
 	virtual void vfn_0x2A0_00555C70(); virtual void vfn_0x2A4_00555C70(); virtual void vfn_0x2A8_00555C70(); virtual void vfn_0x2AC_00555C70();
 	virtual void vfn_0x2B0_00555C70(); virtual void vfn_0x2B4_00555C70(); virtual void vfn_0x2B8_00555C70(); virtual void vfn_0x2BC_00555C70();
 	virtual void vfn_0x2C0_00555C70(); virtual void vfn_0x2C4_00555C70();
-	virtual void SetPathPos(const cS3DVector3_00555C70 &position);   // +0x2C8
+	virtual void SetPathPos(const cS3DVector3 &position);   // +0x2C8
 	virtual void vfn_0x2CC_00555C70();
-	virtual void SetPrevOrient(const cS3DVector3_00555C70 &direction);   // +0x2D0
+	virtual void SetPrevOrient(const cS3DVector3 &direction);   // +0x2D0
 	
 	char pad_0x04[0x58 - 0x04];
-	cS3DVector3_00555C70 direction;                     // +0x058
+	cS3DVector3 direction;                     // +0x058
 	char pad_0x64[0x2c4 - 0x64];
 };
 
@@ -133,46 +119,46 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 			car->SetDriveState(driveState);
 		}
 
-		cS3DVector3_00555C70 front;
-		cS3DVector3_00555C70 leaderDirection;
+		cS3DVector3 front(kVectorDefault_00555C70);
+		cS3DVector3 leaderDirection(kVectorDefault_00555C70);
 		leader->GetPosition(front);
 		leader->GetOrientation(leaderDirection);
 		front = front - leaderDirection * leader->GetRadius();
 
-		cS3DVector3_00555C70 position;
-		cS3DVector3_00555C70 carDirection;
+		cS3DVector3 position(kVectorDefault_00555C70);
+		cS3DVector3 carDirection(kVectorDefault_00555C70);
 		car->GetPosition(position);
 		car->GetOrientation(carDirection);
 		float radius = car->GetRadius();
-		cS3DVector3_00555C70 rear = position - carDirection * radius;
+		cS3DVector3 rear = position - carDirection * radius;
 
 		if (state && state->speed < 0.0f)
 		{
 			// in reverse the car stays in line with the vehicle
-			cS3DVector3_00555C70 behind = front - direction * radius * 2.0f;
+			cS3DVector3 behind = front - direction * radius * 2.0f;
 			rear.x = behind.x;
 			rear.z = behind.z;
 			rear.y = networkManager->GetAltitude(behind.x, behind.z);
 		}
 		else
 		{
-			cS3DVector3_00555C70 pull = front - rear;
+			cS3DVector3 pull = front - rear;
 			float length = pull.Length();
 			if (length > 0.00001f)
-				pull.Scale(kUnitLength_00555C70 / length);
+				pull *= kUnitLength_00555C70 / length;
 			else
 				pull = carDirection;
 			rear += (pull + carDirection) * 0.5f * GetActualSpeed_00555C70();
 		}
 
-		cS3DVector3_00555C70 newDirection = front - rear;
+		cS3DVector3 newDirection = front - rear;
 		float distance = newDirection.Length();
 		if (distance > 0.00001f)
-			newDirection.Scale(kUnitLength_00555C70 / distance);
+			newDirection *= kUnitLength_00555C70 / distance;
 		else
 			newDirection = carDirection;
 		// named: the binary reads the car's vtable only after this value is complete
-		cS3DVector3_00555C70 center = front - newDirection * radius;
+		cS3DVector3 center = front - newDirection * radius;
 		car->MoveTo(center, newDirection);
 		car->SetPathPos(front);
 		car->SetPrevOrient(newDirection);

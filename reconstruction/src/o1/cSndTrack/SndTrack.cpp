@@ -21,6 +21,7 @@
 #include "cRZString.h"
 #include <new>
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 class cIGZServiceBB1BD9A8;
 class cISndSync;
 class cISndIdSource;
@@ -342,17 +343,6 @@ public:
 	virtual void Bind(cIPropertyStore *store, cIGZUnknown *sound) = 0;     // +0x18
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cSndValue;
 class cIGZServiceBB1BD9A8;

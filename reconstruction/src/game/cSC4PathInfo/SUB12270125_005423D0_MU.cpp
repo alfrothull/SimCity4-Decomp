@@ -1,18 +1,11 @@
 // flags:
 #include <hash_map>
 #include <vector>
-
-struct cS3DVector3_005423D0
-{
-    float x, y, z;
-
-    cS3DVector3_005423D0() {}
-    cS3DVector3_005423D0(const cS3DVector3_005423D0 &other) : x(other.x), y(other.y), z(other.z) {}
-};
+#include "cS3DVector3.h"
 
 struct cSC4Path_005423D0
 {
-    std::vector<cS3DVector3_005423D0> points;
+    std::vector<cS3DVector3> points;
     int length;
     bool flag;
 };
@@ -60,7 +53,7 @@ void cSC4PathInfo_005423D0::AddReversedPaths()
                 {
                     cSC4Path_005423D0 &src = (*it).second;
                     path->points.reserve(src.points.size());
-                    for (std::vector<cS3DVector3_005423D0>::reverse_iterator r = src.points.rbegin(); r != src.points.rend(); ++r)
+                    for (std::vector<cS3DVector3>::reverse_iterator r = src.points.rbegin(); r != src.points.rend(); ++r)
                         path->points.push_back(*r);
                     path->length = src.length;
                     path->flag = src.flag;

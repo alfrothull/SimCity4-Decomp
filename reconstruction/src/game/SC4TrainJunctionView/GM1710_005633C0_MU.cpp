@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 005633C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -15,7 +16,6 @@ struct Vec3_005633C0 {
 };
 __forceinline Vec3_005633C0 operator-(const Vec3_005633C0 &a, const Vec3_005633C0 &b) { return Vec3_005633C0(a.x - b.x, a.y - b.y, a.z - b.z); }
 extern Vec3_005633C0 g_dirs_00b229b8[4][4];
-struct cIGZUnknown { virtual void QI_005633C0(); virtual void AddRef(); virtual void Release(); };
 struct cISC4AnimModel_005633C0 : virtual cIGZUnknown { virtual void Draw_005633C0(); };
 struct cResKey_005633C0 { unsigned t, g, i; };
 struct cTexFactory_005633C0 { V4 V1 V1 virtual void Get(cResKey_005633C0 *k, int *out); };

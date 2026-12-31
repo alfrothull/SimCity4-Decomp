@@ -114,6 +114,16 @@ def fork_point(ref, head):
     return min((base(r) for r in rs), key=lambda b: int(trees.git('rev-list', '--count', '%s..%s' % (b, head or 'HEAD'))))
 
 
+def behind(base, head):
+    """(the commit where the branch left the newest main branch known here, commits between) if `base` is older than that, else None"""
+    try:
+        fork = fork_point(None, head)
+    except trees.Fail:                                         # no main branch here
+        return None
+    n = int(trees.git('rev-list', '--count', '%s..%s' % (base, fork)))
+    return (fork, n) if n and trees.git('merge-base', base, fork).decode().strip() == base else None
+
+
 def contribution(ref, head, by, more=()):
     """(shard, [(path, why refused)]) of a contributor's clean-up: integrated sources, shared headers, one new header, statements about names by `by`.
     more: a shard of which only the reasons count (may_lose, accepted_rises, accepted), never its paths."""
@@ -167,7 +177,13 @@ def gate(ref, head, shard):
     new = trees.old_texts(head, good) if head else {p: trees.new_text(p) for p in good}
     for p in good:
         bad += [(p, w) for w in content(p, old[p], new[p], shard)]
-    return good, bad
+    return good, bad + [(p, 'NOT SCANNED, no other result about the file counts: %s' % w) for p, w in unread(new)]
+
+
+def unread(texts):
+    """[(path, why)] of the sources and headers, {path: bytes}, that the scanner cannot read to the end"""
+    rows = [(p, cxx.Source(texts[p].decode('latin-1')).unread) for p in sorted(texts) if texts[p] is not None and p.startswith((SRC, INC))]
+    return [x for x in rows if x[1]]
 
 
 def taken(ref, head, paths, shard, jobs=2):
@@ -299,7 +315,6 @@ def ratchet(ref, paths, shard):
     (a, i, qa), (b, j, qb) = issue_table(old, ho, common, ledger), issue_table(new, hn, common, ledger)
     gates = {i for i, g in counting().values() if g}
     fine = {(x['file'], x['rule']): x for x in shard.get('accepted_rises', ()) if str(x.get('reason', '')).strip()}
-    unread = [(p, cxx.Source(new[p].decode('latin-1')).unread) for p in sorted(new)]
     allow, worse, total = shard.get('may_rise', {}), [], collections.defaultdict(lambda: [0, 0])
     for p in b:
         x = a.get(p, collections.Counter())
@@ -311,7 +326,7 @@ def ratchet(ref, paths, shard):
                 why = y['reason'] if y and b[p][r] <= y.get('to', 0) else None
                 more = [(q, before(q, old.get(p))) for q in (qb[p, r] - qa[p, r])][:3]
                 worse.append((p, r, x[r], b[p][r], r in gates and not why, why, more))
-    return worse, {r: tuple(v) for r, v in total.items()}, (i, j), [x for x in unread if x[1]]
+    return worse, {r: tuple(v) for r, v in total.items()}, (i, j), unread(new)
 
 
 # --- no function lost

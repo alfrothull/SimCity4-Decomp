@@ -1,8 +1,6 @@
 #include <list>
 #include <map>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef int int32_t;
+#include "cIGZIStream.h"
 
 struct X_475F70_00476BD0 { X_475F70_00476BD0(); X_475F70_00476BD0(const X_475F70_00476BD0 &); void SetInt04(int v); int d[2]; };   // 0x0091307C, 0x0091272C, 0x009B2C1C
 struct E_475F70_00476BD0 { int a; X_475F70_00476BD0 b; };
@@ -14,30 +12,6 @@ struct cSC4HistoryRecord_00476BD0
 	uint32_t type;
 };
 
-class cIGZIStream_00476BD0
-{
-public:
-	virtual bool QueryInterface(uint32_t, void **);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GetUint8_00476BD0(unsigned char &);
-	virtual bool GetSint8_00476BD0(char &);
-	virtual bool GetUint16(uint16_t &);   // 0x1C
-	virtual bool GetSint32(int32_t &);    // 0x20
-	virtual bool GetUint32(uint32_t &);   // 0x24
-	virtual bool v10_00476BD0();
-	virtual bool v11_00476BD0();
-	virtual bool v12_00476BD0();
-	virtual bool v13_00476BD0();
-	virtual bool v14_00476BD0();
-	virtual bool v15_00476BD0();
-	virtual bool v16_00476BD0();
-	virtual bool v17_00476BD0();
-	virtual bool GetError();             // 0x48
-};
-
 typedef std::map<uint32_t, cSC4HistoryRecord_00476BD0> cSC4HistoryMap_00476BD0;
 
 class cSC4HistoryWarehouseSer_00476BD0
@@ -47,13 +21,13 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Write(void *s);
-	virtual bool Read(cIGZIStream_00476BD0 &s);
+	virtual bool Read(cIGZIStream &s);
 	virtual uint32_t GetGZCLSID();
 	cSC4HistoryMap_00476BD0 records;   // +4 (full object +0xC)
 };
 
 #pragma code_seg(".text$00476BD0")
-bool cSC4HistoryWarehouseSer_00476BD0::Read(cIGZIStream_00476BD0 &s)
+bool cSC4HistoryWarehouseSer_00476BD0::Read(cIGZIStream &s)
 {
 	uint16_t version;
 	s.GetUint16(version);

@@ -1,9 +1,14 @@
 #include <stddef.h>
 #include <vector>
 #include <map>
+#include "cISCPropertyHolder.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZVariant.h"
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+#include "cISC4FloraSimulator.h"
+#include "cISC4Occupant.h"
 
 // Command line; built by 0x914E14, destroyed by 0x419490.
 class cRZCmdLine_006B2F70
@@ -21,16 +26,8 @@ private:
 	std::vector<cRZString> arguments;   // +0x08
 	cRZString field_0x14, field_0x28;
 };
-class cRZRandom_006B2F70
-{
-public:
-	double RandomDoubleGaussian();   // 0x913777
-	double RandomDoubleUniform();    // 0x91372E
-};
 uint32_t ParseUint32_006B2F70(const char *text);   // 0x90FE93
 
-struct cISCPropertyHolder_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual bool HasProperty(uint32_t id); };                    // +0x0c
-struct cISC4Occupant_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual void vfn_0x14_006B2F70(); virtual cISCPropertyHolder_006B2F70 *AsPropertyHolder(); };               // +0x18
 struct cIGZVariantList_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual cIGZVariant *GetAt(int index); };                      // +0x14
 struct cIGZMessage2Standard_006B2F70
 {
@@ -46,27 +43,18 @@ struct cIGZMessage2Standard_006B2F70
 	virtual uint32_t GetData3();      // +0x4c
 };
 struct cISC4Simulator_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual bool IsRunning(); };   // +0x14
-struct cS3DVector3_006B2F70 { float x, y, z; };
 struct sCellRect_006B2F70 { int left, top, right, bottom; };
-struct cFloraInfo_006B2F70;
+struct cSC4StaticFloraData;
 extern std::vector<uint32_t> gFloraTypes_006B2F70;             // 0xB49044
-extern std::map<int, cFloraInfo_006B2F70 *> gFloraInfo_006B2F70;        // 0xB49050
+extern std::map<int, cSC4StaticFloraData *> gFloraInfo_006B2F70;        // 0xB49050
 extern std::map<int, int> gFloraFamilies_006B2F70;             // 0xB4905C, TODO(layout): element type not known here
 
-struct cISC4FloraSimulator_006B2F70
-{
-	virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual void vfn_0x14_006B2F70(); virtual void vfn_0x18_006B2F70();
-	virtual cFloraInfo_006B2F70 *GetStaticFloraData_006B2F70(uint32_t type);                            // +0x1c
-	virtual void vfn_0x20_006B2F70(); virtual void vfn_0x24_006B2F70(); virtual void vfn_0x28_006B2F70(); virtual void vfn_0x2c_006B2F70(); virtual void vfn_0x30_006B2F70(); virtual void vfn_0x34_006B2F70(); virtual void vfn_0x38_006B2F70(); virtual void vfn_0x3c_006B2F70();
-	virtual uint32_t GetBestFloraTypeForLocation_006B2F70(float x, float z, int *score);       // +0x40
-	virtual bool AddNewFloraOccupant_006B2F70(uint32_t type, cS3DVector3_006B2F70 *position, bool a);   // +0x44
-};
 struct cIGZMessageTarget2_006B2F70
 {
 	virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70();
 	virtual bool DoMessage(cIGZMessage2Standard_006B2F70 *message);   // +0x0c
 };
-struct cSC4FloraSimulator_006B2F70 : cISC4FloraSimulator_006B2F70, cIGZMessageTarget2_006B2F70
+struct cSC4FloraSimulator_006B2F70 : cISC4FloraSimulator, cIGZMessageTarget2_006B2F70
 {
 	char pad_0x08[0x18];           // TODO(layout): only the members used here are named
 	cISC4Simulator_006B2F70 *simulator;     // +0x20
@@ -79,14 +67,14 @@ struct cSC4FloraSimulator_006B2F70 : cISC4FloraSimulator_006B2F70, cIGZMessageTa
 	int cellCountX, cellCountZ;    // +0x38
 	uint32_t currentDate;          // +0x40
 	char pad_0x44[0x44];
-	cRZRandom_006B2F70 random;              // +0x88
+	cRZRandom random;              // +0x88
 	void EnableFlora_006B2F70(bool enable);                                // 0x6B19E0
 	bool DropSeed_006B2F70(uint32_t type, float x, float z);               // 0x6B0980
 	void DoDailySimulation_006B2F70();                                     // 0x6B16D0
 	void DoMonthlySimulation_006B2F70();                                   // 0x6B2CB0
 	void TerrainChanged_006B2F70(sCellRect_006B2F70 *cells);                        // 0x6B1AB0
-	void OccupantRemoved_006B2F70(cISC4Occupant_006B2F70 *occupant, uint32_t a);    // 0x6B1190
-	void OccupantInserted_006B2F70(cISC4Occupant_006B2F70 *occupant, uint32_t a);   // 0x6B04F0
+	void OccupantRemoved_006B2F70(cISC4Occupant *occupant, uint32_t a);    // 0x6B1190
+	void OccupantInserted_006B2F70(cISC4Occupant *occupant, uint32_t a);   // 0x6B04F0
 	void LoadFloraData_006B2F70();                                         // 0x6B0760
 	void LoadTuningParameters_006B2F70();                                  // 0x6B00F0
 	virtual bool DoMessage(cIGZMessage2Standard_006B2F70 *message);
@@ -160,7 +148,7 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 							if (x >= 0.0 && z >= 0.0 && x < cityWidth && z <= cityDepth)
 							{
 								int score;
-								DropSeed_006B2F70(GetBestFloraTypeForLocation_006B2F70(x, z, &score), x, z);
+								DropSeed_006B2F70(GetBestFloraTypeForLocation(x, z, reinterpret_cast<float &>(score)), x, z);
 							}
 						}
 					}
@@ -172,7 +160,7 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 	{
 		message->GetData1();
 		uint32_t instance = message->GetData2();
-		if (GetStaticFloraData_006B2F70(instance))
+		if (GetStaticFloraData(instance))
 		{
 			gFloraTypes_006B2F70.clear();
 			gFloraInfo_006B2F70.clear();
@@ -213,14 +201,14 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 		break;
 	case 0x99ef1143:
 	{
-		cISC4Occupant_006B2F70 *occupant = static_cast<cISC4Occupant_006B2F70 *>(message->GetVoid1());
+		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))
 			OccupantRemoved_006B2F70(occupant, message->GetData3());
 		break;
 	}
 	case 0x99ef1142:
 	{
-		cISC4Occupant_006B2F70 *occupant = static_cast<cISC4Occupant_006B2F70 *>(message->GetVoid1());
+		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))
 			OccupantInserted_006B2F70(occupant, message->GetData3());
 		break;
@@ -229,11 +217,11 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 	{
 		cIGZVariantList_006B2F70 *arguments = static_cast<cIGZVariantList_006B2F70 *>(message->GetVoid1());
 		uint32_t type = arguments->GetAt(0)->GetValUint32();
-		cS3DVector3_006B2F70 position;
+		cS3DVector3 position;
 		position.x = arguments->GetAt(1)->GetValFloat32();
 		position.y = arguments->GetAt(2)->GetValFloat32();
 		position.z = -1.0f;
-		AddNewFloraOccupant_006B2F70(type, &position, false);
+		AddNewFloraOccupant(type, reinterpret_cast<float *>(&position), false);
 		break;
 	}
 	}

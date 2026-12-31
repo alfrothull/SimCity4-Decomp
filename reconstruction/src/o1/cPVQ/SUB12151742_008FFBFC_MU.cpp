@@ -3,8 +3,8 @@
 // notifies the listeners waiting on it.
 #include <windows.h>
 #include "cRZString.h"
-#include "models/RZFile.h"
-#include "models/RZCriticalSection.h"
+#include "cRZFile.h"
+#include "cRZCriticalSection.h"
 
 class cIPageListener_008FFBFC
 {

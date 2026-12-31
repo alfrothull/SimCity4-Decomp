@@ -2,15 +2,10 @@
 #include <vector>
 #include <list>
 #include <hash_map>
+#include "cGZPersistResourceKey.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 
 struct cISC4NetworkOccupant_006258C0
 {

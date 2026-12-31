@@ -1,4 +1,6 @@
 #include <vector>
+#include "cS3DVector3.h"
+
 //@@block 004B2A20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -31,7 +33,6 @@ struct OList_004B2A20 {
     void Destroy();
     void Free() { Clear(); Node_004B2A20* h = head; GetA_004B2A20()->Del(h); }
 };
-struct Vec3_004B2A20 { float x, y, z; };
 struct RectI_004B2A20 { int l, t, r, b; };
 struct Ptr_004B2A20 {
     V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 V1 V1
@@ -46,7 +47,7 @@ template <class T> struct ARef_004B2A20 {
     T** AsPP() { return &p; }
 };
 struct Item_004B2A20 { virtual bool QI(unsigned, Ptr_004B2A20**); V4 V4 V1 V1 virtual void GetRect(RectI_004B2A20*); };
-struct Mgr_004B2A20 { V16 V16 V4 virtual bool Query(OList_004B2A20*, Vec3_004B2A20*, Vec3_004B2A20*, int, int); V4 V4 V1 V1 V1 virtual void Done(OList_004B2A20*); };
+struct Mgr_004B2A20 { V16 V16 V4 virtual bool Query(OList_004B2A20*, cS3DVector3*, cS3DVector3*, int, int); V4 V4 V1 V1 V1 virtual void Done(OList_004B2A20*); };
 struct Cls_004B2A20 {
     char pad_u1[0xa48]; Mgr_004B2A20* a48; int a4c;
     bool FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r, int m, int m2, int a5);
@@ -55,7 +56,7 @@ struct Cls_004B2A20 {
 bool Cls_004B2A20::FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r, int m, int m2, int a5)
 {
     OList_004B2A20 l;
-    Vec3_004B2A20 mn, mx;
+    cS3DVector3 mn, mx;
     mn.x = (float)((r->l - m) * 16);
     mn.z = (float)((r->t - m) * 16);
     mx.x = (float)((r->r + m + 1) * 16);

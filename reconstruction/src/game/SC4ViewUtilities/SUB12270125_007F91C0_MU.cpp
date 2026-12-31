@@ -1,24 +1,13 @@
 #include <vector>
-
-struct cS3DVector3_007F91C0
-{
-	float x, y, z;
-
-	cS3DVector3_007F91C0();                                   // 0x00409670
-	cS3DVector3_007F91C0(float x, float y, float z) : x(x), y(y), z(z) {}
-	cS3DVector3_007F91C0(const cS3DVector3_007F91C0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_007F91C0 &operator=(const cS3DVector3_007F91C0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-inline cS3DVector3_007F91C0 operator+(const cS3DVector3_007F91C0 &a, const cS3DVector3_007F91C0 &b) { return cS3DVector3_007F91C0(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_007F91C0 operator*(const cS3DVector3_007F91C0 &a, float s) { return cS3DVector3_007F91C0(a.x * s, a.y * s, a.z * s); }
+#include "cS3DVector3.h"
 
 struct cS3DMatrix3_007F91C0
 {
 	float m[3][3];
 };
-inline cS3DVector3_007F91C0 operator*(const cS3DMatrix3_007F91C0 &r, const cS3DVector3_007F91C0 &v)
+inline cS3DVector3 operator*(const cS3DMatrix3_007F91C0 &r, const cS3DVector3 &v)
 {
-	return cS3DVector3_007F91C0(
+	return cS3DVector3(
 		r.m[0][0] * v.x + r.m[0][1] * v.y + r.m[0][2] * v.z,
 		r.m[1][0] * v.x + r.m[1][1] * v.y + r.m[1][2] * v.z,
 		r.m[2][0] * v.x + r.m[2][1] * v.y + r.m[2][2] * v.z);
@@ -28,13 +17,13 @@ struct cS3DTransform_007F91C0
 	unsigned char changeCount;
 	unsigned char changeFlags;                       // +0x01, 1 translation, 2 scale, 4 rotation
 	cS3DMatrix3_007F91C0 rotation;                            // +0x04
-	cS3DVector3_007F91C0 position;                            // +0x28
+	cS3DVector3 position;                            // +0x28
 	float scale;                                     // +0x34
 };
 struct cPickRay_007F91C0
 {
-	cS3DVector3_007F91C0 origin;
-	cS3DVector3_007F91C0 direction;                           // +0x0c
+	cS3DVector3 origin;
+	cS3DVector3 direction;                           // +0x0c
 	char pad_0x18[0x28 - 0x18];
 	float distance;                                  // +0x28
 };
@@ -65,7 +54,7 @@ public:
 	cTriangleIterator_007F91C0();                             // 0x0080AE60
 	~cTriangleIterator_007F91C0();                            // 0x0080AE70
 	void Set(cMesh_007F91C0 *mesh, unsigned int group);       // 0x0080B320
-	bool GetNext(cS3DVector3_007F91C0 *triangle);             // 0x0080B3B0
+	bool GetNext(cS3DVector3 *triangle);             // 0x0080B3B0
 private:
 	int fields[11];
 };
@@ -79,8 +68,8 @@ bool IntersectRayMesh_007F91C0(cPickRay_007F91C0 *ray, cMesh_007F91C0 *mesh, con
 	if (mesh->header && mesh->header->triangleCount > 0)
 	{
 		cTriangleIterator_007F91C0 triangles;
-		cS3DVector3_007F91C0 corners[3];
-		cS3DVector3_007F91C0 moved[3];
+		cS3DVector3 corners[3];
+		cS3DVector3 moved[3];
 		for (unsigned int group = 0; group < mesh->primitives->groups.size(); ++group)
 		{
 			triangles.Set(mesh, group);

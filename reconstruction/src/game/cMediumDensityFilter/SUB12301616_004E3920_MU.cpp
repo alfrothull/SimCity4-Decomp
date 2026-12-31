@@ -1,74 +1,11 @@
 // Cell filter: is there a lot of a medium growth stage on the cell?
 // The answer for the last cell is cached.
 #include "cRZAutoRefCount.h"
+#include "cISC4Lot.h"
+#include "cISC4LotConfiguration.h"
+#include "cISC4LotManager.h"
 
-class cISC4LotConfiguration_004E3920
-{
-public:
-	virtual bool QueryInterface(unsigned int id, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	virtual void vfn_0xc();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual unsigned char GetGrowthStage();
-};
-
-class cISC4Lot_004E3920
-{
-public:
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void vfn_0x8();
-	virtual void vfn_0xc();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual cISC4LotConfiguration_004E3920 *GetLotConfiguration();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual int GetZoneType();
-};
-
-class cISC4LotManager_004E3920
-{
-public:
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void vfn_0x8();
-	virtual void vfn_0xc();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual cISC4Lot_004E3920 *GetLot(int x, int z, int flag);
-};
-
-extern cISC4LotManager_004E3920 *gLotManager_004E3920;
+extern cISC4LotManager *gLotManager_004E3920;
 
 class cMediumGrowthStageFilter_004E3920
 {
@@ -91,10 +28,10 @@ bool cMediumGrowthStageFilter_004E3920::Matches(int cellX, int cellZ)
 	if (cellX == lastX && cellZ == lastZ)
 		return lastResult;
 
-	cISC4Lot_004E3920 *lot = gLotManager_004E3920->GetLot(cellX, cellZ, 0);
+	cISC4Lot *lot = gLotManager_004E3920->GetLot(cellX, cellZ, 0);
 	if (lot)
 	{
-		cRZAutoRefCount<cISC4LotConfiguration_004E3920> configuration(lot->GetLotConfiguration());
+		cRZAutoRefCount<cISC4LotConfiguration> configuration(lot->GetLotConfiguration());
 		// an exit of its own, as in the matched filter for the high growth stage (0x004E3A10)
 		if (!configuration)
 		{

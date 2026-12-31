@@ -14,6 +14,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
 struct cGZMessage
@@ -242,18 +243,6 @@ public:
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cIGZWinSurfaceFactory : public cIGZUnknown
 {

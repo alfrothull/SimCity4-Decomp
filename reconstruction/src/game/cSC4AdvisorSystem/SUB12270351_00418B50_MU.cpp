@@ -1,10 +1,5 @@
 #include "cRZAutoRefCount.h"
-struct cIGZUnknown
-{
-    virtual bool QueryInterface(unsigned iid, void **object);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
+#include "gzcom.h"
 struct cISCLua_00418B50 : cIGZUnknown
 {
     virtual void vfn_0x0c_00418B50(); virtual void vfn_0x10_00418B50(); virtual void vfn_0x14_00418B50(); virtual void vfn_0x18_00418B50();

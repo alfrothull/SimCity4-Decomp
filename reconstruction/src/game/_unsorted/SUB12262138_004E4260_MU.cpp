@@ -2,12 +2,7 @@
 #include <map>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned int iid, void **ppv) = 0;
-    virtual unsigned int AddRef() = 0;
-    virtual unsigned int Release() = 0;
-};
+#include "gzcom.h"
 
 struct cS3DVector3_004E4260 {
     float x, y, z;

@@ -7,21 +7,7 @@
 #include "gzcom.h"
 #include "cRZUnknown.h"
 #include "cRZString.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_0094B210() = 0;
-	virtual void SetServiceID_0094B210(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_0094B210() = 0;
-	virtual bool IsServiceRunning_0094B210() = 0;
-	virtual void SetServiceRunning_0094B210(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_0094B210(uint32_t tickCount) = 0;
-	virtual bool OnIdle_0094B210(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_0094B210() = 0;
-};
+#include "cIGZSystemService.h"
 
 class cRZSystemService_0094B210 : public cIGZSystemService, public cRZUnknown
 {
@@ -33,16 +19,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual uint32_t GetServiceID_0094B210();
-	virtual void SetServiceID_0094B210(uint32_t id);
-	virtual int32_t GetServicePriority_0094B210();
-	virtual bool IsServiceRunning_0094B210();
-	virtual void SetServiceRunning_0094B210(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_0094B210(uint32_t tickCount);
-	virtual bool OnIdle_0094B210(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_0094B210();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 
 protected:
 	uint32_t serviceId;

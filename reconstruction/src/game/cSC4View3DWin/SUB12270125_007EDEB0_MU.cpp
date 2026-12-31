@@ -4,52 +4,14 @@
 #include <set>
 #include <vector>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZCOM.h"
+#include "cIGZMessageTarget2.h"
 struct cGZRect_007EDEB0
 {
 	int left, top, right, bottom;
@@ -174,11 +136,6 @@ class cIGZWinCustom_007EDEB0 : public cIGZUnknown
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 };
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);   // 0x0c
-};
 cIGZCOM *GZCOM();                                                            // 0x0090DDF1
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -259,11 +216,6 @@ class cISC4View3DWin_007EDEB0
 public:
 	virtual void vfn_0x00_p00_007EDEB0();
 };
-class cIGZMessageTarget2_007EDEB0
-{
-public:
-	virtual void vfn_0x00_p04_007EDEB0();
-};
 class cGZWin : public cIGZWin
 {
 public:
@@ -271,7 +223,7 @@ public:
 	cGZRect_007EDEB0 area;                                      // +0x0b4 of the view
 	char pad_0xb8[0xd8 - 0xb8];
 };
-class cSC4View3DWin_007EDEB0 : public cISC4View3DWin_007EDEB0, public cIGZMessageTarget2_007EDEB0, public cIGZWinProcFilter_007EDEB0, public cGZWin
+class cSC4View3DWin_007EDEB0 : public cISC4View3DWin_007EDEB0, public cIGZMessageTarget2, public cIGZWinProcFilter_007EDEB0, public cGZWin
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);

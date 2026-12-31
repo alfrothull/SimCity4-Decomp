@@ -1,15 +1,7 @@
 // Small functions of the Direct3D 7 driver area (nSGLDX7 / cDX7Obj, names inferred): a class id
 // getter, a factory, a deleting destructor, two MMX state helpers and two forwarding stubs.
 #include <xmmintrin.h>
-typedef unsigned int uint32_t;
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
+#include "gzcom.h"
 
 #pragma code_seg(".text$008DA490")
 uint32_t GetClassID8DA490()

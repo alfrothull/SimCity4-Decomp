@@ -10,78 +10,11 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZIStream;
-class cIGZOStream;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;
-	virtual bool GetUint32(uint32_t &v) = 0;
-	virtual bool GetSint64(int64_t &v) = 0;
-	virtual bool GetUint64(uint64_t &v) = 0;
-	virtual bool GetFloat32(float &v) = 0;
-	virtual bool GetFloat64(double &v) = 0;
-	virtual bool GetRZCharStr(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;
-	virtual bool GetGZSerializable(cIGZUnknown &s) = 0;
-	virtual bool GetVoid(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &out) = 0;
-	virtual bool Read(cIGZIStream &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-
-// event subject (location/object) of an advice; only the used slots
-class cISC4AdviceSubject : public cIGZUnknown
-{
-public:
-	virtual bool Slot3() = 0;
-	virtual bool Slot4() = 0;
-	virtual bool Slot5() = 0;
-	virtual bool Slot6() = 0;
-	virtual bool Slot7() = 0;
-	virtual bool Slot8() = 0;
-	virtual bool Slot9() = 0;
-	virtual bool Slot10() = 0;
-	virtual bool Slot11() = 0;
-	virtual bool Slot12() = 0;
-	virtual bool Clone(cISC4AdviceSubject **out) = 0;   // +0x34
-};
-
-class cISC4Advice;
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZSerializable.h"
+#include "cISC4Advice.h"
+#include "cISC4AdviceSubject.h"
 
 // gAdviceCounter: 0x00B207C4
 
@@ -103,37 +36,6 @@ public:
 };
 
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
-class cISC4Advice : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t id) = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Clone(cISC4Advice **out) = 0;
-	virtual int32_t GetMood() = 0;
-	virtual int32_t GetPriority() = 0;
-	virtual bool GetTrigger() = 0;
-	virtual cIGZString *GetTriggerString() = 0;
-	virtual int32_t GetGUID() = 0;
-	virtual int32_t GetAdvisorID() = 0;
-	virtual int32_t SetAdvisorID(int32_t id) = 0;
-	virtual int32_t GetSessionID() = 0;
-	virtual bool SetFlags(int32_t flags, bool on) = 0;
-	virtual bool CheckFlags(int32_t flags) = 0;
-	virtual int32_t GetFrequencyInDays() = 0;
-	virtual int32_t GetTimeOutInDays() = 0;
-	virtual cIGZString *GetTextTitle() = 0;
-	virtual int32_t GetTextTitleGUID() = 0;
-	virtual cIGZString *GetTextMessage() = 0;
-	virtual int32_t GetTextMessageGUID() = 0;
-	virtual bool DoLink(const cIGZString &name) = 0;
-	virtual void NotifyGlobalEffectTriggerChanged() = 0;
-	virtual bool SetEventSubject(cISC4AdviceSubject *subject) = 0;
-	virtual cISC4AdviceSubject *GetEventSubject() = 0;
-	virtual int32_t GetEventID() = 0;
-	virtual int32_t GetCommandID() = 0;
-	virtual bool UpdateText() = 0;
-};
-
 class cSC4Advice : public cISC4Advice, public cRZUnknown, public cIGZSerializable
 {
 public:
@@ -150,21 +52,21 @@ public:
 	virtual int32_t GetMood();
 	virtual int32_t GetPriority();
 	virtual bool GetTrigger();
-	virtual cIGZString *GetTriggerString();
-	virtual int32_t GetGUID();
+	virtual char *GetTriggerString();
+	virtual uint32_t GetGUID();
 	virtual int32_t GetAdvisorID();
-	virtual int32_t SetAdvisorID(int32_t id);
+	virtual void SetAdvisorID(int32_t id);
 	virtual int32_t GetSessionID();
 	virtual bool SetFlags(int32_t flags, bool on);
 	virtual bool CheckFlags(int32_t flags);
 	virtual int32_t GetFrequencyInDays();
 	virtual int32_t GetTimeOutInDays();
-	virtual cIGZString *GetTextTitle();
+	virtual char *GetTextTitle();
 	virtual int32_t GetTextTitleGUID();
-	virtual cIGZString *GetTextMessage();
+	virtual char *GetTextMessage();
 	virtual int32_t GetTextMessageGUID();
 	virtual bool DoLink(const cIGZString &name);
-	virtual void NotifyGlobalEffectTriggerChanged();
+	virtual void *NotifyGlobalEffectTriggerChanged();
 	virtual bool SetEventSubject(cISC4AdviceSubject *subject);
 	virtual cISC4AdviceSubject *GetEventSubject();
 	virtual int32_t GetEventID();

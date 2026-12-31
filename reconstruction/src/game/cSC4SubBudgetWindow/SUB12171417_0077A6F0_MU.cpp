@@ -1,6 +1,5 @@
 #include "cIGZWin.h"
-typedef unsigned int uint32_t;
-typedef int int32_t;
+#include "cIGZCOM.h"
 
 // object fetched from the framework COM by class id 0x4386d516 / iid 0x5386d516
 class cIGZWinBudgetView_0077A6F0
@@ -18,14 +17,6 @@ public:
 	virtual void SetCenter(uint32_t x, uint32_t y, uint32_t x2, uint32_t y2);   // 0x64
 };
 
-class cIGZCOM
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void* ppv);       // 0x0c
-};
 cIGZCOM* RZGetFramework_COM_0077A6F0();   // 0x0090DDF1
 
 class cSC4SubBudgetWindow_0077A6F0
@@ -80,7 +71,7 @@ void cSC4SubBudgetWindow_0077A6F0::SetupWindowBig(cIGZWin* w, uint32_t a, uint32
     view = 0;
     cIGZCOM* com = RZGetFramework_COM_0077A6F0();
     if (view) { cIGZWinBudgetView_0077A6F0* old = view; view = 0; old->Release(); }
-    if (com->GetClassObject(0x4386d516, 0x5386d516, &view))
+    if (com->GetClassObject(0x4386d516, 0x5386d516, reinterpret_cast<void **>(&view)))
     {
         uint32_t y = curY >> 1;
         uint32_t x = width >> 1;

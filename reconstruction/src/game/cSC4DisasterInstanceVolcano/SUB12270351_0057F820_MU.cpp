@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "cISC4DisasterInstanceVolcano.h"
 extern bool DAT_00b22bb9_0057F820;
 
 struct cSC4DisasterInstance_Primary_0057F820 {
@@ -8,16 +9,11 @@ struct cSC4DisasterInstance_Primary_0057F820 {
     virtual void StartDeformation_0057F820();
     virtual void EndDeformation_0057F820();
 };
-struct cISC4DisasterInstanceVolcano_0057F820 {
-    virtual void vfn_0x0_0057F820(); virtual void vfn_0x4_0057F820(); virtual void vfn_0x8_0057F820(); virtual void vfn_0xc_0057F820();
-    virtual void vfn_0x10_0057F820(); virtual void vfn_0x14_0057F820(); virtual void vfn_0x18_0057F820(); virtual int GetState_0057F820();
-    virtual bool SetState(int state);
-};
 struct cIGZMessageTarget2_Volcano_0057F820 {
     virtual void vfn_0x0_0057F820(); virtual void vfn_0x4_0057F820(); virtual void vfn_0x8_0057F820(); virtual void DoMessage();
 };
 // TODO(layout): only the fields used here are named
-struct cSC4DisasterInstanceVolcano_0057F820 : cSC4DisasterInstance_Primary_0057F820, cISC4DisasterInstanceVolcano_0057F820, cIGZMessageTarget2_Volcano_0057F820 {
+struct cSC4DisasterInstanceVolcano_0057F820 : cSC4DisasterInstance_Primary_0057F820, cISC4DisasterInstanceVolcano, cIGZMessageTarget2_Volcano_0057F820 {
     char pad_0xc[0x24 - 0xc];
     int state;
     char pad_0x28[0x40 - 0x28];

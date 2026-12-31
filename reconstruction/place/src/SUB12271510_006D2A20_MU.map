@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4NeighborsSimulator/SUB12271510_006D2A20_MU.cpp placed at their original addresses (tools/check.py)
 S __real@3ee4f8b580000000 .rdata$00AB1F80
-R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_006D2A20@@@@V?$ListAlloc_006D2A20@V?$cRZAutoRefCount@VcISC4RegionalCity_006D2A20@@@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@V?$ListAlloc_006D2A20@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@@@@_STL@@QAE@XZ
 R __real@4f800000
 R __real@3ff0000000000000
 R __real@0000000000000000

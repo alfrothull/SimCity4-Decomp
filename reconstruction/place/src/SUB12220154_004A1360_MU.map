@@ -1,4 +1,4 @@
 # COMDATs of src/game/_unsorted/SUB12220154_004A1360_MU.cpp placed at their original addresses (tools/check.py)
-R ?clear@?$_List_base@PAUcISC4Occupant_004A1360@@V?$ListAlloc@PAUcISC4Occupant_004A1360@@@@@_STL@@QAEXXZ
-R ??1?$_List_base@PAUcISC4Occupant_004A1360@@V?$ListAlloc@PAUcISC4Occupant_004A1360@@@@@_STL@@QAE@XZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
 R ??1?$deque@UEntry_004A1360@VisitedSet_004A1360@@V?$allocator@UEntry_004A1360@VisitedSet_004A1360@@@_STL@@@_STL@@QAE@XZ

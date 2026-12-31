@@ -2,14 +2,9 @@
 // cGZWinTextEdit_009BE111::ResizeWindowForExactLineHeights (class tables): makes the window as high as a
 // whole number of text lines. It runs with `this` adjusted to the subobject at +0xD8.
 #include "models/GZWinCore.h"
+#include "cIGZWinTextEdit.h"
 
-class cIGZWinTextEdit_009BE111 : public cIGZUnknown
-{
-public:
-	virtual bool ResizeWindowForExactLineHeights();   // TODO(layout): slot 43 of the interface
-};
-
-class cGZWinTextEdit_009BE111 : public cGZWin, public cIGZWinTextEdit_009BE111
+class cGZWinTextEdit_009BE111 : public cGZWin, public cIGZWinTextEdit
 {
 public:
 	virtual bool ResizeWindowForExactLineHeights();

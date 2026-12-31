@@ -5,22 +5,14 @@
 #include <hash_set>
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4City.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_0071A860(); virtual void vfn_0x04_0071A860(); virtual void vfn_0x08_0071A860(); virtual void vfn_0x0c_0071A860(); virtual void vfn_0x10_0071A860();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0071A860 {
-	virtual void vfn_0x00_0071A860(); virtual void vfn_0x04_0071A860(); virtual void vfn_0x08_0071A860();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_0071A860 { cIGZAllocatorService_0071A860 *p; ~AllocHold_0071A860(); };   // 0x411870
-extern cIGZAllocatorService_0071A860 *gOccupantListAllocator_0071A860;   // 0xB207E4
+struct AllocHold_0071A860 { cIGZAllocatorService *p; ~AllocHold_0071A860(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocator_0071A860;   // 0xB207E4
 
 template <class T> class ListAlloc_0071A860
 {
@@ -34,7 +26,7 @@ public:
 	template <class U> ListAlloc_0071A860(const ListAlloc_0071A860<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0071A860 *Service_0071A860()
+	static cIGZAllocatorService *Service_0071A860()
 	{
 		if (gOccupantListAllocator_0071A860 == 0)
 		{
@@ -92,12 +84,6 @@ public:
 	virtual bool PathConnectionExists(int networkMask, int side, int otherSide);   // +0xD4
 };
 
-struct cS3DVector3_0071A860
-{
-	float x, y, z;
-	cS3DVector3_0071A860() {}
-};
-
 class cISC4Occupant_0071A860
 {
 public:
@@ -106,37 +92,7 @@ public:
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_0071A860(); virtual void vfn_0x10_0071A860(); virtual void vfn_0x14_0071A860(); virtual void vfn_0x18_0071A860();
 	virtual void vfn_0x1C_0071A860();
-	virtual void GetPosition(cS3DVector3_0071A860 &position);   // +0x20
-};
-
-class cISC4City_0071A860
-{
-public:
-	virtual void vfn_0x00_0071A860(); virtual void vfn_0x04_0071A860(); virtual void vfn_0x08_0071A860(); virtual void vfn_0x0C_0071A860();
-	virtual void vfn_0x10_0071A860(); virtual void vfn_0x14_0071A860(); virtual void vfn_0x18_0071A860(); virtual void vfn_0x1C_0071A860();
-	virtual void vfn_0x20_0071A860(); virtual void vfn_0x24_0071A860(); virtual void vfn_0x28_0071A860(); virtual void vfn_0x2C_0071A860();
-	virtual void vfn_0x30_0071A860(); virtual void vfn_0x34_0071A860(); virtual void vfn_0x38_0071A860(); virtual void vfn_0x3C_0071A860();
-	virtual void vfn_0x40_0071A860(); virtual void vfn_0x44_0071A860(); virtual void vfn_0x48_0071A860(); virtual void vfn_0x4C_0071A860();
-	virtual void vfn_0x50_0071A860(); virtual void vfn_0x54_0071A860(); virtual void vfn_0x58_0071A860(); virtual void vfn_0x5C_0071A860();
-	virtual void vfn_0x60_0071A860(); virtual void vfn_0x64_0071A860(); virtual void vfn_0x68_0071A860(); virtual void vfn_0x6C_0071A860();
-	virtual void vfn_0x70_0071A860(); virtual void vfn_0x74_0071A860(); virtual void vfn_0x78_0071A860(); virtual void vfn_0x7C_0071A860();
-	virtual void vfn_0x80_0071A860(); virtual void vfn_0x84_0071A860(); virtual void vfn_0x88_0071A860(); virtual void vfn_0x8C_0071A860();
-	virtual void vfn_0x90_0071A860(); virtual void vfn_0x94_0071A860(); virtual void vfn_0x98_0071A860(); virtual void vfn_0x9C_0071A860();
-	virtual void vfn_0xA0_0071A860(); virtual void vfn_0xA4_0071A860(); virtual void vfn_0xA8_0071A860(); virtual void vfn_0xAC_0071A860();
-	virtual void vfn_0xB0_0071A860(); virtual void vfn_0xB4_0071A860(); virtual void vfn_0xB8_0071A860(); virtual void vfn_0xBC_0071A860();
-	virtual void vfn_0xC0_0071A860(); virtual void vfn_0xC4_0071A860(); virtual void vfn_0xC8_0071A860(); virtual void vfn_0xCC_0071A860();
-	virtual void vfn_0xD0_0071A860(); virtual void vfn_0xD4_0071A860(); virtual void vfn_0xD8_0071A860(); virtual void vfn_0xDC_0071A860();
-	virtual void vfn_0xE0_0071A860(); virtual void vfn_0xE4_0071A860(); virtual void vfn_0xE8_0071A860(); virtual void vfn_0xEC_0071A860();
-	virtual void vfn_0xF0_0071A860(); virtual void vfn_0xF4_0071A860(); virtual void vfn_0xF8_0071A860(); virtual void vfn_0xFC_0071A860();
-	virtual void vfn_0x100_0071A860(); virtual void vfn_0x104_0071A860(); virtual void vfn_0x108_0071A860(); virtual void vfn_0x10C_0071A860();
-	virtual void vfn_0x110_0071A860(); virtual void vfn_0x114_0071A860(); virtual void vfn_0x118_0071A860(); virtual void vfn_0x11C_0071A860();
-	virtual void vfn_0x120_0071A860(); virtual void vfn_0x124_0071A860(); virtual void vfn_0x128_0071A860(); virtual void vfn_0x12C_0071A860();
-	virtual void vfn_0x130_0071A860(); virtual void vfn_0x134_0071A860(); virtual void vfn_0x138_0071A860(); virtual void vfn_0x13C_0071A860();
-	virtual void vfn_0x140_0071A860(); virtual void vfn_0x144_0071A860(); virtual void vfn_0x148_0071A860(); virtual void vfn_0x14C_0071A860();
-	virtual void vfn_0x150_0071A860(); virtual void vfn_0x154_0071A860(); virtual void vfn_0x158_0071A860(); virtual void vfn_0x15C_0071A860();
-	virtual void vfn_0x160_0071A860(); virtual void vfn_0x164_0071A860(); virtual void vfn_0x168_0071A860(); virtual void vfn_0x16C_0071A860();
-	virtual void vfn_0x170_0071A860(); virtual void vfn_0x174_0071A860(); virtual void vfn_0x178_0071A860();
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
+	virtual void GetPosition(cS3DVector3 &position);   // +0x20
 };
 
 typedef std::vector<std::vector<unsigned long> > tPieceIDGrid_0071A860;
@@ -292,7 +248,7 @@ public:
 	}
 
 	char pad_0x04[0x14 - 0x04];
-	cISC4City_0071A860 *city;                                        // +0x014
+	cISC4City *city;                                        // +0x014
 	char pad_0x18[0x28 - 0x18];
 	int lastX;                                              // +0x028
 	int lastZ;                                              // +0x02c
@@ -400,10 +356,10 @@ void cSC4TrafficSimulator_0071A860::UpdateNetworkMap(int x1, int z1, int x2, int
 				occupant->Release();
 				continue;
 			}
-			cS3DVector3_0071A860 position;
+			cS3DVector3 position;
 			int cellX, cellZ;
 			occupant->GetPosition(position);
-			city->PositionToCell(position.x, position.z, &cellX, &cellZ);
+			city->PositionToCell(position.x, position.z, cellX, cellZ);
 			cISC4PathInfo_0071A860 *networkPieces = 0;
 			tCellLinks_0071A860 &cell = Cell_0071A860(cellX, cellZ);
 			for (int travelType = 0; travelType < 6; travelType++)

@@ -6,10 +6,9 @@
 #include <map>
 #include <set>
 #include "cGZCOMLibrary.h"
-
-class cIGZFramework : public cIGZUnknown
-{
-};
+#include "cRZCriticalSection.h"
+#include "cRZRandom.h"
+#include "cIGZFramework.h"
 
 class cIGZCOM;
 cIGZFramework *RZGetFramework();          // 0x008793EC
@@ -27,35 +26,6 @@ public:
 	virtual void Unused04();
 	virtual void Unused05();
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (see RZMessage2Standard.cpp)
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-class cRZRandom
-{
-public:
-	uint32_t RandomUint32Uniform(uint32_t limit);  // 0x009136B1
-private:
-	uint8_t state[0x18];
 };
 
 class cRZDate

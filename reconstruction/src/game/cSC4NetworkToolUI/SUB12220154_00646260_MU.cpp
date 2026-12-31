@@ -3,7 +3,7 @@
 #include <string>
 #include "cRZRect.h"
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cISC4BudgetSimulator.h"
 
 template <class T> struct cRZAutoRefCount {
 	T *object;
@@ -109,10 +109,6 @@ struct cBridgeTypes_00646260 {
 	virtual void vfn_0x90_00646260(); virtual void vfn_0x94_00646260(); virtual void vfn_0x98_00646260(); virtual void vfn_0x9c_00646260();
 	virtual bool GetIcon(int bridgeType, int *width, int *height); // +0xa0
 };
-struct cISC4BudgetSimulator_00646260 {
-	virtual void vfn_0x00_00646260(); virtual void vfn_0x04_00646260(); virtual void vfn_0x08_00646260(); virtual void vfn_0x0c_00646260(); virtual void vfn_0x10_00646260(); virtual void vfn_0x14_00646260();
-	virtual __int64 GetTotalFunds();                    // +0x18
-};
 class cSLBuffer_00646260 {
 public:
 	cSLBuffer_00646260(int a, int width, int height, int b, char c);   // 0x602B70
@@ -123,7 +119,7 @@ public:
 struct tBridgeEntry_00646260 { int bridgeType; int parameter; };
 bool CreateWindowFromResource_00646260(uint32_t group, cIGZWin *parent, uint32_t instance, uint32_t iid, void **out);   // 0x5F93F0
 void FormatMoney_00646260(__int64 amount, cRZString *out);           // 0x5F9AB0
-extern cISC4BudgetSimulator_00646260 *gBudget_00646260;                       // 0xB43D64
+extern cISC4BudgetSimulator *gBudget_00646260;                       // 0xB43D64
 
 struct cSC4NetworkToolUI_00646260 {
 	char pad_0x00[0x14];

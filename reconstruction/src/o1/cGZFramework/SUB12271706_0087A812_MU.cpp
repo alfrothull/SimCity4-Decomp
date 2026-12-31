@@ -12,6 +12,10 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZCriticalSection.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZSystemService.h"
 
 class cIGZApp_0087A812;
 class cIGZCOM;
@@ -19,41 +23,9 @@ class cIGZDebugStream_0087A812;
 class cIGZFrameworkHooks : public cIGZUnknown
 {
 };
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_0087A812() = 0;
-	virtual void SetServiceID_0087A812(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_0087A812() = 0;
-	virtual bool IsServiceRunning_0087A812() = 0;
-	virtual void SetServiceRunning_0087A812(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_0087A812(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_0087A812() { return 0; }
-};
 class cIGZUnknownEnumerator_0087A812;
 class cRZCmdLine_0087A812;
 class cRZExceptionNotification_0087A812;
-
-class cIGZOStream_0087A812 : public cIGZUnknown
-{
-};
-
-class cIGZIStream_0087A812 : public cIGZUnknown
-{
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 
 enum FrameworkState_0087A812
 {
@@ -91,9 +63,9 @@ public:
 	virtual void SetDebugStream_0087A812(cIGZDebugStream_0087A812 *debugStream) = 0;
 	virtual void SetDebugLevel_0087A812(int32_t level) = 0;
 	virtual int GetDebugLevel_0087A812() const = 0;
-	virtual cIGZOStream_0087A812 *StdOut_0087A812() = 0;
-	virtual cIGZOStream_0087A812 *StdErr_0087A812() = 0;
-	virtual cIGZIStream_0087A812 *StdIn_0087A812() = 0;
+	virtual cIGZOStream *StdOut_0087A812() = 0;
+	virtual cIGZOStream *StdErr_0087A812() = 0;
+	virtual cIGZIStream *StdIn_0087A812() = 0;
 	virtual bool GetStream_0087A812(int32_t streamNum, uint32_t iid, void **outPtr) = 0;
 	virtual bool SetStream_0087A812(int32_t streamNum, cIGZUnknown *stream) = 0;
 	virtual void SetApplication_0087A812(cIGZApp_0087A812 *app) = 0;
@@ -141,9 +113,9 @@ public:
 	virtual void SetDebugStream_0087A812(cIGZDebugStream_0087A812 *debugStream);
 	virtual void SetDebugLevel_0087A812(int32_t level);
 	virtual int GetDebugLevel_0087A812() const;
-	virtual cIGZOStream_0087A812 *StdOut_0087A812();
-	virtual cIGZOStream_0087A812 *StdErr_0087A812();
-	virtual cIGZIStream_0087A812 *StdIn_0087A812();
+	virtual cIGZOStream *StdOut_0087A812();
+	virtual cIGZOStream *StdErr_0087A812();
+	virtual cIGZIStream *StdIn_0087A812();
 	virtual bool GetStream_0087A812(int32_t streamNum, uint32_t iid, void **outPtr);
 	virtual bool SetStream_0087A812(int32_t streamNum, cIGZUnknown *stream);
 	virtual void SetApplication_0087A812(cIGZApp_0087A812 *app);
@@ -188,9 +160,9 @@ protected:
 	uint8_t cmdLine[0x3C];                 // +0xE8 cRZCmdLine_0087A812
 	bool inMainLoop;                       // +0x124
 	cIGZDebugStream_0087A812 *debugStream;          // +0x128
-	cRZAutoRefCount<cIGZOStream_0087A812> stdOut;   // +0x12C
-	cRZAutoRefCount<cIGZOStream_0087A812> stdErr;   // +0x130
-	cRZAutoRefCount<cIGZIStream_0087A812> stdIn;    // +0x134
+	cRZAutoRefCount<cIGZOStream> stdOut;   // +0x12C
+	cRZAutoRefCount<cIGZOStream> stdErr;   // +0x130
+	cRZAutoRefCount<cIGZIStream> stdIn;    // +0x134
 	int debugLevel;                        // +0x138
 	cRZExceptionNotification_0087A812 *exceptionNotification;  // +0x13C
 	bool hasQuit;                          // +0x140

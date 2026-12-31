@@ -6,23 +6,16 @@
 #include <list>
 #include <vector>
 #include <algorithm>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
+#include "cISC4Simulator.h"
+#include "gzcom.h"
 
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cIGZDate_0070D130;
+class cIGZDate;
 class cISC4LotConfiguration_0070D130;
 
 class cRZDate_0070D130
 {
 public:
-	cRZDate_0070D130(const cIGZDate_0070D130 &date);   // 0x009126F3
+	cRZDate_0070D130(const cIGZDate &date);   // 0x009126F3
 	virtual void NameOfDayString_0070D130(void *out, uint32_t format) const;
 	uint32_t dateCode;
 };
@@ -132,15 +125,6 @@ public:
 	virtual void vfn_0x44_0070D130();
 	virtual cISC4GrowthDemand_0070D130 *GetGrowthDemand();   // 0x48
 };
-class cISC4Simulator_0070D130 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0070D130();
-	virtual void vfn_0x10_0070D130();
-	virtual void vfn_0x14_0070D130();
-	virtual void vfn_0x18_0070D130();
-	virtual const cIGZDate_0070D130 *GetSimDate();   // 0x1c
-};
 class cISC4LotManager_0070D130 : public cIGZUnknown
 {
 public:
@@ -191,7 +175,7 @@ public:
 	virtual void vfn_0xbc_0070D130();
 	virtual uint16_t GetLotCount();   // 0xc0
 };
-extern cISC4Simulator_0070D130 *DAT_00b43d5c_0070D130;
+extern cISC4Simulator *DAT_00b43d5c_0070D130;
 extern cISC4LotManager_0070D130 *DAT_00b43d68_0070D130;
 
 class cISC4Lot_0070D130;

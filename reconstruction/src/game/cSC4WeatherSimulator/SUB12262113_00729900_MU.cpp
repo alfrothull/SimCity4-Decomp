@@ -3,16 +3,12 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4City.h"
+#include "cISC4WeatherSimulator.h"
 
-class cIGZMessageServer2_00729900 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00729900(); virtual void vfn_0x10_00729900();
-	virtual void AddNotification(class cIGZMessageTarget2_00729900 *target, uint32_t message);   // +0x14
-};
 class cISC4SerializationManager_00729900 : public cIGZUnknown
 {
 public:
@@ -20,48 +16,7 @@ public:
 	virtual void vfn_0x1c_00729900(); virtual void vfn_0x20_00729900(); virtual void vfn_0x24_00729900(); virtual void vfn_0x28_00729900();
 	virtual void vfn_0x2c_00729900(); virtual void vfn_0x30_00729900(); virtual void vfn_0x34_00729900(); virtual void vfn_0x38_00729900();
 	virtual void vfn_0x3c_00729900(); virtual void vfn_0x40_00729900(); virtual void vfn_0x44_00729900(); virtual void vfn_0x48_00729900();
-	virtual void RegisterTarget(class cIGZMessageTarget2_00729900 *target, int event, const cRZString &name, int version);   // +0x4c
-};
-class cISC4City_00729900 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00729900(); virtual void vfn_0x10_00729900(); virtual void vfn_0x14_00729900(); virtual void vfn_0x18_00729900();
-	virtual void vfn_0x1c_00729900(); virtual void vfn_0x20_00729900(); virtual void vfn_0x24_00729900(); virtual void vfn_0x28_00729900();
-	virtual void vfn_0x2c_00729900(); virtual void vfn_0x30_00729900(); virtual void vfn_0x34_00729900(); virtual void vfn_0x38_00729900();
-	virtual void vfn_0x3c_00729900(); virtual void vfn_0x40_00729900(); virtual void vfn_0x44_00729900(); virtual void vfn_0x48_00729900();
-	virtual void vfn_0x4c_00729900(); virtual void vfn_0x50_00729900(); virtual void vfn_0x54_00729900(); virtual void vfn_0x58_00729900();
-	virtual void vfn_0x5c_00729900(); virtual void vfn_0x60_00729900(); virtual void vfn_0x64_00729900(); virtual void vfn_0x68_00729900();
-	virtual void vfn_0x6c_00729900(); virtual void vfn_0x70_00729900(); virtual void vfn_0x74_00729900(); virtual void vfn_0x78_00729900();
-	virtual void vfn_0x7c_00729900(); virtual void vfn_0x80_00729900(); virtual void vfn_0x84_00729900(); virtual void vfn_0x88_00729900();
-	virtual void vfn_0x8c_00729900(); virtual void vfn_0x90_00729900(); virtual void vfn_0x94_00729900(); virtual void vfn_0x98_00729900();
-	virtual void vfn_0x9c_00729900(); virtual void vfn_0xa0_00729900(); virtual void vfn_0xa4_00729900(); virtual void vfn_0xa8_00729900();
-	virtual void vfn_0xac_00729900(); virtual void vfn_0xb0_00729900(); virtual void vfn_0xb4_00729900(); virtual void vfn_0xb8_00729900();
-	virtual void vfn_0xbc_00729900(); virtual void vfn_0xc0_00729900(); virtual void vfn_0xc4_00729900(); virtual void vfn_0xc8_00729900();
-	virtual void vfn_0xcc_00729900(); virtual void vfn_0xd0_00729900(); virtual void vfn_0xd4_00729900(); virtual void vfn_0xd8_00729900();
-	virtual void vfn_0xdc_00729900(); virtual void vfn_0xe0_00729900(); virtual void vfn_0xe4_00729900(); virtual void vfn_0xe8_00729900();
-	virtual void vfn_0xec_00729900(); virtual void vfn_0xf0_00729900(); virtual void vfn_0xf4_00729900(); virtual void vfn_0xf8_00729900();
-	virtual void vfn_0xfc_00729900(); virtual void vfn_0x100_00729900(); virtual void vfn_0x104_00729900(); virtual void vfn_0x108_00729900();
-	virtual void vfn_0x10c_00729900(); virtual void vfn_0x110_00729900(); virtual void vfn_0x114_00729900(); virtual void vfn_0x118_00729900();
-	virtual void vfn_0x11c_00729900(); virtual void vfn_0x120_00729900(); virtual void vfn_0x124_00729900(); virtual void vfn_0x128_00729900();
-	virtual void vfn_0x12c_00729900(); virtual void vfn_0x130_00729900(); virtual void vfn_0x134_00729900(); virtual void vfn_0x138_00729900();
-	virtual void vfn_0x13c_00729900(); virtual void vfn_0x140_00729900(); virtual void vfn_0x144_00729900(); virtual void vfn_0x148_00729900();
-	virtual void vfn_0x14c_00729900(); virtual void vfn_0x150_00729900(); virtual void vfn_0x154_00729900(); virtual void vfn_0x158_00729900();
-	virtual void vfn_0x15c_00729900(); virtual void vfn_0x160_00729900();
-	virtual float SizeX();   // +0x164
-	virtual float SizeZ();   // +0x168
-	virtual float CellWidthX();   // +0x16c
-	virtual float CellWidthZ();   // +0x170
-};
-class cISC4WeatherSimulator_00729900 : public cIGZUnknown
-{
-public:
-	virtual bool Init();   // +0x0c
-};
-class cIGZSerializable_00729900 : public cIGZUnknown
-{
-};
-class cIGZMessageTarget2_00729900 : public cIGZUnknown
-{
+	virtual void RegisterTarget(class cIGZMessageTarget2 *target, int event, const cRZString &name, int version);   // +0x4c
 };
 
 // The game's vector takes the fill value of resize() by reference, the build's by value.
@@ -116,12 +71,12 @@ private:
 	int index, current, step;
 };
 
-extern cIGZMessageServer2_00729900 *gMessageServer_00729900;                 // 0x00B43CCC
-extern cISC4City_00729900 *gCity_00729900;                                   // 0x00B43CEC
+extern cIGZMessageServer2 *gMessageServer_00729900;                 // 0x00B43CCC
+extern cISC4City *gCity_00729900;                                   // 0x00B43CEC
 extern cIGZUnknown *gSharedPart_00729900;                           // 0x00B43CF4
 extern cISC4SerializationManager_00729900 *gSerializationManager_00729900;   // 0x00B43D5C
 
-class cSC4WeatherSimulator_00729900 : public cISC4WeatherSimulator_00729900, public cIGZSerializable_00729900, public cIGZMessageTarget2_00729900
+class cSC4WeatherSimulator_00729900 : public cISC4WeatherSimulator, public cIGZSerializable, public cIGZMessageTarget2
 {
 public:
 	virtual bool Init();
@@ -134,7 +89,7 @@ private:
 	bool isInitialized;                  // +0x10
 	char pad_0x11[7];
 	bool isLoaded;                       // +0x18
-	cISC4City_00729900 *city;                     // +0x1c
+	cISC4City *city;                     // +0x1c
 	cISC4SerializationManager_00729900 *serializationManager;   // +0x20
 	uint32_t field_0x24;
 	cIGZUnknown *field_0x28;

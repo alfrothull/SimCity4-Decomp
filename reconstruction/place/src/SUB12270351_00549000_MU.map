@@ -1,6 +1,6 @@
 # COMDATs of src/game/cTargetSeeker/SUB12270351_00549000_MU.cpp placed at their original addresses (tools/check.py)
-R ??4?$cRZAutoRefCount@VcISC4Occupant_00549000@@@@QAEAAV0@PAVcISC4Occupant_00549000@@@Z
-R ?SetAutomatonTarget_00549000@cTargetSeeker_00549000@@QAEXPAVcISC4FireOccupant_00549000@@_N@Z
+R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
+R ?SetAutomatonTarget_00549000@cTargetSeeker_00549000@@QAEXPAVcISC4FireOccupant@@_N@Z
 R ?SetBuildingTarget_00549000@cTargetSeeker_00549000@@QAEXPAVcISC4ToxicOccupant_00549000@@_N@Z
-R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4Occupant_00549000@@@@V?$ListAlloc_00549000@V?$cRZAutoRefCount@VcISC4Occupant_00549000@@@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4Occupant@@@@V?$ListAlloc_00549000@V?$cRZAutoRefCount@VcISC4Occupant@@@@@@@_STL@@QAE@XZ
 R __real@00000000

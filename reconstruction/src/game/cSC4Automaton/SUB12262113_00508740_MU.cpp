@@ -1,21 +1,6 @@
 #include <math.h>
 #include "gzcom.h"
-
-struct cS3DVector3_00508740
-{
-	float x, y, z;
-
-	cS3DVector3_00508740() {}
-	cS3DVector3_00508740(float x, float y, float z) : x(x), y(y), z(z) {}
-	cS3DVector3_00508740(const cS3DVector3_00508740 &other) : x(other.x), y(other.y), z(other.z) {}
-
-	cS3DVector3_00508740 &operator=(const cS3DVector3_00508740 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_00508740 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
-	cS3DVector3_00508740 operator+(const cS3DVector3_00508740 &other) const { return cS3DVector3_00508740(x + other.x, y + other.y, z + other.z); }
-	cS3DVector3_00508740 operator-(const cS3DVector3_00508740 &other) const { return cS3DVector3_00508740(x - other.x, y - other.y, z - other.z); }
-	cS3DVector3_00508740 operator*(float scale) const { return cS3DVector3_00508740(x * scale, y * scale, z * scale); }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
+#include "cS3DVector3.h"
 
 extern float kOne_00508740;   // 0x00B09978
 
@@ -63,7 +48,7 @@ public:
 	virtual void vfn_0xa4_00508740() = 0;
 	virtual void vfn_0xa8_00508740() = 0;
 	virtual void vfn_0xac_00508740() = 0;
-	virtual void MoveOccupant(const cS3DVector3_00508740 &from, const cS3DVector3_00508740 &to, uint32_t type) = 0;   // +0xb0
+	virtual void MoveOccupant(const cS3DVector3 &from, const cS3DVector3 &to, uint32_t type) = 0;   // +0xb0
 };
 
 class cISC4City_00508740 : public cIGZUnknown
@@ -149,7 +134,7 @@ public:
 	virtual void vfn_0x34_00508740() = 0;
 	virtual void vfn_0x38_00508740() = 0;
 	virtual void vfn_0x3c_00508740() = 0;
-	virtual void MoveTo_00508740(const cS3DVector3_00508740 &position, const cS3DVector3_00508740 &direction) = 0;   // +0x40
+	virtual void MoveTo_00508740(const cS3DVector3 &position, const cS3DVector3 &direction) = 0;   // +0x40
 	virtual void vfn_0x44_00508740() = 0;
 	virtual void vfn_0x48_00508740() = 0;
 	virtual void vfn_0x4c_00508740() = 0;
@@ -268,9 +253,9 @@ public:
 
 private:
 	char pad_0x04[0x3c];
-	cS3DVector3_00508740 position;      // +0x40
-	cS3DVector3_00508740 destination;   // +0x4c
-	cS3DVector3_00508740 direction;     // +0x58
+	cS3DVector3 position;      // +0x40
+	cS3DVector3 destination;   // +0x4c
+	cS3DVector3 direction;     // +0x58
 	char pad_0x64[0x30];
 	float actualSpeed;         // +0x94
 	char pad_0x98[0x108];
@@ -289,16 +274,16 @@ bool cSC4Automaton_00508740::DoAnimationTick(int time, float elapsed)
 		if (destination.x < 0.0f || destination.y < 0.0f || destination.z < 0.0f)
 			destination = position;
 
-		cS3DVector3_00508740 toDestination = destination - position;
-		cS3DVector3_00508740 oldPosition = position;
+		cS3DVector3 toDestination = destination - position;
+		cS3DVector3 oldPosition = position;
 		float distance = toDestination.Length();
 		if (distance > 0.01f)
 		{
 			toDestination *= kOne_00508740 / distance;
 			direction = toDestination;
 
-			cS3DVector3_00508740 velocity = direction * GetCurrentSpeed_00508740();
-			cS3DVector3_00508740 newPosition = velocity * GetSpeedModifier_00508740() * elapsed + position;
+			cS3DVector3 velocity = direction * GetCurrentSpeed_00508740();
+			cS3DVector3 newPosition = velocity * GetSpeedModifier_00508740() * elapsed + position;
 			if (!CheckAutomataFlag_00508740(0x20000))
 				gCity_00508740->GetOccupantManager()->MoveOccupant(position, newPosition, 0xc49);
 			MoveTo_00508740(newPosition, direction);

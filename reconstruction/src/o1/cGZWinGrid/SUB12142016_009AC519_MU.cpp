@@ -1,19 +1,8 @@
 // flags: o1
+#include "gzcom.h"
 // cGZWinGrid_009AC519::SetCellFormat (vtable slot 85): sets the format of the whole
 // grid (row and column -1), of a column (row -1), of a row (column -1) or of
 // one cell, holding a reference to the format's font.
-typedef int int32_t;
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef short int16_t;
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 // (a row/column/cell format: the font first; 0x24 bytes)
 struct cGridFormatBase_009AC519

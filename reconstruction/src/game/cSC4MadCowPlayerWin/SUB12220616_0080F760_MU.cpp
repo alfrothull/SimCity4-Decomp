@@ -1,5 +1,8 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_0080F760(n) SLOT_(n)
 #define SLOT4_0080F760(n) SLOT_0080F760(n##0) SLOT_0080F760(n##4) SLOT_0080F760(n##8) SLOT_0080F760(n##c)
@@ -15,26 +18,9 @@ public:
 	virtual cGZSize_0080F760 GetResolution();                                             // +0x24, the name is a guess
 };
 cIGZGraphicSystem *RZGetGraphicSystem();                                         // 0x00913C1A
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);    // +0x0c
-};
 cIGZCOM *GZCOM();                                                                // 0x0090DDF1
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	SLOT_0080F760(0x0c) SLOT_0080F760(0x10)
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **service); // +0x14
-};
 cIGZFramework *RZGetFramework();                                                 // 0x008793EC
-class cIGZMessageTarget_0080F760;
-class cIGZMessageServer_0080F760 : public cIGZUnknown
-{
-public:
-	SLOT_0080F760(0x0c) SLOT_0080F760(0x10)
-	virtual bool AddNotification(cIGZMessageTarget_0080F760 *target, uint32_t type);      // +0x14
-};
+class cIGZMessageTarget;
 class cIGZDecoderControl_0080F760 : public cIGZUnknown                                       // interface 0x09d002d2, the name is a guess
 {
 public:
@@ -43,7 +29,7 @@ public:
 class cIGZMessageServerHost_0080F760 : public cIGZUnknown                                 // interface 0x3ac7a210, the name is a guess
 {
 public:
-	virtual cIGZMessageServer_0080F760 *GetMessageServer();                               // +0x0c
+	virtual cIGZMessageServer *GetMessageServer();                               // +0x0c
 };
 template <class T, uint32_t iid, uint32_t srvid> class cRZSysServPtr
 {
@@ -69,8 +55,8 @@ public:
 	bool Init();                                                                 // 0x0099C2C3
 	char pad_0x04[0xd8 - 4];
 };
-class cIGZMessageTarget_0080F760 { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj); };
-class cRZMessageTargetBase_0080F760 : public virtual cIGZMessageTarget_0080F760 {};                // the vbptr at +0xd8
+class cIGZMessageTarget { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj); };
+class cRZMessageTargetBase_0080F760 : public virtual cIGZMessageTarget {};                // the vbptr at +0xd8
 class cVideoWin_0080F760 : public cGZWin, public cRZMessageTargetBase_0080F760                     // the name is a guess
 {
 public:
@@ -124,7 +110,7 @@ bool cVideoWin_0080F760::Init()
 			cRZAutoRefCount<cIGZMessageServerHost_0080F760> host;
 			if (service->QueryInterface(0x3ac7a210, host.AsPPVoid()))
 			{
-				cIGZMessageServer_0080F760 *server = host->GetMessageServer();
+				cIGZMessageServer *server = host->GetMessageServer();
 				if (server)
 					server->AddNotification(this, 0x1a10630a);
 			}

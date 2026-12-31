@@ -1,6 +1,9 @@
 #include <map>
 #include <list>
 #include <vector>
+#include "cRZRandom.h"
+#include "cISC4Demand.h"
+#include "cISC4Simulator.h"
 
 #define SLOT_00699890(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_00699890(n) SLOT_00699890(n##0) SLOT_00699890(n##4) SLOT_00699890(n##8) SLOT_00699890(n##c)
@@ -12,12 +15,6 @@ struct tDevelopmentSite_00699890
 	int field_0x08;
 };
 typedef std::vector<tDevelopmentSite_00699890> tDevelopmentSiteList_00699890;
-class cISC4Demand_00699890
-{
-public:
-	SLOT4_00699890(0) SLOT4_00699890(1) SLOT4_00699890(2)
-	virtual float QueryActiveDemandValue();                             // +0x30
-};
 class cISC4Developer_00699890
 {
 public:
@@ -26,27 +23,16 @@ public:
 	SLOT4_00699890(2)
 	virtual tDevelopmentSiteList_00699890 *GetSites();              // +0x30
 	SLOT_00699890(34) SLOT_00699890(38) SLOT_00699890(3c) SLOT_00699890(40) SLOT_00699890(44)
-	virtual cISC4Demand_00699890 *GetDemand();                      // +0x48
+	virtual cISC4Demand *GetDemand();                      // +0x48
 };
-class cIGZDate_00699890
+class cIGZDate
 {
 public:
 	SLOT4_00699890(0) SLOT4_00699890(1) SLOT4_00699890(2) SLOT4_00699890(3) SLOT4_00699890(4) SLOT4_00699890(5) SLOT_00699890(60) SLOT_00699890(64)
 	virtual unsigned int DayNumber();                     // +0x68
 };
-class cISC4Simulator_00699890
-{
-public:
-	SLOT4_00699890(0) SLOT_00699890(10) SLOT_00699890(14) SLOT_00699890(18)
-	virtual cIGZDate_00699890 *GetSimDate();                        // +0x1c
-};
-class cRZRandom_00699890
-{
-public:
-	unsigned int RandomUint32Uniform(unsigned int limit);  // 0x9136B1
-};
-extern cISC4Simulator_00699890 *DAT_00b43d5c_00699890;
-extern cRZRandom_00699890 DAT_00b485f0_00699890;
+extern cISC4Simulator *DAT_00b43d5c_00699890;
+extern cRZRandom DAT_00b485f0_00699890;
 
 struct tScheduledDevelopment_00699890
 {

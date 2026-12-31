@@ -1,5 +1,7 @@
 // NM 0056F510 watercraft SetPath: draft bugs fixed (GetPos wrote a temp instead of a; dx/dy/dz order; sqrt compare form) -> size 344=orig; only stack layout differs (orig cell c lowest at esp+0xc, ours highest); declaration order/scope/element-type variants no change
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+#include "cS3DVector3.h"
+
 struct cSC4Watercraft_00a9da8c_VT_0056F510 {        // vtable 00a9da8c, 4 slots (OpenSC4 ABI tables)
     virtual int slot0_0056F510(int, int);   // +0x0
     virtual int slot1_0056F510();   // +0x4
@@ -91,7 +93,6 @@ struct cSC4Watercraft_00a9db30_VT_0056F510 {        // vtable 00a9db30, 34 slots
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 void __cdecl FUN_0090cf63_0056F510(void *);
 struct VU56_0056F510 {
@@ -100,9 +101,8 @@ struct VU56_0056F510 {
     __forceinline ~VU56_0056F510() { if (b) FUN_0090cf63_0056F510(b); }
 };
 struct Ce56_0056F510 { short x, z; int _pad_prm[2]; };
-struct V356_0056F510 { float x, y, z; };
 struct Rd56_0056F510 { char pad_u1[0x18]; int SetData(VU56_0056F510 *); char GetNext(Ce56_0056F510 *); };
-struct Ob56_0056F510 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual void GetPos(V356_0056F510 *); };
+struct Ob56_0056F510 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual void GetPos(cS3DVector3 *); };
 struct Ter56_0056F510 { V16 V4 V4 V4 V1 virtual float H(); };
 struct App56_0056F510 { V64 V16 V16 V1 virtual void CellToWorld(int, int, float *, float *); };
 extern Ter56_0056F510 *DAT_00b43cf4_0056F510;
@@ -127,10 +127,10 @@ struct Wc56_0056F510 { V16 V1 virtual float Range(); char pad_u2[0x314]; Ob56_00
         if ((float)sqrt(dz * dz + dy * dy + dx * dx) > lim) break;
 HEAD
     while (s->obj) {
-        struct { V356_0056F510 b; V356_0056F510 a; } L;
+        struct { cS3DVector3 b; cS3DVector3 a; } L;
         Ce56_0056F510 c;
         if (!s->rd.GetNext(&c)) break;
-        V356_0056F510 &a = L.a; V356_0056F510 &b = L.b;
+        cS3DVector3 &a = L.a; cS3DVector3 &b = L.b;
         LOOPBODY
     }
 }

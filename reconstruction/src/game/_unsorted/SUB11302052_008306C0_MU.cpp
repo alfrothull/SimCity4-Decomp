@@ -1,8 +1,4 @@
-struct cIGZUnknown {
-    virtual int QueryInterface(unsigned iid, void **out);
-    virtual int AddRef();
-    virtual int Release();
-};
+#include "gzcom.h"
 struct cOwned_008306C0 { virtual ~cOwned_008306C0(); };
 void __cdecl operator_delete_5E5620_008306C0(void *p);
 struct cObj830690_008306C0 {

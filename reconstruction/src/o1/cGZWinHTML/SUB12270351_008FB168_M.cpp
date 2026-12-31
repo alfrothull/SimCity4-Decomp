@@ -1,7 +1,8 @@
 // flags: o1
 // cGZWinHTML (vtables 0xACD0D8, +0xD8 0xACD050, +0xDC 0xACD040): LoadURL.
 #include "models/GZWinCore.h"
-#include "models/RZCriticalSection.h"
+#include "cRZCriticalSection.h"
+#include "cIGZMessageTarget2.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
 
@@ -71,7 +72,6 @@ struct cURL
 };
 
 // the framework's document loader (slot +0x40 as in the integrated cGZWWWSystem::LoadDocument, 0x008F833D)
-class cIGZMessageTarget2;
 class cIGZWWWSystem : public cIGZUnknown
 {
 public:
@@ -105,12 +105,6 @@ public:
 	virtual void vfn_0x5c() = 0; virtual void CancelCurrentLoadRequest() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0;
 	virtual void vfn_0x6c() = 0; virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0;
 	virtual void vfn_0x7c() = 0; virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message) = 0;
 };
 
 class cGZWinHTML : public cGZWin, public cIGZWinHTML, public cIGZMessageTarget2

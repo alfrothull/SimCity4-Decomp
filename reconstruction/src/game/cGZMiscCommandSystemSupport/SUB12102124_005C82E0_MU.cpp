@@ -1,5 +1,6 @@
 #include <set>
 #include <map>
+#include "cRZRandom.h"
 typedef unsigned int uint32_t;
 
 class cRZAutoMsg2Notification_005C82E0 {
@@ -8,10 +9,6 @@ public:
     bool AddMessageType(uint32_t type);
 protected:
     std::set<uint32_t> msgTypes;
-};
-class cRZRandom_005C82E0 {
-public:
-    cRZRandom_005C82E0(uint32_t seed);   // 0x913A5C
 };
 
 class cSC4MsgHandlerBase_005C82E0 {
@@ -32,7 +29,7 @@ public:
     int n1c_005C82E0;
     std::map<uint32_t, Entry18_005C82E0> entries;
     int f2c;
-    cRZRandom_005C82E0 random;
+    cRZRandom random;
 };
 
 #pragma code_seg(".text$005C82E0")

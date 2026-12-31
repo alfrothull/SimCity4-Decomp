@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "cRZString.h"
+#include "cIGZPersistDBRecord.h"
 
 struct cGZPersistResourceKey
 {
@@ -21,16 +22,9 @@ struct cGZPersistResourceKey
 	uint32_t instance;
 };
 
-class cIGZPersistDBRecord;
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
 class cIGZPersistRESIDtoExtensionMap;
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-};
 
 // an open record object: the first base is 8 bytes and has the Close/Abort
 // slots, cIGZPersistDBRecord is its second base (+8)

@@ -8,92 +8,10 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cIGZVariant.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistDBSerialRecord.h"
 
 class cIGZPersistDBSegment;
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual int32_t GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-
-	virtual bool GetFieldUint8(uint8_t &value) = 0;
-	virtual bool GetFieldUint8(uint8_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint8(int8_t &value) = 0;
-	virtual bool GetFieldSint8(int8_t *array, uint32_t length) = 0;
-	virtual bool GetFieldUint16(uint16_t &value) = 0;
-	virtual bool GetFieldUint16(uint16_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint16(int16_t &value) = 0;
-	virtual bool GetFieldSint16(int16_t *array, uint32_t length) = 0;
-	virtual bool GetFieldUint32(uint32_t &value) = 0;
-	virtual bool GetFieldUint32(uint32_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint32(int32_t &value) = 0;
-	virtual bool GetFieldSint32(int32_t *array, uint32_t length) = 0;
-	virtual bool GetFieldUint64(uint64_t &value) = 0;
-	virtual bool GetFieldUint64(uint64_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint64(int64_t &value) = 0;
-	virtual bool GetFieldSint64(int64_t *array, uint32_t length) = 0;
-	virtual bool GetFieldFloat32(float &value) = 0;
-	virtual bool GetFieldFloat32(float *array, uint32_t length) = 0;
-	virtual bool GetFieldFloat64(double &value) = 0;
-	virtual bool GetFieldFloat64(double *array, uint32_t length) = 0;
-	virtual bool GetFieldString(cIGZString &string) = 0;
-	virtual bool GetFieldResKey(cGZPersistResourceKey &key) = 0;
-	virtual bool GetFieldVariant(cIGZVariant **outPtr) = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-
-	virtual bool SetFieldUint8(uint8_t value) = 0;
-	virtual bool SetFieldUint8(uint8_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint8(int8_t value) = 0;
-	virtual bool SetFieldSint8(int8_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldUint16(uint16_t value) = 0;
-	virtual bool SetFieldUint16(uint16_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint16(int16_t value) = 0;
-	virtual bool SetFieldSint16(int16_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldUint32(uint32_t value) = 0;
-	virtual bool SetFieldUint32(uint32_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint32(int32_t value) = 0;
-	virtual bool SetFieldSint32(int32_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldUint64(uint64_t value) = 0;
-	virtual bool SetFieldUint64(uint64_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint64(int64_t value) = 0;
-	virtual bool SetFieldSint64(int64_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldFloat32(float value) = 0;
-	virtual bool SetFieldFloat32(float const *array, uint32_t length) = 0;
-	virtual bool SetFieldFloat64(double value) = 0;
-	virtual bool SetFieldFloat64(double const *array, uint32_t length) = 0;
-	virtual bool SetFieldString(cIGZString const &string) = 0;
-	virtual bool SetFieldResKey(cGZPersistResourceKey const &key) = 0;
-	virtual bool SetFieldVariant(cIGZVariant const *variant) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
 
 struct cGZGuid
 {

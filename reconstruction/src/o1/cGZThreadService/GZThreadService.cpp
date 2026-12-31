@@ -8,34 +8,9 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
+#include "cRZAutoRefCount.h"
 
 class cRZThreadObj
 {
@@ -60,38 +35,6 @@ public:
 	virtual void Slot16();
 private:
 	void *data;
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);   // 0x00949ADE (out of line)
-	T *p;
-};
-
-// the high-resolution stopwatch (Scion's cRZTimer) and its spinning variant
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-private:
-	uint32_t data[6];
-};
-
-class cSpinTimer : public cRZTimer
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
 };
 
 class cRZThread
@@ -270,8 +213,8 @@ bool cGZThreadService::Stop()
 		state->lock.Unlock();
 		if (wakeEvent)
 			SetEvent(wakeEvent);
-		cSpinTimer timer(4);
-		timer.Restart();
+		cRZTimer timer(4);
+		timer.Start();
 		while (state->running)
 		{
 			if (timer.GetElapsedTime() >= 3000)

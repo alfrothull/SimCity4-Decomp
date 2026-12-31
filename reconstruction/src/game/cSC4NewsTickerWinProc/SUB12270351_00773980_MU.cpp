@@ -6,6 +6,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZLanguageManager.h"
 
 // Markup of the ticker lines (0x00B4DD94 and following; the text is what the static constructors pass).
 extern const cRZString kNeutralFont_00b4dd94_00773980;      // <FONT COLOR="#3f4967"
@@ -17,13 +18,7 @@ extern const cRZString kUrgentTitleEnd_00b4de20_00773980;   // </B></FONT></BLIN
 extern const cRZString kTitleFace_00b4de34_00773980;        //  FACE="StocletITC TT" SIZE=3><B>
 extern const cRZString kSmallTitleFace_00b4de48_00773980;   //  FACE="StocletITC TT" SIZE=2><B>
 
-class cIGZLanguageManager_00773980 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00773980(); virtual void vfn_0x10_00773980(); virtual void vfn_0x14_00773980(); virtual void vfn_0x18_00773980();
-	virtual int GetCurrentLanguage();   // +0x1c
-};
-cIGZLanguageManager_00773980 *RZGetLanguageManager_00773980();   // 0x00913D7A
+cIGZLanguageManager *RZGetLanguageManager_00773980();   // 0x00913D7A
 
 class cISC4NewsItem_00773980 : public cIGZUnknown
 {

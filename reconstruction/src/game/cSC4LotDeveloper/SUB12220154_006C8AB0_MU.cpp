@@ -3,50 +3,39 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cS3DVector3_006C8AB0 { float x, y, z; };
 #include "cRZRect.h"
+#include "cS3DVector3.h"
+#include "cISC4Lot.h"
 
-struct cISC4Lot_006C8AB0
-{
-	V4 V4 V4
-	virtual unsigned GetFlags();                              // +0x30
-	virtual void SetFlags(unsigned flags);                    // +0x34
-	virtual void GetBoundingRect(cRZRect *area);              // +0x38
-	virtual void GetCenter(cS3DVector3_006C8AB0 *position);          // +0x3c
-	virtual float GetAltitude();                              // +0x40
-	virtual void SetAltitude(float altitude);                 // +0x44
-	V4 V1
-	virtual int GetFacing();                                  // +0x5c
-};
 struct cISC4FoundationManager_006C8AB0
 {
 	V16 V4 V1 V1 V1
-	virtual bool AddFoundation(int type, int kind, const cS3DVector3_006C8AB0 *position, float width, float depth, int facing, float lowest);   // +0x5c
+	virtual bool AddFoundation(int type, int kind, const cS3DVector3 *position, float width, float depth, int facing, float lowest);   // +0x5c
 };
-void __cdecl UpdateRetainingWalls_006C8AB0(cISC4Lot_006C8AB0 *lot, int flag);   // 0x005E3070
-void __cdecl RefreshRetainingWalls_006C8AB0(cISC4Lot_006C8AB0 *lot);            // 0x005E3960
+void __cdecl UpdateRetainingWalls_006C8AB0(cISC4Lot *lot, int flag);   // 0x005E3070
+void __cdecl RefreshRetainingWalls_006C8AB0(cISC4Lot *lot);            // 0x005E3960
 struct cSC4LotDeveloper_006C8AB0
 {
 	V16 V1
 	virtual float GetLowestOrHighestAreaAltitude_006C8AB0(const cRZRect *area, int highest, int flag);          // +0x44
 	V1
-	virtual void LevelAreaInternalVertices_006C8AB0(const cRZRect *area, float altitude, int, int, cISC4Lot_006C8AB0 *lot);   // +0x4c
-	virtual void LevelBorderingVertices_006C8AB0(const cRZRect *area, float altitude, int, cISC4Lot_006C8AB0 *lot);      // +0x50
+	virtual void LevelAreaInternalVertices_006C8AB0(const cRZRect *area, float altitude, int, int, cISC4Lot *lot);   // +0x4c
+	virtual void LevelBorderingVertices_006C8AB0(const cRZRect *area, float altitude, int, cISC4Lot *lot);      // +0x50
 	char pad_0x4[0x14];
 	cISC4FoundationManager_006C8AB0 *foundationManager;                // +0x18
-	float GetLowestNeighbourAltitude_006C8AB0(cISC4Lot_006C8AB0 *lot);          // 0x006C7630
+	float GetLowestNeighbourAltitude_006C8AB0(cISC4Lot *lot);          // 0x006C7630
 	void GetCornerAltitudes_006C8AB0(const cRZRect *area, float *corners, int flag);                            // 0x006C4360
-	float PickLotAltitude_006C8AB0(cISC4Lot_006C8AB0 *lot, float lowest, float highest, float *corners);                 // 0x006C5360
-	void UpdateNeighbours_006C8AB0(cISC4Lot_006C8AB0 *lot);                     // 0x006C7720
-	bool AddLotFoundation(cISC4Lot_006C8AB0 *lot, int type, bool keepAltitude, bool levelTerrain, bool addWalls);
+	float PickLotAltitude_006C8AB0(cISC4Lot *lot, float lowest, float highest, float *corners);                 // 0x006C5360
+	void UpdateNeighbours_006C8AB0(cISC4Lot *lot);                     // 0x006C7720
+	bool AddLotFoundation(cISC4Lot *lot, int type, bool keepAltitude, bool levelTerrain, bool addWalls);
 };
 #pragma code_seg(".text$006C8AB0")
-bool cSC4LotDeveloper_006C8AB0::AddLotFoundation(cISC4Lot_006C8AB0 *lot, int type, bool keepAltitude, bool levelTerrain, bool addWalls)
+bool cSC4LotDeveloper_006C8AB0::AddLotFoundation(cISC4Lot *lot, int type, bool keepAltitude, bool levelTerrain, bool addWalls)
 {
-	cS3DVector3_006C8AB0 position;
-	lot->GetCenter(&position);
+	cS3DVector3 position;
+	lot->GetCenter(reinterpret_cast<float *>(&position));
 	cRZRect area;
-	lot->GetBoundingRect(&area);
+	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(area));
 	int facing = lot->GetFacing();
 	// (right and bottom belong to the rectangle here, hence + 1)
 	float width = (float)((area.Width() + 1) * 16);

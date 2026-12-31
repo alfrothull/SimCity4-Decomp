@@ -1,17 +1,10 @@
 // flags: /nologo /c /O2 /Ob2 /MD /Gd /GR /EHsc
 #include <algorithm>
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+
 typedef unsigned int uint32_t;
-
-struct cPos3f_0062DCB0
-{
-	float x, y, z;
-};
-
-struct cPos2f_0062DCB0
-{
-	float x, y;
-};
 
 // The occupant interface that takes the triangles (interface name inferred, slot 31 as in 0x0062EEB0).
 class cISC4BridgeOccupant_0062DCB0
@@ -48,7 +41,7 @@ public:
 	virtual void vfn_0x70_0062DCB0();
 	virtual void vfn_0x74_0062DCB0();
 	virtual void vfn_0x78_0062DCB0();
-	virtual void AddTriangle(const cPos3f_0062DCB0 *vertices, const cPos2f_0062DCB0 *texCoords, const int *indices, uint32_t texture); // +0x7c
+	virtual void AddTriangle(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, const int *indices, uint32_t texture); // +0x7c
 };
 
 // One piece of a bridge as it is being placed (member names inferred from their use).
@@ -113,7 +106,7 @@ inline int Direction_0062DCB0(float from, float to)
 
 // Hangs a vertical strip of square texture tiles below the two upper corners.
 #pragma code_seg(".text$0062DCB0")
-static void AddSuspender_0062DCB0(cISC4BridgeOccupant_0062DCB0 *occupant, cPos3f_0062DCB0 *vertices, cPos2f_0062DCB0 *texCoords,
+static void AddSuspender_0062DCB0(cISC4BridgeOccupant_0062DCB0 *occupant, cS3DVector3 *vertices, cS3DVector2 *texCoords,
 	float width, float y1, float height1, float y2, float height2, uint32_t topTexture, uint32_t texture)
 {
 	if (height1 < width && height2 < width)
@@ -193,8 +186,8 @@ void cSC4NetworkTool_0062DCB0::AddSuspendedBridgeStructures(cISC4BridgeOccupant_
 		if ((side == 0 && (piece->mSuspenderFlags & 0x10)) || (side == 1 && (piece->mSuspenderFlags & 8)))
 			continue;
 
-		cPos3f_0062DCB0 vertices[4];
-		cPos2f_0062DCB0 texCoords[4];
+		cS3DVector3 vertices[4];
+		cS3DVector2 texCoords[4];
 		if (piece->mSuspenderFlags & 4)
 		{
 			float x1, z1, x2, z2, innerX, innerZ;

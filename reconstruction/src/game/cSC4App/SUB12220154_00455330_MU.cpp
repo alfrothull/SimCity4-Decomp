@@ -4,20 +4,13 @@
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4App.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00455330(); virtual void vfn_0x04_00455330(); virtual void vfn_0x08_00455330(); virtual void vfn_0x0c_00455330(); virtual void vfn_0x10_00455330();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00455330 {
-	virtual void vfn_0x00_00455330(); virtual void vfn_0x04_00455330(); virtual void vfn_0x08_00455330();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00455330 { cIGZAllocatorService_00455330 *p; ~AllocHold_00455330(); };   // 0x411870
-extern cIGZAllocatorService_00455330 *gListAllocService_00455330;   // 0xB207E0
+struct AllocHold_00455330 { cIGZAllocatorService *p; ~AllocHold_00455330(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00455330;   // 0xB207E0
 
 template <class T> class ListAlloc_00455330
 {
@@ -31,7 +24,7 @@ public:
 	template <class U> ListAlloc_00455330(const ListAlloc_00455330<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00455330 *Service_00455330()
+	static cIGZAllocatorService *Service_00455330()
 	{
 		if (gListAllocService_00455330 == 0)
 		{
@@ -67,7 +60,7 @@ struct cISC4RegionalCity_00455330
 };
 typedef cRZAutoRefCount<cISC4RegionalCity_00455330> CityRef_00455330;
 typedef std::list<CityRef_00455330, ListAlloc_00455330<CityRef_00455330> > CityList_00455330;
-struct cISC4Region_00455330
+struct cISC4Region
 {
 	virtual void vfn_0x00_00455330(); virtual void vfn_0x04_00455330(); virtual void vfn_0x08_00455330(); virtual void vfn_0x0c_00455330(); virtual void vfn_0x10_00455330(); virtual void vfn_0x14_00455330(); virtual void vfn_0x18_00455330(); virtual void vfn_0x1c_00455330();
 	virtual void vfn_0x20_00455330(); virtual void vfn_0x24_00455330(); virtual void vfn_0x28_00455330();
@@ -89,19 +82,8 @@ struct IService_00b43ca8_00455330
 	virtual void vfn_0xa0_00455330(); virtual void vfn_0xa4_00455330(); virtual void vfn_0xa8_00455330(); virtual void vfn_0xac();
 };
 extern IService_00b43ca8_00455330 *DAT_00b43ca8_00455330;
-struct cISC4App_00455330
-{
-	virtual void vfn_0x00_00455330(); virtual void vfn_0x04_00455330(); virtual void vfn_0x08_00455330(); virtual void vfn_0x0c_00455330(); virtual void vfn_0x10_00455330(); virtual void vfn_0x14_00455330(); virtual void vfn_0x18_00455330(); virtual void vfn_0x1c_00455330();
-	virtual void vfn_0x20_00455330(); virtual void vfn_0x24_00455330(); virtual void vfn_0x28_00455330(); virtual void vfn_0x2c_00455330(); virtual void vfn_0x30_00455330(); virtual void vfn_0x34_00455330();
-	virtual bool CloseCity();                     // +0x38
-	virtual void vfn_0x3c_00455330();
-	virtual void vfn_0x40_00455330(); virtual void vfn_0x44_00455330(); virtual void vfn_0x48_00455330(); virtual void vfn_0x4c_00455330(); virtual void vfn_0x50_00455330(); virtual void vfn_0x54_00455330(); virtual void vfn_0x58_00455330(); virtual void vfn_0x5c_00455330();
-	virtual void vfn_0x60_00455330(); virtual void vfn_0x64_00455330(); virtual void vfn_0x68_00455330(); virtual void vfn_0x6c_00455330(); virtual void vfn_0x70_00455330(); virtual void vfn_0x74_00455330(); virtual void vfn_0x78_00455330(); virtual void vfn_0x7c_00455330();
-	virtual void vfn_0x80_00455330(); virtual void vfn_0x84_00455330(); virtual void vfn_0x88_00455330();
-	virtual cISC4Region_00455330 *GetRegion_00455330();             // +0x8c
-};
 struct cGZApp_00455330 { virtual void vfn_0x00_00455330(); char pad_0x04[8]; };   // the primary base, 0xc bytes: TODO(layout)
-class cSC4App_00455330 : public cGZApp_00455330, public cISC4App_00455330
+class cSC4App_00455330 : public cGZApp_00455330, public cISC4App
 {
 public:
 	virtual bool CloseCity();
@@ -119,7 +101,7 @@ bool cSC4App_00455330::CloseCity()
 		{
 			cRZString path;
 			(*currentCity)->GetCitySaveFilePath(path);
-			cISC4Region_00455330 *region = GetRegion_00455330();
+			cISC4Region *region = GetRegion();
 			if (path.empty())
 				region->RemoveCity(currentCity);
 			else

@@ -1,15 +1,7 @@
 //@@block 00580D20
+#include "cS3DVector3.h"
+
 template <class T> struct W_prmw_00580D20 { T v; W_prmw_00580D20() {} W_prmw_00580D20(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00580D20 &operator=(T x) { v = x; return *this; } };
-struct Vec3_00580D20
-{
-    float x, y, z;
-    Vec3_00580D20() {}
-    Vec3_00580D20(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    Vec3_00580D20(const Vec3_00580D20 &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec3_00580D20 &operator=(const Vec3_00580D20 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-__forceinline Vec3_00580D20 operator+(const Vec3_00580D20 &a, const Vec3_00580D20 &b) { return Vec3_00580D20(a.x + b.x, a.y + b.y, a.z + b.z); }
-__forceinline Vec3_00580D20 operator*(const Vec3_00580D20 &a, float s) { return Vec3_00580D20(a.x * s, a.y * s, a.z * s); }
 struct Matrix3_00580D20
 {
     float m[3][3];
@@ -21,9 +13,9 @@ struct Matrix3_00580D20
         m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
     }
 };
-__forceinline Vec3_00580D20 operator*(const Matrix3_00580D20 &r, const Vec3_00580D20 &v)
+__forceinline cS3DVector3 operator*(const Matrix3_00580D20 &r, const cS3DVector3 &v)
 {
-    return Vec3_00580D20(r.m[0][1] * v.y + (r.m[0][2] * v.z + r.m[0][0] * v.x),
+    return cS3DVector3(r.m[0][1] * v.y + (r.m[0][2] * v.z + r.m[0][0] * v.x),
                 r.m[1][1] * v.y + (r.m[1][2] * v.z + r.m[1][0] * v.x),
                 r.m[2][1] * v.y + (r.m[2][2] * v.z + r.m[2][0] * v.x));
 }
@@ -32,10 +24,10 @@ struct cS3DTransform_00580D20
     unsigned char serial;   // +0x0, change counter, not copied
     W_prmw_00580D20<bool> valid;             // +0x1
     Matrix3_00580D20 rotation;       // +0x4
-    Vec3_00580D20 position;          // +0x28
+    cS3DVector3 position;          // +0x28
     float scale;            // +0x34
     __forceinline cS3DTransform_00580D20(const cS3DTransform_00580D20 &o) : rotation(o.rotation), position(o.position), scale(o.scale) { valid = o.valid; }
-    __forceinline Vec3_00580D20 Apply(const Vec3_00580D20 &p) const { return position + (rotation * p) * scale; }
+    __forceinline cS3DVector3 Apply(const cS3DVector3 &p) const { return position + (rotation * p) * scale; }
 };
 class cPlaced_00580D20_00580D20   // TODO(layout): only the slot used here is known
 {
@@ -49,7 +41,7 @@ public:
     virtual void vfn_0x18_00580D20();
     virtual void vfn_0x1c_00580D20();
     virtual void vfn_0x20_00580D20();
-    virtual void SetPosition(const Vec3_00580D20 &position);   // +0x24
+    virtual void SetPosition(const cS3DVector3 &position);   // +0x24
 };
 class cOwner_00580D20_00580D20
 {
@@ -132,7 +124,7 @@ public:
     virtual bool IsStarted_00580D20();
     virtual void SetTransforms(const cS3DTransform_00580D20 &local, const cS3DTransform_00580D20 &parent);
     char pad_0x4[0xc];    // TODO(layout): secondary vptr at +4
-    Vec3_00580D20 position;            // +0x10
+    cS3DVector3 position;            // +0x10
     char pad_0x1c[8];
     cPlaced_00580D20_00580D20 *placed;   // +0x24
 };

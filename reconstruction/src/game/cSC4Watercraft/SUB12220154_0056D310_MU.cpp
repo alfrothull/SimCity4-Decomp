@@ -1,6 +1,7 @@
 // cSC4Watercraft_0056D310::DoPlayerDriveTick (0056D310)
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT(n) virtual void vfn_0x##n();
@@ -9,22 +10,12 @@
 extern const float g_b0a18c_0056D310;            // 0x00B0A18C, 1.0f
 extern const float kNoDestination_0056D310;      // 0x00A952E0, -1.0f
 
-struct cS3DVector3_0056D310
-{
-	float x, y, z;
-	cS3DVector3_0056D310() {}
-	cS3DVector3_0056D310(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_0056D310(const cS3DVector3_0056D310 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_0056D310 operator-(const cS3DVector3_0056D310 &o) const { return cS3DVector3_0056D310(x - o.x, y - o.y, z - o.z); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	float Dot(const cS3DVector3_0056D310 &o) const { return x * o.x + y * o.y + z * o.z; }
-	void Normalize() { float inverse = g_b0a18c_0056D310 / Length(); x *= inverse; y *= inverse; z *= inverse; }
-};
+inline void Normalize(cS3DVector3 &v) { float inverse = g_b0a18c_0056D310 / v.Length(); v.x *= inverse; v.y *= inverse; v.z *= inverse; }
 
 struct cTowTarget_0056D310   // TODO(layout): only the position is used here
 {
 	char pad_0x00[0x40];
-	cS3DVector3_0056D310 position;               // +0x40
+	cS3DVector3 position;               // +0x40
 };
 struct cPlayerDriveInfo_0056D310   // TODO(layout)
 {
@@ -47,9 +38,9 @@ public:
 	bool DoPlayerDriveTick(float dt);
 
 	char pad_0x04[0x3c];
-	cS3DVector3_0056D310 position;                         // +0x40
+	cS3DVector3 position;                         // +0x40
 	char pad_0x4c[0xc];
-	cS3DVector3_0056D310 direction;                        // +0x58
+	cS3DVector3 direction;                        // +0x58
 	char pad_0x64[0x21c];
 	cTowTarget_0056D310 *towTarget;                        // +0x280
 	char pad_0x284[0x58];
@@ -65,8 +56,8 @@ bool cSC4Watercraft_0056D310::DoPlayerDriveTick(float dt)
 	Automaton_DoPlayerDriveTick_0056D310(dt);
 	if (towTarget)
 	{
-		cS3DVector3_0056D310 toTarget = towTarget->position - position;
-		toTarget.Normalize();
+		cS3DVector3 toTarget = towTarget->position - position;
+		Normalize(toTarget);
 		if (toTarget.Dot(direction) > 0.0f)
 			EndTowing_0056D310();
 	}

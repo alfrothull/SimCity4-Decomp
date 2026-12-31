@@ -3,9 +3,9 @@
 #include <list>
 #include <numeric>
 #include <vector>
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 typedef std::vector<std::vector<uint8_t> > cUint8Grid_0079FEF0;
 
 void GZDelete_0079FEF0(void *p);	// 0x5E5620
@@ -110,78 +110,24 @@ struct cISTETerrain_0079FEF0
 	virtual int GetCellCountX();	// 0x174
 	virtual int GetCellCountZ();
 };
-struct cISC4Lot_0079FEF0
-{
-	virtual void vfn_0x00_0079FEF0();
-	virtual void vfn_0x04_0079FEF0();
-	virtual void vfn_0x08_0079FEF0();
-	virtual void vfn_0x0c_0079FEF0();
-	virtual void vfn_0x10_0079FEF0();
-	virtual void vfn_0x14_0079FEF0();
-	virtual void vfn_0x18_0079FEF0();
-	virtual void vfn_0x1c_0079FEF0();
-	virtual void vfn_0x20_0079FEF0();
-	virtual void vfn_0x24_0079FEF0();
-	virtual void vfn_0x28_0079FEF0();
-	virtual void vfn_0x2c_0079FEF0();
-	virtual void vfn_0x30_0079FEF0();
-	virtual void vfn_0x34_0079FEF0();
-	virtual void GetBoundingRect(tRect_0079FEF0 *cells);	// 0x38
-	virtual void vfn_0x3c_0079FEF0();
-	virtual void vfn_0x40_0079FEF0();
-	virtual void vfn_0x44_0079FEF0();
-	virtual void vfn_0x48_0079FEF0();
-	virtual void vfn_0x4c_0079FEF0();
-	virtual void vfn_0x50_0079FEF0();
-	virtual void vfn_0x54_0079FEF0();
-	virtual void vfn_0x58_0079FEF0();
-	virtual void vfn_0x5c_0079FEF0();
-	virtual void vfn_0x60_0079FEF0();
-	virtual void vfn_0x64_0079FEF0();
-	virtual void vfn_0x68_0079FEF0();
-	virtual void vfn_0x6c_0079FEF0();
-	virtual void vfn_0x70_0079FEF0();
-	virtual void vfn_0x74_0079FEF0();
-	virtual void vfn_0x78_0079FEF0();
-	virtual int GetZoneType();	// 0x7c
-};
 
 // An iterator registers itself with its list, which can then tell it about removed lots.
 struct cLotListIterator_0079FEF0;
 struct cLotList_0079FEF0
 {
-	std::list<cISC4Lot_0079FEF0 *> lots;
+	std::list<cISC4Lot *> lots;
 	std::list<cLotListIterator_0079FEF0 *> iterators;	// 0x04
 };
 struct cLotListIterator_0079FEF0
 {
-	std::list<cISC4Lot_0079FEF0 *>::iterator current;
+	std::list<cISC4Lot *>::iterator current;
 	cLotList_0079FEF0 *owner;	// 0x04
 	bool HasMore() const { return owner && current != owner->lots.end(); }
-	cISC4Lot_0079FEF0 *Next() { return *current++; }
-};
-struct cISC4LotManager_0079FEF0
-{
-	virtual void vfn_0x00_0079FEF0();
-	virtual void vfn_0x04_0079FEF0();
-	virtual void vfn_0x08_0079FEF0();
-	virtual void vfn_0x0c_0079FEF0();
-	virtual void vfn_0x10_0079FEF0();
-	virtual void vfn_0x14_0079FEF0();
-	virtual void vfn_0x18_0079FEF0();
-	virtual void vfn_0x1c_0079FEF0();
-	virtual void vfn_0x20_0079FEF0();
-	virtual void vfn_0x24_0079FEF0();
-	virtual void vfn_0x28_0079FEF0();
-	virtual void vfn_0x2c_0079FEF0();
-	virtual void vfn_0x30_0079FEF0();
-	virtual void vfn_0x34_0079FEF0();
-	virtual void vfn_0x38_0079FEF0();
-	virtual cLotListIterator_0079FEF0 *CreateIterator();	// 0x3c
+	cISC4Lot *Next() { return *current++; }
 };
 
 extern cISTETerrain_0079FEF0 *DAT_00b43cec_0079FEF0;
-extern cISC4LotManager_0079FEF0 *DAT_00b43d08_0079FEF0;
+extern cISC4LotManager *DAT_00b43d08_0079FEF0;
 
 // Replaces the values of each lot's cells by their average (never 0) plus base.
 #pragma code_seg(".text$0079FEF0")
@@ -190,14 +136,14 @@ void QuantizeGrid_0079FEF0(cUint8Grid_0079FEF0 *target, cUint8Grid_0079FEF0 *sou
 	cISTETerrain_0079FEF0 *terrain = DAT_00b43cec_0079FEF0;
 	terrain->GetCellCountX();
 	terrain->GetCellCountZ();
-	cLotListIterator_0079FEF0 *iterator = DAT_00b43d08_0079FEF0->CreateIterator();
+	cLotListIterator_0079FEF0 *iterator = reinterpret_cast<cLotListIterator_0079FEF0 *>(DAT_00b43d08_0079FEF0->GetSafeLotIterator());
 	while (iterator->HasMore())
 	{
-		cISC4Lot_0079FEF0 *lot = iterator->Next();
+		cISC4Lot *lot = iterator->Next();
 		if ((1 << lot->GetZoneType()) & zoneMask)
 		{
 			tRect_0079FEF0 cells;
-			lot->GetBoundingRect(&cells);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 			int area = (cells.bottom - cells.top + 1) * (cells.right - cells.left + 1);
 			int sum = 0;
 			for (int x = cells.left; x <= cells.right; ++x)

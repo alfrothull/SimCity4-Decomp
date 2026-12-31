@@ -1,7 +1,10 @@
 //@@block 004293B0
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4MySim.h"
+
 #define V4_004293B0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 class cSLString_004293B0 : public cRZString
@@ -12,24 +15,9 @@ private:
     uint32_t mType, mGroup, mInstance;
 };
 
-struct cS3DVector3_004293B0
-{
-    float x, y, z;
-    cS3DVector3_004293B0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 extern float gZero_004293B0;                                // 0x00B20E08
 
 // smart pointer with a counting copy constructor (the copy at 0x00425890 calls AddRef)
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount(const cRZAutoRefCount &other) : mObject(other.mObject) { if (mObject) mObject->AddRef(); }
-    ~cRZAutoRefCount() { if (mObject) mObject->Release(); }
-    T *operator->() const { return mObject; }
-    operator T *() const { return mObject; }
-private:
-    T *mObject;
-};
 
 class cISC4Sim_004293B0
 {
@@ -39,7 +27,7 @@ public:
     virtual uint32_t Release();
     virtual void vfn_0x0c_004293B0();
     V4_004293B0(1)
-    virtual void GetPosition(cS3DVector3_004293B0 *position);
+    virtual void GetPosition(cS3DVector3 *position);
 };
 class cISC4Occupant_004293B0
 {
@@ -51,7 +39,7 @@ class cSC4CameraControl_004293B0
 {
 public:
     bool SetZoom(float zoom);                                // 0x007CDC50
-    bool SetViewTargetPosition(const cS3DVector3_004293B0 &position); // 0x007CD810
+    bool SetViewTargetPosition(const cS3DVector3 &position); // 0x007CD810
     char pad_0x00[0x108];
     int mZoom;                                               // +0x108
 };
@@ -99,20 +87,13 @@ public:
     virtual const cIGZString &GetName_004293B0();
     char pad_0x04[0xb0 - 4];
 };
-class cISC4MySim_004293B0
-{
-public:
-    V4_004293B0(0) V4_004293B0(1) V4_004293B0(2) V4_004293B0(3) V4_004293B0(4) V4_004293B0(5) V4_004293B0(6)
-    virtual void vfn_0x70_004293B0(); virtual void vfn_0x74_004293B0(); virtual void vfn_0x78_004293B0();
-    virtual void Find();
-};
-class cSC4MySim_004293B0 : public cMySimUnknownBase_004293B0, public cMySimNamedBase_004293B0, public cISC4MySim_004293B0
+class cSC4MySim_004293B0 : public cMySimUnknownBase_004293B0, public cMySimNamedBase_004293B0, public cISC4MySim
 {
 public:
     virtual void Find();
 private:
     int mValue04b;
-    int mMode;                                     // +0x08 (from the cISC4MySim_004293B0 part)
+    int mMode;                                     // +0x08 (from the cISC4MySim part)
     cISC4Occupant_004293B0 *mVehicle;                       // +0x0c
     char pad_0x10[0x18];
     cISC4Occupant_004293B0 *mResidence;                     // +0x28
@@ -126,7 +107,7 @@ private:
 #pragma code_seg(".text$004293B0")
 void cSC4MySim_004293B0::Find()
 {
-    cS3DVector3_004293B0 position(gZero_004293B0, gZero_004293B0, gZero_004293B0);
+    cS3DVector3 position(gZero_004293B0, gZero_004293B0, gZero_004293B0);
     if (!gView3DWin_004293B0)
         return;
     cSC4CameraControl_004293B0 *camera = gView3DWin_004293B0->GetCameraControl();

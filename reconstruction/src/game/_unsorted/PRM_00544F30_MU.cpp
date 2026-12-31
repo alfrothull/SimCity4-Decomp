@@ -1,16 +1,15 @@
 //@@block 00544F30
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct V3_J_00544F30 { float x, y, z; };
 struct Occ_J_00544F30 {
-    V4 V1 V1 V1 virtual void GetPos(V3_J_00544F30* p); virtual void GetPos2(V3_J_00544F30* p);
+    V4 V1 V1 V1 virtual void GetPos(cS3DVector3* p); virtual void GetPos2(cS3DVector3* p);
     V16 V4 V1 V1 virtual char HasFlag(int f);
-    char HandleCrowd(V3_J_00544F30* p, int ev);
+    char HandleCrowd(cS3DVector3* p, int ev);
 };
 struct Node_J_00544F30 { Node_J_00544F30* next; Node_J_00544F30* prev; Occ_J_00544F30* val; };
 struct Msg_J_00544F30 {
@@ -26,8 +25,8 @@ struct Mgr_J_00544F30 { char pad_0xad[0x44]; Node_J_00544F30* head; char F(Occ_J
 #pragma code_seg(".text$00544F30")
 char Mgr_J_00544F30::F(Occ_J_00544F30* o, int ev, unsigned r)
 {
-    V3_J_00544F30 w;
-    V3_J_00544F30 v;
+    cS3DVector3 w;
+    cS3DVector3 v;
     v.x = DAT_00b228dc_00544F30;
     v.y = DAT_00b228dc_00544F30;
     int count = 0;

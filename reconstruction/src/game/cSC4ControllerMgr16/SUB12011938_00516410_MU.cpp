@@ -1,11 +1,11 @@
 //@@block 00516410
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" double sqrt(double);
 extern "C" int memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(sqrt, memcmp)
 #include <string>
@@ -22,13 +22,6 @@ extern float g_b227cc_00516410;
 struct cSC4ControllerMgr16_00516410 { char p[0x1c]; Grid16_00516410 grid; Obj16_00516410* FindNear(float, float, float, Key16_00516410*, float); };
 #ifndef GEN_HELPER_GV3
 #define GEN_HELPER_GV3
-struct GV3_00516410 {
-    float x, y, z;
-    __forceinline GV3_00516410(const float& a, const float& b, const float& c) : x(a), y(b), z(c) {}
-    __forceinline void Set(const float& a, const float& b, const float& c) { x = a; y = b; z = c; }
-    static __forceinline void* operator new(unsigned int, void* p) { return p; }
-    static __forceinline void operator delete(void*, void*) {}
-};
 #endif
 #pragma code_seg(".text$00516410")
 Obj16_00516410* cSC4ControllerMgr16_00516410::FindNear(float x, float y, float z, Key16_00516410* key, float rad)
@@ -42,7 +35,7 @@ Obj16_00516410* cSC4ControllerMgr16_00516410::FindNear(float x, float y, float z
         {
             if (KeyEquals_00516410(*o->GetKey(), *key))
             {
-                GV3_00516410 p(g_b227cc_00516410, g_b227cc_00516410, g_b227cc_00516410);
+                cS3DVector3 p(g_b227cc_00516410, g_b227cc_00516410, g_b227cc_00516410);
                 o->GetPos(&p.x);
                 float dx = p.x - x;
                 float dy = p.y - y;

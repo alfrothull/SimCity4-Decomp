@@ -1,29 +1,11 @@
 #include <vector>
-struct cGZPersistResourceKey
-{
-	unsigned long type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
-class cIGZPersistResourceManager_0048C300
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual bool GetResource(const cGZPersistResourceKey &key, unsigned long iid, void **out, unsigned long unused, void *context);
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
 class cISC4Occupant_0048C300;
-extern cIGZPersistResourceManager_0048C300 *DAT_00b43ca8_0048C300;  // the resource manager service
+extern cIGZPersistResourceManager *DAT_00b43ca8_0048C300;  // the resource manager service
 // 0x00497120; type and group are written through the last two pointers
 void GetModelInstanceIds_0048C300(std::vector<unsigned long> *instances, std::vector<float> *offsets, cISC4Occupant_0048C300 *occupant, int zoom, int rotation,
-	int state, bool flag, int orientation, unsigned long *type, unsigned long *group);
+	int state, bool flag, int orientation, uint32_t *type, uint32_t *group);
 class cSC4MissingPluginPackOccupantFilter_0048C300
 {
 public:

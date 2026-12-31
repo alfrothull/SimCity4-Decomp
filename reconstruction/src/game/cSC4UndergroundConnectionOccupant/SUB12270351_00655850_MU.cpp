@@ -1,7 +1,11 @@
 #include <vector>
 #include <algorithm>
 #include <math.h>
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIS3DModelInstance.h"
+#include "cISC43DRender.h"
+#include "cISC4Occupant.h"
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
 #define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
@@ -12,11 +16,11 @@ typedef unsigned int uint32_t;
 #define V32 V16 V16
 #define V64 V32 V32
 
-struct cS3DVector3_00655850
+struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3_00655850() {}
-	cS3DVector3_00655850(float px, float py, float pz) : x(px), y(py), z(pz) {}
+	cS3DVector3() {}
+	cS3DVector3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 };
 // the translation column is written from four components: the original reserves 16 bytes for it
 struct cS3DVector4_00655850
@@ -27,9 +31,9 @@ struct cS3DVector4_00655850
 struct cS3DMatrix4_00655850
 {
 	float m[4][4];
-	cS3DVector3_00655850 Transform(const cS3DVector3_00655850 &p) const
+	cS3DVector3 Transform(const cS3DVector3 &p) const
 	{
-		return cS3DVector3_00655850(m[0][0] * p.x + (m[0][1] * p.y + m[0][2] * p.z) + m[0][3],
+		return cS3DVector3(m[0][0] * p.x + (m[0][1] * p.y + m[0][2] * p.z) + m[0][3],
 			m[1][0] * p.x + (m[1][1] * p.y + m[1][2] * p.z) + m[1][3],
 			m[2][0] * p.x + m[2][1] * p.y + m[2][2] * p.z + m[2][3]);
 	}
@@ -44,7 +48,7 @@ struct cS3DMatrix4_00655850
 struct tColor_00655850 { unsigned char b, g, r, a; };
 struct tVertex_00655850
 {
-	cS3DVector3_00655850 position;
+	cS3DVector3 position;
 	tColor_00655850 color;
 	float u, v;
 };
@@ -60,12 +64,6 @@ class cITextureBindingFactory_00655850
 public:
 	V4 V2
 	virtual void GetBinding(const cGZPersistResourceKey &key, cS3DTextureBinding_00655850 **binding);   // +0x18
-};
-class cIGZFramework
-{
-public:
-	V4 V1
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **service);   // +0x14
 };
 cIGZFramework *RZGetFramework();                       // 0x8793EC
 // holds the texture manager service
@@ -98,26 +96,14 @@ public:
 	V2
 	virtual void CreateInstance(int flags, cIModelInstance_00655850 **instance);   // +0x14
 };
-class cIGZPersistResourceManager_00655850
-{
-public:
-	V2 V1
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cIModelResource_00655850 **resource, uint32_t unknown, void *context);   // +0xc
-};
-extern cIGZPersistResourceManager_00655850 *gResourceManager_00655850;   // 0xB46830
-class cISC4Occupant_00655850
-{
-public:
-	V8
-	virtual void GetPosition(cS3DVector3_00655850 *position);   // +0x20
-};
+extern cIGZPersistResourceManager *gResourceManager_00655850;   // 0xB46830
 class cSC4UndergroundOccupant_00655850
 {
 public:
 	V64 V32
-	virtual void GetQueryData(float *slopeX, float *slopeZ, cS3DVector3_00655850 *position, float *height);   // +0x180
+	virtual void GetQueryData(float *slopeX, float *slopeZ, cS3DVector3 *position, float *height);   // +0x180
 };
-bool __cdecl FindBuildingAtCell_00655850(int cellX, int cellZ, cISC4Occupant_00655850 **occupant);   // 0x655750
+bool __cdecl FindBuildingAtCell_00655850(int cellX, int cellZ, cISC4Occupant **occupant);   // 0x655750
 
 struct tPieceDescription_00655850
 {
@@ -136,24 +122,17 @@ struct tPieceDescription_00655850
 	char pad_0x2a[2];
 	float depth;                                       // +0x2c
 };
-struct cRenderBase_00655850 { virtual void vfn_0x00_00655850(); };
-class cISC43DRender_00655850
-{
-public:
-	V16 V8 V4 V2 V1
-	virtual void ChangeModel(cRenderBase_00655850 *object, int what);   // +0x7c
-};
-extern cISC43DRender_00655850 *g3DRender_00655850;                    // 0xB43DD0
+extern cISC43DRender *g3DRender_00655850;                    // 0xB43DD0
 class cSC4Occupant_00655850
 {
 public:
 	V32 V8 V2
-	virtual void vfn_0xA8_00655850(cS3DVector3_00655850 *low, cS3DVector3_00655850 *high);   // +0xa8
+	virtual void vfn_0xA8_00655850(cS3DVector3 *low, cS3DVector3 *high);   // +0xa8
 	char pad_0x04[0x2b];
 	unsigned char flags;                               // +0x2f
 	char pad_0x30[0xc];
 };
-struct cRenderPart_00655850 : virtual cRenderBase_00655850 {};
+struct cRenderPart_00655850 : virtual cIS3DModelInstance {};
 
 class cSC4UndergroundConnectionOccupant_00655850 : public cSC4Occupant_00655850, public cRenderPart_00655850
 {
@@ -166,7 +145,7 @@ public:
 	cS3DTextureBinding_00655850 *pieceTexture;                  // +0xb8
 	std::vector<tVertex_00655850> vertices;                     // +0xbc
 	cSC4UndergroundOccupant_00655850 *undergroundOccupant;                             // +0xc8
-	cISC4Occupant_00655850 *building;                           // +0xcc
+	cISC4Occupant *building;                           // +0xcc
 	char pad_0xd0[0x40];
 	cS3DMatrix4_00655850 transform;                             // +0x110
 	int cellX, cellZ;                                  // +0x150
@@ -178,9 +157,9 @@ public:
 	char pad_0x178[4];
 	bool boundsSet;                                    // +0x17c
 	char pad_0x17d[3];
-	cS3DVector3_00655850 low, high;                             // +0x180
+	cS3DVector3 low, high;                             // +0x180
 	char pad_0x198[0x98];
-	cS3DVector3_00655850 position;                              // +0x230
+	cS3DVector3 position;                              // +0x230
 	tPieceDescription_00655850 *description;                    // +0x23c
 
 	void CreatePieceModel();
@@ -211,9 +190,9 @@ void cSC4UndergroundConnectionOccupant_00655850::CreatePieceModel()
 	cIModelResource_00655850 *resource;
 	cGZPersistResourceKey modelKey;
 	{
-		cS3DVector3_00655850 center;
+		cS3DVector3 center;
 		{
-			cISC4Occupant_00655850 *occupant = building;
+			cISC4Occupant *occupant = building;
 			if (!occupant)
 				FindBuildingAtCell_00655850(cellX, cellZ, &occupant);
 			if (occupant)
@@ -226,7 +205,7 @@ void cSC4UndergroundConnectionOccupant_00655850::CreatePieceModel()
 		modelKey.type = 0x5ad0e817;
 		modelKey.group = 0xbadb57f1;
 		modelKey.instance = description->model;
-		if (gResourceManager_00655850->GetResource(modelKey, 0x9ad0e7e3, &resource, 0, 0))
+		if (gResourceManager_00655850->GetResource(modelKey, 0x9ad0e7e3, reinterpret_cast<void **>(&resource), 0, 0))
 		{
 			resource->CreateInstance(0, &model);
 			if (model)
@@ -234,7 +213,7 @@ void cSC4UndergroundConnectionOccupant_00655850::CreatePieceModel()
 			resource->Release();
 		}
 		modelKey.instance = description->secondModel;
-		if (gResourceManager_00655850->GetResource(modelKey, 0x9ad0e7e3, &resource, 0, 0))
+		if (gResourceManager_00655850->GetResource(modelKey, 0x9ad0e7e3, reinterpret_cast<void **>(&resource), 0, 0))
 		{
 			resource->CreateInstance(0, &secondModel);
 			if (secondModel)
@@ -281,7 +260,7 @@ void cSC4UndergroundConnectionOccupant_00655850::CreatePieceModel()
 				vertex.u = (vertex.position.x + size * 0.5f) * (1.0f / size);
 			vertex.color.b = vertex.color.g = vertex.color.r = vertex.color.a = 0xff;
 			vertex.v = (float)fabs(vertex.position.y) * (1.0f / size);
-			cS3DVector3_00655850 moved = transform.Transform(vertex.position);
+			cS3DVector3 moved = transform.Transform(vertex.position);
 			vertex.position.x = moved.x;
 			vertex.position.y = moved.y;
 			vertex.position.z = moved.z;

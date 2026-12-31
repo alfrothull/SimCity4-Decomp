@@ -1,12 +1,5 @@
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
+#include "cISC4ZoneManager.h"
 #define VFN4_006E31C0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-class cISC4ZoneManager_006E31C0
-{
-public:
-	VFN4_006E31C0(0x0) VFN4_006E31C0(0x1) VFN4_006E31C0(0x2)
-	virtual int GetZoneType(int cellX, int cellZ);        // +0x30
-};
 class cISC4SimGridUint16_006E31C0
 {
 public:
@@ -26,7 +19,7 @@ public:
 	virtual void SetIsActiveLandfill(int cellX, int cellZ, bool active);   // +0xc8
 private:
 	char pad_0x04[0x20];
-	cISC4ZoneManager_006E31C0 *mZoneManager;                       // +0x24
+	cISC4ZoneManager *mZoneManager;                       // +0x24
 	char pad_0x28[0x30];
 	cISC4SimGridUint16_006E31C0 *mLandfillGrid;                    // +0x58, bit 15: active landfill
 	char pad_0x5c[0x160];

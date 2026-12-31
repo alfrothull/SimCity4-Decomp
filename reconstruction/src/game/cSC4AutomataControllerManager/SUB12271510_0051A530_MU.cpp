@@ -1,8 +1,8 @@
 #include <hash_map>
 #include <list>
 #include "cRZString.h"
-
-class cISC4Occupant_0051A530 : public cIGZUnknown {};
+#include "cIGZMessageServer2.h"
+#include "cISC4Occupant.h"
 
 class cSC4AutomataController_0051A530 : public cIGZUnknown
 {
@@ -10,7 +10,7 @@ public:
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;                       // +0x10
 	virtual uint32_t GetControllerType_0051A530() const = 0;
-	virtual cISC4Occupant_0051A530 *GetOccupant_0051A530() const = 0;
+	virtual cISC4Occupant *GetOccupant_0051A530() const = 0;
 	virtual const cRZString &GetTemplateName() const = 0;   // +0x1c
 };
 
@@ -29,10 +29,10 @@ public:
 	virtual void SetVoid1(void *data) = 0;             // +0x30
 };
 
-class cRZMessage2Standard_0051A530 : public cIGZMessage2Standard_0051A530
+class cIGZMessage2 : public cIGZMessage2Standard_0051A530
 {
 public:
-	cRZMessage2Standard_0051A530();
+	cIGZMessage2();
 	static void *operator new(size_t size);
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -52,12 +52,7 @@ private:
 	char pad_0x04[0x28];
 };
 
-class cIGZMessageServer2_0051A530 : public cIGZUnknown
-{
-public:
-	virtual void MessageSend(cIGZMessage2Standard_0051A530 *message) = 0;   // +0x0c
-};
-extern cIGZMessageServer2_0051A530 *gMessageServer2_0051A530;
+extern cIGZMessageServer2 *gMessageServer2_0051A530;
 
 class cSC4ControllerGrid_0051A530
 {
@@ -81,7 +76,7 @@ public:
 	virtual void vfn_0x14_0051A530();
 	virtual void vfn_0x18_0051A530();
 	virtual void vfn_0x1c_0051A530();
-	virtual bool RemoveController(cISC4Occupant_0051A530 *occupant, const cRZString &name);   // slot 8
+	virtual bool RemoveController(cISC4Occupant *occupant, const cRZString &name);   // slot 8
 
 private:
 	typedef std::list<cSC4AutomataController_0051A530 *> ControllerList_0051A530;
@@ -96,7 +91,7 @@ private:
 };
 
 #pragma code_seg(".text$0051A530")
-bool cSC4AutomataControllerManager_0051A530::RemoveController(cISC4Occupant_0051A530 *occupant, const cRZString &name)
+bool cSC4AutomataControllerManager_0051A530::RemoveController(cISC4Occupant *occupant, const cRZString &name)
 {
 	ControllerMap_0051A530::iterator found = controllers.find(reinterpret_cast<uint32_t>(occupant));
 	if (found != controllers.end())
@@ -107,8 +102,8 @@ bool cSC4AutomataControllerManager_0051A530::RemoveController(cISC4Occupant_0051
 			if (controller->GetTemplateName() == name)
 			{
 				it = found->second.erase(it);
-				cIGZMessageServer2_0051A530 *server = gMessageServer2_0051A530;
-				cRZMessage2Standard_0051A530 *message = new cRZMessage2Standard_0051A530;
+				cIGZMessageServer2 *server = gMessageServer2_0051A530;
+				cIGZMessage2 *message = new cIGZMessage2;
 				message->AddRef();
 				message->SetType(0xea298d50);
 				message->SetVoid1(controller);

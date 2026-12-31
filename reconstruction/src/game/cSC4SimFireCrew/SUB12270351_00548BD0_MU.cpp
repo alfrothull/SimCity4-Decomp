@@ -1,41 +1,21 @@
 //@@block 00548BD0
 #include <vector>
-struct cS3DVector3_00548BD0
+#include "cS3DMatrix3.h"
+
+inline void Transform(const cS3DMatrix3 &matrix, const cS3DVector3 &v, cS3DVector3 &out)
 {
-	float x, y, z;
-	cS3DVector3_00548BD0() {}
-	cS3DVector3_00548BD0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-	cS3DVector3_00548BD0 &operator+=(const cS3DVector3_00548BD0 &v) { x = v.x + x; y = v.y + y; z = v.z + z; return *this; }
-	cS3DVector3_00548BD0 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-};
-inline cS3DVector3_00548BD0 operator*(const cS3DVector3_00548BD0 &v, float s) { return cS3DVector3_00548BD0(v.x * s, v.y * s, v.z * s); }
-struct cS3DMatrix3_00548BD0
-{
-	float m[3][3];
-	void SetColumn_00548BD0(int i, const cS3DVector3_00548BD0 &v) { m[0][i] = v.x; m[1][i] = v.y; m[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_00548BD0(0, cS3DVector3_00548BD0(1.0f, 0.0f, 0.0f));
-		SetColumn_00548BD0(1, cS3DVector3_00548BD0(0.0f, 1.0f, 0.0f));
-		SetColumn_00548BD0(2, cS3DVector3_00548BD0(0.0f, 0.0f, 1.0f));
-	}
-	void Transform(const cS3DVector3_00548BD0 &v, cS3DVector3_00548BD0 &out) const
-	{
-		float x = v.x, y = v.y, z = v.z;
-		out.x = m[0][0] * x + m[0][1] * y + m[0][2] * z;
-		out.y = m[1][0] * x + m[1][1] * y + m[1][2] * z;
-		out.z = m[2][0] * x + m[2][1] * y + m[2][2] * z;
-	}
-};
+	float x = v.x, y = v.y, z = v.z;
+	out.x = matrix.rows[0][0] * x + matrix.rows[0][1] * y + matrix.rows[0][2] * z;
+	out.y = matrix.rows[1][0] * x + matrix.rows[1][1] * y + matrix.rows[1][2] * z;
+	out.z = matrix.rows[2][0] * x + matrix.rows[2][1] * y + matrix.rows[2][2] * z;
+}
 enum { kPositionChanged = 1 };
 struct cS3DTransform_00548BD0
 {
 	unsigned char changeCount;     // +0x00
 	unsigned char changeFlags;     // +0x01
-	cS3DMatrix3_00548BD0 rotation;          // +0x04
-	cS3DVector3_00548BD0 position;          // +0x28
+	cS3DMatrix3 rotation;          // +0x04
+	cS3DVector3 position;          // +0x28
 	float scale;                   // +0x34
 	cS3DTransform_00548BD0()
 	{
@@ -57,12 +37,12 @@ struct cS3DTransform_00548BD0
 		}
 	}
 	// codegen-only: __forceinline, plain form tested (stays a call, 0.251)
-	__forceinline void TransformVector(const cS3DVector3_00548BD0 &v, cS3DVector3_00548BD0 &out) const
+	__forceinline void TransformVector(const cS3DVector3 &v, cS3DVector3 &out) const
 	{
-		rotation.Transform(v, out);
+		Transform(rotation, v, out);
 		out *= scale;
 	}
-	void Translate(const cS3DVector3_00548BD0 &offset)
+	void Translate(const cS3DVector3 &offset)
 	{
 		position += offset;
 		changeFlags |= kPositionChanged;
@@ -91,7 +71,7 @@ public:
 	char pad_0x000[0x110];
 	std::vector<cS3DModelInstance_00548BD0 *> mModels;              // +0x110
 	char pad_0x11c[0x284 - 0x11c];
-	std::vector<cS3DVector3_00548BD0> mFrameOffsets;                // +0x284
+	std::vector<cS3DVector3> mFrameOffsets;                // +0x284
 	void GetFrameTransform(cS3DTransform_00548BD0 *transform);
 };
 #pragma code_seg(".text$00548BD0")
@@ -108,7 +88,7 @@ void cSC4Automaton_00548BD0_00548BD0::GetFrameTransform(cS3DTransform_00548BD0 *
 	cS3DTransform_00548BD0 modelTransform;
 	model->GetTransform(&modelTransform);
 	transform->Translate(modelTransform.position);
-	cS3DVector3_00548BD0 offset;
+	cS3DVector3 offset;
 	modelTransform.TransformVector(mFrameOffsets[frame], offset);
 	transform->Translate(offset);
 }

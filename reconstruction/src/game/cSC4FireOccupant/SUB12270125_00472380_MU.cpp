@@ -2,6 +2,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRandom.h"
+#include "cS3DMatrix3.h"
+#include "cISC4Occupant.h"
+#include "cISC4View3DWin.h"
 
 extern float DAT_00b21640_00472380;   // fill value of an unset vector component
 
@@ -18,28 +22,17 @@ struct cS3DVector3_00472380
 	cS3DVector3_00472380 operator*(float factor) const { return cS3DVector3_00472380(x * factor, y * factor, z * factor); }
 	cS3DVector3_00472380 operator+(const cS3DVector3_00472380 &o) const { return cS3DVector3_00472380(x + o.x, y + o.y, z + o.z); }
 };
-struct cS3DMatrix3_00472380
+inline cS3DVector3_00472380 operator*(const cS3DMatrix3 &a, const cS3DVector3_00472380 &v)
 {
-	float m[3][3];
-
-	cS3DMatrix3_00472380()
-	{
-		m[0][0] = 1.0f; m[1][0] = 0.0f; m[2][0] = 0.0f;
-		m[0][1] = 0.0f; m[1][1] = 1.0f; m[2][1] = 0.0f;
-		m[0][2] = 0.0f; m[1][2] = 0.0f; m[2][2] = 1.0f;
-	}
-};
-inline cS3DVector3_00472380 operator*(const cS3DMatrix3_00472380 &a, const cS3DVector3_00472380 &v)
-{
-	return cS3DVector3_00472380(a.m[0][0] * v.x + a.m[0][1] * v.y + a.m[0][2] * v.z,
-	                   a.m[1][0] * v.x + a.m[1][1] * v.y + a.m[1][2] * v.z,
-	                   a.m[2][0] * v.x + a.m[2][1] * v.y + a.m[2][2] * v.z);
+	return cS3DVector3_00472380(a.rows[0][0] * v.x + a.rows[0][1] * v.y + a.rows[0][2] * v.z,
+	                   a.rows[1][0] * v.x + a.rows[1][1] * v.y + a.rows[1][2] * v.z,
+	                   a.rows[2][0] * v.x + a.rows[2][1] * v.y + a.rows[2][2] * v.z);
 }
 struct cS3DTransform_00472380
 {
 	uint8_t changeCount_00472380;
 	uint8_t flags;
-	cS3DMatrix3_00472380 rotation;                                       // +0x04
+	cS3DMatrix3 rotation;                                       // +0x04
 	cS3DVector3_00472380 position;                                       // +0x28
 	float scale;                                                // +0x34
 
@@ -111,41 +104,17 @@ public:
 	SLOT_00472380(0c) SLOT_00472380(10) SLOT_00472380(14) SLOT_00472380(18) SLOT_00472380(1c) SLOT_00472380(20)
 	virtual void GetTransform(cS3DTransform_00472380 *transform);        // +0x24
 };
-class cISC43DPlaceableObject_00472380 : public cIGZUnknown
+class cISC43DPlaceableObject : public cIGZUnknown
 {
 public:
 	virtual uint32_t GetModelCount();                            // +0x0c
 	virtual void GetModels(cISC4ModelPart_00472380 **parts, uint32_t *count);   // +0x10
 };
-class cISC4Occupant_00472380 : public cIGZUnknown
-{
-public:
-	SLOT_00472380(0c) SLOT_00472380(10) SLOT_00472380(14) SLOT_00472380(18)
-	virtual uint32_t GetType();                                 // +0x1c
-	SLOT_00472380(20) SLOT_00472380(24) SLOT_00472380(28)
-	SLOT_00472380(2c) SLOT_00472380(30) SLOT_00472380(34) SLOT_00472380(38) SLOT_00472380(3c) SLOT_00472380(40) SLOT_00472380(44) SLOT_00472380(48)
-	virtual cISC43DPlaceableObject_00472380 *GetPlaceableObject();                             // +0x4c
-};
-
-class cRZRandom_00472380
-{
-public:
-	cRZRandom_00472380(uint32_t seed);                                   // 0x00913A5C
-	double RandomDoubleUniform();                               // 0x0091372E
-	double RandomDoubleRangeUniform(double lower, double upper);   // 0x00913761
-	uint32_t RandomUint32Uniform(uint32_t limit);               // 0x009136B1
-	double RandomDoubleRangeGaussian(double low, double high);  // 0x0091381F
-private:
-	uint32_t integerSeed;
-	uint32_t doubleSeed;
-	int hasSavedGaussianNoise;
-	double savedGaussianNoise;
-};
 
 // 0x471CF0, the body of 00471CF0.cpp (not byte-verified here), visible as for the caller 0x472790
-inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant_00472380 *occupant, cGameVector_00472380<tFlamePlacement_00472380> *placements)
+inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant *occupant, cGameVector_00472380<tFlamePlacement_00472380> *placements)
 {
-	cRZAutoRefCount<cISC43DPlaceableObject_00472380> model(occupant->GetPlaceableObject());
+	cRZAutoRefCount<cISC43DPlaceableObject> model(occupant->GetPlaceableObject());
 	if (model)
 	{
 		uint32_t partCount = model->GetModelCount();
@@ -190,7 +159,7 @@ inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant_0047238
 				return false;
 
 			placements->resize(count);
-			cRZRandom_00472380 random(static_cast<uint32_t>(-1));
+			cRZRandom random(static_cast<uint32_t>(-1));
 			for (uint32_t n = 0; n < count; n++)
 			{
 				double area = random.RandomDoubleRangeUniform(0.0, totalArea);
@@ -266,10 +235,9 @@ public:
 		}
 	}
 };
-struct cISC4View3DWin_00472380 { virtual void vfn_0x00_00472380(); virtual void vfn_0x04_00472380(); virtual void vfn_0x08_00472380(); virtual void vfn_0x0c_00472380(); virtual void vfn_0x10_00472380(); virtual void vfn_0x14_00472380(); virtual void vfn_0x18_00472380(); virtual void vfn_0x1c_00472380(); virtual void vfn_0x20_00472380(); virtual void vfn_0x24_00472380(); virtual void vfn_0x28_00472380(); virtual void vfn_0x2c_00472380(); virtual void vfn_0x30_00472380(); virtual void vfn_0x34_00472380(); virtual void vfn_0x38_00472380(); virtual void vfn_0x3c_00472380(); virtual void vfn_0x40_00472380(); virtual void vfn_0x44_00472380(); virtual void vfn_0x48_00472380(); virtual void vfn_0x4c_00472380(); virtual void vfn_0x50_00472380(); virtual void vfn_0x54_00472380(); virtual int GetCurrentViewLevel(); };                       // +0x58
 struct cISC4OccupantBase_00472380 { virtual void vfn_0x00_00472380(); virtual void vfn_0x04_00472380(); virtual void vfn_0x08_00472380(); virtual void vfn_0x0c_00472380(); virtual void vfn_0x10_00472380(); virtual void vfn_0x14_00472380(); virtual void vfn_0x18_00472380(); virtual void vfn_0x1c_00472380(); virtual void vfn_0x20_00472380(); virtual void vfn_0x24_00472380(); virtual bool GetBoundingBox(cS3DVector3_00472380 &low, cS3DVector3_00472380 &high); };   // +0x28
-extern cISC4View3DWin_00472380 *gView3DWin_00472380;     // 0xB43DC4
-extern cRZRandom_00472380 gFireRandom_00472380;          // 0xB21648
+extern cISC4View3DWin *gView3DWin_00472380;     // 0xB43DC4
+extern cRZRandom gFireRandom_00472380;          // 0xB21648
 
 class cSC4FireOccupant_00472380
 {
@@ -280,7 +248,7 @@ public:
 	uint32_t topFlameCount;                // +0x38
 	int sideFlameCount;                    // +0x3c
 	char pad_0x40[0x14];
-	cRZAutoRefCount<cISC4Occupant_00472380> burningOccupant;   // +0x54
+	cRZAutoRefCount<cISC4Occupant> burningOccupant;   // +0x54
 	cGameVector_00472380<cSC4Flame_00472380 *> flames;                  // +0x58
 	bool flamesOnModel;                    // +0x64
 	void CreateFlames();

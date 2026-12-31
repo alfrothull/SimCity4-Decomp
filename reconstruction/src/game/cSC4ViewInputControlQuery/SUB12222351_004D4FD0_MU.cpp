@@ -7,6 +7,9 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4ZoneManager.h"
 
 // A localised string, read from a text resource.
 class cSLString_004D4FD0 : public cRZString
@@ -17,7 +20,6 @@ private:
 	uint32_t mType, mGroup, mInstance;                           // +0x14
 };
 
-struct cS3DVector3_004D4FD0 { float x, y, z; };
 class cISCPropertyHolder_004D4FD0;
 class cISC4Developer_004D4FD0;
 
@@ -27,7 +29,7 @@ public:
 	virtual cISCPropertyHolder_004D4FD0 *AsPropertyHolder();              // +0x0c
 	virtual void vfn_0x10_004D4FD0(); virtual void vfn_0x14_004D4FD0(); virtual void vfn_0x18_004D4FD0(); virtual void vfn_0x1c_004D4FD0(); virtual void vfn_0x20_004D4FD0(); virtual void vfn_0x24_004D4FD0();
 	virtual void vfn_0x28_004D4FD0(); virtual void vfn_0x2c_004D4FD0(); virtual void vfn_0x30_004D4FD0(); virtual void vfn_0x34_004D4FD0(); virtual void vfn_0x38_004D4FD0();
-	virtual void GetCenter(cS3DVector3_004D4FD0 &position);             // +0x3c
+	virtual void GetCenter(cS3DVector3 &position);             // +0x3c
 	virtual void vfn_0x40_004D4FD0(); virtual void vfn_0x44_004D4FD0(); virtual void vfn_0x48_004D4FD0(); virtual void vfn_0x4c_004D4FD0(); virtual void vfn_0x50_004D4FD0(); virtual void vfn_0x54_004D4FD0();
 	virtual void vfn_0x58_004D4FD0(); virtual void vfn_0x5c_004D4FD0(); virtual void vfn_0x60_004D4FD0(); virtual void vfn_0x64_004D4FD0(); virtual void vfn_0x68_004D4FD0(); virtual void vfn_0x6c_004D4FD0();
 	virtual void vfn_0x70_004D4FD0(); virtual void vfn_0x74_004D4FD0(); virtual void vfn_0x78_004D4FD0(); virtual void vfn_0x7c_004D4FD0(); virtual void vfn_0x80_004D4FD0();
@@ -44,36 +46,8 @@ public:
 	virtual bool vfn_0x104();                                    // +0x104
 	virtual bool vfn_0x108();                                    // +0x108
 };
-class cISC4City_004D4FD0
-{
-public:
-	virtual void vfn_0x00_004D4FD0(); virtual void vfn_0x04_004D4FD0(); virtual void vfn_0x08_004D4FD0(); virtual void vfn_0x0c_004D4FD0(); virtual void vfn_0x10_004D4FD0(); virtual void vfn_0x14_004D4FD0();
-	virtual void vfn_0x18_004D4FD0(); virtual void vfn_0x1c_004D4FD0(); virtual void vfn_0x20_004D4FD0(); virtual void vfn_0x24_004D4FD0(); virtual void vfn_0x28_004D4FD0(); virtual void vfn_0x2c_004D4FD0();
-	virtual void vfn_0x30_004D4FD0(); virtual void vfn_0x34_004D4FD0(); virtual void vfn_0x38_004D4FD0(); virtual void vfn_0x3c_004D4FD0(); virtual void vfn_0x40_004D4FD0(); virtual void vfn_0x44_004D4FD0();
-	virtual void vfn_0x48_004D4FD0(); virtual void vfn_0x4c_004D4FD0(); virtual void vfn_0x50_004D4FD0(); virtual void vfn_0x54_004D4FD0(); virtual void vfn_0x58_004D4FD0(); virtual void vfn_0x5c_004D4FD0();
-	virtual void vfn_0x60_004D4FD0(); virtual void vfn_0x64_004D4FD0(); virtual void vfn_0x68_004D4FD0(); virtual void vfn_0x6c_004D4FD0(); virtual void vfn_0x70_004D4FD0(); virtual void vfn_0x74_004D4FD0();
-	virtual void vfn_0x78_004D4FD0(); virtual void vfn_0x7c_004D4FD0(); virtual void vfn_0x80_004D4FD0(); virtual void vfn_0x84(); virtual void vfn_0x88_004D4FD0(); virtual void vfn_0x8c_004D4FD0();
-	virtual void vfn_0x90_004D4FD0(); virtual void vfn_0x94_004D4FD0(); virtual void vfn_0x98_004D4FD0(); virtual void vfn_0x9c_004D4FD0(); virtual void vfn_0xa0_004D4FD0(); virtual void vfn_0xa4();
-	virtual void vfn_0xa8_004D4FD0(); virtual void vfn_0xac_004D4FD0(); virtual void vfn_0xb0_004D4FD0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc_004D4FD0();
-	virtual void vfn_0xc0_004D4FD0(); virtual void vfn_0xc4_004D4FD0(); virtual void vfn_0xc8_004D4FD0(); virtual void vfn_0xcc_004D4FD0(); virtual void vfn_0xd0_004D4FD0(); virtual void vfn_0xd4_004D4FD0();
-	virtual void vfn_0xd8_004D4FD0(); virtual void vfn_0xdc_004D4FD0(); virtual void vfn_0xe0_004D4FD0(); virtual void vfn_0xe4_004D4FD0(); virtual void vfn_0xe8_004D4FD0(); virtual void vfn_0xec_004D4FD0();
-	virtual void vfn_0xf0_004D4FD0(); virtual void vfn_0xf4_004D4FD0(); virtual void vfn_0xf8_004D4FD0(); virtual void vfn_0xfc_004D4FD0(); virtual void vfn_0x100_004D4FD0(); virtual void vfn_0x104();
-	virtual void vfn_0x108(); virtual void vfn_0x10c_004D4FD0(); virtual void vfn_0x110_004D4FD0(); virtual void vfn_0x114_004D4FD0(); virtual void vfn_0x118_004D4FD0(); virtual void vfn_0x11c_004D4FD0();
-	virtual void vfn_0x120_004D4FD0(); virtual void vfn_0x124_004D4FD0(); virtual void vfn_0x128_004D4FD0(); virtual void vfn_0x12c_004D4FD0(); virtual void vfn_0x130_004D4FD0(); virtual void vfn_0x134_004D4FD0();
-	virtual void vfn_0x138_004D4FD0(); virtual void vfn_0x13c_004D4FD0(); virtual void vfn_0x140_004D4FD0(); virtual void vfn_0x144_004D4FD0(); virtual void vfn_0x148_004D4FD0(); virtual void vfn_0x14c_004D4FD0();
-	virtual void vfn_0x150_004D4FD0(); virtual void vfn_0x154_004D4FD0(); virtual void vfn_0x158_004D4FD0(); virtual void vfn_0x15c_004D4FD0(); virtual void vfn_0x160_004D4FD0(); virtual void vfn_0x164_004D4FD0();
-	virtual void vfn_0x168_004D4FD0(); virtual void vfn_0x16c_004D4FD0(); virtual void vfn_0x170_004D4FD0(); virtual void vfn_0x174_004D4FD0(); virtual void vfn_0x178_004D4FD0();
-	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
-};
-extern cISC4City_004D4FD0 *gCity_004D4FD0;                                         // 0x00B43CEC
-class cISC4ZoneManager_004D4FD0
-{
-public:
-	virtual void vfn_0x00_004D4FD0(); virtual void vfn_0x04_004D4FD0(); virtual void vfn_0x08_004D4FD0(); virtual void vfn_0x0c_004D4FD0(); virtual void vfn_0x10_004D4FD0(); virtual void vfn_0x14_004D4FD0();
-	virtual void vfn_0x18_004D4FD0(); virtual void vfn_0x1c_004D4FD0(); virtual void vfn_0x20_004D4FD0(); virtual void vfn_0x24_004D4FD0(); virtual void vfn_0x28_004D4FD0(); virtual void vfn_0x2c_004D4FD0();
-	virtual int GetZoneType(int x, int z);                           // +0x30
-};
-extern cISC4ZoneManager_004D4FD0 *gZoneManager_004D4FD0;                           // 0x00B43D14
+extern cISC4City *gCity_004D4FD0;                                         // 0x00B43CEC
+extern cISC4ZoneManager *gZoneManager_004D4FD0;                           // 0x00B43D14
 
 cISC4Developer_004D4FD0 *FindBestDeveloper_004D4FD0(cISC4Lot_004D4FD0 *lot);            // 0x004D32D0
 int GetBuildingWealth_004D4FD0(cISC4Lot_004D4FD0 *lot);                               // 0x004D3260
@@ -95,7 +69,7 @@ const uint32_t kHeadlineGroup = 0xea5524eb;
 void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headlines)
 {
 	bool unoccupied = lot->vfn_0x104();
-	cS3DVector3_004D4FD0 position;
+	cS3DVector3 position;
 	lot->GetCenter(position);
 	int cellX, cellZ;
 	gCity_004D4FD0->PositionToCell(position.x, position.z, cellX, cellZ);

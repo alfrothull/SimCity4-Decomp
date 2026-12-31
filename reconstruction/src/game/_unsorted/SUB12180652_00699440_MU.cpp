@@ -1,7 +1,8 @@
 #include <map>
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cRZRandom.h"
+#include "cISC4Simulator.h"
 
 struct cLotSlot_00699440
 {
@@ -31,7 +32,7 @@ public:
 	virtual void vfn_0x40_00699440(); virtual void vfn_0x44_00699440();
 	virtual cISC4DeveloperStats_00699440 *GetStats();   // +0x48
 };
-class cISC4SimDate_00699440
+class cIGZDate
 {
 public:
 	virtual void vfn_0x00_00699440(); virtual void vfn_0x04_00699440(); virtual void vfn_0x08_00699440(); virtual void vfn_0x0c_00699440();
@@ -43,20 +44,8 @@ public:
 	virtual void vfn_0x60_00699440(); virtual void vfn_0x64_00699440();
 	virtual uint32_t DayNumber();   // +0x68
 };
-class cISC4Simulator_00699440
-{
-public:
-	virtual void vfn_0x00_00699440(); virtual void vfn_0x04_00699440(); virtual void vfn_0x08_00699440(); virtual void vfn_0x0c_00699440();
-	virtual void vfn_0x10_00699440(); virtual void vfn_0x14_00699440(); virtual void vfn_0x18_00699440();
-	virtual cISC4SimDate_00699440 *GetSimDate();   // +0x1c
-};
-extern cISC4Simulator_00699440 *gSimulator_00699440;   // 0x00B43D5C
-class cRZRandom_00699440
-{
-public:
-	uint32_t RandomUint32Uniform(uint32_t max);
-};
-extern cRZRandom_00699440 gRandom_00699440;   // 0x00B485F0
+extern cISC4Simulator *gSimulator_00699440;   // 0x00B43D5C
+extern cRZRandom gRandom_00699440;   // 0x00B485F0
 
 struct cLotKey_00699440
 {
@@ -102,8 +91,6 @@ public:
 	char pad_0xc0[0xcc - 0xc0];
 	int weightBias;                     // +0xcc
 };
-
-
 
 //@@block 00699440
 #pragma code_seg(".text$00699440")

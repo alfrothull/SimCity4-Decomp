@@ -1,26 +1,24 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 
-struct cS3DVector3_0064A870
-{
-	float x, y, z;
-};
 struct cBoundingBox_0064A870
 {
-	cS3DVector3_0064A870 minimum;
-	cS3DVector3_0064A870 maximum;
+	cS3DVector3 minimum;
+	cS3DVector3 maximum;
 };
 struct cPickRay_0064A870
 {
-	cS3DVector3_0064A870 origin;
-	cS3DVector3_0064A870 direction;
+	cS3DVector3 origin;
+	cS3DVector3 direction;
 	char pad_0x18[0x28 - 0x18];
 	float distance;   // +0x28
 };
 struct cWireVertex_0064A870
 {
-	cS3DVector3_0064A870 position;
+	cS3DVector3 position;
 	uint32_t color;
 	float u, v;
 };
@@ -33,16 +31,16 @@ public:
 	virtual void vfn_0x0c_0064A870(); virtual void vfn_0x10_0064A870(); virtual void vfn_0x14_0064A870(); virtual void vfn_0x18_0064A870();
 	virtual void GetBoundingBox(cBoundingBox_0064A870 &box);   // +0x1c
 };
-bool IntersectRayBox_0064A870(const cS3DVector3_0064A870 *origin, const cS3DVector3_0064A870 *direction, const cS3DVector3_0064A870 *minimum,
-	const cS3DVector3_0064A870 *maximum, cS3DVector3_0064A870 *hit);                 // 0x005D6580
-float Distance_0064A870(const cS3DVector3_0064A870 *a, const cS3DVector3_0064A870 *b);        // 0x005D7660
+bool IntersectRayBox_0064A870(const cS3DVector3 *origin, const cS3DVector3 *direction, const cS3DVector3 *minimum,
+	const cS3DVector3 *maximum, cS3DVector3 *hit);                 // 0x005D6580
+float Distance_0064A870(const cS3DVector3 *a, const cS3DVector3 *b);        // 0x005D7660
 
 class cSC4PowerLineOccupantBase_0064A870
 {
 public:
 	virtual void vfn_0x00_0064A870();
 	char pad_0x04[0x20 - 0x4];
-	cS3DVector3_0064A870 position;                      // +0x20
+	cS3DVector3 position;                      // +0x20
 	char pad_0x2c[0x3c - 0x2c];
 	cRZAutoRefCount<cISC4PoleModel_0064A870> model;                // +0x3c
 	char pad_0x40[0x74 - 0x40];
@@ -73,11 +71,11 @@ bool cSC4PowerLineOccupant_0064A870::Pick(cPickRay_0064A870 *ray)
 		box.maximum.y = 0.0f;
 		box.maximum.z = 0.0f;
 		model->GetBoundingBox(box);
-		cS3DVector3_0064A870 minimum;
+		cS3DVector3 minimum;
 		minimum.x = box.minimum.x + position.x;
 		minimum.y = box.minimum.y + position.y;
 		minimum.z = box.minimum.z + position.z;
-		cS3DVector3_0064A870 maximum;
+		cS3DVector3 maximum;
 		maximum.x = box.maximum.x + position.x;
 		maximum.y = box.maximum.y + position.y;
 		maximum.z = box.maximum.z + position.z;
@@ -99,7 +97,7 @@ bool cSC4PowerLineOccupant_0064A870::Pick(cPickRay_0064A870 *ray)
 					maximum.z = wires[side][i].position.z;
 			}
 		}
-		cS3DVector3_0064A870 hit;
+		cS3DVector3 hit;
 		if (IntersectRayBox_0064A870(&ray->origin, &ray->direction, &minimum, &maximum, &hit))
 		{
 			float distance = Distance_0064A870(&ray->origin, &hit);

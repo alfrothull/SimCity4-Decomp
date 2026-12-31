@@ -1,4 +1,6 @@
 //@@block 0055B2F0
+#include "cS3DVector3.h"
+
 struct S3_55B { int a, b, c; };
 class K0_55B { public: virtual void k0(); };
 class K1_55B { public: virtual void k1(); };
@@ -14,13 +16,12 @@ struct W_55B {
     int a, b, c;
     W_55B() : a(0), b(0), c(0) {}
 };
-struct V3_55B { float x, y, z; V3_55B(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct P_55B { void *p; P_55B() : p(0) {} };
 class Der_55B : public Base_55B {
 public:
     int n2c8, n2cc;
     W_55B w;
-    V3_55B v;
+    cS3DVector3 v;
     P_55B d;
     int n2ec;
     P_55B p2f0;

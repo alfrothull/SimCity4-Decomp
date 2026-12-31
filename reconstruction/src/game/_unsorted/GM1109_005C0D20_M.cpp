@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 005C0D20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +8,6 @@
 #define V64 V16 V16 V16 V16
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 struct CS5C { V1 virtual void Lock(); virtual void Unlock(); };
-struct Tm5C { int d[6]; Tm5C(int); ~Tm5C(); void Start(); unsigned GetElapsedTime(); };
 void FUN_009205a0(unsigned);
 struct S5C { char m0; char pad_u1[0xb]; char mc; char pad_u2[3]; CS5C cs; char pad_0x14[8]; void* m1c; };
 struct T5C { char pad_0xad[0x28]; S5C* m28; bool F(); };
@@ -23,7 +23,7 @@ bool T5C::F()
         s->cs.Unlock();
         if (h) SetEvent(h);
         {
-            Tm5C t(4);
+            cRZTimer t(4);
             t.Start();
             if (s->m0) {
                 do {

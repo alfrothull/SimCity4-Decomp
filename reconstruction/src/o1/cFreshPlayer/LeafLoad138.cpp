@@ -16,6 +16,8 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
+#include "cRZRandom.h"
+#include "cRZTimer.h"
 
 #pragma intrinsic(memset)
 
@@ -59,34 +61,6 @@ private:
 	void *platformData;
 };
 
-// the clock (0x0088FEDF constructor, 0x0088FF0A, 0x0089058F, 0x00890198)
-class cRZTimer
-{
-public:
-	cRZTimer(int units);
-	~cRZTimer();
-	void Reset();
-	void Start();
-	void Stop();                // 0x008905F0
-	void Restart();             // 0x008905C4
-	uint32_t GetElapsedTime();
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
-
-class cRZRandom
-{
-public:
-	cRZRandom(uint32_t seed);   // 0x00913A5C
-	void Seed(uint32_t seed);   // 0x00913667
-	uint32_t RandomUint32Uniform(uint32_t limit);   // 0x009136B1
-	uint32_t RandomUint32();                        // 0x00913696
-private:
-	uint32_t state[6];
-};
 
 class cClass3C1CF59E;
 typedef void (*FaderCallback)(cClass3C1CF59E *owner);

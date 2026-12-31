@@ -1,13 +1,9 @@
-struct Vec3_007C35C0
-{
-	float x, y, z;
-	Vec3_007C35C0() {}
-	Vec3_007C35C0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
+#include "cS3DVector3.h"
+
 struct cS3DVector3_007C35C0
 {
 	float x, y, z;
-	cS3DVector3_007C35C0(const Vec3_007C35C0 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3_007C35C0(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 };
 
 class cISC4RenderPickTerrain_007C35C0
@@ -27,11 +23,11 @@ public:
 	virtual void vfn_0x0c_007C35C0() = 0;
 	virtual bool Pick(const cS3DVector3_007C35C0 & origin, const cS3DVector3_007C35C0 & direction, void *view, int result) = 0;
 };
-class cSC4Camera_007C35C0 { public: bool RayIntersectsGroundPlane(const Vec3_007C35C0 &origin, const Vec3_007C35C0 &direction, int result); };
+class cSC4Camera_007C35C0 { public: bool RayIntersectsGroundPlane(const cS3DVector3 &origin, const cS3DVector3 &direction, int result); };
 class cSC43DRender_007C35C0
 {
 public:
-	bool PickTerrain(const Vec3_007C35C0 &origin, const Vec3_007C35C0 &direction, int result, bool useGroundPlane, int flags);
+	bool PickTerrain(const cS3DVector3 &origin, const cS3DVector3 &direction, int result, bool useGroundPlane, int flags);
 	char pad_0x000[0x114];
 	cSC4Camera_007C35C0 *camera;                      // +0x114
 	char pad_0x118[4];
@@ -40,7 +36,7 @@ public:
 	cISTETerrainView_007C35C0 *terrainView;           // +0x198
 };
 #pragma code_seg(".text$007C35C0")
-bool cSC43DRender_007C35C0::PickTerrain(const Vec3_007C35C0 &origin, const Vec3_007C35C0 &direction, int result, bool useGroundPlane, int flags)
+bool cSC43DRender_007C35C0::PickTerrain(const cS3DVector3 &origin, const cS3DVector3 &direction, int result, bool useGroundPlane, int flags)
 {
 	bool hit = false;
 	if (terrainView)
@@ -52,7 +48,7 @@ bool cSC43DRender_007C35C0::PickTerrain(const Vec3_007C35C0 &origin, const Vec3_
 			hit = terrainView->Pick(origin, direction, view, result);
 		if (!hit)
 		{
-			Vec3_007C35C0 raised(origin.x, origin.y + 4.0f, origin.z);
+			cS3DVector3 raised(origin.x, origin.y + 4.0f, origin.z);
 			if (picker)
 				hit = picker->Pick(raised, direction, view, result, flags);
 			else

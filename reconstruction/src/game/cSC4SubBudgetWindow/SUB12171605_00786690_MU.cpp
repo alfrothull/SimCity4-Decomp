@@ -1,6 +1,7 @@
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
 
 class cSLString_00786690 : public cRZString
 {
@@ -100,15 +101,6 @@ public:
 	virtual void vfn_0x154_00786690();
 	virtual void SetNotificationTarget(cIGZWin* w);   // 0x158
 };
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount& o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T* operator->() const { return p; }
-};
 #include <list>
 class cISC4Occupant_00786690
 {
@@ -154,7 +146,7 @@ public:
 	virtual void vfn_0x7c_00786690();
 	virtual void GetOccupants(uint32_t type, std::list<cRZAutoRefCount<cISC4Occupant_00786690> >& out);   // 0x80
 };
-class cISC4BudgetSimulator_00786690
+class cISC4BudgetSimulator
 {
 public:
 	virtual void vfn_0x00_00786690();
@@ -187,63 +179,6 @@ public:
 	virtual void vfn_0x6c_00786690();
 	virtual cISC4BudgetDepartment_00786690* GetDepartment(uint32_t id);   // 0x70
 };
-class cISC4City_00786690
-{
-public:
-	virtual void vfn_0x00_00786690();
-	virtual void vfn_0x04_00786690();
-	virtual void vfn_0x08_00786690();
-	virtual void vfn_0x0c_00786690();
-	virtual void vfn_0x10_00786690();
-	virtual void vfn_0x14_00786690();
-	virtual void vfn_0x18_00786690();
-	virtual void vfn_0x1c_00786690();
-	virtual void vfn_0x20_00786690();
-	virtual void vfn_0x24_00786690();
-	virtual void vfn_0x28_00786690();
-	virtual void vfn_0x2c_00786690();
-	virtual void vfn_0x30_00786690();
-	virtual void vfn_0x34_00786690();
-	virtual void vfn_0x38_00786690();
-	virtual void vfn_0x3c_00786690();
-	virtual void vfn_0x40_00786690();
-	virtual void vfn_0x44_00786690();
-	virtual void vfn_0x48_00786690();
-	virtual void vfn_0x4c_00786690();
-	virtual void vfn_0x50_00786690();
-	virtual void vfn_0x54_00786690();
-	virtual void vfn_0x58_00786690();
-	virtual void vfn_0x5c_00786690();
-	virtual void vfn_0x60_00786690();
-	virtual void vfn_0x64_00786690();
-	virtual void vfn_0x68_00786690();
-	virtual void vfn_0x6c_00786690();
-	virtual void vfn_0x70_00786690();
-	virtual void vfn_0x74_00786690();
-	virtual void vfn_0x78_00786690();
-	virtual void vfn_0x7c_00786690();
-	virtual void vfn_0x80_00786690();
-	virtual void vfn_0x84_00786690();
-	virtual void vfn_0x88_00786690();
-	virtual void vfn_0x8c_00786690();
-	virtual void vfn_0x90_00786690();
-	virtual void vfn_0x94_00786690();
-	virtual void vfn_0x98_00786690();
-	virtual void vfn_0x9c_00786690();
-	virtual void vfn_0xa0_00786690();
-	virtual void vfn_0xa4_00786690();
-	virtual void vfn_0xa8_00786690();
-	virtual void vfn_0xac_00786690();
-	virtual void vfn_0xb0_00786690();
-	virtual void vfn_0xb4_00786690();
-	virtual void vfn_0xb8_00786690();
-	virtual void vfn_0xbc_00786690();
-	virtual void vfn_0xc0_00786690();
-	virtual void vfn_0xc4_00786690();
-	virtual void vfn_0xc8_00786690();
-	virtual void vfn_0xcc_00786690();
-	virtual cISC4BudgetSimulator_00786690* GetBudgetSimulator();   // 0xd0
-};
 class cIGZImage_00786690
 {
 public:
@@ -262,7 +197,7 @@ public:
 	virtual struct Rect_00786690* GetRect();   // 0x30
 };
 struct Rect_00786690 { int x, y, w, h; };
-extern cISC4City_00786690* DAT_00b43cec_00786690;
+extern cISC4City* DAT_00b43cec_00786690;
 void FUN_00913c72_00786690();
 struct cSLBuffer_00786690
 {

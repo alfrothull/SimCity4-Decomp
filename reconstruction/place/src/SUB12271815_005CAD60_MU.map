@@ -1,7 +1,7 @@
 # COMDATs of src/game/cSC4ConstructionOccupant/SUB12271815_005CAD60_MU.cpp placed at their original addresses (tools/check.py)
 S _kSideCorners .rdata$00AA1FA8
 L _kSideCorners
-S ?insets@?BI@??RebuildModel@cSC4ConstructionOccupant_005CAD60@@QAEXXZ@4PAUcS3DVector2_005CAD60@@A .bss$00B22FC8
+S ?insets@?BI@??RebuildModel@cSC4ConstructionOccupant_005CAD60@@QAEXXZ@4PAUcS3DVector2@@A .bss$00B22FC8
 S ?$S1@?BI@??RebuildModel@cSC4ConstructionOccupant_005CAD60@@QAEXXZ@4IA .bss$00B22FE8
 R __real@4b400000
 R __real@3f000000

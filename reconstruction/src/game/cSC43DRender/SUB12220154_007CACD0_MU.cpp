@@ -1,5 +1,6 @@
 #include <list>
 #include <vector>
+#include "cRZTimer.h"
 struct cS3DVector2_007CACD0 { float x, y; cS3DVector2_007CACD0() : x(0), y(0) {} cS3DVector2_007CACD0(float a, float b) : x(a), y(b) {} };
 struct cSC4ShakeDescription_007CACD0
 {
@@ -10,18 +11,11 @@ struct cSC4ShakeDescription_007CACD0
 };
 struct cScreenShake_007CACD0
 {
-	unsigned elapsed[2];
+	float elapsed[2];
 	bool hasPosition;                   // +0x08
 	cS3DVector2_007CACD0 position;               // +0x0C
 	cSC4ShakeDescription_007CACD0 description;   // +0x14
 	int id;                             // +0x3C
-};
-class cSpinTimer
-{
-public:
-	void Start();                              // 0x89058F
-	void GetElapsedTime(unsigned *elapsed);    // 0x890377
-	char pad_0x0[0x20];
 };
 class cSC43DRender_007CACD0
 {
@@ -31,7 +25,8 @@ public:
 	std::list<cScreenShake_007CACD0> shakes;     // +0x234
 	int shakeCount;                     // +0x238
 	char pad_0x23c[4];
-	cSpinTimer shakeTimer;              // +0x240
+	cRZTimer shakeTimer;              // +0x240
+	char pad_0x258[8];
 	int field_0x260;
 };
 #pragma code_seg(".text$007CACD0")
@@ -39,7 +34,7 @@ int cSC43DRender_007CACD0::StartScreenShake(const cSC4ShakeDescription_007CACD0 
 {
 	if (shakes.empty())
 	{
-		shakeTimer.Start();
+		shakeTimer.Restart();
 		field_0x260 = 0;
 	}
 	shakes.push_front(cScreenShake_007CACD0());

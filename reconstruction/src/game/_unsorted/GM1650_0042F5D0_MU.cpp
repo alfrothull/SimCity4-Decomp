@@ -1,4 +1,5 @@
 #include <vector>
+#include "cS3DVector3.h"
 
 class cInterfaceA_0042F5D0
 {
@@ -19,12 +20,6 @@ public:
 };
 
 extern const float gDefaultCoordinate_0042F5D0;   // 0x00B20E10
-
-struct tVector3_0042F5D0
-{
-	tVector3_0042F5D0() : x(gDefaultCoordinate_0042F5D0), y(gDefaultCoordinate_0042F5D0), z(gDefaultCoordinate_0042F5D0) {}
-	float x, y, z;
-};
 
 class cUnknown_0042F5D0
 {
@@ -73,14 +68,12 @@ private:
 	int f10;
 	std::vector<tAutoPtr_0042F5D0> items;   // +0x14
 	int f20;
-	tVector3_0042F5D0 position;             // +0x24
+	cS3DVector3 position;             // +0x24
 	int f30, f34, f38;
 };
 
 #pragma code_seg(".text$0042F5D0")
-cObject_0042F5D0::cObject_0042F5D0()
-	: f0c(false), f10(0), f20(0), f30(0), f34(0), f38(-1)
-{
+cObject_0042F5D0::cObject_0042F5D0() : f0c(false), f10(0), f20(0), position(gDefaultCoordinate_0042F5D0), f30(0), f34(0), f38(-1) {
 	items.resize(6);
 	for (int i = 0; i < 6; ++i)
 		items[i].Clear();

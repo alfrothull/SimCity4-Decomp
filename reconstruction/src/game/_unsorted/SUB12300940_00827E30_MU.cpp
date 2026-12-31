@@ -1,20 +1,5 @@
 // Copies a rectangle of an RGB555 image into an RGB565 surface; pixels of the key colour are skipped.
-struct Surface_00827E30
-{
-    char *bits;
-    int pitch;
-    unsigned width, height;
-    int field_0x10, field_0x14;
-};
-
-struct BlitParams_00827E30
-{
-    unsigned x, y;
-    int stepX, stepY;
-    int field_0x10;
-    unsigned color;
-    unsigned colorKey;
-};
+#include "GZDrawSoftRender.h"
 
 struct Channels_00827E30
 {
@@ -60,7 +45,7 @@ inline bool IsKeyColor_00827E30(unsigned color, unsigned colorKey)
 }
 
 #pragma code_seg(".text$00827E30")
-void __cdecl FUN_00827E30(int width, int height, Surface_00827E30 dstSurface, Surface_00827E30 srcSurface, BlitParams_00827E30 params)
+void __cdecl FUN_00827E30(int width, int height, cGZBufferSurfaceDesc dstSurface, cGZBufferSurfaceDesc srcSurface, cSpanImageInfo params)
 {
     char *dstRow = dstSurface.bits;
     const char *srcRow = srcSurface.bits;
@@ -76,8 +61,8 @@ void __cdecl FUN_00827E30(int width, int height, Surface_00827E30 dstSurface, Su
             ++dst;
             ++src;
         } while (--count);
-        dstRow += dstSurface.pitch;
-        srcRow += srcSurface.pitch;
+        dstRow += dstSurface.stride;
+        srcRow += srcSurface.stride;
     } while (--height);
 }
 #pragma code_seg()

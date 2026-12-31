@@ -1,14 +1,9 @@
 #include <list>
 #include <set>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
+#include "cISC4BuildingDevelopmentSimulator.h"
 struct cISC4LotConfiguration_0070AD20;
 void *__cdecl operator new(unsigned size);   // 0x005E55E0
-struct cISC4BuildingDevelopmentSimulator_0070AD20 { V16 V16 V16 V4 V4 V1 virtual bool CheatDebugGrowth(); };   // +0xe4
 struct cTract_0070AD20
 {
 	cTract_0070AD20();                                    // 0x00707680
@@ -32,7 +27,7 @@ struct cBuildAttempt_0070AD20
 struct cSC4TractDeveloper_0070AD20
 {
 	char pad_0x0[0x1c];
-	cISC4BuildingDevelopmentSimulator_0070AD20 *simulator;   // +0x1c
+	cISC4BuildingDevelopmentSimulator *simulator;   // +0x1c
 	char pad_0x20[0xc8 - 0x20];
 	bool field_0xc8;
 	char pad_0xc9[0xd8 - 0xc9];

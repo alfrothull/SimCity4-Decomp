@@ -9,13 +9,9 @@
 // code folding) and are defined there. Names are inferred.
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cRZRandom.h"
 
 // (only the parts of the owner and the cell data used here)
-class cRZRandom
-{
-public:
-	uint32_t RandomUint32();   // 0x00913696
-};
 
 struct cBDD9D7A5Owner
 {

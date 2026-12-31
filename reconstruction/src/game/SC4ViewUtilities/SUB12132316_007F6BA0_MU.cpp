@@ -1,10 +1,11 @@
-struct V3_007F6BA0_007F6BA0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct View_007F6BA0_007F6BA0 {
     char pad_u1[0x10]; int rot; char pad_0x14[0x20 - 0x14]; float sx, sz;
-    void GetCorner(int corner, V3_007F6BA0_007F6BA0& out);
+    void GetCorner(int corner, cS3DVector3& out);
 };
 #pragma code_seg(".text$007F6BA0")
-void View_007F6BA0_007F6BA0::GetCorner(int corner, V3_007F6BA0_007F6BA0& p)
+void View_007F6BA0_007F6BA0::GetCorner(int corner, cS3DVector3& p)
 {
     p.y = 0;
     switch (corner) {

@@ -2,6 +2,7 @@
 #include <vector>
 #include <list>
 #include <algorithm>
+#include "cRZTimer.h"
 struct G2Prop_00608770
 {
     virtual void v00_00608770(); virtual void v04_00608770(); virtual void v08_00608770(); virtual void v0c_00608770(); virtual void v10_00608770(); virtual void v14_00608770();
@@ -23,17 +24,6 @@ struct G2OccVT_00608770
 struct G2Occ_00608770 : G2OccVT_00608770 {};
 struct G2Seg_00608770 { int a, b, c; };
 struct G2Pt_00608770 { int a, b; };
-class cSpinTimer
-{
-public:
-    cSpinTimer(const cSpinTimer &);
-    ~cSpinTimer();
-    void Start();
-    int mode;
-    int pad;
-    unsigned __int64 start;
-    unsigned __int64 elapsed;
-};
 struct G2CD_00608770
 {
     int m0;
@@ -41,7 +31,7 @@ struct G2CD_00608770
     int m8, mc;
     std::vector<int> v;
     std::list<G2Occ_00608770 *> occs;
-    cSpinTimer timer;
+    cRZTimer timer;
     bool m38;
     char pad[0x47];
     G2CD_00608770();
@@ -146,7 +136,7 @@ void G2Crew_00608770::Begin()
     segs.clear();
     pts.clear();
     for (unsigned i = 0; i < crews.size(); i++)
-        crews[i].timer.Start();
+        crews[i].timer.Restart();
 }
 #pragma code_seg()
 // submitted: wave15-c; model claude-opus-5-5

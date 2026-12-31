@@ -1,23 +1,19 @@
 #include <list>
 #include <math.h>
+#include "cS3DVector3.h"
 
 extern const float kEpsilon_00534360;   // 0x00A98E94
 
-struct sPoint_00534360
+inline bool operator==(const cS3DVector3 &v, const cS3DVector3 &other)
 {
-	float x, y, z;
+	return fabs(v.x - other.x) < kEpsilon_00534360 && fabs(v.y - other.y) < kEpsilon_00534360 && fabs(v.z - other.z) < kEpsilon_00534360;
+}
 
-	bool operator==(const sPoint_00534360 &other) const
-	{
-		return fabs(x - other.x) < kEpsilon_00534360 && fabs(y - other.y) < kEpsilon_00534360 && fabs(z - other.z) < kEpsilon_00534360;
-	}
-};
-
-typedef std::list<sPoint_00534360>::iterator tPointIterator_00534360;
+typedef std::list<cS3DVector3>::iterator tPointIterator_00534360;
 
 #pragma code_seg(".text$00534360")
 // std::find over a list of points.
-tPointIterator_00534360 FindPoint_00534360(tPointIterator_00534360 first, tPointIterator_00534360 last, const sPoint_00534360 &point)
+tPointIterator_00534360 FindPoint_00534360(tPointIterator_00534360 first, tPointIterator_00534360 last, const cS3DVector3 &point)
 {
 	while (first != last && !(*first == point))
 		++first;

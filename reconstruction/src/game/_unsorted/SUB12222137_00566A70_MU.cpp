@@ -1,6 +1,7 @@
 //@@block 00566A70
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cISC4City.h"
 #define SLOT_(a, b) a##b
 #define SLOT(a, b) SLOT_(a, b)
 #define S1 virtual void SLOT(slot_, __COUNTER__)();
@@ -63,7 +64,7 @@ public:
 	S16 S1 S1
 	virtual void SetActive(bool active);                                      // +0x48
 };
-class cISC4VisualEffectManager_00566A70
+class cISC4AutomataControllerManager
 {
 public:
 	S4 S1
@@ -71,13 +72,7 @@ public:
 	S4 S4 S4 S1
 	virtual cISC4VisualEffect_00566A70 *FindEffect(cISC4Occupant_00566A70 *owner, const cIGZString &name);            // +0x4c
 };
-class cISC4City_00566A70
-{
-public:
-	S16 S16 S4 S4 S4 S1 S1 S1
-	virtual cISC4VisualEffectManager_00566A70 *GetAutomataControllerManager();               // +0xbc
-};
-extern cISC4City_00566A70 *gCity_00B43CEC_00566A70;
+extern cISC4City *gCity_00B43CEC_00566A70;
 
 class cSC4ViewInputControlPlayerDrive_00566A70
 {
@@ -126,7 +121,7 @@ bool cSC4ViewInputControlPlayerDrive_00566A70::DoKeyEffect(int key, bool keyDown
 				}
 				if (effect.flags & tKeyEffect_00566A70::kVisualEffect)
 				{
-					cISC4VisualEffectManager_00566A70 *manager = gCity_00B43CEC_00566A70->GetAutomataControllerManager();
+					cISC4AutomataControllerManager *manager = gCity_00B43CEC_00566A70->GetAutomataControllerManager();
 					if (manager)
 					{
 						cISC4VisualEffect_00566A70 *visual = manager->FindEffect(driven->AsOccupant(), effect.visualEffect);

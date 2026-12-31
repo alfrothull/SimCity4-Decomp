@@ -2,7 +2,10 @@
 // city, runs it as a modal dialog and reports whether it was confirmed.
 // The names of the dialog callback, the modal host (0x00B43CE0) and tQueryContext_004CC6E0 are inferred.
 #include <list>
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cS3DVector3.h"
+#include "cIGZWinGen.h"
+#include "cIGZWinMgr.h"
 
 #define SC4_SLOT_(line, n) virtual void vfn_##line##_##n();
 #define SC4_SLOT(line, n) SC4_SLOT_(line, n)
@@ -18,47 +21,28 @@ public:
 	SC4_SLOTS4_004CC6E0(c) SC4_SLOTS4_004CC6E0(d)
 	virtual void EnumChildren(uint32_t iid, void *callback, void *data);   // +0x80
 };
-class cIGZWinProc_004CC6E0;
-class cIGZWinGen_004CC6E0
-{
-public:
-	virtual void vfn_0x00_004CC6E0(); virtual void vfn_0x04_004CC6E0(); virtual void Release();
-	SC4_SLOTS4_004CC6E0(a)
-	virtual void SetWinProc(cIGZWinProc_004CC6E0 *winProc);                       // +0x1c
-};
+class cIGZWinProc;
 class cRefCounted_004CC6E0
 {
 public:
 	virtual void vfn_0x00_004CC6E0(); virtual void AddRef(); virtual void Release();
 	int refCount;
 };
-class cIGZWinProc_004CC6E0
+class cIGZWinProc
 {
 public:
 	virtual void vfn_0x00_004CC6E0();
 };
-class cDialogWinProc_004CC6E0 : public cRefCounted_004CC6E0, public cIGZWinProc_004CC6E0
+class cDialogWinProc_004CC6E0 : public cRefCounted_004CC6E0, public cIGZWinProc
 {
 public:
-	cDialogWinProc_004CC6E0(cIGZWinGen_004CC6E0 *host);
+	cDialogWinProc_004CC6E0(cIGZWinGen *host);
 	char pad_0x0c[0xc];
 };
 class cDialogCallback_004CC6E0
 {
 public:
 	virtual void vfn_0x00_004CC6E0(); virtual void AddRef(); virtual void Release();
-};
-class cIGZWinMgr
-{
-public:
-	SC4_SLOTS16_004CC6E0(a) SC4_SLOTS4_004CC6E0(b)
-	virtual void vfn_0x50_004CC6E0(); virtual void vfn_0x54_004CC6E0(); virtual void vfn_0x58_004CC6E0();
-	virtual void DestroyWindow(cIGZWin *dialog);                    // +0x5c
-	SC4_SLOTS4_004CC6E0(c) SC4_SLOTS4_004CC6E0(d) SC4_SLOTS4_004CC6E0(e)
-	virtual void vfn_0x90_004CC6E0();
-	virtual void GZSetFocus(cIGZWin *window);                            // +0x94
-	virtual void vfn_0x98_004CC6E0(); virtual void vfn_0x9c_004CC6E0(); virtual void vfn_0xa0_004CC6E0();
-	virtual int DoModalWin(cIGZWin *dialog);                         // +0xa4
 };
 class cModalWindowHost_004CC6E0
 {
@@ -75,10 +59,6 @@ public:
 	virtual void vfn_0x00_004CC6E0(); virtual void vfn_0x04_004CC6E0(); virtual void vfn_0x08_004CC6E0();
 	virtual cIGZWin *AsIGZWin();                                        // +0x0c
 };
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-};
 class cISC4NetworkOccupant_004CC6E0
 {
 public:
@@ -93,16 +73,12 @@ class cISC4PowerPoleOccupant_004CC6E0
 public:
 	virtual void vfn_0x00_004CC6E0(); virtual void AddRef(); virtual void Release();
 };
-struct cS3DVector3_004CC6E0
-{
-	float x, y, z;
-};
 class cISC4Occupant_004CC6E0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out); virtual void AddRef(); virtual void Release();
 	virtual void vfn_0x0c_004CC6E0(); virtual void vfn_0x10_004CC6E0(); virtual void vfn_0x14_004CC6E0(); virtual void vfn_0x18_004CC6E0(); virtual void vfn_0x1c_004CC6E0();
-	virtual void GetPosition(cS3DVector3_004CC6E0 *position);                     // +0x20
+	virtual void GetPosition(cS3DVector3 *position);                     // +0x20
 };
 class cISC4City_004CC6E0
 {
@@ -149,7 +125,7 @@ void FUN_004cc660_004CC6E0();
 #pragma code_seg(".text$004CC6E0")
 bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
 {
-	cS3DVector3_004CC6E0 position;
+	cS3DVector3 position;
 	occupant->GetPosition(&position);
 	int cellX, cellZ;
 	DAT_00b43cec_004CC6E0->PositionToCell(position.x, position.z, &cellX, &cellZ);
@@ -245,7 +221,7 @@ bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
 		key.type = 0;
 		key.group = 0x96a006b0;
 		key.instance = id;
-		cIGZWinGen_004CC6E0 *host;
+		cIGZWinGen *host;
 		bool confirmed;
 		cIGZWin *dialog = SC4CreateWindowFromScript_004CC6E0(&key, 0, 0x10000005);
 		if (dialog)
@@ -256,7 +232,7 @@ bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
 			{
 				cDialogWinProc_004CC6E0 *newWinProc = new cDialogWinProc_004CC6E0(host);
 				winProc = newWinProc;
-				host->SetWinProc((cIGZWinProc_004CC6E0 *)newWinProc);
+				host->SetWinProc((cIGZWinProc *)newWinProc);
 				host->Release();
 			}
 			cRZAutoRefCount<cDialogCallback_004CC6E0> callback = new cDialogCallback_004CC6E0;

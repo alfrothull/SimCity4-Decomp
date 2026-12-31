@@ -5,6 +5,7 @@
 #include <string>
 #include <string.h>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 void GetCurrentThreadId(uint32_t *out);   // 0x009206F6 (cRZThread::GetCurrentThreadId)
 
@@ -37,14 +38,6 @@ public:
 	cLogBackEnd_009342C9();   // 0x009352E7
 
 	char pad_0x04[0x40];
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *p);   // 0x004F20C0
-	~cRZAutoRefCount() { if (ptr) ptr->Release(); }
-	T *ptr;
 };
 
 struct sListNode_009342C9 { sListNode_009342C9 *next, *prev; };

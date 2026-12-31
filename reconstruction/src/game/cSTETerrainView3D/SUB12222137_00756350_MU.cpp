@@ -1,22 +1,7 @@
 #include <vector>
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
-
-struct cS3DVector3_00756350
-{
-	float x;
-	float y;
-	float z;
-
-	cS3DVector3_00756350() {}
-	cS3DVector3_00756350(const cS3DVector3_00756350 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_00756350 &operator=(const cS3DVector3_00756350 &other)
-	{
-		x = other.x;
-		y = other.y;
-		z = other.z;
-		return *this;
-	}
-};
 
 struct cTexCoord_00756350
 {
@@ -33,7 +18,7 @@ struct cTexCoord_00756350
 
 struct cTerrainVertex_00756350
 {
-	cS3DVector3_00756350 mPosition;
+	cS3DVector3 mPosition;
 	uint32_t mColor;
 	cTexCoord_00756350 mTexCoord1;
 	cTexCoord_00756350 mTexCoord2;

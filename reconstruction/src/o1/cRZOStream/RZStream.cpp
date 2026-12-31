@@ -9,16 +9,10 @@
 #include "sc4_asm.h"
 #include "cIGZString.h"
 #include "cIGZVariant.h"
+#include "cIGZSerializable.h"
 
 class cIGZIStream;
 class cIGZOStream;
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &stream) = 0;
-	virtual bool Read(cIGZIStream &stream) = 0;
-};
 
 uint64_t __stdcall RZSwap64(uint64_t value);
 

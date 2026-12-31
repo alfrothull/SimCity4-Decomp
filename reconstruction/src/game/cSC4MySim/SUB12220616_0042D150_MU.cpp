@@ -1,3 +1,6 @@
+#include "cRZTimer.h"
+#include "cRZAutoRefCount.h"
+
 class cIGZUnknown42_0042D150 {
 public:
     virtual bool QueryInterface(unsigned id, void **out);
@@ -37,17 +40,6 @@ public:
     virtual void vfn_0x7c_0042D150();
     virtual void *GetSender();         // +0x80
 };
-template <class T> class cRZAutoRefCount {
-public:
-    cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }
-    ~cRZAutoRefCount() { if (object) object->Release(); }
-    cRZAutoRefCount &operator=(T *other);                      // 0x5447B0
-    cRZAutoRefCount &operator=(const cRZAutoRefCount &other);  // 0x54DB10
-    // codegen-only: __forceinline, plain inline is left as a call in this large function
-    __forceinline void Reset() { if (object) { T *old = object; object = 0; old->Release(); } }
-    operator T *() const { return object; }
-    T *object;
-};
 struct SimLocation_0042D150 {
     cRZAutoRefCount<cIGZUnknown42_0042D150> occupant;
     int pad_0x04[2];
@@ -71,12 +63,6 @@ public:
     // codegen-only: __forceinline, plain inline is left as a call in this large function
     __forceinline bool IsAtHome() { return GetCurrent_0042D150()->IsSamePlace(GetHome()); }
     __forceinline bool IsAtWork() { return GetCurrent_0042D150()->IsSamePlace(GetWork()); }
-};
-class cSpinTimer {
-public:
-    void Start();                     // 0x89058F
-    unsigned GetElapsed();            // 0x890198
-    int pad_0x00[6];
 };
 class cSC4MySim_0042D150;
 class cSC4MySimInputControlDispatch_0042D150 {
@@ -240,8 +226,8 @@ public:
     bool isVisible;                    // +0x245
     SimView_0x238_0042D150 *view;               // +0x248
     int pad_0x24c[(0x268 - 0x24c) / 4];
-    cSpinTimer idleTimer;              // +0x268
-    cSpinTimer balloonTimer;           // +0x280
+    cRZTimer idleTimer;              // +0x268
+    cRZTimer balloonTimer;           // +0x280
 };
 #pragma code_seg(".text$0042D150")
 bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
@@ -273,7 +259,7 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
             break;
         case 0x2bac398f:
             if (view) {
-                idleTimer.Start();
+                idleTimer.Restart();
                 if (isVisible && IsNear_0042D150(dispatch->GetDestination())) {
                     PostGameMessage_0042D150(0x4bc42c48, 0, 0, 0, 0, static_cast<cSC4MySimWinProc42_0042D150 *>(this));
                     view->SetMode(1);
@@ -311,7 +297,7 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
                     field_0xfc = 0;
                     UpdateJob_0042D150();
                     SetHeadAnim_0042D150(0xaa3edbb1, 0);
-                    homeOccupant.Reset();
+                    homeOccupant = 0;
                 }
             } else {
                 int x = work.cellX, z = work.cellZ;
@@ -320,7 +306,7 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
                     cellX = x;
                     cellZ = z;
                     field_0xfc = 0;
-                    homeLot.Reset();
+                    homeLot = 0;
                     UpdateJob_0042D150();
                     SetHeadAnim_0042D150(0xaa3edbb1, 0);
                     return true;
@@ -339,7 +325,7 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
                 simState = 3;
             }
             if (view) {
-                idleTimer.Start();
+                idleTimer.Restart();
                 if (isVisible && IsNear_0042D150(dispatch->GetDestination())) {
                     PostGameMessage_0042D150(0x4bc42c48, 0, 0, 0, 0, static_cast<cSC4MySimWinProc42_0042D150 *>(this));
                     view->SetMode(4);
@@ -352,7 +338,7 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
             return true;
         case 0xeba06c12:
             if (view) {
-                idleTimer.Start();
+                idleTimer.Restart();
                 if (isVisible && IsNear_0042D150(dispatch->GetDestination()))
                     view->SetMode(1);
             }
@@ -381,9 +367,9 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
         if (simState) {
             cSimulator42_0042D150 *simulator = DAT_00b43d5c_0042D150;
             if (simulator && (simulator->vfn_0x3c() || simulator->vfn_0x40() || simulator->vfn_0x44())) {
-                if (balloonTimer.GetElapsed() > 2) {
+                if (balloonTimer.GetElapsedTime() > 2) {
                     SimulateBalloons_0042D150(1);
-                    balloonTimer.Start();
+                    balloonTimer.Restart();
                 }
             }
         }

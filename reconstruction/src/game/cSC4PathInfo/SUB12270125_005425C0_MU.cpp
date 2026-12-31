@@ -1,14 +1,10 @@
 #include <hash_map>
 #include <vector>
-struct cS3DVector3_005425C0
-{
-	float x, y, z;
-	cS3DVector3_005425C0() {}
-	cS3DVector3_005425C0(const cS3DVector3_005425C0 &other) : x(other.x), y(other.y), z(other.z) {}
-};
+#include "cS3DVector3.h"
+
 struct cPath_005425C0   // the class name is not known
 {
-	std::vector<cS3DVector3_005425C0> points;
+	std::vector<cS3DVector3> points;
 	int field_0x0c;
 	unsigned char field_0x10;
 	cPath_005425C0() : field_0x0c(0), field_0x10(0) {}
@@ -57,12 +53,12 @@ int cSC4PathInfo_005425C0::CopyPaths(unsigned char entry, int edge, int newEdge,
 		copy->points.reserve(path.points.size());
 		if (reverse)
 		{
-			for (std::vector<cS3DVector3_005425C0>::const_reverse_iterator point = path.points.rbegin(); point != path.points.rend(); ++point)
+			for (std::vector<cS3DVector3>::const_reverse_iterator point = path.points.rbegin(); point != path.points.rend(); ++point)
 				copy->points.push_back(*point);
 		}
 		else
 		{
-			for (std::vector<cS3DVector3_005425C0>::const_iterator point = path.points.begin(); point != path.points.end(); ++point)
+			for (std::vector<cS3DVector3>::const_iterator point = path.points.begin(); point != path.points.end(); ++point)
 				copy->points.push_back(*point);
 		}
 		copy->field_0x0c = path.field_0x0c;

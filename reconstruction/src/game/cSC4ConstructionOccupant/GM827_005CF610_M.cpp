@@ -1,6 +1,9 @@
 // cSC4ConstructionOccupant: puts construction props at random places of the free areas (names inferred).
 #include <list>
 #include <vector>
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -10,21 +13,11 @@ struct tConstructionProp
 	float width;
 	float depth;
 };
-struct cS3DVector3
-{
-	float x, y, z;
-};
 struct cS3DBox3
 {
 	cS3DVector3 min, max;
 };
 class cISC4PropOccupant;
-class cRZRandom
-{
-public:
-	int RandomInt32Uniform(int low, int high);   // 0x009136CA
-	unsigned int RandomUint32Uniform(unsigned int n);   // 0x009136B1
-};
 struct cGameOptions
 {
 	char pad_0x000[0x134];
@@ -151,7 +144,7 @@ void cSC4ConstructionOccupant::PlaceProps(cS3DBox3 *areas)
 {
 	if (gProps.size() != 0)
 	{
-		int remaining = gRandom.RandomInt32Uniform(1, 4);
+		int remaining = gRandom.RandomSint32RangeUniform(1, 4);
 		bool placed = true;
 		bool used[8];
 		cISC4PropOccupant *prop;
@@ -191,7 +184,7 @@ void cSC4ConstructionOccupant::PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea
 {
 	if (gApp->options->automataDetail < 3)
 		return;
-	unsigned int count = gRandom.RandomInt32Uniform(2, 4);
+	unsigned int count = gRandom.RandomSint32RangeUniform(2, 4);
 	bool placed = true;
 	for (unsigned int i = 0; i < count && placed; i++)
 	{
@@ -222,7 +215,7 @@ void cSC4ConstructionOccupant::PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea
 // Puts up to three random roof props on the box, more on a larger roof.
 void cSC4ConstructionOccupant::AddRoofProps(const cS3DBox3 &box)
 {
-	int count = gRandom.RandomInt32Uniform(0, 1);
+	int count = gRandom.RandomSint32RangeUniform(0, 1);
 	float area = (box.max.z - box.min.z) * (box.max.x - box.min.x);
 	if (area > 256.0)
 	{

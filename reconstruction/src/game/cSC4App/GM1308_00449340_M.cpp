@@ -9,8 +9,8 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZMessage2;
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
 
 class cGZMessage; class cIGZCheatCodeManager; class cIGZGimexFactory; class cIGZWin; class cISC4City;
 class cISC4FeatureManager; class cISC4Nation; class cISC4Region; class cISC4RegionalCity;
@@ -92,8 +92,6 @@ public:
 	virtual bool UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown) = 0;
 };
 
-class cIGZMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(cGZMessage &msg) = 0; };
-class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2 *msg) = 0; };
 class cIGZWinMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0; };
 class cGZAppBase { public: virtual ~cGZAppBase(); char pad_0xad[0x1c + 0x14 - 4]; };
 

@@ -1,6 +1,7 @@
 //@@block 0054ED90
+#include "cS3DVector3.h"
+
 struct Rect4ED90_0054ED90 { int x0, z0, x1, z1; };
-struct V3_4ED90_0054ED90 { float x, y, z; };
 extern float g_zero_4ED90_0054ED90;
 __forceinline int FloorF_4ED90_0054ED90(float f)
 {
@@ -40,7 +41,7 @@ struct cISC4NetOcc_4ED90_0054ED90 {
 #define V64 V32 V32
 struct cSC4Automaton_4ED90_0054ED90 {
     V4 V2 V1
-    virtual void GetPosition(V3_4ED90_0054ED90 *p);   // +0x1c (slot 7)
+    virtual void GetPosition(cS3DVector3 *p);   // +0x1c (slot 7)
     V16 V4 V2 V1
     virtual bool HasFlag(unsigned f);        // +0x7c (slot 31)
     V64 V32 V4
@@ -75,7 +76,7 @@ bool cSC4TrafficAutomataManager_4ED90_0054ED90::HandleRemoveNetworkOccupant(cISC
         }
         else if (a->HasFlag(0x2000) && !a->HasFlag(0x20000))
         {
-            V3_4ED90_0054ED90 p;
+            cS3DVector3 p;
             p.x = g_zero_4ED90_0054ED90;
             p.y = g_zero_4ED90_0054ED90;
             p.z = g_zero_4ED90_0054ED90;

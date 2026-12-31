@@ -5,7 +5,7 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
-#include "models/GZPersistResourceKey.h"
+#include "cGZPersistResourceKey.h"
 
 // an open record file (tRecObj of the integrated GZDBSegmentDirFiles.cpp; only the slot below is used)
 class cDirectoryFileRecord_00979AD2

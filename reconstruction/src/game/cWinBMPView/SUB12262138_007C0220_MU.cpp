@@ -1,60 +1,9 @@
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
 
 //@@block 007C0220
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
-class cIGZBitmap_007C0220
-{
-public:
-	virtual void vfn_0x00_007C0220();
-	virtual void vfn_0x04_007C0220();
-	virtual void vfn_0x08_007C0220();
-	virtual void vfn_0x0c_007C0220();
-	virtual void vfn_0x10_007C0220();
-	virtual void vfn_0x14_007C0220();
-	virtual void vfn_0x18_007C0220();
-	virtual void vfn_0x1c_007C0220();
-	virtual void vfn_0x20_007C0220();
-	virtual int GetWidth();	// 0x24
-	virtual int GetHeight();
-};
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_007C0220();
-	virtual void vfn_0x04_007C0220();
-	virtual void vfn_0x08_007C0220();
-	virtual void vfn_0x0c_007C0220();
-	virtual void vfn_0x10_007C0220();
-	virtual void vfn_0x14_007C0220();
-	virtual bool Lock(uint32_t flags);	// 0x18
-	virtual void Unlock(uint32_t flags);
-	virtual void vfn_0x20_007C0220();
-	virtual void vfn_0x24_007C0220();
-	virtual void vfn_0x28_007C0220();
-	virtual void vfn_0x2c_007C0220();
-	virtual void vfn_0x30_007C0220();
-	virtual void vfn_0x34_007C0220();
-	virtual void vfn_0x38_007C0220();
-	virtual void vfn_0x3c_007C0220();
-	virtual void vfn_0x40_007C0220();
-	virtual void vfn_0x44_007C0220();
-	virtual void vfn_0x48_007C0220();
-	virtual void vfn_0x4c_007C0220();
-	virtual void Fill(uint32_t color, const cRZRect *area, int flags);	// 0x50
-	virtual void vfn_0x54_007C0220();
-	virtual void vfn_0x58_007C0220();
-	virtual void vfn_0x5c_007C0220();
-	virtual void vfn_0x60_007C0220();
-	virtual void vfn_0x64_007C0220();
-	virtual void vfn_0x68_007C0220();
-	virtual void vfn_0x6c_007C0220();
-	virtual void vfn_0x70_007C0220();
-	virtual bool Blt(cIGZBitmap_007C0220 *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x74
-};
-
-bool RZDrawBltStretch_007C0220(cIGZBuffer *buffer, cIGZBitmap_007C0220 *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x8D9020
+bool RZDrawBltStretch_007C0220(cIGZBuffer *buffer, cIGZBuffer *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x8D9020
 
 class cWinBMPView_007C0220
 {
@@ -170,7 +119,7 @@ public:
 	char pad_0x34[0x68 - 0x34];
 	cIGZBuffer *mBuffer;	// 0x68
 	char pad_0x6c[0xdc - 0x6c];
-	cIGZBitmap_007C0220 *mImage;	// 0xdc
+	cIGZBuffer *mImage;	// 0xdc
 	char pad_0xe0[0xf8 - 0xe0];
 	uint8_t mFlags;	// 0xf8, bit 1: the background is not filled
 	char pad_0xf9[0x114 - 0xf9];
@@ -186,7 +135,7 @@ uint8_t cWinBMPView_007C0220::GZPaint()
 	{
 		if (mBuffer->Lock(0x8001))
 		{
-			mBuffer->Fill(GetFillColorNative(), &mArea, 0);
+			mBuffer->Fill(GetFillColorNative(), mArea, 0);
 			mBuffer->Unlock(0x8001);
 		}
 	}
@@ -194,11 +143,11 @@ uint8_t cWinBMPView_007C0220::GZPaint()
 	{
 		if (mBuffer->Lock(0x8010))
 		{
-			cRZRect source(0, 0, mImage->GetWidth(), mImage->GetHeight());
+			cRZRect source(0, 0, mImage->Width(), mImage->Height());
 			cRZRect target = mImageArea;
 			target.Offset(mArea.left, mArea.top);
 			if (mScaleBits == 0x3f800000)	// 1.0f
-				mBuffer->Blt(mImage, &source, &target, &mArea);
+				mBuffer->Blt(mImage, source, target, &mArea);
 			else
 				RZDrawBltStretch_007C0220(mBuffer, mImage, &source, &target, &mArea);
 			mBuffer->Unlock(0x8010);

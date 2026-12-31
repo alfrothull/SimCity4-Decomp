@@ -124,18 +124,36 @@ def read(rel):
         return f.read()
 
 
+def renumbered(text, rows):
+    """(a placement map whose rows name sections by their place in the new object, [problems]). rows: {row number: (label, new label)}"""
+    out, bad = text.splitlines(True), []
+    for i, (old, new) in rows.items():
+        i = int(i)                                           # (JSON makes the numbers strings)
+        if i < len(out) and out[i].split()[1:2] == [old]:
+            out[i] = out[i].replace(old, new, 1)
+        else:
+            bad.append('row %d is not about %s any more: check again' % (i + 1, old))
+    return ''.join(out), bad
+
+
 def without_void(text, r):
     """(a placement map without the rows about what the new object no longer has, how many): objplace stops at them. R: a copy to drop;
-    N: another name for something the object asks for. A row about something placed (S, K, L) stays: its loss is an error."""
-    here, out, n = set(r['defined'] + r['static']), [], 0
+    N: another name for something the object asks for. A row about something placed (S, K, L) stays: its loss is an error. What a row N is
+    about can be defined in the new object (an inline copy): that copy is dropped first, for objplace takes only what is asked for."""
+    here, out, n, gone = set(r['defined'] + r['static']), [], 0, set()
     asked = here | set(r['undefined'] + r['weak'])           # (a row R makes the name undefined, a row N can follow it)
     placed = {l.split()[1] for l in text.splitlines() if l[:2] == 'S ' and len(l.split()) > 1}      # (an outdated row can get such a name)
     for l in text.splitlines(True):
         w = l.split()
         if len(w) > 1 and (w[0] == 'R' and w[1][0] != '.' and (w[1] not in here or w[1] in placed) or w[0] == 'N' and w[1] not in asked):
             n += 1
-        else:
-            out.append(l)
+            continue
+        if len(w) > 1 and w[0] in 'REU':
+            gone.add(w[1])
+        if len(w) > 2 and w[0] == 'N' and w[1] in r['defined'] and w[1] not in gone and w[1] not in placed:
+            out.append('R %s%s' % (w[1], l[len(l.rstrip('\r\n')):] or '\n'))
+            gone.add(w[1])
+        out.append(l)
     return ''.join(out), n
 
 
@@ -184,19 +202,20 @@ def plan(res, jobs=2, purge=True):
                 lines[i], n['decompiled.txt'] = m.group(1) + x + ''.join(m.group(5, 6, 7)), n['decompiled.txt'] + 1
             where.setdefault(m.group(4), (int(m.group(2), 16), 'F' if m.group(3) == 'text' else 'D'))
     out['decompiled.txt'] = '\n'.join(lines)
-    lines, defs = read('symbols_src.txt').split('\n'), collections.defaultdict(set)
+    lines, defs, moved = read('symbols_src.txt').split('\n'), collections.defaultdict(set), set()
     for i, l in enumerate(lines):
         m = re.match(r'^(\S+ X )(\S+)(\s+#\s+)(src/\S+)(\r?)$', l)
         if m:
             x = ren(m.group(4), m.group(2))
             if x != m.group(2):
                 lines[i], n['symbols_src.txt'] = m.group(1) + x + ''.join(m.group(3, 4, 5)), n['symbols_src.txt'] + 1
+                moved.add(x)
             defs[x].add(m.group(4))
     out['symbols_src.txt'] = '\n'.join(lines)
     for r in res:
         for a, b in r['ren'].items():
             for x in b:
-                if a in r['was_defined'] and len(defs.get(x, ())) > 1:
+                if a in r['was_defined'] and x in moved and len(defs[x]) > 1:      # (sources that share a vtable did before)
                     bad.append('%s would be defined by %s' % (x, ' and '.join(sorted(defs[x])[:3])))
     # addresses of names
     sym, rows = {}, read('symbols.txt').split('\n')
@@ -232,9 +251,11 @@ def plan(res, jobs=2, purge=True):
             at = where.get(a)
             if a in gone and a in used and at:               # defined here so far, still wanted elsewhere under the old name
                 put(a, *at)
-        # what the new object leaves to the linker: undefined names, and copies the map drops
+        # what the new object leaves to the linker: undefined names, copies the map drops, and copies drops.txt drops by a name that
+        # is new for the address (`bind`): without a row the copy stays and is linked as well
         dropped = names.map(os.path.splitext(src.rsplit('/', 1)[-1])[0])[1]
-        for x in sorted(set(r['undefined']) | {x for a in dropped for x in r['ren'].get(a, ())}):
+        for x in sorted(set(r['undefined']) | {x for a in dropped for x in r['ren'].get(a, ())} |
+                        {x for b in r['ren'].values() for x in b if x in r['bind'] and x in r['defined']}):
             olds = [a for a, b in r['ren'].items() if x in b]
             va = r['bind'].get(x) or next((names.at[a] for a in olds if a in names.at), None)
             if not olds or not va or game and x in names.game or defs.get(x):
@@ -245,6 +266,8 @@ def plan(res, jobs=2, purge=True):
             if put(x, va, kind) != kind:
                 alias[src][x] = '%s$%s' % (x, kind)
                 put(alias[src][x], va, kind)
+    bad += without_address(res, names, set(sym), {w[4] for w in map(str.split, out['decompiled.txt'].split('\n')) if len(w) > 5 and w[3] == '#'} | set(defs),
+                           ren)
     end = keep.pop() if keep and keep[-1] == '' else None
     cr = '\r' if keep and keep[-1].endswith('\r') else ''
     out['symbols.txt'] = '\n'.join(keep + [x + cr for x in sorted(add)] + ([end] if end is not None else []))
@@ -267,7 +290,10 @@ def plan(res, jobs=2, purge=True):
         p = 'place/src/%s.map' % os.path.splitext(src.rsplit('/', 1)[-1])[0]
         have = os.path.exists(os.path.join(EP, *p.split('/')))
         text = read(p) if have else ''
-        t = re.sub(r'(?m)(?<=^[SLRNK] )\S+', lambda m: ren(src, m.group(0)), text)
+        t, wrong = renumbered(text, r.get('rows') or {})
+        bad += ['%s: %s' % (p, x) for x in wrong]
+        n['rows of maps, renumbered'] += len(r.get('rows') or {})
+        t = re.sub(r'(?m)(?<=^[SLRNK] )\S+', lambda m: ren(src, m.group(0)), t)
         t, void = without_void(t, r)
         n['rows of maps, removed'] += void
         for x, y in sorted(alias[src].items()):
@@ -276,6 +302,24 @@ def plan(res, jobs=2, purge=True):
         if t != text:
             out[p], n['maps'] = t, n['maps'] + 1
     return {k: v for k, v in out.items() if k not in ('decompiled.txt', 'symbols_src.txt', 'symbols.txt') or v != read(k)}, bad, n
+
+
+def without_address(res, names, bound, placed, ren):
+    """[problem] for each name the kept part of a new object refers to that has no address after registration. An inline copy of that name
+    would be linked and shift what follows. bound: names of symbols.txt; placed: names our sources define; both after registration"""
+    out = []
+    removed = {l.split()[2] for l in read('symbols.txt').split('\n') if len(l.split()) > 2 and l[0] != '#'} - bound
+    old = {n for v in names.rows.values() for _, n in v} - placed
+    for r in res:
+        src = r['path'][len('reconstruction/'):]
+        own, _, alias = names.map(os.path.splitext(src.rsplit('/', 1)[-1])[0])
+        own = {ren(src, x) for x in own}
+        for x in r.get('asks', ()):
+            y = alias.get(x, x)
+            if not (y in bound or y in placed or x in own or src.split('/')[1] in layout.GAMECODE_SETS and y in names.game or
+                    y in names.at and y not in removed and y not in old):
+                out.append('%s: %s has no address: %s' % (src, x, 'its inline copy would be linked' if x in r['defined'] else 'unresolved'))
+    return out
 
 
 def apply(texts, folder):

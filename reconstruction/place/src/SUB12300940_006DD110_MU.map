@@ -3,8 +3,8 @@ R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ??$random_shuffle@PAPAVcISC4NetworkOccupant_006DD110@@@_STL@@YAXPAPAVcISC4NetworkOccupant_006DD110@@0@Z
-R ?resize@?$cGameVector_006DD110@PAVcISC4NetworkOccupant_006DD110@@@@QAEXIABQAVcISC4NetworkOccupant_006DD110@@@Z
+R ??$random_shuffle@PAPAVcISC4NetworkOccupant@@@_STL@@YAXPAPAVcISC4NetworkOccupant@@0@Z
+R ?resize@?$cGameVector_006DD110@PAVcISC4NetworkOccupant@@@@QAEXIABQAVcISC4NetworkOccupant@@@Z
 R __real@4f800000
 R __real@00000000
 R __real@3f800000

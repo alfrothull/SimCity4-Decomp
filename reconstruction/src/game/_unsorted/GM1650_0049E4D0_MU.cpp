@@ -1,12 +1,12 @@
 //@@block 0049E4D0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
-struct Vec3_0049E4D0 { float x, y, z; };
-struct IObj_0049E4D0 { virtual int QI_0049E4D0(int, int); virtual int AddRef(); virtual int Release(); V4 V1 V1 V1 virtual void GetBounds(Vec3_0049E4D0*, Vec3_0049E4D0*); };
+struct IObj_0049E4D0 { virtual int QI_0049E4D0(int, int); virtual int AddRef(); virtual int Release(); V4 V1 V1 V1 virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
 struct IFilter_0049E4D0 { V1 V1 V1 virtual bool Accept(IObj_0049E4D0*); };
 struct ILock_0049E4D0 { V1 virtual void Lock(); virtual void Unlock(); };
 struct Guard_0049E4D0 { int _pad0;
@@ -42,7 +42,7 @@ bool Grid_0049E4D0::Find(IObj_0049E4D0** out, float x, float y, IFilter_0049E4D0
                 {
                     continue;
                 }
-                Vec3_0049E4D0 lo, hi;
+                cS3DVector3 lo, hi;
                 o->GetBounds(&lo, &hi);
                 if (x >= lo.x && x < hi.x && y >= lo.z && y < hi.z)
                 {

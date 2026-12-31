@@ -1,4 +1,5 @@
 //@@block 004DB980
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +8,9 @@
 template <class T> struct W_prmw_004DB980 { T v; W_prmw_004DB980() {} W_prmw_004DB980(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004DB980 &operator=(T x) { v = x; return *this; } };
 typedef unsigned int uint;
 typedef unsigned char uchar;
-struct V3_4DB_004DB980 { float x, y, z; V3_4DB_004DB980(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Mgr7_004DB980 { V4 V1 V1 V1 virtual void s7(uchar, uchar, uchar); };
 struct View_004DB980 { V4 virtual void s4(int); virtual bool s5(); };
-struct Cam_004DB980 { V16 V16 V1 V1 V1 virtual void s35(); virtual bool s36(int, int, V3_4DB_004DB980 *, int); };
+struct Cam_004DB980 { V16 V16 V1 V1 V1 virtual void s35(); virtual bool s36(int, int, cS3DVector3 *, int); };
 struct Eff_004DB980 { V4 V4 V1 V1 V1 virtual void s11(int, int, int, int, int); };
 struct P2c_004DB980 { V4 V4 V1 V1 virtual char s10(int); };
 struct ATM_004DB980 { V4 V1 virtual void s5(void *, int); };
@@ -36,7 +36,7 @@ struct Zone_004DB980 {
 bool Zone_004DB980::FUN_004db980(int x, int y, uint flags)
 {
     DAT_00b43db0_004DB980->s7((flags >> 2) & 1, ~flags & 1, (flags >> 1) & 1);
-    V3_4DB_004DB980 p(DAT_00b21930_004DB980, DAT_00b21930_004DB980, DAT_00b21930_004DB980);
+    cS3DVector3 p(DAT_00b21930_004DB980, DAT_00b21930_004DB980, DAT_00b21930_004DB980);
     if (!cam)
         return false;
     if (v94 && v94->s5())

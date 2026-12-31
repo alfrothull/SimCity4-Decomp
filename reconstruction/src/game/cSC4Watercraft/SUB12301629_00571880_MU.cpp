@@ -1,6 +1,8 @@
 // cSC4Watercraft: one tick of the boat along its path: turns towards the next way point or moves ahead, then adjusts speed and turn rate.
 #include <math.h>
 #include <vector>
+#include "cISC4City.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt, fabs, sin, cos)
 #pragma function(acos)
 extern const float DAT_00b0a18c_00571880;                      // 1.0f
@@ -59,21 +61,9 @@ inline void MoveToward_00571880(float &value, float goal, float step)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cISC4City_00571880
-{
-public:
-	V16 V16 V16 V16 V16 V16 V1
-	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
-};
-class cISTETerrain_00571880
-{
-public:
-	V16 V4 V4 V4 V1
-	virtual float GetSeaLevel();                      // +0x74
-};
-extern cISC4City_00571880 *DAT_00b43cec_00571880;
-extern cISTETerrain_00571880 *DAT_00b43cf4_00571880;
-inline cISC4City_00571880 *City_00571880() { return DAT_00b43cec_00571880; }
+extern cISC4City *DAT_00b43cec_00571880;
+extern cISTETerrain *DAT_00b43cf4_00571880;
+inline cISC4City *City_00571880() { return DAT_00b43cec_00571880; }
 struct cPathStep_00571880 { int x, z, field_0x08, field_0x0c; };
 class cSC4Watercraft_00571880
 {

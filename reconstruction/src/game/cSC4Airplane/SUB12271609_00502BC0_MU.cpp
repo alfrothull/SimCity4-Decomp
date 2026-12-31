@@ -1,5 +1,7 @@
 #include <algorithm>
 #include <math.h>
+#include "cISC4EffectsManager.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
 
 extern const float kOne_00502BC0;                 // 0x00B098F4, 1.0f
@@ -31,27 +33,8 @@ inline cS3DVector3_00502BC0 Cross_00502BC0(const cS3DVector3_00502BC0 &a, const 
 }
 extern const cS3DVector3_00502BC0 kUpVector_00502BC0;      // 0x00B0991C
 
-class cISTETerrain_00502BC0
-{
-public:
-	virtual void vfn_0x00_00502BC0(); virtual void vfn_0x04_00502BC0(); virtual void vfn_0x08_00502BC0(); virtual void vfn_0x0c_00502BC0();
-	virtual void vfn_0x10_00502BC0(); virtual void vfn_0x14_00502BC0(); virtual void vfn_0x18_00502BC0(); virtual void vfn_0x1c_00502BC0();
-	virtual void vfn_0x20_00502BC0(); virtual void vfn_0x24_00502BC0(); virtual void vfn_0x28_00502BC0(); virtual void vfn_0x2c_00502BC0();
-	virtual void vfn_0x30_00502BC0(); virtual void vfn_0x34_00502BC0(); virtual void vfn_0x38_00502BC0(); virtual void vfn_0x3c_00502BC0();
-	virtual void vfn_0x40_00502BC0(); virtual void vfn_0x44_00502BC0(); virtual void vfn_0x48_00502BC0(); virtual void vfn_0x4c_00502BC0();
-	virtual void vfn_0x50_00502BC0(); virtual void vfn_0x54_00502BC0();
-	virtual float MaxHeight();           // +0x58
-};
-class cISC4EffectsManager_00502BC0
-{
-public:
-	virtual void vfn_0x00_00502BC0(); virtual void vfn_0x04_00502BC0(); virtual void vfn_0x08_00502BC0(); virtual void vfn_0x0c_00502BC0();
-	virtual void vfn_0x10_00502BC0(); virtual void vfn_0x14_00502BC0(); virtual void vfn_0x18_00502BC0(); virtual void vfn_0x1c_00502BC0();
-	virtual void vfn_0x20_00502BC0(); virtual void vfn_0x24_00502BC0();
-	virtual float GetTallestBuildingAltitude();   // +0x28
-};
-extern cISTETerrain_00502BC0 *gTerrain_00502BC0;           // 0x00B43CF4
-extern cISC4EffectsManager_00502BC0 *gEffectsManager_00502BC0;   // 0x00B43D1C
+extern cISTETerrain *gTerrain_00502BC0;           // 0x00B43CF4
+extern cISC4EffectsManager *gEffectsManager_00502BC0;   // 0x00B43D1C
 
 class cSC4Airplane_00502BC0
 {
@@ -135,7 +118,7 @@ bool cSC4Airplane_00502BC0::AI_GotoDestination(const cS3DVector3_00502BC0 &desti
 		onCourse = AI_TurnToVector_00502BC0(destination - position, dt);
 
 	float altitude = destination.y;
-	cISTETerrain_00502BC0 *terrain = gTerrain_00502BC0;      // read before the other object's call and kept in ebp across it
+	cISTETerrain *terrain = gTerrain_00502BC0;      // read before the other object's call and kept in ebp across it
 	float lowest = std::max(terrain->MaxHeight(), gEffectsManager_00502BC0->GetTallestBuildingAltitude());
 	if (altitude < lowest)
 	{

@@ -1,4 +1,5 @@
 //@@block 00582920
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,16 +8,9 @@
 #define V64 V16 V16 V16 V16
 #define M(T,o) (*(T*)((char*)this+(o)))
 
-struct V3_2920_00582920 {
-    float x, y, z;
-    __forceinline V3_2920_00582920() {}
-    __forceinline V3_2920_00582920(float a, float b, float c) : x(a), y(b), z(c) {}
-    __forceinline V3_2920_00582920 operator+(const V3_2920_00582920& o) const { return V3_2920_00582920(x + o.x, y + o.y, z + o.z); }
-    __forceinline V3_2920_00582920 operator*(float s) const { return V3_2920_00582920(x * s, y * s, z * s); }
-};
 struct FV_2920_00582920 { float* b; float* e; float* c; };
 struct V3V_2920_00582920 {
-    V3_2920_00582920* b; V3_2920_00582920* e; V3_2920_00582920* c;
+    cS3DVector3* b; cS3DVector3* e; cS3DVector3* c;
     __forceinline unsigned size() const { return e - b; }
 };
 struct Params_2920_00582920 { float a, b, c, d, e, f, g; int h, i; };
@@ -44,7 +38,7 @@ __forceinline float Sample_2920_00582920(const FV_2920_00582920& v, float t)
     return v.b[i];
 }
 
-__forceinline V3_2920_00582920 SampleV3_2920_00582920(const V3V_2920_00582920& v, float t)
+__forceinline cS3DVector3 SampleV3_2920_00582920(const V3V_2920_00582920& v, float t)
 {
     unsigned n = (unsigned)(v.e - v.b) - 1;
     if (n == 0)
@@ -53,7 +47,7 @@ __forceinline V3_2920_00582920 SampleV3_2920_00582920(const V3V_2920_00582920& v
     int i = RoundDown_2920_00582920(f);
     float frac = f - (float)(unsigned)i;
     if (frac > 0.0f)
-        { V3_2920_00582920 hi = v.b[i + 1] * frac; return v.b[i] * (1.0f - frac) + hi; }
+        { cS3DVector3 hi = v.b[i + 1] * frac; return v.b[i] * (1.0f - frac) + hi; }
     return v.b[i];
 }
 
@@ -62,7 +56,7 @@ struct Snd_2920_00582920 {
     virtual void vf13(int, Params_2920_00582920*);
     V1 V1 V1
     virtual void vf17(int, float);
-    virtual void vf18(int, V3_2920_00582920*);
+    virtual void vf18(int, cS3DVector3*);
 };
 
 struct Effect_2920_00582920 {
@@ -131,7 +125,7 @@ void Effect_2920_00582920::Tick(float dt)
         if ((unsigned)((M(int,0x44) - M(int,0x40)) / 12) > 1)
         {
             Snd_2920_00582920* s = M(Snd_2920_00582920*,0x120);
-            V3_2920_00582920 pt = SampleV3_2920_00582920(vv, t);
+            cS3DVector3 pt = SampleV3_2920_00582920(vv, t);
             s->vf18(M(int,0x70), &pt);
         }
     }

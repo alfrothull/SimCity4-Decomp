@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include <map>
 #include "cRZString.h"
+#include "cIGZCOM.h"
 
 class cISCProperty_00674140 : public cIGZUnknown
 {
@@ -67,11 +68,6 @@ public:
 	virtual bool GetValueString(uint32_t propertyID, cISCProperty_00674140 *property, cRZString &text) = 0;   // +0x0c
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t classID, uint32_t iid, void **outPtr) = 0;   // +0x0c
-};
 cIGZCOM *RZGetCOM_00674140();   // 0x0090DDF1
 
 struct cPropertyInfo_00674140

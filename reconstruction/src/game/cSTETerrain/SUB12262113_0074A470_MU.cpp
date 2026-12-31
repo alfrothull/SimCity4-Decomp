@@ -1,5 +1,6 @@
 #include "cRZRect.h"
 #include "cRZVariant.h"
+#include "cIGZMessage2Standard.h"
 
 #define SLOT_0074A470(n) virtual void vfn_0x##n();
 #define SLOT4_0074A470(n) SLOT_0074A470(n##0) SLOT_0074A470(n##4) SLOT_0074A470(n##8) SLOT_0074A470(n##c)
@@ -38,18 +39,6 @@ public:
 	SLOT_0074A470(20) SLOT_0074A470(24)
 	virtual void SetStatus(int status);                 // +0x28
 };
-class cIGZMessage2Standard_0074A470
-{
-public:
-	SLOT4_0074A470(0)
-	virtual unsigned int GetType();                     // +0x10
-	SLOT_0074A470(14) SLOT_0074A470(18) SLOT_0074A470(1c) SLOT_0074A470(20)
-	virtual int GetData1();                             // +0x24
-	virtual cIGZCommandParameters_0074A470 *GetVoid1();     // +0x28
-	SLOT_0074A470(2c) SLOT_0074A470(30) SLOT_0074A470(34)
-	virtual int GetData2();                         // +0x38
-	virtual void *GetVoid2();                            // +0x3c
-};
 class cIGZService000005A4_0074A470
 {
 public:
@@ -63,7 +52,7 @@ public:
 	virtual bool QueryInterface(unsigned int id, void **out);
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
-	virtual bool DoMessage(cIGZMessage2Standard_0074A470 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 };
 void PostMessageToTarget_0074A470(unsigned int type, cIGZMessageTarget2_0074A470 *target);   // 0x743400
 
@@ -101,7 +90,7 @@ public:
 	virtual bool QueryInterface(unsigned int id, void **out);
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
-	virtual bool DoMessage(cIGZMessage2Standard_0074A470 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 	void DoErosion_0074A470(int mode, bool interactive);                     // 0x747B20
 	void GetCityVertRect_0074A470(cRZRect *area);                            // 0x741660
 	bool VertexIsInBounds_0074A470(int x, int z);                            // 0x7404E0
@@ -112,7 +101,7 @@ private:
 	int textureStamp;                                   // +0xbc
 };
 #pragma code_seg(".text$0074A470")
-bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
+bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 {
 	cRZRect erodedArea;
 	cCellRect_0074A470 span;
@@ -120,7 +109,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 	switch (type)
 	{
 	case 0x470bd214:
-		DoErosion_0074A470(message->GetData1(), false);
+		DoErosion_0074A470(reinterpret_cast<int>(message->GetData1()), false);
 		GetCityVertRect_0074A470(&erodedArea);
 		RedisplayTerrain_0074A470(1, 1, &erodedArea, 1);
 		return true;
@@ -145,7 +134,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 	default:
 		if (type >= 0xc4a6af0)
 		{
-			cIGZCommandParameters_0074A470 *parameters = message->GetVoid1();
+			cIGZCommandParameters_0074A470 *parameters = reinterpret_cast<cIGZCommandParameters_0074A470 *>(message->GetVoid1());
 			cIGZCommandResult_0074A470 *result = static_cast<cIGZCommandResult_0074A470 *>(message->GetVoid2());
 			switch (type)
 			{
@@ -283,7 +272,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 		break;
 	}
 	case 0x86ad10ee:
-		DoAnimationTick_0074A470(message->GetData2());
+		DoAnimationTick_0074A470(reinterpret_cast<int>(message->GetData2()));
 		break;
 	case 0x66956816:
 	case 0x6716a4e6:

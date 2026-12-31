@@ -1,6 +1,8 @@
 #include <vector>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZBuffer.h"
+#include "cIGZWin.h"
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_0047E060(n) virtual void vfn_0x##n();
 #define SLOT4_0047E060(n) SLOT_0047E060(n##0) SLOT_0047E060(n##4) SLOT_0047E060(n##8) SLOT_0047E060(n##c)
@@ -12,26 +14,6 @@ struct cRZFloatRect_0047E060
 	cRZFloatRect_0047E060(float left_, float top_, float right_, float bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
 };
 enum { kDrawFills = 0x8001, kDrawLines = 0x8004 };
-class cIGZBuffer               // iid 0x20732180
-{
-public:
-	SLOT_0047E060(0) SLOT_0047E060(4)
-	virtual uint32_t Release();
-	SLOT_0047E060(c) SLOT_0047E060(10) SLOT_0047E060(14)
-	virtual bool Lock(uint32_t mode);                                           // +0x18
-	virtual void Unlock(uint32_t mode);                                             // +0x1c
-	SLOT4_0047E060(2) SLOT4_0047E060(3) SLOT_0047E060(40) SLOT_0047E060(44)
-	virtual void Fill(uint32_t color, int flags);                                    // +0x48
-	SLOT_0047E060(4c) SLOT4_0047E060(5) SLOT4_0047E060(6)
-	virtual void DrawLine(int x0, int y0, int x1, int y1, uint32_t color, int width);   // +0x70
-};
-class cIGZWin
-{
-public:
-	SLOT4_0047E060(0) SLOT4_0047E060(1) SLOT4_0047E060(2) SLOT4_0047E060(3) SLOT4_0047E060(4) SLOT4_0047E060(5) SLOT4_0047E060(6) SLOT4_0047E060(7) SLOT4_0047E060(8) SLOT4_0047E060(9) SLOT4_0047E060(a) SLOT4_0047E060(b)
-	SLOT4_0047E060(c) SLOT4_0047E060(d) SLOT4_0047E060(e) SLOT4_0047E060(f) SLOT4_0047E060(10) SLOT4_0047E060(11) SLOT4_0047E060(12) SLOT4_0047E060(13) SLOT4_0047E060(14) SLOT4_0047E060(15) SLOT4_0047E060(16)
-	virtual void InvalidateSelfAndParents();                                         // +0x170
-};
 class cIGZWinCustom_0047E060
 {
 public:
@@ -52,15 +34,6 @@ struct cSC4LotConfiguration_0047E060
 	std::vector<cSC4LotConfigurationObject_0047E060> objects;   // +0x90
 	char pad_0x9c[0x18];
 	std::vector<sNetworkEdge_0047E060> edges;                   // +0xb4
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
 };
 class cSC4WinLotConfigurationEditor_0047E060
 {

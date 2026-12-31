@@ -3,22 +3,19 @@
 #include <stddef.h>
 #include <new>
 #include <algorithm>
-
-
+#include "cRZCriticalSection.h"
+#include "cIGZAllocatorService.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
 
 struct cIGZFramework_0049FCD0_0049FCD0 {
     virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void vfn_0x08_0049FCD0(); virtual void vfn_0x0c_0049FCD0(); virtual void vfn_0x10();
     virtual int GetSystemService(unsigned clsid, unsigned iid, void *out);
 };
-struct cIGZAllocatorService_0049FCD0_0049FCD0 {
-    virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void vfn_0x08_0049FCD0();
-    virtual void *Allocate(int n);
-    virtual void Deallocate(void *p);
-};
-struct AllocHold_0049FCD0_0049FCD0 { cIGZAllocatorService_0049FCD0_0049FCD0 *p; ~AllocHold_0049FCD0_0049FCD0(); };   // 0x411870
+struct AllocHold_0049FCD0_0049FCD0 { cIGZAllocatorService *p; ~AllocHold_0049FCD0_0049FCD0(); };   // 0x411870
 cIGZFramework_0049FCD0_0049FCD0 *__cdecl RZGetFramework();
-extern cIGZAllocatorService_0049FCD0_0049FCD0 *DAT_00b207e4_0049FCD0;
-extern cIGZAllocatorService_0049FCD0_0049FCD0 *DAT_00b21750_0049FCD0;
+extern cIGZAllocatorService *DAT_00b207e4_0049FCD0;
+extern cIGZAllocatorService *DAT_00b21750_0049FCD0;
 
 #define GZALLOC_0049FCD0(NAME, GLOBAL) \
 template <class T> class NAME \
@@ -33,7 +30,7 @@ public: \
     template <class U> NAME(const NAME<U> &) {} \
     pointer address(reference x) const { return &x; } \
     const_pointer address(const_reference x) const { return &x; } \
-    static cIGZAllocatorService_0049FCD0_0049FCD0 *Service_0049FCD0() { \
+    static cIGZAllocatorService *Service_0049FCD0() { \
         if (GLOBAL == 0) { \
             AllocHold_0049FCD0_0049FCD0 loc; \
             loc.p = GLOBAL; \
@@ -56,31 +53,9 @@ template <class T, class U> inline bool operator!=(const NAME<T> &, const NAME<U
 GZALLOC_0049FCD0(ListAlloc_0049FCD0, DAT_00b207e4_0049FCD0)
 GZALLOC_0049FCD0(VecAlloc_0049FCD0, DAT_00b21750_0049FCD0)
 
-
-struct cISC4Occupant_0049FCD0_0049FCD0 {
-    virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void Release(); virtual void vfn_0x0c_0049FCD0();
-    virtual void vfn_0x10(); virtual void vfn_0x14_0049FCD0();
-    virtual int AsPropertyHolder();
-    virtual void vfn_0x1c_0049FCD0(); virtual void vfn_0x20_0049FCD0(); virtual void vfn_0x24_0049FCD0(); virtual void vfn_0x28_0049FCD0(); virtual void vfn_0x2c_0049FCD0();
-    virtual void vfn_0x30_0049FCD0(); virtual void vfn_0x34_0049FCD0(); virtual void vfn_0x38_0049FCD0();
-    virtual void Notify(unsigned msg, void *data);
-    virtual void vfn_0x40_0049FCD0(); virtual void vfn_0x44_0049FCD0(); virtual void vfn_0x48_0049FCD0(); virtual void vfn_0x4c_0049FCD0();
-    virtual void vfn_0x50_0049FCD0(); virtual void vfn_0x54_0049FCD0(); virtual void vfn_0x58_0049FCD0(); virtual void vfn_0x5c_0049FCD0(); virtual void vfn_0x60_0049FCD0();
-    virtual bool GetOccupantManagerBBox(unsigned char *r);
-    virtual void vfn_0x68_0049FCD0(); virtual void vfn_0x6c_0049FCD0(); virtual void vfn_0x70_0049FCD0(); virtual void vfn_0x74_0049FCD0(); virtual void vfn_0x78_0049FCD0();
-    virtual void ClearFlag(bool b);
-};
-struct cISC4OccupantFilter_0049FCD0_0049FCD0 {
-    virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void vfn_0x08_0049FCD0();
-    virtual bool IsOccupantIncluded(cISC4Occupant_0049FCD0_0049FCD0 *o);
-};
-struct cRZCriticalSection_0049FCD0_0049FCD0 {
-    virtual void vfn_0x00_0049FCD0(); virtual void Lock(); virtual void Unlock();
-};
-
 struct LockHold_0049FCD0_0049FCD0 {
-    cRZCriticalSection_0049FCD0_0049FCD0 *section;
-    LockHold_0049FCD0_0049FCD0(cRZCriticalSection_0049FCD0_0049FCD0 *s) : section(s) { section->Lock(); }
+    cRZCriticalSection *section;
+    LockHold_0049FCD0_0049FCD0(cRZCriticalSection *s) : section(s) { section->Lock(); }
     ~LockHold_0049FCD0_0049FCD0() { section->Unlock(); }
 };
 struct SameOccupant_0049FCD0_0049FCD0 {
@@ -94,17 +69,17 @@ typedef std::vector<Cell_0049FCD0_0049FCD0 *> CellRow_0049FCD0_0049FCD0;
 
 struct cSC4OccupantManager_0049FCD0_0049FCD0 {
     char pad_0x00[0x14];
-    cRZCriticalSection_0049FCD0_0049FCD0 lock;
-    char pad_0x18[0x38 - 0x18];
+    cRZCriticalSection lock;
+    char pad_0x1c[0x38 - 0x1c];
     std::vector<CellRow_0049FCD0_0049FCD0> cells;
-    bool RemoveAllOccupants(cISC4OccupantFilter_0049FCD0_0049FCD0 *filter, bool notify, void *data);
+    bool RemoveAllOccupants(cISC4OccupantFilter *filter, bool notify, void *data);
 };
 
 #pragma code_seg(".text$0049FCD0")
-bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilter_0049FCD0_0049FCD0 *filter, bool notify, void *data)
+bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilter *filter, bool notify, void *data)
 {
-    std::list<cISC4Occupant_0049FCD0_0049FCD0 *, ListAlloc_0049FCD0<cISC4Occupant_0049FCD0_0049FCD0 *> > removed;
-    std::vector<cISC4Occupant_0049FCD0_0049FCD0 *, VecAlloc_0049FCD0<cISC4Occupant_0049FCD0_0049FCD0 *> > found;
+    std::list<cISC4Occupant *, ListAlloc_0049FCD0<cISC4Occupant *> > removed;
+    std::vector<cISC4Occupant *, VecAlloc_0049FCD0<cISC4Occupant *> > found;
     {
     LockHold_0049FCD0_0049FCD0 hold(&lock);
     for (int x = 0; x < 0xc0; ++x) {
@@ -114,13 +89,13 @@ bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilt
                 continue;
             Cell_0049FCD0_0049FCD0::iterator end = cell->end();
             for (Cell_0049FCD0_0049FCD0::iterator it = cell->begin(); it != end; ++it) {
-                cISC4Occupant_0049FCD0_0049FCD0 *o = (cISC4Occupant_0049FCD0_0049FCD0 *)(*it & ~1u);
+                cISC4Occupant *o = (cISC4Occupant *)(*it & ~1u);
                 if (filter && !filter->IsOccupantIncluded(o))
                     continue;
                 found.push_back(o);
             }
-            for (cISC4Occupant_0049FCD0_0049FCD0 **f = found.begin(); f != found.end(); ++f) {
-                cISC4Occupant_0049FCD0_0049FCD0 *o = *f;
+            for (cISC4Occupant **f = found.begin(); f != found.end(); ++f) {
+                cISC4Occupant *o = *f;
                 unsigned char r[4];
                 if (o->AsPropertyHolder() && o->GetOccupantManagerBBox(r)) {
                     for (int cx = r[0]; cx <= r[2]; ++cx) {
@@ -146,11 +121,11 @@ bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilt
         }
     }
     }
-    for (std::list<cISC4Occupant_0049FCD0_0049FCD0 *, ListAlloc_0049FCD0<cISC4Occupant_0049FCD0_0049FCD0 *> >::iterator ri = removed.begin(); ri != removed.end(); ++ri) {
-        cISC4Occupant_0049FCD0_0049FCD0 *o = *ri;
-        o->Notify(0x99ef1143, data);
+    for (std::list<cISC4Occupant *, ListAlloc_0049FCD0<cISC4Occupant *> >::iterator ri = removed.begin(); ri != removed.end(); ++ri) {
+        cISC4Occupant *o = *ri;
+        o->PostOccupantMessage(0x99ef1143, reinterpret_cast<uint32_t>(data));
         if (notify)
-            o->vfn_0x10();
+            o->Shutdown();
         o->Release();
     }
     return true;

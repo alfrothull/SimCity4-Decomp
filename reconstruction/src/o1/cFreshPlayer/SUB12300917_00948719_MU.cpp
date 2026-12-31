@@ -11,20 +11,10 @@
 // section (0x00B634AC) guards most methods. All names below are inferred.
 #include <list>
 #include "cRZString.h"
+#include "cRZRandom.h"
 
 class cRZTimer;
 class cBDDA72DDFader;
-
-class cRZRandom
-{
-public:
-	cRZRandom(uint32_t seed);   // 0x00913A5C
-	void Seed(uint32_t seed);   // 0x00913667
-	uint32_t RandomUint32Uniform(uint32_t limit);   // 0x009136B1
-	uint32_t RandomUint32();                        // 0x00913696
-private:
-	uint32_t state[6];
-};
 
 struct cBDDA72DDPos
 {
@@ -329,7 +319,7 @@ bool cClass3C1CF59E::FindBestCell(int32_t &outX, int32_t &outY, int32_t type)
 {
 	int32_t best = 0;
 	std::list<uint32_t> candidates;
-	int32_t start = random->RandomUint32();
+	int32_t start = random->RandomUint32Uniform();
 	int32_t firstColumn = GetFirstColumn();
 	int32_t firstRow = GetFirstRow();
 	int32_t lastColumn = GetLastColumn();

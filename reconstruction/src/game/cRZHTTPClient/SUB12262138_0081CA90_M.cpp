@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 #include "cRZString.h"
-#include "models/RZCriticalSection.h"
+#include "cRZCriticalSection.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
 

@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00795020
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -15,12 +16,11 @@ struct S4 {
     void __cdecl Sprintf(const char* fmt, ...);
 };
 struct D4 { V4 virtual void Set(S4*); };
-struct Tmr4 { bool IsRunning(); };
-struct cSC4WinAnimationRecorder_00795020 { char pad_u1[0xdc]; D4* d; char pad_0xe0[0x1c4 - 0xe0]; int cnt; char pad_0x1c8[0x1f0 - 0x1c8]; Tmr4 t; void UpdateStatusText(); };
+struct cSC4WinAnimationRecorder_00795020 { char pad_u1[0xdc]; D4* d; char pad_0xe0[0x1c4 - 0xe0]; int cnt; char pad_0x1c8[0x1f0 - 0x1c8]; cRZTimer t; void UpdateStatusText(); };
 #pragma code_seg(".text$00795020")
 void cSC4WinAnimationRecorder_00795020::UpdateStatusText()
 {
-    if (t.IsRunning())
+    if (t.IsTimerRunning())
     {
         S4 s;
         s.Sprintf("Status: Recording.\nFrame count: %d", cnt);

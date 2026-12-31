@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
 
 struct sStr78;
 
@@ -58,17 +59,6 @@ public:
 	virtual bool IsPlaying() = 0;
 };
 
-// the timer at +0x28 of a station (0x0088FEDF, 0x00890181, 0x00890198, 0x0088FF0A, 0x008905C4)
-struct cSpinTimer
-{
-	cSpinTimer(int mode);
-	~cSpinTimer();
-	void InitMode(int mode);
-	u32 GetElapsed();
-	void ResetTimer();
-	void RestartTimer();
-	char b[0x18];
-};
 struct cAlloc { char c; cAlloc() {} };
 struct cListBase { u32 node; cListBase(const cAlloc &a); ~cListBase(); };   // 0x0043AEF0, 0x0043AF20
 struct cStrList { cListBase base; u32 it; cStrList(const cAlloc &a) : base(a) {} };
@@ -79,7 +69,7 @@ struct cPool
 {
 	std::vector<u32> v;
 	u32 pad[3];
-	cSpinTimer timer;
+	cRZTimer timer;
 	cPool();
 	~cPool();
 };
@@ -200,8 +190,8 @@ cRZDiskRadioStation::cRZDiskRadioStation() : refCount(0), f8(1), f9(0), radio(0)
 	pool.pad[0] = 0;
 	pool.pad[1] = 0;
 	((u8 *)&pool)[0x14] = 0;
-	pool.timer.InitMode(4);
-	pool.timer.RestartTimer();
+	pool.timer.SetUnits(4);
+	pool.timer.Start();
 }
 
 #pragma code_seg(".text$008D2994")

@@ -1,23 +1,12 @@
 #include <vector>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007D6540(n) SLOT_(n)
 #define SLOT4_007D6540(n) SLOT_007D6540(n##0) SLOT_007D6540(n##4) SLOT_007D6540(n##8) SLOT_007D6540(n##c)
 
 // as cRZAutoRefCount.h, but the assignment is an out-of-line call here (0x005447B0)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	cRZAutoRefCount &operator=(T *other);
-	T *operator->() const { return object; }
-	operator T *() const { return object; }
-
-private:
-	T *object;
-};
 
 // the game's vector::resize takes the fill value by reference (0x00464130), the shared STLport header by value
 class cFloatVector_007D6540 : public std::vector<float>
@@ -84,10 +73,10 @@ public:
 	SLOT_007D6540(0x14) SLOT_007D6540(0x18) SLOT_007D6540(0x1c) SLOT4_007D6540(0x2) SLOT_007D6540(0x30) SLOT_007D6540(0x34) SLOT_007D6540(0x38)
 	virtual sZoomRotation_007D6540 *GetData();                                            // +0x3c
 };
-class cRZMessage2Standard_007D6540                  // 0x2c bytes
+class cIGZMessage2                  // 0x2c bytes
 {
 public:
-	cRZMessage2Standard_007D6540();                                                       // 0x009134D6
+	cIGZMessage2();                                                       // 0x009134D6
 	static void *operator new(uint32_t size);                                    // 0x009133DA
 	SLOT_007D6540(0x00)
 	virtual uint32_t AddRef();
@@ -100,18 +89,13 @@ public:
 	virtual void SetData2(float data)   ;                                        // +0x40
 	char pad_0x04[0x28];
 };
-class cIGZMessageServer2_007D6540 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_007D6540 *message);                      // +0x0c
-};
 
 extern cViewState_007D6540 *gViewState_007D6540;                                                       // 0x00B43DD8
 extern cISTETerrainView_007D6540 *gTerrainView_007D6540;                                               // 0x00B43CF4
 extern cISTETerrain_007D6540 *gTerrain_007D6540;                                                       // 0x00B43CF8
 extern cGraphicsOptions_007D6540 *gGraphicsOptions_007D6540;                                           // 0x00B43CC4
 extern float gLightChangeThreshold_007D6540;                                                      // 0x00B0DC6C
-extern cIGZMessageServer2_007D6540 *gMessageServer_007D6540;                                           // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_007D6540;                                           // 0x00B43CCC
 extern cISC4App_007D6540 *gSC4App_007D6540;                                                            // 0x00B43DD0
 void GetRectFromMessage_007D6540(cIGZMessage2_007D6540 *message, cSC4Rect_007D6540 *rect);                      // 0x007523F0
 
@@ -251,7 +235,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 		if (wasEnabled != enabled)
 		{
 			Update_007D6540(gViewState_007D6540->zoom, gViewState_007D6540->rotation);
-			cRZAutoRefCount<cRZMessage2Standard_007D6540> notification_007D6540(new cRZMessage2Standard_007D6540);
+			cRZAutoRefCount<cIGZMessage2> notification_007D6540(new cIGZMessage2);
 			notification_007D6540->SetType(0xc9da96ea);
 			notification_007D6540->SetData1(dayFactor);
 			notification_007D6540->SetData2(nightFactor);

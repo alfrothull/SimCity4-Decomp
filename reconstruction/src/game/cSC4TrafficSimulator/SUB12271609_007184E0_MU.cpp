@@ -2,13 +2,16 @@
 // accident there and announces it. Class, member and method names are inferred unless an address is given.
 #include <vector>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cRZRandom.h"
+#include "cRZTimer.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
 struct cFloatRect_007184E0 { float left, top, right, bottom; };
 struct cCellRect_007184E0
@@ -24,16 +27,10 @@ public:
 };
 extern SC4ViewUtilities_007184E0 *DAT_00b43dd8_007184E0;
 
-class cISC4Occupant_007184E0;
-class cISC4NetworkOccupant_007184E0
-{
-public:
-	V16 V16 V16
-	virtual cISC4Occupant_007184E0 *AsOccupant();                    // +0xc0
-};
+class cISC4Occupant;
 struct tNetworkTile_007184E0
 {
-	cISC4NetworkOccupant_007184E0 *occupant;
+	cISC4NetworkOccupant *occupant;
 };
 class cISC4TrafficNetwork_007184E0
 {
@@ -41,24 +38,18 @@ public:
 	V4 V4 V4 V1 V1
 	virtual tNetworkTile_007184E0 *SafeGetTileInfoAtCell(int x, int z);   // +0x38
 };
-class cISC4VehicleManager_007184E0
+class cISC4AutomataManager
 {
 public:
-	bool CreateAccident(cISC4Occupant_007184E0 *occupant, int kind, int duration);   // 0x00554400
+	bool CreateAccident(cISC4Occupant *occupant, int kind, int duration);   // 0x00554400
 };
-class cISC4City_007184E0
-{
-public:
-	V16 V16 V4 V4 V1 V1 V1
-	virtual cISC4VehicleManager_007184E0 *GetVehicleManager();       // +0xac
-};
-extern cISC4City_007184E0 *DAT_00b43cec_007184E0;
+extern cISC4City *DAT_00b43cec_007184E0;
 
-class cRZMessage2Standard_007184E0
+class cIGZMessage2
 {
 public:
 	static void *operator new(size_t size);                 // 0x009133DA
-	cRZMessage2Standard_007184E0();                                  // 0x009134D6
+	cIGZMessage2();                                  // 0x009134D6
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -71,16 +62,7 @@ public:
 private:
 	char pad_0x04[0x2c - 4];
 };
-class cIGZMessageServer2_007184E0
-{
-public:
-	V4
-	virtual bool MessagePost(cRZMessage2Standard_007184E0 *message, bool pushFront);   // +0x10
-};
-extern cIGZMessageServer2_007184E0 *DAT_00b43ccc_007184E0;
-
-class cRZTimer_007184E0 { public: uint32_t GetElapsedTime(); };      // 0x00890198
-class cRZRandom_007184E0 { public: double Rand(double low, double high); };   // 0x00913A46
+extern cIGZMessageServer2 *DAT_00b43ccc_007184E0;
 
 // Hands out the numbers 0 .. count - 1 in random order, from a shuffled list or by steps of a prime.
 class cRandomSequence_007184E0
@@ -136,11 +118,11 @@ private:
 	cISC4TrafficNetwork_007184E0 *mTrafficNetwork;                   // +0x01c
 	char pad_0x020[0x13c - 0x20];
 	std::vector<tAccidentSite_007184E0> mAccidentSites;              // +0x13c
-	cRZTimer_007184E0 mAccidentTimer;                                // +0x148
-	char pad_0x149[0x160 - 0x149];
+	cRZTimer mAccidentTimer;                                // +0x148
+	
 	uint32_t mNextAccidentTime;                             // +0x160
 	char pad_0x164[0x6fc - 0x164];
-	cRZRandom_007184E0 *mRandom;                                     // +0x6fc
+	cRZRandomSuper *mRandom;                                     // +0x6fc
 	char pad_0x700[0xd50 - 0x700];
 	float mAccidentDuration;                                // +0xd50, seconds
 	float mAccidentInterval;                                // +0xd54, milliseconds
@@ -166,24 +148,24 @@ void cSC4TrafficSimulator_007184E0::CheckForAccident()
 			int index;
 			while (sequence.Next(index))
 			{
-				float chance = mRandom->Rand(0.0, 1.0);
+				float chance = mRandom->RandomDoubleRangeUniform(0.0, 1.0);
 				const tAccidentSite_007184E0 &site = mAccidentSites[index];
 				if (chance < site.probability)
 				{
 					if (cells.Contains(site.x, site.z))
 					{
-						cISC4VehicleManager_007184E0 *vehicleManager = DAT_00b43cec_007184E0->GetVehicleManager();
+						cISC4AutomataManager *vehicleManager = DAT_00b43cec_007184E0->GetVehicleManager();
 						tNetworkTile_007184E0 *tile = mTrafficNetwork->SafeGetTileInfoAtCell(site.x, site.z);
 						if (tile)
 						{
-							cISC4NetworkOccupant_007184E0 *occupant = tile->occupant;
+							cISC4NetworkOccupant *occupant = tile->occupant;
 							if (occupant)
 							{
 								vehicleManager->CreateAccident(occupant->AsOccupant(), 2, (int)(mAccidentDuration * 1000.0f));
-								cIGZMessageServer2_007184E0 *server = DAT_00b43ccc_007184E0;
+								cIGZMessageServer2 *server = DAT_00b43ccc_007184E0;
 								if (server)
 								{
-									cRZAutoRefCount<cRZMessage2Standard_007184E0> message(new cRZMessage2Standard_007184E0());
+									cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
 									message->SetType(0x0c05e4c3);
 									message->SetData1(site.x);
 									message->SetData2(site.z);

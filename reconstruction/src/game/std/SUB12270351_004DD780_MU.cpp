@@ -4,31 +4,19 @@
 #include <list>
 #include <set>
 #include <vector>
+#include "cISC4LandfillDeveloper.h"
+#include "cISC4LotDeveloper.h"
+#include "cISC4Occupant.h"
+#include "cISC4BuildingOccupant.h"
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4Demolition.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope; the shared header has no copy constructor.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *object) : p(object)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	operator T *() const { return p; }
-
-	T *p;
-};
 
 // cell rectangle, bounds, bit map and region as in submissions/merge/004DB240.cpp
 struct tCellRect_004DD780
@@ -175,14 +163,6 @@ public:
 	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT4_004DD780(8)
 	virtual cISC4LotDeveloper_004DD780 *GetLotDeveloper();       // +0x90
 };
-class cISC4BudgetSimulator_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14)
-	virtual __int64 GetTotalFunds();                    // +0x18
-	SLOT_004DD780(1c)
-	virtual bool WithdrawFunds(__int64 amount);         // +0x20
-};
 class cISC4SimGrid_004DD780
 {
 public:
@@ -195,22 +175,16 @@ public:
 	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14)
 	virtual cISC4Lot_004DD780 *GetLot(int x, int z, bool a);     // +0x18
 };
-class cISC4Demolition_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14) SLOT_004DD780(18)
-	virtual void DemolishLots(int action, tLotList_004DD780 *lots, int test, int flags, int, int, __int64 *cost, int);   // +0x1c
-};
 class cISC4ZoneDeveloper_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14)
 	virtual void DoParcellization(cSC4CellRegion_004DD780 *region, int zoneType, bool test);   // +0x18
 };
-class cRZMessage2Standard_004DD780 : public cIGZUnknown          // 0x2c bytes, the class of RZMessage2Standard.cpp
+class cIGZMessage2 : public cIGZUnknown          // 0x2c bytes, the class of RZMessage2Standard.cpp
 {
 public:
-	cRZMessage2Standard_004DD780();                              // 0x009134D6
+	cIGZMessage2();                              // 0x009134D6
 	static void *operator new(size_t size);             // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
@@ -230,21 +204,15 @@ public:
 private:
 	uint8_t pad_0x04[0x2c - 4];
 };
-class cSC4ZoneMessage_004DD780 : public cRZMessage2Standard_004DD780      // vtable 0x00A92D40, destructor body 0x004DCC30
+class cSC4ZoneMessage_004DD780 : public cIGZMessage2      // vtable 0x00A92D40, destructor body 0x004DCC30
 {
-};
-class cIGZMessageServer2_004DD780 : public cIGZUnknown
-{
-public:
-	SLOT_004DD780(0c)
-	virtual void MessagePost(cRZMessage2Standard_004DD780 *message, uint32_t flags);   // +0x10
 };
 #undef SLOT4
 #undef SLOT
 
 extern cISC4BuildingDevelopmentSimulator_004DD780 *DAT_00b43d68_004DD780;
 extern cISC4LotManager_004DD780 *DAT_00b43d08_004DD780;
-extern cISC4Demolition_004DD780 *DAT_00b43d00_004DD780;
+extern cISC4Demolition *DAT_00b43d00_004DD780;
 extern cISC4ZoneDeveloper_004DD780 *DAT_00b43db0_004DD780;
 
 struct tZonedCell_004DD780
@@ -255,9 +223,7 @@ struct tZonedCell_004DD780
 };
 
 class cISC4ZoneManager_004DD780 : public cIGZUnknown {};
-class cIGZMessageTarget2_004DD780 : public cIGZUnknown {};
-class cIGZSerializable_004DD780 : public cIGZUnknown {};
-class cSC4ZoneManager_004DD780 : public cISC4ZoneManager_004DD780, public cIGZMessageTarget2_004DD780, public cIGZSerializable_004DD780
+class cSC4ZoneManager_004DD780 : public cISC4ZoneManager_004DD780, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	// types without a known name are called after their number; a lot of type 11, 12 or 15 cannot be zoned over, type 12 may be put on water
@@ -269,12 +235,12 @@ public:
 
 private:
 	char pad_0x00c[0x18 - 0xc];
-	cIGZMessageServer2_004DD780 *mMessageServer;                 // +0x18
+	cIGZMessageServer2 *mMessageServer;                 // +0x18
 	cISC4City_004DD780 *mCity;                 // +0x1c
 	cISC4OccupantManager_004DD780 *mOccupantManager;                 // +0x20
 	cISTETerrain_004DD780 *mTerrain;                 // +0x24
 	uint32_t field_0x28;
-	cISC4BudgetSimulator_004DD780 *mBudget;                 // +0x2c
+	cISC4BudgetSimulator *mBudget;                 // +0x2c
 	char pad_0x030[0x48 - 0x30];
 	cISC4SimGrid_004DD780 *mZoneGrid;                 // +0x48
 	int mZoneCounts[kZoneTypeCount];                    // +0x4c
@@ -437,7 +403,7 @@ checked:
 	if (!lots.empty())
 	{
 		__int64 lotCost = 0;
-		DAT_00b43d00_004DD780->DemolishLots(0, &lots, testFlag, 1, 0, 0, &lotCost, 0);
+		DAT_00b43d00_004DD780->DemolishLots(0, reinterpret_cast<const std::list<cISC4Lot *> &>(lots), testFlag, 1, 0, 0, &lotCost, 0);
 		cost += lotCost;
 	}
 	if (affectedLots)
@@ -469,7 +435,7 @@ checked:
 					mZoneCounts[it->oldZoneType]--;
 					mZoneCounts[zoneType]++;
 				}
-				DAT_00b43d00_004DD780->DemolishLots(1, &lots, testFlag, 0x2000, 0, 0, 0, 0);
+				DAT_00b43d00_004DD780->DemolishLots(1, reinterpret_cast<const std::list<cISC4Lot *> &>(lots), testFlag, 0x2000, 0, 0, 0, 0);
 				DAT_00b43db0_004DD780->DoParcellization(changed, zoneType, test);
 
 				cSC4ZoneMessage_004DD780 *message = new cSC4ZoneMessage_004DD780;

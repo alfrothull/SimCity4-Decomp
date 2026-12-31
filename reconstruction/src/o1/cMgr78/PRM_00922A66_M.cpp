@@ -5,32 +5,9 @@
 // pointers are stored as raw addresses; slot numbers follow the original.
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cRZCriticalSection.h"
 
 inline const uint32_t &MinU78(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
-
-class cIGZCriticalSection78_00922A66
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-};
-
-class cRZCriticalSection78_00922A66 : public cIGZCriticalSection78_00922A66
-{
-public:
-	void *data;
-};
-
-class cRZCriticalSectionHolder_00922A66
-{
-public:
-	cRZCriticalSectionHolder_00922A66(cRZCriticalSection78_00922A66 &ref);   // 0x0048C9F0
-	~cRZCriticalSectionHolder_00922A66() { criticalSection.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection78_00922A66 &criticalSection;
-};
 
 struct sNode78_00922A66
 {
@@ -118,7 +95,7 @@ public:
 	uint32_t refCount;      // +0x24
 	sMapB78_00922A66 clips;          // +0x28
 	uint8_t csbuf[8];       // +0x34
-	cRZCriticalSection78_00922A66 &CS() { return *(cRZCriticalSection78_00922A66 *)csbuf; }
+	cRZCriticalSection &CS() { return *(cRZCriticalSection *)csbuf; }
 	cMgr78_00922A66 *Ctor();         // 0x00923272
 	void Dtor();            // 0x00923035
 	cMgr78_00922A66 *SDel(unsigned flags);   // 0x009232C0
@@ -132,7 +109,7 @@ public:
 #pragma code_seg(".text$00922A66")
 uint32_t cMgr78_00922A66::GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t *count, uint32_t id)
 {
-    cRZCriticalSectionHolder_00922A66 h(CS());
+    cRZCriticalSectionHolder h(CS());
     if (id == 0xFFFFFFFF)
     {
         sNode78_00922A66 *e = clips.header;

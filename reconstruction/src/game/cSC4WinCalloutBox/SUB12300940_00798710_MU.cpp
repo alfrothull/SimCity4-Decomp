@@ -2,6 +2,7 @@
 // point of interest).
 #include "cGZWin.h"
 #include "cIGZDrawContext.h"
+#include "cIGZFont.h"
 
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -41,19 +42,6 @@ public:
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 bool RZDrawBltTiled_00798710(cIGZBuffer *target, cIGZBuffer *image, const cRZRect *sourceArea, const cRZRect *targetArea,
 	int32_t offsetX, int32_t offsetY, const cRZRect *clip);   // 0x008D8BC0
-
-class cIGZFont : public cIGZUnknown   // the slots used here
-{
-public:
-	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT(b0)
-	virtual bool CalculateTextArea(const char *text, uint32_t length, cRZRect &area, int, int, int width);   // +0xb4
-	SLOT(b8) SLOT(bc) SLOT4(c)
-	virtual void DrawTextParagraph(cIGZBuffer *surface, const cRZRect &area, const char *text, uint32_t length,
-		int alignment, uint32_t color, uint32_t background, const cRZRect *, cRZPoint *);   // +0xd0
-	SLOT(d4) SLOT(d8)
-	virtual bool LockSurfaceForFontUse(cIGZBuffer *surface);        // +0xdc
-	virtual bool UnlockSurfaceForFontUse(cIGZBuffer *surface);      // +0xe0
-};
 
 // codegen-only: low by value, the other two by reference; known only from the bytes
 inline int Clamp_00798710(const int &value, int low, const int &high)
@@ -136,7 +124,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 		textHeight = 0;
 		if (static_cast<cIGZString &>(title).Strlen() > 0)
 		{
-			if (titleFont->CalculateTextArea(static_cast<cIGZString &>(title).ToChar(), static_cast<cIGZString &>(title).Strlen(), titleArea, 0, 250, width))
+			if (titleFont->CalculateTextArea(const_cast<char *>(static_cast<cIGZString &>(title).ToChar()), static_cast<cIGZString &>(title).Strlen(), titleArea, 0, 250, width))
 			{
 				textWidth = titleArea.Width() + 4;
 				textHeight = titleArea.Height();
@@ -145,7 +133,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 		titleBottom = textHeight + marginY + 3;
 		if (static_cast<cIGZString &>(text).Strlen() > 0)
 		{
-			if (textFont->CalculateTextArea(static_cast<cIGZString &>(text).ToChar(), static_cast<cIGZString &>(text).Strlen(), textArea, 0, 250, width))
+			if (textFont->CalculateTextArea(const_cast<char *>(static_cast<cIGZString &>(text).ToChar()), static_cast<cIGZString &>(text).Strlen(), textArea, 0, 250, width))
 			{
 				if (textWidth < textArea.Width())
 					textWidth = textArea.Width();
@@ -217,7 +205,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 				if (static_cast<cIGZString &>(title).Strlen() > 0)
 				{
 					titleArea.MoveTo(0, 0);
-					titleFont->DrawTextParagraph(textBuffer, titleArea, static_cast<cIGZString &>(title).ToChar(), static_cast<cIGZString &>(title).Strlen(), 0, color, 0x8000000, 0, 0);
+					titleFont->DrawTextParagraph(textBuffer, titleArea, const_cast<char *>(static_cast<cIGZString &>(title).ToChar()), static_cast<cIGZString &>(title).Strlen(), 0, color, 0x8000000, 0, 0);
 				}
 				if (static_cast<cIGZString &>(text).Strlen() > 0)
 				{
@@ -226,7 +214,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 						textArea.Offset(0, titleArea.Height() + 4);
 					if (meterImage)
 						textArea.Offset(0, meterArea.Height() + 4);
-					textFont->DrawTextParagraph(textBuffer, textArea, static_cast<cIGZString &>(text).ToChar(), static_cast<cIGZString &>(text).Strlen(), 0, color, 0x8000000, 0, 0);
+					textFont->DrawTextParagraph(textBuffer, textArea, const_cast<char *>(static_cast<cIGZString &>(text).ToChar()), static_cast<cIGZString &>(text).Strlen(), 0, color, 0x8000000, 0, 0);
 				}
 				titleFont->UnlockSurfaceForFontUse(textBuffer);
 			}

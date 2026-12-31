@@ -1,6 +1,7 @@
-typedef unsigned int uint32_t;
-class cISCEntity_005D1090_005D1090 { public: virtual void vfn_0x00_005D1090(); };
-class cISC4Occupant_005D1090_005D1090
+#include "cISC43DRender.h"
+#include "cISC4OccupantFilter.h"
+class cIS3DModelInstance { public: virtual void vfn_0x00_005D1090(); };
+class cISC4Occupant
 {
 public:
 	virtual void vfn_0x00_005D1090(); virtual void vfn_0x04_005D1090(); virtual void vfn_0x08_005D1090(); virtual void vfn_0x0c_005D1090();
@@ -17,27 +18,8 @@ public:
 	virtual bool IsFlagSet_005D1090(int flag);      // +0x80
 	char pad_0x04[0x34];
 };
-class cISC4OccupantFilter_005D1090_005D1090
-{
-public:
-	virtual void vfn_0x00_005D1090(); virtual void vfn_0x04_005D1090(); virtual void vfn_0x08_005D1090();
-	virtual bool IsOccupantIncluded(cISC4Occupant_005D1090_005D1090 *occupant);   // +0x0c
-};
-class cISC43DRender_005D1090_005D1090
-{
-public:
-	virtual void vfn_0x00_005D1090(); virtual void vfn_0x04_005D1090(); virtual void vfn_0x08_005D1090(); virtual void vfn_0x0c_005D1090();
-	virtual void vfn_0x10_005D1090(); virtual void vfn_0x14_005D1090(); virtual void vfn_0x18_005D1090(); virtual void vfn_0x1c_005D1090();
-	virtual void vfn_0x20_005D1090(); virtual void vfn_0x24_005D1090(); virtual void vfn_0x28_005D1090(); virtual void vfn_0x2c_005D1090();
-	virtual void vfn_0x30_005D1090(); virtual void vfn_0x34_005D1090(); virtual void vfn_0x38_005D1090(); virtual void vfn_0x3c_005D1090();
-	virtual void vfn_0x40_005D1090(); virtual void vfn_0x44_005D1090(); virtual void vfn_0x48_005D1090(); virtual void vfn_0x4c_005D1090();
-	virtual void vfn_0x50_005D1090(); virtual void vfn_0x54_005D1090(); virtual void vfn_0x58_005D1090(); virtual void vfn_0x5c_005D1090();
-	virtual void vfn_0x60_005D1090(); virtual void vfn_0x64_005D1090(); virtual void vfn_0x68_005D1090(); virtual void vfn_0x6c_005D1090();
-	virtual void InsertModel(cISCEntity_005D1090_005D1090 *entity);      // +0x70
-	virtual void RemoveModel(cISCEntity_005D1090_005D1090 *entity);   // +0x74
-};
-extern cISC43DRender_005D1090_005D1090 *DAT_00b43dd0_005D1090;
-struct ViewMode_005D1090_005D1090 { cISC4OccupantFilter_005D1090_005D1090 *filter; int id; };
+extern cISC43DRender *DAT_00b43dd0_005D1090;
+struct ViewMode_005D1090_005D1090 { cISC4OccupantFilter *filter; int id; };
 class cIGZMessage2_005D1090_005D1090
 {
 public:
@@ -53,7 +35,7 @@ public:
 class cSC4OccupantBase_005D1090_005D1090 { public: virtual void vfn_0x00_005D1090(); };
 class cIGZMessageTarget2_005D1090_005D1090 { public: virtual bool DoMessage(cIGZMessage2_005D1090_005D1090 *message); };
 class cSC4ConstructionOccupant_005D1090_005D1090 : public cSC4OccupantBase_005D1090_005D1090, public cIGZMessageTarget2_005D1090_005D1090,
-	public cISC4Occupant_005D1090_005D1090, public virtual cISCEntity_005D1090_005D1090
+	public cISC4Occupant, public virtual cIS3DModelInstance
 {
 public:
 	virtual bool DoMessage(cIGZMessage2_005D1090_005D1090 *message);

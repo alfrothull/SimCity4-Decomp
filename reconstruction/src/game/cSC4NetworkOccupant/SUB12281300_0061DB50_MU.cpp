@@ -1,11 +1,10 @@
 // cSC4NetworkOccupant::ComputeBounds: the box around the occupant's models (or its two cell corners
 // when no model has one), widened by the occupant's own triangles and limited to the cell in x and z.
-
-struct cS3DVector3_0061DB50 { float x, y, z; };
+#include "cS3DVector3.h"
 
 struct cS3DBounds_0061DB50
 {
-	cS3DVector3_0061DB50 lowest, highest;
+	cS3DVector3 lowest, highest;
 
 	cS3DBounds_0061DB50()
 	{
@@ -18,7 +17,7 @@ struct cS3DBounds_0061DB50
 	bool IsEmpty() const { return LowX() > HighX(); }
 	static void Raise(float &limit, float value) { if (!(limit > value)) limit = value; }
 	static void Lower(float &limit, float value) { if (!(limit < value)) limit = value; }
-	__forceinline void Add(const cS3DVector3_0061DB50 &point)
+	__forceinline void Add(const cS3DVector3 &point)
 	{
 		if (IsEmpty())
 		{
@@ -78,7 +77,7 @@ extern cSC4View3DWin_0061DB50 *gView3DWin_0061DB50;           // 0x00B43DD8
 
 struct cLitVertex_0061DB50                            // 0x18 bytes
 {
-	cS3DVector3_0061DB50 position;
+	cS3DVector3 position;
 	char pad_0x0c[0xc];                     // texture coordinates and color
 };
 struct cLitTriangle_0061DB50                          // 0x4c bytes
@@ -87,7 +86,7 @@ struct cLitTriangle_0061DB50                          // 0x4c bytes
 	cLitVertex_0061DB50 vertices[3];
 };
 
-class cSC4OccupantBase_0061DB50 { public: void ComputeBounds(cS3DVector3_0061DB50 *lowest, cS3DVector3_0061DB50 *highest); };
+class cSC4OccupantBase_0061DB50 { public: void ComputeBounds(cS3DVector3 *lowest, cS3DVector3 *highest); };
 
 class cSC4NetworkModelOwner_0061DB50
 {
@@ -108,7 +107,7 @@ public:
 class cSC4NetworkOccupant_0061DB50 : public cSC4NetworkModelOwner_0061DB50, public virtual cIDrawable_0061DB50
 {
 public:
-	void ComputeBounds(cS3DVector3_0061DB50 *lowest, cS3DVector3_0061DB50 *highest);
+	void ComputeBounds(cS3DVector3 *lowest, cS3DVector3 *highest);
 
 	char pad_0x40[0x9c - 0x40];
 	cLitVertex_0061DB50 corners[4];                                          // +0x9c, 0 has the lowest x and z, 2 the highest
@@ -118,7 +117,7 @@ public:
 
 inline const float &Larger(const float &a, const float &b) { return a < b ? b : a; }
 inline const float &Smaller_0061DB50(const float &a, const float &b) { return b < a ? b : a; }
-__forceinline void Extend_0061DB50(cS3DVector3_0061DB50 *lowest, cS3DVector3_0061DB50 *highest, const cS3DVector3_0061DB50 &point)
+__forceinline void Extend_0061DB50(cS3DVector3 *lowest, cS3DVector3 *highest, const cS3DVector3 &point)
 {
 	if (point.x < lowest->x) lowest->x = point.x;
 	if (point.y < lowest->y) lowest->y = point.y;
@@ -129,7 +128,7 @@ __forceinline void Extend_0061DB50(cS3DVector3_0061DB50 *lowest, cS3DVector3_006
 }
 
 #pragma code_seg(".text$0061DB50")
-void cSC4NetworkOccupant_0061DB50::ComputeBounds(cS3DVector3_0061DB50 *lowest, cS3DVector3_0061DB50 *highest)
+void cSC4NetworkOccupant_0061DB50::ComputeBounds(cS3DVector3 *lowest, cS3DVector3 *highest)
 {
 	if (source.GetModelCount() == 0)
 	{

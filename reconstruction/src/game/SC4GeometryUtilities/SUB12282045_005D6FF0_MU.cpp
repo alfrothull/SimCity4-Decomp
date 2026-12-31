@@ -1,21 +1,12 @@
 #include <math.h>
+#include "cS3DVector3.h"
 
-struct cS3DVector3_005D6FF0
-{
-	float x, y, z;
-
-	cS3DVector3_005D6FF0() {}
-	cS3DVector3_005D6FF0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	float operator[](int i) const { return (&x)[i]; }
-	cS3DVector3_005D6FF0 operator-(const cS3DVector3_005D6FF0 &other) const { return cS3DVector3_005D6FF0(x - other.x, y - other.y, z - other.z); }
-};
-
-inline float Dot_005D6FF0(const cS3DVector3_005D6FF0 &a, const cS3DVector3_005D6FF0 &b)
+inline float Dot_005D6FF0(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
-inline void Cross_005D6FF0(cS3DVector3_005D6FF0 &result, const cS3DVector3_005D6FF0 &a, const cS3DVector3_005D6FF0 &b)
+inline void Cross_005D6FF0(cS3DVector3 &result, const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	result.x = a.y * b.z - a.z * b.y;
 	result.y = a.z * b.x - a.x * b.z;
@@ -24,23 +15,23 @@ inline void Cross_005D6FF0(cS3DVector3_005D6FF0 &result, const cS3DVector3_005D6
 
 // Tests whether the line through origin along direction hits the front or back of the triangle a, b, c; writes the point that is hit when hit is given.
 #pragma code_seg(".text$005D6FF0")
-bool RayIntersectsTriangle_005D6FF0(const cS3DVector3_005D6FF0 &origin, const cS3DVector3_005D6FF0 &direction, const cS3DVector3_005D6FF0 &a, const cS3DVector3_005D6FF0 &b, const cS3DVector3_005D6FF0 &c, cS3DVector3_005D6FF0 *hit)
+bool RayIntersectsTriangle_005D6FF0(const cS3DVector3 &origin, const cS3DVector3 &direction, const cS3DVector3 &a, const cS3DVector3 &b, const cS3DVector3 &c, cS3DVector3 *hit)
 {
-	cS3DVector3_005D6FF0 edge1(b.x - a.x, b.y - a.y, b.z - a.z);
-	cS3DVector3_005D6FF0 edge2(c.x - a.x, c.y - a.y, c.z - a.z);
-	cS3DVector3_005D6FF0 normal;
+	cS3DVector3 edge1(b.x - a.x, b.y - a.y, b.z - a.z);
+	cS3DVector3 edge2(c.x - a.x, c.y - a.y, c.z - a.z);
+	cS3DVector3 normal;
 	Cross_005D6FF0(normal, direction, edge2);
 	float determinant = Dot_005D6FF0(edge1, normal);
 	if ((float)fabs(determinant) < 0.01f)
 		return false;
 
 	float inverse = 1.0f / determinant;
-	cS3DVector3_005D6FF0 offset = origin - a;
+	cS3DVector3 offset = origin - a;
 	float u = Dot_005D6FF0(offset, normal) * inverse;
 	if (u < 0.0f || u > 1.0f)
 		return false;
 
-	cS3DVector3_005D6FF0 cross;
+	cS3DVector3 cross;
 	Cross_005D6FF0(cross, offset, edge1);
 	float v = Dot_005D6FF0(direction, cross) * inverse;
 	if (v < 0.0f || u + v > 1.0f)

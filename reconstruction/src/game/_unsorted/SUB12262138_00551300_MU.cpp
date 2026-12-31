@@ -4,29 +4,20 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
 extern float DAT_00b2293c_00551300;          // fill value of an unset vector component
 
-struct cS3DVector3_00551300
+// a running sum: the binary squares z, y and x in this order, one expression squares z, x and y
+inline float LengthSquared_00551300(const cS3DVector3 &v)
 {
-	float x, y, z;
-	cS3DVector3_00551300() : x(DAT_00b2293c_00551300), y(DAT_00b2293c_00551300), z(DAT_00b2293c_00551300) {}
-	cS3DVector3_00551300(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00551300(const cS3DVector3_00551300 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00551300 &operator=(const cS3DVector3_00551300 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00551300 operator-(const cS3DVector3_00551300 &o) const { return cS3DVector3_00551300(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_00551300 &operator-=(const cS3DVector3_00551300 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-	// a running sum: the binary squares z, y and x in this order, one expression squares z, x and y
-	float LengthSquared_00551300() const
-	{
-		float sum = z * z;
-		sum += y * y;
-		sum += x * x;
-		return sum;
-	}
-	float Length() const { return (float)sqrt(LengthSquared_00551300()); }
-};
-typedef std::vector<cS3DVector3_00551300> cPathPoints_00551300;
+	float sum = v.z * v.z;
+	sum += v.y * v.y;
+	sum += v.x * v.x;
+	return sum;
+}
+inline float Length(const cS3DVector3 &v) { return (float)sqrt(LengthSquared_00551300(v)); }
+typedef std::vector<cS3DVector3> cPathPoints_00551300;
 inline float Min_00551300(float a, float b) { return a < b ? a : b; }
 
 #define VP_(a, b) a##b
@@ -40,13 +31,13 @@ class cISC4Occupant_00551300
 {
 public:
 	V64 V1 V1
-	virtual void GetPosition(cS3DVector3_00551300 &position);      // +0x108
+	virtual void GetPosition(cS3DVector3 &position);      // +0x108
 };
 class cSC4TrafficAutomaton_00551300
 {
 public:
 	V4 V1 V1 V1
-	virtual void GetPosition(cS3DVector3_00551300 &position);      // +0x1c
+	virtual void GetPosition(cS3DVector3 &position);      // +0x1c
 	V4 V4 V1
 	virtual float GetRadius_00551300();                            // +0x44
 	V4 V4 V4 V1
@@ -67,14 +58,14 @@ float cSC4TrafficAutomaton_00551300::GetSafeDistance()
 {
 	float obstacleDistance = 16.0f;
 	float pathDistance = 16.0f;
-	cS3DVector3_00551300 offset;
-	cS3DVector3_00551300 position;
+	cS3DVector3 offset(DAT_00b2293c_00551300);
+	cS3DVector3 position(DAT_00b2293c_00551300);
 	GetPosition(position);
 	if (path && CheckAutomataFlag_00551300(0x10))
 	{
 		offset = path->back();
 		offset -= position;
-		pathDistance = offset.Length() - GetRadius_00551300();
+		pathDistance = Length(offset) - GetRadius_00551300();
 		if (pathDistance < 1.0f)
 			pathDistance = 0.0f;
 	}
@@ -82,7 +73,7 @@ float cSC4TrafficAutomaton_00551300::GetSafeDistance()
 	{
 		obstacle->GetPosition(offset);
 		offset = offset - position;
-		obstacleDistance = offset.Length() - GetRadius_00551300() - 3.0f;
+		obstacleDistance = Length(offset) - GetRadius_00551300() - 3.0f;
 	}
 	return Min_00551300(pathDistance, obstacleDistance);
 }

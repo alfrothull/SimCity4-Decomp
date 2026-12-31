@@ -3,6 +3,7 @@
 // samples around the middle of the window or, when none of them hits land, from the border cell nearest to the middle.
 #include <algorithm>
 #include <math.h>
+#include "cS3DVector2.h"
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vfn_, __COUNTER__)();
@@ -23,11 +24,6 @@ struct cS3DVector3_007C4910 {
     cS3DVector3_007C4910 &operator+=(const cS3DVector3_007C4910 &other) { x += other.x; y += other.y; z += other.z; return *this; }
 };
 inline cS3DVector3_007C4910 operator*(const cS3DVector3_007C4910 &v, float s) { return cS3DVector3_007C4910(v.x * s, v.y * s, v.z * s); }
-
-struct cS3DVector2_007C4910 {
-    float x, y;
-    cS3DVector2_007C4910(float ax, float ay) : x(ax), y(ay) {}
-};
 
 struct cRect_007C4910 { int left, top, right, bottom; cRect_007C4910() {} cRect_007C4910(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {} };
 
@@ -169,7 +165,7 @@ void cSC43DRender_007C4910::UpdateVisibleTerrainMetrics()
         float dx = fabsf(corner.x - vu->terrainCentre.x);
         vu->terrainRadius = std::max(dx, dz);
     } else {
-        cS3DVector2_007C4910 centre_007C4910(viewportWidth_ / 2, viewportHeight_ / 2);
+        cS3DVector2 centre_007C4910(viewportWidth_ / 2, viewportHeight_ / 2);
         bool found = false;
         float best = 3.4028235e+38f;
         cS3DVector3_007C4910 bestPoint_007C4910(0.0f, 0.0f, 0.0f);

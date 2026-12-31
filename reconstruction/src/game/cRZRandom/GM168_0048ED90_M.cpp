@@ -1,5 +1,7 @@
 // cSC4EffectMaps (vtable 0x00A9F008, slot 11): clears a cell rectangle of one map and marks the maps as changed
 #include <vector>
+#include "cS3DVector3.h"
+
 struct cCellRect
 {
 	bool operator!=(const cCellRect &o) const { return left != o.left || top != o.top || right != o.right || bottom != o.bottom; }
@@ -101,12 +103,7 @@ void cSC4EffectMaps::ClearRect(unsigned int map, const cCellRect &rect)
 // merge-into: src/game/cRZRandom/GM168_0048ED90_M.cpp
 // merge-vas: 00586640
 
-struct cS3DVector3_007D6CC0
-{
-	float x, y, z;
-	float operator[](int axis) const { return (&x)[axis]; }
-};
-struct cS3DBox_007D6CC0 { cS3DVector3_007D6CC0 low, high; };
+struct cS3DBox_007D6CC0 { cS3DVector3 low, high; };
 // Rounds to nearest by adding 1.5 * 2^23 and reading the mantissa.
 inline int RoundToInt_007D6CC0(float value)
 {
@@ -132,7 +129,7 @@ class cSC4LightingManager_007D6CC0
 {
 public:
 	char pad_0x00[0x64];
-	cS3DVector3_007D6CC0 sunDirection;            // +0x64
+	cS3DVector3 sunDirection;            // +0x64
 	char pad_0x70[0x12c - 0x70];
 	float cellCountX;                    // +0x12c
 	float cellCountZ;                    // +0x130

@@ -9,39 +9,8 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "cRZAutoRefCount.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : pointer(0) {}
-    ~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-    cRZAutoRefCount &operator=(T *source)
-    {
-        if (source != pointer)
-        {
-            T *old = pointer;
-            if (source)
-                source->AddRef();
-            pointer = source;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-    T *operator->() const { return pointer; }
-    operator T *() const { return pointer; }
-    void **AsPPVoid()
-    {
-        if (pointer)
-        {
-            T *old = pointer;
-            pointer = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void **>(&pointer);
-    }
-    T *pointer;
-};
 struct sColor_0076FDB0
 {
     unsigned char red, green, blue, alpha;

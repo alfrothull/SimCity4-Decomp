@@ -6,23 +6,18 @@
 #define V64 V16 V16 V16 V16
 
 #include "cRZAutoRefCount.h"
+#include "cISC4City.h"
 
 class cSC4TrafficAutomaton_005500D0;
 class cISC4NetworkOccupant_005500D0;
 
-class cISC4TrafficNetwork_005500D0
+class cISC4TrafficNetwork
 {
 public:
 	V16 V16 V1
 	virtual int CheckIntersection(cISC4NetworkOccupant_005500D0 *network, cSC4TrafficAutomaton_005500D0 *automaton, unsigned int pathKey, float &distance);   // +0x84
 };
-class cISC4City_005500D0
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_005500D0 *GetTrafficNetwork();   // +0xa0
-};
-extern cISC4City_005500D0 *DAT_00b43cec_005500D0;
+extern cISC4City *DAT_00b43cec_005500D0;
 
 struct StopRecord_005500D0 { char pad_0x00[0x10]; float stopSignTime; };   // time left at the stop sign
 
@@ -62,7 +57,7 @@ bool cSC4TrafficAutomaton_005500D0::DoStopSignTick(float dt)
 	ReturnToDefaultSpeed_005500D0();
 	SetAutomataFlag_005500D0(0x20, 0);
 	SetAutomataFlag_005500D0(0x10, 0);
-	cISC4TrafficNetwork_005500D0 *manager = DAT_00b43cec_005500D0->GetTrafficNetwork();
+	cISC4TrafficNetwork *manager = DAT_00b43cec_005500D0->GetTrafficNetwork();
 	float distance;
 	if (!manager->CheckIntersection(mNetwork, this, GetPathKey_005500D0(), distance))
 		vfn_0xd4_005500D0();

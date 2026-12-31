@@ -1,4 +1,5 @@
 #include <vector>
+#include "cRZAutoRefCount.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,48 +7,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint32_t;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : p(0) {}
-    cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    cRZAutoRefCount &operator=(T *q)   // 0x5447B0
-    {
-        T *old = p;
-        if (q != old)
-        {
-            if (q)
-                q->AddRef();
-            p = q;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-    cRZAutoRefCount &operator=(const cRZAutoRefCount &other)   // 0x54DB10
-    {
-        if (this != &other)
-        {
-            T *old = p;
-            T *q = other.p;
-            if (q != old)
-            {
-                if (q)
-                    q->AddRef();
-                p = q;
-                if (old)
-                    old->Release();
-            }
-        }
-        return *this;
-    }
-    T *operator->() const { return p; }
-    operator T *() const { return p; }
-
-    T *p;
-};
 
 struct cSC4Automaton_00525130 {
     V1 virtual void AddRef(); virtual void Release();

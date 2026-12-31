@@ -1,18 +1,16 @@
 // span loop: 16-bit 1555 destination = 16-bit 4-4-4-4 texture expanded to 8888 * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_00832570 { int bits; int stride; int w, h, f4, f5; };
+#include "GZDrawSoftRender.h"
 
 // 8888 -> 1555 through a component struct (unpack, then pack: both mask, as the original does)
-struct ARGB1555_00832570 { unsigned a, r, g, b; };
-__forceinline void Unpack1555_00832570(ARGB1555_00832570 &p, unsigned c)
+__forceinline void Unpack1555_00832570(cPixelChannels &p, unsigned c)
 {
     p.a = (c >> 16) & 0x8000;
     p.r = (c >> 9) & 0x7c00;
     p.g = (c >> 6) & 0x3e0;
     p.b = (c >> 3) & 0x1f;
 }
-__forceinline unsigned short Pack1555_00832570(const ARGB1555_00832570 &p)
+__forceinline unsigned short Pack1555_00832570(const cPixelChannels &p)
 {
     return (unsigned short)((p.a & 0x8000) + (p.r & 0x7c00) + (p.g & 0x3e0) + (p.b & 0x1f));
 }
@@ -20,7 +18,7 @@ __forceinline unsigned short Pack1555_00832570(const ARGB1555_00832570 &p)
 __forceinline unsigned Expand_00832570(unsigned v) { unsigned e = ((((((v & 0xfffff000) << 4) + (v & 0xf00)) << 4) + (v & 0xf0)) << 4) + (v & 0xf); e <<= 4; return ((e >> 4) & 0xf0f0f0f) + e; }
 
 #pragma code_seg(".text$00832570")
-extern "C" void __cdecl FUN_00832570_00832570(unsigned *spans, int count, SpanSurface_00832570 dst, SpanSurface_00832570 src,
+extern "C" void __cdecl FUN_00832570_00832570(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
                                      int, int, int, int, int, unsigned color, unsigned key)
 {
     do {
@@ -33,7 +31,7 @@ extern "C" void __cdecl FUN_00832570_00832570(unsigned *spans, int count, SpanSu
         for (int n = b - a; n != 0; --n) {
             unsigned v = *s;
             if ((v & 0xfff) != key) {
-                ARGB1555_00832570 p;
+                cPixelChannels p;
                 Unpack1555_00832570(p, MulColor(Expand_00832570(v), color));
                 *d = Pack1555_00832570(p);
             }

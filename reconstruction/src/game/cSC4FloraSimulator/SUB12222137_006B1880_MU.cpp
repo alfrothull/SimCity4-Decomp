@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <new>
 #include "gzcom.h"
+#include "cRZRandom.h"
 
 template <class T> class SC4Alloc_006B1880
 {
@@ -27,18 +28,6 @@ template <class T, class U> inline bool operator!=(const SC4Alloc_006B1880<T> &,
 
 class cISC4Occupant_006B1880;
 typedef std::list<cISC4Occupant_006B1880 *, SC4Alloc_006B1880<cISC4Occupant_006B1880 *> > OccupantList_006B1880;
-
-class cRZRandom_006B1880
-{
-public:
-	cRZRandom_006B1880(uint32_t startSeed);  // 0x00913A5C
-
-protected:
-	uint32_t integerSeed;
-	uint32_t doubleSeed;
-	int hasSavedGaussianNoise;
-	double savedGaussianNoise;
-};
 
 class cISC4FloraSimulator_006B1880 : public cIGZUnknown { public: virtual void vfn_0x0c_006B1880() = 0; };
 class cIGZMessageTarget2_006B1880 : public cIGZUnknown { public: virtual bool DoMessage(void *message) = 0; };
@@ -100,7 +89,7 @@ private:
 	bool field_0x50_006B1880;
 	cRandomCellIterator_006B1880 mCellIterator_006B1880;  // +0x54
 	int field_0x84;
-	cRZRandom_006B1880 mRandom_006B1880;             // +0x88
+	cRZRandom mRandom_006B1880;             // +0x88
 	float field_0xa0_006B1880;
 	OccupantList_006B1880 mKilledOccupants; // +0xa4
 	int field_0xa8_006B1880, field_0xac_006B1880;

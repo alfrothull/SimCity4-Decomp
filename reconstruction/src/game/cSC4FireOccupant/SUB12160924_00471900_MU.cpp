@@ -1,5 +1,5 @@
 //@@block 00471900
-struct cS3DVector3_00471900 { float x, y, z; };
+#include "cS3DVector3.h"
 
 class cISCPropertyHolder_00471900;
 class cISC4Occupant_00471900 {
@@ -14,7 +14,7 @@ public:
     virtual unsigned GetType();                 // +0x1c
     virtual void GetPosition_00471900();                 // +0x20
     virtual void SetPosition_00471900();                 // +0x24
-    virtual void GetBoundingBox(cS3DVector3_00471900 *minCorner, cS3DVector3_00471900 *maxCorner);   // +0x28
+    virtual void GetBoundingBox(cS3DVector3 *minCorner, cS3DVector3 *maxCorner);   // +0x28
     virtual void GetBoundingCityCells_00471900();        // +0x2c
     virtual void SetRemovalFlags(int flags);    // +0x30
 };
@@ -95,7 +95,7 @@ char cSC4FireOccupant_00471900::SetTarget(cISC4Occupant_00471900 *newTarget)
     {
         stage = 2;
     }
-    cS3DVector3_00471900 minCorner, maxCorner;
+    cS3DVector3 minCorner, maxCorner;
     occupant.GetBoundingBox(&minCorner, &maxCorner);
     float dx = maxCorner.x - minCorner.x;
     float dy = maxCorner.y - minCorner.y;

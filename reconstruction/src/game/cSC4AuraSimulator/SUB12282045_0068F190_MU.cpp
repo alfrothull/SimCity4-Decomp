@@ -1,9 +1,8 @@
 #include <list>
 #include <map>
 #include <vector>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4BudgetSimulator.h"
+#include "cISC4Lot.h"
 
 template <class T> class cISC4SimGrid_0068F190
 {
@@ -49,7 +48,7 @@ void AddCurveValue_0068F190(char *value, uint8_t sourceValue, cSC4ResponseCurve_
 void AddInverseCurveValue_0068F190(char *value, uint8_t sourceValue, cSC4ResponseCurve_0068F190 *curve);  // 0x0068BBB0
 void AddValue_0068F190(char *value, char sourceValue, void *);                              // 0x0068BEE0
 
-class cISC4DepartmentBudget_0068F190
+class cISC4DepartmentBudget
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -57,19 +56,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual const SC4Percentage_0068F190 &GetFundingPercentage();   // +0x28
 };
-class cISC4BudgetSimulator_0068F190
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual cISC4DepartmentBudget_0068F190 *GetDepartmentBudget(uint32_t department);   // +0x70
-};
-extern cISC4BudgetSimulator_0068F190 *gBudgetSimulator_0068F190;   // 0xB43D64
+extern cISC4BudgetSimulator *gBudgetSimulator_0068F190;   // 0xB43D64
 
 class cISC4Simulator_0068F190
 {
@@ -87,7 +74,7 @@ __forceinline float GetDepartmentFunding_0068F190(uint32_t department)
 {
 	if (department)
 	{
-		cISC4DepartmentBudget_0068F190 *budget = gBudgetSimulator_0068F190->GetDepartmentBudget(department);
+		cISC4DepartmentBudget *budget = gBudgetSimulator_0068F190->GetDepartmentBudget(department);
 		if (budget)
 			return budget->GetFundingPercentage();
 	}
@@ -95,26 +82,17 @@ __forceinline float GetDepartmentFunding_0068F190(uint32_t department)
 }
 
 struct cCellRect_0068F190 { int left, top, right, bottom; };
-class cISC4Lot_0068F190
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBoundingRect(cCellRect_0068F190 *bounds);   // +0x38
-};
 struct cLotCursor_0068F190
 {
-	std::list<cISC4Lot_0068F190 *>::iterator current;
-	std::list<cISC4Lot_0068F190 *> *lots;
+	std::list<cISC4Lot *>::iterator current;
+	std::list<cISC4Lot *> *lots;
 
 	void Reset()
 	{
 		if (lots)
 			current = lots->begin();
 	}
-	bool GetNext(cISC4Lot_0068F190 *&lot)
+	bool GetNext(cISC4Lot *&lot)
 	{
 		if (lots && current != lots->end())
 		{
@@ -264,7 +242,7 @@ private:
 	typedef std::map<int, cISC4SimGrid_0068F190<short> *> DepartmentGridMap_0068F190;
 
 	void ComputeTaxRateChangeEffect();    // 0x0068C000
-	char GetLotAura(cISC4Lot_0068F190 *lot);       // 0x0068CE00
+	char GetLotAura(cISC4Lot *lot);       // 0x0068CE00
 	void ComputeGlobalEffect();           // 0x0068BFE0
 	void FUN_0068da80();                  // 0x0068DA80
 	void FindClusters();                  // 0x0068D4B0
@@ -386,7 +364,7 @@ void cSC4AuraSimulator_0068F190::DoIdle(uint32_t microseconds)
 		cTimeSlice_0068F190 slice(microseconds, tuning);
 		while (!slice.IsExpired())
 		{
-			cISC4Lot_0068F190 *lot;
+			cISC4Lot *lot;
 			if (!mLotCursor->GetNext(lot))
 			{
 				mState = kStateParks;
@@ -394,7 +372,7 @@ void cSC4AuraSimulator_0068F190::DoIdle(uint32_t microseconds)
 			}
 			char aura = GetLotAura(lot);
 			cCellRect_0068F190 bounds;
-			lot->GetBoundingRect(&bounds);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			bounds.left >>= shift;
 			bounds.top >>= shift;
 			bounds.right >>= shift;

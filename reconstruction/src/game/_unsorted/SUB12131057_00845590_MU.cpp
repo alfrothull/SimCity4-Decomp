@@ -1,6 +1,5 @@
 #include "sc4_mmx.h"
-
-struct SpanSurface_00845590 { int bits; int stride; unsigned w, h; int f4, f5; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -10,10 +9,9 @@ struct SpanSurface_00845590 { int bits; int stride; unsigned w, h; int f4, f5; }
 #define RGB565X(v) (((((((v) & 0x7e0) << 5) >> 6) + (((v) & 0x7e0) << 5)) & 0xff00) + (((((v) & 0xf800) + 0xff0000) << 5) + ((v) & 0x1f)) * 8)
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
-struct ARGB_00845590 { unsigned a, r, g, b; };
 __forceinline unsigned To1555_00845590(unsigned m)
 {
-    ARGB_00845590 p;
+    cPixelChannels p;
     p.g = (m >> 6) & 0x3e0;
     p.a = (m >> 16) & 0x8000;
     p.r = (m >> 9) & 0x7c00;
@@ -51,7 +49,7 @@ __forceinline unsigned Blend4444_00845590(unsigned d, unsigned s, int a)
 }
 #define BODY unsigned t = *s & 0xffffff; if (t != key) { unsigned m = MulColor(t + 0xff000000, color); unsigned c = To565b_00845590(m); int al = m >> 27; *d = (unsigned short)Blend565_00845590(*d, c, al); }
 #pragma code_seg(".text$00845590")
-extern "C" void __cdecl FUN_00845590_00845590(unsigned *spans, int count, SpanSurface_00845590 dst, SpanSurface_00845590 src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color, unsigned key)
+extern "C" void __cdecl FUN_00845590_00845590(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color, unsigned key)
 {
     do {
         unsigned a = spans[0];

@@ -1,6 +1,7 @@
 // cSC4MySimWinProc_00771B90::DoWinProcMessage (00771B90)
 #include "cRZString.h"
 #include "cIGZWin.h"
+#include "cISC4MySim.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_00771B90(n) virtual void vfn_0x##n();
@@ -41,23 +42,11 @@ public:
 	virtual void vfn_0x28();
 };
 
-class cISC4Portrait_00771B90
+class cISC4Advisor
 {
 public:
 	SLOT4_00771B90(0) SLOT4_00771B90(1)
 	virtual const cIGZString *GetName();               // +0x20
-};
-class cISC4MySim_00771B90
-{
-public:
-	SLOT_00771B90(00) SLOT_00771B90(04) SLOT_00771B90(08)
-	virtual cISC4Portrait_00771B90 *AsAdvisor();              // +0x0c
-	SLOT4_00771B90(1) SLOT4_00771B90(2) SLOT4_00771B90(3) SLOT4_00771B90(4) SLOT4_00771B90(5) SLOT4_00771B90(6) SLOT_00771B90(70) SLOT_00771B90(74) SLOT_00771B90(78)
-	virtual void Find();                               // +0x7c
-	SLOT4_00771B90(8) SLOT4_00771B90(9) SLOT4_00771B90(a) SLOT4_00771B90(b) SLOT4_00771B90(c) SLOT4_00771B90(d) SLOT4_00771B90(e) SLOT4_00771B90(f) SLOT_00771B90(100)
-	virtual void vfn_0x104();
-	SLOT_00771B90(108)
-	virtual void CreateDispatchTool();                 // +0x10c
 };
 class cSC4MySimBase_00771B90
 {
@@ -65,7 +54,7 @@ public:
 	virtual void vfn_a_0x00_00771B90();
 	char pad_0x04[0xb4];
 };
-class cSC4MySim_00771B90 : public cSC4MySimBase_00771B90, public cISC4MySim_00771B90
+class cSC4MySim_00771B90 : public cSC4MySimBase_00771B90, public cISC4MySim
 {
 public:
 	bool CreateChangeHouseTool();                      // 0x004268C0
@@ -99,7 +88,7 @@ public:
 	cIMainWindowOwner_00771B90 *mainWindow;                     // +0x10
 	int field_0x14;
 	cIMessageTargetOwner_00771B90 *messageTarget;               // +0x18
-	cISC4MySim_00771B90 *sims[6];                               // +0x1c
+	cISC4MySim *sims[6];                               // +0x1c
 	cIPeriodicObject_00771B90 *timer;                           // +0x34
 	char pad_0x38[0x10];
 	int currentSim;                                    // +0x48
@@ -201,7 +190,7 @@ bool cSC4MySimWinProc_00771B90::DoWinProcMessage(cIGZWin *win, cGZMessage &messa
 			{
 				cIGZWin *w = mainWindow->GetMainWindow();
 				RZGetService000005A4_00771B90()->vfn_0x94(w->GetParentWin());
-				sims[currentSim]->vfn_0x104();
+				sims[currentSim]->EnterUDriveIt();
 				break;
 			}
 		case 0x8bbaaa80:

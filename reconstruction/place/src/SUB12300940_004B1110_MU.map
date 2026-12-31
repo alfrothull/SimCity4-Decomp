@@ -9,7 +9,7 @@ R ??$min@M@_STL@@YAABMABM0@Z
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
-R ?_M_erase@?$_Rb_tree@PAVcISC4NetworkOccupant_004B1110@@PAV1@U?$_Identity@PAVcISC4NetworkOccupant_004B1110@@@_STL@@U?$less@PAVcISC4NetworkOccupant_004B1110@@@3@V?$allocator@PAVcISC4NetworkOccupant_004B1110@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4NetworkOccupant_004B1110@@@2@@Z
+R ?_M_erase@?$_Rb_tree@PAVcISC4NetworkOccupant@@PAV1@U?$_Identity@PAVcISC4NetworkOccupant@@@_STL@@U?$less@PAVcISC4NetworkOccupant@@@3@V?$allocator@PAVcISC4NetworkOccupant@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4NetworkOccupant@@@2@@Z
 R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
-R ?insert_unique@?$_Rb_tree@PAVcISC4NetworkOccupant_004B1110@@PAV1@U?$_Identity@PAVcISC4NetworkOccupant_004B1110@@@_STL@@U?$less@PAVcISC4NetworkOccupant_004B1110@@@3@V?$allocator@PAVcISC4NetworkOccupant_004B1110@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcISC4NetworkOccupant_004B1110@@U?$_Nonconst_traits@PAVcISC4NetworkOccupant_004B1110@@@_STL@@@_STL@@_N@2@ABQAVcISC4NetworkOccupant_004B1110@@@Z
+R ?insert_unique@?$_Rb_tree@PAVcISC4NetworkOccupant@@PAV1@U?$_Identity@PAVcISC4NetworkOccupant@@@_STL@@U?$less@PAVcISC4NetworkOccupant@@@3@V?$allocator@PAVcISC4NetworkOccupant@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcISC4NetworkOccupant@@U?$_Nonconst_traits@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@_N@2@ABQAVcISC4NetworkOccupant@@@Z
 R __real@3f800000

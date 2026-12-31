@@ -1,24 +1,12 @@
 #include <vector>
 #include <list>
 #include <hash_set>
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+#include "cISC4Lot.h"
 
-class cRZRandom_0045D9D0
-{
-public:
-    cRZRandom_0045D9D0(unsigned long startSeed);                 // 0x00913A5C
-    unsigned long RandomUint32Uniform(unsigned long n); // 0x009136B1
-protected:
-    unsigned long integerSeed;
-    unsigned long doubleSeed;
-    int hasSavedGaussianNoise;
-    double savedGaussianNoise;
-};
-
-struct cS3DVector3_0045D9D0
-{
-    float x, y, z;
-    cS3DVector3_0045D9D0(float a, float b, float c) : x(a), y(b), z(c) {}
-};
 extern float DAT_00b214f4_0045D9D0;
 
 struct cLotPoint_0045D9D0 { long x, z; cLotPoint_0045D9D0() {} cLotPoint_0045D9D0(long a, long b) : x(a), z(b) {} };
@@ -35,7 +23,7 @@ struct cPropElement_0045D9D0             // 0x34 bytes
 
 struct cISC4Occupant_0045D9D0;
 
-struct cISC4LotConfiguration_0045D9D0
+struct cISC4LotConfiguration
 {
     virtual void vfn_0x00_0045D9D0(); virtual void vfn_0x04_0045D9D0(); virtual void vfn_0x08_0045D9D0(); virtual void vfn_0x0c_0045D9D0();
     virtual void vfn_0x10_0045D9D0(); virtual void vfn_0x14_0045D9D0(); virtual void vfn_0x18_0045D9D0(); virtual void vfn_0x1c_0045D9D0();
@@ -46,16 +34,6 @@ struct cISC4LotConfiguration_0045D9D0
     virtual std::vector<cPropElement_0045D9D0> *GetLotConfigurationObjectArray();   // +0x5c
 };
 
-struct cISC4Lot_0045D9D0
-{
-    virtual void vfn_0x00_0045D9D0(); virtual void vfn_0x04_0045D9D0(); virtual void vfn_0x08_0045D9D0(); virtual void vfn_0x0c_0045D9D0();
-    virtual void vfn_0x10_0045D9D0(); virtual void vfn_0x14_0045D9D0(); virtual void vfn_0x18_0045D9D0(); virtual void vfn_0x1c_0045D9D0();
-    virtual void vfn_0x20_0045D9D0();
-    virtual cISC4LotConfiguration_0045D9D0 *GetLotConfiguration();  // +0x24
-    virtual void vfn_0x28_0045D9D0(); virtual void vfn_0x2c_0045D9D0(); virtual void vfn_0x30_0045D9D0(); virtual void vfn_0x34_0045D9D0();
-    virtual void GetBoundingRect(cLotBounds_0045D9D0 *out);      // +0x38
-};
-
 struct cLotListIterator_0045D9D0;
 struct cLotIteratorList_0045D9D0 : std::list<cLotListIterator_0045D9D0 *>
 {
@@ -63,15 +41,15 @@ struct cLotIteratorList_0045D9D0 : std::list<cLotListIterator_0045D9D0 *>
 };
 struct cLotList_0045D9D0
 {
-    std::list<cISC4Lot_0045D9D0 *> lots;
+    std::list<cISC4Lot *> lots;
     cLotIteratorList_0045D9D0 iterators;
 };
 struct cLotListIterator_0045D9D0
 {
-    std::list<cISC4Lot_0045D9D0 *>::iterator cur;
+    std::list<cISC4Lot *>::iterator cur;
     cLotList_0045D9D0 *owner;
     bool HasMore() const { return owner && cur != owner->lots.end(); }
-    cISC4Lot_0045D9D0 *Next_0045D9D0() { return *cur++; }
+    cISC4Lot *Next_0045D9D0() { return *cur++; }
     void Detach() { if (owner) owner->iterators.remove(this); }
 };
 void __cdecl DeleteLotListIterator_0045D9D0(cLotListIterator_0045D9D0 *it);  // 0x005E5620
@@ -127,7 +105,7 @@ struct cISC4PropManager_0045D9D0
     virtual void vfn_0x40_0045D9D0(); virtual void vfn_0x44_0045D9D0(); virtual void vfn_0x48_0045D9D0(); virtual void vfn_0x4c_0045D9D0();
     virtual void vfn_0x50_0045D9D0(); virtual void vfn_0x54_0045D9D0(); virtual void vfn_0x58_0045D9D0(); virtual void vfn_0x5c_0045D9D0();
     virtual void vfn_0x60_0045D9D0(); virtual void vfn_0x64_0045D9D0();
-    virtual cISC4PropOccupant_0045D9D0 *AddLotProp(unsigned long id, cS3DVector3_0045D9D0 *pos, int orientation);  // +0x68
+    virtual cISC4PropOccupant_0045D9D0 *AddLotProp(unsigned long id, cS3DVector3 *pos, int orientation);  // +0x68
 };
 
 struct cISC4FloraManager_0045D9D0
@@ -137,7 +115,7 @@ struct cISC4FloraManager_0045D9D0
     virtual void vfn_0x20_0045D9D0(); virtual void vfn_0x24_0045D9D0(); virtual void vfn_0x28_0045D9D0(); virtual void vfn_0x2c_0045D9D0();
     virtual void vfn_0x30_0045D9D0(); virtual void vfn_0x34_0045D9D0(); virtual void vfn_0x38_0045D9D0(); virtual void vfn_0x3c_0045D9D0();
     virtual void vfn_0x40_0045D9D0();
-    virtual cISC4PropOccupant_0045D9D0 *CreateFlora(unsigned long id, cS3DVector3_0045D9D0 *pos, int flags);  // +0x44
+    virtual cISC4PropOccupant_0045D9D0 *CreateFlora(unsigned long id, cS3DVector3 *pos, int flags);  // +0x44
 };
 
 struct cISC4LotDeveloper_0045D9D0
@@ -164,7 +142,7 @@ struct cISC4LotPlacer_0045D9D0
     virtual void vfn_0x70_0045D9D0(); virtual void vfn_0x74_0045D9D0(); virtual void vfn_0x78_0045D9D0(); virtual void vfn_0x7c_0045D9D0();
     virtual void vfn_0x80_0045D9D0(); virtual void vfn_0x84_0045D9D0(); virtual void vfn_0x88_0045D9D0(); virtual void vfn_0x8c_0045D9D0();
     virtual void vfn_0x90_0045D9D0(); virtual void vfn_0x94_0045D9D0(); virtual void vfn_0x98_0045D9D0();
-    virtual void GetElementPosition(cISC4Lot_0045D9D0 *lot, cISC4LotConfiguration_0045D9D0 *config, cPropElement_0045D9D0 *e, cS3DVector3_0045D9D0 *pos, int *orientation);  // +0x9c
+    virtual void GetElementPosition(cISC4Lot *lot, cISC4LotConfiguration *config, cPropElement_0045D9D0 *e, cS3DVector3 *pos, int *orientation);  // +0x9c
 };
 
 struct cISC4City_0045D9D0
@@ -217,14 +195,14 @@ void FUN_0045d9d0_0045D9D0()
     cISC4LotDeveloper_0045D9D0 *developer = DAT_00b43cec_0045D9D0->GetLotConfigurationManager();
     cISC4LotPlacer_0045D9D0 *placer = DAT_00b43cec_0045D9D0->GetLotDeveloper();
     cISC4PropManager_0045D9D0 *propManager = DAT_00b43cec_0045D9D0->GetPropManager();
-    cRZRandom_0045D9D0 rnd_0045D9D0(0xffffffff);
+    cRZRandom rnd_0045D9D0(0xffffffff);
     cLotListIterator_0045D9D0 *it = lotManager->GetLotIterator();
     if (!it)
         return;
     while (it->HasMore())
     {
-        cISC4Lot_0045D9D0 *lot = *it->cur++;
-        cISC4LotConfiguration_0045D9D0 *config = lot->GetLotConfiguration();
+        cISC4Lot *lot = *it->cur++;
+        cISC4LotConfiguration *config = lot->GetLotConfiguration();
         if (!config)
             continue;
         std::vector<cPropElement_0045D9D0> *elements = config->GetLotConfigurationObjectArray();
@@ -244,7 +222,7 @@ void FUN_0045d9d0_0045D9D0()
             }
         }
         cLotBounds_0045D9D0 bounds;
-        lot->GetBoundingRect(&bounds);
+        lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
         cLotPoint_0045D9D0 minPt_0045D9D0(bounds.x0, bounds.z0);
         cLotPoint_0045D9D0 maxPt_0045D9D0(bounds.x1, bounds.z1);
         occupantManager->IterateOccupants(FUN_0045d5e0_0045D9D0, &ids_0045D9D0, &minPt_0045D9D0, &maxPt_0045D9D0, 0);
@@ -252,7 +230,7 @@ void FUN_0045d9d0_0045D9D0()
         {
             if (ids_0045D9D0.find(e->id) != ids_0045D9D0.end())
             {
-                cS3DVector3_0045D9D0 pos(DAT_00b214f4_0045D9D0, DAT_00b214f4_0045D9D0, DAT_00b214f4_0045D9D0);
+                cS3DVector3 pos(DAT_00b214f4_0045D9D0, DAT_00b214f4_0045D9D0, DAT_00b214f4_0045D9D0);
                 int orientation;
                 placer->GetElementPosition(lot, config, &*e, &pos, &orientation);
                 std::vector<unsigned long> choices;

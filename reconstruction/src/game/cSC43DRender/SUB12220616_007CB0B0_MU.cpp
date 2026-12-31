@@ -1,24 +1,9 @@
 #include <vector>
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }   // 0x4F20C0
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T *operator->() const { return object; }
-	operator T *() const { return object; }
-	void **AsPPVoid();                                   // 0x4F20A0
-	T *object;
-};
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageTarget2.h"
+#include "gzcom.h"
 struct cScreenPoint_007CB0B0 { int x, y; };
-class cIGZMessage2_007CB0B0 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007CB0B0();
@@ -70,15 +55,10 @@ public:
 	virtual void vfn_0xdc_007CB0B0(); virtual void vfn_0xe0_007CB0B0();
 	virtual void SetBackingStoreEnabled_007CB0B0(bool enable);           // +0xe4
 };
-class cIGZMessageTarget2_007CB0B0 : public cIGZUnknown
+class cSC43DRender_007CB0B0 : public cISC43DRender_007CB0B0, public cIGZMessageTarget2
 {
 public:
-	virtual bool DoMessage(cIGZMessage2_007CB0B0 *message);       // +0x0c
-};
-class cSC43DRender_007CB0B0 : public cISC43DRender_007CB0B0, public cIGZMessageTarget2_007CB0B0
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_007CB0B0 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 	void Invalidate();                                   // 0x7C4910
 	void DrawRegion_007CB0B0(int mode, float *first, float *second, int color, int flags);   // 0x7C95B0
 	void ScrollView_007CB0B0(int fromX, int fromY, int toX, int toY);   // 0x7CAB30
@@ -111,7 +91,7 @@ public:
 	std::vector<ScrollRegion_007CB0B0> pendingScroll;                      // +0x1c4
 };
 #pragma code_seg(".text$007CB0B0")
-bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
+bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{

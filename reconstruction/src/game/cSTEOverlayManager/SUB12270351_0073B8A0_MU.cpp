@@ -1,40 +1,11 @@
 #include "cRZRect.h"
+#include "cRZAutoRefCount.h"
+#include "gzcom.h"
 
 //@@block 0073B8A0 0073C9A0
 // cSTEOverlayManager_0073B8A0: AddStaticOverlay adds one overlay record; AddTerrainOverlay covers the whole terrain with one
 // overlay (flags 0x12) of the given texture. Class names from sibling functions, member names inferred.
 // The body of AddStaticOverlay must be visible: it tells cl that cells and transform do not escape.
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **out) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T **AsPPObj() { return &p; }
-
-	T *p;
-};
 class cOverlayTexture_0073B8A0
 {
 public:

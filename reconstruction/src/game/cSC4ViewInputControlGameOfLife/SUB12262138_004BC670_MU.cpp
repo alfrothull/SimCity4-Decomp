@@ -1,4 +1,5 @@
-typedef unsigned int uint32_t;
+#include "cISTETerrain.h"
+#include "cISTETerrainView.h"
 void *__cdecl AllocateObject_004BC670(unsigned int size);          // 0x005E55E0
 
 class cISC4MessageManager_004BC670
@@ -9,30 +10,7 @@ public:
 };
 cISC4MessageManager_004BC670 *GetMessageManager_004BC670();                 // 0x00602600
 
-class cISC4TerrainView_004BC670
-{
-public:
-	virtual void vfn_0x00_004BC670(); virtual void vfn_0x04_004BC670(); virtual void vfn_0x08_004BC670(); virtual void vfn_0x0c_004BC670(); virtual void vfn_0x10_004BC670();
-	virtual void vfn_0x14_004BC670(); virtual void vfn_0x18_004BC670(); virtual void vfn_0x1c_004BC670(); virtual void vfn_0x20_004BC670(); virtual void vfn_0x24_004BC670();
-	virtual void SetMode(int mode);                       // +0x28
-};
 #define VFN4_004BC670(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-class cISTETerrain_004BC670
-{
-public:
-	virtual void QueryInterface();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_004BC670(); virtual void vfn_0x10_004BC670(); virtual void vfn_0x14_004BC670();
-	virtual float CellSize();                             // +0x18
-	virtual int CellCountX();                             // +0x1c
-	virtual int CellCountZ();                             // +0x20
-	virtual void vfn_0x24_004BC670(); virtual void vfn_0x28_004BC670(); virtual void vfn_0x2c_004BC670();
-	VFN4_004BC670(0x03) VFN4_004BC670(0x04) VFN4_004BC670(0x05) VFN4_004BC670(0x06) VFN4_004BC670(0x07) VFN4_004BC670(0x08) VFN4_004BC670(0x09)
-	VFN4_004BC670(0x0a) VFN4_004BC670(0x0b) VFN4_004BC670(0x0c) VFN4_004BC670(0x0d) VFN4_004BC670(0x0e) VFN4_004BC670(0x0f)
-	virtual void vfn_0x100_004BC670(); virtual void vfn_0x104_004BC670();
-	virtual cISC4TerrainView_004BC670 *GetView();                  // +0x108
-};
 class cISC4ViewLayerManager_004BC670
 {
 public:
@@ -77,7 +55,7 @@ private:
 	void *mContext;                                       // +0x20
 };
 
-extern cISTETerrain_004BC670 *DAT_00b43cf4_004BC670;                        // 0xB43CF4
+extern cISTETerrain *DAT_00b43cf4_004BC670;                        // 0xB43CF4
 extern cISC4ViewLayerManager_004BC670 *DAT_00b43dd0_004BC670;               // 0xB43DD0
 extern char DAT_00a90438_004BC670[];                               // the marker colour
 void MarkCell_004BC670(int x, int z, void *context);               // 0x004BBE50
@@ -99,7 +77,7 @@ public:
 	void Refresh_004BC670();                                       // 0x004BC4D0
 private:
 	int mMessageTarget;                                   // +0x28, TODO(layout): registered as a message target
-	cISTETerrain_004BC670 *mTerrain;                               // +0x2c
+	cISTETerrain *mTerrain;                               // +0x2c
 	float mCellSize, mInverseCellSize;                    // +0x30
 	char pad_0x38[8];
 	cSC4GameOfLifeSimulator_004BC670 mSimulator;                   // +0x40
@@ -119,7 +97,7 @@ bool cSC4ViewInputControlGameOfLife_004BC670::Init()
 		{
 			mTerrain = DAT_00b43cf4_004BC670;
 			mTerrain->AddRef();
-			mCellSize = mTerrain->CellSize();
+			mCellSize = mTerrain->CellWidth();
 			mInverseCellSize = 1.0f / mCellSize;
 		}
 		if (!mCellView)
@@ -133,7 +111,7 @@ bool cSC4ViewInputControlGameOfLife_004BC670::Init()
 			mCellView->SetField(true);
 			mCellView->SetColor(DAT_00a90438_004BC670);
 			layers->AddLayer(mCellView, 5, 1000);
-			mTerrain->GetView()->SetMode(0);
+			mTerrain->GetView()->SetAutomaticCellCursorUpdateStatus(0);
 		}
 		mSimulator.mMode = 0;
 		mSimulator.Init(mTerrain->CellCountX(), mTerrain->CellCountZ(), true);

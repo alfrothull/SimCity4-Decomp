@@ -1,6 +1,7 @@
-struct SpanSurface_00864480 { int bits; int stride; int w, h, f4, f5; };
+#include "GZDrawSoftRender.h"
+
 #pragma code_seg(".text$00864480")
-extern "C" void __cdecl FUN_00864480_00864480(unsigned *spans, int count, SpanSurface_00864480 dst, SpanSurface_00864480 src,
+extern "C" void __cdecl FUN_00864480_00864480(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
                                      int, int, int, int, int, unsigned color, int enable)
 {
     do {

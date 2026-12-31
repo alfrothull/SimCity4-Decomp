@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC4LotDeveloper/SUB12270125_006CB260_MU.cpp placed at their original addresses (tools/check.py)
-R ??0?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@QAE@PAUcISC4Lot_006CB260@@@Z
-R ?clear@?$_List_base@V?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@@_STL@@@_STL@@QAEXXZ
-R ??1?$vector@V?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@@_STL@@@_STL@@QAE@XZ
-R ?push_back@?$vector@V?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@UcISC4Lot_006CB260@@@@@Z
+R ??0?$cRZAutoRefCount@VcISC4Lot@@@@QAE@PAVcISC4Lot@@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXXZ
+R ??1?$vector@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$vector@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot@@@@@Z

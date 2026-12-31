@@ -11,48 +11,14 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
+#include "cRZRandom.h"
+#include "cISCLua.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
 struct lua_State_0040A390;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
-
-class cISCLua_0040A390 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A390() = 0;
-	virtual int GetTop_0040A390() = 0;                              // +0x18
-	virtual void S07_0040A390() = 0; virtual void S08() = 0; virtual void S09_0040A390() = 0; virtual void S10_0040A390() = 0;
-	virtual void S11_0040A390() = 0;
-	virtual int Type(int index) = 0;                       // +0x30
-	virtual void S13_0040A390() = 0;
-	virtual bool IsNumber_0040A390(int index) = 0;                  // +0x38
-	virtual void S15_0040A390() = 0; virtual void S16() = 0;
-	virtual int S17_0040A390(int index) = 0;                        // +0x44
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual double ToNumber_0040A390(int index) = 0;                // +0x5c
-	virtual const char *ToString_0040A390(int index) = 0;           // +0x60
-	virtual void S25() = 0; virtual void S26() = 0;
-	virtual int S27(int index) = 0;                        // +0x6c
-	virtual class cISC4AdviceSubjectI_0040A390 *S28(int index) = 0; // +0x70
-	virtual void S29() = 0;
-	virtual void PushNil() = 0;                            // +0x78
-	virtual void PushNumber(double v) = 0;                 // +0x7c
-	virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37_0040A390() = 0; virtual void S38() = 0;
-	virtual void S39_0040A390() = 0; virtual void S40() = 0; virtual void S41_0040A390() = 0; virtual void S42() = 0;
-	virtual void S43_0040A390() = 0; virtual void S44_0040A390() = 0; virtual void S45_0040A390() = 0; virtual void S46_0040A390() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53_0040A390() = 0; virtual void S54_0040A390() = 0;
-	virtual void S55_0040A390() = 0; virtual void S56_0040A390() = 0; virtual void S57_0040A390() = 0; virtual void S58_0040A390() = 0;
-	virtual void S59_0040A390() = 0; virtual void S60_0040A390() = 0; virtual void S61_0040A390() = 0; virtual void S62_0040A390() = 0;
-	virtual void S63_0040A390() = 0; virtual void S64_0040A390() = 0; virtual void S65_0040A390() = 0; virtual void S66_0040A390() = 0;
-	virtual void S67_0040A390() = 0; virtual void S68_0040A390() = 0;
-	virtual void PushUserData_0040A390(cIGZUnknown *obj, int tag) = 0;   // +0x114
-	virtual void S70_0040A390() = 0; virtual void S71_0040A390() = 0; virtual void S72_0040A390() = 0;
-	virtual bool S73_0040A390(int index) = 0;                       // +0x124
-};
 
 class cISC4AdviceSubjectI_0040A390 : public cIGZUnknown
 {
@@ -93,19 +59,13 @@ public:
 	virtual bool RetireAdvice_0040A390(cISC4AdviceI_0040A390 *advice) = 0;   // +0x50
 };
 
-class cRZRandom_0040A390
-{
-public:
-	double RandomDoubleRangeUniform_0040A390(double lower, double upper);   // 0x00913761
-};
-
 class cSC4AdvisorSystemI_0040A390 : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A390() = 0; virtual void S06_0040A390() = 0;
 	virtual cISC4AdvisorI_0040A390 *GetAdvisor_0040A390(int id) = 0;         // +0x1C
 	virtual void S08() = 0;
-	virtual cRZRandom_0040A390 *GetRandom_0040A390() = 0;                    // +0x24
+	virtual cRZRandom *GetRandom_0040A390() = 0;                    // +0x24
 	virtual void S10_0040A390() = 0; virtual void S11_0040A390() = 0; virtual void S12() = 0; virtual void S13_0040A390() = 0;
 	virtual void S14_0040A390() = 0; virtual void S15_0040A390() = 0; virtual void S16() = 0; virtual void S17_0040A390() = 0;
 	virtual void S18() = 0; virtual void S19() = 0;
@@ -117,7 +77,7 @@ extern cSC4AdvisorSystemI_0040A390 *gAdvisorSystem_0040A390;   // 0x00B207C0
 
 struct sLuaRef_0040A390
 {
-	cISCLua_0040A390 *p;
+	cISCLua *p;
 	sLuaRef_0040A390(lua_State_0040A390 *L) : p(0)
 	{
 		cIGZUnknown *w = ((cIGZUnknown **)L)[-1];
@@ -125,7 +85,7 @@ struct sLuaRef_0040A390
 			w->QueryInterface(0xEA10C4A2, (void **)&p);
 	}
 	~sLuaRef_0040A390() { if (p) p->Release(); }
-	cISCLua_0040A390 *operator->() const { return p; }
+	cISCLua *operator->() const { return p; }
 };
 
 #pragma code_seg(".text$0040A390")

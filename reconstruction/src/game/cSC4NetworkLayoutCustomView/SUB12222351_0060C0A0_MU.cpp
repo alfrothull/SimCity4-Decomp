@@ -3,20 +3,9 @@
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cISC4TrafficSimulator.h"
 
-struct cS3DVector3_0060C0A0
-{
-	float x, y, z;
-	cS3DVector3_0060C0A0() {}
-	cS3DVector3_0060C0A0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_0060C0A0(const cS3DVector3_0060C0A0 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_0060C0A0 &operator=(const cS3DVector3_0060C0A0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_0060C0A0 operator+(const cS3DVector3_0060C0A0 &other) const { return cS3DVector3_0060C0A0(x + other.x, y + other.y, z + other.z); }
-	cS3DVector3_0060C0A0 operator-(const cS3DVector3_0060C0A0 &other) const { return cS3DVector3_0060C0A0(x - other.x, y - other.y, z - other.z); }
-	cS3DVector3_0060C0A0 operator*(float factor) const { return cS3DVector3_0060C0A0(x * factor, y * factor, z * factor); }
-};
 struct cRGBAColor_0060C0A0 { uint8_t red, green, blue, alpha; };
 
 void *AllocateObject_0060C0A0(size_t size);             // 0x005E55E0
@@ -45,7 +34,7 @@ public:
 	void SetThickness(float thickness);        // 0x008B6DE0
 	void NewPath(cRGBAColor_0060C0A0 color, float height, int stripCount);   // 0x007DDC50
 	void SetPathTexture(uint32_t textureID, float scale);           // 0x007DCE20
-	void AddPathVertex(const cS3DVector3_0060C0A0 &position);                // 0x007DDB30
+	void AddPathVertex(const cS3DVector3 &position);                // 0x007DDB30
 	void *operator new(size_t size) { return AllocateObject_0060C0A0(size); }
 private:
 	char pad_0x04[0x2c - 4];
@@ -62,16 +51,6 @@ public:
 	virtual void AddViewObject(void *view, int layer, int priority);   // +0x80
 };
 typedef std::vector<uint8_t> tCompressedRoute_0060C0A0;
-class cISC4TrafficSimulator_0060C0A0
-{
-public:
-	virtual void vfn_0x00_0060C0A0(); virtual void vfn_0x04_0060C0A0(); virtual void vfn_0x08_0060C0A0(); virtual void vfn_0x0c_0060C0A0(); virtual void vfn_0x10_0060C0A0(); virtual void vfn_0x14_0060C0A0();
-	virtual void vfn_0x18_0060C0A0(); virtual void vfn_0x1c_0060C0A0(); virtual void vfn_0x20_0060C0A0(); virtual void vfn_0x24_0060C0A0(); virtual void vfn_0x28_0060C0A0(); virtual void vfn_0x2c_0060C0A0();
-	virtual void vfn_0x30_0060C0A0(); virtual void vfn_0x34_0060C0A0(); virtual void vfn_0x38_0060C0A0(); virtual void vfn_0x3c_0060C0A0(); virtual void vfn_0x40_0060C0A0(); virtual void vfn_0x44_0060C0A0();
-	virtual void vfn_0x48_0060C0A0(); virtual void vfn_0x4c_0060C0A0(); virtual void vfn_0x50_0060C0A0(); virtual void vfn_0x54_0060C0A0(); virtual void vfn_0x58_0060C0A0(); virtual void vfn_0x5c_0060C0A0();
-	virtual void vfn_0x60_0060C0A0(); virtual void vfn_0x64_0060C0A0(); virtual void vfn_0x68_0060C0A0(); virtual void vfn_0x6c_0060C0A0(); virtual void vfn_0x70_0060C0A0(); virtual void vfn_0x74_0060C0A0();
-	virtual void GetAllFerryRoutes(std::list<tCompressedRoute_0060C0A0> &routes);   // +0x78
-};
 struct sRouteCell_0060C0A0
 {
 	short x, z;
@@ -92,9 +71,9 @@ private:
 class cISTETerrain_0060C0A0;
 extern cISC43DRender_0060C0A0 *DAT_00b43dd0_0060C0A0;
 extern cISTETerrain_0060C0A0 *DAT_00b43cf4_0060C0A0;
-extern cISC4TrafficSimulator_0060C0A0 *DAT_00b43da8_0060C0A0;
+extern cISC4TrafficSimulator *DAT_00b43da8_0060C0A0;
 
-cS3DVector3_0060C0A0 GetCellPosition_0060C0A0(cISTETerrain_0060C0A0 *terrain, int x, int z);   // 0x0060A820
+cS3DVector3 GetCellPosition_0060C0A0(cISTETerrain_0060C0A0 *terrain, int x, int z);   // 0x0060A820
 
 class cSC4NetworkLayoutCustomView_0060C0A0
 {
@@ -121,11 +100,11 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 	{
 		// both are loaded before the view is allocated
 		cISTETerrain_0060C0A0 *terrain = DAT_00b43cf4_0060C0A0;
-		cISC4TrafficSimulator_0060C0A0 *traffic = DAT_00b43da8_0060C0A0;
+		cISC4TrafficSimulator *traffic = DAT_00b43da8_0060C0A0;
 		mPathView = new cSC4PathView_0060C0A0;
 		mPathView->Init();
-		std::vector<cS3DVector3_0060C0A0> points;
-		std::vector<cS3DVector3_0060C0A0> smoothed;
+		std::vector<cS3DVector3> points;
+		std::vector<cS3DVector3> smoothed;
 		std::list<tCompressedRoute_0060C0A0> routes;
 		traffic->GetAllFerryRoutes(routes);
 		for (std::list<tCompressedRoute_0060C0A0>::iterator route = routes.begin(), last = routes.end(); route != last; ++route)
@@ -149,11 +128,11 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 				smoothed.push_back(points[0]);
 				for (int i = 3; i < count; i += 2)
 				{
-					cS3DVector3_0060C0A0 cubic = (points[i] - points[i - 3]) - (points[i - 1] - points[i - 2]) * 3.0f;
-					cS3DVector3_0060C0A0 square = (points[i - 3] + points[i - 1]) * 3.0f - points[i - 2] * 6.0f;
-					cS3DVector3_0060C0A0 linear = (points[i - 2] - points[i - 3]) * 3.0f;
+					cS3DVector3 cubic = (points[i] - points[i - 3]) - (points[i - 1] - points[i - 2]) * 3.0f;
+					cS3DVector3 square = (points[i - 3] + points[i - 1]) * 3.0f - points[i - 2] * 6.0f;
+					cS3DVector3 linear = (points[i - 2] - points[i - 3]) * 3.0f;
 					// the constant coefficient: the binary copies this point (0x0060C373), like the others it has its own slot
-					cS3DVector3_0060C0A0 start = points[i - 3];
+					cS3DVector3 start = points[i - 3];
 					smoothed.push_back(((cubic * 0.5f + square) * 0.5f + linear) * 0.5f + start);
 				}
 				smoothed.push_back(points.back());

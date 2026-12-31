@@ -9,6 +9,9 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceKeyFilter.h"
+#include "cIGZPersistResourceKeyList.h"
 
 struct cGZPersistResourceKey
 {
@@ -29,26 +32,6 @@ struct cGZPersistResourceKey
 struct ResourceKeyHash
 {
 	size_t operator()(cGZPersistResourceKey const key) const { return key.instance; }
-};
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() const = 0;
-	virtual void SetKey(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetGroup() const = 0;
-	virtual uint32_t GetInstance() const = 0;
-	virtual void SetType(uint32_t value) = 0;
-	virtual void SetGroup(uint32_t value) = 0;
-	virtual void SetInstance(uint32_t value) = 0;
-	virtual uint32_t GetRefCount() = 0;
-};
-
-class cIGZPersistResourceKeyFilter : public cIGZUnknown
-{
-public:
-	virtual bool IsKeyIncluded(cGZPersistResourceKey const &key) = 0;
 };
 
 class cGZPersistResourceKeyFilter : public cIGZPersistResourceKeyFilter
@@ -76,13 +59,6 @@ public:
 
 protected:
 	uint32_t type;
-};
-
-class cIGZPersistResourceKeyList : public cIGZUnknown
-{
-public:
-	virtual bool Insert(cGZPersistResourceKey const &key) = 0;
-	virtual bool Insert(cIGZPersistResourceKeyList const &list) = 0;
 };
 
 class cIGZCriticalSection
@@ -193,7 +169,6 @@ protected:
 	cRZAutoRefCount<cIGZPersistResourceKeyFilter> keyFilter;   // +0x30
 	uint32_t refCount;                                      // +0x34
 };
-
 
 template class std::hash_map<cGZPersistResourceKey, cIGZPersistResource *, ResourceKeyHash>;
 // @place 0097C049 ?_M_find@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z

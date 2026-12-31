@@ -8,20 +8,18 @@
 #include <stddef.h>
 #include <new>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4City.h"
+#include "cISC4Simulator.h"
+#include "cISC4TrafficSimulator.h"
+#include "gzcom.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00719290(); virtual void vfn_0x04_00719290(); virtual void vfn_0x08_00719290(); virtual void vfn_0x0c_00719290(); virtual void vfn_0x10_00719290();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00719290 {
-	virtual void vfn_0x00_00719290(); virtual void vfn_0x04_00719290(); virtual void vfn_0x08_00719290();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00719290 { cIGZAllocatorService_00719290 *p; ~AllocHold_00719290(); };   // 0x411870
-extern cIGZAllocatorService_00719290 *gListAllocService_00B207DC_00719290;   // 0xB207DC
+struct AllocHold_00719290 { cIGZAllocatorService *p; ~AllocHold_00719290(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00B207DC_00719290;   // 0xB207DC
 
 template <class T> class ListAlloc_00719290
 {
@@ -35,7 +33,7 @@ public:
 	template <class U> ListAlloc_00719290(const ListAlloc_00719290<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00719290 *Service_00719290()
+	static cIGZAllocatorService *Service_00719290()
 	{
 		if (gListAllocService_00B207DC_00719290 == 0)
 		{
@@ -60,18 +58,10 @@ template <class T, class U> inline bool operator!=(const ListAlloc_00719290<T> &
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
-struct cIGZUnknown { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); };
 // the simulators and managers of the city, as far as they share their first two methods (Init, Shutdown)
 struct cISC4CitySubsystem_00719290 : cIGZUnknown { V1 virtual bool Shutdown(); };   // +0x10
-struct cIGZMessageTarget2_00719290 { V1 };
-struct cIGZMessageServer2_00719290 : cIGZUnknown { V1 V1 V1 virtual bool RemoveNotification(cIGZMessageTarget2_00719290 *target, uint32_t message); };   // +0x18
-struct cISC4CommuteServer_00719290 { V16 V4 virtual void RemoveListener(cIGZMessageTarget2_00719290 *target); };   // +0x50
-struct cISC4City_00719290 { V16 V16 V16 V1 V1 virtual cISC4CommuteServer_00719290 *vfn_0xc8(); };
-extern cISC4City_00719290 *gB43CEC_00719290;
-
+extern cISC4City *gB43CEC_00719290;
 
 // fixed-size block allocator: 2 KB pages, the page header holds a free list and a use count
 struct MemoryPage_00719290 { MemoryPage_00719290 *next, *prev; void *freeList; int useCount; };
@@ -104,8 +94,7 @@ struct TileList_00719290 { int field_0x00; std::list<int, ListAlloc_00719290<int
 struct NetworkEntry_00719290 { cIGZUnknown *object; char pad_0x04[0x18]; std::string name; };
 struct TripRecorder_00719290 : cIGZUnknown { void Stop(); };   // 0x724760
 
-class cISC4TrafficSimulator_00719290 { V1 };
-class cSC4TrafficSimulator_00719290 : public cISC4TrafficSimulator_00719290, public cIGZMessageTarget2_00719290 {
+class cSC4TrafficSimulator_00719290 : public cISC4TrafficSimulator, public cIGZMessageTarget2 {
 public:
 	bool Shutdown();
 private:
@@ -113,10 +102,10 @@ private:
 	bool initialized;                                 // +0xc
 	int field_0x10;
 	cIGZUnknown *object_0x14;
-	cIGZMessageServer2_00719290 *messageServer;                // +0x18
+	cIGZMessageServer2 *messageServer;                // +0x18
 	// inferred accessor: the reads in Shutdown need an inline function (plain field: one operand pair differs);
 	// Init (0x0071E7E0) and 0x0070F460 match with it as well as without
-	cIGZMessageServer2_00719290 *GetMessageServer_00719290() const { return messageServer; }
+	cIGZMessageServer2 *GetMessageServer_00719290() const { return messageServer; }
 	cIGZUnknown *object_0x1c;
 	char pad_0x20[0x10];
 	cISC4CitySubsystem_00719290 *service_0x30, *service_0x34, *service_0x38, *service_0x3c, *service_0x40, *service_0x44, *service_0x48;
@@ -326,9 +315,9 @@ bool cSC4TrafficSimulator_00719290::Shutdown()
 			GetMessageServer_00719290()->Release();
 			messageServer = 0;
 		}
-		cISC4CommuteServer_00719290 *commuteServer = gB43CEC_00719290->vfn_0xc8();
+		cISC4Simulator *commuteServer = gB43CEC_00719290->GetSimulator();
 		if (commuteServer)
-			commuteServer->RemoveListener(this);
+			commuteServer->RemoveAgent(this);
 		for (std::map<uint32_t, cIGZUnknown *>::iterator object = objects_0xb8.begin(), end = objects_0xb8.end(); object != end; ++object)
 			object->second->Release();
 		objects_0xb8.clear();

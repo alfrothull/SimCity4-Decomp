@@ -5,16 +5,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-
-// the blit source image (interface 0x20732180)
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00A64490(); virtual void vfn_0x10_00A64490(); virtual void vfn_0x14_00A64490();
-	virtual void vfn_0x18_00A64490(); virtual void vfn_0x1c_00A64490(); virtual void vfn_0x20_00A64490();
-	virtual void vfn_0x24_00A64490(); virtual void vfn_0x28_00A64490();
-	virtual void GetBufferArea(cRZRect &area);   // +0x2C
-};
+#include "cIGZBuffer.h"
 
 // rounds x + 0.5 down (12582912 = 1.5 * 2^23)
 __forceinline int RoundUp_00A64490(float x)
@@ -71,8 +62,6 @@ public:
 	bool dirty;            // +0x3D
 
 };
-
-
 
 #pragma code_seg(".text$00A64490")
 bool cGZDrawContextRenderToHardware_00A64490::SetBltSource(cIGZUnknown *source, float x, float y, float scaleX, float scaleY, cRZRect &area)

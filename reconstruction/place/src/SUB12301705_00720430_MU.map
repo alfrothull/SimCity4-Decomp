@@ -2,7 +2,7 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?Contains@cRZRect@@QBE_NHH@Z
-R ?clear@?$_List_base@PAUcISC4NeighborConnection_00720430@@V?$ConnectionListAlloc_00720430@PAUcISC4NeighborConnection_00720430@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4NeighborConnection@@V?$ConnectionListAlloc_00720430@PAVcISC4NeighborConnection@@@@@_STL@@QAEXXZ
 R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIJ@_STL@@U?$_Select1st@U?$pair@$$CBIJ@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIJ@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIJ@_STL@@@2@@Z
 R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Select1st@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@Z
 R ?clear@?$_List_base@PAUcISC4Occupant_00720430@@V?$OccupantListAlloc_00720430@PAUcISC4Occupant_00720430@@@@@_STL@@QAEXXZ

@@ -1,12 +1,11 @@
+#include "cIGZFramework.h"
 // f13: batch g, the /O2 part of the range (0x990000-0x9935xx, 16-byte aligned functions).
-typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cIGZFramework : Fill<5> { virtual void a5(uint32_t, uint32_t, void *) = 0; };
 cIGZFramework *RZGetFramework();
 struct IImg : Fill<6> { virtual void s6(void *) = 0; virtual void s7(void *) = 0; };
 struct cImgSvcPtr
@@ -15,7 +14,7 @@ struct cImgSvcPtr
 	{
 		cIGZFramework *fw = RZGetFramework();
 		if (fw)
-			fw->a5(0xeb2ea3cb, 0x4b2ea3b3, &p);
+			fw->GetSystemService(0xeb2ea3cb, 0x4b2ea3b3, reinterpret_cast<void **>(&p));
 	}
 	~cImgSvcPtr();
 	IImg *p;

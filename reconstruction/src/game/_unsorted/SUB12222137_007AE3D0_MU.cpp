@@ -1,5 +1,6 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZGraphicSystem.h"
 
 struct cGZPoint_007AE3D0
 {
@@ -36,12 +37,6 @@ public:
 	virtual int GetPixels();                          // +0x88
 	virtual int GetPitch();                           // +0x8C
 };
-class cIGZGraphicSystem
-{
-public:
-	virtual void vfn_0x00_007AE3D0(); virtual void vfn_0x04_007AE3D0(); virtual void vfn_0x08_007AE3D0();
-	virtual bool CreateBuffer(cIGZImageBuffer_007AE3D0 **buffer);   // +0x0C
-};
 cIGZGraphicSystem *RZGetGraphicSystem();                   // 0x913C1A
 void CopyScaled_007AE3D0(int dstPixels, int dstPitch, int srcPixels, int srcPitch, int dstWidth, int dstHeight,
 	int srcWidth, int srcHeight, double scaleX, double scaleY);   // 0x7AE160
@@ -50,7 +45,7 @@ bool CreateScaledBuffer_007AE3D0(cIGZImageBuffer_007AE3D0 *source, cIGZImageBuff
 {
 	if (source)
 	{
-		if (RZGetGraphicSystem()->CreateBuffer(result))
+		if (RZGetGraphicSystem()->CreateBuffer(reinterpret_cast<cIGZBuffer **>(result)))
 		{
 			cIGZImageBuffer_007AE3D0 *buffer = *result;
 			cRZRect sourceArea, bufferArea;

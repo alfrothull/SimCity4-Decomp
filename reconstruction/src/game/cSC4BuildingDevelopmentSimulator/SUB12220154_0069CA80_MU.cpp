@@ -4,15 +4,14 @@
 #include <vector>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cIGZCOM.h"
+#include "gzcom.h"
 
-struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct cISC4BuildingDevelopmentSimulator_0069CA80 { enum DeveloperType_0069CA80 { kDeveloperNone }; };
 typedef cISC4BuildingDevelopmentSimulator_0069CA80::DeveloperType_0069CA80 DeveloperType_0069CA80;
 
 struct sCellRect_0069CA80 { int left, top, right, bottom; };
-struct sPosition_0069CA80 { float x, y, z; };
 struct cISC4Building_0069CA80
 {
 	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80(); virtual void vfn_0x0c_0069CA80(); virtual void vfn_0x10_0069CA80(); virtual void vfn_0x14_0069CA80(); virtual void vfn_0x18_0069CA80(); virtual void vfn_0x1c_0069CA80(); virtual void vfn_0x20_0069CA80(); virtual void vfn_0x24_0069CA80(); virtual void vfn_0x28_0069CA80();
@@ -21,7 +20,7 @@ struct cISC4Building_0069CA80
 struct cISC4OccupantPosition_0069CA80
 {
 	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80(); virtual void vfn_0x0c_0069CA80(); virtual void vfn_0x10_0069CA80(); virtual void vfn_0x14_0069CA80(); virtual void vfn_0x18_0069CA80(); virtual void vfn_0x1c_0069CA80();
-	virtual void GetPosition(sPosition_0069CA80 *out);   // +0x20
+	virtual void GetPosition(cS3DVector3 *out);   // +0x20
 };
 struct cISC4Lot_0069CA80
 {
@@ -74,11 +73,6 @@ struct cISC4EffectIndicator_0069CA80 : cIGZUnknown
 	virtual void SetOccupant(cISC4BuildingOccupant_0069CA80 *occupant);   // +0x1c
 	virtual void vfn_0x20_0069CA80(); virtual void vfn_0x24_0069CA80();
 	virtual void SetValue(uint32_t value);                  // +0x28
-};
-struct cIGZCOM
-{
-	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);   // +0x0c
 };
 cIGZCOM *RZGetGZCOM_0069CA80();   // 0x90DDF1
 struct cISC4View3D_0069CA80
@@ -138,7 +132,7 @@ void cSC4BuildingDevelopmentSimulator_0069CA80::DoBuildingChanged(cISC4BuildingO
 			if (stage > highestStages[type])
 			{
 				highestStages[type] = stage;
-				sPosition_0069CA80 position;
+				cS3DVector3 position;
 				lot->AsPropertyHolder()->GetPosition(&position);
 				cISC4View3D_0069CA80 *view = gCity_0069CA80->GetAdvisorSystem()->GetView(0x17);
 				cISC4City_0069CA80 *city = gCity_0069CA80;

@@ -6,6 +6,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos, sqrt)
+#include "cRZRandom.h"
 
 extern const float DAT_00b0a090_00557BF0;    // 1.0f
 
@@ -121,13 +122,7 @@ struct cS3DTransform_00557BF0
 
 inline float DegreesToRadians_00557BF0(float angle) { return angle * 0.017453292f; }
 
-class cRZRandomMT_00557BF0
-{
-public:
-	uint32_t RandInt();                                         // 0x009139B9
-	double Rand(double lower, double upper);                    // 0x00913A46
-};
-extern cRZRandomMT_00557BF0 DAT_00b21d78_00557BF0;
+extern cRZRandomSuper DAT_00b21d78_00557BF0;
 
 class cVehicleParameters_00557BF0
 {
@@ -225,7 +220,7 @@ bool cSC4Train_00557BF0::DoAnimationTick(int tick, float elapsed)
 		if (GetSpeedModifier() > 0.01f)
 		{
 			secondsStanding += elapsed * 0.001f;
-			if (secondsStanding >= 10.0f && DAT_00b21d78_00557BF0.RandInt() < 0x7fffffff)
+			if (secondsStanding >= 10.0f && DAT_00b21d78_00557BF0.RandomUint32Uniform() < 0x7fffffff)
 				Remove(0);
 		}
 	}
@@ -246,7 +241,7 @@ bool cSC4Train_00557BF0::DoAnimationTick(int tick, float elapsed)
 				float limit = fraction * maximumAngle;
 				double upper = limit;
 				double lower = limit * -1.0f;
-				double randomAngle = DAT_00b21d78_00557BF0.Rand(lower, upper);
+				double randomAngle = DAT_00b21d78_00557BF0.RandomDoubleRangeUniform(lower, upper);
 				float angle = (float)randomAngle;
 				cS3DTransform_00557BF0 transform;
 				GetTransform(transform);
@@ -257,7 +252,7 @@ bool cSC4Train_00557BF0::DoAnimationTick(int tick, float elapsed)
 					cSC4Vehicle_00557BF0 *car = *it;
 					if (car)
 					{
-						randomAngle = DAT_00b21d78_00557BF0.Rand(lower, upper);
+						randomAngle = DAT_00b21d78_00557BF0.RandomDoubleRangeUniform(lower, upper);
 						angle = (float)randomAngle;
 						transform.Reset();
 						car->GetTransform(transform);

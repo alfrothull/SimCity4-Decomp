@@ -14,9 +14,6 @@ S ??_7cGZPersistResourceKeyFilterByType@@6B@ .rdata$00AD8970
 S ??_7cGZPersistCacheStrategyBasic@@6B@ .rdata$00AD9428
 R ??_GcGZPersistResourceKeyFilter@@UAEPAXI@Z
 R ??0cIGZUnknown@@QAE@XZ
-R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
-R ??_7cRZCriticalSectionHolder@@6B@
-R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z
 R ??1?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@XZ
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z

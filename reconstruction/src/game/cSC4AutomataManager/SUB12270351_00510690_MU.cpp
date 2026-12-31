@@ -1,8 +1,9 @@
 #include "cRZVariant.h"
+#include "cIGZCOM.h"
+#include "cISC4City.h"
+#include "cISC4CitySituationManager.h"
 //@@block 00510690
 #define V4_00510690(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
 struct ResourceKey_00510690 { uint32_t type, group, instance; };
 
@@ -79,33 +80,9 @@ public:
     void SetModelKey(const ResourceKey_00510690 &key);   // 0x00510360
 };
 
-class cIGZCOM
-{
-public:
-    virtual void vfn_0x00_00510690(); virtual void vfn_0x04_00510690(); virtual void vfn_0x08_00510690();
-    virtual bool GetClassObject(uint32_t classID, uint32_t interfaceID, void **object);
-};
 cIGZCOM *RZGetFramework();                      // 0x0090DDF1
 
-class cISC4CitySituationManager_00510690
-{
-public:
-    V4_00510690(0) V4_00510690(1) V4_00510690(2) V4_00510690(3)
-    virtual void vfn_0x40_00510690(); virtual void vfn_0x44_00510690(); virtual void vfn_0x48_00510690();
-    virtual bool IsSituationAvailable(uint32_t id);
-    V4_00510690(5)
-    virtual void vfn_0x60_00510690(); virtual void vfn_0x64_00510690(); virtual void vfn_0x68_00510690();
-    virtual uint8_t GetMaxCSI();
-    virtual uint32_t GetTrackedAutomataCount();
-};
-class cISC4City_00510690
-{
-public:
-    V4_00510690(0) V4_00510690(1) V4_00510690(2) V4_00510690(3) V4_00510690(4) V4_00510690(5) V4_00510690(6) V4_00510690(7) V4_00510690(8) V4_00510690(9) V4_00510690(a) V4_00510690(b)
-    virtual void vfn_0xc0_00510690();
-    virtual cISC4CitySituationManager_00510690 *GetCitySituationManager();
-};
-extern cISC4City_00510690 *gCity_00510690;                        // 0x00B43CEC
+extern cISC4City *gCity_00510690;                        // 0x00B43CEC
 extern float gFadeInSeconds_00510690;                    // 0x00B21C84
 
 class cSC4AutomataManager_00510690
@@ -139,7 +116,7 @@ cSC4Automaton_00510690 *cSC4AutomataManager_00510690::CreateAutomatonInternal(ui
     uint8_t priority = requestedPriority;
     if (priority < 0xff && gCity_00510690)
     {
-        cISC4CitySituationManager_00510690 *manager = gCity_00510690->GetCitySituationManager();
+        cISC4CitySituationManager *manager = gCity_00510690->GetCitySituationManager();
         if (manager && manager->IsSituationAvailable(group) && manager->GetTrackedAutomataCount() < manager->GetMaxCSI())
             priority = 0xfe;
     }

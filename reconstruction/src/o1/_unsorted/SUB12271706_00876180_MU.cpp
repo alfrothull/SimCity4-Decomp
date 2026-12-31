@@ -1,27 +1,10 @@
 // flags: o1
 #include "gzcom.h"
 #include <stddef.h>
+#include "cRZCriticalSection.h"
 
 #define SC4_ASSERT_00876180(c) typedef char sc4_assert_[(c) ? 1 : -1]
 
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
 // the sound manager that owns the buffer (only the slot used here)
 class cISndManager_00876180
 {

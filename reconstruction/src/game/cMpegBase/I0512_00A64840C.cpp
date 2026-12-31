@@ -1,10 +1,6 @@
+#include "gzcom.h"
 // @place 00A64A60 ??_GcMpegBase@@UAEPAXI@Z
 void MemFree(void*);
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned long iid, void** out) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
 template<class T> struct RefPtr {
     T* p;
     RefPtr() : p(0) {}

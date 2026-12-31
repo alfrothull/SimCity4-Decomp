@@ -1,5 +1,6 @@
 #include <string.h>
 #include <vector>
+#include "cS3DVector3.h"
 
 extern float DAT_00b230b0_005E17C0;   // 0xB230B0, not in the image: set at start-up
 
@@ -39,16 +40,10 @@ public:
 private:
 	int field_0x08, field_0x0c, field_0x10, field_0x14, field_0x18, field_0x1c, field_0x20, field_0x24, field_0x28;
 };
-struct cS3DVector3_005E17C0
-{
-	float x, y, z;
-	cS3DVector3_005E17C0() : x(DAT_00b230b0_005E17C0), y(DAT_00b230b0_005E17C0), z(DAT_00b230b0_005E17C0) {}
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-};
 struct tScaleTranslate_005E17C0
 {
-	cS3DVector3_005E17C0 scale, translation;
-	tScaleTranslate_005E17C0() { scale.Set(1.0f, 1.0f, 1.0f); translation.Set(0.0f, 0.0f, 0.0f); }
+	cS3DVector3 scale, translation;
+	tScaleTranslate_005E17C0() : scale(DAT_00b230b0_005E17C0), translation(DAT_00b230b0_005E17C0) { scale.Set(1.0f, 1.0f, 1.0f); translation.Set(0.0f, 0.0f, 0.0f); }
 };
 struct tCellRect_005E17C0                                          // 0x005E1BC0 uses the four values as two corners
 {

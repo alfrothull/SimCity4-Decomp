@@ -2,40 +2,13 @@
 #include <math.h>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cS3DVector2.h"
 
 extern float DAT_00b4b3c8;                           // start value of the vectors
 
 // The assignment is the one of the integrated copy assignment of the record, 0x00735820
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (&other != this)
-			*this = other.p;
-		return *this;
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
 
 class cOverlayTexture
 {
@@ -82,11 +55,6 @@ public:
 	virtual void InvalidateCells(int, uint8_t layer, const cRZRect &cells, int) = 0;   // +0x110
 };
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-};
 extern const cS3DVector3 DAT_00b0d4e4;               // white
 struct cS3DVector4
 {
@@ -183,14 +151,6 @@ inline tOverlay::tOverlay(const tOverlay &other)
 	  color(other.color), texture(other.texture), resource(other.resource)
 {
 }
-struct tVec2
-{
-	float x, y;
-	tVec2() {}
-	tVec2(float ax, float ay) : x(ax), y(ay) {}
-	tVec2(const tVec2 &o) : x(o.x), y(o.y) {}
-	tVec2 &operator*=(float factor) { x *= factor; y *= factor; return *this; }
-};
 // The binary compares the bits of the two scales with those of 1.0f.
 inline bool IsOne(const float &value)
 {
@@ -202,7 +162,7 @@ struct tDecal                                        // 0x30 bytes
 	int HasScale() const { return !(IsOne(uScale) && IsOne(vScale)); }
 
 	int next;
-	tVec2 position;                                  // +0x04
+	cS3DVector2 position;                                  // +0x04
 	float size;                                      // +0x0c
 	float rotation;                                  // +0x10, in turns
 	float heightScale;                               // +0x14
@@ -253,9 +213,9 @@ class cSTEOverlayManager
 {
 public:
 	virtual void vfn_0x00() = 0;
-	int AddDecal(cOverlayTexture *texture, const tVec2 &position, float size, float rotation);
-	int AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const tVec2 &position, float size, float rotation);
-	int AddRingDecal(uint32_t textureId, const tVec2 &position, float size, float rotation);
+	int AddDecal(cOverlayTexture *texture, const cS3DVector2 &position, float size, float rotation);
+	int AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const cS3DVector2 &position, float size, float rotation);
+	int AddRingDecal(uint32_t textureId, const cS3DVector2 &position, float size, float rotation);
 	void UpdateDecal(tDecal &decal, bool updateNow);
 	void UpdateOverlayCells(int index, const cRZRect &cells);                   // 0x007393B0
 	void UpdateRingDecal(tRingDecal &ring, const cS3DRect &area, bool updateNow);   // 0x007394B0
@@ -319,7 +279,7 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	cS3DMatrix4 transform;
 	transform.SetIdentity();
 	float scale = 1.0f / decal.size;
-	tVec2 half(decal.size, aspect * decal.size);
+	cS3DVector2 half(decal.size, aspect * decal.size);
 	half *= 0.5f;
 	cS3DVector4 columnU(1.0f, 0.0f, 0.0f, half.x - decal.position.x);
 	transform.SetColumn(0, columnU * scale * decal.uScale);
@@ -334,7 +294,7 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		float angle = decal.rotation * 6.2831855f;
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
-		tVec2 center = decal.position;
+		cS3DVector2 center = decal.position;
 		cS3DMatrix4 rotation;
 		rotation.SetIdentity();
 		rotation.rows[0].x = cosine;
@@ -384,7 +344,7 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	}
 }
 #pragma code_seg(".text$0073BF10")
-int cSTEOverlayManager::AddDecal(cOverlayTexture *texture, const tVec2 &position, float size, float rotation)
+int cSTEOverlayManager::AddDecal(cOverlayTexture *texture, const cS3DVector2 &position, float size, float rotation)
 {
 	if (!texture)
 		return -1;
@@ -407,7 +367,7 @@ int cSTEOverlayManager::AddDecal(cOverlayTexture *texture, const tVec2 &position
 }
 #pragma code_seg()
 #pragma code_seg(".text$0073AF80")
-int cSTEOverlayManager::AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const tVec2 &position, float size, float rotation)
+int cSTEOverlayManager::AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const cS3DVector2 &position, float size, float rotation)
 {
 	if (!texture && !resource)
 		return -1;
@@ -440,7 +400,7 @@ int cSTEOverlayManager::AddDecal(cIOverlayResource *resource, cOverlayTexture *t
 #pragma code_seg()
 
 #pragma code_seg(".text$0073B170")
-int cSTEOverlayManager::AddRingDecal(uint32_t textureId, const tVec2 &position, float size, float rotation)
+int cSTEOverlayManager::AddRingDecal(uint32_t textureId, const cS3DVector2 &position, float size, float rotation)
 {
 	cRZAutoRefCount<cOverlayTexture> texture;
 	textures->GetTexture(textureId, &texture.p);

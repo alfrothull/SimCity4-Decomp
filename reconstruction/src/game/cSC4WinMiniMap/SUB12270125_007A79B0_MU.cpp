@@ -3,18 +3,14 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "models/GZGeometry.h"
+#include "cS3DVector2.h"
+#include "cISC4City.h"
 
 extern float DAT_00b4e1bc_007A79B0;   // the value of a vector that is not set
 struct cS3DVector3_007A79B0
 {
 	cS3DVector3_007A79B0() : x(DAT_00b4e1bc_007A79B0), y(DAT_00b4e1bc_007A79B0), z(DAT_00b4e1bc_007A79B0) {}
 	float x, y, z;
-};
-struct cS3DVector2_007A79B0
-{
-	cS3DVector2_007A79B0() {}
-	cS3DVector2_007A79B0(float x_, float y_) : x(x_), y(y_) {}
-	float x, y;
 };
 
 // largest integer not above value (adding 1.5 * 2^23 leaves the integer in the low bits of the float)
@@ -37,7 +33,7 @@ template <class T> inline void Swap(T &a, T &b)
 class cS3DCamera_007A79B0
 {
 public:
-	void GetEyeRay(const cS3DVector2_007A79B0 *screen_007A79B0, cS3DVector3_007A79B0 *origin, cS3DVector3_007A79B0 *direction);   // 0x00800340
+	void GetEyeRay(const cS3DVector2 *screen_007A79B0, cS3DVector3_007A79B0 *origin, cS3DVector3_007A79B0 *direction);   // 0x00800340
 };
 struct cSC4CameraControl_007A79B0
 {
@@ -164,7 +160,7 @@ public:
 	virtual void vfn_0x1c_007A79B0();
 	virtual bool GetPosition(cS3DVector3_007A79B0 *position);   // 0x20
 };
-class cISC4CitySituationManager_007A79B0 : public cIGZUnknown
+class cISC4CitySituationManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007A79B0();
@@ -175,101 +171,9 @@ public:
 	virtual void vfn_0x20_007A79B0();
 	virtual cIDrivenVehicle_007A79B0 *GetCurrentTarget();   // 0x24
 };
-class cISC4City_007A79B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007A79B0();
-	virtual void vfn_0x10_007A79B0();
-	virtual void vfn_0x14_007A79B0();
-	virtual void vfn_0x18_007A79B0();
-	virtual void vfn_0x1c_007A79B0();
-	virtual void vfn_0x20_007A79B0();
-	virtual void vfn_0x24_007A79B0();
-	virtual void vfn_0x28_007A79B0();
-	virtual void vfn_0x2c_007A79B0();
-	virtual void vfn_0x30_007A79B0();
-	virtual void vfn_0x34_007A79B0();
-	virtual void vfn_0x38_007A79B0();
-	virtual void vfn_0x3c_007A79B0();
-	virtual void vfn_0x40_007A79B0();
-	virtual void vfn_0x44_007A79B0();
-	virtual void vfn_0x48_007A79B0();
-	virtual void vfn_0x4c_007A79B0();
-	virtual void vfn_0x50_007A79B0();
-	virtual void vfn_0x54_007A79B0();
-	virtual void vfn_0x58_007A79B0();
-	virtual void vfn_0x5c_007A79B0();
-	virtual void vfn_0x60_007A79B0();
-	virtual void vfn_0x64_007A79B0();
-	virtual void vfn_0x68_007A79B0();
-	virtual void vfn_0x6c_007A79B0();
-	virtual void vfn_0x70_007A79B0();
-	virtual void vfn_0x74_007A79B0();
-	virtual void vfn_0x78_007A79B0();
-	virtual void vfn_0x7c_007A79B0();
-	virtual void vfn_0x80_007A79B0();
-	virtual void vfn_0x84_007A79B0();
-	virtual void vfn_0x88_007A79B0();
-	virtual void vfn_0x8c_007A79B0();
-	virtual void vfn_0x90_007A79B0();
-	virtual void vfn_0x94_007A79B0();
-	virtual void vfn_0x98_007A79B0();
-	virtual void vfn_0x9c_007A79B0();
-	virtual void vfn_0xa0_007A79B0();
-	virtual void vfn_0xa4_007A79B0();
-	virtual void vfn_0xa8_007A79B0();
-	virtual void vfn_0xac_007A79B0();
-	virtual void vfn_0xb0_007A79B0();
-	virtual void vfn_0xb4_007A79B0();
-	virtual void vfn_0xb8_007A79B0();
-	virtual void vfn_0xbc_007A79B0();
-	virtual void vfn_0xc0_007A79B0();
-	virtual cISC4CitySituationManager_007A79B0 *GetCitySituationManager();   // 0xc4
-	virtual void vfn_0xc8_007A79B0();
-	virtual void vfn_0xcc_007A79B0();
-	virtual void vfn_0xd0_007A79B0();
-	virtual void vfn_0xd4_007A79B0();
-	virtual void vfn_0xd8_007A79B0();
-	virtual void vfn_0xdc_007A79B0();
-	virtual void vfn_0xe0_007A79B0();
-	virtual void vfn_0xe4_007A79B0();
-	virtual void vfn_0xe8_007A79B0();
-	virtual void vfn_0xec_007A79B0();
-	virtual void vfn_0xf0_007A79B0();
-	virtual void vfn_0xf4_007A79B0();
-	virtual void vfn_0xf8_007A79B0();
-	virtual void vfn_0xfc_007A79B0();
-	virtual void vfn_0x100_007A79B0();
-	virtual void vfn_0x104_007A79B0();
-	virtual void vfn_0x108_007A79B0();
-	virtual void vfn_0x10c_007A79B0();
-	virtual void vfn_0x110_007A79B0();
-	virtual void vfn_0x114_007A79B0();
-	virtual void vfn_0x118_007A79B0();
-	virtual void vfn_0x11c_007A79B0();
-	virtual void vfn_0x120_007A79B0();
-	virtual void vfn_0x124_007A79B0();
-	virtual void vfn_0x128_007A79B0();
-	virtual void vfn_0x12c_007A79B0();
-	virtual void vfn_0x130_007A79B0();
-	virtual void vfn_0x134_007A79B0();
-	virtual void vfn_0x138_007A79B0();
-	virtual void vfn_0x13c_007A79B0();
-	virtual void vfn_0x140_007A79B0();
-	virtual void vfn_0x144_007A79B0();
-	virtual void vfn_0x148_007A79B0();
-	virtual void vfn_0x14c_007A79B0();
-	virtual void vfn_0x150_007A79B0();
-	virtual void vfn_0x154_007A79B0();
-	virtual void vfn_0x158_007A79B0();
-	virtual void vfn_0x15c_007A79B0();
-	virtual void vfn_0x160_007A79B0();
-	virtual float SizeX();   // 0x164
-	virtual float SizeZ();   // 0x168
-};
 extern cISC43DRender_007A79B0 *g3DRender_007A79B0;    // 0x00B43DD0
 extern cIGZWin *gView3DWin_007A79B0;         // 0x00B43DC8
-extern cISC4City_007A79B0 *gCity_007A79B0;            // 0x00B43CEC
+extern cISC4City *gCity_007A79B0;            // 0x00B43CEC
 
 class cIGZBuffer : public cIGZUnknown
 {
@@ -360,7 +264,7 @@ public:
 	virtual void vfn_0xa4_007A79B0();
 	virtual void vfn_0xa8_007A79B0();
 	virtual void vfn_0xac_007A79B0();
-	virtual void DrawPrimitive(int32_t type, const cS3DVector2_007A79B0 *points, int32_t count);   // 0xb0
+	virtual void DrawPrimitive(int32_t type, const cS3DVector2 *points, int32_t count);   // 0xb0
 	virtual void vfn_0xb4_007A79B0();
 	virtual bool Lock(tSurfaceInfo_007A79B0 *surface, uint32_t flags);   // 0xb8
 	virtual bool Unlock();   // 0xbc
@@ -461,13 +365,13 @@ bool cSC4WinMiniMap_007A79B0::GZPaint()
 		cS3DVector3_007A79B0 origins[4];
 		cS3DVector3_007A79B0 directions[4];
 		float hits[4][3];
-		cS3DVector2_007A79B0 corners[4];
+		cS3DVector2 corners[4];
 
 		cS3DCamera_007A79B0 *camera = renderer->GetCamera();
 		int32_t width = view->GetW();
 		int32_t height = view->GetH();
 		{
-			cS3DVector2_007A79B0 screen_007A79B0(0.0f, 0.0f);
+			cS3DVector2 screen_007A79B0(0.0f, 0.0f);
 			camera->GetEyeRay(&screen_007A79B0, &origins[0], &directions[0]);
 			screen_007A79B0.x = (float)(width - 1);
 			screen_007A79B0.y = 0.0f;
@@ -512,7 +416,7 @@ bool cSC4WinMiniMap_007A79B0::GZPaint()
 
 	if (mFlags & 0x10)
 	{
-		cISC4City_007A79B0 *city = gCity_007A79B0;
+		cISC4City *city = gCity_007A79B0;
 		cIDrivenVehicle_007A79B0 *vehicle = city->GetCitySituationManager()->GetCurrentTarget();
 		if (vehicle)
 		{
@@ -536,7 +440,7 @@ bool cSC4WinMiniMap_007A79B0::GZPaint()
 			float y = (float)height * position.z / city->SizeZ();
 			mBlinkState = !mBlinkState;
 			mCanvas->SetColor(mBlinkState ? 0xffc00000 : 0xffff4040);
-			cS3DVector2_007A79B0 mark[2];
+			cS3DVector2 mark[2];
 			mark[0].x = x - 1.0f;
 			mark[0].y = y - 1.0f;
 			mark[1].x = x + 1.0f;

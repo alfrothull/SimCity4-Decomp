@@ -1,8 +1,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "gzcom.h"
 void *OperatorNew_005E55E0_0061F7C0(unsigned int size);   // 0x005E55E0
 struct cCell_0061F7C0 { int x, z; };
-typedef unsigned int uint32_t;
 // region classes as in the matched 0072B180
 struct tCellRect_0061F7C0
 {
@@ -47,22 +48,12 @@ public:
 	cRZCellMapBool_0061F7C0 mCells_0061F7C0;   // +0x10
 };
 struct tDemolishResult_0061F7C0 { int field_0x00, field_0x04; };
-class cIGZUnknown { public: virtual void vfn_0x0_0061F7C0(); virtual void AddRef(); virtual void Release(); };
 class cLot_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual void vfn_0x18_0061F7C0(); virtual void vfn_0x1c_0061F7C0();
     virtual void vfn_0x20_0061F7C0(); virtual void vfn_0x24_0061F7C0(); virtual void vfn_0x28_0061F7C0(); virtual void vfn_0x2c_0061F7C0();
     virtual void vfn_0x30_0061F7C0(); virtual void vfn_0x34_0061F7C0(); virtual void GetBounds(tCellRect_0061F7C0 *bounds); };
-class cISC4LotManager_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
+class cISC4LotManager { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual cLot_0061F7C0 *GetLot(int x, int z, int flags); };
-class cISC4City_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
-    virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual void vfn_0x18_0061F7C0(); virtual void vfn_0x1c_0061F7C0();
-    virtual void vfn_0x20_0061F7C0(); virtual void vfn_0x24_0061F7C0(); virtual void vfn_0x28_0061F7C0(); virtual void vfn_0x2c_0061F7C0();
-    virtual void vfn_0x30_0061F7C0(); virtual void vfn_0x34_0061F7C0(); virtual void vfn_0x38_0061F7C0(); virtual void vfn_0x3c_0061F7C0();
-    virtual void vfn_0x40_0061F7C0(); virtual void vfn_0x44_0061F7C0(); virtual void vfn_0x48_0061F7C0(); virtual void vfn_0x4c_0061F7C0();
-    virtual void vfn_0x50_0061F7C0(); virtual void vfn_0x54_0061F7C0(); virtual void vfn_0x58_0061F7C0(); virtual void vfn_0x5c_0061F7C0();
-    virtual void vfn_0x60_0061F7C0(); virtual void vfn_0x64_0061F7C0(); virtual void vfn_0x68_0061F7C0(); virtual void vfn_0x6c_0061F7C0();
-    virtual void vfn_0x70_0061F7C0(); virtual void vfn_0x74_0061F7C0(); virtual void vfn_0x78_0061F7C0(); virtual void vfn_0x7c_0061F7C0();
-    virtual void vfn_0x80_0061F7C0(); virtual cISC4LotManager_0061F7C0 *GetLotManager(); };
 class cISC4ZoneManager_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual void vfn_0x18_0061F7C0(); virtual void vfn_0x1c_0061F7C0();
     virtual void vfn_0x20_0061F7C0(); virtual void vfn_0x24_0061F7C0(); virtual void vfn_0x28_0061F7C0(); virtual void vfn_0x2c_0061F7C0();
@@ -90,7 +81,7 @@ public:
 class cISC4Demolition_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0();
     virtual bool DemolishRegion(int a, cSC4CellRegion_0061F7C0 *m, int b, unsigned __int64 flags, cDemolitionFilter_0061F7C0 *f, tDemolishResult_0061F7C0 *result, int p4, int e, int g, int h); };
-extern cISC4City_0061F7C0 *DAT_00b43cec_0061F7C0;   // 0x00B43CEC
+extern cISC4City *DAT_00b43cec_0061F7C0;   // 0x00B43CEC
 extern cISC4OccupantManager_0061F7C0 *DAT_00b43d0c_0061F7C0;   // 0x00B43D0C
 extern cISC4ZoneManager_0061F7C0 *DAT_00b43d14_0061F7C0; // 0x00B43D14
 extern cISC4Demolition_0061F7C0 *DAT_00b43d00_0061F7C0;       // 0x00B43D00
@@ -107,7 +98,7 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, cSC4Ce
 	bounds.bottom = 0;
 	std::vector<cCell_0061F7C0>::const_iterator it = cells.begin();
 	std::vector<cCell_0061F7C0>::const_iterator end = cells.end();
-	cISC4LotManager_0061F7C0 *grid = DAT_00b43cec_0061F7C0->GetLotManager();
+	cISC4LotManager *grid = DAT_00b43cec_0061F7C0->GetLotManager();
 	for (; it != end; ++it)
 	{
 		int x = it->x;

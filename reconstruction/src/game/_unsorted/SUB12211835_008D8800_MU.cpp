@@ -1,20 +1,10 @@
+#include "gzcom.h"
 // RZDrawBltEdge_008D8800 (Mac name, 0x008D8800): draws a frame from a 3x3 grid of source tiles
 // with the edge buffer's pixel colour set first. The first tile is srcRect (its size
 // is the corner size); the corners are blitted once, the edges (and, if asked, the
 // centre) stretched over dstRect. Same shape as RZDrawBltEdge_008D9550.
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef int int32_t;
 
 #include "cRZRect.h"
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x00
-	virtual uint32_t AddRef();                               // +0x04
-	virtual uint32_t Release();                              // +0x08
-};
 
 class cIGZPixelRead_008D8800 : public cIGZUnknown   // TODO(layout): only the slots used here
 {

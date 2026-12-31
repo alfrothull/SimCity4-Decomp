@@ -1,4 +1,5 @@
 #include <vector>
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,9 +10,8 @@ extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 struct ElFlags_007C9600 { unsigned short low : 3; unsigned short visible : 1; unsigned short pending : 1; unsigned short mid : 4; unsigned short lit : 1; unsigned short high : 6; };
 struct GridEl_007C9600 { int a; unsigned short b; union { unsigned short flags; ElFlags_007C9600 bits; }; };
-struct Vec3_007C9600 { float x, y, z; Vec3_007C9600() {} Vec3_007C9600& operator=(const Vec3_007C9600& v) { x = v.x; y = v.y; z = v.z; return *this; } };
 struct Box3_007C9600 {
-  Vec3_007C9600 min; Vec3_007C9600 max;
+  cS3DVector3 min; cS3DVector3 max;
   Box3_007C9600() { min.x = 1.0f; min.y = 1.0f; min.z = 1.0f; max.x = 0.0f; max.y = 0.0f; max.z = 0.0f; }
   bool IsEmpty() const { return min.x > max.x; }
   void Union(const Box3_007C9600& o);
@@ -30,7 +30,7 @@ struct cSC43DRender_007C9600 {
   char p2[0xa0];
   std::vector<Entry_007C9600> changes;   // +0x1c4
   char busy;
-  void FUN_007c95b0_007C9600(int mode, const Vec3_007C9600& lo, const Vec3_007C9600& hi, RObj_007C9600* o, int f);
+  void FUN_007c95b0_007C9600(int mode, const cS3DVector3& lo, const cS3DVector3& hi, RObj_007C9600* o, int f);
   char FUN_007c3790_007C9600(GridEl_007C9600* el, RObj_007C9600* o);
   void FUN_007c2b40_007C9600(RObj_007C9600* o, GridEl_007C9600* el);
   char FUN_007c5540_007C9600(GridEl_007C9600* el);

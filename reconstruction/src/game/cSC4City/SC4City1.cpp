@@ -11,12 +11,16 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZIStream.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZOStream.h"
 
 class cIGZMessage2;
-class cRZMessage2Standard : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard();                    // 0x009134D6
+	cIGZMessage2();                    // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -25,8 +29,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType() const;
 	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
+	virtual bool OpEq(const cIGZMessage2 &other) const;
+	virtual bool OpLess(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1() const;
 	virtual uint32_t GetData1() const;
 	virtual void *GetVoid1() const;
@@ -54,61 +58,7 @@ public:
 	virtual cIGZUnknown *GetIGZUnknown();
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
 };
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard *msg, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget(cRZMessage2Standard *msg, cIGZUnknown *target) = 0;
-};
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
-
-class cIGZIStream;
-class cIGZOStream;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;
-	virtual bool GetUint32(uint32_t &v) = 0;
-	virtual bool GetSint64(int64_t &v) = 0;
-	virtual bool GetUint64(uint64_t &v) = 0;
-	virtual bool GetFloat32(float &v) = 0;
-	virtual bool GetFloat64(double &v) = 0;
-	virtual bool GetRZCharStr(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;
-	virtual bool GetGZSerializable(cIGZUnknown &s) = 0;
-	virtual bool GetVoid(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
 
 class cIGZSerializable : public cIGZUnknown
 {
@@ -119,7 +69,6 @@ public:
 };
 
 struct RetainedRecordData { uint32_t type, group, instance; std::vector<char> data; };
-class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2 *msg) = 0; };
 class cGZPersistResource   // framework base (+0xC, vtable 0xA87590); 0x14 bytes
 {
 public:
@@ -647,7 +596,7 @@ void cSC4City::SetEstablished(bool bEstablished)
 	if ((int)bEstablished != (int)(AT(bool, 0x25) != 0))
 	{
 		AT(bool, 0x25) = bEstablished;
-		cRZMessage2Standard *msg = new cRZMessage2Standard;
+		cIGZMessage2 *msg = new cIGZMessage2;
 		if (msg)
 			msg->AddRef();
 		msg->SetType(bEstablished ? 0x26D31EC4 : 0x26D31EC5);
@@ -723,7 +672,7 @@ void cSC4City::SetCityName(const cIGZString &szName)
 	cIGZString &dest = mCityName;
 	dest = szName;
 	FUN_005F88D0(&mCityName, 0x80);
-	cRZMessage2Standard *msg = new cRZMessage2Standard;
+	cIGZMessage2 *msg = new cIGZMessage2;
 	if (msg)
 		msg->AddRef();
 	msg->SetType(0xAB99380);
@@ -742,7 +691,7 @@ void cSC4City::SetMayorName(const cIGZString &szName)
 	dest = szName;
 	if (mMayorName.size() > 0x80)
 		mMayorName.resize(0x80);
-	cRZMessage2Standard *msg = new cRZMessage2Standard;
+	cIGZMessage2 *msg = new cIGZMessage2;
 	if (msg)
 		msg->AddRef();
 	msg->SetType(0xAB99381);

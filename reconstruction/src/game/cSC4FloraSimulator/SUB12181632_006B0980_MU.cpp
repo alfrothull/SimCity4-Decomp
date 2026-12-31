@@ -1,17 +1,17 @@
 #include <map>
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct V3_14_006B0980 { float x, y, z; };
 struct Info14_006B0980 { char pad[0x30]; float f30; float f34; };
 struct Rng14_006B0980 { double Uniform(); };
 struct Flora14_006B0980 {
     V4 V4 V4 V1 V1 V1
     virtual bool CanPlace_006B0980(unsigned type, float x, float z, int f);
     V1
-    virtual void Place_006B0980(unsigned type, V3_14_006B0980* p, unsigned char f);
+    virtual void Place_006B0980(unsigned type, cS3DVector3* p, unsigned char f);
     char pad[0x84];
     Rng14_006B0980 rng;
     float GetScore_006B0980(unsigned type, float x, float z);
@@ -34,7 +34,7 @@ bool Flora14_006B0980::DropSeed(unsigned type, float x, float z)
             float w = info->f34;
             if ((s - t) * rng.Uniform() < (1.0f - t) * w)
             {
-                V3_14_006B0980 p;
+                cS3DVector3 p;
                 p.x = x;
                 p.y = 0.0f;
                 p.z = z;

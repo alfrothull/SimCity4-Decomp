@@ -1,6 +1,7 @@
 // 00761140: walks the shore's spline and builds the triangle strips of its ripples. Names of the globals' meaning and of the helpers are inferred.
 #include <vector>
 #include <list>
+#include "cGZPersistResourceKey.h"
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl acos(double);
 #pragma intrinsic(sqrt, acos)
@@ -11,7 +12,6 @@ public:
     virtual bool GetSystemService(unsigned long serviceId, unsigned long interfaceId, void** out);
 };
 cIGZFrameWork* FUN_008793ec();
-struct cGZPersistResourceKey { unsigned long type, group, instance; };
 class cIGZTextureLoader {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();

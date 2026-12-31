@@ -2,14 +2,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZWinBtn.h"
+#include "cISC4App.h"
 
-class cIGZWinBtn_0076B110 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0076B110(); virtual void vfn_0x10_0076B110(); virtual void vfn_0x14_0076B110(); virtual void vfn_0x18_0076B110();
-	virtual void vfn_0x1c_0076B110();
-	virtual bool IsOn();   // 0x20
-};
 // the dialog of this window procedure
 class cIGZDialog_0076B110 : public cIGZUnknown
 {
@@ -33,12 +30,6 @@ public:
 	virtual int vfn_0x90();   // 0x90
 	virtual void vfn_0x94(int id);   // 0x94
 };
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0076B110(); virtual void vfn_0x10_0076B110();
-	virtual bool GetSystemService(uint32_t service, uint32_t iid, void **object);   // 0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 // the smart pointer of a system service
 class cService000005A4Ptr_0076B110
@@ -58,10 +49,10 @@ private:
 };
 
 // 0x2c bytes, the class of RZMessage2Standard.cpp
-class cRZMessage2Standard_0076B110 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_0076B110();                // 0x009134D6
+	cIGZMessage2();                // 0x009134D6
 	static void *operator new(size_t size);   // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
@@ -72,23 +63,8 @@ public:
 private:
 	uint8_t pad_0x04[0x2c - 4];
 };
-class cIGZMessageServer2_0076B110 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0076B110();
-	virtual void MessagePost(cRZMessage2Standard_0076B110 *message, uint32_t flags);   // 0x10
-};
-class cISC4App_0076B110 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0076B110(); virtual void vfn_0x10_0076B110(); virtual void vfn_0x14_0076B110(); virtual void vfn_0x18_0076B110();
-	virtual void vfn_0x1c_0076B110(); virtual void vfn_0x20_0076B110(); virtual void vfn_0x24_0076B110(); virtual void vfn_0x28_0076B110();
-	virtual void vfn_0x2c_0076B110(); virtual void vfn_0x30_0076B110(); virtual void vfn_0x34_0076B110(); virtual void vfn_0x38_0076B110();
-	virtual void vfn_0x3c_0076B110(); virtual void vfn_0x40_0076B110();
-	virtual void vfn_0x44();   // 0x44
-};
-extern cIGZMessageServer2_0076B110 *DAT_00b43ccc_0076B110;
-extern cISC4App_0076B110 *DAT_00b43c94_0076B110;
+extern cIGZMessageServer2 *DAT_00b43ccc_0076B110;
+extern cISC4App *DAT_00b43c94_0076B110;
 bool __cdecl FUN_005f98f0_0076B110(uint32_t command, int a, int b, int c, int d, int e);   // 0x005F98F0
 
 class cSC4CreditsWinProc_0076B110 : public cIGZUnknown
@@ -135,7 +111,7 @@ bool cSC4GamePreferencesWinProc_0076B110::HandleControlMessage(uint32_t control,
 	{
 		if (mPreferences)
 		{
-			cRZAutoRefCount<cIGZWinBtn_0076B110> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x4a7f19f2, 0x8810, button.AsPPVoid()))
 			{
 				if (button->IsOn())
@@ -173,12 +149,12 @@ bool cSC4GamePreferencesWinProc_0076B110::HandleControlMessage(uint32_t control,
 			}
 		}
 		// (read before the message is allocated, as in the original)
-		cIGZMessageServer2_0076B110 *server = DAT_00b43ccc_0076B110;
-		cRZAutoRefCount<cRZMessage2Standard_0076B110> message(new cRZMessage2Standard_0076B110());
+		cIGZMessageServer2 *server = DAT_00b43ccc_0076B110;
+		cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
 		message->SetType(0x231bbf91);
 		server->MessagePost(message, 0);
-		cRZAutoRefCount<cISC4App_0076B110> app(DAT_00b43c94_0076B110);
-		app->vfn_0x44();
+		cRZAutoRefCount<cISC4App> app(DAT_00b43c94_0076B110);
+		app->SavePreferences();
 		CloseDialog_0076B110();
 		return true;
 	}

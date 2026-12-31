@@ -1,30 +1,10 @@
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
+#include "cIGZWinTextEdit.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
-class cIGZWin;
-class cIGZWinTextEdit_0076A9D0
-{
-public:
-	V1 V1
-	virtual void Release();                                                 // +0x08
-	V1 V1
-	virtual cIGZWin *AsIGZWin();                                            // +0x14
-};
-class cIGZWin
-{
-public:
-	V16 V16 V4 V1
-	virtual bool GetChildAsRecursive(unsigned int id, unsigned int iid, void **child);            // +0x94
-};
-class cIGZWinMgr
-{
-public:
-	V16 V16 V4 V1
-	virtual void GZSetFocus(cIGZWin *window);                               // +0x94
-};
 class cIGZWinDialog_0076A9D0
 {
 public:
@@ -68,7 +48,7 @@ bool cSC4EstablishCityWinProc::DoWinProcMessage(cIGZWin *window, cGZWinMessage_0
 		case 0x11:
 		{
 			// The window got the focus: pass it on to the edit field of the city's name.
-			cIGZWinTextEdit_0076A9D0 *cityName;
+			cIGZWinTextEdit *cityName;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0xaa4149bf, 0x231a1c57, reinterpret_cast<void **>(&cityName)))
 			{
 				RZGetWindowManager_00913C46_0076A9D0()->GZSetFocus(cityName->AsIGZWin());

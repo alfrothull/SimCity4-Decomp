@@ -11,10 +11,9 @@
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cISC4VisualEffect.h"
+#include "gzcom.h"
 #pragma intrinsic(sqrt, sin, cos, atan2, fabs)
-
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
 extern float DAT_00b0a5a4_005ADD50;                                     // turns for one radian
 extern float DAT_00b0a5a8_005ADD50;                                     // 1.0f
@@ -83,7 +82,7 @@ __forceinline cS3DMatrix3_005ADD50 operator*(const cS3DMatrix3_005ADD50 &a, cons
 inline float Sin_005ADD50(float angle) { return sin(angle); }
 inline float Cos_005ADD50(float angle) { return cos(angle); }
 
-struct cS3DTransform_005ADD50
+struct cS3DTransform
 {
 	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
 
@@ -93,7 +92,7 @@ struct cS3DTransform_005ADD50
 	cS3DVector3_005ADD50 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform_005ADD50()
+	__forceinline cS3DTransform()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -109,8 +108,8 @@ struct cS3DTransform_005ADD50
 		flags = 0;
 		changeCount = 0;
 	}
-	inline cS3DTransform_005ADD50(const cS3DTransform_005ADD50 &o) : changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale) { flags = o.flags; }
-	__forceinline cS3DTransform_005ADD50 &operator=(const cS3DTransform_005ADD50 &o)
+	inline cS3DTransform(const cS3DTransform &o) : changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale) { flags = o.flags; }
+	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
 		rotation = o.rotation;
@@ -162,7 +161,7 @@ struct cS3DTransform_005ADD50
 		flags |= kRotated;
 		++changeCount;
 	}
-	__forceinline void Multiply(const cS3DTransform_005ADD50 &o)
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
 		if (!o.flags)
 			return;
@@ -318,7 +317,7 @@ class cIModelInstance_005ADD50
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24)
-	virtual void SetTransform(const cS3DTransform_005ADD50 &transform) = 0;      // +0x28
+	virtual void SetTransform(const cS3DTransform &transform) = 0;      // +0x28
 	SLOT(0x2c)
 	virtual void Draw(SC4DrawContext_005ADD50 *context, int pass) = 0;           // +0x30
 	SLOT(0x34) SLOT(0x38)
@@ -343,27 +342,6 @@ public:
 #undef SLOT4
 #undef SLOT
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4VisualEffect_005ADD50 : public cIGZUnknown
-{
-public:
-	virtual void Start(int mode);                               // +0x0c
-	virtual void Stop(int mode);                                // +0x10
-	virtual bool IsActive();                                    // +0x14
-	virtual void vfn_0x18();
-	virtual void SetSourceTransform(const cS3DTransform_005ADD50 &transform);   // +0x1c
-	virtual void SetTransform(const cS3DTransform_005ADD50 &transform);  // +0x20
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void SetFloatParams(int parameter, const float *values, int count);   // +0x30
-};
 class cISC4EffectsManager_005ADD50 : public cIGZUnknown
 {
 public:
@@ -371,7 +349,7 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_005ADD50 **effect);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect **effect);   // +0x1c
 };
 extern cISC4EffectsManager_005ADD50 *DAT_00b43d1c_005ADD50;
 // by value: the binary holds the pointer in a register while it gets the out-parameter (also in 0x005AEF20, 0x005AF390)
@@ -390,7 +368,7 @@ struct cSC4MBParticle_005ADD50                                           // see 
 	float rotation;                                             // +0x30
 	float alpha;                                                // +0x34
 	cS3DVector3_005ADD50 colour;                                         // +0x38
-	cRZAutoRefCount<cISC4VisualEffect_005ADD50> effect;                  // +0x44
+	cRZAutoRefCount<cISC4VisualEffect> effect;                  // +0x44
 	float frame;                                                // +0x48
 	float bank;                                                 // +0x4c, in radians
 	float heading;                                              // +0x50, in turns, -999 when it is not known yet
@@ -464,7 +442,7 @@ public:
 	void RenderActiveParticles(SC4DrawContext_005ADD50 *context);
 
 private:
-	void ProcessModelParticle(cSC4MBParticle_005ADD50 *particle, float age, float scale, cS3DVector3_005ADD50 &position, cS3DTransform_005ADD50 &transform);
+	void ProcessModelParticle(cSC4MBParticle_005ADD50 *particle, float age, float scale, cS3DVector3_005ADD50 &position, cS3DTransform &transform);
 	bool ApplyFakePerspective(float viewDepth, const SC4ViewUtilities_005ADD50 *camera, cSC4MBParticle_005ADD50 *particle, cS3DVector3_005ADD50 &position, float &size);
 
 	uint8_t pad_0x000[0x14];
@@ -474,7 +452,7 @@ private:
 	uint8_t pad_0x028[0xb4 - 0x28];
 	cS3DVector3_005ADD50 mCenter;                                        // +0xb4
 	uint8_t pad_0x0c0[0xc4 - 0xc0];
-	cS3DTransform_005ADD50 mTransform;                                   // +0xc4
+	cS3DTransform mTransform;                                   // +0xc4
 	uint8_t pad_0x0fc[0x108 - 0xfc];
 	float mTimeStep;                                            // +0x108
 	int field_0x10c;
@@ -501,9 +479,9 @@ private:
 	float mBoundsScale;                                         // +0x274
 };
 
-inline void cSC4ModelBasedParticlesEffect_005ADD50::ProcessModelParticle(cSC4MBParticle_005ADD50 *particle, float age, float scale, cS3DVector3_005ADD50 &position, cS3DTransform_005ADD50 &transform)
+inline void cSC4ModelBasedParticlesEffect_005ADD50::ProcessModelParticle(cSC4MBParticle_005ADD50 *particle, float age, float scale, cS3DVector3_005ADD50 &position, cS3DTransform &transform)
 {
-	cS3DTransform_005ADD50 local;
+	cS3DTransform local;
 	local.SetScale(scale);
 	float target;
 	if (mDescription->emitterType >= 2 && mDescription->emitterType <= 4)
@@ -561,7 +539,7 @@ inline void cSC4ModelBasedParticlesEffect_005ADD50::ProcessModelParticle(cSC4MBP
 		ApplyWarp_005ADD50(mTime, mDescription->warpWaves, &position);
 	local.SetPosition(position);
 
-	cS3DTransform_005ADD50 result(mTransform);
+	cS3DTransform result(mTransform);
 	result.Multiply(local);
 	transform = result;
 	mBounds.Add(transform.position);
@@ -592,19 +570,19 @@ inline bool cSC4ModelBasedParticlesEffect_005ADD50::ApplyFakePerspective(float v
 			particle->velocity -= 2.0f * speed * camera->direction;
 			particle->velocity += mFakePerspective->bounce * camera->right * offsetRight;
 			particle->velocity += mFakePerspective->bounce * camera->up * offsetUp;
-			cRZAutoRefCount<cISC4VisualEffect_005ADD50> collision;
+			cRZAutoRefCount<cISC4VisualEffect> collision;
 			cISC4EffectsManager_005ADD50 *effects = GetEffectsManager_005ADD50();
-			if (effects->CreateVisualEffect("camera_collision", reinterpret_cast<cISC4VisualEffect_005ADD50 **>(collision.AsPPVoid())))
+			if (effects->CreateVisualEffect("camera_collision", reinterpret_cast<cISC4VisualEffect **>(collision.AsPPVoid())))
 			{
-				cS3DTransform_005ADD50 transform;
+				cS3DTransform transform;
 				transform.SetPosition(position);
-				collision->SetTransform(transform);
+				collision->SetSourceTransform(transform);
 				collision->Start(mStartMode);
 			}
 		}
 		else
 		{
-			if (particle->effect && particle->effect->IsActive())
+			if (particle->effect && particle->effect->IsStarted())
 			{
 				particle->effect->Stop(mStopMode);
 				particle->effect = 0;
@@ -653,7 +631,7 @@ void cSC4ModelBasedParticlesEffect_005ADD50::RenderActiveParticles(SC4DrawContex
 		float size = EvaluateCurve_005ADD50(mDescription->sizeCurve, t) * particle->size * 0.02;
 		if (mDescription->HasFakePerspective() && !ApplyFakePerspective(viewDepth, context->camera, particle, position, size))
 			continue;
-		cS3DTransform_005ADD50 transform;
+		cS3DTransform transform;
 		ProcessModelParticle(particle, t, size, position, transform);
 
 		const cS3DVector3_005ADD50 colour = EvaluateCurve_005ADD50(mDescription->colourCurve, lastColour, t) * particle->colour;
@@ -701,19 +679,19 @@ void cSC4ModelBasedParticlesEffect_005ADD50::RenderActiveParticles(SC4DrawContex
 			mModel->Draw(context, 0);
 		}
 
-		if (particle->effect && particle->effect->IsActive())
+		if (particle->effect && particle->effect->IsStarted())
 		{
-			cISC4VisualEffect_005ADD50 *effect = particle->effect;
+			cISC4VisualEffect *effect = particle->effect;
 			if (mDescription->PassesAlpha())
 				effect->SetFloatParams(3, &alpha, 1);
 			if (mDescription->AttachesByPosition())
 			{
-				cS3DTransform_005ADD50 source;
+				cS3DTransform source;
 				source.SetPosition(transform.position);
-				effect->SetSourceTransform(source);
+				effect->SetEffectTransform(source);
 			}
 			else
-				effect->SetTransform(transform);
+				effect->SetSourceTransform(transform);
 		}
 	}
 

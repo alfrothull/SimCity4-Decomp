@@ -7,6 +7,10 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4Lot.h"
+#include "cISC4Occupant.h"
+#include "cISC4View3DWin.h"
 
 // 0x454BB0
 inline bool operator!=(const cRZString &a, const cRZString &b)
@@ -16,6 +20,34 @@ inline bool operator!=(const cRZString &a, const cRZString &b)
 class cSLString : public cRZString
 {
 public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual void FromChar(const char *otherStr);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual cIGZString &Sprintf(const char *format, ...);
 	cSLString(uint32_t group, uint32_t instance, bool load);   // 0x603580
 private:
 	uint32_t mType, mGroup, mInstance;
@@ -74,29 +106,6 @@ public:
 
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISC4Occupant
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT(40)
-	virtual void SetHighlight(int type, int flags);     // +0x44
-};
-class cISC4BuildingOccupant
-{
-public:
-	SLOT(00) SLOT(04) SLOT(08)
-	virtual cISC4Occupant *AsOccupant();                // +0x0c
-};
-class cISC4Lot
-{
-public:
-	SLOT(00)
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT(b0) SLOT(b4)
-	virtual void *vfn_0xb8(int index);
-	SLOT(bc)
-	virtual cISC4BuildingOccupant *GetBuilding();       // +0xc0
-};
 typedef std::set<cRZAutoRefCount<cISC4Lot> > tLotSet;
 
 struct tZoneData
@@ -129,16 +138,6 @@ class cISoundPlayer
 public:
 	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24) SLOT(28)
 	virtual void Play(int a, uint32_t sound, int b, int c, int d);   // +0x2c
-};
-class cISC4View3DWin
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9)
-	virtual void SetCursorText(uint32_t id, int a, int b, const cIGZString *text, int c);   // +0xa0
-	virtual void ClearCursorText(uint32_t id);          // +0xa4
-	virtual void vfn_0xa8(int cost, int a);
-	virtual void SetCostIndicator(int cost);                     // +0xac
-	virtual void vfn_0xb0(int a);
 };
 class cISC4ZoneDeveloper
 {
@@ -246,7 +245,7 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 			occupant->AsOccupant()->SetHighlight(5, 0);
 			++lotCount;
 		}
-		else if (lot->vfn_0xb8(0))
+		else if (lot->GetBuildingType(0))
 			hasBuilding = true;
 	}
 	if (hasBuilding && lotCount == 0)
@@ -328,9 +327,9 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 			mView->SetCursorText(0xa9c87cf4, 0, 0, &mCursorText, 1);
 		}
 		if (mZoneType == 0 && failureReason == 1)
-			mView->vfn_0xa8(static_cast<int>(cost), 0);
+			mView->SetCostIndicator(static_cast<int>(cost), 0);
 		else
-			mView->vfn_0xb0(0);
+			mView->ClearCostIndicator(0);
 	}
 	return allowed;
 }

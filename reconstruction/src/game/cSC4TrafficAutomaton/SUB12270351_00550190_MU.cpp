@@ -1,5 +1,6 @@
 // cSC4TrafficAutomaton_00550190::DoStraightLineTick: moves the automaton straight towards its target over the terrain.
 #include <math.h>
+#include "cISC4City.h"
 #pragma intrinsic(sqrt)
 
 extern const float DAT_00b0a07c_00550190;    // 1.0f
@@ -27,7 +28,7 @@ struct cS3DVector3_00550190
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4TrafficNetwork_00550190
+class cISC4TrafficNetwork
 {
 public:
 	V16 V1 V1
@@ -35,16 +36,7 @@ public:
 	V16 V4 V4 V1
 	virtual bool ConstrainVectorToNetworkTile(const cS3DVector3_00550190 &from, cS3DVector3_00550190 &to, int surfaces);   // +0xb0
 };
-class cISC4City_00550190
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_00550190 *GetTrafficNetwork();                         // +0xa0
-	V16 V16 V16
-	virtual float SizeX();                                                   // +0x164
-	virtual float SizeZ();                                                   // +0x168
-};
-extern cISC4City_00550190 *DAT_00b43cec_00550190;
+extern cISC4City *DAT_00b43cec_00550190;
 
 class cSC4TrafficAutomaton_00550190
 {
@@ -105,7 +97,7 @@ bool cSC4TrafficAutomaton_00550190::DoStraightLineTick(float distance)
 		if (next.x < 0.0f || next.z < 0.0f || DAT_00b43cec_00550190->SizeX() <= next.x || DAT_00b43cec_00550190->SizeZ() <= next.z)
 			return false;
 		UpdateOrientation_00550190(next, direction_00550190);
-		cISC4TrafficNetwork_00550190 *automataManager = DAT_00b43cec_00550190->GetTrafficNetwork();
+		cISC4TrafficNetwork *automataManager = DAT_00b43cec_00550190->GetTrafficNetwork();
 		if (!CheckAutomataFlag_00550190(0x20000))
 		{
 			int surfaces = vfn_0x234_00550190() ? 2 : 0xc49;

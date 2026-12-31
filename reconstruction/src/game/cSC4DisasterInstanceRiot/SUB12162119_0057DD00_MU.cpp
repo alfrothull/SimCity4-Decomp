@@ -1,5 +1,7 @@
 #include <list>
-struct cS3DVector3_844_0057DD00 { float x, y, z; cS3DVector3_844_0057DD00(float a, float b, float c) : x(a), y(b), z(c) {} };
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+
 struct cRotation_844_0057DD00 { int x, y, z; cRotation_844_0057DD00(int a, int b, int c) : x(a), y(b), z(c) {} };
 struct cISC4Occupant_844_0057DD00 {
     virtual void QueryInterface();
@@ -38,7 +40,7 @@ struct cISC4NetworkManager_844_0057DD00 {
 struct cISC4OccupantManager_844_0057DD00 {
     virtual void v00_0057DD00(); virtual void v01_0057DD00(); virtual void v02_0057DD00(); virtual void v03_0057DD00(); virtual void v04_0057DD00(); virtual void v05_0057DD00(); virtual void v06_0057DD00(); virtual void v07_0057DD00();
     virtual void v08_0057DD00(); virtual void v09_0057DD00(); virtual void v0a_0057DD00(); virtual void v0b_0057DD00(); virtual void v0c_0057DD00(); virtual void v0d_0057DD00(); virtual void v0e_0057DD00();
-    virtual cISC4Occupant_844_0057DD00 *CreateOccupant(unsigned type, const cS3DVector3_844_0057DD00 &pos, int n, const cRotation_844_0057DD00 &rot, int a, int b, int c);
+    virtual cISC4Occupant_844_0057DD00 *CreateOccupant(unsigned type, const cS3DVector3 &pos, int n, const cRotation_844_0057DD00 &rot, int a, int b, int c);
 };
 struct cISC4AutomataManager_844_0057DD00 {
     virtual void v00_0057DD00(); virtual void v01_0057DD00(); virtual void v02_0057DD00(); virtual void v03_0057DD00(); virtual void v04_0057DD00(); virtual void v05_0057DD00(); virtual void v06_0057DD00(); virtual void v07_0057DD00();
@@ -68,7 +70,6 @@ struct cISTETerrain_844_0057DD00 {
     virtual void v08_0057DD00(); virtual void v09_0057DD00(); virtual void v0a_0057DD00(); virtual void v0b_0057DD00(); virtual void v0c_0057DD00();
     virtual float GetAltitude(float x, float z);
 };
-struct cRZRandom_844_0057DD00 { double RandomDoubleUniform(); };
 struct cSC4CurveFunction_844_0057DD00 { float GetOutputValue(float x); };
 
 template <class T> struct cRZAutoRefCount_844_0057DD00 {
@@ -90,7 +91,7 @@ extern cISC4NetworkManager_844_0057DD00 *DAT_00b43d98_0057DD00;
 extern cISC4City_844_0057DD00 *DAT_00b43cec_0057DD00;
 extern cISTETerrain_844_0057DD00 *DAT_00b43cf4_0057DD00;
 extern float DAT_00b22b7c_0057DD00;
-extern cRZRandom_844_0057DD00 DAT_00b22b80_0057DD00;
+extern cRZRandom DAT_00b22b80_0057DD00;
 extern unsigned DAT_00b0a1ec_0057DD00;
 
 struct Riot844_0057DD00 {
@@ -118,7 +119,7 @@ bool Riot844_0057DD00::AddRiotLeader(unsigned x, unsigned z, bool b)
     if (leaders.size() >= DAT_00b0a1ec_0057DD00)
         return false;
     cISC4OccupantManager_844_0057DD00 *om = DAT_00b43cec_0057DD00->GetOccupantManager();
-    cS3DVector3_844_0057DD00 pos(DAT_00b22b7c_0057DD00, DAT_00b22b7c_0057DD00, DAT_00b22b7c_0057DD00);
+    cS3DVector3 pos(DAT_00b22b7c_0057DD00, DAT_00b22b7c_0057DD00, DAT_00b22b7c_0057DD00);
     DAT_00b43cec_0057DD00->GetTerrainPosition(x, z, &pos.x, &pos.z);
     pos.x += DAT_00b22b80_0057DD00.RandomDoubleUniform() * 16.0;
     pos.z += DAT_00b22b80_0057DD00.RandomDoubleUniform() * 16.0;

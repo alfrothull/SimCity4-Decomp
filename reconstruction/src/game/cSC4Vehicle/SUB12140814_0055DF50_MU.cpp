@@ -1,4 +1,5 @@
 //@@block 0055DF50
+#include "cS3DVector3.h"
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,7 +10,6 @@
 #endif
 extern "C" double __cdecl asin(double);
 #pragma intrinsic(asin)
-struct V3_DF5_0055DF50 { float x, y, z; V3_DF5_0055DF50() {} V3_DF5_0055DF50(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Has_DF5_0055DF50 { V16 V4 V1 V1 virtual bool Has(int k); };
 struct Cty_DF5_0055DF50 { V64 V16 V16 V1 V1 virtual bool In(float x, float z); };
 struct Ter_DF5_0055DF50 { V4 V4 V4 V1 virtual float Alt(float x, float z); };
@@ -21,11 +21,11 @@ extern float DAT_00b21cfc_0055DF50;
 extern float DAT_00b21cf8_0055DF50;
 extern float DAT_00a81054_0055DF50;
 extern float DAT_00a81228_0055DF50;
-struct Vec_DF5_0055DF50 { V3_DF5_0055DF50* b; V3_DF5_0055DF50* e; __forceinline unsigned int size() const { return e - b; } };
+struct Vec_DF5_0055DF50 { cS3DVector3* b; cS3DVector3* e; __forceinline unsigned int size() const { return e - b; } };
 struct A_DF5_0055DF50 {
     V16 V4 V4 V4 V1 V1 V1 virtual bool Flag(int f);
     V16 V4 V4 V1 V1 V1 virtual int Kind_0055DF50();
-    char pad_u1[0x3c]; V3_DF5_0055DF50 pos; char pad_0x4c[0x5c - 0x4c]; float f5c; char pad_0x60[0x1ec - 0x60];
+    char pad_u1[0x3c]; cS3DVector3 pos; char pad_0x4c[0x5c - 0x4c]; float f5c; char pad_0x60[0x1ec - 0x60];
     Has_DF5_0055DF50* h; char pad_u2[4]; unsigned char b1f4, b1f5; char pad_u3[2]; Vec_DF5_0055DF50* vec;
     float Base();
     float GetSpeedModifier();

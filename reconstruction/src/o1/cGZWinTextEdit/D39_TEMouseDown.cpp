@@ -1,4 +1,5 @@
 // flags: o1
+#include "cRZTimer.h"
 // NM 009BCBC5 cGZWinTextEdit::AvailW: orig 73 B, ours 75 B, 21 diff lines; width minus gutters and vertical scrollbar
 // NM 009BCC0E cTEOuter::AvailH: orig 73 B, ours 75 B, 21 diff lines; height minus gutters and horizontal scrollbar
 // NM 009BCE3D cGZWinTextEdit::PlaceScrollbars: orig 454 B, ours 409 B, 33 diff lines; sets areas of the two scrollbars
@@ -50,7 +51,6 @@ template <int O, class R, class A, class B, class C, class D, class E, class F, 
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I, class J, class K> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f, G g, H h, I i, J j, K k) { return ((VT11<O, R, A, B, C, D, E, F, G, H, I, J, K> *)o)->s(a, b, c, d, e, f, g, h, i, j, k); }
 
 #include <vector>
-struct cSpinTimerX { void *p; bool Running(); unsigned GetElapsedTime(); void Reset(); void Start(); };   // 0x0088FEFB, 0x00890198, 0x0088FF0A, 0x0089058F
 struct TE;
 struct TE
 { char pad_0x0[0x4c]; int f_0x4c; char pad_0x50[0xcc]; unsigned f_0x11c; unsigned f_0x120; unsigned f_0x124; unsigned f_0x128; char pad_0x12c[0x44]; int f_0x170; char pad_0x174[0xac]; unsigned f_0x220; 
@@ -101,8 +101,8 @@ bool TE::GZOnMouseDownL(int x, int z, unsigned flags)
 	if (f_0x128 & 1)
 	{
 		bool dbl = false;
-		cSpinTimerX *t = (cSpinTimerX *)((char *)this + 0x208);
-		if (t->Running())
+		cRZTimer *t = (cRZTimer *)((char *)this + 0x208);
+		if (t->IsTimerRunning())
 		{
 			if (t->GetElapsedTime() < f_0x220)
 			{
@@ -110,10 +110,10 @@ bool TE::GZOnMouseDownL(int x, int z, unsigned flags)
 				t->Reset();
 			}
 			else
-				t->Start();
+				t->Restart();
 		}
 		else
-			t->Start();
+			t->Restart();
 		CaptureMouse();
 		int a, b;
 		vcall<0xec, void>((char *)this + 0xd8, &a, &b, x, z);

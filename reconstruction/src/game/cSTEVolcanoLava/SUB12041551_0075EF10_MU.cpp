@@ -1,4 +1,5 @@
-struct Vec3L_0075EF10 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct XformL_0075EF10 {
     unsigned char n; unsigned char flags; short pad;
     float r[9];
@@ -64,7 +65,7 @@ void Lava_0075EF10::AddSteamEffect(int x, int z)
         {
             map[k] = info;
             info.inst->SetParam(0x69e65264, key);
-            Vec3L_0075EF10 v;
+            cS3DVector3 v;
             v.x = (float)x * m1c;
             v.z = (float)z * m1c;
             XformL_0075EF10 t;

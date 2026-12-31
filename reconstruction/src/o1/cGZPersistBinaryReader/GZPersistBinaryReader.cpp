@@ -10,8 +10,9 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
+#include "cIGZIStream.h"
 
-class cIGZSerializable;
 class cIGZPersistResource2;
 class cIGZPersistReader;
 
@@ -40,38 +41,12 @@ public:
 	T *p;
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 class cIGZPersistSerializable2 : public cIGZUnknown
 {
 public:
 	virtual bool Read(cIGZPersistReader *reader) = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &out) = 0;
-	virtual bool GetUint8(uint8_t &out) = 0;
-	virtual bool GetSint16(int16_t &out) = 0;
-	virtual bool GetUint16(uint16_t &out) = 0;
-	virtual bool GetSint32(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64(int64_t &out) = 0;
-	virtual bool GetUint64(uint64_t &out) = 0;
-	virtual bool GetFloat32(float &out) = 0;
-	virtual bool GetFloat64(double &out) = 0;
-	virtual bool GetRZCharStr(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &out) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &out) = 0;
-	virtual bool GetVoid(void *buffer, uint32_t size) = 0;
 };
 
 struct cGZPersistTypeInfo

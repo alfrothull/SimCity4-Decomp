@@ -7,6 +7,7 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
 
 extern const uint32_t kViewMessageTypes_00ABC070_007F0A70[0x84];
 
@@ -20,7 +21,6 @@ public:
 
     char pad_0x04[0xd8 - 4];
 };
-class cSpinTimer_7F0A70_007F0A70 { public: cSpinTimer_7F0A70_007F0A70(int mode); int mode; int pad; unsigned __int64 start, total; };   // 0x0088FEDF
 struct MsgNotify_7F0A70_007F0A70 { int set[3]; MsgNotify_7F0A70_007F0A70(); bool AddMessageTypes(const unsigned *types, unsigned count); };   // 0x00913603 / 0x00913628
 // a value and the command or button id it belongs to, 25 in a row from 0x20c
 struct sIdValue_007F0A70 {
@@ -51,7 +51,7 @@ public:
 
     bool flag_0xe4_007F0A70, flag_0xe5_007F0A70;
     int field_0xe8_007F0A70, field_0xec_007F0A70, field_0xf0_007F0A70, field_0xf4_007F0A70, field_0xf8_007F0A70, field_0xfc_007F0A70;
-    cSpinTimer_7F0A70_007F0A70 timer100_007F0A70;
+    cRZTimer timer100_007F0A70;
     bool flag_0x118_007F0A70;
     int field_0x11c_007F0A70, field_0x120_007F0A70;
     bool flag_0x124_007F0A70, flag_0x125_007F0A70, flag_0x126_007F0A70;
@@ -60,7 +60,7 @@ public:
     std::list<int> list14c;
     int field_0x150_007F0A70, field_0x154_007F0A70, field_0x158_007F0A70;
     bool flag_0x15c_007F0A70;
-    cSpinTimer_7F0A70_007F0A70 timer160_007F0A70;
+    cRZTimer timer160_007F0A70;
     bool flag_0x178_007F0A70;
     int field_0x17c_007F0A70;
     int pad_0x180;

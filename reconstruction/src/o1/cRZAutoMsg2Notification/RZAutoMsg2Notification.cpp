@@ -4,32 +4,11 @@
 // helper's constructor and destructor are out of line (game-code copies).
 #include <set>
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZMessageServer2.h"
 
 class cIGZMessageTarget2;
 
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;
-};
-
-// (cRZSysServPtr, under a name of its own: the original has two copies of this
-// instantiation's constructor and destructor, and the library placement owns
-// the real name; these calls go to the game-code copies, 0x00449690 and
-// 0x004495C0, which a distinct name lets check.py bind by address)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZMessageServer2, 0x652294C7, 0x04FA845B> cMessageServer2Ptr;
 

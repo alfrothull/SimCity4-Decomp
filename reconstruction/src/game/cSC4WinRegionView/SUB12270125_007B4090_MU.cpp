@@ -1,14 +1,7 @@
 // cSC4WinRegionView_007B4090::cSC4WinRegionView_007B4090
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-class cIGZBuffer
-{
-public:
-	virtual bool QueryInterface(unsigned int riid, void **ppvObj);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
+#include "cIGZBuffer.h"
 
 class cRegionTile_007B4090;
 

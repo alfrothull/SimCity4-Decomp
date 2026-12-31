@@ -1,34 +1,27 @@
 #include <vector>
-struct cISCProperty_0068D700;
-struct cISCPropertyHolder_0068D700 {
-    virtual void v00_0068D700(); virtual void v04_0068D700(); virtual void v08_0068D700();
-    virtual bool HasProperty(unsigned id);
-    virtual void v10_0068D700(); virtual void v14_0068D700(); virtual void v18_0068D700(); virtual void v1c_0068D700(); virtual void v20_0068D700();
-    virtual cISCProperty_0068D700* GetProperty(unsigned id);
-};
+#include "cISCProperty.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCPropertyHolder.h"
+struct cISCProperty;
 struct cISC4Resource_0068D700 {
     virtual void QI_0068D700(); virtual void AddRef(); virtual void Release();
     virtual void v0c_0068D700(); virtual void v10_0068D700(); virtual void v14_0068D700(); virtual void v18_0068D700();
-    virtual cISCPropertyHolder_0068D700* AsPropertyHolder();
+    virtual cISCPropertyHolder* AsPropertyHolder();
 };
-struct ResKey_0068D700 { unsigned type, group, instance; };
-struct cIGZPersistResourceManager_0068D700 {
-    virtual void v00_0068D700(); virtual void v04_0068D700(); virtual void v08_0068D700();
-    virtual bool GetResource(ResKey_0068D700* key, unsigned iid, cISC4Resource_0068D700** out, int a, int b);
-};
-extern cIGZPersistResourceManager_0068D700* gResourceManager_0068D700;
+struct cGZPersistResourceKey { unsigned type, group, instance; };
+extern cIGZPersistResourceManager* gResourceManager_0068D700;
 struct ResourceHolder_0068D700 { cISC4Resource_0068D700* p; ResourceHolder_0068D700() : p(0) {} ~ResourceHolder_0068D700() { if (p) p->Release(); } cISC4Resource_0068D700* operator->() { return p; } };
 struct cSC4ResponseCurve_0068D700 {
     std::vector<float> points;
     int pointCount;
     cSC4ResponseCurve_0068D700();
-    bool Init(cISCProperty_0068D700* p);
-    bool Load(ResKey_0068D700* key, unsigned id);
+    bool Init(cISCProperty* p);
+    bool Load(cGZPersistResourceKey* key, unsigned id);
 };
-bool GetPropertyFloat_0068D700(cISCPropertyHolder_0068D700* p, unsigned id, float* out);
-bool GetPropertyInt_0068D700(cISCPropertyHolder_0068D700* p, unsigned id, int* out);
-bool GetPropertyInts_0068D700(cISCPropertyHolder_0068D700* p, unsigned id, std::vector<int>& out);
-bool GetPropertyUints_0068D700(cISCPropertyHolder_0068D700* p, unsigned id, std::vector<int>& out);
+bool GetPropertyFloat_0068D700(cISCPropertyHolder* p, unsigned id, float* out);
+bool GetPropertyInt_0068D700(cISCPropertyHolder* p, unsigned id, int* out);
+bool GetPropertyInts_0068D700(cISCPropertyHolder* p, unsigned id, std::vector<int>& out);
+bool GetPropertyUints_0068D700(cISCPropertyHolder* p, unsigned id, std::vector<int>& out);
 struct AuraEntry_0068D700 { int key, kind, pad_0x08, value, pad_0x10; };
 extern AuraEntry_0068D700 gAuraTable_0068D700[];
 struct cSC4AuraSimulator_0068D700 {
@@ -45,9 +38,9 @@ struct cSC4AuraSimulator_0068D700 {
     void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$0068D700")
-static void LoadCurve_0068D700(cISCPropertyHolder_0068D700* p, unsigned id, cSC4ResponseCurve_0068D700** out)
+static void LoadCurve_0068D700(cISCPropertyHolder* p, unsigned id, cSC4ResponseCurve_0068D700** out)
 {
-    cISCProperty_0068D700* prop = p->GetProperty(id);
+    cISCProperty* prop = p->GetProperty(id);
     if (prop) {
         if (!*out)
             *out = new cSC4ResponseCurve_0068D700;
@@ -62,12 +55,12 @@ static void LoadCurve_0068D700(cISCPropertyHolder_0068D700* p, unsigned id, cSC4
 void cSC4AuraSimulator_0068D700::ReadSimulatorTunableValues()
 {
     ResourceHolder_0068D700 resource;
-    cISCPropertyHolder_0068D700* holder = 0;
-    ResKey_0068D700 key;
+    cISCPropertyHolder* holder = 0;
+    cGZPersistResourceKey key;
     key.type = 0x6534284a;
     key.group = 0xe7e2c2db;
     key.instance = 0xaa023079;
-    if (gResourceManager_0068D700->GetResource(&key, 0xa52160f5, &resource.p, 0, 0))
+    if (gResourceManager_0068D700->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&resource.p), 0, 0))
         holder = resource->AsPropertyHolder();
     if (!holder)
         return;

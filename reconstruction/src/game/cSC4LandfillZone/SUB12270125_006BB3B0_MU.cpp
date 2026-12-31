@@ -1,6 +1,6 @@
 // cSC4LandfillZone_006BB3B0::AddZot: puts the zone's zot over the region cell nearest to the centre of its bounds
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cISTETerrain.h"
 
 struct cRZRect
 {
@@ -124,16 +124,6 @@ public:
 	virtual void vfn_0x2c_006BB3B0();
 	virtual void SetState(int state);   // +0x30
 };
-class cISTETerrain_006BB3B0
-{
-public:
-	virtual void vfn_0x00_006BB3B0(); virtual void vfn_0x04_006BB3B0(); virtual void vfn_0x08_006BB3B0(); virtual void vfn_0x0c_006BB3B0();
-	virtual void vfn_0x10_006BB3B0(); virtual void vfn_0x14_006BB3B0(); virtual void vfn_0x18_006BB3B0(); virtual void vfn_0x1c_006BB3B0();
-	virtual void vfn_0x20_006BB3B0(); virtual void vfn_0x24_006BB3B0(); virtual void vfn_0x28_006BB3B0(); virtual void vfn_0x2c_006BB3B0();
-	virtual void vfn_0x30_006BB3B0(); virtual void vfn_0x34_006BB3B0(); virtual void vfn_0x38_006BB3B0(); virtual void vfn_0x3c_006BB3B0();
-	virtual void vfn_0x40_006BB3B0(); virtual void vfn_0x44_006BB3B0(); virtual void vfn_0x48_006BB3B0();
-	virtual float GetAltitudeAtNearestGrid(float x, float z);   // +0x4c
-};
 class cISC4PropManager_006BB3B0
 {
 public:
@@ -181,7 +171,7 @@ struct cZotSettings_006BB3B0
 	char pad_0x00[0x10];
 	int zoom;   // +0x10
 };
-extern cISTETerrain_006BB3B0 *gTerrain_006BB3B0;        // 0x00B43CF4
+extern cISTETerrain *gTerrain_006BB3B0;        // 0x00B43CF4
 extern cISC4PropManager_006BB3B0 *gPropManager_006BB3B0;  // 0x00B43D10
 extern cZotSettings_006BB3B0 *gZotSettings_006BB3B0;    // 0x00B43DD8
 

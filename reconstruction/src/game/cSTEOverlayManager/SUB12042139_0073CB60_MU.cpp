@@ -1,4 +1,6 @@
 //@@block 0073CB60
+#include "cS3DVector3.h"
+
 template <class T> struct W_prmw_0073CB60 { T v; W_prmw_0073CB60() {} W_prmw_0073CB60(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0073CB60 &operator=(T x) { v = x; return *this; } };
 struct IGZUnk_0073CB60 { virtual bool QueryInterface(unsigned int, void **); virtual int AddRef(); virtual int Release(); };
 template <class T> struct ARef_0073CB60 {
@@ -31,24 +33,9 @@ struct SimHolder_0073CB60 { char pad_0xad[0x18]; SimInner_0073CB60 *inner; };
 extern IView_0073CB60 *g_view_b43cf4_0073CB60;
 extern IMsgSrv_0073CB60 *g_msg_b43ccc_0073CB60;
 extern SimHolder_0073CB60 *g_sim_b43cc4_0073CB60;
-struct Vec3_0073CB60 {
-    float x, y, z;
-    Vec3_0073CB60() {}
-    Vec3_0073CB60(float a, float b, float c) { x = a; y = b; z = c; }
-    Vec3_0073CB60 operator*(float s) const { return Vec3_0073CB60(x * s, y * s, z * s); }
-    Vec3_0073CB60 mul_0073CB60(float s) const { Vec3_0073CB60 r; r.x = x * s; r.y = y * s; r.z = z * s; return r; }
-};
-struct Vec3b_0073CB60 {
-    float x, y, z;
-    Vec3b_0073CB60() {}
-    Vec3b_0073CB60(float a, float b, float c) { x = a; y = b; z = c; }
-    Vec3b_0073CB60(const Vec3b_0073CB60& o) { x = o.x; y = o.y; z = o.z; }
-    Vec3b_0073CB60& operator=(const Vec3b_0073CB60& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    Vec3b_0073CB60 operator*(float s) const { return Vec3b_0073CB60(x * s, y * s, z * s); }
-};
-inline Vec3_0073CB60 operator*(float s, const Vec3_0073CB60& v) { return Vec3_0073CB60(v.x * s, v.y * s, v.z * s); }
+inline cS3DVector3 operator*(float s, const cS3DVector3& v) { return cS3DVector3(v.x * s, v.y * s, v.z * s); }
 struct Vec3c_0073CB60 { float v[3]; Vec3c_0073CB60(float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
-    Vec3_0073CB60 operator*(float s) const { return Vec3_0073CB60(v[0] * s, v[1] * s, v[2] * s); }
+    cS3DVector3 operator*(float s) const { return cS3DVector3(v[0] * s, v[1] * s, v[2] * s); }
 };
 struct IRect_0073CB60 {
     int x0, y0, x1, y1;
@@ -64,7 +51,7 @@ public:
     void InitVec_0073CB60();
     char pad_0xad0[0x10]; char client[4]; bool b14; bool b15; bool b16; char pad17;
     int i18; int i1c; char pad_0x20[0x5c - 0x20];
-    int w; int h; float scale; float inv; Vec3_0073CB60 ext; IRect_0073CB60 rect;
+    int w; int h; float scale; float inv; cS3DVector3 ext; IRect_0073CB60 rect;
     ARef_0073CB60<IView_0073CB60> view; ARef_0073CB60<IGZUnk_0073CB60> obj; ARef_0073CB60<ITexFac_0073CB60> fac; int i94;
     char pad_0x98[0xd4 - 0x98]; TBS_0073CB60 tbs;
 };
@@ -86,7 +73,7 @@ void cSTEOverlayManager_0073CB60::Init(IGZUnk_0073CB60 *p, bool b1, bool b2)
     float s = view.p->GetScale();
     scale = s;
     inv = 1.0f / s;
-    *(Vec3b_0073CB60*)&ext = Vec3b_0073CB60((float)w, (float)w, (float)h) * s;
+    *(cS3DVector3*)&ext = cS3DVector3((float)w, (float)w, (float)h) * s;
     rect = IRect_0073CB60(0, 0, w, h);
     {
         ITexFac_0073CB60 *f = fac.p;

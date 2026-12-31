@@ -1,3 +1,4 @@
+#include "cGZPersistResourceKey.h"
 //@@block 006C4A20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -5,7 +6,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cGZPersistResourceKey { unsigned type, group, instance; cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {} };
 struct PV_C4A_006C4A20 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual float *Floats(); };
 struct PP_C4A_006C4A20 { V4 V1 virtual PV_C4A_006C4A20 *Val(); };
 struct PH_C4A_006C4A20 { V4 V4 V1 virtual PP_C4A_006C4A20 *Get(unsigned id); };

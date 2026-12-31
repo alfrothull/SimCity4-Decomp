@@ -2,40 +2,27 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cISC4App.h"
 
-class cIGZAllocatorService_00412530 : public cIGZUnknown
-{
-public:
-	virtual void *Allocate(uint32_t size) = 0;   // +0x0C
-	virtual void Deallocate(void *p) = 0;        // +0x10
-};
 class cIGZCityLocation_00412530 : public cIGZUnknown
 {
 public:
 	virtual void SetPosition(float x, float z) = 0;   // +0x0C
 };
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0C
-};
 cIGZCOM *RZGetCOM_00412530();   // 0x0090DDF1
 
 struct cAllocatorServiceHolder_00412530
 {
-	cIGZAllocatorService_00412530 *p;
+	cIGZAllocatorService *p;
 	cAllocatorServiceHolder_00412530() : p(0) {}
 	~cAllocatorServiceHolder_00412530();   // 0x00411870
 };
 // list allocator of the game's containers: the framework's allocator service, looked up once per element type
-template <class T, cIGZAllocatorService_00412530 *&sService> class ListAlloc_00412530
+template <class T, cIGZAllocatorService *&sService> class ListAlloc_00412530
 {
 public:
 	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
@@ -47,7 +34,7 @@ public:
 	template <class U> ListAlloc_00412530(const ListAlloc_00412530<U, sService> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00412530 *Service_00412530()
+	static cIGZAllocatorService *Service_00412530()
 	{
 		if (sService == 0)
 		{
@@ -65,13 +52,13 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 };
-template <class T, class U, cIGZAllocatorService_00412530 *&s> inline bool operator==(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return true; }
-template <class T, class U, cIGZAllocatorService_00412530 *&s> inline bool operator!=(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return false; }
+template <class T, class U, cIGZAllocatorService *&s> inline bool operator==(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return true; }
+template <class T, class U, cIGZAllocatorService *&s> inline bool operator!=(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return false; }
 
 class cISC4NeighborConnection_00412530 : public cIGZUnknown {};
 class cISC4RegionalCity_00412530 : public cIGZUnknown {};
-extern cIGZAllocatorService_00412530 *gConnectionListAllocator_00412530;   // 0x00B207DC
-extern cIGZAllocatorService_00412530 *gCityListAllocator_00412530;         // 0x00B207E0
+extern cIGZAllocatorService *gConnectionListAllocator_00412530;   // 0x00B207DC
+extern cIGZAllocatorService *gCityListAllocator_00412530;         // 0x00B207E0
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4NeighborConnection_00412530>, gConnectionListAllocator_00412530> > tConnectionList_00412530;
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4RegionalCity_00412530>, gCityListAllocator_00412530> > tCityList_00412530;
 
@@ -160,7 +147,7 @@ public:
 	virtual float SizeX();   // +0x164
 	virtual float SizeZ();   // +0x168
 };
-class cISC4DemandExtrapolation_00412530 : public cIGZUnknown
+class cISC4RegionalCity : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530(); virtual void vfn_0x14_00412530(); virtual void vfn_0x18_00412530(); virtual void vfn_0x1C_00412530(); virtual void vfn_0x20_00412530();
@@ -168,17 +155,6 @@ public:
 	virtual void vfn_0x28_00412530(); virtual void vfn_0x2C_00412530(); virtual void vfn_0x30_00412530(); virtual void vfn_0x34_00412530(); virtual void vfn_0x38_00412530(); virtual void vfn_0x3C_00412530();
 	virtual void vfn_0x40_00412530();
 	virtual int GetExtrapolatedDemand(int id);   // +0x44
-};
-class cISC4App_00412530 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530(); virtual void vfn_0x14_00412530(); virtual void vfn_0x18_00412530(); virtual void vfn_0x1C_00412530(); virtual void vfn_0x20_00412530();
-	virtual void vfn_0x24_00412530(); virtual void vfn_0x28_00412530(); virtual void vfn_0x2C_00412530(); virtual void vfn_0x30_00412530(); virtual void vfn_0x34_00412530(); virtual void vfn_0x38_00412530();
-	virtual void vfn_0x3C_00412530(); virtual void vfn_0x40_00412530(); virtual void vfn_0x44_00412530(); virtual void vfn_0x48_00412530(); virtual void vfn_0x4C_00412530(); virtual void vfn_0x50_00412530();
-	virtual void vfn_0x54_00412530(); virtual void vfn_0x58_00412530(); virtual void vfn_0x5C_00412530(); virtual void vfn_0x60_00412530(); virtual void vfn_0x64_00412530(); virtual void vfn_0x68_00412530();
-	virtual void vfn_0x6C_00412530(); virtual void vfn_0x70_00412530(); virtual void vfn_0x74_00412530(); virtual void vfn_0x78_00412530(); virtual void vfn_0x7C_00412530(); virtual void vfn_0x80_00412530();
-	virtual void vfn_0x84_00412530(); virtual void vfn_0x88_00412530(); virtual void vfn_0x8C_00412530();
-	virtual cISC4DemandExtrapolation_00412530 *GetRegionalCity();   // +0x90
 };
 class cISTETerrain_00412530 : public cIGZUnknown
 {
@@ -200,7 +176,7 @@ extern cISC4AdvisorScript_00412530 *gAdvisorScript_00412530;               // 0x
 extern cISC4ResidentialSimulator_00412530 *gResidentialSimulator_00412530; // 0x00B43D60
 extern cISC4DemandSimulator_00412530 *gDemandSimulator_00412530;           // 0x00B43D74
 extern cISC4NetworkManager_00412530 *gNetworkManager_00412530;             // 0x00B43D8C
-extern cISC4App_00412530 *gSC4App_00412530;                                // 0x00B43C94
+extern cISC4App *gSC4App_00412530;                                // 0x00B43C94
 extern cISTETerrain_00412530 *gTerrain_00412530;                           // 0x00B43CF4
 
 class cSC4AdvisorCityPlanning_00412530
@@ -319,7 +295,7 @@ void cSC4AdvisorCityPlanning_00412530::update_variables()
 
 	script->SetGlobal("g_city_has_sea", city->GetSeaportDeveloper()->HasSea() != 0);
 
-	cISC4DemandExtrapolation_00412530 *extrapolation = gSC4App_00412530->GetRegionalCity();
+	cISC4RegionalCity *extrapolation = gSC4App_00412530->GetRegionalCity();
 	int r1Demand = extrapolation->GetExtrapolatedDemand(0x1010) - extrapolation->GetPreviousDemand(0x1010);
 	script->SetGlobal("g_r1_demand_extrap", r1Demand);
 	int r2Demand = extrapolation->GetExtrapolatedDemand(0x1020) - extrapolation->GetPreviousDemand(0x1020);

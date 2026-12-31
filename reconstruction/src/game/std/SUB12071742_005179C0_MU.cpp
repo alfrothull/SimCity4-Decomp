@@ -1,5 +1,6 @@
 #include <list>
-struct V3_79C0_005179C0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct E_79C0_005179C0 {
     virtual void vfn_0x0(); virtual void AddRef(); virtual void v8_005179C0(); virtual void vC_005179C0(); virtual void v10_005179C0();
     virtual unsigned GetId();
@@ -8,7 +9,7 @@ struct E_79C0_005179C0 {
     virtual void v2C_005179C0(); virtual void v30_005179C0(); virtual void v34_005179C0(); virtual void v38_005179C0(); virtual void v3C_005179C0();
     virtual void v40_005179C0(); virtual void v44_005179C0(); virtual void v48_005179C0(); virtual void v4C_005179C0(); virtual void v50_005179C0();
     virtual void v54_005179C0(); virtual void v58_005179C0();
-    virtual bool Hit(const V3_79C0_005179C0*, int);
+    virtual bool Hit(const cS3DVector3*, int);
 };
 typedef std::list<E_79C0_005179C0*> L_79C0_005179C0;
 struct Grid_79C0_005179C0 { char pad_0xad[0x39]; L_79C0_005179C0* F(float x, float y); };
@@ -19,7 +20,7 @@ bool G_79C0_005179C0::Get(float a, float b, unsigned id, L_79C0_005179C0& out)
     if (en)
     {
         L_79C0_005179C0* l = sub.F(a, b);
-        V3_79C0_005179C0 pos;
+        cS3DVector3 pos;
         pos.x = a;
         pos.y = 0;
         pos.z = b;

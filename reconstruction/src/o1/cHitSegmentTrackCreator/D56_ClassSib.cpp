@@ -7,6 +7,7 @@
 // reference count +0xC). Names are inferred.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "models/RZSysServPtr.h"
 
 struct cIFace1
 {
@@ -44,15 +45,6 @@ struct cMsgB { uint32_t id; uint32_t value; uint32_t a; void *p; cMsgB(uint32_t 
 struct cIFindA : cIGZUnknown { virtual bool Find(cMsgB *m, uint32_t iid, void **out, uint32_t, uint32_t) = 0; };
 struct cIFinal : cIGZUnknown { virtual void S3() = 0; virtual void S4() = 0; virtual void S5() = 0; virtual void S6() = 0; virtual void S7(cIGZUnknown *) = 0; virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; };
 struct cISvcGet : Fill<15> { virtual bool Get(uint32_t id, cIGZUnknown **out) = 0; };
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGameS
-{
-public:
-	cRZSysServPtrGameS();
-	~cRZSysServPtrGameS();
-	T *operator->() const { return srv; }
-	T *srv;
-};
 
 // the sibling class: shares QueryInterface/Release/slot 3 of the second interface
 // with the class above (identical code folded by the linker; declared only)
@@ -98,7 +90,7 @@ bool cClassSib::Slot3(uint32_t a1, uint32_t, uint32_t, uint32_t a4, uint32_t a5)
 	if (n == head)
 		return false;
 	cRZAutoRefCount<cIFinal> u;
-	cRZSysServPtrGameS<cISvcGet, 0xBB1BD9A8, 0x1B2CE671> sp;
+	cRZSysServPtrGame<cISvcGet, 0xBB1BD9A8, 0x1B2CE671> sp;
 	if (sp->Get(0xBB1BE367, (cIGZUnknown **)u.AsPPVoid()) && u.p)
 	{
 		u.p->S7(t.p);

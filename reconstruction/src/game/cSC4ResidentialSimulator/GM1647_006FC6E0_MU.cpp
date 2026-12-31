@@ -1,5 +1,6 @@
 //@@block 006FC6E0
 #include <vector>
+#include "SC4Point.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,10 +9,9 @@
 typedef unsigned char uchar; typedef unsigned int uint;
 struct Res_006FC6E0 { V1 V1 virtual void s2(); };
 struct Reg_006FC6E0 { V1 V1 V1 virtual char s3(uint* key, uint id, Res_006FC6E0** out, int a, int b); };
-struct G1264Pt_006FC6E0_006FC6E0 { float x, y; };
-struct G1264PV_006FC6E0_006FC6E0 : std::vector<G1264Pt_006FC6E0_006FC6E0> {
-  void Push200(const G1264Pt_006FC6E0_006FC6E0& x) {
-    G1264Pt_006FC6E0_006FC6E0* e = this->_M_finish;
+struct G1264PV_006FC6E0_006FC6E0 : std::vector<SC4Point<float> > {
+  void Push200(const SC4Point<float>& x) {
+    SC4Point<float>* e = this->_M_finish;
     if (e != this->_M_end_of_storage._M_data) {
       if (e) { e->x = 200.0f; e->y = 100.0f; e = this->_M_finish; }
       this->_M_finish = e + 1;
@@ -24,7 +24,7 @@ struct Curve_006FC6E0 {
   void* p; int a; int b; int c;
   ~Curve_006FC6E0() { if (p) FUN_0090cf63_006FC6E0(p); }
   void FUN_007d0410();
-  void FUN_005f4480(std::vector<G1264Pt_006FC6E0_006FC6E0>* v);
+  void FUN_005f4480(std::vector<SC4Point<float> >* v);
   void FUN_005f4700(uint* key, uint id);
   float FUN_005f4250(float x);
 };
@@ -47,7 +47,7 @@ float* Sim_006FC6E0::FUN_006fc6e0(float* out, int a, int b)
     Curve_006FC6E0 cv;
     cv.FUN_007d0410();
     G1264PV_006FC6E0_006FC6E0 v;
-    G1264Pt_006FC6E0_006FC6E0 p;
+    SC4Point<float> p;
     p.x = 0; p.y = 0;
     v.push_back(p);
     p.x = 200.0f; p.y = 100.0f;

@@ -1,39 +1,9 @@
 // cSC4LandfillDeveloper_006B9EA0, message handler of the second base (this = object + 4)
 #include <list>
-
-typedef unsigned int uint32_t;
+#include "cIGZMessage2Standard.h"
+#include "cISC4City.h"
 
 struct cCellRect_006B9EA0 { int left, top, right, bottom; };
-
-class cIGZMessage2Standard_006B9EA0
-{
-public:
-	virtual void vfn_0x00_006B9EA0();
-	virtual void vfn_0x04_006B9EA0();
-	virtual void vfn_0x08_006B9EA0();
-	virtual void vfn_0x0C_006B9EA0();
-	virtual uint32_t GetType();      // +0x10
-	virtual void vfn_0x14_006B9EA0();
-	virtual void vfn_0x18_006B9EA0();
-	virtual void vfn_0x1C_006B9EA0();
-	virtual void vfn_0x20_006B9EA0();
-	virtual uint32_t GetData1();     // +0x24
-	virtual void vfn_0x28();
-	virtual void vfn_0x2C_006B9EA0();
-	virtual void vfn_0x30_006B9EA0();
-	virtual void vfn_0x34_006B9EA0();
-	virtual uint32_t GetData2();     // +0x38
-	virtual int GetVoid2();       // +0x3C
-	virtual void vfn_0x40_006B9EA0();
-	virtual void vfn_0x44_006B9EA0();
-	virtual void vfn_0x48_006B9EA0();
-	virtual int GetData3();       // +0x4C
-	virtual void vfn_0x50_006B9EA0();
-	virtual void vfn_0x54_006B9EA0();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5C_006B9EA0();
-	virtual int GetData4();       // +0x60
-};
 
 class cFunds_006B9EA0
 {
@@ -93,106 +63,6 @@ public:
 	virtual void vfn_0x68_006B9EA0();
 	virtual void vfn_0x6C_006B9EA0();
 	virtual cISC4Simulator_006B9EA0 *GetSimulator(uint32_t id);   // +0x70
-};
-
-class cISC4City_006B9EA0
-{
-public:
-	virtual void vfn_0x00_006B9EA0();
-	virtual void vfn_0x04_006B9EA0();
-	virtual void vfn_0x08_006B9EA0();
-	virtual void vfn_0x0C_006B9EA0();
-	virtual void vfn_0x10_006B9EA0();
-	virtual void vfn_0x14_006B9EA0();
-	virtual void vfn_0x18_006B9EA0();
-	virtual void vfn_0x1C_006B9EA0();
-	virtual void vfn_0x20_006B9EA0();
-	virtual void vfn_0x24_006B9EA0();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2C_006B9EA0();
-	virtual void vfn_0x30_006B9EA0();
-	virtual void vfn_0x34_006B9EA0();
-	virtual void vfn_0x38_006B9EA0();
-	virtual void vfn_0x3C_006B9EA0();
-	virtual void vfn_0x40_006B9EA0();
-	virtual void vfn_0x44_006B9EA0();
-	virtual void vfn_0x48_006B9EA0();
-	virtual void vfn_0x4C_006B9EA0();
-	virtual void vfn_0x50_006B9EA0();
-	virtual void vfn_0x54_006B9EA0();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5C_006B9EA0();
-	virtual void vfn_0x60_006B9EA0();
-	virtual void vfn_0x64_006B9EA0();
-	virtual void vfn_0x68_006B9EA0();
-	virtual void vfn_0x6C_006B9EA0();
-	virtual void vfn_0x70_006B9EA0();
-	virtual void vfn_0x74_006B9EA0();
-	virtual void vfn_0x78_006B9EA0();
-	virtual void vfn_0x7C_006B9EA0();
-	virtual void vfn_0x80_006B9EA0();
-	virtual void vfn_0x84_006B9EA0();
-	virtual void vfn_0x88_006B9EA0();
-	virtual void vfn_0x8C_006B9EA0();
-	virtual void vfn_0x90_006B9EA0();
-	virtual void vfn_0x94_006B9EA0();
-	virtual void vfn_0x98_006B9EA0();
-	virtual void vfn_0x9C_006B9EA0();
-	virtual void vfn_0xA0_006B9EA0();
-	virtual void vfn_0xA4_006B9EA0();
-	virtual void vfn_0xA8_006B9EA0();
-	virtual void vfn_0xAC_006B9EA0();
-	virtual void vfn_0xB0_006B9EA0();
-	virtual void vfn_0xB4_006B9EA0();
-	virtual void vfn_0xB8_006B9EA0();
-	virtual void vfn_0xBC_006B9EA0();
-	virtual void vfn_0xC0_006B9EA0();
-	virtual void vfn_0xC4_006B9EA0();
-	virtual void vfn_0xC8_006B9EA0();
-	virtual void vfn_0xCC_006B9EA0();
-	virtual void vfn_0xD0_006B9EA0();
-	virtual void vfn_0xD4_006B9EA0();
-	virtual void vfn_0xD8_006B9EA0();
-	virtual void vfn_0xDC_006B9EA0();
-	virtual void vfn_0xE0_006B9EA0();
-	virtual void vfn_0xE4_006B9EA0();
-	virtual void vfn_0xE8_006B9EA0();
-	virtual void vfn_0xEC_006B9EA0();
-	virtual void vfn_0xF0_006B9EA0();
-	virtual void vfn_0xF4_006B9EA0();
-	virtual void vfn_0xF8_006B9EA0();
-	virtual void vfn_0xFC_006B9EA0();
-	virtual void vfn_0x100_006B9EA0();
-	virtual void vfn_0x104_006B9EA0();
-	virtual void vfn_0x108_006B9EA0();
-	virtual void vfn_0x10C_006B9EA0();
-	virtual void vfn_0x110_006B9EA0();
-	virtual void vfn_0x114_006B9EA0();
-	virtual void vfn_0x118_006B9EA0();
-	virtual void vfn_0x11C_006B9EA0();
-	virtual void vfn_0x120_006B9EA0();
-	virtual void vfn_0x124_006B9EA0();
-	virtual void vfn_0x128_006B9EA0();
-	virtual void vfn_0x12C_006B9EA0();
-	virtual void vfn_0x130_006B9EA0();
-	virtual void vfn_0x134_006B9EA0();
-	virtual void vfn_0x138_006B9EA0();
-	virtual void vfn_0x13C_006B9EA0();
-	virtual void vfn_0x140_006B9EA0();
-	virtual void vfn_0x144_006B9EA0();
-	virtual void vfn_0x148_006B9EA0();
-	virtual void vfn_0x14C_006B9EA0();
-	virtual void vfn_0x150_006B9EA0();
-	virtual void vfn_0x154_006B9EA0();
-	virtual void vfn_0x158_006B9EA0();
-	virtual void vfn_0x15C_006B9EA0();
-	virtual void vfn_0x160_006B9EA0();
-	virtual void vfn_0x164_006B9EA0();
-	virtual void vfn_0x168_006B9EA0();
-	virtual void vfn_0x16C_006B9EA0();
-	virtual void vfn_0x170_006B9EA0();
-	virtual int CellCountX();     // +0x174
-	virtual int CellCountZ();     // +0x178
 };
 
 class cISC4View3DWin_006B9EA0
@@ -288,13 +158,13 @@ public:
 	virtual void vfn_0x00_006B9EA0();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoMessage(cIGZMessage2Standard_006B9EA0 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 };
 
 class cSC4LandfillDeveloper_006B9EA0 : public cSC4DeveloperBase_006B9EA0, public cIGZMessageTarget2_006B9EA0
 {
 public:
-	virtual bool DoMessage(cIGZMessage2Standard_006B9EA0 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 
 private:
 	void FUN_006b8fb0_006B9EA0();
@@ -306,7 +176,7 @@ private:
 	char pad_0x08[0xc];
 	bool mInitialized;                     // +0x14
 	char pad_0x15[7];
-	cISC4City_006B9EA0 *mCity;                      // +0x1C
+	cISC4City *mCity;                      // +0x1C
 	char pad_0x20[8];
 	cISC4SimulatorOwner_006B9EA0 *mSimulators;      // +0x28
 	cISC4Simulator_006B9EA0 *mSimulator;            // +0x2C
@@ -314,7 +184,7 @@ private:
 };
 
 #pragma code_seg(".text$006B9EA0")
-bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard_006B9EA0 *message)
+bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 {
 	switch (message->GetType())
 	{
@@ -346,22 +216,22 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard_006B9EA0 *me
 
 		case 0x07699455:
 		{
-			int data1 = message->GetVoid2();
-			FUN_006b9ac0_006B9EA0(data1, message->GetData3());
+			int data1 = reinterpret_cast<int>(message->GetVoid2());
+			FUN_006b9ac0_006B9EA0(data1, reinterpret_cast<int>(message->GetData3()));
 			return true;
 		}
 
 		case 0x278e6003:
 			if (!mZones.empty())
 			{
-				uint32_t corner1 = message->GetData1();
-				uint32_t corner2 = message->GetData2();
+				uint32_t corner1 = reinterpret_cast<uint32_t>(message->GetData1());
+				uint32_t corner2 = reinterpret_cast<uint32_t>(message->GetData2());
 				cCellRect_006B9EA0 cells;
 				cells.left = (corner1 >> 16) - 1;
 				cells.top = (corner2 >> 16) - 1;
 				cells.right = (unsigned short)corner1;
 				cells.bottom = (unsigned short)corner2;
-				int kind = message->GetData4();
+				int kind = reinterpret_cast<int>(message->GetData4());
 				int lastX = mCity->CellCountX() - 1;
 				int lastZ = mCity->CellCountZ() - 1;
 				if (cells.left < 0)

@@ -1,3 +1,7 @@
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
+#include "gzcom.h"
 extern unsigned DAT_00aa835c[];
 #pragma code_seg(".text$00623E60")
 int __cdecl G151_First_00623E60(unsigned f)
@@ -28,8 +32,6 @@ int __cdecl G151_Lowest_00623EC0(unsigned f)
 #include <set>
 #include <vector>
 #include <stddef.h>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 // Standard allocator under a name of its own, so that the members of the cell sets are not taken for the framework's copies.
 template <class T> struct cCellAllocator_0062A5C0 : std::allocator<T>
 {
@@ -68,25 +70,9 @@ public:
 #define SLOT4 SLOT2 SLOT2
 #define SLOT8 SLOT4 SLOT4
 #define SLOT16 SLOT8 SLOT8
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-struct cIGZFramework : cIGZUnknown
-{
-	SLOT2
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);	// +0x14
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0062A5C0 : cIGZUnknown
-{
-	virtual void *Allocate(uint32_t size);
-	virtual void Deallocate(void *block);
-};
-struct AllocHold_0062A5C0 { cIGZAllocatorService_0062A5C0 *p; ~AllocHold_0062A5C0(); };	// 0x411870
-extern cIGZAllocatorService_0062A5C0 *gOccupantListAllocService_0062A5C0;	// 0xB207E4
+struct AllocHold_0062A5C0 { cIGZAllocatorService *p; ~AllocHold_0062A5C0(); };	// 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_0062A5C0;	// 0xB207E4
 // Standard allocator over the framework's allocator service.
 template <class T> class ListAlloc_0062A5C0
 {
@@ -100,7 +86,7 @@ public:
 	template <class U> ListAlloc_0062A5C0(const ListAlloc_0062A5C0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0062A5C0 *Service()
+	static cIGZAllocatorService *Service()
 	{
 		if (gOccupantListAllocService_0062A5C0 == 0)
 		{
@@ -180,10 +166,10 @@ struct cISTETerrain_0062A5C0 : cIGZUnknown
 	SLOT16 SLOT4 SLOT1
 	virtual float MaxAllowedHeight();	// +0x60
 };
-class cRZMessage2Standard_0062A5C0
+class cIGZMessage2
 {
 public:
-	cRZMessage2Standard_0062A5C0();	// 0x9134D6
+	cIGZMessage2();	// 0x9134D6
 	static void *operator new(size_t size);	// 0x9133DA
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
@@ -198,10 +184,6 @@ public:
 private:
 	char pad_0x04[0x2c - 4];
 };
-struct cIGZMessageServer2_0062A5C0 : cIGZUnknown
-{
-	virtual void MessageSend(cRZMessage2Standard_0062A5C0 *message);	// +0x0c
-};
 class cSC4NetworkTool_0062A5C0;
 struct cISC4NetworkManager_0062A5C0 : cIGZUnknown
 {
@@ -211,7 +193,7 @@ struct cISC4NetworkManager_0062A5C0 : cIGZUnknown
 	virtual void GetAllIntersectionPieces(cISC4NetworkOccupant_0062A5C0 *occupant, OccupantList_0062A5C0 &occupants, cISC4OccupantManager_0062A5C0 *manager, cISC4NetworkOccupant_0062A5C0 *other);	// +0x30
 };
 cISC4NetworkManager_0062A5C0 *GetNetworkManager_0062A5C0();	// 0x602680
-extern cIGZMessageServer2_0062A5C0 *DAT_00b43ccc;
+extern cIGZMessageServer2 *DAT_00b43ccc;
 extern cISC4OccupantManager_0062A5C0 *DAT_00b43d0c;
 extern const int DAT_00aa8390[4];	// cell step in x per side
 extern const int DAT_00aa83a0[4];	// cell step in z per side
@@ -438,9 +420,9 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 		for (std::set<cISC4NetworkOccupant_0062A5C0 *>::iterator it = occupantsToDestroy.begin(), end = occupantsToDestroy.end(); it != end; ++it)
 		{
 			cISC4NetworkOccupant_0062A5C0 *occupant = *it;
-			cIGZMessageServer2_0062A5C0 *messageServer = DAT_00b43ccc;
+			cIGZMessageServer2 *messageServer = DAT_00b43ccc;
 			{
-				cRZAutoRefCount<cRZMessage2Standard_0062A5C0> message(new cRZMessage2Standard_0062A5C0());
+				cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
 				message->SetType(0xaa7a014d);
 				message->vfn_0x30(occupant->AsOccupant());
 				message->vfn_0x84(occupant->AsOccupant());

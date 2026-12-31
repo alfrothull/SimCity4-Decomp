@@ -1,16 +1,16 @@
 //@@block 007D5710
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Vec3_007D5710 { float x, y, z; };
-struct Box_007D5710 { Vec3_007D5710 a; Vec3_007D5710 b; };
+struct Box_007D5710 { cS3DVector3 a; cS3DVector3 b; };
 struct Color_007D5710 { float r, g, b, a; };
 struct Xf_007D5710 { char b0, b1; char pad_0xad[2]; float m[3][3]; float t[3]; float s; };
 struct IInst_007D5710 {
     V1 V1 virtual void Release(); virtual void* GetModel();
-    V4 virtual void GetBox(Box_007D5710*); virtual void GetXf(Xf_007D5710*); virtual void GetBounds(Vec3_007D5710*, Vec3_007D5710*);
+    V4 virtual void GetBox(Box_007D5710*); virtual void GetXf(Xf_007D5710*); virtual void GetBounds(cS3DVector3*, cS3DVector3*);
 };
 struct InstRef_007D5710 { IInst_007D5710* p; ~InstRef_007D5710() { if (p) p->Release(); } };
 struct Mat { char p[0xb]; char kind; };

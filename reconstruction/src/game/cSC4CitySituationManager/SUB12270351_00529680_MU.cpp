@@ -4,15 +4,9 @@
 #include <new>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-class cIGZAllocatorService_00529680
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **obj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void *Allocate(unsigned size);   // +0x0c
-    virtual void Deallocate(void *p);        // +0x10
-};
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+
 class cIGZFramework
 {
 public:
@@ -23,9 +17,9 @@ public:
     virtual bool GetSystemService(unsigned clsid, unsigned iid, void *out);   // +0x14
 };
 cIGZFramework *__cdecl RZGetFramework();
-struct cAllocatorRef_00529680 { cIGZAllocatorService_00529680 *p; ~cAllocatorRef_00529680(); };   // dtor 0x411870
-extern cIGZAllocatorService_00529680 *DAT_00b207e4_00529680;
-inline cIGZAllocatorService_00529680 *GetAllocator_00529680()
+struct cAllocatorRef_00529680 { cIGZAllocatorService *p; ~cAllocatorRef_00529680(); };   // dtor 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_00529680;
+inline cIGZAllocatorService *GetAllocator_00529680()
 {
     if (DAT_00b207e4_00529680 == 0) {
         cAllocatorRef_00529680 ref;
@@ -58,7 +52,6 @@ public:
 template <class T, class U> inline bool operator==(const cGZAllocator_00529680<T> &, const cGZAllocator_00529680<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cGZAllocator_00529680<T> &, const cGZAllocator_00529680<U> &) { return false; }
 
-
 // Classes of the city situation manager's walk; class, member and method names inferred.
 class cISC4Occupant_00529680 : public cIGZUnknown
 {
@@ -71,9 +64,6 @@ public:
 };
 typedef std::list<cISC4Occupant_00529680 *, cGZAllocator_00529680<cISC4Occupant_00529680 *> > tOccupantList_00529680;
 
-struct sPoint3_00529680 { float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; } };
 extern float DAT_00b227e0_00529680;                               // the value of a coordinate that is not set
 
 class cISC4OccupantFilter_00529680 : public cIGZUnknown
@@ -108,13 +98,13 @@ class cNetworkDistanceFilter_00529680 : public cNetworkFilter_00529680     // vt
 public:
 	cNetworkDistanceFilter_00529680() { position.x = DAT_00b227e0_00529680; position.y = DAT_00b227e0_00529680; position.z = DAT_00b227e0_00529680; }
 	virtual bool IsOccupantIncluded_00529680(cISC4Occupant_00529680 *occupant);
-	sPoint3_00529680 position;                                    // +0x14
+	cS3DVector3 position;                                    // +0x14
 };
 class cISC4OccupantManager_00529680 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00529680(); virtual void vfn_0x10_00529680(); virtual void vfn_0x14_00529680(); virtual void vfn_0x18_00529680(); virtual void vfn_0x1c_00529680(); virtual void vfn_0x20_00529680(); virtual void vfn_0x24_00529680(); virtual void vfn_0x28_00529680(); virtual void vfn_0x2c_00529680(); virtual void vfn_0x30_00529680(); virtual void vfn_0x34_00529680(); virtual void vfn_0x38_00529680(); virtual void vfn_0x3c_00529680(); virtual void vfn_0x40_00529680(); virtual void vfn_0x44_00529680(); virtual void vfn_0x48_00529680(); virtual void vfn_0x4c_00529680(); virtual void vfn_0x50_00529680(); virtual void vfn_0x54_00529680(); virtual void vfn_0x58_00529680(); virtual void vfn_0x5c_00529680(); virtual void vfn_0x60_00529680(); virtual void vfn_0x64_00529680(); virtual void vfn_0x68_00529680(); virtual void vfn_0x6c_00529680(); virtual void vfn_0x70_00529680(); virtual void vfn_0x74_00529680(); virtual void vfn_0x78_00529680(); virtual void vfn_0x7c_00529680(); virtual void vfn_0x80_00529680(); virtual void vfn_0x84_00529680(); virtual void vfn_0x88_00529680(); virtual void vfn_0x8c_00529680();
-	virtual bool GetOccupants(tOccupantList_00529680 &occupants, const sPoint3_00529680 &low, const sPoint3_00529680 &high, cISC4OccupantFilter_00529680 *filter, int limit);   // +0x90
+	virtual bool GetOccupants(tOccupantList_00529680 &occupants, const cS3DVector3 &low, const cS3DVector3 &high, cISC4OccupantFilter_00529680 *filter, int limit);   // +0x90
 	virtual void vfn_0x94_00529680(); virtual void vfn_0x98_00529680(); virtual void vfn_0x9c_00529680(); virtual void vfn_0xa0_00529680(); virtual void vfn_0xa4_00529680(); virtual void vfn_0xa8_00529680(); virtual void vfn_0xac_00529680(); virtual void vfn_0xb0_00529680(); virtual void vfn_0xb4_00529680(); virtual void vfn_0xb8_00529680(); virtual void vfn_0xbc_00529680();
 	virtual void ReleaseOccupantList(tOccupantList_00529680 &occupants);   // +0xc0
 };
@@ -136,7 +126,7 @@ public:
 struct cWalkSource_00529680
 {
 	virtual void vfn_0x00_00529680(); virtual void vfn_0x04_00529680(); virtual void vfn_0x08_00529680(); virtual void vfn_0x0c_00529680(); virtual void vfn_0x10_00529680(); virtual void vfn_0x14_00529680(); virtual void vfn_0x18_00529680();
-	virtual void GetPosition(sPoint3_00529680 &position);         // +0x1c
+	virtual void GetPosition(cS3DVector3 &position);         // +0x1c
 };
 class cRZRandom_00529680
 {
@@ -183,7 +173,7 @@ void cSC4CitySituationManager_00529680::Run()
 	filter->distanceSquared = filterDistance;
 	filter->kind = kind;
 	mSource->GetPosition(filter->position);
-	sPoint3_00529680 low, high;
+	cS3DVector3 low, high;
 	mSource->GetPosition(low);
 	mSource->GetPosition(high);
 	low[0] -= searchDistance;

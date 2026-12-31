@@ -7,7 +7,7 @@ class cRZUnknown : public cIGZUnknown
 {
 public:
 	cRZUnknown();             // 0x0090DA1E
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
+	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x009457C6
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual ~cRZUnknown();    // 0x0090D990

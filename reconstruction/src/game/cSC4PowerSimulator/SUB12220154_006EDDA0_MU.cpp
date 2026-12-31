@@ -2,20 +2,13 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_006EDDA0(); virtual void vfn_0x04_006EDDA0(); virtual void vfn_0x08_006EDDA0(); virtual void vfn_0x0c_006EDDA0(); virtual void vfn_0x10_006EDDA0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006EDDA0 {
-	virtual void vfn_0x00_006EDDA0(); virtual void vfn_0x04_006EDDA0(); virtual void vfn_0x08_006EDDA0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_006EDDA0 { cIGZAllocatorService_006EDDA0 *p; ~AllocHold_006EDDA0(); };   // 0x411870
-extern cIGZAllocatorService_006EDDA0 *gListAllocService_006EDDA0;   // 0xB207E4
+struct AllocHold_006EDDA0 { cIGZAllocatorService *p; ~AllocHold_006EDDA0(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_006EDDA0;   // 0xB207E4
 
 template <class T> class ListAlloc_006EDDA0
 {
@@ -29,7 +22,7 @@ public:
 	template <class U> ListAlloc_006EDDA0(const ListAlloc_006EDDA0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006EDDA0 *Service_006EDDA0()
+	static cIGZAllocatorService *Service_006EDDA0()
 	{
 		if (gListAllocService_006EDDA0 == 0)
 		{
@@ -51,8 +44,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006EDDA0<T> &, const ListAlloc_006EDDA0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006EDDA0<T> &, const ListAlloc_006EDDA0<U> &) { return false; }
 
-struct cISC4Occupant_006EDDA0 { virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
-typedef std::list<cISC4Occupant_006EDDA0 *, ListAlloc_006EDDA0<cISC4Occupant_006EDDA0 *> > OccupantList_006EDDA0;
+typedef std::list<cISC4Occupant *, ListAlloc_006EDDA0<cISC4Occupant *> > OccupantList_006EDDA0;
 struct cISC4PowerPole_006EDDA0   // interface 0xa8c86142
 {
 	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
@@ -77,7 +69,7 @@ struct cISC4OccupantManager_006EDDA0
 	virtual void vfn_0x0c_006EDDA0(); virtual void vfn_0x10_006EDDA0(); virtual void vfn_0x14_006EDDA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EDDA0();
 	virtual void vfn_0x20_006EDDA0(); virtual void vfn_0x24_006EDDA0(); virtual void vfn_0x28_006EDDA0(); virtual void vfn_0x2c_006EDDA0(); virtual void vfn_0x30_006EDDA0(); virtual void vfn_0x34_006EDDA0(); virtual void vfn_0x38_006EDDA0(); virtual void vfn_0x3c_006EDDA0();
 	virtual void vfn_0x40_006EDDA0(); virtual void vfn_0x44_006EDDA0(); virtual void vfn_0x48_006EDDA0(); virtual void vfn_0x4c_006EDDA0(); virtual void vfn_0x50_006EDDA0();
-	virtual void RemoveOccupant(cISC4Occupant_006EDDA0 *occupant, int flags, int unknown);   // +0x54
+	virtual void RemoveOccupant(cISC4Occupant *occupant, int flags, int unknown);   // +0x54
 	virtual void vfn_0x58_006EDDA0(); virtual void vfn_0x5c_006EDDA0();
 	virtual void vfn_0x60_006EDDA0(); virtual void vfn_0x64_006EDDA0(); virtual void vfn_0x68_006EDDA0(); virtual void vfn_0x6c_006EDDA0(); virtual void vfn_0x70_006EDDA0(); virtual void vfn_0x74_006EDDA0(); virtual void vfn_0x78_006EDDA0(); virtual void vfn_0x7c_006EDDA0();
 	virtual void vfn_0x80_006EDDA0(); virtual void vfn_0x84_006EDDA0(); virtual void vfn_0x88_006EDDA0(); virtual void vfn_0x8c_006EDDA0(); virtual void vfn_0x90_006EDDA0(); virtual void vfn_0x94_006EDDA0(); virtual void vfn_0x98_006EDDA0(); virtual void vfn_0x9c_006EDDA0();
@@ -94,7 +86,7 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 		OccupantList_006EDDA0::iterator end = occupants.end();
 		for (OccupantList_006EDDA0::iterator it = occupants.begin(); it != end; ++it)
 		{
-			cISC4Occupant_006EDDA0 *occupant = *it;
+			cISC4Occupant *occupant = *it;
 			cISC4PowerPole_006EDDA0 *pole;
 			if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 			{
@@ -116,7 +108,7 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 	OccupantList_006EDDA0::iterator end = occupants.end();
 	for (OccupantList_006EDDA0::iterator it = occupants.begin(); it != end; ++it)
 	{
-		cISC4Occupant_006EDDA0 *occupant = *it;
+		cISC4Occupant *occupant = *it;
 		cISC4PowerLine_006EDDA0 *line;
 		if (occupant->QueryInterface(0xc98f3b24, (void **)&line))
 		{

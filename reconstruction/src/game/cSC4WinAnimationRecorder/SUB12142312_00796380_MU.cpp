@@ -2,12 +2,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
 //@@block 00796380
-struct cSpinTimer
-{
-	cSpinTimer(int units);      // 0x0088FEDF
-	char pad_0x0[0x18];
-};
 class cIGZPrefService_00796380
 {
 public:
@@ -67,7 +63,7 @@ public:
 	int m1dc_00796380;
 	int m1e0_00796380;
 	std::vector<int> m1e4;
-	cSpinTimer mTimer_00796380;
+	cRZTimer mTimer_00796380;
 	std::vector<int> m208;
 };
 

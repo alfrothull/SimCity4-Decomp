@@ -2,8 +2,8 @@
 // average trip cost, in the cost overlay grid for a source inside the city, as a property for a neighbour connection.
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4NeighborConnection.h"
+#include "cISC4NeighborsSimulator.h"
 
 struct cCellRect_0070F0A0
 {
@@ -44,23 +44,9 @@ public:
 	virtual void vfn_0x50_0070F0A0(); virtual void vfn_0x54_0070F0A0(); virtual void vfn_0x58_0070F0A0(); virtual void vfn_0x5c_0070F0A0();
 	virtual std::vector<std::vector<uint8_t> > &GetData();   // +0x60
 };
-class cISCPropertyHolder_0070F0A0;
-class cISC4NeighborConnection_0070F0A0
-{
-public:
-	virtual void vfn_0x00_0070F0A0(); virtual void vfn_0x04_0070F0A0(); virtual void vfn_0x08_0070F0A0();
-	virtual cISCPropertyHolder_0070F0A0 *AsISCPropertyHolder();   // +0x0c
-};
-class cISC4NeighborsSimulator_0070F0A0
-{
-public:
-	virtual void vfn_0x00_0070F0A0(); virtual void vfn_0x04_0070F0A0(); virtual void vfn_0x08_0070F0A0(); virtual void vfn_0x0c_0070F0A0();
-	virtual void vfn_0x10_0070F0A0(); virtual void vfn_0x14_0070F0A0(); virtual void vfn_0x18_0070F0A0(); virtual void vfn_0x1c_0070F0A0();
-	virtual void vfn_0x20_0070F0A0(); virtual void vfn_0x24_0070F0A0(); virtual void vfn_0x28_0070F0A0();
-	virtual cISC4NeighborConnection_0070F0A0 *FindConnection(int type, int x, int z);   // +0x2c
-};
-extern cISC4NeighborsSimulator_0070F0A0 *DAT_00b43d8c_0070F0A0;
-void SetPropertyValue_0070F0A0(cISCPropertyHolder_0070F0A0 *holder, uint32_t id, float value);   // 0x005FE4F0
+class cISCPropertyHolder;
+extern cISC4NeighborsSimulator *DAT_00b43d8c_0070F0A0;
+void SetPropertyValue_0070F0A0(cISCPropertyHolder *holder, uint32_t id, float value);   // 0x005FE4F0
 
 // Rounds to the nearest integer through the mantissa of value + 1.5 * 2^23.
 inline int RoundToInt_0070F0A0(float value)
@@ -192,7 +178,7 @@ void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *sourc
 	{
 		for (int type = 0; type < 13; type++)
 		{
-			cISC4NeighborConnection_0070F0A0 *connection = DAT_00b43d8c_0070F0A0->FindConnection(type, area.left, area.top);
+			cISC4NeighborConnection *connection = DAT_00b43d8c_0070F0A0->FindConnection(type, area.left, area.top);
 			if (connection)
 			{
 				SetPropertyValue_0070F0A0(connection->AsISCPropertyHolder(), 0xca947077, averageCost);

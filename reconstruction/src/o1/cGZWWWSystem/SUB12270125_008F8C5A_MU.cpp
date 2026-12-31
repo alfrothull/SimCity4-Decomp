@@ -3,49 +3,16 @@
 #include <list>
 #include <string>
 #include "gzcom.h"
-#include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
+#include "cRZFile.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZWWWSystem.h"
 
 class cRZURL_008F8C5A
 {
 public:
 	const cRZString &ToString_008F8C5A();   // 0x008216C0
 	int GetScheme_008F8C5A();               // 0x008236A0
-};
-
-class cIGZMessageTarget2_008F8C5A
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
-class cRZFile
-{
-public:
-	cRZFile(const cIGZString &path);                   // 0x00918C00
-	// virtual in the game (not in this order); all calls here are direct
-	~cRZFile();                                        // 0x00918C70
-	bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
-	uint32_t Length();                                 // 0x009186F5
-	bool Read(void *data, uint32_t size);              // 0x00918382
-	bool Write(const void *data, uint32_t size);       // 0x009183AD
-	bool Close();                                      // 0x009188A5
-
-private:
-	uint8_t data[0x80];
 };
 
 void RZStringToStd_008F8C5A(const cRZString *src, std::string *dst);        // 0x0090F31B
@@ -145,7 +112,7 @@ struct sDocumentRequest_008F8C5A
 	int field_0x3c;
 	sHTTPJob_008F8C5A *job;
 	int field_0x44;
-	cIGZMessageTarget2_008F8C5A *target;
+	cIGZMessageTarget2 *target;
 	int userData;
 };
 
@@ -170,10 +137,10 @@ public:
 	virtual void vfn_0x04_008F8C5A();
 	virtual void vfn_0x08_008F8C5A();
 	virtual void vfn_0x0c_008F8C5A();
-	virtual int LoadScheme4_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2_008F8C5A *target, int ramPreference, int userData);
-	virtual int LoadScheme2_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2_008F8C5A *target, int ramPreference, int userData, int flag);
-	virtual int LoadScheme5_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2_008F8C5A *target, int ramPreference, int userData);
-	virtual int LoadScheme7_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2_008F8C5A *target, int ramPreference, int userData);
+	virtual int LoadScheme4_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme2_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag);
+	virtual int LoadScheme5_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme7_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
 	virtual void AddHTTPJobToCache_008F8C5A(sDocumentRequest_008F8C5A *request, sHTTPJob_008F8C5A *job);
 	virtual int GetRAMPreference_008F8C5A(cRZURL_008F8C5A *url, int *ramPreference);
 	virtual void RetrieveAnyPresentCookies_008F8C5A(sHTTPDocument_008F8C5A *document);
@@ -181,33 +148,10 @@ public:
 	virtual bool DoHTTPJobResultMessage(cIGZHTTPJobResultMessage_008F8C5A *message);
 	virtual void vfn_0x34_008F8C5A();
 	virtual void vfn_0x38();
-	virtual void SendJobResultNotification_008F8C5A(cIGZMessageTarget2_008F8C5A *target, sDocumentRequest_008F8C5A *request);
+	virtual void SendJobResultNotification_008F8C5A(cIGZMessageTarget2 *target, sDocumentRequest_008F8C5A *request);
 };
 
-// the service interface (vtable at +4); only the slot implemented here is named
-class cIGZWWWSystem_008F8C5A
-{
-public:
-	virtual void vfn_0x00_008F8C5A();
-	virtual void vfn_0x04_008F8C5A();
-	virtual void vfn_0x08_008F8C5A();
-	virtual void vfn_0x0c_008F8C5A();
-	virtual void vfn_0x10_008F8C5A();
-	virtual void vfn_0x14_008F8C5A();
-	virtual void vfn_0x18_008F8C5A();
-	virtual void vfn_0x1c_008F8C5A();
-	virtual void vfn_0x20_008F8C5A();
-	virtual void vfn_0x24_008F8C5A();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c_008F8C5A();
-	virtual void vfn_0x30_008F8C5A();
-	virtual void vfn_0x34_008F8C5A();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c_008F8C5A();
-	virtual int LoadDocument_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2_008F8C5A *target, int ramPreference, int userData, int flag);
-};
-
-class cGZWWWSystem_008F8C5A : public cDocumentLoader_008F8C5A, public cIGZWWWSystem_008F8C5A
+class cGZWWWSystem_008F8C5A : public cDocumentLoader_008F8C5A, public cIGZWWWSystem
 {
 public:
 	virtual bool DoHTTPJobResultMessage(cIGZHTTPJobResultMessage_008F8C5A *message);
@@ -216,7 +160,7 @@ private:
 	char pad_0x08[0x2c - 0x08];
 	int lastRequestID;
 	cRZCriticalSection requestLock;
-	cIGZMessageTarget2_008F8C5A *defaultTarget;
+	cIGZMessageTarget2 *defaultTarget;
 	int defaultUserData;
 	std::list<sDocumentRequest_008F8C5A> httpRequests;
 	std::list<sDocumentRequest_008F8C5A> waitingRequests;

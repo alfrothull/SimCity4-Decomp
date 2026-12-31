@@ -1,8 +1,7 @@
 #include "sc4_mmx.h"
-struct Surf_00864120_00864120 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_00864120_00864120 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 #pragma code_seg(".text$00864120")
-void FUN_00864120_00864120(unsigned *r, int n, Surf_00864120_00864120 ds, Surf_00864120_00864120 ss, Fl_00864120_00864120 fl)
+void FUN_00864120_00864120(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
@@ -10,11 +9,11 @@ void FUN_00864120_00864120(unsigned *r, int n, Surf_00864120_00864120 ds, Surf_0
         r += 2;
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned char *row = (unsigned char *)(((fl.dv * y + fl.v0) >> 16) * ss.pitch + ss.p);
-        unsigned u = fl.du * x + fl.u0;
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned char *row = (unsigned char *)(((fl.dv * y + fl.v) >> 16) * ss.stride + ss.bits);
+        unsigned u = fl.du * x + fl.u;
         for (int k = b - a; k; --k) {
-            MulColor((row[u >> 16] << 24) + 0xffffff, fl.col);
+            MulColor((row[u >> 16] << 24) + 0xffffff, fl.color);
             *d = 0xff;
             ++d;
             u += fl.du;

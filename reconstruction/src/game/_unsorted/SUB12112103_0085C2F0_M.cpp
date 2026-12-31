@@ -1,9 +1,8 @@
 // @place 0085C2F0 _FUN_0085C2F0
 #include "sc4_mmx.h"
+#include "GZDrawSoftRender.h"
 
-struct SpanSurface { int bits; int stride; int w, h, f4, f5; };
-
-#define SPAN_ARGS unsigned *spans, int count, SpanSurface dst, SpanSurface src, int, int, int, int, int, unsigned color
+#define SPAN_ARGS unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, int, int, int, int, int, unsigned color
 #define SPAN_BEGIN(DT, ST) \
     do { \
         unsigned a = spans[0]; \

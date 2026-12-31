@@ -6,6 +6,9 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
+#include "cRZUnknown.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZRadioStation.h"
 
 typedef unsigned int u32_008D490B;
 class cIGZRadio_008D490B;
@@ -14,22 +17,6 @@ class cLangMgr_008D490B;
 class cMsgServer_008D490B;
 class cGZMessage;
 class cIGZService0054B7D5_008D490B;
-
-class cIGZRadioStation_008D490B : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnIdle_008D490B() = 0;
-	virtual bool SetRadio_008D490B(cIGZRadio_008D490B *radio) = 0;
-	virtual bool SetStation() = 0;
-	virtual void UnsetStation_008D490B() = 0;
-	virtual void GetStationCallSign(char *out) = 0;
-	virtual void GetStationDescription_008D490B(cIGZString *out) = 0;
-	virtual bool IsOnTheAir_008D490B() = 0;
-	virtual void SetPlaylistMode_008D490B(u32_008D490B mode) = 0;
-	virtual void SetShuffleStrategy_008D490B(u32_008D490B strategy) = 0;
-};
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -44,20 +31,6 @@ public:
 	virtual bool OnTick_008D490B(int32_t totalTickFrames) = 0;
 	virtual bool OnIdle_008D490B(int32_t totalIdleFrames) = 0;
 	virtual int32_t GetServiceTickPriority_008D490B() = 0;
-};
-
-class cRZUnknown : public cIGZUnknown
-{
-public:
-	cRZUnknown();             // 0x0090DA1E
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual ~cRZUnknown();    // 0x0090D990
-	virtual uint32_t RemoveRef();
-	virtual uint32_t RefCount() const;
-protected:
-	uint32_t refCount;
 };
 
 class cRZSystemService_008D490B : public cIGZSystemService, public cRZUnknown
@@ -99,16 +72,16 @@ public:
 	virtual void PlayNextSong_008D490B(bool toggle) = 0;
 	virtual bool GetCurrentStation_008D490B(u32_008D490B &id) = 0;
 	virtual bool GetCurrentStation_008D490B(char *name) = 0;
-	virtual cIGZRadioStation_008D490B *GetStation_008D490B(u32_008D490B id) = 0;
+	virtual cIGZRadioStation *GetStation_008D490B(u32_008D490B id) = 0;
 	virtual bool SetStation(u32_008D490B id) = 0;
-	virtual cIGZRadioStation_008D490B *GetStation_008D490B(const char *name) = 0;
+	virtual cIGZRadioStation *GetStation_008D490B(const char *name) = 0;
 	virtual bool SetStation(const char *name, void *fade) = 0;
 	virtual int32_t GetVolume_008D490B() = 0;
 	virtual bool SetVolume_008D490B(u32_008D490B volume) = 0;
 	virtual int32_t GetStationCount_008D490B() = 0;
 	virtual bool IsStationAvailable_008D490B(const char *name) = 0;
-	virtual bool AddStation_008D490B(cIGZRadioStation_008D490B *station) = 0;
-	virtual bool RemoveStation_008D490B(cIGZRadioStation_008D490B *station, bool release) = 0;
+	virtual bool AddStation_008D490B(cIGZRadioStation *station) = 0;
+	virtual bool RemoveStation_008D490B(cIGZRadioStation *station, bool release) = 0;
 	virtual bool RemoveStation_008D490B(const char *name, bool release) = 0;
 	virtual bool RemoveAllStations_008D490B(bool release) = 0;
 	virtual bool TurnOn_008D490B(bool toggle) = 0;
@@ -127,18 +100,12 @@ public:
 	virtual void WriteSettings_008D490B(void *settings) = 0;
 };
 
-class cIGZMessageTarget_008D490B : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage &message) = 0;
-};
-
 struct sFadeOptions_008D490B
 {
 	u32_008D490B a, b;
 };
 
-class cRZRadio_008D490B : public cRZSystemService_008D490B, public cIGZRadio_008D490B, public cIGZMessageTarget_008D490B
+class cRZRadio_008D490B : public cRZSystemService_008D490B, public cIGZRadio_008D490B, public cIGZMessageTarget
 {
 public:
 	cRZRadio_008D490B();
@@ -170,16 +137,16 @@ public:
 	virtual void PlayNextSong_008D490B(bool toggle);
 	virtual bool GetCurrentStation_008D490B(u32_008D490B &id);
 	virtual bool GetCurrentStation_008D490B(char *name);
-	virtual cIGZRadioStation_008D490B *GetStation_008D490B(u32_008D490B id);
+	virtual cIGZRadioStation *GetStation_008D490B(u32_008D490B id);
 	virtual bool SetStation(u32_008D490B id);
-	virtual cIGZRadioStation_008D490B *GetStation_008D490B(const char *name);
+	virtual cIGZRadioStation *GetStation_008D490B(const char *name);
 	virtual bool SetStation(const char *name, void *fade);
 	virtual int32_t GetVolume_008D490B() { return volume; }
 	virtual bool SetVolume_008D490B(u32_008D490B volume);
 	virtual int32_t GetStationCount_008D490B();
 	virtual bool IsStationAvailable_008D490B(const char *name);
-	virtual bool AddStation_008D490B(cIGZRadioStation_008D490B *station);
-	virtual bool RemoveStation_008D490B(cIGZRadioStation_008D490B *station, bool release);
+	virtual bool AddStation_008D490B(cIGZRadioStation *station);
+	virtual bool RemoveStation_008D490B(cIGZRadioStation *station, bool release);
 	virtual bool RemoveStation_008D490B(const char *name, bool release);
 	virtual bool RemoveAllStations_008D490B(bool release);
 	virtual bool TurnOn_008D490B(bool toggle);
@@ -197,7 +164,7 @@ public:
 	virtual void ReadSettings_008D490B(void *settings);
 	virtual void WriteSettings_008D490B(void *settings);
 
-	// cIGZMessageTarget_008D490B
+	// cIGZMessageTarget
 	virtual bool DoMessage(cGZMessage &message);
 
 	void NotifyStop_008D490B();                 // 0x008D2C20
@@ -212,7 +179,7 @@ protected:
 	bool initialized;                  // +0x24
 	u32_008D490B refs;                          // +0x28
 	u32_008D490B f2c;                           // +0x2C
-	std::vector<cIGZRadioStation_008D490B *> stations;   // +0x30
+	std::vector<cIGZRadioStation *> stations;   // +0x30
 	u32_008D490B volume;                        // +0x3C
 	u32_008D490B muteCount;                     // +0x40
 	bool on;                           // +0x44

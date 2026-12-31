@@ -1,5 +1,7 @@
 // cSC43DRender (007C7830): collects the models of the visible part of the model grid and draws them.
 #include <vector>
+#include "cS3DVector3.h"
+#include "SC4DrawContext.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -9,32 +11,10 @@ typedef short int16_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 
-struct cS3DVector3
-{
-	cS3DVector3() {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
-
-	float x, y, z;
-};
-
 struct cScreenRect { float left, top, right, bottom; };
 struct cDepthPlane { float x, y, z, offset; };
 
 class cS3DViewUtilities;
-
-class SC4DrawContext
-{
-public:
-	void SetDepthOffset(int offset);   // 0x007D4480
-
-	int pad_0x00;
-	uint32_t mPass;                    // +0x04
-	char pad_0x08[0x50 - 0x08];
-	int field_0x50;
-};
 
 class cIS3DModelInstance
 {
@@ -233,7 +213,7 @@ void cSC43DRender::DrawModels()
 		SortFrontToBack(mDrawLists[0].begin(), count);
 
 	// draw each list again and again until no model asks for another pass, 12 passes at most
-	mDrawContext->mPass = 0;
+	mDrawContext->pass = 0;
 	for (int i = 0; i < 3; ++i)
 	{
 		std::vector<cModelDrawKey> &list = mDrawLists[i];
@@ -249,9 +229,9 @@ void cSC43DRender::DrawModels()
 					if (key->mModel->Draw(mDrawContext, 0) == 2)
 						*kept++ = *key;
 				}
-				++mDrawContext->mPass;
+				++mDrawContext->pass;
 				last = kept;
-				if (mDrawContext->mPass >= 12)
+				if (mDrawContext->pass >= 12)
 					goto drawOverlays;
 			}
 			while (first < last);
@@ -262,7 +242,7 @@ void cSC43DRender::DrawModels()
 drawOverlays:
 	if (!mOverlayModels.empty())
 	{
-		mDrawContext->mPass = 0;
+		mDrawContext->pass = 0;
 		mDrawContext->SetDepthOffset(4);
 		for (int i = 0, count = mOverlayModels.size(); i < count; ++i)
 			mOverlayModels[i]->mModel->Draw(mDrawContext, 1);

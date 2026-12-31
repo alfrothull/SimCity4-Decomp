@@ -1,6 +1,7 @@
 //@@block 00578A10
 #include <map>
 #include <vector>
+#include "cRZTimer.h"
 struct RZUnk578_00578A10 {
     RZUnk578_00578A10();
     virtual bool QueryInterface(unsigned long, void**);
@@ -11,7 +12,6 @@ struct RZUnk578_00578A10 {
 struct __declspec(novtable) I578a_00578A10 { virtual void a0_00578A10() = 0; };
 struct __declspec(novtable) I578b_00578A10 { virtual void b0_00578A10() = 0; };
 struct B578_00578A10 : I578a_00578A10, I578b_00578A10 { B578_00578A10() {} virtual void a0_00578A10(); virtual void b0_00578A10(); };
-struct Tm578_00578A10 { Tm578_00578A10(int); char d[0x18]; };
 struct Dis578_00578A10 : RZUnk578_00578A10, B578_00578A10 {
     Dis578_00578A10();
     virtual bool QueryInterface(unsigned long, void**);
@@ -19,7 +19,7 @@ struct Dis578_00578A10 : RZUnk578_00578A10, B578_00578A10 {
     virtual void b0_00578A10();
     std::map<unsigned long, long> m10;
     std::map<unsigned long, long> m1c;
-    Tm578_00578A10 tm;
+    cRZTimer tm;
     int m40_00578A10;
     bool m44_00578A10;
     int m48_00578A10;

@@ -1,6 +1,8 @@
 // 006CF9C0 UpdateCost calls the file-static custom-convention helper 006CF5C0
 // (ecx = target, stack args, caller cleans), so both live in this file.
 // This file supersedes dec/gm1232_006CF5C0_m.cpp (same 006CF5C0 body).
+#include "cRZDate.h"
+
 typedef unsigned int uint32_t;
 struct G1232U_006CF5C0 { virtual bool QI(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct G1232Ref_006CF5C0 { G1232U_006CF5C0 *p; G1232Ref_006CF5C0() : p(0) {} ~G1232Ref_006CF5C0() { if (p) p->Release(); } void **PP() { return (void **)&p; } };
@@ -133,48 +135,6 @@ public:
 	uint32_t Seconds() const;
 	uint32_t mTime;
 };
-class cRZDate_006D0E50
-{
-public:
-	cRZDate_006D0E50();
-	cRZDate_006D0E50(const cIGZDate_006D0E50 &d);
-	cRZDate_006D0E50(const cGZDate_006D0E50 &d);
-	cRZDate_006D0E50(const cRZDate_006D0E50 &d) : dateCode(d.dateCode) {}
-	cRZDate_006D0E50(uint32_t dateCode) : dateCode(dateCode) {}
-	cRZDate_006D0E50(uint32_t day, uint32_t year);
-	cRZDate_006D0E50(uint32_t month, uint32_t day, uint32_t year);
-
-	int Compare(const cRZDate_006D0E50 &d) const;
-	bool Between(const cRZDate_006D0E50 &a, const cRZDate_006D0E50 &b) const;
-	cRZDate_006D0E50 Max(const cRZDate_006D0E50 &d) const;
-	cRZDate_006D0E50 Min(const cRZDate_006D0E50 &d) const;
-	cRZDate_006D0E50 Previous(uint32_t dayOfWeek) const;
-	uint32_t WeekDay() const;
-	uint32_t DayOfYear() const;
-	uint32_t DayOfMonth() const;
-	uint32_t FirstDayOfMonth(uint32_t month) const;
-	uint32_t Month() const;
-	uint32_t Year() const;
-
-	void Set(uint32_t day, uint32_t year);
-	void Set(uint32_t month, uint32_t day, uint32_t year);
-	void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	void Set(const cRZTime_006D0E50 &time);
-
-	static int ValidMonth(uint32_t month);
-	static int LeapYear(uint32_t year);
-	static uint32_t DaysInYear(uint32_t year);
-	static int DayWithinMonth(uint32_t month, uint32_t day, uint32_t year);
-	static uint32_t Jday(uint32_t month, uint32_t day, uint32_t year);
-
-	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
-	virtual void DateString(cRZString &out, uint32_t format) const;
-
-protected:
-	uint32_t dateCode;
-	friend class cGZDate_006D0E50;
-};
 class cIGZDate_006D0E50 : public cIGZUnknown
 {
 public:
@@ -222,13 +182,13 @@ public:
 	virtual uint32_t Jday(uint32_t month, uint32_t day, uint32_t year);
 	virtual int LeapYear(uint32_t year);
 };
-class cGZDate_006D0E50 : public cRZDate_006D0E50, public cIGZDate_006D0E50
+class cGZDate_006D0E50 : public cRZDate, public cIGZDate_006D0E50
 {
 public:
 	cGZDate_006D0E50();
 	cGZDate_006D0E50(const cIGZDate_006D0E50 &d);
 	cGZDate_006D0E50(const cGZDate_006D0E50 &d);
-	cGZDate_006D0E50(const cRZDate_006D0E50 &d);
+	cGZDate_006D0E50(const cRZDate &d);
 	cGZDate_006D0E50(uint32_t month, uint32_t day, uint32_t year);
 	cGZDate_006D0E50(uint32_t dateCode);
 	virtual ~cGZDate_006D0E50();

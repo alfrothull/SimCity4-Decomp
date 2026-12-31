@@ -24,6 +24,9 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
+#include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -32,18 +35,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -66,12 +57,6 @@ public:
 // members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
-
-class cIGZFont : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-};
 
 // (a cRZString seen from outside: vptr, then the std::string's start/finish)
 struct cRZStringView
@@ -508,11 +493,6 @@ struct cIGZProbe30 : Fill<0x78 / 4> { virtual uint32_t m30() = 0; };
 struct cIGZProbe5Win : Fill<0x14 / 4> { virtual cIGZUnknown *m5() = 0; };
 struct cIGZProbeA8 : Fill<0xa8 / 4> { virtual void ma8(uint32_t *a, uint32_t *b) = 0; };
 struct cIGZProbe27 : Fill<0x6c / 4> { virtual void m27(cIGZString *s, uint32_t i) = 0; };
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 struct cIGZNameLookup : Fill<0x1c / 4> { virtual void *Find(uint32_t id) = 0; };   // slot 7
 struct cIGZSurfBlit : Fill<0x74 / 4> { virtual void BlitFrom(void *src, cRZRect *srcRect, cRZRect *dstRect, uint32_t z) = 0; };   // slot 29

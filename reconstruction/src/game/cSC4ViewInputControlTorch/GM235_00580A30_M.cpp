@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 struct G235A_00580A30 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int a); };
 struct G235B_00580A30 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -34,7 +35,6 @@ struct G235H_00580A30 {
     virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
     virtual void W(int a, int b, int *c, int *d);
 };
-struct G235Sub_00580A30 { unsigned GetT_00890198(); };
 extern G235G_00580A30 *DAT_00b43d1c;
 extern G235H_00580A30 *DAT_00b43cec;
 struct cSC4ViewInputControlTorch_00580A30 {
@@ -42,7 +42,7 @@ struct cSC4ViewInputControlTorch_00580A30 {
     G235A_00580A30 *m30; int m34; char pad_0x38[0x3c - 0x38];
     int m3c, m40, m44; char pad_0x48[0x60 - 0x48];
     char on; char pad_0x61[0x68 - 0x61];
-    G235Sub_00580A30 sub;
+    cRZTimer sub;
     void F_00580550(unsigned id, int a, int b, int c);
     void F_005806d0(int a);
     void F_00580760();
@@ -52,7 +52,7 @@ struct cSC4ViewInputControlTorch_00580A30 {
 #pragma code_seg(".text$00580A30")
 bool cSC4ViewInputControlTorch_00580A30::OnMouseMove(int a, int b, unsigned flags)
 {
-    unsigned t = sub.GetT_00890198();
+    unsigned t = sub.GetElapsedTime();
     if (m1c->Q(a, b, &m34, 0)) {
         if (m30 == 0) {
             if (DAT_00b43d1c->L("torch_inactive", &m30))

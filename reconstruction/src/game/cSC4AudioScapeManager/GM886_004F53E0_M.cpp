@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 004F53E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -24,9 +25,8 @@ struct AutoRefU {
 };
 struct AutoRefM { IUnkR* p; AutoRefM& operator=(IUnkR* q); };
 extern AutoRefU g_snd_b21aec;
-struct RZTimer { void Start(); };
 struct cSC4AudioScapeManager {
-    char pad_0xad0[4]; char m4[8]; AutoRefU mc; AutoRefM m10; bool m14; char pad_0xad15[0xb]; RZTimer m20;
+    char pad_0xad0[4]; char m4[8]; AutoRefU mc; AutoRefM m10; bool m14; char pad_0xad15[0xb]; cRZTimer m20;
     bool Init();
 };
 #pragma code_seg(".text$004F53E0")

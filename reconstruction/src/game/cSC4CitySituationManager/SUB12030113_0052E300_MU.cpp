@@ -1,4 +1,5 @@
 //@@block 0052E300
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -11,8 +12,7 @@ struct Anim_0052E300 {
     V1 V1 virtual void Release(); virtual void Play(int); virtual void Stop(int);
     virtual bool IsRunning(); V1 virtual void SetTransform(void*);
 };
-struct IVec_0052E300 { float x, y, z; IVec_0052E300(){} IVec_0052E300(float a,float b,float c){x=a;y=b;z=c;} };
-struct Cam_0052E300 { V4 V1 V1 V1 virtual void GetPos(IVec_0052E300*); };
+struct Cam_0052E300 { V4 V1 V1 V1 virtual void GetPos(cS3DVector3*); };
 struct Holder_0052E300 { char pad_0xad[0x30]; Cam_0052E300* cam; };
 struct AnimMgr_0052E300 { V4 V1 V1 V1 virtual bool Create(const char* name, Anim_0052E300** out); };
 extern AnimMgr_0052E300* DAT_00b43d1c_0052E300;
@@ -22,7 +22,7 @@ extern float DAT_00b227e0_0052E300;
 struct Xf_0052E300 {
     unsigned char a, b;
     float m[9];
-    IVec_0052E300 pos;
+    cS3DVector3 pos;
     float s;
     Xf_0052E300() {
         m[0] = 1.0f; m[3] = 0.0f; m[6] = 0.0f;
@@ -32,7 +32,7 @@ struct Xf_0052E300 {
         pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f;
         b = 0; a = 0;
     }
-    void SetPos(const IVec_0052E300& p) { pos = p; b |= 1; a++; }
+    void SetPos(const cS3DVector3& p) { pos = p; b |= 1; a++; }
 };
 struct Snd_0052E300 { V16 V16 V16 V4 V4 V4 V1 virtual void Play(u32_0052E300 id); };
 __forceinline void relAnim_0052E300(Anim_0052E300** p) { Anim_0052E300* x = *p; if (x) { *p = 0; x->Release(); } }
@@ -88,7 +88,7 @@ char cSC4CitySituationManager_0052E300::DoAnimationTick(float dt)
             relAnim_0052E300(pa);
             if (mgr->Create(DAT_00b09af4_0052E300, pa))
             {
-IVec_0052E300 v(DAT_00b227e0_0052E300, DAT_00b227e0_0052E300, DAT_00b227e0_0052E300);
+cS3DVector3 v(DAT_00b227e0_0052E300, DAT_00b227e0_0052E300, DAT_00b227e0_0052E300);
                 Xf_0052E300 t;
                 cam->GetPos(&v);
                 t.SetPos(v);

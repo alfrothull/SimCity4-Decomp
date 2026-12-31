@@ -1,45 +1,24 @@
 #include <list>
 #include <stddef.h>
 #include <new>
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Lot.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "gzcom.h"
 
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
+class cISCPropertyHolder;
 
-class cISCPropertyHolder_004E9DA0;
-
-class cISC4Occupant_004E9DA0 : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c_004E9DA0(); virtual void vfn_0x10_004E9DA0(); virtual void vfn_0x14_004E9DA0();
-    virtual cISCPropertyHolder_004E9DA0 *AsPropertyHolder();         // 0x18
-};
-
-class cIGZAllocatorService_004E9DA0 : public cIGZUnknown
-{
-public:
-    virtual void *Allocate(unsigned long size);             // 0x0c
-    virtual void Deallocate(void *p);                       // 0x10
-};
-
-class cIGZFramework : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c_004E9DA0(); virtual void vfn_0x10_004E9DA0();
-    virtual bool GetSystemService(unsigned long srvid, unsigned long iid, void *out); // 0x14
-};
 cIGZFramework *__cdecl RZGetFramework();
 
 struct cAllocatorServiceHolder_004E9DA0
 {
-    cIGZAllocatorService_004E9DA0 *p;
+    cIGZAllocatorService *p;
     ~cAllocatorServiceHolder_004E9DA0();
 };
-extern cIGZAllocatorService_004E9DA0 *DAT_00b207e4_004E9DA0;
+extern cIGZAllocatorService *DAT_00b207e4_004E9DA0;
 
 template <class T> class cGZAllocatorServiceSTLAllocator_004E9DA0
 {
@@ -60,7 +39,7 @@ public:
             holder.p = DAT_00b207e4_004E9DA0;
             cIGZFramework *fw = RZGetFramework();
             if (fw != 0)
-                fw->GetSystemService(0x3ae4bea3, 0x3ae4beab, &holder);
+                fw->GetSystemService(0x3ae4bea3, 0x3ae4beab, reinterpret_cast<void **>(&holder));
             DAT_00b207e4_004E9DA0 = holder.p;
         }
     }
@@ -77,89 +56,39 @@ public:
 template <class T, class U> inline bool operator==(const cGZAllocatorServiceSTLAllocator_004E9DA0<T> &, const cGZAllocatorServiceSTLAllocator_004E9DA0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cGZAllocatorServiceSTLAllocator_004E9DA0<T> &, const cGZAllocatorServiceSTLAllocator_004E9DA0<U> &) { return false; }
 
-typedef std::list<cISC4Occupant_004E9DA0 *, cGZAllocatorServiceSTLAllocator_004E9DA0<cISC4Occupant_004E9DA0 *> > tOccupantList_004E9DA0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator_004E9DA0<cISC4Occupant *> > tOccupantList_004E9DA0;
 
-class cISC4Lot_004E9DA0
-{
-public:
-    virtual void vfn_0x00_004E9DA0(); virtual void vfn_0x04_004E9DA0(); virtual void vfn_0x08_004E9DA0(); virtual void vfn_0x0c_004E9DA0();
-    virtual void vfn_0x10_004E9DA0(); virtual void vfn_0x14_004E9DA0(); virtual void vfn_0x18_004E9DA0(); virtual void vfn_0x1c_004E9DA0();
-    virtual void vfn_0x20_004E9DA0(); virtual void vfn_0x24_004E9DA0(); virtual void vfn_0x28_004E9DA0(); virtual void vfn_0x2c_004E9DA0();
-    virtual void vfn_0x30_004E9DA0(); virtual void vfn_0x34_004E9DA0(); virtual void vfn_0x38_004E9DA0(); virtual void vfn_0x3c_004E9DA0();
-    virtual void vfn_0x40_004E9DA0(); virtual void vfn_0x44_004E9DA0(); virtual void vfn_0x48_004E9DA0(); virtual void vfn_0x4c_004E9DA0();
-    virtual void vfn_0x50_004E9DA0(); virtual void vfn_0x54_004E9DA0(); virtual void vfn_0x58_004E9DA0(); virtual void vfn_0x5c_004E9DA0();
-    virtual void vfn_0x60_004E9DA0(); virtual void vfn_0x64_004E9DA0(); virtual void vfn_0x68_004E9DA0(); virtual void vfn_0x6c_004E9DA0();
-    virtual void vfn_0x70_004E9DA0(); virtual void vfn_0x74_004E9DA0(); virtual void vfn_0x78_004E9DA0(); virtual void vfn_0x7c_004E9DA0();
-    virtual void vfn_0x80_004E9DA0(); virtual void vfn_0x84_004E9DA0(); virtual void vfn_0x88_004E9DA0();
-    virtual int GetCondition();                              // 0x8c
-    virtual void vfn_0x90_004E9DA0(); virtual void vfn_0x94_004E9DA0(); virtual void vfn_0x98_004E9DA0(); virtual void vfn_0x9c_004E9DA0();
-    virtual void vfn_0xa0_004E9DA0(); virtual void vfn_0xa4_004E9DA0(); virtual void vfn_0xa8_004E9DA0(); virtual void vfn_0xac_004E9DA0();
-    virtual void vfn_0xb0_004E9DA0(); virtual void vfn_0xb4_004E9DA0(); virtual void vfn_0xb8_004E9DA0(); virtual void vfn_0xbc_004E9DA0();
-    virtual void vfn_0xc0_004E9DA0();
-    virtual bool GetLotOccupants(tOccupantList_004E9DA0 &list);         // 0xc4
-};
-
-class cISC4OccupantManager_004E9DA0
-{
-public:
-    virtual void vfn_0x00_004E9DA0(); virtual void vfn_0x04_004E9DA0(); virtual void vfn_0x08_004E9DA0(); virtual void vfn_0x0c_004E9DA0();
-    virtual void vfn_0x10_004E9DA0(); virtual void vfn_0x14_004E9DA0(); virtual void vfn_0x18_004E9DA0(); virtual void vfn_0x1c_004E9DA0();
-    virtual void vfn_0x20_004E9DA0(); virtual void vfn_0x24_004E9DA0(); virtual void vfn_0x28_004E9DA0(); virtual void vfn_0x2c_004E9DA0();
-    virtual void vfn_0x30_004E9DA0(); virtual void vfn_0x34_004E9DA0(); virtual void vfn_0x38_004E9DA0(); virtual void vfn_0x3c_004E9DA0();
-    virtual void vfn_0x40_004E9DA0(); virtual void vfn_0x44_004E9DA0(); virtual void vfn_0x48_004E9DA0(); virtual void vfn_0x4c_004E9DA0();
-    virtual void vfn_0x50_004E9DA0(); virtual void vfn_0x54_004E9DA0(); virtual void vfn_0x58_004E9DA0(); virtual void vfn_0x5c_004E9DA0();
-    virtual void vfn_0x60_004E9DA0(); virtual void vfn_0x64_004E9DA0(); virtual void vfn_0x68_004E9DA0(); virtual void vfn_0x6c_004E9DA0();
-    virtual void vfn_0x70_004E9DA0(); virtual void vfn_0x74_004E9DA0(); virtual void vfn_0x78_004E9DA0(); virtual void vfn_0x7c_004E9DA0();
-    virtual void vfn_0x80_004E9DA0(); virtual void vfn_0x84_004E9DA0(); virtual void vfn_0x88_004E9DA0(); virtual void vfn_0x8c_004E9DA0();
-    virtual void vfn_0x90_004E9DA0(); virtual void vfn_0x94_004E9DA0(); virtual void vfn_0x98_004E9DA0(); virtual void vfn_0x9c_004E9DA0();
-    virtual void vfn_0xa0_004E9DA0(); virtual void vfn_0xa4_004E9DA0(); virtual void vfn_0xa8_004E9DA0(); virtual void vfn_0xac_004E9DA0();
-    virtual void vfn_0xb0_004E9DA0(); virtual void vfn_0xb4_004E9DA0(); virtual void vfn_0xb8_004E9DA0(); virtual void vfn_0xbc_004E9DA0();
-    virtual void ReleaseOccupantList(tOccupantList_004E9DA0 &list);  // 0xc0
-};
-extern cISC4OccupantManager_004E9DA0 *DAT_00b43d0c_004E9DA0;
+extern cISC4OccupantManager *DAT_00b43d0c_004E9DA0;
 
 class cSCPropertyHelp_004E9DA0
 {
 public:
-    static bool GetPropertyValue(const cISCPropertyHolder_004E9DA0 *holder, unsigned int id, unsigned int &out);
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : mObj_004E9DA0(0) {}
-    ~cRZAutoRefCount() { if (mObj_004E9DA0) mObj_004E9DA0->Release(); }
-    __forceinline void **AsPPVoid()
-    {
-        if (mObj_004E9DA0) { T *old = mObj_004E9DA0; mObj_004E9DA0 = 0; old->Release(); }
-        return (void **)&mObj_004E9DA0;
-    }
-    T *mObj_004E9DA0;
+    static bool GetPropertyValue(const cISCPropertyHolder *holder, unsigned int id, unsigned int &out);
 };
 
 class cSC4AudioAmbienceManager_004E9DA0
 {
 public:
-    bool AddOccupantSndInstance_004E9DA0(cISC4Occupant_004E9DA0 *occupant, unsigned int sound, bool start);
-    bool RemoveOccupantSndInstance_004E9DA0(cISC4Occupant_004E9DA0 *occupant, unsigned int sound);
-    void UpdateLotOccupantsForConditionChange(cISC4Lot_004E9DA0 *lot, int condition, int state);
+    bool AddOccupantSndInstance_004E9DA0(cISC4Occupant *occupant, unsigned int sound, bool start);
+    bool RemoveOccupantSndInstance_004E9DA0(cISC4Occupant *occupant, unsigned int sound);
+    void UpdateLotOccupantsForConditionChange(cISC4Lot *lot, int condition, int state);
 };
 
 #pragma code_seg(".text$004E9DA0")
-void cSC4AudioAmbienceManager_004E9DA0::UpdateLotOccupantsForConditionChange(cISC4Lot_004E9DA0 *lot, int condition, int state)
+void cSC4AudioAmbienceManager_004E9DA0::UpdateLotOccupantsForConditionChange(cISC4Lot *lot, int condition, int state)
 {
     if (lot) {
         if (state < 0)
             state = lot->GetCondition();
         tOccupantList_004E9DA0 occupants;
-        lot->GetLotOccupants(occupants);
+        lot->GetLotOccupants(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants));
         for (tOccupantList_004E9DA0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it) {
-            cISC4Occupant_004E9DA0 *occupant = *it;
+            cISC4Occupant *occupant = *it;
             cRZAutoRefCount<cIGZUnknown> building;
             cRZAutoRefCount<cIGZUnknown> prop;
             if (occupant->QueryInterface(0x87dda3a9, building.AsPPVoid()) ||
                 occupant->QueryInterface(0xe9793a65, prop.AsPPVoid())) {
-                cISCPropertyHolder_004E9DA0 *holder = occupant->AsPropertyHolder();
+                cISCPropertyHolder *holder = occupant->AsPropertyHolder();
                 if (holder) {
                     unsigned int sound;
                     if (state == 0 || state == 5 || state == 6) {
@@ -187,7 +116,7 @@ void cSC4AudioAmbienceManager_004E9DA0::UpdateLotOccupantsForConditionChange(cIS
                 }
             }
         }
-        DAT_00b43d0c_004E9DA0->ReleaseOccupantList(occupants);
+        DAT_00b43d0c_004E9DA0->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants));
     }
 }
 #pragma code_seg()

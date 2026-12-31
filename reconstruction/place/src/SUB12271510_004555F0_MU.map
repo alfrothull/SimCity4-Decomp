@@ -2,7 +2,7 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
-R ??0?$cRZAutoRefCount@VcRZMessage2Standard_004555F0@@@@QAE@PAVcRZMessage2Standard_004555F0@@@Z
+R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
 R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ

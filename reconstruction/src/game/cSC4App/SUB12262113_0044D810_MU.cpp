@@ -6,29 +6,15 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZBuffer.h"
+#include "cIGZCmdLine.h"
+#include "cIGZCOM.h"
+#include "cIGZFont.h"
+#include "cIGZFramework.h"
+#include "cIGZGraphicSystem.h"
 
-class cIGZCmdLine_0044D810 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810();
-	virtual bool IsSwitchPresent(const cIGZString &option, cIGZString &value, bool unknown);   // +0x20
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810();
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **service);   // +0x14
-	virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810(); virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810();
-	virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810(); virtual void vfn_0x38_0044D810(); virtual void vfn_0x3C_0044D810(); virtual void vfn_0x40_0044D810(); virtual void vfn_0x44_0044D810();
-	virtual void vfn_0x48_0044D810(); virtual void vfn_0x4C_0044D810(); virtual void vfn_0x50_0044D810();
-	virtual cIGZCmdLine_0044D810 *CommandLine();   // +0x54
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0C
-};
 cIGZCOM *RZGetCOM_0044D810();   // 0x0090DDF1
 
 template <class T, uint32_t iid, uint32_t srvid>
@@ -47,11 +33,6 @@ public:
 	T *mpObj;
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cIGZPersistKeyList_0044D810 : public cIGZUnknown
 {
 public:
@@ -69,19 +50,11 @@ public:
 };
 extern cIGZPersistResourceManager_0044D810 *gResourceManager_0044D810;   // 0x00B43CA8
 
-class cIGZBuffer : public cIGZUnknown {};
 class cIGZCursor : public cIGZUnknown {};
 class cIGZFontConverter_0044D810 : public cIGZUnknown {};
 class cIGZFontStyleHandler_0044D810 : public cIGZUnknown {};
 class cIGZFontEffects_0044D810 : public cIGZUnknown {};
 
-class cIGZFont_0044D810 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810();
-	virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810(); virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810();
-	virtual void SetCanvas(void *canvas, uint32_t flags);   // +0x38
-};
 class cIGZFontManager_0044D810 : public cIGZUnknown
 {
 public:
@@ -89,26 +62,15 @@ public:
 	virtual void SetConverter(cIGZFontConverter_0044D810 *converter);   // +0x18
 	virtual void SetMode(int mode);   // +0x1C
 	virtual void vfn_0x20_0044D810(); virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810();
-	virtual cIGZFont_0044D810 *CreateFont(const cRZString &name, int style, int size, int weight, int quality);   // +0x2C
+	virtual cIGZFont *CreateFont(const cRZString &name, int style, int size, int weight, int quality);   // +0x2C
 };
 cIGZFontManager_0044D810 *RZGetFontManager_0044D810();   // 0x00913D22
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810();
-	virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810(); virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810(); virtual void vfn_0x38_0044D810();
-	virtual void vfn_0x3C_0044D810(); virtual void vfn_0x40_0044D810(); virtual void vfn_0x44_0044D810(); virtual void vfn_0x48_0044D810(); virtual void vfn_0x4C_0044D810(); virtual void vfn_0x50_0044D810();
-	virtual void vfn_0x54_0044D810(); virtual void vfn_0x58_0044D810(); virtual void vfn_0x5C_0044D810(); virtual void vfn_0x60_0044D810(); virtual void vfn_0x64_0044D810(); virtual void vfn_0x68_0044D810();
-	virtual void vfn_0x6C_0044D810(); virtual void vfn_0x70_0044D810(); virtual void vfn_0x74_0044D810(); virtual void vfn_0x78_0044D810(); virtual void vfn_0x7C_0044D810(); virtual void vfn_0x80_0044D810();
-	virtual void vfn_0x84_0044D810();
-	virtual void *GetCanvas(int a, int b, int c);   // +0x88
-};
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 class cIGZWinManager_0044D810 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810();
-	virtual void SetFont(uint32_t id, cIGZFont_0044D810 *font);   // +0x18
+	virtual void SetFont(uint32_t id, cIGZFont *font);   // +0x18
 	virtual void vfn_0x1C_0044D810();
 	virtual void SetImage(uint32_t id, cIGZBuffer *image);   // +0x20
 	virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810(); virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810(); virtual void vfn_0x38_0044D810();
@@ -297,20 +259,20 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 		}
 		appVfn_0x28_0044D810();
 
-		cIGZFont_0044D810 *font = fontManager->CreateFont(cRZString("Arta"), 0, 12, 2, 1);
+		cIGZFont *font = fontManager->CreateFont(cRZString("Arta"), 0, 12, 2, 1);
 		if (font)
 		{
-			font->SetCanvas(cGraphicSystemServicePtr_0044D810()->GetCanvas(0, 0, 0), 0x8000000);
+			font->SetFontColor(cGraphicSystemServicePtr_0044D810()->ConvertRGBValueToNative(0, 0, 0), 0x8000000);
 			windowManager->SetFont(0x68963C4C, font);
 			windowManager->SetFont(0xC8963C5C, font);
 			windowManager->SetFont(0x68963C54, font);
 			windowManager->SetFont(0xA2CAE9DF, font);
 			font->Release();
 		}
-		cIGZFont_0044D810 *titleFont = fontManager->CreateFont(cRZString("Arta"), 0, 20, 2, 1);
+		cIGZFont *titleFont = fontManager->CreateFont(cRZString("Arta"), 0, 20, 2, 1);
 		if (titleFont)
 		{
-			titleFont->SetCanvas(cGraphicSystemServicePtr_0044D810()->GetCanvas(0, 0, 0), 0x8000000);
+			titleFont->SetFontColor(cGraphicSystemServicePtr_0044D810()->ConvertRGBValueToNative(0, 0, 0), 0x8000000);
 			windowManager->SetFont(0x28963C70, titleFont);
 			titleFont->Release();
 		}
@@ -442,7 +404,7 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 
 	bool useCustomCursors = true;
 	cRZString value;
-	cIGZCmdLine_0044D810 *commandLine = RZGetFramework()->CommandLine();
+	cIGZCmdLine *commandLine = RZGetFramework()->CommandLine();
 	if (commandLine->IsSwitchPresent(cRZString("CustomCursors"), value, true))
 	{
 		value.MakeLower();

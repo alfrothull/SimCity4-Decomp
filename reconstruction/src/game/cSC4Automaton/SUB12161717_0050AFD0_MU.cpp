@@ -1,17 +1,12 @@
 //@@block 0050AFD0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Vec3_0050AFD0 {
-    float x, y, z;
-    Vec3_0050AFD0() {}
-    Vec3_0050AFD0(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3_0050AFD0 operator*(float k) const { return Vec3_0050AFD0(x * k, y * k, z * k); }
-};
-struct Xform_0050AFD0 { unsigned char cnt, fl; char pad[2]; float m[9]; Vec3_0050AFD0 t; float s; };
+struct Xform_0050AFD0 { unsigned char cnt, fl; char pad[2]; float m[9]; cS3DVector3 t; float s; };
 struct Box_0050AFD0 { float v[6]; Box_0050AFD0(); };
 struct Model_0050AFD0 { V4 V1 V1 V1 virtual void getBox(Box_0050AFD0*); };
 struct VB_0050AFD0 { V4 V4 V1 virtual void getT(Xform_0050AFD0*); virtual void setT(Xform_0050AFD0*); };
@@ -22,7 +17,7 @@ struct R_0050AFD0 { char p[0x26c]; int a; int b; };
 struct O { V16 V16 V16 V4 V4 V1 virtual R_0050AFD0* fe4(int); };
 struct Sim_0050AFD0 { char p[0x30]; O* m30; };
 struct Grid_0050AFD0 { V16 V1 virtual void f44(int, int, int*, int*); };
-struct Lit_0050AFD0 { char p[0x54]; Vec3_0050AFD0 dir; };
+struct Lit_0050AFD0 { char p[0x54]; cS3DVector3 dir; };
 struct Sys_0050AFD0 { V16 V4 V4 V4 V1 V1 virtual void f78(Model_0050AFD0*); };
 struct Proc_0050AFD0 { int m0; bool Light(int, int); };
 struct Sub_0050AFD0 { V4 V1 V1 V1 virtual unsigned kind(); };
@@ -101,10 +96,10 @@ void Sel0050AFD0_0050AFD0::UpdateGhostModel()
             Box_0050AFD0 box;
             ob->model()->getBox(&box);
             float k = (box.v[4] - box.v[1]) * 1.5f;
-            Vec3_0050AFD0 d = g_b43dd8_0050AFD0->dir * k;
+            cS3DVector3 d = g_b43dd8_0050AFD0->dir * k;
             x.fl |= 1;
             x.cnt++;
-            Vec3_0050AFD0 r(x.t.x - d.x, x.t.y - d.y, x.t.z - d.z);
+            cS3DVector3 r(x.t.x - d.x, x.t.y - d.y, x.t.z - d.z);
             x.t.x = r.x; x.t.y = r.y; x.t.z = r.z;
             mcc->setT(&x);
             Sys_0050AFD0 *sy = g_b43dd0_0050AFD0;

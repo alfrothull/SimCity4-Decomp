@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00797530
 #define PV_00797530(n) virtual void pv##n();
 struct cIGZUnknown75_00797530 {
@@ -24,7 +25,6 @@ struct Notif75_00797530 : cIGZUnknown75_00797530 {
     PV_00797530(3) PV_00797530(4) PV_00797530(5) PV_00797530(6) PV_00797530(7) PV_00797530(8) PV_00797530(9) PV_00797530(10) PV_00797530(11) PV_00797530(12) PV_00797530(13) PV_00797530(14)
     virtual void Unregister(View75_00797530*);
 };
-struct Timer75_00797530 { bool IsActive(); };
 struct Base75_00797530 {
     bool IsInitialized();
     bool Shutdown();
@@ -50,7 +50,7 @@ struct Win75_00797530 : Base75_00797530 {
     char pad_0x140[0x14c - 0x140];
     cIGZUnknown75_00797530* mp14C;
     char pad_0x150[0x1f0 - 0x150];
-    Timer75_00797530 mTimer;
+    cRZTimer mTimer;
     void StopTimer_00797530();
     void ReleaseA_00797530();
     void ReleaseB_00797530();
@@ -61,7 +61,7 @@ bool Win75_00797530::Shutdown()
 {
     if (IsInitialized())
     {
-        if (mTimer.IsActive())
+        if (mTimer.IsTimerRunning())
             StopTimer_00797530();
         Mgr75_00797530* mgr = g_pMgr75_00797530;
         if (mgr)

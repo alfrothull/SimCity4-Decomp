@@ -14,12 +14,17 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
 
 class cIGZMessage2;
-class cRZMessage2Standard : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard();                    // 0x009134D6
+	cIGZMessage2();                    // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -28,8 +33,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType() const;
 	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
+	virtual bool OpEq(const cIGZMessage2 &other) const;
+	virtual bool OpLess(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1() const;
 	virtual uint32_t GetData1() const;
 	virtual void *GetVoid1() const;
@@ -57,15 +62,6 @@ public:
 	virtual cIGZUnknown *GetIGZUnknown();
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
 };
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard *msg, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget(cRZMessage2Standard *msg, cIGZUnknown *target) = 0;
-};
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 // the first message server (0xB43CC8): slots 9 and 10 used by the pumps
 class cIGZMessageServer1 : public cIGZUnknown
@@ -77,35 +73,7 @@ public:
 };
 extern cIGZMessageServer1 *gMessageServer1;   // 0x00B43CC8
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(class cIGZSystemService *s) = 0;
-	virtual bool RemoveSystemService(class cIGZSystemService *s) = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **ppService) = 0;
-};
 cIGZFramework *RZGetFramework();  // 0x008793EC
-
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-	void Sub(uint32_t a, uint32_t b);   // 0x0089045A (name unknown)
-	void Stop();    // 0x008905F0
-	void Reset();   // 0x0088FF0A
-private:
-	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
-};
 
 // service pointer (game-code copy; its destructor is out of line)
 template <class T, uint32_t iid, uint32_t srvid>
@@ -205,8 +173,6 @@ public:
 	virtual bool UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown) = 0;
 };
 
-class cIGZMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(cGZMessage &msg) = 0; };
-class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2 *msg) = 0; };
 class cIGZWinMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0; };
 class cGZAppBase { public: virtual ~cGZAppBase(); char pad[0x1c + 0x14 - 4]; };
 
@@ -418,7 +384,7 @@ void cSC4App::PostCityMessage(cISC4City *city, uint32_t type, uint32_t d1, uint3
 	cIGZMessageServer2 *server = gMessageServer;
 	if (!server)
 		return;
-	cRZMessage2Standard *msg = new cRZMessage2Standard;
+	cIGZMessage2 *msg = new cIGZMessage2;
 	if (msg)
 		msg->AddRef();
 	msg->SetType(type);
@@ -439,7 +405,7 @@ void cSC4App::PostSC4AppMessage(uint32_t type, bool post)
 	cMessageServer2Ptr server;
 	if (server)
 	{
-		cRZMessage2Standard *msg = new cRZMessage2Standard;
+		cIGZMessage2 *msg = new cIGZMessage2;
 		if (msg)
 			msg->AddRef();
 		msg->SetType(type);
@@ -458,8 +424,8 @@ void cSC4App::RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessage
 	cIGZMessageServer1 *server = gMessageServer1;
 	if (server)
 	{
-		cSpinTimer timer(4);
-		timer.Restart();
+		cRZTimer timer(4);
+		timer.Start();
 		for (uint32_t i = 0; i < dwMaxMessages; i++)
 		{
 			if (!server->HasMessages())
@@ -477,8 +443,8 @@ void cSC4App::RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessag
 	cIGZMessageServer1 *server = (cIGZMessageServer1 *)gMessageServer;
 	if (server)
 	{
-		cSpinTimer timer(4);
-		timer.Restart();
+		cRZTimer timer(4);
+		timer.Start();
 		for (uint32_t i = 0; i < dwMaxMessages; i++)
 		{
 			if (!server->HasMessages())
@@ -523,7 +489,7 @@ void cSC4App::ApplyVideoPreferences(const SC4VideoPreferences &p)
 	cMessageServer2Ptr server;
 	if (server)
 	{
-		cRZMessage2Standard *msg = new cRZMessage2Standard;
+		cIGZMessage2 *msg = new cIGZMessage2;
 		if (msg)
 			msg->AddRef();
 		msg->SetType(0xC9F775BB);

@@ -10,48 +10,15 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRandom.h"
+#include "cIGZMessageServer2.h"
+#include "cISCLua.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
 struct lua_State_0040AC10;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
-
-class cISCLua_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual int GetTop() = 0;                              // +0x18
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0;
-	virtual int Type(int index) = 0;                       // +0x30
-	virtual void S13() = 0;
-	virtual bool IsNumber(int index) = 0;                  // +0x38
-	virtual void S15() = 0; virtual void S16() = 0;
-	virtual int S17(int index) = 0;                        // +0x44
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual double ToNumber(int index) = 0;                // +0x5c
-	virtual const char *ToString(int index) = 0;           // +0x60
-	virtual void S25() = 0; virtual void S26() = 0;
-	virtual int S27(int index) = 0;                        // +0x6c
-	virtual class cISC4AdviceSubjectI_0040AC10 *S28(int index) = 0; // +0x70
-	virtual void S29() = 0;
-	virtual void PushNil() = 0;                            // +0x78
-	virtual void PushNumber(double v) = 0;                 // +0x7c
-	virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0; virtual void S38() = 0;
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
-	virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
-	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
-	virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0; virtual void S66() = 0;
-	virtual void S67() = 0; virtual void S68() = 0;
-	virtual void PushUserData(cIGZUnknown *obj, int tag) = 0;   // +0x114
-	virtual void S70() = 0; virtual void S71() = 0; virtual void S72() = 0;
-	virtual bool S73(int index) = 0;                       // +0x124
-};
 
 class cISC4AdviceSubjectI_0040AC10 : public cIGZUnknown
 {
@@ -142,11 +109,6 @@ public:
 	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0;
 	virtual void Cancel() = 0;                             // +0x88
 };
-class cRZRandom_0040AC10
-{
-public:
-	double RandomDoubleRangeUniform(double lower, double upper);   // 0x00913761
-};
 
 class cSC4AdvisorSystemI_0040AC10 : public cIGZUnknown
 {
@@ -154,7 +116,7 @@ public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
 	virtual cISC4AdvisorI_0040AC10 *GetAdvisor(int id) = 0;         // +0x1C
 	virtual void S08() = 0;
-	virtual cRZRandom_0040AC10 *GetRandom() = 0;                    // +0x24
+	virtual cRZRandom *GetRandom() = 0;                    // +0x24
 	virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
 	virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
 	virtual void S18() = 0; virtual void S19() = 0;
@@ -211,16 +173,6 @@ public:
 };
 extern cIDateServiceI_0040AC10 *gDateService_0040AC10;   // 0x00B43D5C
 
-class cRZDate_0040AC10
-{
-public:
-	cRZDate_0040AC10();
-	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
-	virtual void DateString(cRZString &out, uint32_t format) const;
-protected:
-	uint32_t dateCode;
-};
 class cIGZDate_0040AC10 : public cIGZUnknown
 {
 public:
@@ -231,19 +183,6 @@ public:
 	virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
 	virtual void S23(); virtual void S24(); virtual void S25();
 	virtual uint32_t DayNumber() const = 0;
-};
-class cGZDate_0040AC10 : public cRZDate_0040AC10, public cIGZDate_0040AC10
-{
-public:
-	cGZDate_0040AC10(const cIGZDate_0040AC10 &d);
-	cGZDate_0040AC10(uint32_t dateCode);
-	virtual ~cGZDate_0040AC10();
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t DayNumber() const;
-protected:
-	uint32_t refCount;
 };
 
 class cSC4RewardAdvisorI_0040AC10 : public cIGZUnknown
@@ -320,55 +259,7 @@ public:
 	virtual int GetLesson() = 0;                           // +0x104
 };
 
-// message stand-ins (same shape as in SC4Advisor.cpp)
-class cRZMessage2Standard_0040AC10 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_0040AC10();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard_0040AC10 &other) const;
-	virtual bool OpLess(const cRZMessage2Standard_0040AC10 &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString *str);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
-};
-class cIGZMessageServer2_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_0040AC10 *msg) = 0;   // +0x0C
-	virtual bool MessagePost(cRZMessage2Standard_0040AC10 *msg, bool pushFront) = 0;   // +0x10
-};
-extern cIGZMessageServer2_0040AC10 *gMessageServer_0040AC10;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_0040AC10;   // 0x00B43CCC
 
 template <class T> class cAdvRef_0040AC10
 {
@@ -392,7 +283,7 @@ public:
 
 struct sLuaRef_0040AC10
 {
-	cISCLua_0040AC10 *p;
+	cISCLua *p;
 	sLuaRef_0040AC10(lua_State_0040AC10 *L) : p(0)
 	{
 		cIGZUnknown *w = ((cIGZUnknown **)L)[-1];
@@ -400,7 +291,7 @@ struct sLuaRef_0040AC10
 			w->QueryInterface(0xEA10C4A2, (void **)&p);
 	}
 	~sLuaRef_0040AC10() { if (p) p->Release(); }
-	cISCLua_0040AC10 *operator->() const { return p; }
+	cISCLua *operator->() const { return p; }
 };
 
 #pragma code_seg(".text$0040AC10")
@@ -409,9 +300,9 @@ int __cdecl LUAExtension_nd_cancel_0040AC10(lua_State_0040AC10 *L)
     sLuaRef_0040AC10 lua(L);
     cSC4AdvisorSystemI_0040AC10 *sys = gAdvisorSystem_0040AC10;
     sys->GetContextAdvice();
-    if (lua->GetTop() > 0 && lua->S73(-1) && lua->S27(-1) && lua->S17(-1) == sys->S22(0))
+    if (lua->GetTop() > 0 && lua->IsUserData(-1) && lua->ToUserData(-1) && lua->Tag(-1) == sys->S22(0))
     {
-        cISC4AdviceSubjectI_0040AC10 *subject = lua->S28(-1);
+        cISC4AdviceSubjectI_0040AC10 *subject = reinterpret_cast<cISC4AdviceSubjectI_0040AC10 *>(lua->ToUserTag(-1));
         if (subject && subject->GetObject())
         {
             cRZAutoRefCount<cINdCancelI_0040AC10> target;

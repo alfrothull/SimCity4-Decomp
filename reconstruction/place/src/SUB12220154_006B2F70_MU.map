@@ -18,7 +18,7 @@ R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ?clear@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAEXXZ
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
-R ?clear@?$map@HPAUcFloraInfo_006B2F70@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAUcFloraInfo_006B2F70@@@_STL@@@3@@_STL@@QAEXXZ
+R ?clear@?$map@HPAVcSC4StaticFloraData@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVcSC4StaticFloraData@@@_STL@@@3@@_STL@@QAEXXZ
 R ?clear@?$map@HHU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAEXXZ
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z

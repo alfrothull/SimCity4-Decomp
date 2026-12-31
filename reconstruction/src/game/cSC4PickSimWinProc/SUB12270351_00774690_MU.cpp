@@ -1,29 +1,8 @@
 #include <string>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	T *p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(T *other)
-	{
-		if (other != p)
-		{
-			T *old = p;
-			if (other)
-				other->AddRef();
-			p = other;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-};
 
 class cIGZWin
 {

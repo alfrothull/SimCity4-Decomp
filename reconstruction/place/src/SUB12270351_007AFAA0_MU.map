@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4WinRegionScreen/SUB12270351_007AFAA0_MU.cpp placed at their original addresses (tools/check.py)
-R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinBtn_007AFAA0@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinBtn@@@@QAEPAPAXXZ
 R ??0?$cRZAutoRefCount@VcSC4VideoPreferencesWinProc_007AFAA0@@@@QAE@PAVcSC4VideoPreferencesWinProc_007AFAA0@@@Z
 R ??0?$cRZAutoRefCount@VcSC4GamePreferencesWinProc_007AFAA0@@@@QAE@PAVcSC4GamePreferencesWinProc_007AFAA0@@@Z
-R ?AsPPVoid@?$cRZAutoRefCount@VcISC4RegionalCity_007AFAA0@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4RegionalCity@@@@QAEPAPAXXZ
 R ??0?$cRZAutoRefCount@VcSC4AudioPreferencesWinProc_007AFAA0@@@@QAE@PAVcSC4AudioPreferencesWinProc_007AFAA0@@@Z

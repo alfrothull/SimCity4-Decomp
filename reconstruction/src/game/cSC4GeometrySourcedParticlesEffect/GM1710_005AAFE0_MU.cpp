@@ -1,4 +1,5 @@
 //@@block 005AAFE0
+#include "cS3DVector3.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,16 +9,7 @@
 #define V64 V16 V16 V16 V16
 #endif
 #define G995M_005AAFE0(T,o) (*(T*)((char*)this+(o)))
-struct G995h_V3_005AAFE0 {
-    float x, y, z;
-    G995h_V3_005AAFE0() {}
-    G995h_V3_005AAFE0(float a, float b, float c) : x(a), y(b), z(c) {}
-    G995h_V3_005AAFE0(const G995h_V3_005AAFE0& o) : x(o.x), y(o.y), z(o.z) {}
-    G995h_V3_005AAFE0& operator=(const G995h_V3_005AAFE0& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    G995h_V3_005AAFE0 operator+(const G995h_V3_005AAFE0& o) const { return G995h_V3_005AAFE0(x + o.x, y + o.y, z + o.z); }
-    G995h_V3_005AAFE0 operator*(float f) const { return G995h_V3_005AAFE0(x * f, y * f, z * f); }
-};
-struct G995h_Box_005AAFE0 { G995h_V3_005AAFE0 mn, mx; };
+struct G995h_Box_005AAFE0 { cS3DVector3 mn, mx; };
 struct G995h_Geo_005AAFE0 { virtual void v0_005AAFE0(); virtual void AddRef(); virtual void Release(); };
 struct G995h_Src_005AAFE0 { virtual bool QueryInterface(unsigned long, void**); V4 V1 V1 V1 virtual void GetBoundingBox(G995h_Box_005AAFE0*); };
 struct G995h_Eff_005AAFE0 { void SetGeometrySource_005AAFE0(G995h_Geo_005AAFE0*); void SetSource(G995h_Src_005AAFE0* src); };
@@ -48,7 +40,7 @@ void G995h_Eff_005AAFE0::SetSource(G995h_Src_005AAFE0* src)
     box.mx.y = 0.0f;
     box.mx.z = 0.0f;
     src->GetBoundingBox(&box);
-    G995M_005AAFE0(G995h_V3_005AAFE0, 0x25c) = (box.mx + box.mn) * 0.5f;
+    G995M_005AAFE0(cS3DVector3, 0x25c) = (box.mx + box.mn) * 0.5f;
     G995M_005AAFE0(float, 0x260) = (box.mx.y - box.mn.y) * 0.1f + box.mn.y;
 }
 #pragma code_seg()

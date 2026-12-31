@@ -4,8 +4,9 @@ namespace std
 	// codegen-only: declared here, not defined, because the original calls the substring constructor (0x004089B0)
 	template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(const basic_string<char, char_traits<char>, allocator<char> > &src, size_t position, size_t count, const allocator<char> &);
 }
-#include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
+#include "cRZString.h"
+#include "cRZRandom.h"
 //@@block 006A1A40
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
@@ -140,10 +141,7 @@ struct cISC4ZoneManager_006A1A40_006A1A40 {
 };
 extern cISC4ZoneManager_006A1A40_006A1A40 *g_ZoneManager_006A1A40_006A1A40;           // 0xB43D14
 
-struct cRZRandom_006A1A40_006A1A40 {
-    double RandomDouble(double lo, double hi);
-};
-extern cRZRandom_006A1A40_006A1A40 g_CrimeRandom_006A1A40_006A1A40;                  // 0xB48630
+extern cRZRandomSuper g_CrimeRandom_006A1A40_006A1A40;                  // 0xB48630
 extern std::vector<CrimeType_006A1A40_006A1A40 *> g_CrimeTypes_006A1A40_006A1A40;    // 0xB48620
 
 namespace std
@@ -244,7 +242,7 @@ char cSC4CrimeSimulator_006A1A40_006A1A40::AddCrimeEvent(cISC4Lot_006A1A40_006A1
     if (matches.empty())
         return 0;
 
-    float r = (float)g_CrimeRandom_006A1A40_006A1A40.RandomDouble(0.0, total);
+    float r = (float)g_CrimeRandom_006A1A40_006A1A40.RandomDoubleRangeUniform(0.0, total);
     for (uint32_t j = 0; r >= 0.0f && j < matches.size(); ++j)
     {
         type = g_CrimeTypes_006A1A40_006A1A40[matches[j]];

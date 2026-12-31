@@ -5,7 +5,9 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+#include "cISC43DRender.h"
 
 class cOverlayTexture_0073C0D0
 {
@@ -15,23 +17,12 @@ public:
 };
 extern const float DAT_00b4b3c8_0073C0D0;                     // fill value of an unset vector component
 
-struct tVec2_0073C0D0
-{
-	float x, y;
-	tVec2_0073C0D0(const tVec2_0073C0D0 &o) : x(o.x), y(o.y) {}
-	// by value: the binary copies each component to a slot of its own before min and max compare references
-	float X() const { return x; }
-	float Y() const { return y; }
-	tVec2_0073C0D0 &operator-=(const tVec2_0073C0D0 &o) { x -= o.x; y -= o.y; return *this; }
-	tVec2_0073C0D0 &operator*=(float factor) { x *= factor; y *= factor; return *this; }
-};
-struct cS3DVector3_0073C0D0
-{
-	float x, y, z;
-};
+// by value: the binary copies each component to a slot of its own before min and max compare references
+inline float X(const cS3DVector2 &v) { return v.x; }
+inline float Y(const cS3DVector2 &v) { return v.y; }
 struct cS3DBox3_0073C0D0
 {
-	cS3DVector3_0073C0D0 min, max;
+	cS3DVector3 min, max;
 };
 struct cS3DVector4_0073C0D0
 {
@@ -65,26 +56,18 @@ __forceinline cS3DVector4_0073C0D0 MultiplyRow_0073C0D0(const cS3DVector4_0073C0
 	return result;
 }
 
-class cISC4LightingManager_0073C0D0
+class cISC4LightingManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual void GetLightDirection(cS3DVector3_0073C0D0 &direction);                                      // +0x34
+	virtual void GetLightDirection(cS3DVector3 &direction);                                      // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual bool GetTextureTransform(int vertexCount, const cS3DVector3_0073C0D0 *vertices, const tVec2_0073C0D0 *textureCoords, int arg4,
+	virtual bool GetTextureTransform(int vertexCount, const cS3DVector3 *vertices, const cS3DVector2 *textureCoords, int arg4,
 	                                 cS3DMatrix4_0073C0D0 &transform);                                    // +0x44
-	virtual bool GetShadowCells(int vertexCount, const cS3DVector3_0073C0D0 *vertices, const cS3DBox3_0073C0D0 &bounds, cRZRect &cells);   // +0x48
-};
-class cISC43DRender_0073C0D0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual cISC4LightingManager_0073C0D0 *GetLightingManager();                                          // +0x24
+	virtual bool GetShadowCells(int vertexCount, const cS3DVector3 *vertices, const cS3DBox3_0073C0D0 &bounds, cRZRect &cells);   // +0x48
 };
 struct tGraphicOptions_0073C0D0
 {
@@ -96,7 +79,7 @@ struct cSC4App_0073C0D0
 	char pad_0x00[0x18];
 	tGraphicOptions_0073C0D0 *options;                        // +0x18
 };
-extern cISC43DRender_0073C0D0 *DAT_00b43dd0_0073C0D0;
+extern cISC43DRender *DAT_00b43dd0_0073C0D0;
 extern cSC4App_0073C0D0 *DAT_00b43cc4_0073C0D0;
 
 struct tOverlay_0073C0D0                                      // 0xB4 bytes
@@ -119,7 +102,7 @@ struct tOverlay_0073C0D0                                      // 0xB4 bytes
 struct tDecal_0073C0D0                                        // 0x30 bytes
 {
 	int next;
-	tVec2_0073C0D0 position;                                  // +0x04
+	cS3DVector2 position;                                  // +0x04
 	float size;                                      // +0x0c
 	float rotation;                                  // +0x10
 	float field_0x14, field_0x18, field_0x1c, field_0x20, field_0x24;
@@ -154,9 +137,9 @@ public:
 	virtual void vfn_0x00() = 0;
 	// flags 8 marks a shadow
 	int AddStaticOverlay(cOverlayTexture_0073C0D0 *texture, const cRZRect &cells, const cS3DMatrix4_0073C0D0 &transform, tOverlayFlags_0073C0D0 flags);   // 0x0073B8A0
-	void GetShadowCells(const cS3DVector3_0073C0D0 &lightDirection, int vertexCount, const cS3DVector3_0073C0D0 *vertices,
+	void GetShadowCells(const cS3DVector3 &lightDirection, int vertexCount, const cS3DVector3 *vertices,
 	                    const cS3DBox3_0073C0D0 &bounds, cRZRect &cells);                          // 0x007354E0
-	int AddShadow(cOverlayTexture_0073C0D0 *texture, int vertexCount, const cS3DVector3_0073C0D0 *vertices, const tVec2_0073C0D0 *textureCoords,
+	int AddShadow(cOverlayTexture_0073C0D0 *texture, int vertexCount, const cS3DVector3 *vertices, const cS3DVector2 *textureCoords,
 	              const cS3DBox3_0073C0D0 &bounds, int arg6);
 
 	char pad_0x04[0x15 - 4];
@@ -175,13 +158,13 @@ public:
 };
 
 #pragma code_seg(".text$0073C0D0")
-int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture_0073C0D0 *texture, int vertexCount, const cS3DVector3_0073C0D0 *vertices,
-                                  const tVec2_0073C0D0 *textureCoords, const cS3DBox3_0073C0D0 &bounds, int arg6)
+int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture_0073C0D0 *texture, int vertexCount, const cS3DVector3 *vertices,
+                                  const cS3DVector2 *textureCoords, const cS3DBox3_0073C0D0 &bounds, int arg6)
 {
 	if (!shadowsEnabled)
 		return -1;
 	cS3DMatrix4_0073C0D0 transform;
-	cISC4LightingManager_0073C0D0 *projector = DAT_00b43dd0_0073C0D0->GetLightingManager();
+	cISC4LightingManager *projector = DAT_00b43dd0_0073C0D0->GetLightingManager();
 	if (!projector->GetTextureTransform(vertexCount, vertices, textureCoords, arg6, transform))
 		return -1;
 	cRZRect cells;
@@ -192,7 +175,7 @@ int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture_0073C0D0 *texture, in
 	}
 	else
 	{
-		cS3DVector3_0073C0D0 lightDirection;
+		cS3DVector3 lightDirection;
 		projector->GetLightDirection(lightDirection);
 		GetShadowCells(lightDirection, vertexCount, vertices, bounds, cells);
 	}
@@ -201,14 +184,14 @@ int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture_0073C0D0 *texture, in
 	cS3DVector4_0073C0D0 row2;
 	if (index != -1)
 	{
-		tVec2_0073C0D0 low = textureCoords[0];
-		tVec2_0073C0D0 high = textureCoords[0];
+		cS3DVector2 low = textureCoords[0];
+		cS3DVector2 high = textureCoords[0];
 		for (int i = 1; i < vertexCount; i++)
 		{
-			low.x = std::min(low.x, textureCoords[i].X());
-			low.y = std::min(low.y, textureCoords[i].Y());
-			high.x = std::max(high.x, textureCoords[i].X());
-			high.y = std::max(high.y, textureCoords[i].Y());
+			low.x = std::min(low.x, X(textureCoords[i]));
+			low.y = std::min(low.y, Y(textureCoords[i]));
+			high.x = std::max(high.x, X(textureCoords[i]));
+			high.y = std::max(high.y, Y(textureCoords[i]));
 		}
 		high -= low;
 		high *= 2.0f;

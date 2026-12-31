@@ -1,4 +1,5 @@
 //@@block 0064AA40
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,13 +10,12 @@ struct Xf2 { bool f0; bool f1; char pad_0xad[2]; float m[3][3]; float t[3]; floa
 struct IEff { V1 V1 virtual void Release(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning(); V1 V1 virtual void SetXform(const Xf2* x); };
 struct IEffMgr { V4 V1 V1 V1 virtual bool Create(const char* name, IEff** out); };
 extern IEffMgr* g_eff_b43d1c;
-struct Vec3 { float x, y, z; };
 struct EffRef {
     IEff* p;
     __forceinline IEff** AsPP() { if (p) { IEff* o = p; p = 0; o->Release(); } return &p; }
 };
 struct cSC4PowerPoleOccupant {
-    char pad_0xad0[0xa0]; Vec3 pos; char pad_0xac[0x112 - 0xac]; bool m112; char pad113; EffRef m114;
+    char pad_0xad0[0xa0]; cS3DVector3 pos; char pad_0xac[0x112 - 0xac]; bool m112; char pad113; EffRef m114;
     void SetDistressed(bool d);
 };
 #pragma code_seg(".text$0064AA40")

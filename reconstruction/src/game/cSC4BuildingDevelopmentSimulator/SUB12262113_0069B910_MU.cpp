@@ -7,6 +7,7 @@
 #include <map>
 #include <hash_map>
 #include <algorithm>
+#include "cISCPropertyHolder.h"
 
 struct tCostEntry_0069B910 { uint32_t pad[4]; int64_t amount; uint32_t pad2[2]; };
 
@@ -38,14 +39,9 @@ struct cIGZVariant {
     virtual void vfn_0x1b8_0069B910();
     virtual const uint32_t* RefFloat32() const;   // slot 111 (+0x1bc)
 };
-struct cISCProperty_0069B910 {
+struct cISCProperty {
     virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910(); virtual void vfn_0x10_0069B910();
     virtual cIGZVariant* GetPropertyValue();   // slot 5 (+0x14)
-};
-struct cISCPropertyHolder_0069B910 {
-    virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910(); virtual void vfn_0x10_0069B910(); virtual void vfn_0x14_0069B910();
-    virtual void vfn_0x18_0069B910(); virtual void vfn_0x1c_0069B910(); virtual void vfn_0x20_0069B910();
-    virtual cISCProperty_0069B910* GetProperty(uint32_t id);   // slot 9 (+0x24)
 };
 struct cISC4BuildingCostSource_0069B910 {
     virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910(); virtual void vfn_0x10_0069B910(); virtual void vfn_0x14_0069B910();
@@ -57,7 +53,7 @@ struct cISC4BuildingCostSource_0069B910 {
     virtual void vfn_0x90_0069B910(); virtual void vfn_0x94_0069B910(); virtual void vfn_0x98_0069B910(); virtual void vfn_0x9c_0069B910(); virtual void vfn_0xa0_0069B910(); virtual void vfn_0xa4_0069B910();
     virtual void vfn_0xa8_0069B910(); virtual void vfn_0xac_0069B910(); virtual void vfn_0xb0_0069B910(); virtual void vfn_0xb4_0069B910(); virtual void vfn_0xb8_0069B910(); virtual void vfn_0xbc_0069B910();
     virtual void vfn_0xc0_0069B910(); virtual void vfn_0xc4_0069B910();
-    virtual bool GetCosts(cISCPropertyHolder_0069B910* holder, std::vector<tCostEntry_0069B910>* out);   // slot 50 (+0xc8)
+    virtual bool GetCosts(cISCPropertyHolder* holder, std::vector<tCostEntry_0069B910>* out);   // slot 50 (+0xc8)
 };
 
 typedef std::map<unsigned long, unsigned short> tCapacityMap_0069B910;
@@ -78,7 +74,6 @@ struct tBuildingInfo_0069B910 {
 	}
 };
 
-
 struct tIdList_0069B910 : std::vector<uint32_t>
 {
 	tIdList_0069B910() {}
@@ -91,16 +86,15 @@ typedef std::hash_map<uint32_t, tIdList_0069B910> tListMap_0069B910;
 typedef std::hash_map<uint32_t, cRZString> tNameMap_0069B910;
 typedef std::hash_map<uint32_t, tBuildingInfo_0069B910> tInfoMap_0069B910;
 
-
 extern cISC4BuildingCostSource_0069B910* gCostSource_0069B910;
-bool GetLocalizedString_0069B910(cIGZString& out, cISCPropertyHolder_0069B910* holder, uint32_t id, int flags);
-bool GetPropertyValue(cISCPropertyHolder_0069B910* holder, uint32_t id, int64_t& out);
+bool GetLocalizedString_0069B910(cIGZString& out, cISCPropertyHolder* holder, uint32_t id, int flags);
+bool GetPropertyValue(cISCPropertyHolder* holder, uint32_t id, int64_t& out);
 int GetCapacityKey_0069B910(int purpose, int wealth);
-void LoadOccupantGroupFlags_0069B910(tBuildingInfo_0069B910* info, cISCPropertyHolder_0069B910* holder);
+void LoadOccupantGroupFlags_0069B910(tBuildingInfo_0069B910* info, cISCPropertyHolder* holder);
 
 class cSC4BuildingDevelopmentSimulator_0069B910 {
 public:
-	static void LoadBuildingProperties(cISCPropertyHolder_0069B910* holder, uint32_t id, bool reloading);
+	static void LoadBuildingProperties(cISCPropertyHolder* holder, uint32_t id, bool reloading);
 	static tNameMap_0069B910 sNames;
 	static tNameMap_0069B910 sExemplarNames;
 	static tInfoMap_0069B910 sInfo;
@@ -108,13 +102,13 @@ public:
 };
 
 #pragma code_seg(".text$0069B910")
-void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPropertyHolder_0069B910* holder, uint32_t id, bool reloading)
+void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPropertyHolder* holder, uint32_t id, bool reloading)
 {
 	tBuildingInfo_0069B910 info;
 	cRZString name;
 	cRZString exemplarName;
 
-	cISCProperty_0069B910* prop = holder->GetProperty(0x20);
+	cISCProperty* prop = holder->GetProperty(0x20);
 	if (prop)
 		prop->GetPropertyValue()->GetValString(exemplarName);
 	else

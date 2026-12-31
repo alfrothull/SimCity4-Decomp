@@ -5,6 +5,7 @@
 // kept balanced, a cached median at +0x10 and a "fixed" flag at +0x14.
 // Reference count at +4. All names are inferred.
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 
 struct LNode { LNode *next; LNode *prev; uint32_t value; };
 struct cAlloc48 {};
@@ -34,16 +35,6 @@ public:
 	virtual void U19() = 0; virtual void U20() = 0; virtual void U21() = 0; virtual void U22() = 0;
 	virtual void U23() = 0; virtual void U24() = 0; virtual void U25() = 0;
 	virtual int Random(int low, int high) = 0;   // +0x68
-};
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
 };
 class cIStreamOutF101
 {

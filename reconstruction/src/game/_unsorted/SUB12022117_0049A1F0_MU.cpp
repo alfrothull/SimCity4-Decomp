@@ -1,6 +1,7 @@
 //@@block 0049A1F0
 #include <vector>
 #include <set>
+#include "cIGZWinBtn.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -13,10 +14,6 @@ public:
     V64 V64 V16 V4 V1 V1
     virtual void Detach(int a, int b);
 };
-class cIGZWinBtn_0049A1F0 {
-public:
-    V1 V1 virtual int Release();
-};
 class cGZWin {
 public:
     void Shutdown();
@@ -27,7 +24,7 @@ public:
     cIGZWin* mpWin128;
     cIGZWin* mpWin12c;
     cIGZWin* mpWin130;
-    std::set<cIGZWinBtn_0049A1F0*> mButtons;
+    std::set<cIGZWinBtn*> mButtons;
     int i140;
     int i144;
     std::set<cIGZWin*> mChildren;
@@ -53,8 +50,8 @@ void cSC4WinNetworkLotChooser_0049A1F0::Shutdown()
     }
     if (!mButtons.empty())
     {
-        std::set<cIGZWinBtn_0049A1F0*>::iterator end = mButtons.end();
-        for (std::set<cIGZWinBtn_0049A1F0*>::iterator it = mButtons.begin(); it != end; ++it)
+        std::set<cIGZWinBtn*>::iterator end = mButtons.end();
+        for (std::set<cIGZWinBtn*>::iterator it = mButtons.begin(); it != end; ++it)
             (*it)->Release();
         mButtons.clear();
     }

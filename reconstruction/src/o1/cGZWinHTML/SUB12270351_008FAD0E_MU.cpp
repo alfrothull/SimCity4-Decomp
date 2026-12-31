@@ -2,19 +2,9 @@
 // cGZWinHTML_008FAD0E::SetScrollPosition (class tables): clamps the scroll offset to the
 // document size, moves the visible area and tells the two scroll bars.
 #include "cRZRect.h"
+#include "cIGZWinScrollbar.h"
 
 struct cPoint_008FAD0E { int x, y; };
-
-class cIGZWinScrollbar_008FAD0E
-{
-public:
-	virtual void vfn_0x00_008FAD0E();
-	virtual void vfn_0x04_008FAD0E();
-	virtual void vfn_0x08_008FAD0E();
-	virtual void vfn_0x0C_008FAD0E();
-	virtual void vfn_0x10_008FAD0E();
-	virtual void SetValue(int position);   // +0x14
-};
 
 struct cHTMLDocumentInfo_008FAD0E
 {
@@ -161,8 +151,8 @@ public:
 	char pad_0x34[0x70 - 0x34];
 	cHTMLView_008FAD0E *view;                    // +0x70
 	char pad_0x74[0xCC - 0x74];
-	cIGZWinScrollbar_008FAD0E * verticalBar;      // +0xCC
-	cIGZWinScrollbar_008FAD0E * horizontalBar;    // +0xD0
+	cIGZWinScrollbar * verticalBar;      // +0xCC
+	cIGZWinScrollbar * horizontalBar;    // +0xD0
 };
 
 class cGZWinHTML_008FAD0E : public cGZWinBase_008FAD0E, public cIGZWinHTML_008FAD0E

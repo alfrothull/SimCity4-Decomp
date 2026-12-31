@@ -1,6 +1,10 @@
+#include "cISC4Occupant.h"
+#include "cISCProperty.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZVariant.h"
-typedef unsigned int uint32_t;
+#include "cISC4BuildingOccupant.h"
+#include "cISC4DemandSimulator.h"
+#include "cISC4LotConfiguration.h"
 
 class cISCProperty_006BF800
 {
@@ -9,34 +13,13 @@ public:
 	virtual void vfn_0x10_006BF800();
 	virtual cIGZVariant *GetPropertyValue();   // +0x14
 };
-class cISCPropertyHolder_006BF800
+class cISCPropertyHolder
 {
 public:
 	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
 	virtual void vfn_0x20_006BF800();
 	virtual cISCProperty_006BF800 *GetProperty(uint32_t id);   // +0x24
-};
-class cISC4Occupant_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800();
-	virtual cISCPropertyHolder_006BF800 *AsPropertyHolder();   // +0x18
-};
-class cISC4BuildingOccupant_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800();
-	virtual cISC4Occupant_006BF800 *AsOccupant();   // +0x0c
-};
-class cISC4LotConfiguration_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c();
 };
 class cISC4BuildingDevelopmentSimulator_006BF800
 {
@@ -54,15 +37,8 @@ public:
 	virtual void vfn_0x8c_006BF800(); virtual void vfn_0x90_006BF800(); virtual void vfn_0x94_006BF800(); virtual void vfn_0x98_006BF800();
 	virtual int *GetBuildingProfile(int zoneType);                   // +0x9c
 };
-class cISC4DemandSimulator_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
-	virtual void CalculateJobsPerUnitOfDemand(float *jobs, int demandType, int year);   // +0x20
-};
 extern cISC4BuildingDevelopmentSimulator_006BF800 *gDevelopmentSimulator_006BF800;   // 0x00B43D68
-extern cISC4DemandSimulator_006BF800 *gDemandSimulator_006BF800;                     // 0x00B43D74
+extern cISC4DemandSimulator *gDemandSimulator_006BF800;                     // 0x00B43D74
 
 class cSC4Lot_006BF800
 {
@@ -81,12 +57,12 @@ public:
 	virtual void vfn_0xb0_006BF800(); virtual void vfn_0xb4_006BF800();
 	virtual int GetBuildingType_006BF800(int index);            // +0xb8
 	virtual void vfn_0xbc_006BF800();
-	virtual cISC4BuildingOccupant_006BF800 *GetBuilding_006BF800();      // +0xc0
+	virtual cISC4BuildingOccupant *GetBuilding_006BF800();      // +0xc0
 	virtual void vfn_0xc4_006BF800(); virtual void vfn_0xc8_006BF800(); virtual void vfn_0xcc_006BF800(); virtual void vfn_0xd0_006BF800();
 	virtual unsigned short GetPopulation_006BF800(int developerType);   // +0xd4
 	void GetJobs(float *jobs);
 	char pad_0x04[0x34 - 0x04];
-	cRZAutoRefCount<cISC4LotConfiguration_006BF800> configuration;   // +0x34
+	cRZAutoRefCount<cISC4LotConfiguration> configuration;   // +0x34
 	char pad_0x38[0x82 - 0x38];
 	unsigned char wealth;              // +0x82
 };
@@ -114,8 +90,8 @@ void cSC4Lot_006BF800::GetJobs(float *jobs)
 			return;
 		}
 	}
-	cISC4BuildingOccupant_006BF800 *building = GetBuilding_006BF800();
-	cISCPropertyHolder_006BF800 *holder = 0;
+	cISC4BuildingOccupant *building = GetBuilding_006BF800();
+	cISCPropertyHolder *holder = 0;
 	if (building)
 	{
 		holder = building->AsOccupant()->AsPropertyHolder();
@@ -123,7 +99,7 @@ void cSC4Lot_006BF800::GetJobs(float *jobs)
 	else
 	{
 		if (configuration)
-			configuration->vfn_0x0c();
+			configuration->GetID();
 	}
 	if (holder)
 	{

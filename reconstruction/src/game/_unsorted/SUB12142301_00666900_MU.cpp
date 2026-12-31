@@ -7,6 +7,8 @@
 #include <vector>
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZAutoRefCount.h"
 
 extern char PTR_FUN_00a80810_00666900_00666900;
 int __cdecl atoi_00666900_00666900(const char* text);
@@ -39,20 +41,6 @@ struct GridCellInfo_00666900 {
     unsigned int row;                   // 0x08
     int pad_0xc;
     cRZRect* rect;                      // 0x10
-};
-
-struct cGZMessage {
-    unsigned int type;                  // 0x00
-    void* data1;                        // 0x04
-    void* data2;                        // 0x08
-};
-
-template <class T> struct cRZAutoRefCount {
-    T* mpObject_00666900;
-    cRZAutoRefCount() : mpObject_00666900(0) {}
-    ~cRZAutoRefCount() { if (mpObject_00666900) mpObject_00666900->Release(); }
-    void** AsPPVoid();
-    T* operator->() const { return mpObject_00666900; }
 };
 
 unsigned int __cdecl PickColor_00665E80_00666900(unsigned int color);

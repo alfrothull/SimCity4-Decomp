@@ -2,8 +2,8 @@
 // cSC4TrafficSimulator_0070F6E0: marks for every cell of the map which trip purposes the lot on it has capacity for, and counts the
 // lots for each purpose. Works in time slices. Class, member and method names are inferred.
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
@@ -103,26 +103,14 @@ public:
 	int left, top, right, bottom;
 };
 
-class cISCPropertyHolder_0070F6E0;
-class cISC4Lot_0070F6E0
-{
-public:
-	V1 V1 V1
-	virtual cISCPropertyHolder_0070F6E0 *AsPropertyHolder();     // +0x0c
-};
-class cISC4LotManager_0070F6E0
-{
-public:
-	V4 V1 V1
-	virtual cISC4Lot_0070F6E0 *GetLot(int x, int z, bool exact);   // +0x18
-};
-extern cISC4LotManager_0070F6E0 *DAT_00b43d08_0070F6E0;
+class cISCPropertyHolder;
+extern cISC4LotManager *DAT_00b43d08_0070F6E0;
 
 class cSC4TrafficSimulator_0070F6E0
 {
 public:
 	V16 V4
-	virtual int GetMaxTripCapacity_0070F6E0(cISCPropertyHolder_0070F6E0 *lot, uint32_t purpose);   // +0x50
+	virtual int GetMaxTripCapacity_0070F6E0(cISCPropertyHolder *lot, uint32_t purpose);   // +0x50
 	bool UpdateTripSources(const __int64 &deadline_0070F6E0);
 private:
 	char pad_0x04[0x4c - 4];
@@ -139,7 +127,7 @@ bool cSC4TrafficSimulator_0070F6E0::UpdateTripSources(const __int64 &deadline_00
 {
 	static cSliceHistory_0070F6E0 history_0070F6E0;
 	cTimeSlice_0070F6E0 slice(deadline_0070F6E0, history_0070F6E0);
-	cISC4LotManager_0070F6E0 *lotManager = DAT_00b43d08_0070F6E0;
+	cISC4LotManager *lotManager = DAT_00b43d08_0070F6E0;
 	while (slice.Step())
 	{
 		int x, z;
@@ -147,10 +135,10 @@ bool cSC4TrafficSimulator_0070F6E0::UpdateTripSources(const __int64 &deadline_00
 			return true;
 		uint8_t &flags = cellFlags[x + 1][z + 1];
 		flags &= 0xf8;
-		cISC4Lot_0070F6E0 *lot = lotManager->GetLot(x, z, true);
+		cISC4Lot *lot = lotManager->GetLot(x, z, true);
 		if (lot)
 		{
-			cISCPropertyHolder_0070F6E0 *properties = lot->AsPropertyHolder();
+			cISCPropertyHolder *properties = lot->AsPropertyHolder();
 			for (int purpose = 0; purpose < 4; ++purpose)
 			{
 				if (GetMaxTripCapacity_0070F6E0(properties, purpose))
@@ -165,7 +153,7 @@ bool cSC4TrafficSimulator_0070F6E0::UpdateTripSources(const __int64 &deadline_00
 			lot = lotManager->GetLot(x, z, false);
 			if (lot)
 			{
-				cISCPropertyHolder_0070F6E0 *properties = lot->AsPropertyHolder();
+				cISCPropertyHolder *properties = lot->AsPropertyHolder();
 				for (int purpose = 0; purpose < 4; ++purpose)
 				{
 					if (GetMaxTripCapacity_0070F6E0(properties, purpose))

@@ -1,2 +1,2 @@
 # COMDATs of src/game/cSC4PoliceSimulator/SUB12271510_006E1570_MU.cpp placed at their original addresses (tools/check.py)
-R ?erase@?$list@PAVcISC4Occupant_006E1570_006E1570@@V?$ServiceAllocator_006E1570_006E1570@PAVcISC4Occupant_006E1570_006E1570@@@@@_STL@@QAE?AU?$_List_iterator@PAVcISC4Occupant_006E1570_006E1570@@U?$_Nonconst_traits@PAVcISC4Occupant_006E1570_006E1570@@@_STL@@@2@U32@@Z
+R ?erase@?$list@PAVcISC4Occupant@@V?$ServiceAllocator_006E1570_006E1570@PAVcISC4Occupant@@@@@_STL@@QAE?AU?$_List_iterator@PAVcISC4Occupant@@U?$_Nonconst_traits@PAVcISC4Occupant@@@_STL@@@2@U32@@Z

@@ -1,43 +1,24 @@
 #include <list>
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
 
-class cIGZFramework_0057AB20
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual bool GetSystemService(unsigned int service, unsigned int interfaceId, void **object);   // +0x14
-};
-
-cIGZFramework_0057AB20 *RZGetFramework_0057AB20();   // 0x008793EC
-
-class cIGZAllocatorService_0057AB20
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-	virtual void *Allocate(unsigned int size);   // +0x0c
-	virtual void Deallocate(void *memory);       // +0x10
-};
+cIGZFramework *RZGetFramework_0057AB20();   // 0x008793EC
 
 struct tAllocatorServicePtr_0057AB20
 {
 	tAllocatorServicePtr_0057AB20() : service(0)
 	{
-		cIGZFramework_0057AB20 *framework = RZGetFramework_0057AB20();
+		cIGZFramework *framework = RZGetFramework_0057AB20();
 		if (framework)
 			framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&service);
 	}
 	~tAllocatorServicePtr_0057AB20();   // 0x00411870
-	cIGZAllocatorService_0057AB20 *service;
+	cIGZAllocatorService *service;
 };
 
-extern cIGZAllocatorService_0057AB20 *gNodeAllocator_0057AB20;   // 0x00B207E4
+extern cIGZAllocatorService *gNodeAllocator_0057AB20;   // 0x00B207E4
 
-inline cIGZAllocatorService_0057AB20 *GetNodeAllocator_0057AB20()
+inline cIGZAllocatorService *GetNodeAllocator_0057AB20()
 {
 	if (!gNodeAllocator_0057AB20)
 	{

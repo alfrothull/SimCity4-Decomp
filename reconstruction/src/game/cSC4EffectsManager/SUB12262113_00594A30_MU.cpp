@@ -3,19 +3,13 @@
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer.h"
+#include "cIGZMessageTarget.h"
+#include "cISC4App.h"
+#include "cISC4EffectsManager.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t classID, uint32_t interfaceID, void **object);   // 0x0c
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00594A30();
-	virtual void vfn_0x10_00594A30();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t interfaceID, void **object);   // 0x14
-};
 cIGZCOM *RZGetGZCOM_00594A30();                              // 0x0090DDF1
 cIGZFramework *RZGetFramework();                    // 0x008793EC
 
@@ -37,9 +31,7 @@ private:
 class cIGZLua5_00594A30;
 typedef cRZSysServPtrGame<cIGZLua5_00594A30, 0xe898ed03, 0xebe0e860> cLuaServicePtr_00594A30;
 
-class cISC4EffectsManager_00594A30 : public cIGZUnknown {};
 class cISC4DrawContributor_00594A30 : public cIGZUnknown {};
-class cIGZMessageTarget_00594A30 : public cIGZUnknown {};
 
 class cISTETerrain_00594A30
 {
@@ -99,13 +91,6 @@ public:
 	virtual void vfn_0x7c_00594A30();
 	virtual void AddDrawContributor(cISC4DrawContributor_00594A30 *contributor, int pass, int priority);   // 0x80
 };
-class cIGZMessageServer_00594A30 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00594A30();
-	virtual void vfn_0x10_00594A30();
-	virtual void AddNotification(cIGZMessageTarget_00594A30 *target, uint32_t messageID);   // 0x14
-};
 class cIGZCheatCodeManager_00594A30 : public cIGZUnknown
 {
 public:
@@ -113,30 +98,7 @@ public:
 	virtual void vfn_0x10_00594A30();
 	virtual void vfn_0x14_00594A30();
 	virtual void vfn_0x18_00594A30();
-	virtual void AddNotification(cIGZMessageTarget_00594A30 *target, uint32_t messageID);   // 0x1c
-};
-class cISC4App_00594A30 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00594A30();
-	virtual void vfn_0x10_00594A30();
-	virtual void vfn_0x14_00594A30();
-	virtual void vfn_0x18_00594A30();
-	virtual void vfn_0x1c_00594A30();
-	virtual void vfn_0x20_00594A30();
-	virtual void vfn_0x24_00594A30();
-	virtual void vfn_0x28_00594A30();
-	virtual void vfn_0x2c_00594A30();
-	virtual void vfn_0x30_00594A30();
-	virtual void vfn_0x34_00594A30();
-	virtual void vfn_0x38_00594A30();
-	virtual void vfn_0x3c_00594A30();
-	virtual void vfn_0x40_00594A30();
-	virtual void vfn_0x44_00594A30();
-	virtual void vfn_0x48_00594A30();
-	virtual void vfn_0x4c_00594A30();
-	virtual void vfn_0x50_00594A30();
-	virtual bool GetDebugFunctionalityEnabled();   // 0x54
+	virtual void AddNotification(cIGZMessageTarget *target, uint32_t messageID);   // 0x1c
 };
 class cISC4HotKeyManager_00594A30
 {
@@ -146,7 +108,7 @@ public:
 	virtual void vfn_0x08_00594A30();
 	virtual void vfn_0x0c_00594A30();
 	virtual void vfn_0x10_00594A30();
-	virtual void AddTarget(cIGZMessageTarget_00594A30 *target, uint32_t messageID);   // 0x14
+	virtual void AddTarget(cIGZMessageTarget *target, uint32_t messageID);   // 0x14
 };
 class cISC4ModelCache_00594A30 : public cIGZUnknown
 {
@@ -216,7 +178,7 @@ inline cEffectRef_00594A30<cISC4DeviceEffects_00594A30> QueryDeviceEffects_00594
 	return effects;
 }
 
-class cSC4EffectsManager_00594A30 : public cISC4EffectsManager_00594A30, public cISC4DrawContributor_00594A30, public cIGZMessageTarget_00594A30
+class cSC4EffectsManager_00594A30 : public cISC4EffectsManager, public cISC4DrawContributor_00594A30, public cIGZMessageTarget
 {
 public:
 	bool Init();
@@ -246,9 +208,9 @@ private:
 	char clock[1];                                  // +0xDF0
 };
 
-extern cISC4App_00594A30 *gApp_00594A30;                              // 0xB43C94
+extern cISC4App *gApp_00594A30;                              // 0xB43C94
 extern cIGZCheatCodeManager_00594A30 *gCheatCodeManager_00594A30;     // 0xB43CAC
-extern cIGZMessageServer_00594A30 *gMessageServer_00594A30;           // 0xB43CCC
+extern cIGZMessageServer *gMessageServer_00594A30;           // 0xB43CCC
 extern cISTETerrain_00594A30 *gTerrainGrid_00594A30;                            // 0xB43CF8
 extern cISC4WeatherSimulator_00594A30 *gWeatherSimulator_00594A30;                      // 0xB43DAC
 extern cISC4Renderer_00594A30 *gRenderer_00594A30;                    // 0xB43DD0
@@ -297,7 +259,7 @@ bool cSC4EffectsManager_00594A30::Init()
 		SetHeapStatus_00594A30(2, cRZString());
 		LoadEffects_00594A30();
 
-		if (cIGZMessageServer_00594A30 *server = gMessageServer_00594A30)
+		if (cIGZMessageServer *server = gMessageServer_00594A30)
 		{
 			server->AddNotification(this, 0xa6b79620);
 			server->AddNotification(this, 0xa6b79602);

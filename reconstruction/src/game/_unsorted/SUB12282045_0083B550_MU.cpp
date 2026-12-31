@@ -1,8 +1,7 @@
 // Copies the pixel spans of an RGB888 (32 bits per pixel) image into an ARGB1555 surface, blended with a constant alpha; pixels of the key colour are skipped.
 // The image has no alpha, so it counts as opaque.
-struct Span_0083B550 { unsigned start, end; };
-struct Surface_0083B550 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_0083B550 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
+
 struct Channels_0083B550 { unsigned r, b, g; };   // the channels of one pixel, at their place in the target format
 
 // where the colour channels of a pixel format are
@@ -49,19 +48,20 @@ inline unsigned Convert888To1555_0083B550(unsigned c)
 }
 
 #pragma code_seg(".text$0083B550")
-void __cdecl FUN_0083B550(Span_0083B550 *spans, int count, Surface_0083B550 dst, Surface_0083B550 src, BlitParams_0083B550 p)
+void __cdecl FUN_0083B550(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     unsigned alpha = p.color >> 27;
     do {
-        Span_0083B550 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned *s = (unsigned *)(src.base + y * src.pitch) + x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned *s = (unsigned *)(src.bits + y * src.stride) + x;
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *s;
-            if ((v & 0xffffff) != p.key) {   // the unused top byte does not count
+            if ((v & 0xffffff) != p.colorKey) {   // the unused top byte does not count
                 unsigned dv = *d;
                 *d = FUN_0083c490_0083B550(dv, Convert888To1555_0083B550(v), alpha);
             }

@@ -1,6 +1,8 @@
+#include "cGZPersistResourceKey.h"
+#include "cIGZWinMgr.h"
+#include "cISC4View3DWin.h"
 // Opens the query dialog of a zone type, runs it as a modal dialog and reports whether it was confirmed.
 // Class, member and function names are inferred.
-typedef unsigned int uint32_t;
 
 #define SC4_SLOT_(line, n) virtual void vfn_##line##_##n();
 #define SC4_SLOT(line, n) SC4_SLOT_(line, n)
@@ -14,7 +16,7 @@ public:
 	SC4_SLOTS4_004CCCB0(a) SC4_SLOTS4_004CCCB0(b)
 	virtual void vfn_0x2c(int, uint32_t id, int, int, int);
 };
-class cDialogWindow_004CCCB0
+class cIGZWin
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out); virtual void AddRef(); virtual void Release();
@@ -53,36 +55,14 @@ public:
 	virtual void vfn_0x00_004CCCB0(); virtual void AddRef(); virtual void Release();
 };
 class cIGZWin;
-class cIGZWinMgr
-{
-public:
-	SC4_SLOTS16_004CCCB0(a) SC4_SLOTS4_004CCCB0(b)
-	virtual void vfn_0x50_004CCCB0(); virtual void vfn_0x54_004CCCB0(); virtual void vfn_0x58_004CCCB0();
-	virtual void DestroyWindow(cDialogWindow_004CCCB0 *dialog);                    // +0x5c
-	SC4_SLOTS4_004CCCB0(c) SC4_SLOTS4_004CCCB0(d) SC4_SLOTS4_004CCCB0(e)
-	virtual void vfn_0x90_004CCCB0();
-	virtual void GZSetFocus(cIGZWin *window);                                   // +0x94
-	virtual void vfn_0x98_004CCCB0(); virtual void vfn_0x9c_004CCCB0(); virtual void vfn_0xa0_004CCCB0();
-	virtual int DoModalWin(cDialogWindow_004CCCB0 *dialog);                         // +0xa4
-};
 class cModalWindowHost_004CCCB0
 {
 public:
 	SC4_SLOTS4_004CCCB0(a)
 	virtual void vfn_0x10_004CCCB0(); virtual void vfn_0x14_004CCCB0();
-	virtual void Pop(cDialogWindow_004CCCB0 *dialog);                             // +0x18
+	virtual void Pop(cIGZWin *dialog);                             // +0x18
 	virtual void vfn_0x1c_004CCCB0(); virtual void vfn_0x20_004CCCB0(); virtual void vfn_0x24_004CCCB0();
-	virtual void Push(cDialogWindow_004CCCB0 *dialog, int);                       // +0x28
-};
-class cISC4View3DWin_004CCCB0
-{
-public:
-	virtual void vfn_0x00_004CCCB0(); virtual void vfn_0x04_004CCCB0(); virtual void vfn_0x08_004CCCB0();
-	virtual cIGZWin *AsIGZWin();                                             // +0x0c
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
+	virtual void Push(cIGZWin *dialog, int);                       // +0x28
 };
 struct tQueryContext_004CCCB0
 {
@@ -93,12 +73,12 @@ struct tQueryContext_004CCCB0
 
 extern cAdvisorSystem_004CCCB0 *DAT_00b43cb8_004CCCB0;
 extern cModalWindowHost_004CCCB0 *DAT_00b43ce0_004CCCB0;
-extern cISC4View3DWin_004CCCB0 *DAT_00b43dc4_004CCCB0;
+extern cISC4View3DWin *DAT_00b43dc4_004CCCB0;
 extern tQueryContext_004CCCB0 *DAT_00b21840_004CCCB0;
 extern int DAT_00b21844_004CCCB0;
 extern void *DAT_00b21848_004CCCB0;
-extern cDialogWindow_004CCCB0 *DAT_00b2184c_004CCCB0;
-extern "C" cDialogWindow_004CCCB0 *__cdecl CreateDialogFromKey_004CCCB0(cGZPersistResourceKey *key, int, uint32_t);   // 0x005F9390
+extern cIGZWin *DAT_00b2184c_004CCCB0;
+extern "C" cIGZWin *__cdecl CreateDialogFromKey_004CCCB0(cGZPersistResourceKey *key, int, uint32_t);   // 0x005F9390
 cIGZWinMgr *RZGetWinMgr();
 void FUN_004c4340_004CCCB0();
 void FUN_004c4370_004CCCB0();
@@ -137,7 +117,7 @@ bool DoZoneBasedQueryDialog_004CCCB0(int type, int x, int z)
 	key.type = 0;
 	key.group = 0x96a006b0;
 	key.instance = id;
-	cDialogWindow_004CCCB0 *dialog = CreateDialogFromKey_004CCCB0(&key, 0, 0x10000005);
+	cIGZWin *dialog = CreateDialogFromKey_004CCCB0(&key, 0, 0x10000005);
 	if (dialog)
 	{
 		dialog->vfn_0x5c();

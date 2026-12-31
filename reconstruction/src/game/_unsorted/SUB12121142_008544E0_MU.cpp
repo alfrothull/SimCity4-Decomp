@@ -1,8 +1,9 @@
 struct G241S6_008544E0_008544E0 { int a[6]; };
 struct G241S8_008544E0_008544E0 { unsigned a[6]; };
 struct G241BS_008544E0_008544E0 { int base; int stride; };
-struct ARGB_008544E0_008544E0 { unsigned a, r, g, b; };
-inline unsigned Cv_008544E0_008544E0(unsigned c) { ARGB_008544E0_008544E0 p; p.a = (c & 0xf0) << 8; p.r = 0xf00; p.g = 0xf0; p.b = 0xf; return (p.a & 0xf000) + (p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) | 0xffff0000; }
+#include "GZDrawSoftRender.h"
+
+inline unsigned Cv_008544E0_008544E0(unsigned c) { cPixelChannels p; p.a = (c & 0xf0) << 8; p.r = 0xf00; p.g = 0xf0; p.b = 0xf; return (p.a & 0xf000) + (p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) | 0xffff0000; }
 #define SRC_008544E0(row, v) Cv_008544E0_008544E0(*(unsigned char*)((row) + ((v) >> 16)))
 #pragma code_seg(".text$008544E0")
 void FUN_008544E0_008544E0(unsigned* p, int n, G241BS_008544E0_008544E0 bs, G241S6_008544E0_008544E0 s1, G241S6_008544E0_008544E0 s2, G241S8_008544E0_008544E0 s3)

@@ -1,3 +1,4 @@
+#include "cISC4App.h"
 class cSC4Preferences_004DE600
 {
 public:
@@ -6,17 +7,7 @@ public:
 };
 extern cSC4Preferences_004DE600 *gPreferences_004DE600;   // 0x00B43CD8
 
-class cISC4App_004DE600
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual bool SavePreferences();   // +0x44
-};
-extern cISC4App_004DE600 *gApp_004DE600;   // 0x00B43C94
+extern cISC4App *gApp_004DE600;   // 0x00B43C94
 
 // The class with the vtable 0x00A92EC0; its name is not known.
 class cClass_00A92EC0_004DE600

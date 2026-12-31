@@ -5,6 +5,8 @@
 #include <list>
 #include <vector>
 #include <hash_map>
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
 // codegen-only: bodiless trait, plain form tested (0.379). The game's string range constructor (0x00408420) copies
 // char by char, not with memmove as this STLport configuration does, and is called out of line here.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
@@ -43,7 +45,6 @@ public:
 	virtual uint32_t RFind(const cIGZString_00451260 &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-
 
 // codegen-only: as cRZString.h, with the default and std::string constructors inline, because they are expanded in this function.
 class cRZString_00451260 : public cIGZString_00451260, public std::string
@@ -100,7 +101,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-
 
 class cIGZCOMLibrary : public cIGZUnknown
 {
@@ -162,8 +162,6 @@ bool RZFileExists(const cIGZString_00451260 &path);                             
 bool RZPathStem(const cIGZString_00451260 &path, cIGZString_00451260 &out, bool withExtension);   // 0x0091A93D
 static const char *gCodePluginPattern = "*.dll";   // 0x00B07EDC
 
-class cIGZMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(class cGZMessage &message); };
-class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2 *message); };
 class cIGZWinMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(void *window, class cGZMessage &message); };
 
 class cSC4App : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App

@@ -1,23 +1,15 @@
 // cSC4AdvisorUIImageWinProc_004205D0::LoadModels (vtable +0x2c, called by ForceMood 0x420140): loads the two head models of the
 // advisor for the current mood, or drops them.
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
+#include "cISC4City.h"
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004205D0(n) virtual void vfn_0x##n();
 #define SLOT4_004205D0(n) SLOT_004205D0(n##0) SLOT_004205D0(n##4) SLOT_004205D0(n##8) SLOT_004205D0(n##c)
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
 class cIS3DModelInstance_004205D0 : public virtual cIGZUnknown
 {
 public:
@@ -32,32 +24,8 @@ public:
 	SLOT_004205D0(c)
 	virtual bool CreateInstance(int, cRZAutoRefCount<cIS3DModelInstance_004205D0> &instance);   // +0x10
 };
-class cIGZPersistResourceManager_004205D0 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t, void *);   // +0x0c
-};
-class cISC4Advisor_004205D0
-{
-public:
-	SLOT4_004205D0(0) SLOT4_004205D0(1) SLOT4_004205D0(2) SLOT4_004205D0(3) SLOT_004205D0(40)
-	virtual uint32_t GetHeadAnimID(uint32_t id);                                    // +0x44
-};
-class cISC4AdvisorSystem_004205D0
-{
-public:
-	SLOT4_004205D0(0) SLOT_004205D0(10) SLOT_004205D0(14) SLOT_004205D0(18)
-	virtual cISC4Advisor_004205D0 *GetAdvisor(int advisor);                          // +0x1c
-};
-class cISC4City_004205D0
-{
-public:
-	SLOT4_004205D0(0) SLOT4_004205D0(1) SLOT4_004205D0(2) SLOT4_004205D0(3) SLOT4_004205D0(4) SLOT4_004205D0(5) SLOT4_004205D0(6) SLOT4_004205D0(7) SLOT4_004205D0(8) SLOT4_004205D0(9)
-	SLOT4_004205D0(a) SLOT4_004205D0(b) SLOT4_004205D0(c) SLOT4_004205D0(d) SLOT4_004205D0(e) SLOT4_004205D0(f) SLOT4_004205D0(10) SLOT4_004205D0(11) SLOT4_004205D0(12) SLOT4_004205D0(13) SLOT_004205D0(140)
-	virtual cISC4AdvisorSystem_004205D0 *GetAdvisorSystem();                           // +0x144
-};
-extern cISC4City_004205D0 *DAT_00b43cec_004205D0;
-extern cIGZPersistResourceManager_004205D0 *DAT_00b43ca8_004205D0;
+extern cISC4City *DAT_00b43cec_004205D0;
+extern cIGZPersistResourceManager *DAT_00b43ca8_004205D0;
 extern bool DAT_00b20d50_004205D0;                                                    // high detail models
 extern const uint32_t DAT_00a83a8c_004205D0[];                                        // property ids by mood
 extern const uint32_t DAT_00a83a9c_004205D0[];
@@ -106,14 +74,14 @@ void cSC4AdvisorUIImageWinProc_004205D0::LoadModels(bool load)
 {
 	if (load)
 	{
-		cISC4Advisor_004205D0 *properties = DAT_00b43cec_004205D0->GetAdvisorSystem()->GetAdvisor(advisor);
+		cISC4Advisor *properties = DAT_00b43cec_004205D0->GetAdvisorSystem()->GetAdvisor(advisor);
 		if (properties)
 		{
 			uint32_t newImageID = properties->GetHeadAnimID(DAT_00a83a8c_004205D0[mood]);
 			uint32_t newSecondID = properties->GetHeadAnimID(DAT_00a83a9c_004205D0[mood]);
 			if (imageID != newImageID)
 			{
-				cIGZPersistResourceManager_004205D0 *resourceManager = DAT_00b43ca8_004205D0;
+				cIGZPersistResourceManager *resourceManager = DAT_00b43ca8_004205D0;
 				imageID = newImageID;
 				image = 0;
 				secondID = newSecondID;

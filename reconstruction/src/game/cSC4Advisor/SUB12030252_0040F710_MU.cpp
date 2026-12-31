@@ -10,57 +10,16 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZIStream_0040F710;
-class cIGZOStream_0040F710;
-
-class cIGZOStream_0040F710 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_0040F710(int8_t value) = 0;
-	virtual bool SetUint8_0040F710(uint8_t value) = 0;
-	virtual bool SetSint16_0040F710(int16_t value) = 0;
-	virtual bool SetUint16_0040F710(uint16_t value) = 0;
-	virtual bool SetSint32_0040F710(int32_t value) = 0;
-	virtual bool SetUint32_0040F710(uint32_t value) = 0;
-	virtual bool SetSint64_0040F710(int64_t value) = 0;
-	virtual bool SetUint64_0040F710(uint64_t value) = 0;
-	virtual bool SetFloat32_0040F710(float value) = 0;
-	virtual bool SetFloat64_0040F710(double value) = 0;
-	virtual bool SetRZCharStr_0040F710(const char *str) = 0;
-	virtual bool SetGZStr_0040F710(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable_0040F710(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid_0040F710(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream_0040F710 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_0040F710(int8_t &v) = 0;
-	virtual bool GetUint8_0040F710(uint8_t &v) = 0;
-	virtual bool GetSint16_0040F710(int16_t &v) = 0;
-	virtual bool GetUint16_0040F710(uint16_t &v) = 0;
-	virtual bool GetSint32_0040F710(int32_t &v) = 0;
-	virtual bool GetUint32_0040F710(uint32_t &v) = 0;
-	virtual bool GetSint64_0040F710(int64_t &v) = 0;
-	virtual bool GetUint64_0040F710(uint64_t &v) = 0;
-	virtual bool GetFloat32_0040F710(float &v) = 0;
-	virtual bool GetFloat64_0040F710(double &v) = 0;
-	virtual bool GetRZCharStr_0040F710(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_0040F710(cIGZString &s) = 0;
-	virtual bool GetGZSerializable_0040F710(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_0040F710(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
+#include "cIGZIStream.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZOStream.h"
 
 class cIGZSerializable_0040F710 : public cIGZUnknown
 {
 public:
-	virtual bool Write(cIGZOStream_0040F710 &out) = 0;
-	virtual bool Read(cIGZIStream_0040F710 &in) = 0;
+	virtual bool Write(cIGZOStream &out) = 0;
+	virtual bool Read(cIGZIStream &in) = 0;
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
@@ -128,7 +87,7 @@ public:
 // ---- cSC4Advisor_0040F710 (Mac: cSC4Advisor_0040F710, 0x40D380-0x411000) and its derived class
 // cSC4AdvisorBase (Mac name; Windows vtable 0xA812CC). Layout (inferred):
 // +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_0040F710 (0xA811B0), +0xC cIGZSerializable_0040F710
-// (0xA81194), +0x10 cIGZMessageTarget_0040F710 (0xA81184), members from +0x14.
+// (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
 #include <map>
 #include <list>
 
@@ -185,17 +144,12 @@ public:
 	T *p;
 };
 
-class cIGZMessage2_0040F710;
-class cIGZMessageTarget_0040F710 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_0040F710 *msg) = 0;
-};
+class cGZMessage;
 
-class cRZMessage2Standard_0040F710 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_0040F710();                    // 0x009134D6
+	cIGZMessage2();                    // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad_0x4[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -205,8 +159,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType_0040F710() const;
 	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq_0040F710(const cRZMessage2Standard_0040F710 &other) const;
-	virtual bool OpLess_0040F710(const cRZMessage2Standard_0040F710 &other) const;
+	virtual bool OpEq_0040F710(const cIGZMessage2 &other) const;
+	virtual bool OpLess_0040F710(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1_0040F710() const;
 	virtual uint32_t GetData1_0040F710() const;
 	virtual void *GetVoid1_0040F710() const;
@@ -235,16 +189,7 @@ public:
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
 };
 
-class cIGZMessageServer2_0040F710 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend_0040F710(cRZMessage2Standard_0040F710 *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard_0040F710 *msg, bool pushFront) = 0;
-	virtual bool AddNotification_0040F710(cIGZMessageTarget_0040F710 *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification_0040F710(cIGZMessageTarget_0040F710 *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget_0040F710(cRZMessage2Standard_0040F710 *msg, cIGZMessageTarget_0040F710 *target) = 0;
-};
-extern cIGZMessageServer2_0040F710 *gMessageServer_0040F710;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_0040F710;   // 0x00B43CCC
 
 class cISC4Advisor_0040F710 : public cIGZUnknown
 {
@@ -284,7 +229,7 @@ struct cAdviceLess_0040F710
 	bool operator()(const cAdvRef_0040F710<cISC4Advice_0040F710> &a, const cAdvRef_0040F710<cISC4Advice_0040F710> &b) const;   // 0x0040D990
 };
 
-class cSC4Advisor_0040F710 : public cRZUnknown, public cISC4Advisor_0040F710, public cIGZSerializable_0040F710, public cIGZMessageTarget_0040F710
+class cSC4Advisor_0040F710 : public cRZUnknown, public cISC4Advisor_0040F710, public cIGZSerializable_0040F710, public cIGZMessageTarget
 {
 public:
 	cSC4Advisor_0040F710();                           // 0x0040FEA0
@@ -313,11 +258,11 @@ public:
 	virtual bool CommandWouldTrigger_0040F710(uint32_t commandID);
 	virtual bool RetireAdvice_0040F710(cISC4Advice_0040F710 *advice);
 
-	virtual bool Write(cIGZOStream_0040F710 &out);
-	virtual bool Read(cIGZIStream_0040F710 &in);
+	virtual bool Write(cIGZOStream &out);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
-	virtual bool DoMessage(cIGZMessage2_0040F710 *msg);
+	virtual bool DoMessage(cGZMessage *msg);
 
 	virtual void simulate_day_0040F710();             // Mac names
 	virtual void simulate_day_events();
@@ -349,7 +294,7 @@ __forceinline void SendNote_0040F710(cIGZUnknown *target, uint32_t type, uint32_
 	cAdvRef_0040F710<cIGZUnknown> self;
 	if (target && !target->QueryInterface(1, self.AsPPVoid()))
 		return;
-	cRZMessage2Standard_0040F710 *msg = new cRZMessage2Standard_0040F710;
+	cIGZMessage2 *msg = new cIGZMessage2;
 	if (msg)
 		msg->AddRef();
 	msg->SetType(type);

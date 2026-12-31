@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
+#include "cFPUGuard.h"
+#include "cIGZLua5.h"
 
 struct sLuaGlobal;
 struct lua_State { char pad0[0x10]; sLuaGlobal *l_G; char pad1[0x2e - 0x14]; unsigned short nCcalls; };
@@ -27,42 +29,12 @@ void lua_pushcclosure(lua_State *L, lua_CFunction fn, int n);
 void lua_pushboolean(lua_State *L, int b);
 }
 
-int FPUGetPrecision();       // 0x00892A0A
-void FPUSetPrecision(int p); // 0x008929E0
-
 // scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard
-{
-	cFPUGuard() : prev(FPUGetPrecision()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision(1);
-	}
-	~cFPUGuard()
-	{
-		if (changed)
-			FPUSetPrecision(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 typedef void (*LuaErrFn)(cIGZLua5Thread *self, int status, const char *msg);
 
-// host object of the Lua state (name inferred): AddRef/Release and a error callback
-class cIGZLua5
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cIGZLua5Thread *CreateLua(); virtual void H4(); virtual void H5(); virtual void H6(); virtual void H7();
-	virtual void H8(); virtual void H9(); virtual void H10(); virtual void H11(); virtual void H12();
-	virtual void H13();
-	virtual LuaErrFn GetErrorHandler();   // slot 14
-};
-
 extern "C" {
+// host object of the Lua state (name inferred): AddRef/Release and a error callback
 const char *lua_pushfstring(lua_State *L, const char *fmt, ...);
 int lua_getstack(lua_State *L, int level, void *ar);
 int luaL_typerror(lua_State *L, int narg, const char *tname);
@@ -283,7 +255,7 @@ cLuaThreads::~cLuaThreads()
 bool cLuaThreads::Init(cIGZLua5 *h, lua_State *L)
 {
 	host = h;
-	cIGZLua5Thread *s = host->CreateLua();
+	cIGZLua5Thread *s = host->AsIGZLua5Thread();
 	if (s->OnCreate(h, L, nextId))
 	{
 		s->PushLightUserData(L);
@@ -344,7 +316,7 @@ cLuaThreads::cLuaThreads() : map(1000), nextId(0)
 #pragma code_seg(".text$008BD630")
 bool cLuaThreads::Shutdown()
 {
-	host->CreateLua();
+	host->AsIGZLua5Thread();
 	while (!map.empty())
 		Kill(0, map.begin()->first);
 	host = 0;

@@ -22,6 +22,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -30,18 +32,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -137,12 +127,6 @@ public:
 
 #define LB_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-struct cSpinTimer
-{
-	uint8_t data[0x18];
-	cSpinTimer(int32_t n);   // 0x0088FEDF
-	~cSpinTimer();           // 0x00A6D837
-};
 
 struct cLBMember
 {
@@ -345,7 +329,7 @@ protected:
 	cIGZUnknown *obj134;                       // +0x134
 	cIGZUnknown *obj138;                       // +0x138
 	uint8_t pad13C[0x15C - 0x13C];             // +0x13C
-	cSpinTimer *timer;                         // +0x15C
+	cRZTimer *timer;                         // +0x15C
 	bool b160; uint8_t b161, pad162[2];             // +0x160
 	int32_t unk164;                            // +0x164
 };

@@ -1,12 +1,12 @@
 //@@block 006FC400
 #include <vector>
+#include "SC4Point.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 typedef unsigned int uint;
-struct Pt_006FC400 { float x, y; Pt_006FC400(float a, float b) : x(a), y(b) {} Pt_006FC400(const Pt_006FC400 &o) : x(o.x), y(o.y) {} };
-typedef std::vector<Pt_006FC400> PV_006FC400;
+typedef std::vector<SC4Point<float> > PV_006FC400;
 struct Curve_006FC400 { char FUN_005f4620(void *); void FUN_005f4480(PV_006FC400 *); };
 struct IRes_006FC400 { V4 V4 V1 virtual void *s9(uint); };
 struct ResSim_006FC400 { void Get(IRes_006FC400 *r, Curve_006FC400 *c1, Curve_006FC400 *c2, Curve_006FC400 *c3, bool flag); };
@@ -21,8 +21,8 @@ void ResSim_006FC400::Get(IRes_006FC400 *r, Curve_006FC400 *c1, Curve_006FC400 *
     ids[4] = 0xa92d9fcd;
     ids[5] = 0x2921a9cc;
     PV_006FC400 v;
-    v.push_back(Pt_006FC400(0.0f, 100.0f));
-    v.push_back(Pt_006FC400(100.0f, 100.0f));
+    v.push_back(SC4Point<float>(0.0f, 100.0f));
+    v.push_back(SC4Point<float>(100.0f, 100.0f));
     uint *k = flag ? &ids[0] : &ids[3];
     void *o = r->s9(k[0]);
     if (o)

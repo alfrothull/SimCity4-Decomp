@@ -1,12 +1,11 @@
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+#include "cIGZMessageServer.h"
+#include "cISC4City.h"
+#include "cISC4NetworkTool.h"
+#include "cISTETerrain.h"
+#include "gzcom.h"
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t interfaceID, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 class cISC4App_00654710
 {
 public:
@@ -81,151 +80,6 @@ public:
 	virtual void vfn_0x110_00654710();
 	virtual void RegisterShutdownCallbackFunction(void (*callback)(), int priority);   // 0x114
 };
-class cIGZMessageServer_00654710
-{
-public:
-	virtual void vfn_0x00_00654710();
-	virtual void vfn_0x04_00654710();
-	virtual void vfn_0x08_00654710();
-	virtual void vfn_0x0c_00654710();
-	virtual void vfn_0x10_00654710();
-	virtual void AddNotification(void *target, uint32_t messageID);   // 0x14
-};
-class cISTETerrain_00654710
-{
-public:
-	virtual void vfn_0x00_00654710();
-	virtual void vfn_0x04_00654710();
-	virtual void vfn_0x08_00654710();
-	virtual void vfn_0x0c_00654710();
-	virtual void vfn_0x10_00654710();
-	virtual void vfn_0x14_00654710();
-	virtual void vfn_0x18_00654710();
-	virtual void vfn_0x1c_00654710();
-	virtual void vfn_0x20_00654710();
-	virtual void vfn_0x24_00654710();
-	virtual void vfn_0x28_00654710();
-	virtual void vfn_0x2c_00654710();
-	virtual void vfn_0x30_00654710();
-	virtual void vfn_0x34_00654710();
-	virtual void vfn_0x38_00654710();
-	virtual void vfn_0x3c_00654710();
-	virtual void vfn_0x40_00654710();
-	virtual void GetCellCornerAltitudes(int cellX, int cellZ, float *heights);   // 0x44
-};
-class cISC4City_00654710
-{
-public:
-	virtual void vfn_0x00_00654710();
-	virtual void vfn_0x04_00654710();
-	virtual void vfn_0x08_00654710();
-	virtual void vfn_0x0c_00654710();
-	virtual void vfn_0x10_00654710();
-	virtual void vfn_0x14_00654710();
-	virtual void vfn_0x18_00654710();
-	virtual void vfn_0x1c_00654710();
-	virtual void vfn_0x20_00654710();
-	virtual void vfn_0x24_00654710();
-	virtual void vfn_0x28_00654710();
-	virtual void vfn_0x2c_00654710();
-	virtual void vfn_0x30_00654710();
-	virtual void vfn_0x34_00654710();
-	virtual void vfn_0x38_00654710();
-	virtual void vfn_0x3c_00654710();
-	virtual void vfn_0x40_00654710();
-	virtual void vfn_0x44_00654710();
-	virtual void vfn_0x48_00654710();
-	virtual void vfn_0x4c_00654710();
-	virtual void vfn_0x50_00654710();
-	virtual void vfn_0x54_00654710();
-	virtual void vfn_0x58_00654710();
-	virtual void vfn_0x5c_00654710();
-	virtual void vfn_0x60_00654710();
-	virtual void vfn_0x64_00654710();
-	virtual void vfn_0x68_00654710();
-	virtual void vfn_0x6c_00654710();
-	virtual void vfn_0x70_00654710();
-	virtual void vfn_0x74_00654710();
-	virtual void vfn_0x78_00654710();
-	virtual void vfn_0x7c_00654710();
-	virtual void vfn_0x80_00654710();
-	virtual void vfn_0x84_00654710();
-	virtual void vfn_0x88_00654710();
-	virtual void vfn_0x8c_00654710();
-	virtual void vfn_0x90_00654710();
-	virtual void vfn_0x94_00654710();
-	virtual void vfn_0x98_00654710();
-	virtual void vfn_0x9c_00654710();
-	virtual void vfn_0xa0_00654710();
-	virtual void vfn_0xa4_00654710();
-	virtual void vfn_0xa8_00654710();
-	virtual void vfn_0xac_00654710();
-	virtual void vfn_0xb0_00654710();
-	virtual void vfn_0xb4_00654710();
-	virtual void vfn_0xb8_00654710();
-	virtual void vfn_0xbc_00654710();
-	virtual void vfn_0xc0_00654710();
-	virtual void vfn_0xc4_00654710();
-	virtual void vfn_0xc8_00654710();
-	virtual void vfn_0xcc_00654710();
-	virtual void vfn_0xd0_00654710();
-	virtual void vfn_0xd4_00654710();
-	virtual void vfn_0xd8_00654710();
-	virtual void vfn_0xdc_00654710();
-	virtual void vfn_0xe0_00654710();
-	virtual void vfn_0xe4_00654710();
-	virtual void vfn_0xe8_00654710();
-	virtual void vfn_0xec_00654710();
-	virtual void vfn_0xf0_00654710();
-	virtual void vfn_0xf4_00654710();
-	virtual void vfn_0xf8_00654710();
-	virtual void vfn_0xfc_00654710();
-	virtual void vfn_0x100_00654710();
-	virtual void vfn_0x104_00654710();
-	virtual void vfn_0x108_00654710();
-	virtual void vfn_0x10c_00654710();
-	virtual void vfn_0x110_00654710();
-	virtual void vfn_0x114_00654710();
-	virtual void vfn_0x118_00654710();
-	virtual void vfn_0x11c_00654710();
-	virtual void vfn_0x120_00654710();
-	virtual void vfn_0x124_00654710();
-	virtual void vfn_0x128_00654710();
-	virtual void vfn_0x12c_00654710();
-	virtual void vfn_0x130_00654710();
-	virtual void vfn_0x134_00654710();
-	virtual void vfn_0x138_00654710();
-	virtual void vfn_0x13c_00654710();
-	virtual void vfn_0x140_00654710();
-	virtual void vfn_0x144_00654710();
-	virtual void vfn_0x148_00654710();
-	virtual void vfn_0x14c_00654710();
-	virtual cISTETerrain_00654710 *GetTerrain();   // 0x150
-	virtual void vfn_0x154_00654710();
-	virtual void vfn_0x158_00654710();
-	virtual void vfn_0x15c_00654710();
-	virtual void vfn_0x160_00654710();
-	virtual void vfn_0x164_00654710();
-	virtual void vfn_0x168_00654710();
-	virtual float CellWidthX();   // 0x16c
-	virtual float CellWidthZ();   // 0x170
-	virtual void vfn_0x174_00654710();
-	virtual void vfn_0x178_00654710();
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // 0x17c
-	virtual void CellCornerToPosition(int cellX, int cellZ, float *x, float *z);   // 0x180
-};
-class cISC4NetworkTool_00654710
-{
-public:
-	virtual void vfn_0x00_00654710();
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void Init();   // 0x0c
-	virtual void Shutdown();   // 0x10
-	virtual void vfn_0x14_00654710();
-	virtual void vfn_0x18_00654710();
-	virtual void PlaceNetworkOccupants(int fromX, int fromZ, int toX, int toZ, int startEdge, int endEdge, int count, int limit);   // 0x1c
-};
 class cSC4NetworkToolManager_00654710
 {
 public:
@@ -234,12 +88,10 @@ public:
 	virtual void vfn_0x08_00654710();
 	virtual void vfn_0x0c_00654710();
 	virtual void vfn_0x10_00654710();
-	virtual cISC4NetworkTool_00654710 *GetTool(int networkType, int flags);   // 0x14
+	virtual cISC4NetworkTool *GetTool(int networkType, int flags);   // 0x14
 };
 
-struct cS3DPoint_00654710 { float x, y, z; };
-struct cS3DVector2_00654710 { float x, y; void Set(float ax, float ay) { x = ax; y = ay; } };   // as in the matched 0x005B2490
-struct cQuadVertex_00654710 { float x, y, z; uint32_t color; cS3DVector2_00654710 textureCoord; };
+struct cQuadVertex_00654710 { float x, y, z; uint32_t color; cS3DVector2 textureCoord; };
 struct cCellOffset_00654710 { int x, z; };
 struct cMatrix4_00654710
 {
@@ -257,8 +109,8 @@ extern cIGZUnknown *gDrawContext_00654710;                   // 0xB43CA8
 extern cIGZUnknown *gConnectionDrawContext_00654710;         // 0xB46830
 extern bool gConnectionDrawReady_00654710;                   // 0xB46838
 extern cISC4App_00654710 *gApp_00654710;                              // 0xB43C94
-extern cIGZMessageServer_00654710 *gMessageServer_00654710;           // 0xB43CCC
-extern cISC4City_00654710 *gCity_00654710;                            // 0xB43CEC
+extern cIGZMessageServer *gMessageServer_00654710;           // 0xB43CCC
+extern cISC4City *gCity_00654710;                            // 0xB43CEC
 // How far below the surface the connection lies. The value is in .data and its loads move across stores through
 // `this`, so it is a file-local variable whose address is never taken.
 static float kConnectionDepth = 15.0f;              // 0xB0CF9C
@@ -279,7 +131,7 @@ public:
 	virtual bool IsInitialized();   // 0x14
 	virtual void vfn_0x18_00654710();
 	virtual void vfn_0x1c_00654710();
-	virtual void GetPosition_00654710(cS3DPoint_00654710 *position);   // 0x20
+	virtual void GetPosition_00654710(cS3DVector3 *position);   // 0x20
 	virtual void vfn_0x24_00654710();
 	virtual void vfn_0x28_00654710();
 	virtual void vfn_0x2c_00654710();
@@ -374,15 +226,15 @@ bool cSC4UndergroundConnectionOccupant_00654710::Initialize(int newPieceID, int 
 		secondConnection = 0;
 	}
 
-	cISC4City_00654710 *city = gCity_00654710;
-	cS3DPoint_00654710 position;
+	cISC4City *city = gCity_00654710;
+	cS3DVector3 position;
 	GetPosition_00654710(&position);
-	city->PositionToCell(position.x, position.z, &cellX, &cellZ);
+	city->PositionToCell(position.x, position.z, cellX, cellZ);
 	connectionY = position.y - kConnectionDepth;
 	surfaceY = position.y;
 	city->GetTerrain()->GetCellCornerAltitudes(cellX, cellZ, cornerHeights);
 	float x, z;
-	city->CellCornerToPosition(cellX, cellZ, &x, &z);
+	city->CellCornerToPosition(cellX, cellZ, x, z);
 	int width = (int)city->CellWidthX();
 	int depth = (int)city->CellWidthZ();
 	quad[0].x = x;
@@ -441,7 +293,7 @@ bool cSC4UndergroundConnectionOccupant_00654710::Initialize(int newPieceID, int 
 			if (!keepConnections)
 			{
 				cSC4NetworkToolManager_00654710 *tools = GetNetworkToolManager_00654710();
-				cISC4NetworkTool_00654710 *tool = tools->GetTool(GetToolType_00654710(), 0);
+				cISC4NetworkTool *tool = tools->GetTool(GetToolType_00654710(), 0);
 				tool->AddRef();
 				tool->Init();
 				tool->PlaceNetworkOccupants(cellX, cellZ, cellX + offsets[i].x, cellZ + offsetZ, 0, 0, 1, -1);
@@ -455,11 +307,11 @@ bool cSC4UndergroundConnectionOccupant_00654710::Initialize(int newPieceID, int 
 	}
 
 	UpdateBounds_00654710(boxMin, boxMax);
-	cIGZMessageServer_00654710 *server = gMessageServer_00654710;
-	server->AddNotification(messageTarget, 0x8b87a974);
-	server->AddNotification(messageTarget, 0x8b87a975);
-	server->AddNotification(messageTarget, 0x8b8b2cee);
-	server->AddNotification(messageTarget, 0xa6b79602);
+	cIGZMessageServer *server = gMessageServer_00654710;
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0x8b87a974);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0x8b87a975);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0x8b8b2cee);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0xa6b79602);
 	return true;
 }
 #pragma code_seg()

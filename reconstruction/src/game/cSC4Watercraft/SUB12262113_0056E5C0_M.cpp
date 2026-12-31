@@ -3,6 +3,7 @@
 // sound, runs the spray of the fire boat and the tow effect.
 #include <math.h>
 #include "cRZString.h"
+#include "cISC4VisualEffect.h"
 #pragma intrinsic(fabs, acos)
 
 extern float DAT_00b22a80;    // fill value of an unset vector component
@@ -88,16 +89,6 @@ class cISC4Automaton
 public:
 	V16 V4 V1 V1
 	virtual bool IsType(int type);                                    // +0x58
-};
-class cISC4VisualEffect
-{
-public:
-	V1 V1 V1
-	virtual void Start(int arg);                                      // +0x0c
-	virtual void Stop(int arg);                                       // +0x10
-	virtual bool IsStarted();                                          // +0x14
-	V1 V1
-	virtual void SetSourceTransform(const cS3DTransform *transform);        // +0x20
 };
 
 // A value measured from the time of its last change of target.
@@ -329,7 +320,7 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 				{
 					cS3DTransform transform;
 					GetTransform(&transform);
-					spray->SetSourceTransform(&transform);
+					spray->SetSourceTransform(transform);
 					spray->Start(0);
 				}
 			}
@@ -346,7 +337,7 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 				{
 					cS3DTransform transform;
 					GetTransform(&transform);
-					spray->SetSourceTransform(&transform);
+					spray->SetSourceTransform(transform);
 				}
 			}
 		}
@@ -414,7 +405,7 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 			field_0x2d8 = 1;
 			if (towEffect != 0 && !towEffect->IsStarted())
 			{
-				towEffect->SetSourceTransform(&transform);
+				towEffect->SetSourceTransform(transform);
 				towEffect->Start(0);
 			}
 		}
@@ -425,7 +416,7 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 	}
 	if (towEffect != 0 && towEffect->IsStarted())
 	{
-		towEffect->SetSourceTransform(&transform);
+		towEffect->SetSourceTransform(transform);
 	}
 	field_0x2e0 = state->steering = Clamp(state->steering, minimumSteering, maximumSteering);
 	state->field_0x23c = 0.0f;

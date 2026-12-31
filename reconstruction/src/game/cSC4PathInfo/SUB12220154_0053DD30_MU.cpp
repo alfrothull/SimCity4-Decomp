@@ -1,7 +1,8 @@
 #include <hash_map>
 #include <vector>
-struct cS3DVector3_0053DD30 { float x, y, z; };
-struct PathEntry_0053DD30 { std::vector<cS3DVector3_0053DD30> points; float length; };
+#include "cS3DVector3.h"
+
+struct PathEntry_0053DD30 { std::vector<cS3DVector3> points; float length; };
 typedef std::hash_map<unsigned long, PathEntry_0053DD30> PathMap_0053DD30;
 struct cSC4PathInfo_0053DD30 {
     char pad_0x00[0x1c];

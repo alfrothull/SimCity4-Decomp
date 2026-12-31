@@ -1,20 +1,8 @@
 #include <hash_set>
 #include <vector>
-struct cISC4NetworkOccupant_00644B20 {
-    virtual bool QueryInterface(unsigned int riid, void** ppvObj); virtual unsigned int AddRef(); virtual unsigned int Release(); virtual void vfn_0x0c_00644B20();
-    virtual void vfn_0x10_00644B20(); virtual void vfn_0x14_00644B20(); virtual void vfn_0x18_00644B20(); virtual void vfn_0x1c_00644B20();
-    virtual void vfn_0x20_00644B20(); virtual void vfn_0x24_00644B20(); virtual void vfn_0x28_00644B20(); virtual void vfn_0x2c_00644B20();
-    virtual void vfn_0x30_00644B20(); virtual void vfn_0x34_00644B20(); virtual void vfn_0x38_00644B20(); virtual void vfn_0x3c_00644B20();
-    virtual void vfn_0x40_00644B20(); virtual void vfn_0x44_00644B20(); virtual void vfn_0x48_00644B20(); virtual void vfn_0x4c_00644B20();
-    virtual void vfn_0x50_00644B20(); virtual void vfn_0x54_00644B20(); virtual void vfn_0x58_00644B20();
-    virtual int PieceId();   // 0x5c
-};
-struct cISTETerrain_00644B20 {
-    virtual void vfn_0x00_00644B20(); virtual void vfn_0x04_00644B20(); virtual void vfn_0x08_00644B20(); virtual void vfn_0x0c_00644B20();
-    virtual void vfn_0x10_00644B20(); virtual void vfn_0x14_00644B20(); virtual void vfn_0x18_00644B20(); virtual void vfn_0x1c_00644B20();
-    virtual void vfn_0x20_00644B20(); virtual void vfn_0x24_00644B20(); virtual void vfn_0x28_00644B20(); virtual void vfn_0x2c_00644B20();
-    virtual float GetAltitude(unsigned long vertex);   // 0x30
-};
+#include "cRZAutoRefCount.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISTETerrain.h"
 struct VertexHeightMap_00644B20 { bool GetHeight(unsigned long vertex, float* height); };
 struct HeightRange_00644B20 { float low, high; };   // same struct as in the integrated solver methods 0x0065EFA0, 0x0065F180 and 0x0065FA10
 struct cSC4VertexHtConstraintSatisfier_00644B20 {
@@ -35,18 +23,10 @@ struct NetworkTypeInfo_00644B20 {
     char pad_0x90[0x114 - 0x90];
 };
 extern NetworkTypeInfo_00644B20 gNetworkTypeInfo_00644B20[13];
-template <class T> class cRZAutoRefCount {
-public:
-    ~cRZAutoRefCount() { if (object) object->Release(); }
-    T* operator->() const { return object; }
-    operator T*() const { return object; }
-private:
-    T* object;
-};
 struct cSC4NetworkCellInfo_00644B20 {
     int x, z;
     unsigned flags;
-    cRZAutoRefCount<cISC4NetworkOccupant_00644B20> occupant;     // 0x0c
+    cRZAutoRefCount<cISC4NetworkOccupant> occupant;     // 0x0c
     char pad_0x10[0x51 - 0x10];
     char isExisting;                    // 0x51
     char pad_0x52;
@@ -64,7 +44,7 @@ typedef std::hash_set<unsigned long> VertexSet_00644B20;
 class cSC4NetworkTool_00644B20 {
 public:
     char pad_0x00[0x44];
-    cISTETerrain_00644B20* terrain;                  // 0x44
+    cISTETerrain* terrain;                  // 0x44
     char pad_0x48[0x98 - 0x48];
     std::vector<SolvedOccupant_00644B20> solved;     // 0x98
     std::hash_set<int> cellsToBeSolved;     // 0xa4

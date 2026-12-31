@@ -2,10 +2,9 @@
 #include <vector>
 #include <map>
 #include <set>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef signed char int8_t;
+#include "cISC4City.h"
+#include "cISC4GrowthDeveloper.h"
+#include "cISC4LandValueSimulator.h"
 
 struct SC4Rect_00708700
 {
@@ -60,31 +59,6 @@ public:
 	virtual void vfn_0xb0_00708700(); virtual void vfn_0xb4_00708700();
 	virtual uint32_t GetBuildingType(bool flag);   // +0xb8
 };
-class cISC4City_00708700
-{
-public:
-	virtual void vfn_0x00_00708700(); virtual void vfn_0x04_00708700(); virtual void vfn_0x08_00708700(); virtual void vfn_0x0c_00708700(); virtual void vfn_0x10_00708700();
-	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708700(); virtual void vfn_0x24_00708700();
-	virtual void vfn_0x28_00708700(); virtual void vfn_0x2c_00708700(); virtual void vfn_0x30_00708700(); virtual void vfn_0x34(); virtual void vfn_0x38_00708700();
-	virtual void vfn_0x3c_00708700(); virtual void vfn_0x40_00708700(); virtual void vfn_0x44_00708700(); virtual void vfn_0x48_00708700(); virtual void vfn_0x4c_00708700();
-	virtual void vfn_0x50(); virtual void vfn_0x54_00708700(); virtual void vfn_0x58_00708700(); virtual void vfn_0x5c_00708700(); virtual void vfn_0x60_00708700();
-	virtual void vfn_0x64_00708700(); virtual void vfn_0x68_00708700(); virtual void vfn_0x6c_00708700(); virtual void vfn_0x70_00708700(); virtual void vfn_0x74_00708700();
-	virtual void vfn_0x78_00708700(); virtual void vfn_0x7c_00708700(); virtual void vfn_0x80_00708700(); virtual void vfn_0x84_00708700(); virtual void vfn_0x88_00708700();
-	virtual void vfn_0x8c_00708700(); virtual void vfn_0x90_00708700(); virtual void vfn_0x94_00708700(); virtual void vfn_0x98_00708700(); virtual void vfn_0x9c();
-	virtual void vfn_0xa0_00708700(); virtual void vfn_0xa4_00708700(); virtual void vfn_0xa8_00708700(); virtual void vfn_0xac_00708700(); virtual void vfn_0xb0_00708700();
-	virtual void vfn_0xb4_00708700(); virtual void vfn_0xb8_00708700(); virtual void vfn_0xbc_00708700(); virtual void vfn_0xc0_00708700(); virtual void vfn_0xc4_00708700();
-	virtual void vfn_0xc8_00708700(); virtual void vfn_0xcc_00708700(); virtual void vfn_0xd0_00708700(); virtual void vfn_0xd4_00708700(); virtual void vfn_0xd8_00708700();
-	virtual void vfn_0xdc_00708700(); virtual void vfn_0xe0_00708700(); virtual void vfn_0xe4_00708700(); virtual void vfn_0xe8_00708700(); virtual void vfn_0xec_00708700();
-	virtual void vfn_0xf0_00708700(); virtual void vfn_0xf4_00708700(); virtual void vfn_0xf8_00708700(); virtual void vfn_0xfc_00708700(); virtual void vfn_0x100_00708700();
-	virtual void vfn_0x104_00708700(); virtual void vfn_0x108_00708700(); virtual void vfn_0x10c_00708700(); virtual void vfn_0x110_00708700(); virtual void vfn_0x114_00708700();
-	virtual void vfn_0x118_00708700(); virtual void vfn_0x11c_00708700(); virtual void vfn_0x120_00708700(); virtual void vfn_0x124_00708700(); virtual void vfn_0x128_00708700();
-	virtual void vfn_0x12c_00708700(); virtual void vfn_0x130_00708700(); virtual void vfn_0x134_00708700(); virtual void vfn_0x138_00708700(); virtual void vfn_0x13c_00708700();
-	virtual void vfn_0x140_00708700(); virtual void vfn_0x144_00708700(); virtual void vfn_0x148_00708700(); virtual void vfn_0x14c_00708700(); virtual void vfn_0x150_00708700();
-	virtual void vfn_0x154_00708700(); virtual void vfn_0x158_00708700(); virtual void vfn_0x15c_00708700(); virtual void vfn_0x160_00708700(); virtual void vfn_0x164_00708700();
-	virtual void vfn_0x168_00708700(); virtual void vfn_0x16c_00708700(); virtual void vfn_0x170_00708700();
-	virtual int CellCountX();   // +0x174
-	virtual int CellCountZ();   // +0x178
-};
 class cISC4BuildingDevelopmentSimulator_00708700
 {
 public:
@@ -97,13 +71,6 @@ public:
 	virtual void vfn_0x78_00708700(); virtual void vfn_0x7c_00708700(); virtual void vfn_0x80_00708700(); virtual void vfn_0x84_00708700(); virtual void vfn_0x88_00708700();
 	virtual void vfn_0x8c_00708700(); virtual void vfn_0x90_00708700(); virtual void vfn_0x94_00708700(); virtual void vfn_0x98_00708700();
 	virtual const BuildingClass_00708700 *vfn_0x9c(uint32_t buildingType);   // +0x9c
-};
-class cISC4LandValueSimulator_00708700
-{
-public:
-	virtual void vfn_0x00_00708700(); virtual void vfn_0x04_00708700(); virtual void vfn_0x08_00708700(); virtual void vfn_0x0c_00708700(); virtual void vfn_0x10_00708700();
-	virtual void vfn_0x14_00708700();
-	virtual uint8_t GetLandValue(int x, int z);   // +0x18
 };
 class cISC4LotManager_00708700
 {
@@ -139,15 +106,6 @@ public:
 	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708700(); virtual void vfn_0x24_00708700();
 	virtual void vfn_0x28_00708700(); virtual void vfn_0x2c_00708700(); virtual void vfn_0x30_00708700();
 	virtual cTrafficCellMap_00708700 *vfn_0x34();   // +0x34
-};
-class cISC4GrowthDeveloper_00708700
-{
-public:
-	virtual void vfn_0x00_00708700(); virtual void vfn_0x04_00708700(); virtual void vfn_0x08_00708700(); virtual void vfn_0x0c_00708700(); virtual void vfn_0x10_00708700();
-	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700();
-	virtual int GetPurpose();   // +0x1c
-	virtual void vfn_0x20_00708700();
-	virtual void GetConstructionInfo(ConstructionProfile_00708700 &profile);   // +0x24
 };
 typedef std::set<cISC4Lot_00708700 *> LotSet_00708700;
 struct cTract_00708700
@@ -185,9 +143,9 @@ public:
 	void UpdateBounds_00708700(cTract_00708700 *tract);                 // 0x00704630
 
 	char pad_0x00[0x18];
-	cISC4City_00708700 *city;                                  // +0x18
+	cISC4City *city;                                  // +0x18
 	cISC4BuildingDevelopmentSimulator_00708700 *buildingDevelopmentSim;   // +0x1c
-	cISC4LandValueSimulator_00708700 *landValueSim;            // +0x20
+	cISC4LandValueSimulator *landValueSim;            // +0x20
 	char pad_0x24[8];
 	cISC4LotManager_00708700 *lotManager;                      // +0x2c
 	char pad_0x30[8];
@@ -196,7 +154,7 @@ public:
 	char pad_0x40[0x6c - 0x40];
 	bool anyWealth;                                   // +0x6c
 	char pad_0x6d[0x80 - 0x6d];
-	cISC4GrowthDeveloper_00708700 *growthDeveloper;            // +0x80
+	cISC4GrowthDeveloper *growthDeveloper;            // +0x80
 	char pad_0x84[8];
 	int stage;                                        // +0x8c
 	char pad_0x90[8];
@@ -223,7 +181,7 @@ inline int cSC4TractDeveloper_00708700::IsLotSuitable(cISC4Lot_00708700 *lot, bo
 	ConstructionProfile_00708700 profile;
 	int result = 0x1b;
 	lot->GetLocation(x, z);
-	growthDeveloper->GetConstructionInfo(profile);
+	growthDeveloper->GetConstructionInfo(reinterpret_cast<cISC4BuildingDevelopmentSimulator::ConstructionProfile &>(profile));
 	int8_t zone = zoneManager->GetZoneType(x, z);
 	if (!PurposeMatchesZone_00708700(profile.purpose, zone))
 		result = 6;

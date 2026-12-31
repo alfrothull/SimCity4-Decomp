@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC4FloraSimulator/SUB12280903_006B1EA0_MU.cpp placed at their original addresses (tools/check.py)
-R ?clear@?$_List_base@PAVcISC4Occupant_006B1EA0@@V?$ListAlloc_006B1EA0@PAVcISC4Occupant_006B1EA0@@@@@_STL@@QAEXXZ
-R ?find@?$_Rb_tree@IU?$pair@$$CBIPAUcStaticFloraData_006B1EA0@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcStaticFloraData_006B1EA0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcStaticFloraData_006B1EA0@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAUcStaticFloraData_006B1EA0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUcStaticFloraData_006B1EA0@@@_STL@@@2@@2@ABI@Z
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ListAlloc_006B1EA0@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ?find@?$_Rb_tree@IU?$pair@$$CBIPAUcSC4StaticFloraData@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcSC4StaticFloraData@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcSC4StaticFloraData@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAUcSC4StaticFloraData@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUcSC4StaticFloraData@@@_STL@@@2@@2@ABI@Z
 R __real@00000000
 R __real@3f000000

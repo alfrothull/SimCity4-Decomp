@@ -1,6 +1,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cISC4App.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007CE260(n) SLOT_(n)
 #define SLOT4_007CE260(n) SLOT_007CE260(n##0) SLOT_007CE260(n##4) SLOT_007CE260(n##8) SLOT_007CE260(n##c)
@@ -29,20 +30,13 @@ public:
 	virtual const char *GetFloatName(int index);                                 // +0x44
 };
 
-struct cGraphicsOptions_007CE260
+struct SC4Preferences
 {
 	char pad_0x000[0xf0d];
 	uint8_t level[0x20];               // +0xf0d
 };
 
-class cISC4App_007CE260
-{
-public:
-	SLOT4_007CE260(0x0) SLOT4_007CE260(0x1) SLOT4_007CE260(0x2) SLOT4_007CE260(0x3) SLOT4_007CE260(0x4) SLOT4_007CE260(0x5) SLOT4_007CE260(0x6) SLOT4_007CE260(0x7)
-	SLOT4_007CE260(0x8) SLOT_007CE260(0x90) SLOT_007CE260(0x94)
-	virtual cGraphicsOptions_007CE260 *GetPreferences();                              // +0x98
-};
-extern cISC4App_007CE260 *gSC4App_007CE260;                                                            // 0x00B43C94
+extern cISC4App *gSC4App_007CE260;                                                            // 0x00B43C94
 
 class cSC4ConfigRuleManager_007CE260
 {
@@ -71,7 +65,7 @@ void cSC4ConfigRuleManager_007CE260::LogOptions()
 		return;
 	LOG_007CE260(("Options"))
 	LOG_007CE260(("-------"))
-	cGraphicsOptions_007CE260 *options = gSC4App_007CE260->GetPreferences();
+	SC4Preferences *options = gSC4App_007CE260->GetPreferences();
 	if (options)
 	{
 		LOG_007CE260(("Visual Effects       current: %3d recommended: %3d", options->level[0], GetRecommendedLevel_007CE260(0)))

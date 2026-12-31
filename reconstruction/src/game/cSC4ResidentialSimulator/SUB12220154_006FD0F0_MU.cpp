@@ -1,21 +1,16 @@
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
-struct cISCPropertyHolder_006FD0F0;
+#include "cISC4BudgetSimulator.h"
+struct cISCPropertyHolder;
 struct cISC4Occupant_006FD0F0
 {
 	virtual void vfn_0x00_006FD0F0(); virtual void vfn_0x04_006FD0F0(); virtual void vfn_0x08_006FD0F0(); virtual void vfn_0x0c_006FD0F0(); virtual void vfn_0x10_006FD0F0(); virtual void vfn_0x14_006FD0F0();
-	virtual cISCPropertyHolder_006FD0F0 *AsPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 };
 struct cSC4ResponseCurve_006FD0F0 { int data[8]; float GetOutputValue(float input); };
 struct FundingPercentage_006FD0F0 { float value; FundingPercentage_006FD0F0() : value(0) {} };
-struct FundingInfo_006FD0F0 { float amount; int pad_0x04[6]; FundingPercentage_006FD0F0 percentage; };
-struct StationRating_006FD0F0 { float capacityRatio; FundingInfo_006FD0F0 funding; StationRating_006FD0F0() : capacityRatio(0) {} };
-struct cISC4BudgetSimulator_006FD0F0
-{
-	virtual void vfn_0x00_006FD0F0(); virtual void vfn_0x04_006FD0F0(); virtual void vfn_0x08_006FD0F0(); virtual void vfn_0x0c_006FD0F0(); virtual void vfn_0x10_006FD0F0(); virtual void vfn_0x14_006FD0F0(); virtual void vfn_0x18_006FD0F0(); virtual void vfn_0x1c_006FD0F0(); virtual void vfn_0x20_006FD0F0(); virtual void vfn_0x24_006FD0F0(); virtual void vfn_0x28_006FD0F0(); virtual void vfn_0x2c_006FD0F0(); virtual void vfn_0x30_006FD0F0(); virtual void vfn_0x34_006FD0F0(); virtual void vfn_0x38_006FD0F0(); virtual void vfn_0x3c_006FD0F0(); virtual void vfn_0x40_006FD0F0(); virtual void vfn_0x44_006FD0F0(); virtual void vfn_0x48_006FD0F0(); virtual void vfn_0x4c_006FD0F0(); virtual void vfn_0x50_006FD0F0(); virtual void vfn_0x54_006FD0F0(); virtual void vfn_0x58_006FD0F0(); virtual void vfn_0x5c_006FD0F0(); virtual void vfn_0x60_006FD0F0(); virtual void vfn_0x64_006FD0F0(); virtual void vfn_0x68_006FD0F0(); virtual void vfn_0x6c_006FD0F0(); virtual void vfn_0x70_006FD0F0(); virtual void vfn_0x74_006FD0F0(); virtual void vfn_0x78_006FD0F0(); virtual void vfn_0x7c_006FD0F0(); virtual void vfn_0x80_006FD0F0(); virtual void vfn_0x84_006FD0F0(); virtual void vfn_0x88_006FD0F0(); virtual void vfn_0x8c_006FD0F0(); virtual void vfn_0x90_006FD0F0(); virtual void vfn_0x94_006FD0F0(); virtual void vfn_0x98_006FD0F0(); virtual void vfn_0x9c_006FD0F0(); virtual void vfn_0xa0_006FD0F0(); virtual void vfn_0xa4_006FD0F0(); virtual void vfn_0xa8_006FD0F0(); virtual void vfn_0xac_006FD0F0(); virtual void vfn_0xb0_006FD0F0(); virtual void vfn_0xb4_006FD0F0(); virtual void vfn_0xb8_006FD0F0(); virtual void vfn_0xbc_006FD0F0(); virtual void vfn_0xc0_006FD0F0(); virtual void vfn_0xc4_006FD0F0(); virtual void vfn_0xc8_006FD0F0();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006FD0F0 *holder, uint32_t purpose, FundingInfo_006FD0F0 *info);   // +0xcc
-};
+struct BudgetItem { float amount; int pad_0x04[6]; FundingPercentage_006FD0F0 percentage; };
+struct StationRating_006FD0F0 { float capacityRatio; BudgetItem funding; StationRating_006FD0F0() : capacityRatio(0) {} };
 // codegen-only: the shared 1.0f constant (0xA81228) declared as an extern const float; written as a literal, cl 7.1 widens it to a double constant for the double product
 extern const float DAT_00a81228_006FD0F0;
 extern float gDefaultRating_006FD0F0;   // 0xB0D440
@@ -59,7 +54,7 @@ public:
 		GetOccupantFundingPercentages_006FD0F0(occupant, &percentage, &rating, schools);
 		if (schools)
 		{
-			if (!budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xea5654b6, &rating.funding))
+			if (!budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xea5654b6, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(rating.funding)))
 				return;
 			if (!ignoreStrike && IsBuildingOnStrike_006FD0F0(occupant))
 				*fundingRating = percentage * schoolStrikeFactor;
@@ -68,7 +63,7 @@ public:
 			*capacityRating = schoolCapacityCurve.GetOutputValue(rating.capacityRatio * 100.0f) * 0.01f;
 			return;
 		}
-		if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca565486, &rating.funding))
+		if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca565486, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(rating.funding)))
 		{
 			if (!ignoreStrike && IsBuildingOnStrike_006FD0F0(occupant))
 				*fundingRating = percentage * hospitalStrikeFactor;
@@ -96,7 +91,7 @@ public:
 	int schoolTotal;                       // +0xac
 	int hospitalTotal;                     // +0xb0
 	char pad_0xb4[0xd0 - 0xb4];
-	cISC4BudgetSimulator_006FD0F0 *budget;          // +0xd0
+	cISC4BudgetSimulator *budget;          // +0xd0
 	char pad_0xd4[0xdc - 0xd4];
 	float hospitalStrikeFactor;            // +0xdc
 	char pad_0xe0[0xe8 - 0xe0];

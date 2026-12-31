@@ -1,4 +1,5 @@
 //@@block 0050A930
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -17,8 +18,7 @@ extern View* DAT_00b43dd0;
 extern App* DAT_00b43cc4;
 extern char DAT_00b21b94;
 extern float DAT_00b21ba4, DAT_00b21ba8, DAT_00b21bac, DAT_00b21bb0, DAT_00b21b90;
-struct V3 { float x, y, z; };
-extern V3 DAT_00b21bb4;
+extern cS3DVector3 DAT_00b21bb4;
 struct AM { V64 virtual void Set64(float); void SetCameraFollow(Follow* n); };
 #pragma code_seg(".text$0050A930")
 void AM::SetCameraFollow(Follow* n)
@@ -37,7 +37,7 @@ void AM::SetCameraFollow(Follow* n)
     DAT_00b21b94 = 1;
     if (DAT_00b43cc4 && DAT_00b43cc4->mC->m4bc && (float)c->m108 < 3.0f)
         c->SetZoom(4.0f);
-    V3 v;
+    cS3DVector3 v;
     v.x = DAT_00b21ba4;
     v.y = DAT_00b21ba4;
     v.z = DAT_00b21ba4;

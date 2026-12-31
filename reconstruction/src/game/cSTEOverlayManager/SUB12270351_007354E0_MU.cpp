@@ -1,8 +1,6 @@
-struct cS3DVector3_007354E0
-{
-	float x, y, z;
-};
-struct cS3DBox_007354E0 { cS3DVector3_007354E0 low, high; };
+#include "cS3DVector3.h"
+
+struct cS3DBox_007354E0 { cS3DVector3 low, high; };
 #include "cRZRect.h"
 
 // 0x0048ED90, body of the integrated source (GM168_0048ED90_M.cpp); visible, so that cl knows that the rect does not escape
@@ -32,7 +30,7 @@ inline int CeilToInt_007354E0(float value)
 class cSTEOverlayManager_007354E0
 {
 public:
-	void CalcShadowTerrainRect(const cS3DVector3_007354E0 &direction, int, int, const cS3DBox_007354E0 &box, cRZRect &cells);
+	void CalcShadowTerrainRect(const cS3DVector3 &direction, int, int, const cS3DBox_007354E0 &box, cRZRect &cells);
 
 	char pad_0x00[0x68];
 	float cellsPerMeter;                             // +0x68
@@ -41,7 +39,7 @@ public:
 };
 
 #pragma code_seg(".text$007354E0")
-void cSTEOverlayManager_007354E0::CalcShadowTerrainRect(const cS3DVector3_007354E0 &direction, int, int, const cS3DBox_007354E0 &box, cRZRect &cells)
+void cSTEOverlayManager_007354E0::CalcShadowTerrainRect(const cS3DVector3 &direction, int, int, const cS3DBox_007354E0 &box, cRZRect &cells)
 {
 	int left = FloorToInt_007354E0((box.low.x + 0.07f) * cellsPerMeter);
 	int right = CeilToInt_007354E0((box.high.x - 0.07f) * cellsPerMeter);

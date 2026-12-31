@@ -1,5 +1,10 @@
-// cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2_007721A0 *): the message target half of the My Sim window.
-typedef unsigned int uint32_t;
+#include "cIGZMessage2.h"
+#include "cIGZMessage2Standard.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4Advice.h"
+#include "cISC4Advisor.h"
+#include "cISC4MySim.h"
+// cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *): the message target half of the My Sim window.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 
@@ -14,56 +19,6 @@ struct cGZMessage
 	uint32_t data3;
 };
 
-class cIGZMessage2_007721A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007721A0();
-	virtual uint32_t GetType();   // 0x10
-};
-class cIGZMessage2Standard_007721A0 : public cIGZMessage2_007721A0
-{
-public:
-	virtual void vfn_0x14_007721A0(); virtual void vfn_0x18_007721A0(); virtual void vfn_0x1c_007721A0();
-	virtual void vfn_0x20_007721A0(); virtual void vfn_0x24_007721A0(); virtual void vfn_0x28_007721A0(); virtual void vfn_0x2c_007721A0();
-	virtual void vfn_0x30_007721A0(); virtual void vfn_0x34_007721A0(); virtual void vfn_0x38_007721A0(); virtual void vfn_0x3c_007721A0();
-	virtual void vfn_0x40_007721A0(); virtual void vfn_0x44_007721A0(); virtual void vfn_0x48_007721A0(); virtual void vfn_0x4c_007721A0();
-	virtual void vfn_0x50_007721A0(); virtual void vfn_0x54_007721A0(); virtual void vfn_0x58_007721A0(); virtual void vfn_0x5c_007721A0();
-	virtual void vfn_0x60_007721A0(); virtual void vfn_0x64_007721A0(); virtual void vfn_0x68_007721A0(); virtual void vfn_0x6c_007721A0();
-	virtual void vfn_0x70_007721A0(); virtual void vfn_0x74_007721A0(); virtual void vfn_0x78_007721A0(); virtual void vfn_0x7c_007721A0();
-	virtual cIGZUnknown *GetIGZUnknown();   // 0x80
-};
-
-class cISC4Advice_007721A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007721A0();
-	virtual void vfn_0x10_007721A0(); virtual void vfn_0x14_007721A0(); virtual void vfn_0x18_007721A0(); virtual void vfn_0x1c_007721A0();
-	virtual void vfn_0x20_007721A0(); virtual void vfn_0x24_007721A0(); virtual void vfn_0x28_007721A0();
-	virtual uint32_t GetAdvisorID();   // 0x2c
-};
-class cISC4Advisor_007721A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007721A0(); virtual void vfn_0x10_007721A0();
-	virtual uint32_t GetID();   // 0x14
-};
-class cISC4MySim_007721A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cISC4Advisor_007721A0 *AsAdvisor();   // 0x0c
-};
 class cIMainWindowOwner_007721A0
 {
 public:
@@ -81,31 +36,23 @@ public:
 	virtual uint32_t Release();
 	virtual bool DoWinProcMessage_007721A0(cIGZWin *win, cGZMessage &message);   // 0x0c
 };
-class cIGZMessageTarget2_007721A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cIGZMessage2_007721A0 *message);   // 0x0c
-};
 
-class cSC4MySimWinProc_007721A0 : public cIGZWinProc_007721A0, public cIGZMessageTarget2_007721A0
+class cSC4MySimWinProc_007721A0 : public cIGZWinProc_007721A0, public cIGZMessageTarget2
 {
 public:
-	virtual bool DoMessage(cIGZMessage2_007721A0 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 	void FUN_0076F7C0_007721A0();
 	void SetCurrentSim_007721A0(int index, bool a, bool b);        // 0x00771940
 	void SetMySimMainWindow_007721A0();                            // 0x007719F0
-	void FUN_0076EFB0_007721A0(cISC4Advice_007721A0 *message);       // appends the message to the list
-	void FUN_0076EF40_007721A0(cISC4Advice_007721A0 *message);
+	void FUN_0076EFB0_007721A0(cISC4Advice *message);       // appends the message to the list
+	void FUN_0076EF40_007721A0(cISC4Advice *message);
 	void updateBodyTextCtrl_007721A0();                            // 0x00770740
 
 	char pad_0x08[0x10 - 0x08];
 	cRZAutoRefCount<cIMainWindowOwner_007721A0> mainWindow;   // 0x10
 	char pad_0x14[0x1c - 0x14];
-	cRZAutoRefCount<cISC4MySim_007721A0> sims[5];              // 0x1c, released by the destructor 0x0076F010 like +0x10
+	cRZAutoRefCount<cISC4MySim> sims[5];              // 0x1c, released by the destructor 0x0076F010 like +0x10
 	char pad_0x30[0x48 - 0x30];
 	int currentSim;                  // 0x48
 	uint32_t field_0x4c;
@@ -114,7 +61,7 @@ public:
 };
 
 #pragma code_seg(".text$007721A0")
-bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2_007721A0 *message)
+bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
@@ -132,8 +79,8 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2_007721A0 *message)
 		break;
 	case 0x8a09fa64:
 		{
-			cRZAutoRefCount<cISC4Advice_007721A0> advice;
-			static_cast<cIGZMessage2Standard_007721A0 *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
+			cRZAutoRefCount<cISC4Advice> advice;
+			static_cast<cIGZMessage2Standard *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
 			if (advice)
 			{
 				if (sims[currentSim])
@@ -147,13 +94,13 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2_007721A0 *message)
 		}
 	case 0xca09fa6c:
 		{
-			cISC4MySim_007721A0 *sim = sims[currentSim];
+			cISC4MySim *sim = sims[currentSim];
 			if (!sim)
 				break;
 			if (sim->AsAdvisor())
 			{
-				cRZAutoRefCount<cISC4Advice_007721A0> advice;
-				static_cast<cIGZMessage2Standard_007721A0 *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
+				cRZAutoRefCount<cISC4Advice> advice;
+				static_cast<cIGZMessage2Standard *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
 				if (advice)
 				{
 					if (sims[currentSim])

@@ -1,6 +1,6 @@
 # COMDATs of src/o1eh/cWaveStream/SUB12270351_0094A4D8_MU.cpp placed at their original addresses (tools/check.py)
 S __ehhandler$??0cWaveStream_0094A4D8@@QAE@XZ .text$00A6F176
-S .xdata$x~1 .rdata$00B03170
+S .xdata$x~2 .rdata$00B03170
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ

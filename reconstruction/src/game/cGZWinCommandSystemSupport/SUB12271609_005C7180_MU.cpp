@@ -8,16 +8,11 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
-
-// the constant fields are stored after the instance has been read: a constructor with three arguments
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_)
-		: type(type_), group(group_), instance(instance_) {}
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+// the constant fields of the key are stored after the instance has been read: its constructor with three arguments
+#include "cGZPersistResourceKey.h"
+#include "cIGZCommandParameterSet.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessage2Standard.h"
 
 // GetH() is called before GetW() and the fields are stored afterwards: a constructor with four arguments
 struct cGZMessage
@@ -30,47 +25,6 @@ struct cGZMessage
 	uint32_t data3;
 };
 
-// names as in the class table of cGZCommandParameterSet (0x00AD16C8); a set holds the parameters or the results of a command
-class cIGZCommandParameterSet_005C7180
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetParameterCount_005C7180() const;
-	virtual void SetParameterCount_005C7180(uint32_t count);
-	virtual cIGZVariant *operator[](uint32_t id);   // 0x14
-	virtual cIGZVariant *GetParameter(uint32_t id);   // 0x18
-	virtual void SetParameter(uint32_t id, const cIGZVariant &value);   // 0x1c
-	virtual void vfn_0x20_005C7180();
-	virtual void vfn_0x24_005C7180();
-	virtual void SetStatusParameterValue(int32_t status);   // 0x28
-	virtual bool CompareParameterString(uint32_t id, const char *text, bool caseSensitive);   // 0x2c, ID -2: any parameter
-};
-class cIGZMessage2_005C7180
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_005C7180();
-	virtual uint32_t GetType() const;   // 0x10
-	virtual void vfn_0x14_005C7180();
-	virtual void vfn_0x18_005C7180();
-	virtual void vfn_0x1c_005C7180();
-};
-class cIGZMessage2Standard_005C7180 : public cIGZMessage2_005C7180
-{
-public:
-	virtual void vfn_0x20_005C7180();
-	virtual void vfn_0x24_005C7180();
-	virtual void *GetVoid1() const;   // 0x28, the parameters of a command (set in 0x00929AD5)
-	virtual void vfn_0x2c_005C7180();
-	virtual void vfn_0x30_005C7180();
-	virtual void vfn_0x34_005C7180();
-	virtual void vfn_0x38_005C7180();
-	virtual void *GetVoid2() const;   // 0x3c, the results
-};
 class cIGZWinListBox
 {
 public:
@@ -279,10 +233,10 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoMessage(cIGZMessage2_005C7180 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
-	cIGZWin *GetWindow_005C7180(cIGZCommandParameterSet_005C7180 *parameters);   // 0x005C4EC0
-	void MoveCursorToPosition_005C7180(int32_t x, int32_t y, float speed, bool wait, cIGZCommandParameterSet_005C7180 *result);   // 0x005C4F20
+	cIGZWin *GetWindow_005C7180(cIGZCommandParameterSet *parameters);   // 0x005C4EC0
+	void MoveCursorToPosition_005C7180(int32_t x, int32_t y, float speed, bool wait, cIGZCommandParameterSet *result);   // 0x005C4F20
 	void EnableUserInput_005C7180(bool enable, bool keyboard, bool cursor);   // 0x005C4390
 	int32_t ConvertKeyStringToValue_005C7180(cRZString &text);   // 0x005C66B0
 	void GenerateInputEvent_005C7180(int32_t type, int32_t action, int32_t key, int32_t character, int32_t modifiers);   // 0x005C62B0
@@ -295,12 +249,12 @@ private:
 
 #pragma code_seg(".text$005C7180")
 // runs one of the GZWin script commands
-bool cGZWinCommandSystemSupport_005C7180::DoMessage(cIGZMessage2_005C7180 *message)
+bool cGZWinCommandSystemSupport_005C7180::DoMessage(cIGZMessage2 *message)
 {
 	uint32_t type = message->GetType();
-	cIGZMessage2Standard_005C7180 *command = static_cast<cIGZMessage2Standard_005C7180 *>(message);
-	cIGZCommandParameterSet_005C7180 *parameters = static_cast<cIGZCommandParameterSet_005C7180 *>(command->GetVoid1());
-	cIGZCommandParameterSet_005C7180 *result = static_cast<cIGZCommandParameterSet_005C7180 *>(command->GetVoid2());
+	cIGZMessage2Standard *command = static_cast<cIGZMessage2Standard *>(message);
+	cIGZCommandParameterSet *parameters = static_cast<cIGZCommandParameterSet *>(command->GetVoid1());
+	cIGZCommandParameterSet *result = static_cast<cIGZCommandParameterSet *>(command->GetVoid2());
 	switch (type)
 	{
 	case 0x2ba12da6:   // GZWinSelectListboxItem

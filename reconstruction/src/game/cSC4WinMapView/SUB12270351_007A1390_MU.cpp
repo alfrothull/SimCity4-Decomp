@@ -2,17 +2,9 @@
 #include <set>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
 
-// the object a marker belongs to
-class cISC4Occupant_007A1390 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007A1390(); virtual void vfn_0x10_007A1390(); virtual void vfn_0x14_007A1390(); virtual void vfn_0x18_007A1390();
-	virtual void vfn_0x1c_007A1390(); virtual void vfn_0x20_007A1390(); virtual void vfn_0x24_007A1390(); virtual void vfn_0x28_007A1390();
-	virtual void vfn_0x2c_007A1390(); virtual void vfn_0x30_007A1390(); virtual void vfn_0x34_007A1390(); virtual void vfn_0x38_007A1390();
-	virtual void vfn_0x3c_007A1390(); virtual void vfn_0x40_007A1390();
-	virtual bool vfn_0x44(int a, int b);   // 0x44
-};
 // the model that shows it on the map (made by PlaceModel_007A1390)
 class cISceneModel_007A1390 : public cIGZUnknown
 {
@@ -20,12 +12,11 @@ public:
 	virtual void vfn_0x0c_007A1390();
 	virtual bool SetVisible(bool visible);   // 0x10
 };
-struct cS3DVector3_007A1390 { float x, y, z; };
 
 // one marker of the map; the sets are ordered by the occupant's address
 struct cPlacedModel_007A1390
 {
-	bool operator<(const cPlacedModel_007A1390 &other) const { return (int)(cISC4Occupant_007A1390 *)occupant < (int)(cISC4Occupant_007A1390 *)other.occupant; }
+	bool operator<(const cPlacedModel_007A1390 &other) const { return (int)(cISC4Occupant *)occupant < (int)(cISC4Occupant *)other.occupant; }
 	cPlacedModel_007A1390 &operator=(const cPlacedModel_007A1390 &other);   // 0x0079F760
 
 	// Takes the marker off the map. Expanded at all three places; where the occupant is known to be null cl drops
@@ -33,15 +24,15 @@ struct cPlacedModel_007A1390
 	void Hide()
 	{
 		if (occupant)
-			occupant->vfn_0x44(0, 0);
+			occupant->SetHighlight(0, 0);
 		if (model)
 			model->SetVisible(false);
 	}
 
-	cRZAutoRefCount<cISC4Occupant_007A1390> occupant;
+	cRZAutoRefCount<cISC4Occupant> occupant;
 	cRZAutoRefCount<cISceneModel_007A1390> model;   // +0x04
 	float halfScale;                       // +0x08
-	cS3DVector3_007A1390 position;                  // +0x0c
+	cS3DVector3 position;                  // +0x0c
 };
 typedef std::multiset<cPlacedModel_007A1390> cPlacedModelSet_007A1390;
 

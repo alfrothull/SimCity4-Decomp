@@ -6,14 +6,7 @@
 #include <new>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual void Lock();     // +0x04
-	virtual void Unlock();   // +0x08
-};
+#include "cRZCriticalSection.h"
 
 // Eight bytes in the frame; the first word is never written (as in the matched 004F7510).
 class cAutoLock_004F7300
@@ -113,7 +106,7 @@ private:
 
 	char pad_0x04[0x40];
 	cRZCriticalSection section;          // +0x44
-	char pad_0x48[0x0c];
+	char pad_0x4c[0x08];
 	std::list<cAudioLayer_004F7300 *> layers;     // +0x54
 };
 

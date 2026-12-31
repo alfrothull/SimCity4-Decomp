@@ -1,12 +1,12 @@
 //@@block 00448E30
 #include <hash_map>
 #include <list>
+#include "cRZTimer.h"
 extern char DAT_00a866a8, DAT_00a81174, DAT_00a80784, DAT_00a86760, DAT_00a86750, DAT_00a86738, DAT_00a86704, DAT_00a866ec_00448E30;
 struct Q0_448_00448E30 { void *vt; Q0_448_00448E30() { vt = &DAT_00a866a8; } };
 struct Q4_448_00448E30 { void *vt; Q4_448_00448E30() { vt = &DAT_00a81174; } };
 struct Q8_448_00448E30 { void *vt; Q8_448_00448E30() { vt = &DAT_00a80784; } };
 struct Svc_448_00448E30 { void *v; void *v2; Svc_448_00448E30(unsigned, unsigned); }; // 0x91DE0F
-struct Tmr_448_00448E30 { int a[6]; Tmr_448_00448E30(int); }; // 0x88FEDF
 struct Mid_448_00448E30 : Q0_448_00448E30, Q4_448_00448E30, Q8_448_00448E30, Svc_448_00448E30 {
     __forceinline Mid_448_00448E30() : Svc_448_00448E30(0x86ad10ec, 0xffe17b80) {
         Q0_448_00448E30::vt = &DAT_00a86760; Q4_448_00448E30::vt = &DAT_00a86750; Q8_448_00448E30::vt = &DAT_00a86738;
@@ -23,11 +23,11 @@ struct R_448_00448E30 { int lo, hi; };
 struct cSC4AnimationTickManager_00448E30 : Mid_448_00448E30 {
     char pad_0x14[0x14];
     int a28_00448E30; char b2c_00448E30; char b2d_00448E30; short p2e; int a30_00448E30; int p34;
-    Tmr_448_00448E30 t38_00448E30;
+    cRZTimer t38_00448E30;
     int a50_00448E30; int a54_00448E30; int a58_00448E30; int a5c_00448E30; int a60_00448E30;
     R_448_00448E30 r[4];
     int a84_00448E30; int a88_00448E30; char b8c_00448E30; char b8d_00448E30; short p8e; int a90_00448E30; int p94;
-    Tmr_448_00448E30 t98_00448E30;
+    cRZTimer t98_00448E30;
     std::list<R3_448_00448E30> ab0;
     std::hash_map<unsigned, void*, std::hash<unsigned>, std::equal_to<unsigned>, Al_448_00448E30<std::pair<const unsigned, void*> > > hm;
     std::hash_map<unsigned, void*, std::hash<unsigned>, std::equal_to<unsigned>, Al_448_00448E30<std::pair<const unsigned, void*> > > arr[4];

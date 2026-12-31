@@ -1,10 +1,11 @@
 // flags: o1
+#include "cRZFile.h"
+#include "cIGZDBSerialRecordAsIGZFile.h"
 // cGZDBSerialRecordAsIGZFile: presents a serial database record as a
 // cIGZFile (vtables 0x00AD8468, cIGZFile part 0x00AD83E8). Layout and method
 // set follow Scion; methods Scion's sources reproduce exactly are linked from
 // Scion and only declared here. Unlike Scion, the file methods call the
 // serial record's own size and position methods.
-#include "cRZString.h"
 
 class cIGZPersistDBRecord : public cIGZUnknown
 {
@@ -73,48 +74,6 @@ public:
 	virtual bool SeekRelative(int32_t offset) = 0;
 };
 
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags) = 0;
-	virtual bool IsOpen() const = 0;
-	virtual bool Close() = 0;
-	virtual int32_t Position() = 0;
-	virtual int32_t Length() = 0;
-	virtual bool SetLength(uint32_t length) = 0;
-	virtual int32_t SeekToBegin() = 0;
-	virtual int32_t SeekToEnd() = 0;
-	virtual int32_t SeekToRelativePosition(int32_t offset) = 0;
-	virtual int32_t SeekToPosition(int32_t position) = 0;
-	virtual int32_t Seek(int32_t offset, int32_t mode) = 0;
-	virtual bool Read(void *data, uint32_t byteCount) = 0;
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount) = 0;
-	virtual bool Write(const void *data, uint32_t byteCount) = 0;
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount) = 0;
-	virtual bool Flush() = 0;
-	virtual bool Remove() = 0;
-	virtual bool Rename(const cIGZString &newName) = 0;
-	virtual bool Exists() = 0;
-	virtual bool Copy(const cIGZString &srcName, bool overwrite) = 0;
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual const cIGZString &GetPath() const = 0;
-	virtual const char *GetPathCStr() const = 0;
-	virtual void SetPath(const cIGZString &path) = 0;
-	virtual void SetPath(const char *path) = 0;
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags) = 0;
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize) = 0;
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-};
-
-class cIGZDBSerialRecordAsIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool SetDBSerialRecord(cIGZPersistDBSerialRecord *record) = 0;
-	virtual cIGZPersistDBSerialRecord *GetDBSerialRecord() = 0;
-	virtual cIGZFile *AsIGZFile() = 0;
-};
-
 class cGZDBSerialRecordAsIGZFile : public cIGZDBSerialRecordAsIGZFile, public cIGZFile
 {
 public:
@@ -129,14 +88,14 @@ public:
 	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
 	virtual bool IsOpen() const;
 	virtual bool Close();
-	virtual int32_t Position();
-	virtual int32_t Length();
+	virtual uint32_t Position();
+	virtual uint32_t Length();
 	virtual bool SetLength(uint32_t length);
-	virtual int32_t SeekToBegin();
-	virtual int32_t SeekToEnd();
-	virtual int32_t SeekToRelativePosition(int32_t offset);
-	virtual int32_t SeekToPosition(int32_t position);
-	virtual int32_t Seek(int32_t offset, int32_t mode);
+	virtual uint32_t SeekToBegin();
+	virtual uint32_t SeekToEnd();
+	virtual uint32_t SeekToRelativePosition(int32_t offset);
+	virtual uint32_t SeekToPosition(int32_t position);
+	virtual uint32_t Seek(int32_t offset, int32_t mode);
 	virtual bool Read(void *data, uint32_t byteCount);
 	virtual bool ReadWithCount(void *data, uint32_t &byteCount);
 	virtual bool Write(const void *data, uint32_t byteCount);
@@ -199,7 +158,7 @@ bool cGZDBSerialRecordAsIGZFile::Close()
 }
 
 #pragma code_seg(".text$0096DCE4")
-int32_t cGZDBSerialRecordAsIGZFile::Position()
+uint32_t cGZDBSerialRecordAsIGZFile::Position()
 {
 	if (record)
 		return record->GetPosition();
@@ -207,7 +166,7 @@ int32_t cGZDBSerialRecordAsIGZFile::Position()
 }
 
 #pragma code_seg(".text$0096DCF9")
-int32_t cGZDBSerialRecordAsIGZFile::Length()
+uint32_t cGZDBSerialRecordAsIGZFile::Length()
 {
 	int32_t length = 0;
 	if (record)
@@ -224,7 +183,7 @@ bool cGZDBSerialRecordAsIGZFile::SetLength(uint32_t length)
 }
 
 #pragma code_seg(".text$0096DD40")
-int32_t cGZDBSerialRecordAsIGZFile::SeekToEnd()
+uint32_t cGZDBSerialRecordAsIGZFile::SeekToEnd()
 {
 	if (record)
 	{
@@ -236,7 +195,7 @@ int32_t cGZDBSerialRecordAsIGZFile::SeekToEnd()
 }
 
 #pragma code_seg(".text$0096DDCA")
-int32_t cGZDBSerialRecordAsIGZFile::Seek(int32_t offset, int32_t mode)
+uint32_t cGZDBSerialRecordAsIGZFile::Seek(int32_t offset, int32_t mode)
 {
 	if (record)
 	{

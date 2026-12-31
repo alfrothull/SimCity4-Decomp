@@ -1,4 +1,5 @@
 #include <vector>
+#include "cIGZMessageServer2.h"
 #define SLOT_0070F460(n) virtual void vfn_0x##n();
 #define SLOT4_0070F460(n) SLOT_0070F460(n##0) SLOT_0070F460(n##4) SLOT_0070F460(n##8) SLOT_0070F460(n##c)
 
@@ -12,11 +13,11 @@ public:
 class cSC4ResponseCurve_0070F460 { public: float GetValue(float x); };   // 0x5F4250
 extern cSC4ResponseCurve_0070F460 gCongestionCurve_0070F460;              // 0xB4B2F0
 
-class cRZMessage2Standard_0070F460
+class cIGZMessage2
 {
 public:
 	static void *operator new(unsigned int size);       // 0x9133DA
-	cRZMessage2Standard_0070F460();                              // 0x9134D6
+	cIGZMessage2();                              // 0x9134D6
 	SLOT_0070F460(00)
 	virtual unsigned int AddRef();                      // +0x04
 	virtual unsigned int Release();                     // +0x08
@@ -28,7 +29,6 @@ public:
 	virtual void SetIGZUnknown(void *object);           // +0x84
 	char pad_0x04[0x28];
 };
-class cIGZMessageServer2_0070F460 { public: SLOT4_0070F460(0) virtual void MessagePost(cRZMessage2Standard_0070F460 *message, int flags); };   // +0x10
 
 __int64 ReadTimeStamp_0070F460();                                // rdtsc, expanded in the binary
 // work done per time slice, remembered between calls
@@ -132,7 +132,7 @@ class cSC4TrafficSimulator_0070F460
 public:
 	bool UpdateCongestionMaps(const __int64 &deadline_0070F460);
 	char pad_0x00[0x18];
-	cIGZMessageServer2_0070F460 *messageServer;                  // +0x18
+	cIGZMessageServer2 *messageServer;                  // +0x18
 	char pad_0x1c[0x14];
 	cSimGrid_0070F460<unsigned char> *trafficDensityMap;         // +0x30
 	cSimGrid_0070F460<float> *trafficVolumeMap;                  // +0x34
@@ -188,7 +188,7 @@ bool cSC4TrafficSimulator_0070F460::UpdateCongestionMaps(const __int64 &deadline
 			congestion[x][z] = 0;
 		}
 	}
-	cRZMessage2Standard_0070F460 *message = new cRZMessage2Standard_0070F460;
+	cIGZMessage2 *message = new cIGZMessage2;
 	message->AddRef();
 	message->SetType(0x69247dc7);
 	message->SetVoid1(this);

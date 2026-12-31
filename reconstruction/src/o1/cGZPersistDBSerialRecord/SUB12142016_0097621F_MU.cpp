@@ -10,6 +10,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZVariant.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
 
 // cGZPersistDBSerialRecord_0097621F Get/SetFieldVariant_0097621F (stream type ids differ from cIGZVariant::Type)
 
@@ -141,15 +142,6 @@ protected:
 	uint32_t refCount;
 	bool useLittleEndian;
 	cRZAutoRefCount<cIGZVariant> userData;
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-	cGZPersistResourceKey() {}
-	cGZPersistResourceKey(const cGZPersistResourceKey &k) : type(k.type), group(k.group), instance(k.instance) {}
 };
 
 class cIGZPersistDBSegment_0097621F : public cIGZUnknown {};

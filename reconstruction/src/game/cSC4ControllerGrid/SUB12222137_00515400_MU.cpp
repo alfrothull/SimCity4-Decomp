@@ -1,20 +1,9 @@
 //@@block 00515400
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-class cISC4City_00515400
-{
-public:
-	V64 V16 V4 V4 V1
-	virtual float SizeX();      // +0x164
-};
-extern cISC4City_00515400 *DAT_00b43cec_00515400;
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+extern cISC4City *DAT_00b43cec_00515400;
 // 0xB09A20; file-static: the asm reads it ahead of the byte stores through the out pointer
 static float gCellsPerMeter = 0.0078125f;
-struct cS3DVector3_00515400 { float x, y, z; };
 inline int RoundDown_00515400(float value)
 {
 	float shifted = value - 0.5f + 12582912.0f;
@@ -28,13 +17,13 @@ inline const unsigned char &Min_00515400(const unsigned char &a, const unsigned 
 class cSC4ControllerGrid_00515400
 {
 public:
-	void GetGridBounds(cS3DVector3_00515400 *center, float radius, unsigned char *bounds);
+	void GetGridBounds(cS3DVector3 *center, float radius, unsigned char *bounds);
 	char pad_0x00[0xc];
 	unsigned char mCellCountX;        // +0x0c
 	unsigned char mCellCountZ;        // +0x0d
 };
 #pragma code_seg(".text$00515400")
-void cSC4ControllerGrid_00515400::GetGridBounds(cS3DVector3_00515400 *center, float radius, unsigned char *bounds)
+void cSC4ControllerGrid_00515400::GetGridBounds(cS3DVector3 *center, float radius, unsigned char *bounds)
 {
 	float sizeX = DAT_00b43cec_00515400->SizeX();
 	float sizeZ = DAT_00b43cec_00515400->SizeX();

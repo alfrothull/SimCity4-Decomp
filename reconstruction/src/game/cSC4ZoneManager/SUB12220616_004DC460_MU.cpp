@@ -1,4 +1,5 @@
 #include "cIGZVariant.h"
+#include "cGZPersistResourceKey.h"
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 #define SLOT_004DC460(n) virtual void vfn_##n();
@@ -24,11 +25,6 @@ public:
 	SLOT_004DC460(0xc) SLOT_004DC460(0x10) SLOT_004DC460(0x14) SLOT_004DC460(0x18)
 	virtual cISCPropertyHolder_004DC460 *AsISCPropertyHolder();       // +0x1c
 };
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
 class cIGZPersistResourceManager_004DC460
 {
 public:
@@ -36,7 +32,7 @@ public:
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **resource, uint32_t unknown, void *factory);   // +0x0c
 };
 extern cIGZPersistResourceManager_004DC460 *gResourceManager_004DC460;                   // 0xB43CA8
-bool GetPropertyValue(cISCPropertyHolder_004DC460 *holder, uint32_t id, bool &value);   // 0x5FD3C0
+bool GetPropertyValue(cISCPropertyHolder_004DC460 *holder, uint32_t id, uint8_t &value);   // 0x5FD3C0 (0x5FD390 is the one for bool)
 class cSC4ZoneManager_004DC460
 {
 public:
@@ -49,8 +45,8 @@ public:
 	__int64 field_0x260[16];
 	int field_0x2e0[16];
 	int field_0x320[16];
-	bool field_0x360;
-	bool field_0x361;
+	uint8_t field_0x360;
+	uint8_t field_0x361;
 	void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$004DC460")

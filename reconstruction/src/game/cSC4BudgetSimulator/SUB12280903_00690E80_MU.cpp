@@ -1,18 +1,6 @@
 #include <map>
 #include <set>
-
-typedef unsigned int uint32_t;
-
-class cISC4DepartmentBudget_00690E80
-{
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual __int64 GetTotalExpenses() const;   // +0x3c
-    virtual __int64 GetTotalIncome() const;     // +0x40
-};
+#include "cISC4DepartmentBudget.h"
 
 class cRZMessage2Standard_00690E80
 {
@@ -61,7 +49,7 @@ public:
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual cISC4DepartmentBudget_00690E80* GetDepartmentBudget(uint32_t department);   // +0x70
+    virtual cISC4DepartmentBudget* GetDepartmentBudget(uint32_t department);   // +0x70
     void DoBudgetGroupChanged(uint32_t groupId);
 
     char pad_0x04[0x60 - 4];
@@ -84,7 +72,7 @@ void cSC4BudgetSimulator_00690E80::DoBudgetGroupChanged(uint32_t groupId)
         for (std::set<uint32_t>::iterator it = group.departments.begin(); it != end; ++it)
         {
             uint32_t department = *it;
-            cISC4DepartmentBudget_00690E80* budget = GetDepartmentBudget(department);
+            cISC4DepartmentBudget* budget = GetDepartmentBudget(department);
             if (budget)
             {
                 expenses += budget->GetTotalExpenses();

@@ -4,106 +4,10 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
+#include "cIGZCOM.h"
+#include "cISC4App.h"
 typedef void *HANDLE;
-
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags) = 0;
-	virtual bool IsOpen() const = 0;
-	virtual bool Close() = 0;
-	virtual int32_t Position() = 0;
-	virtual int32_t Length() = 0;
-	virtual bool SetLength(uint32_t length) = 0;
-	virtual int32_t SeekToBegin() = 0;
-	virtual int32_t SeekToEnd() = 0;
-	virtual int32_t SeekToRelativePosition(int32_t offset) = 0;
-	virtual int32_t SeekToPosition(int32_t position) = 0;
-	virtual int32_t Seek(int32_t offset, int32_t mode) = 0;
-	virtual bool Read(void *data, uint32_t byteCount) = 0;
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount) = 0;
-	virtual bool Write(const void *data, uint32_t byteCount) = 0;
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount) = 0;
-	virtual bool Flush() = 0;
-	virtual bool Remove() = 0;
-	virtual bool Rename(const cIGZString &newName) = 0;
-	virtual bool Exists() = 0;
-	virtual bool Copy(const cIGZString &srcName, bool overwrite) = 0;
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual const cIGZString &GetPath() const = 0;
-	virtual const char *GetPathCStr() const = 0;
-	virtual void SetPath(const cIGZString &path) = 0;
-	virtual void SetPath(const char *path) = 0;
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags) = 0;
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize) = 0;
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-};
-
-class cRZFile : public cIGZFile
-{
-public:
-	cRZFile(const cIGZString &pathStr);
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
-	virtual bool IsOpen() const;
-	virtual bool Close();
-	virtual int32_t Position();
-	virtual int32_t Length();
-	virtual bool SetLength(uint32_t length);
-	virtual int32_t SeekToBegin();
-	virtual int32_t SeekToEnd();
-	virtual int32_t SeekToRelativePosition(int32_t offset);
-	virtual int32_t SeekToPosition(int32_t position);
-	virtual int32_t Seek(int32_t offset, int32_t mode);
-	virtual bool Read(void *data, uint32_t byteCount);
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount);
-	virtual bool Write(const void *data, uint32_t byteCount);
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount);
-	virtual bool Flush();
-	virtual bool Remove();
-	virtual bool Rename(const cIGZString &newName);
-	virtual bool Exists();
-	virtual bool Copy(const cIGZString &srcName, bool overwrite);
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite);
-	virtual void GetPath(cIGZString &path) const;
-	virtual const cIGZString &GetPath() const;
-	virtual const char *GetPathCStr() const;
-	virtual void SetPath(const cIGZString &path);
-	virtual void SetPath(const char *path);
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags);
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize);
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize);
-	virtual ~cRZFile();
-
-	static bool Remove(const cIGZString &name);   // 0x0091A1A6
-
-protected:
-	cRZString path;                     // +0x04
-	bool isOpen;                        // +0x18
-	HANDLE fileHandle;                  // +0x1C
-	uint32_t accessFlags;               // +0x20
-	uint32_t createMode;                // +0x24
-	uint32_t shareFlags;                // +0x28
-	uint32_t refCount;                  // +0x2C
-	uint32_t lastError;                 // +0x30
-	cRZString unknown34;                // +0x34
-	int32_t position;                   // +0x48 (as the caller sees it)
-	uint32_t filePointer;               // +0x4C (the handle's)
-	uint32_t readBufferSize;            // +0x50
-	std::vector<uint8_t> readBuffer;    // +0x54
-	int32_t bufferedReadFilePosition;   // +0x60
-	int32_t readBytesBuffered;          // +0x64
-	uint32_t writeBufferSize;           // +0x68
-	std::vector<uint8_t> writeBuffer;   // +0x6C
-	uint32_t bufferedWriteFilePosition; // +0x78
-	int32_t writeBytesBuffered;         // +0x7C
-};
 
 #include "cRZAutoRefCount.h"
 
@@ -293,31 +197,11 @@ static __declspec(noinline) bool DecodeFile_0043BC40(const cIGZString &sourcePat
 }
 #pragma code_seg()
 
-class cISC4App_0043BC40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
-	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0();
-	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0();
-	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
-	virtual void GetMySimDirectory(cIGZString &directory);   // +0xF4
-};
 
-extern cISC4App_0043BC40 *gSC4App_0043BC40;            // 0x00B43C94
+extern cISC4App *gSC4App_0043BC40;            // 0x00B43C94
 extern cRZString gMySimsFileName_0043BC40;    // 0x00B20E6C: "MySims.dat"
 extern const uint32_t DAT_00a85aa0_0043BC40;  // 0x4A32E4AA, the first four bytes of the file
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t classID, uint32_t interfaceID, void **object) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 void RZConvertFromSystemEncoding_0043BC40(cRZString *src, int32_t length, cRZString *dest);   // 0x00911466

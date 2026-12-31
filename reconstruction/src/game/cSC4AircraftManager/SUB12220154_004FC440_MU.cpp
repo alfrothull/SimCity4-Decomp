@@ -1,19 +1,13 @@
 #include <list>
 #include <new>
 #include <stddef.h>
-typedef unsigned int uint32_t;
-struct cIGZFramework {
-	virtual void vfn_0x00_004FC440(); virtual void vfn_0x04_004FC440(); virtual void vfn_0x08_004FC440(); virtual void vfn_0x0c_004FC440(); virtual void vfn_0x10_004FC440();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004FC440 {
-	virtual void vfn_0x00_004FC440(); virtual void vfn_0x04_004FC440(); virtual void vfn_0x08_004FC440();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004FC440 { cIGZAllocatorService_004FC440 *p; ~AllocHold_004FC440(); };   // 0x411870
-extern cIGZAllocatorService_004FC440 *gListAllocService_004FC440;   // 0xB207E4
+struct AllocHold_004FC440 { cIGZAllocatorService *p; ~AllocHold_004FC440(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_004FC440;   // 0xB207E4
 
 template <class T> class ListAlloc_004FC440
 {
@@ -27,7 +21,7 @@ public:
 	template <class U> ListAlloc_004FC440(const ListAlloc_004FC440<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004FC440 *Service_004FC440()
+	static cIGZAllocatorService *Service_004FC440()
 	{
 		if (gListAllocService_004FC440 == 0)
 		{
@@ -62,13 +56,12 @@ __forceinline IdList_004FC440::iterator FindId_004FC440(IdList_004FC440::iterato
             break;
     return f;
 }
-struct Vec3_004FC440 { float x, y, z; Vec3_004FC440() {} Vec3_004FC440(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct OccupantKey_004FC440 { int a; int id; };
 struct R830_004FC440 { int v; R830_004FC440(); R830_004FC440(const R830_004FC440 &); };
 struct D98_830_004FC440 { V16 V4 V1 V1 virtual bool s22(int); V1 V1 virtual R830_004FC440 s25(int); };
 struct D78_830_004FC440 { V4 V1 V1 V1 virtual bool s7(int); V1 V1 virtual R830_004FC440 s10(int); };
 struct cSC4Aircraft_004FC440 {
-    V4 V4 V1 V1 virtual void s10(Vec3_004FC440 *);
+    V4 V4 V1 V1 virtual void s10(cS3DVector3 *);
     V16 V16 V4 V4 V1 virtual void s52(int, int, float, int, int, int, int);
     char pad[0x1e0];
     int f1e4;
@@ -87,7 +80,7 @@ extern int DAT_00b098dc_004FC440;
 struct TN2_830_004FC440 { int c; TN2_830_004FC440 *p, *l, *r; int key; cSC4Aircraft_004FC440 *val; };
 struct MapIt830_004FC440 { TN2_830_004FC440 *n; int FUN_005d17c0(); };
 struct cSC4AircraftManager_004FC440 {
-    V16 V1 V1 V1 virtual bool s19_004FC440(int, Vec3_004FC440 *);
+    V16 V1 V1 V1 virtual bool s19_004FC440(int, cS3DVector3 *);
     char pad[0xa88 - 4];
     TN2_830_004FC440 *fa88;
     cSC4Aircraft_004FC440 *CreateAircraft(int, OccupantKey_004FC440 *k, int a3, int, int, int, int);
@@ -148,7 +141,7 @@ cSC4Aircraft_004FC440 *cSC4AircraftManager_004FC440::CreateAircraft(int, Occupan
                 if (found != 0)
                 {
                     {
-                    Vec3_004FC440 p(DAT_00b21af8_004FC440, DAT_00b21af8_004FC440, DAT_00b21af8_004FC440);
+                    cS3DVector3 p(DAT_00b21af8_004FC440, DAT_00b21af8_004FC440, DAT_00b21af8_004FC440);
                     if (!s19_004FC440(a3, &p))
                         return 0;
                     CF4_830_004FC440 *cf = DAT_00b43cf4_004FC440;

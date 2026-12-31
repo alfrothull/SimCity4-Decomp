@@ -26,7 +26,7 @@ public:
 	virtual bool IsScreenPaletted() = 0;
 	virtual bool GetCanvas(uint32_t iid, void **outPtr) = 0;   // slot 15
 	virtual cIGZCanvas *GetCanvas() const = 0;   // slot 14
-	virtual bool CanvasRect(cRZRect &rect) = 0;
+	virtual cRZRect CanvasRect() = 0;   // 0x0098AC70 returns the hidden pointer; gzcom-dll has bool and a reference
 	virtual bool Draw() = 0;
 	virtual uint32_t PauseDraw() = 0;
 	virtual uint32_t UnpauseDraw() = 0;
@@ -41,7 +41,7 @@ public:
 	virtual bool GetVideoDriverInfo(cIGZString &, cIGZString &, uint32_t) = 0;
 	virtual bool GetVideoDriverInfoCurrent(cIGZString &, cIGZString &) = 0;
 	virtual int32_t ShowCursor(bool show) = 0;   // slot 30
-	virtual bool SetCursorBuffer(cIGZBuffer *buffer, int32_t x, int32_t y) = 0;
+	virtual void SetCursorBuffer(cIGZBuffer *buffer, int32_t x, int32_t y) = 0;   // 0x0098DFE0 sets no result; gzcom-dll has bool
 	virtual bool DoesSystemHaveCursorSupport() = 0;
 	virtual bool GetCursorPosition(int32_t &x, int32_t &y) = 0;
 	virtual bool ConvertRGBValueToNative(uint32_t &color, uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 35

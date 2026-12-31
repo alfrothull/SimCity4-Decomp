@@ -4,34 +4,8 @@
 #include <windows.h>
 #include <map>
 #include "gzcom.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *p;
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-};
+#include "cRZAutoRefCount.h"
+#include "cIGZSystemService.h"
 
 template class std::multimap<int32_t, cRZAutoRefCount<cIGZSystemService> >;
 

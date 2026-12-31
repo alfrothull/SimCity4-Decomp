@@ -7,17 +7,8 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessageServer2.h"
 
 struct cBrowserString_008F6BBC
 {
@@ -71,12 +62,6 @@ public:
 	virtual void SetVoid3_008F6BBC(void *p);          // 22 (+0x58)
 	virtual void v23_008F6BBC(); virtual void v24_008F6BBC(); virtual void v25_008F6BBC();
 };
-class cIGZMessageServer2_008F6BBC
-{
-public:
-	virtual void v0_008F6BBC(); virtual void v1_008F6BBC(); virtual void v2_008F6BBC();
-	virtual bool MessageSend_008F6BBC(cIGZMessage2Std_008F6BBC *m);   // 3
-};
 
 struct sR3_008F6BBC { int a, b, c; };
 struct cObjQ_008F6BBC { char pad_0xad[0x1c]; int f1c; bool F819170_008F6BBC(int id, std::string *s, unsigned idx); };   // 0x00819170
@@ -98,8 +83,8 @@ struct cEPrimary_008F6BBC
 	virtual void v4(); virtual void v5_008F6BBC(); virtual void v6_008F6BBC(); virtual void v7_008F6BBC(); virtual void v8_008F6BBC(); virtual bool v9_008F6BBC(cObjP_008F6BBC *o, int *out);
 	virtual bool v10_008F6BBC(cObjQ_008F6BBC *o);
 	virtual bool v11(cIGZMessage2Std_008F6BBC *m); virtual bool v12_008F6BBC(cIGZMessage2Std_008F6BBC *m); virtual bool v13_008F6BBC(cIGZMessage2Std_008F6BBC *m); virtual bool v14_008F6BBC(cIGZMessage2Std_008F6BBC *m);
-	virtual void v15_008F6BBC(cIGZMessageServer2_008F6BBC *srv, sElem_008F6BBC *e);     // 0x008F6A9A
-	virtual void v16_008F6BBC(cIGZMessageServer2_008F6BBC *srv, void *a, void *b);   // 0x008F6B15
+	virtual void v15_008F6BBC(cIGZMessageServer2 *srv, sElem_008F6BBC *e);     // 0x008F6A9A
+	virtual void v16_008F6BBC(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
 };
 struct cObjC2_008F6BBC { char pad_0xad[0x48]; cObjC2_008F6BBC(); virtual void c0_008F6BBC(); virtual void c1_008F6BBC(); virtual void c2_008F6BBC(); void F8120b0_008F6BBC(int a); };
 struct cNetCacheX_008F6BBC { cNetCacheX_008F6BBC(); virtual void c0_008F6BBC(); virtual void c1_008F6BBC(); virtual void c2_008F6BBC(); virtual void c3_008F6BBC(); virtual void c4_008F6BBC(); char pad_0xad[0x58]; };   // 0x008FD389
@@ -110,8 +95,8 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual bool DoMessage(cIGZMessage2Std_008F6BBC *msg);
-	virtual void v15_008F6BBC(cIGZMessageServer2_008F6BBC *srv, sElem_008F6BBC *e);
-	virtual void v16_008F6BBC(cIGZMessageServer2_008F6BBC *srv, void *a, void *b);
+	virtual void v15_008F6BBC(cIGZMessageServer2 *srv, sElem_008F6BBC *e);
+	virtual void v16_008F6BBC(cIGZMessageServer2 *srv, void *a, void *b);
 	virtual bool v11(cIGZMessage2Std_008F6BBC *m);
 	virtual bool v13_008F6BBC(cIGZMessage2Std_008F6BBC *m);
 	virtual bool v10_008F6BBC(cObjQ_008F6BBC *o);
@@ -158,7 +143,7 @@ bool cE_008F6BBC::v11(cIGZMessage2Std_008F6BBC *msg)
         {
             sR3_008F6BBC t;
             t.a = r->a; t.b = r->b; t.c = r->c;
-            v16_008F6BBC((cIGZMessageServer2_008F6BBC *)v, e, &t);
+            v16_008F6BBC((cIGZMessageServer2 *)v, e, &t);
         }
     }
     return true;

@@ -2,8 +2,12 @@
 #include <string>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cS3DVector3_00444480 { float x, y, z; };
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZWinProc.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4City.h"
+#include "cISC4Demolition.h"
 
 // inclusive cell rectangle
 struct cCellRect_00444480
@@ -50,7 +54,7 @@ class cISC4Occupant_00444480 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480();
-	virtual void GetPosition(cS3DVector3_00444480 *position);   // +0x20
+	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480();
 	virtual void GetBoundingCityCells(cCellRect_00444480 *cells);   // +0x2C
 };
@@ -74,7 +78,7 @@ public:
 	virtual void vfn_0x68_00444480(); virtual void vfn_0x6C_00444480(); virtual void vfn_0x70_00444480(); virtual void vfn_0x74_00444480(); virtual void vfn_0x78_00444480(); virtual void vfn_0x7C_00444480();
 	virtual cIGZUnknown *GetIGZUnknown();   // +0x80
 };
-class cIGZMessageTarget2_00444480 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2Standard_00444480 *message) = 0; };
+class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2Standard_00444480 *message) = 0; };
 
 class cISC4NetworkOccupant_00444480 : public cIGZUnknown
 {
@@ -108,12 +112,6 @@ public:
 	virtual void GetCell(int *x, int *z);   // +0x20
 	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480(); virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480();
 	virtual bool IsPreview();   // +0x34
-};
-class cISC4BuildingOccupant_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480();
-	virtual int GetBuildingType();   // +0x10
 };
 class cISC4Lot_00444480 : public cIGZUnknown
 {
@@ -168,17 +166,11 @@ public:
 	virtual cISC4DisasterManager_00444480 *GetDisasterManager(uint32_t type);   // +0x1C
 };
 extern cISC4DisasterLayer_00444480 *gService_00B43D3C_00444480;
-class cIGZMessageServer2_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480();
-	virtual void GeneralMessagePostToTarget(cIGZMessage2Standard_00444480 *message, cIGZMessageTarget2_00444480 *target);   // +0x1C
-};
-extern cIGZMessageServer2_00444480 *gMessageServer2_00444480;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer2_00444480;   // 0x00B43CCC
 struct sMarkerInfo_00444480
 {
 	char pad_0x00[0x14];
-	cS3DVector3_00444480 position;
+	cS3DVector3 position;
 	char pad_0x20[0x2C - 0x20];
 };
 class cISC4DispatchManager_00444480 : public cIGZUnknown
@@ -189,37 +181,9 @@ public:
 	virtual void GetDispatchInfo(int marker, sMarkerInfo_00444480 *info);   // +0x28
 };
 extern cISC4DispatchManager_00444480 *gService_00B43D04_00444480;
-class cISC4City_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480(); virtual void vfn_0x20_00444480();
-	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480(); virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480(); virtual void vfn_0x34_00444480(); virtual void vfn_0x38_00444480();
-	virtual void vfn_0x3C_00444480(); virtual void vfn_0x40(); virtual void vfn_0x44_00444480(); virtual void vfn_0x48_00444480(); virtual void vfn_0x4C_00444480(); virtual void vfn_0x50_00444480();
-	virtual void vfn_0x54_00444480(); virtual void vfn_0x58_00444480(); virtual void vfn_0x5C_00444480(); virtual void vfn_0x60_00444480(); virtual void vfn_0x64_00444480(); virtual void vfn_0x68_00444480();
-	virtual void vfn_0x6C_00444480(); virtual void vfn_0x70_00444480(); virtual void vfn_0x74_00444480(); virtual void vfn_0x78_00444480(); virtual void vfn_0x7C_00444480(); virtual void vfn_0x80_00444480();
-	virtual void vfn_0x84_00444480(); virtual void vfn_0x88_00444480(); virtual void vfn_0x8C_00444480(); virtual void vfn_0x90_00444480(); virtual void vfn_0x94_00444480(); virtual void vfn_0x98_00444480();
-	virtual void vfn_0x9C_00444480(); virtual void vfn_0xA0_00444480(); virtual void vfn_0xA4_00444480(); virtual void vfn_0xA8_00444480(); virtual void vfn_0xAC_00444480(); virtual void vfn_0xB0_00444480();
-	virtual void vfn_0xB4_00444480(); virtual void vfn_0xB8_00444480(); virtual void vfn_0xBC_00444480(); virtual void vfn_0xC0_00444480(); virtual void vfn_0xC4_00444480(); virtual void vfn_0xC8_00444480();
-	virtual void vfn_0xCC_00444480(); virtual void vfn_0xD0_00444480(); virtual void vfn_0xD4_00444480(); virtual void vfn_0xD8_00444480(); virtual void vfn_0xDC_00444480(); virtual void vfn_0xE0_00444480();
-	virtual void vfn_0xE4_00444480(); virtual void vfn_0xE8_00444480(); virtual void vfn_0xEC_00444480(); virtual void vfn_0xF0_00444480(); virtual void vfn_0xF4_00444480(); virtual void vfn_0xF8_00444480();
-	virtual void vfn_0xFC_00444480(); virtual void vfn_0x100_00444480(); virtual void vfn_0x104_00444480(); virtual void vfn_0x108_00444480(); virtual void vfn_0x10C_00444480(); virtual void vfn_0x110_00444480();
-	virtual void vfn_0x114_00444480(); virtual void vfn_0x118_00444480(); virtual void vfn_0x11C_00444480(); virtual void vfn_0x120_00444480(); virtual void vfn_0x124_00444480(); virtual void vfn_0x128_00444480();
-	virtual void vfn_0x12C_00444480(); virtual void vfn_0x130_00444480(); virtual void vfn_0x134_00444480(); virtual void vfn_0x138_00444480(); virtual void vfn_0x13C_00444480(); virtual void vfn_0x140_00444480();
-	virtual void vfn_0x144_00444480(); virtual void vfn_0x148_00444480(); virtual void vfn_0x14C_00444480(); virtual void vfn_0x150_00444480(); virtual void vfn_0x154_00444480(); virtual void vfn_0x158_00444480();
-	virtual void vfn_0x15C_00444480(); virtual void vfn_0x160_00444480(); virtual void vfn_0x164_00444480(); virtual void vfn_0x168_00444480(); virtual void vfn_0x16C_00444480(); virtual void vfn_0x170_00444480();
-	virtual void vfn_0x174_00444480(); virtual void vfn_0x178_00444480();
-	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
-};
-extern cISC4City_00444480 *gCity_00444480;   // 0x00B43CEC
-class cISC4Demolition_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480();
-	virtual void DemolishRegion(int style, const cSC4CellRegion_00444480 *region, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);   // +0x18
-};
-extern cISC4Demolition_00444480 *gService_00B43D00_00444480;
+extern cISC4City *gCity_00444480;   // 0x00B43CEC
+extern cISC4Demolition *gService_00B43D00_00444480;
 
-class cIGZWinProc_00444480 : public cIGZUnknown { public: virtual bool DoWinProcMessage_00444480(void *window, void *message) = 0; };
 class cSC4TutorialUIWinProcBase_00444480 : public cIGZUnknown
 {
 public:
@@ -229,7 +193,7 @@ public:
 	virtual cSC4TutorialTask_00444480 *GetCurrentTask_00444480();   // +0x24
 };
 class cSC4TutorialUIWinProcRoot_00444480 : public cSC4TutorialUIWinProcBase_00444480 { protected: uint32_t mRefCount; };
-class cSC4TutorialUIWinProc_00444480 : public cSC4TutorialUIWinProcRoot_00444480, public cIGZWinProc_00444480, public cIGZMessageTarget2_00444480
+class cSC4TutorialUIWinProc_00444480 : public cSC4TutorialUIWinProcRoot_00444480, public cIGZWinProc, public cIGZMessageTarget2
 {
 public:
 	virtual bool DoMessage(cIGZMessage2Standard_00444480 *message);
@@ -298,7 +262,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 				if (delay != 0)
 				{
 					message->SetData3(delay - 1);
-					gMessageServer2_00444480->GeneralMessagePostToTarget(message, this);
+					gMessageServer2_00444480->GeneralMessagePostToTarget(reinterpret_cast<cIGZMessage2 *>(message), this);
 				}
 				else
 				{
@@ -355,7 +319,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 				gService_00B43D04_00444480->GetDispatchInfo(marker, &info);
 				int x = 0;
 				int z = 0;
-				gCity_00444480->PositionToCell(info.position.x, info.position.z, &x, &z);
+				gCity_00444480->PositionToCell(info.position.x, info.position.z, x, z);
 				const cCellRect_00444480 *taskCells = task_00444480->GetCells();
 				if (taskCells->Contains(x, z))
 				{
@@ -474,10 +438,10 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 			{
 				cISC4Occupant_00444480 *occupant = message->GetVoid1();
 				int buildingType = task_00444480->GetBuildingType();
-				cRZAutoRefCount<cISC4BuildingOccupant_00444480> building;
+				cRZAutoRefCount<cISC4BuildingOccupant> building;
 				if (occupant->QueryInterface(0x87DDA3A9, building.AsPPVoid()) && building->GetBuildingType() == buildingType)
 				{
-					cS3DVector3_00444480 position;
+					cS3DVector3 position;
 					occupant->GetPosition(&position);
 					if (IsRightBuildingPosition_00444480(position.x, position.z))
 						MoveToNextTask_00444480();
@@ -486,7 +450,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 						cCellRect_00444480 cells;
 						occupant->GetBoundingCityCells(&cells);
 						cSC4CellRegion_00444480 wrongCells_00444480(cells, true);
-						gService_00B43D00_00444480->DemolishRegion(1, &wrongCells_00444480, 0, 1, 0, 0, 0, 0, 0, 0, 0);
+						gService_00B43D00_00444480->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(wrongCells_00444480), 0, 1, 0, 0, 0, 0, 0, 0, 0);
 						SetHintText_00444480(task_00444480->GetHint());
 					}
 				}

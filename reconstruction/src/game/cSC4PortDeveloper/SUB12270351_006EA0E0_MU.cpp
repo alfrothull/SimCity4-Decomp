@@ -1,7 +1,8 @@
 // Registers a lot as a port when its configuration says so (names inferred).
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
+#include "cISC4LotConfiguration.h"
 void *operator new(size_t size);     // 0x5E55E0
 struct cISC4Occupant_006EA0E0;
 class cPort_006EA0E0
@@ -15,11 +16,9 @@ public:
     short cellX;                      // +0x0e
     short cellZ;                      // +0x10
     char pad_0x12[0x20 - 0x12];
-    class cISC4Lot_006EA0E0 *lot;              // +0x20
+    class cISC4Lot *lot;              // +0x20
     int field_0x24;
 };
-class cISC4LotConfiguration_006EA0E0 { public: virtual void a0_006EA0E0(); virtual void a1_006EA0E0(); virtual void a2(); virtual uint32_t GetID(); virtual void b0_006EA0E0(); virtual void b1_006EA0E0(); virtual void b2_006EA0E0(); virtual void b3_006EA0E0(); virtual void b4_006EA0E0(); virtual void b5_006EA0E0(); virtual void b6_006EA0E0(); virtual char GetGrowthStage(); };
-class cISC4Lot_006EA0E0 { public: virtual void Q_006EA0E0(); virtual void AddRef(); virtual void Release(); virtual void c0_006EA0E0(); virtual void c1_006EA0E0(); virtual void c2_006EA0E0(); virtual void c3_006EA0E0(); virtual void c4_006EA0E0(); virtual void c5_006EA0E0(); virtual cISC4LotConfiguration_006EA0E0 *GetLotConfiguration(); virtual void d0_006EA0E0(); virtual void d1_006EA0E0(); virtual void d2_006EA0E0(); virtual void d3_006EA0E0(); virtual void d4_006EA0E0(); virtual void d5_006EA0E0(); virtual void d6_006EA0E0(); virtual void d7_006EA0E0(); virtual void d8_006EA0E0(); virtual void d9_006EA0E0(); virtual void d10_006EA0E0(); virtual void GetLocation(int &x, int &z); };
 class cSC4PortDeveloper_006EA0E0
 {
 public:
@@ -28,12 +27,12 @@ public:
     std::list<cPort_006EA0E0 *> ports;          // +0x44
     std::vector<void *> portTypes;     // +0x48
     bool GetPortTypeByID_006EA0E0(uint32_t id, int *index);     // 0x6E9250
-    void AddPort(cISC4Lot_006EA0E0 *lot);
+    void AddPort(cISC4Lot *lot);
 };
 #pragma code_seg(".text$006EA0E0")
-void cSC4PortDeveloper_006EA0E0::AddPort(cISC4Lot_006EA0E0 *lot)
+void cSC4PortDeveloper_006EA0E0::AddPort(cISC4Lot *lot)
 {
-    cISC4LotConfiguration_006EA0E0 *config = lot->GetLotConfiguration();
+    cISC4LotConfiguration *config = lot->GetLotConfiguration();
     if (config && config->GetGrowthStage() == 1)
     {
         cPort_006EA0E0 *port = new cPort_006EA0E0;

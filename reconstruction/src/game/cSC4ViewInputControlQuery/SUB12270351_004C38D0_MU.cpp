@@ -9,19 +9,14 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC43DRender.h"
+#include "cISC4City.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_004C38D0(); virtual void vfn_0x04_004C38D0(); virtual void vfn_0x08_004C38D0(); virtual void vfn_0x0c_004C38D0(); virtual void vfn_0x10_004C38D0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004C38D0 {
-	virtual void vfn_0x00_004C38D0(); virtual void vfn_0x04_004C38D0(); virtual void vfn_0x08_004C38D0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004C38D0 { cIGZAllocatorService_004C38D0 *p; ~AllocHold_004C38D0(); };   // 0x411870
-extern cIGZAllocatorService_004C38D0 *gListAllocService_00B207DC_004C38D0;   // 0x00B207DC
+struct AllocHold_004C38D0 { cIGZAllocatorService *p; ~AllocHold_004C38D0(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00B207DC_004C38D0;   // 0x00B207DC
 
 template <class T> class ListAlloc_004C38D0
 {
@@ -35,7 +30,7 @@ public:
 	template <class U> ListAlloc_004C38D0(const ListAlloc_004C38D0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004C38D0 *Service_004C38D0()
+	static cIGZAllocatorService *Service_004C38D0()
 	{
 		if (gListAllocService_00B207DC_004C38D0 == 0)
 		{
@@ -91,7 +86,7 @@ struct cSC4Rect_004C38D0
 
 struct cPathColor_004C38D0 { uint8_t blue, green, red, alpha; };
 
-class cISTETerrain_004C38D0
+class cISTETerrain
 {
 public:
 	V4_004C38D0(0)
@@ -108,21 +103,7 @@ public:
 	virtual float GetSeaLevel();                          // +0x74
 };
 
-class cISC4City_004C38D0
-{
-public:
-	V4_004C38D0(0) V4_004C38D0(1) V4_004C38D0(2) V4_004C38D0(3) V4_004C38D0(4) V4_004C38D0(5) V4_004C38D0(6) V4_004C38D0(7) V4_004C38D0(8) V4_004C38D0(9) V4_004C38D0(a) V4_004C38D0(b) V4_004C38D0(c) V4_004C38D0(d) V4_004C38D0(e) V4_004C38D0(f)
-	V4_004C38D0(10) V4_004C38D0(11) V4_004C38D0(12) V4_004C38D0(13) V4_004C38D0(14)
-	virtual cISTETerrain_004C38D0 *GetTerrain();                   // +0x150
-	virtual void vfn_0x154_004C38D0(); virtual void vfn_0x158_004C38D0(); virtual void vfn_0x15c_004C38D0();
-	V4_004C38D0(16)
-	virtual void vfn_0x170_004C38D0();
-	virtual int CellCountX();                          // +0x174
-	virtual int CellCountZ();                          // +0x178
-	virtual void vfn_0x17c_004C38D0(); virtual void vfn_0x180_004C38D0();
-	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
-};
-extern cISC4City_004C38D0 *gCity_004C38D0;                                  // 0x00B43CEC
+extern cISC4City *gCity_004C38D0;                                  // 0x00B43CEC
 
 typedef std::vector<uint8_t> CompressedRoute_004C38D0;
 
@@ -255,11 +236,11 @@ public:
 };
 extern cISC4TrafficSimulator_004C38D0 *gTrafficSimulator_004C38D0;                      // 0x00B43DA8
 
-class cSC4PathView_004C38D0
+class cISC4ViewObject3D
 {
 public:
 	virtual void vfn_0x00_004C38D0(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	cSC4PathView_004C38D0();                                       // 0x007DDD50
+	cISC4ViewObject3D();                                       // 0x007DDD50
 	bool Init();                                          // 0x007DCD90
 	void SetScale(float scale);                           // 0x008B6DE0
 	void NewPath(cPathColor_004C38D0 color, float height, int arrows);   // 0x007DDC50
@@ -268,13 +249,7 @@ private:
 	char pad_0x04[0x28];
 };
 
-class cISC43DRender_004C38D0
-{
-public:
-	V4_004C38D0(0) V4_004C38D0(1) V4_004C38D0(2) V4_004C38D0(3) V4_004C38D0(4) V4_004C38D0(5) V4_004C38D0(6) V4_004C38D0(7)
-	virtual void vfn_0x80(cSC4PathView_004C38D0 *view, int, int);  // +0x80
-};
-extern cISC43DRender_004C38D0 *g3DRender_004C38D0;                      // 0x00B43DD0
+extern cISC43DRender *g3DRender_004C38D0;                      // 0x00B43DD0
 
 class cSC4Camera_004C38D0
 {
@@ -306,12 +281,12 @@ public:
 	char pad_0x00[0x48];
 	cRZAutoRefCount<cIGZWin> window;                      // +0x48
 	char pad_0x4c[0x50];
-	cRZAutoRefCount<cSC4PathView_004C38D0> pathView;               // +0x9c
+	cRZAutoRefCount<cISC4ViewObject3D> pathView;               // +0x9c
 };
 
 #pragma code_seg(".text$004C38D0")
 // file-static with the terrain in esi in the original
-static __declspec(noinline) float GetClampedAltitude_004C38D0(cISTETerrain_004C38D0 *terrain, float x, float z)
+static __declspec(noinline) float GetClampedAltitude_004C38D0(cISTETerrain *terrain, float x, float z)
 {
 	float width = terrain->CellCountX() * terrain->CellWidth();
 	float depth = terrain->CellCountZ() * terrain->CellWidth();
@@ -330,8 +305,8 @@ static __declspec(noinline) float GetClampedAltitude_004C38D0(cISTETerrain_004C3
 #pragma code_seg(".text$004CA460")
 void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(const cSC4Rect_004C38D0 &rect)
 {
-	cISC4City_004C38D0 *city = gCity_004C38D0;
-	cISTETerrain_004C38D0 *terrain = city->GetTerrain();
+	cISC4City *city = gCity_004C38D0;
+	cISTETerrain *terrain = city->GetTerrain();
 	bool all = false;
 	uint32_t mask = 0xffffffff;
 	const float scales[6] = { 2.0f, 2.0f, 2.0f, 2.0f, 1.4f, 1.2f };
@@ -339,10 +314,10 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 	gCamera_004C38D0->GetZoomAndRotation(zoom, rotation);
 	if (!pathView)
 	{
-		pathView = new cSC4PathView_004C38D0;
+		pathView = new cISC4ViewObject3D;
 		pathView->Init();
-		cISC43DRender_004C38D0 *layers = g3DRender_004C38D0;
-		layers->vfn_0x80(pathView, 5, 1000);
+		cISC43DRender *layers = g3DRender_004C38D0;
+		layers->AddViewObject(pathView, 5, 1000);
 	}
 	pathView->SetScale(scales[zoom]);
 
@@ -438,8 +413,8 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3_004C38D0 position, bool returnTrip, uint32_t mask)
 {
 	cISC4TrafficNetwork_004C38D0 *occupantManager = gTrafficNetwork_004C38D0;
-	cISC4City_004C38D0 *city = gCity_004C38D0;
-	cISTETerrain_004C38D0 *terrain = city->GetTerrain();
+	cISC4City *city = gCity_004C38D0;
+	cISTETerrain *terrain = city->GetTerrain();
 	cS3DVector3_004C38D0 start, end, from, to;
 	uint8_t lastType = 9;                                 // 9: nothing drawn yet, 10: after a link to another city
 	uint32_t count = 0;

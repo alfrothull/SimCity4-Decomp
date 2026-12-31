@@ -1,18 +1,9 @@
 // flags: o2
+#include "cRZTimer.h"
 // Class and member names are inferred. The mask value is one byte: the callee chain
 // 005E5130 -> 005E4FA0 compares it with the byte cells of the source grid.
 typedef unsigned char uint8_t;
 typedef unsigned __int64 uint64_t;
-
-class cRZTimer_0069ED30 {
-public:
-    cRZTimer_0069ED30(int mode);
-    ~cRZTimer_0069ED30();
-    void Restart();
-    int mode;
-    uint64_t start;
-    uint64_t total;
-};
 
 class cISC4ByteGrid_0069ED30;
 
@@ -52,8 +43,8 @@ public:
 #pragma code_seg(".text$0069ED30")
 void cSC4SimStepper_0069ED30::Step(int ticks)
 {
-    cRZTimer_0069ED30 timer(4);
-    timer.Restart();
+    cRZTimer timer(4);
+    timer.Start();
     switch (state) {
     case 3:
         if (resetRequested) {

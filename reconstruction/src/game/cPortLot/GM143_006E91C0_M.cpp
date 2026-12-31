@@ -2,7 +2,8 @@
 // at most one port.
 #include <list>
 #include <stddef.h>
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 class cSC4PortDeveloper;
 class SC4Percentage
 {
@@ -12,36 +13,6 @@ public:
 	operator float() const { return value; }
 private:
 	float value;
-};
-class cISC4Lot
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-	virtual int GetState();                           // +0x84
-	virtual void vfn_0x88();
-	virtual int vfn_0x8c();
-	virtual void vfn_0x90(int);
-	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual uint32_t vfn_0xa0();
-	virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
-	virtual int vfn_0xb8(int);
-};
-class cISC4LotManager
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, bool);     // +0x18
 };
 extern cISC4LotManager *gLotManager;                  // 0xB43D08
 class cISC4DemandSimulator
@@ -126,21 +97,21 @@ void cSC4PortDeveloper::doMonthlySimulation()
 			cPortLot *port = *it;
 			cISC4Lot *lot = port->GetLot();
 			int state = lot->GetState();
-			if (lot->vfn_0x8c() != 1)
+			if (lot->GetCondition() != 1)
 			{
 				float satisfaction = port->GetSatisfaction(ratio, GetTripsForPort(port));
 				uint32_t used, capacity;
 				GetPortUsageValues(lot, &used, &capacity);
 				SC4Percentage usage = (float)used / (float)capacity;
 				SC4Percentage before = port->mUsage;
-				demandSimulator->vfn_0x1c(lot->vfn_0xb8(0), before, (float)usage);
+				demandSimulator->vfn_0x1c(lot->GetBuildingType(0), before, (float)usage);
 				port->mUsage = usage;
-				if (port->mStageTable->field_0x10 >= satisfaction && lot->vfn_0xa0() > 90)
-					lot->vfn_0x90(2);
-				else if (!(budget > 0.0f) && lot->vfn_0xa0() > 90)
-					lot->vfn_0x90(2);
+				if (port->mStageTable->field_0x10 >= satisfaction && lot->GetDaysSinceLastStateChange() > 90)
+					lot->SetCondition(2);
+				else if (!(budget > 0.0f) && lot->GetDaysSinceLastStateChange() > 90)
+					lot->SetCondition(2);
 				else
-					lot->vfn_0x90(0);
+					lot->SetCondition(0);
 				if (state == 1 || (state > 2 && state <= 4))
 				{
 					if (port->IsGrowthTriggered(this) && !grown)

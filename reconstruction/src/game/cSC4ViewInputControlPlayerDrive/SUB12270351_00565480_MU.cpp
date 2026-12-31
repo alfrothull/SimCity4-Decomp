@@ -4,6 +4,7 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZTimer.h"
 
 class cSC4BaseViewInputControl_00565480
 {
@@ -31,13 +32,6 @@ public:
 	virtual bool DoWinMsg_00565480(void *window, uint32_t id, uint32_t a, uint32_t b, uint32_t c);   // 0x0041D4C0
 };
 
-class cRZTimer_00565480
-{
-public:
-	cRZTimer_00565480(int mode);                              // 0x0088FEDF
-private:
-	int data[6];
-};
 
 class cSC4ViewInputControlPlayerDrive_00565480 : public cSC4BaseViewInputControl_00565480, public cIGZMessageTarget_00565480, public cIGZWinProc_00565480
 {
@@ -57,7 +51,7 @@ private:
 	float field_0x40_00565480;
 	bool field_0x44_00565480;
 	bool field_0x45_00565480;
-	cRZTimer_00565480 mTimer_00565480;                                 // +0x48
+	cRZTimer mTimer_00565480;                                 // +0x48
 	int field_0x60_00565480;
 	std::list<int> mList;                            // +0x64
 	void *mScaleSource_00565480;                              // +0x68

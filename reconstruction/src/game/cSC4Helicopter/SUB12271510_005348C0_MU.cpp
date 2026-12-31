@@ -1,61 +1,16 @@
 // cSC4Helicopter_005348C0::MoveYReal: vertical movement of a helicopter; class layout as in the matched 0x0053AC50.
-class cISTETerrain_005348C0
-{
-public:
-	virtual void vfn_0x00_005348C0(); virtual void vfn_0x04_005348C0(); virtual void vfn_0x08_005348C0(); virtual void vfn_0x0C_005348C0();
-	virtual void vfn_0x10_005348C0(); virtual void vfn_0x14_005348C0(); virtual void vfn_0x18_005348C0(); virtual void vfn_0x1C_005348C0();
-	virtual void vfn_0x20_005348C0(); virtual void vfn_0x24_005348C0(); virtual void vfn_0x28_005348C0();
-	virtual bool LocationIsInBounds(float x, float z);   // +0x2C
-	virtual void vfn_0x30_005348C0(); virtual void vfn_0x34_005348C0(); virtual void vfn_0x38_005348C0(); virtual void vfn_0x3C_005348C0();
-	virtual void vfn_0x40_005348C0(); virtual void vfn_0x44_005348C0(); virtual void vfn_0x48_005348C0(); virtual void vfn_0x4C_005348C0();
-	virtual void vfn_0x50_005348C0(); virtual void vfn_0x54_005348C0(); virtual void vfn_0x58_005348C0(); virtual void vfn_0x5C_005348C0();
-	virtual void vfn_0x60_005348C0(); virtual void vfn_0x64_005348C0(); virtual void vfn_0x68_005348C0(); virtual void vfn_0x6C_005348C0();
-	virtual void vfn_0x70_005348C0();
-	virtual float GetSeaLevel();                         // +0x74
-	virtual float GetWaterLevel(float x, float z);         // +0x78
-};
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
 
-struct cS3DVector3_005348C0
-{
-	float x, y, z;
-	cS3DVector3_005348C0() {}
-	cS3DVector3_005348C0(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	float &operator[](int axis) { return (&x)[axis]; }
-	const float &operator[](int axis) const { return (&x)[axis]; }
-};
-
-class cISC4Occupant_005348C0
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual void vfn_0x0C_005348C0(); virtual void vfn_0x10_005348C0(); virtual void vfn_0x14_005348C0(); virtual void vfn_0x18_005348C0();
-	virtual void vfn_0x1C_005348C0(); virtual void vfn_0x20_005348C0(); virtual void vfn_0x24_005348C0();
-	virtual void GetBoundingBox(cS3DVector3_005348C0 &low, cS3DVector3_005348C0 &high);   // +0x28
-};
-
-class cISC4OccupantManager_005348C0
-{
-public:
-	virtual void vfn_0x00_005348C0(); virtual void vfn_0x04_005348C0(); virtual void vfn_0x08_005348C0(); virtual void vfn_0x0C_005348C0();
-	virtual void vfn_0x10_005348C0(); virtual void vfn_0x14_005348C0(); virtual void vfn_0x18_005348C0(); virtual void vfn_0x1C_005348C0();
-	virtual void vfn_0x20_005348C0(); virtual void vfn_0x24_005348C0(); virtual void vfn_0x28_005348C0(); virtual void vfn_0x2C_005348C0();
-	virtual void vfn_0x30_005348C0(); virtual void vfn_0x34_005348C0(); virtual void vfn_0x38_005348C0(); virtual void vfn_0x3C_005348C0();
-	virtual void vfn_0x40_005348C0(); virtual void vfn_0x44_005348C0(); virtual void vfn_0x48_005348C0(); virtual void vfn_0x4C_005348C0();
-	virtual void vfn_0x50_005348C0(); virtual void vfn_0x54_005348C0(); virtual void vfn_0x58_005348C0(); virtual void vfn_0x5C_005348C0();
-	virtual void vfn_0x60_005348C0(); virtual void vfn_0x64_005348C0(); virtual void vfn_0x68_005348C0(); virtual void vfn_0x6C_005348C0();
-	virtual void vfn_0x70_005348C0();
-	virtual void GetFirstOccupantByPosition(cISC4Occupant_005348C0 **out, float x, float z, unsigned long type);   // +0x74
-};
-
-extern cISTETerrain_005348C0 *gTerrain_005348C0;         // 0x00B43CF4
-extern cISC4OccupantManager_005348C0 *gOccupantManager_005348C0;  // 0x00B43D0C
+extern cISTETerrain *gTerrain_005348C0;         // 0x00B43CF4
+extern cISC4OccupantManager *gOccupantManager_005348C0;  // 0x00B43D0C
 
 struct cModelTransform_005348C0
 {
 	char pad_0x00[0x18];
-	cS3DVector3_005348C0 position;   // +0x18
+	cS3DVector3 position;   // +0x18
 };
 
 struct cFlightState_005348C0
@@ -67,13 +22,13 @@ struct cFlightState_005348C0
 	char pad_0x10[0x84];
 	cModelTransform_005348C0 *model;   // +0x94
 	char pad_0x98[0x38];
-	cS3DVector3_005348C0 velocity;     // +0xD0
+	cS3DVector3 velocity;     // +0xD0
 	char pad_0xDC[0x28];
-	cS3DVector3_005348C0 field_0x104;
+	cS3DVector3 field_0x104;
 	char pad_0x110[8];
 	float field_0x118;
 	char pad_0x11C[4];
-	cS3DVector3_005348C0 newVelocity;  // +0x120
+	cS3DVector3 newVelocity;  // +0x120
 	char pad_0x12C[0xC];
 	float height;             // +0x138
 	int field_0x13C;
@@ -91,11 +46,11 @@ struct cFlightState_005348C0
 class cSC4Helicopter_005348C0
 {
 public:
-	float GetAltitude(const cS3DVector3_005348C0 &position);
+	float GetAltitude(const cS3DVector3 &position);
 	void MoveYReal(cFlightState_005348C0 *state, float dt);
 
 	char pad_0x00[0x40];
-	cS3DVector3_005348C0 mPosition;    // +0x40
+	cS3DVector3 mPosition;    // +0x40
 };
 
 #pragma code_seg(".text$005348C0")
@@ -105,17 +60,17 @@ void cSC4Helicopter_005348C0::MoveYReal(cFlightState_005348C0 *state, float dt)
 	state->roofHeight = state->groundHeight = altitude * 3.3333333f;
 	state->field_0x13C = 0;
 
-	cISTETerrain_005348C0 *terrain = gTerrain_005348C0;
+	cISTETerrain *terrain = gTerrain_005348C0;
 	// kept in a bool and used twice, as in the matched 0x0053AC50 (same class), 0x00507470 and 0x00503CB0
 	bool inBounds = terrain->LocationIsInBounds(mPosition.x, mPosition.z);
 	if (inBounds)
 	{
-		cISC4Occupant_005348C0 *building = 0;
-		gOccupantManager_005348C0->GetFirstOccupantByPosition(&building, mPosition.x, mPosition.z, 0x278128A0);
+		cISC4Occupant *building = 0;
+		gOccupantManager_005348C0->GetFirstOccupantByPosition(building, mPosition.x, mPosition.z, 0x278128A0);
 		if (building)
 		{
-			cS3DVector3_005348C0 low, high;
-			building->GetBoundingBox(low, high);
+			cS3DVector3 low, high;
+			building->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&low), reinterpret_cast<cS3DVector3 *>(&high));
 			state->roofHeight = high.y * 3.3333333f;
 			building->Release();
 		}

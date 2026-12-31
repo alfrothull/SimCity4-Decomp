@@ -1,10 +1,7 @@
 // Copies the pixel spans of an ARGB4444 image into an RGB565 surface, multiplied by a colour; pixels of the key colour are skipped,
 // the alpha of the source is ignored.
 #include "sc4_mmx.h"
-
-struct Span_00847310 { unsigned start, end; };
-struct Surface_00847310 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_00847310 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
 
 inline unsigned Expand4444_00847310(unsigned c)
 {
@@ -25,18 +22,19 @@ inline unsigned Pack565_00847310(unsigned c)
 }
 
 #pragma code_seg(".text$00847310")
-void __cdecl FUN_00847310(Span_00847310 *spans, int count, Surface_00847310 dst, Surface_00847310 src, BlitParams_00847310 p)
+void __cdecl FUN_00847310(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
-        Span_00847310 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned short *s = (unsigned short *)(src.base + y * src.pitch) + x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned short *s = (unsigned short *)(src.bits + y * src.stride) + x;
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *s;
-            if ((v & 0xfff) != p.key)
+            if ((v & 0xfff) != p.colorKey)
                 *d = (unsigned short)Pack565_00847310(MulColor(Expand4444_00847310(v), p.color));
             d++;
             s++;

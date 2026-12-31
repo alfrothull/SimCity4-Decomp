@@ -1,7 +1,8 @@
 // flags: game
 #include <vector>
-struct cPoint2_00512260 { float x, y; cPoint2_00512260(float ax, float ay) : x(ax), y(ay) {} cPoint2_00512260(const cPoint2_00512260& o) : x(o.x), y(o.y) {} };
-typedef std::vector<cPoint2_00512260> tPointVector_00512260;
+#include "SC4Point.h"
+
+typedef std::vector<SC4Point<float> > tPointVector_00512260;
 struct cSC4ResponseCurve_00512260 { int a[4]; cSC4ResponseCurve_00512260(); void Set(const tPointVector_00512260& pts); };
 struct tCurveSetting_00512260 { cSC4ResponseCurve_00512260 c; float f; };
 struct tFloatZero_00512260 { float v; tFloatZero_00512260() : v(0) {} };
@@ -60,8 +61,8 @@ cSC4AutomataTuningParams_00512260::cSC4AutomataTuningParams_00512260()
     field_0x10 = 0x1e;
     field_0x14 = 300;
     tPointVector_00512260 pts;
-    pts.push_back(cPoint2_00512260(0.0f, 0.5f));
-    pts.push_back(cPoint2_00512260(0.0f, 0.5f));
+    pts.push_back(SC4Point<float>(0.0f, 0.5f));
+    pts.push_back(SC4Point<float>(0.0f, 0.5f));
     field_0x2c.c.Set(pts);
     field_0x2c.f = 3.0f;
     field_0x40.c.Set(pts);

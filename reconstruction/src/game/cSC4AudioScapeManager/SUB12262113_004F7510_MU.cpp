@@ -1,14 +1,8 @@
 #include <list>
 #include <math.h>
 #include "gzcom.h"
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual void Lock();     // +0x04
-	virtual void Unlock();   // +0x08
-};
+#include "cRZCriticalSection.h"
+#include "cS3DVector3.h"
 
 // Eight bytes in the frame; the first word is never written.
 class cAutoLock_004F7510
@@ -22,25 +16,16 @@ private:
 	cRZCriticalSection *section;
 };
 
-struct cS3DVector3_004F7510
-{
-	float x, y, z;
-
-	cS3DVector3_004F7510 &operator=(const cS3DVector3_004F7510 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_004F7510 &operator-=(const cS3DVector3_004F7510 &other) { x -= other.x; y -= other.y; z -= other.z; return *this; }
-	cS3DVector3_004F7510 &operator*=(float scale) { x = scale * x; y = scale * y; z = scale * z; return *this; }
-};
-
 extern float kOne_004F7510;   // 0x00B0989C
 
 struct cAverageVector_004F7510
 {
-	cS3DVector3_004F7510 mean;
-	cS3DVector3_004F7510 sum;
+	cS3DVector3 mean;
+	cS3DVector3 sum;
 	int count;
 
-	void Add(const cS3DVector3_004F7510 *sample);   // 0x004F5520
-	void Remove(const cS3DVector3_004F7510 &sample)
+	void Add(const cS3DVector3 *sample);   // 0x004F5520
+	void Remove(const cS3DVector3 &sample)
 	{
 		if (count != 0)
 		{
@@ -54,7 +39,7 @@ struct cAverageVector_004F7510
 struct cSoundInstance_004F7510
 {
 	uint32_t id;
-	cS3DVector3_004F7510 position;
+	cS3DVector3 position;
 };
 
 struct cSoundRange_004F7510
@@ -125,22 +110,22 @@ struct cAudioLayer_004F7510
 class cSC4AudioScapeManager_004F7510
 {
 public:
-	bool UpdateInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3_004F7510 *position, float radius);
+	bool UpdateInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3 *position, float radius);
 
 private:
-	bool PlaceInstance_004F7510(cAudioLayer_004F7510 *layer, int unused, cSoundInstance_004F7510 *instance, const cS3DVector3_004F7510 *position, float radius,
+	bool PlaceInstance_004F7510(cAudioLayer_004F7510 *layer, int unused, cSoundInstance_004F7510 *instance, const cS3DVector3 *position, float radius,
 	                   int create);   // 0x004F6C80
 
 	char pad_0x00[0x0c];
 	int freeEmptySounds;                 // +0x0c
 	char pad_0x10[0x34];
 	cRZCriticalSection section;          // +0x44
-	char pad_0x48[0x0c];
+	char pad_0x4c[0x08];
 	std::list<cAudioLayer_004F7510 *> layers;     // +0x54
 };
 
 #pragma code_seg(".text$004F7510")
-bool cSC4AudioScapeManager_004F7510::UpdateInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3_004F7510 *position, float radius)
+bool cSC4AudioScapeManager_004F7510::UpdateInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3 *position, float radius)
 {
 	cAutoLock_004F7510 lock(&section);
 

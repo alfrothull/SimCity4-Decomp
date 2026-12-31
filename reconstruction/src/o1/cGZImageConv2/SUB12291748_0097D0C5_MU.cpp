@@ -1,76 +1,12 @@
 // flags: o1
 #include "gzcom.h"
-
-class cIGZString;
-class cIGZVariant;
+#include "cIGZPersistDBSerialRecord.h"
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBRecord_0097D0C5;
-
-// (each pair is declared value first; MSVC lays overload groups out in reverse)
-class cIGZPersistDBSerialRecord_0097D0C5 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_0097D0C5 *AsIGZPersistDBRecord() = 0;
-	virtual bool GetFieldUint8(uint8_t &value) = 0;
-	virtual bool GetFieldUint8(uint8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint8(int8_t &value) = 0;
-	virtual bool GetFieldSint8(int8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint16(uint16_t &value) = 0;
-	virtual bool GetFieldUint16(uint16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint16(int16_t &value) = 0;
-	virtual bool GetFieldSint16(int16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint32(uint32_t &value) = 0;
-	virtual bool GetFieldUint32(uint32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint32(int32_t &value) = 0;
-	virtual bool GetFieldSint32(int32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint64(uint64_t &value) = 0;
-	virtual bool GetFieldUint64(uint64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint64(int64_t &value) = 0;
-	virtual bool GetFieldSint64(int64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat32(float &value) = 0;
-	virtual bool GetFieldFloat32(float *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat64(double &value) = 0;
-	virtual bool GetFieldFloat64(double *values, uint32_t count) = 0;
-	virtual bool GetFieldString(cIGZString &value) = 0;
-	virtual bool GetFieldResKey(cGZPersistResourceKey &value) = 0;
-	virtual bool GetFieldVariant(cIGZVariant **value) = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t size) = 0;
-	virtual bool SetFieldUint8(uint8_t value) = 0;
-	virtual bool SetFieldUint8(const uint8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint8(int8_t value) = 0;
-	virtual bool SetFieldSint8(const int8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint16(uint16_t value) = 0;
-	virtual bool SetFieldUint16(const uint16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint16(int16_t value) = 0;
-	virtual bool SetFieldSint16(const int16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint32(uint32_t value) = 0;
-	virtual bool SetFieldUint32(const uint32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint32(int32_t value) = 0;
-	virtual bool SetFieldSint32(const int32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint64(uint64_t value) = 0;
-	virtual bool SetFieldUint64(const uint64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint64(int64_t value) = 0;
-	virtual bool SetFieldSint64(const int64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat32(float value) = 0;
-	virtual bool SetFieldFloat32(const float *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat64(double value) = 0;
-	virtual bool SetFieldFloat64(const double *values, uint32_t count) = 0;
-	virtual bool SetFieldString(const cIGZString &value) = 0;
-	virtual bool SetFieldResKey(const cGZPersistResourceKey &value) = 0;
-	virtual bool SetFieldVariant(const cIGZVariant *value) = 0;
-	virtual bool SetFieldVoid(const void *data, uint32_t size) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
 };
 
 struct tFmt_0097D0C5
@@ -155,8 +91,8 @@ public:
 	virtual bool SetBuffer(cIGZUnknown *b) = 0;                              // +0x0C
 	virtual bool GetBuffer(void **out) = 0;                                  // +0x10
 	virtual bool QueryBuffer(uint32_t iid, void **out) = 0;                  // +0x14
-	virtual bool Load(cIGZPersistDBSerialRecord_0097D0C5 *rec, const tFmt_0097D0C5 *fmt) = 0;  // +0x18
-	virtual bool Save(cIGZPersistDBSerialRecord_0097D0C5 *rec, uint32_t type) = 0;    // +0x1C
+	virtual bool Load(cIGZPersistDBSerialRecord *rec, const tFmt_0097D0C5 *fmt) = 0;  // +0x18
+	virtual bool Save(cIGZPersistDBSerialRecord *rec, uint32_t type) = 0;    // +0x1C
 };
 
 class cGZImageConv2_0097D0C5 : public cGZPersistResourceImpl_0097D0C5, public cIGZImgConv_0097D0C5
@@ -172,8 +108,8 @@ public:
 	virtual bool SetBuffer(cIGZUnknown *b);                              // 0x0097DCCD
 	virtual bool GetBuffer(void **out);                                  // 0x0097CFF1
 	virtual bool QueryBuffer(uint32_t iid, void **out);                  // 0x0097D00B
-	virtual bool Load(cIGZPersistDBSerialRecord_0097D0C5 *rec, const tFmt_0097D0C5 *fmt);  // 0x0097D6D9
-	virtual bool Save(cIGZPersistDBSerialRecord_0097D0C5 *rec, uint32_t type);    // 0x0097D675
+	virtual bool Load(cIGZPersistDBSerialRecord *rec, const tFmt_0097D0C5 *fmt);  // 0x0097D6D9
+	virtual bool Save(cIGZPersistDBSerialRecord *rec, uint32_t type);    // 0x0097D675
 
 	bool CheckBih(const tBih_0097D0C5 *h);                                       // 0x0097C6F4
 	bool Conv4(const tBih_0097D0C5 *h, const uint8_t *src);                      // 0x0097C71A
@@ -182,10 +118,10 @@ public:
 	bool Conv24(const tBih_0097D0C5 *h, const uint8_t *src);                     // 0x0097C8D8
 	bool Fill24(const tBih_0097D0C5 *h, const uint8_t *src);                     // 0x0097C995
 	bool Fill32(const tBih_0097D0C5 *h, const uint8_t *src);                     // 0x0097CA19
-	bool SaveBmp(cIGZPersistDBSerialRecord_0097D0C5 *rec);                       // 0x0097CB63
+	bool SaveBmp(cIGZPersistDBSerialRecord *rec);                       // 0x0097CB63
 	bool ConvertRows(const tBih_0097D0C5 *h, const uint8_t *src);                // 0x0097D01C
-	bool LoadBmp(cIGZPersistDBSerialRecord_0097D0C5 *rec, const tFmt_0097D0C5 *fmt);      // 0x0097D0C5
-	bool SaveType2(cIGZPersistDBSerialRecord_0097D0C5 *rec);                     // 0x0097D4A8
+	bool LoadBmp(cIGZPersistDBSerialRecord *rec, const tFmt_0097D0C5 *fmt);      // 0x0097D0C5
+	bool SaveType2(cIGZPersistDBSerialRecord *rec);                     // 0x0097D4A8
 
 protected:
 	cIGZBuffer *buf;        // +0x1C
@@ -193,7 +129,7 @@ protected:
 
 #pragma code_seg(".text$0097D0C5")
 // Reads a DIB (header, palette, pixels) from the record into the drawing buffer. Bitmaps of up to 64 KB are read by way of the stack.
-bool cGZImageConv2_0097D0C5::LoadBmp(cIGZPersistDBSerialRecord_0097D0C5 *rec, const tFmt_0097D0C5 *fmt)
+bool cGZImageConv2_0097D0C5::LoadBmp(cIGZPersistDBSerialRecord *rec, const tFmt_0097D0C5 *fmt)
 {
 	tBmi_0097D0C5 bmi;
 	uint8_t stackPixels[0x10000];

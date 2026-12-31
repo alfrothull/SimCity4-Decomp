@@ -1,6 +1,7 @@
 //@@block 005BD710
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "gzcom.h"
 
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B22E50_005BD710;
@@ -55,12 +56,6 @@ public:
 struct cIEffectUnknown_005BD710            // vtable 0x00A9EBE4
 {
 	virtual void vfn_0x00_005BD710();
-};
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
 };
 // The "sequence" of an effect script; flag bits from the script command 0x0059E600.
 struct cEffectSequence_005BD710

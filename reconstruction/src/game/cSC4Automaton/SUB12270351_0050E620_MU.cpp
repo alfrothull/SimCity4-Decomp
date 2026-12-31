@@ -1,4 +1,5 @@
 #include <vector>
+#include "cISC4Occupant.h"
 #define V4_0050E620(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 struct ResourceKey_0050E620
 {
@@ -13,8 +14,6 @@ struct ResourceKey_0050E620
     }
 };
 
-class cISC4Occupant_0050E620;
-
 // the model instance's shared interface (a virtual base of the model classes)
 class cISModelInstance_0050E620
 {
@@ -28,7 +27,7 @@ class cISModelProperties_0050E620
 {
 public:
     V4_0050E620(0)
-    virtual void SetOwner(cISC4Occupant_0050E620 *owner);
+    virtual void SetOwner(cISC4Occupant *owner);
     virtual void vfn_0x14_0050E620(); virtual void vfn_0x18_0050E620(); virtual void vfn_0x1c_0050E620();
     V4_0050E620(2)
     virtual void vfn_0x30_0050E620(); virtual void vfn_0x34_0050E620();
@@ -81,9 +80,8 @@ public:
     virtual void vfn_0x1a0_0050E620(); virtual void vfn_0x1a4_0050E620();
     virtual void Refresh_0050E620();
 };
-class cISC4Occupant_0050E620 { public: virtual void vfn_0x00_0050E620(); };
 
-class cSC4Automaton_0050E620 : public cAutomatonBase_0050E620, public cISC4Occupant_0050E620
+class cSC4Automaton_0050E620 : public cAutomatonBase_0050E620, public cISC4Occupant
 {
 public:
     void PositionModel_0050E620(cISModelInstance_0050E620 *model);   // 0x005094A0
@@ -143,7 +141,7 @@ void cSC4Automaton_0050E620::ReplaceModelInstance(cAutomatonModel_0050E620 *oldM
         cISModelProperties_0050E620 *properties = model->GetProperties();
         // codegen-only: named owner pointer, as in the integrated 0050E8B0, which has the same calls
         // in the same registers (SetOwner(this) gives rel 0.068: a register rotation up to PositionModel_0050E620)
-        cISC4Occupant_0050E620 *owner = this;
+        cISC4Occupant *owner = this;
         properties->SetOwner(owner);
         properties->SetFlags(1);
         int zoom, rotation;

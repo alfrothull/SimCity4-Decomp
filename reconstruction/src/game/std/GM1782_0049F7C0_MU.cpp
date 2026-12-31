@@ -1,13 +1,13 @@
 //@@block 0049F7C0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V3_49_0049F7C0 { float x, y, z; };
-struct Box_49_0049F7C0 { int flag; V3_49_0049F7C0 a; };
-struct IObj_49_0049F7C0 { V4 V1 V1 virtual int f18(); V1 V1 V1 virtual void GetBox(V3_49_0049F7C0*, V3_49_0049F7C0*); V4 V4 V4 V1 V1 virtual bool GetPacked(unsigned*); };
+struct Box_49_0049F7C0 { int flag; cS3DVector3 a; };
+struct IObj_49_0049F7C0 { V4 V1 V1 virtual int f18(); V1 V1 V1 virtual void GetBox(cS3DVector3*, cS3DVector3*); V4 V4 V4 V1 V1 virtual bool GetPacked(unsigned*); };
 struct Row_49_0049F7C0 { unsigned* b; unsigned* e; unsigned* c; };
 struct O_49_0049F7C0 {
     V4 V4 V4 V1 V1 V1 virtual void f3c_0049F7C0(float, float, int*, int*);
@@ -18,7 +18,7 @@ struct O_49_0049F7C0 {
 #pragma code_seg(".text$0049F7C0")
 unsigned O_49_0049F7C0::FUN_0049f7c0(IObj_49_0049F7C0* o, int* px, int* py)
 {
-    struct { Box_49_0049F7C0 b; V3_49_0049F7C0 v2; } L;
+    struct { Box_49_0049F7C0 b; cS3DVector3 v2; } L;
     L.b.flag = 0;
     if (o->f18()) {
         unsigned c;

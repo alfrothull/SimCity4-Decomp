@@ -148,71 +148,17 @@ def class_span(text, name):
 # lines directly above it; the canonical file carries the dominant variant of
 # every class (tools/classaudit.py --show). tools/modelcheck.py --model <header>
 # swaps them into every integrated file with the same variants and recompiles.
-CLASS_MODELS = [
-    ('RZCriticalSection.h', 'reconstruction/src/o1/cGZDBSegmentPackedFile/DB97f_pack.cpp',
-     ['cIGZCriticalSection', 'cRZCriticalSection', 'cRZCriticalSectionHolder'], ['"gzcom.h"'],
-     'cIGZCriticalSection (6 slots, no cIGZUnknown base), cRZCriticalSection\n'
-     '// (ctor/dtor/methods bound by address) and cRZCriticalSectionHolder (lock\n'
-     '// guard: ctor bound by address, inline virtual dtor that unlocks).'),
-    ('GZPersistResourceKey.h', 'reconstruction/src/o1/cGZDBSegmentPackedFile/DB97f_pack.cpp',
-     ['cGZPersistResourceKey'], ['"gzcom.h"'],
-     'cGZPersistResourceKey {type, group, instance}: the resource key as a PLAIN\n'
-     '// AGGREGATE (the majority lineage). Code that copies keys through a user\n'
-     '// copy ctor / operator= (element-wise copies, by-value keys built in place)\n'
-     '// needs its own variant: see F155_deq.cpp, GZPersistDBRecord2.cpp,\n'
-     '// GZPropertyArray.cpp (modelcheck --any shows the codegen changes).'),
-    ('RZFile.h', 'reconstruction/src/o1/cGZDBSegmentPackedFile/DB97f_pack.cpp',
-     ['cIGZFile', 'tRZFileBuffer', 'cRZFile'], ['<vector>', '"cRZString.h"'],
-     'cIGZFile (GZCOM file interface) and cRZFile (the framework file,\n'
-     '// methods bound by address). Uses reconstruction/include/cRZString.h for cIGZString:\n'
-     '// do not combine with models/RZString.h / GZWinCore.h in one file.'),
-    # (builds on GZWinCore.h: tools/modelcheck.py swaps the window span too)
-    ('GZWinF2.h', 'reconstruction/src/o1/cGZWinF2/GZWinF2_126.cpp',
-     ['line:class cIGZSliderImage;', 'line:class cIGZWinSlider;', 'cIGZWinScrollbarX',
-      'cIGZObjF2', 'cLIText', 'cIGZScrollF2', 'cIGZSizedF2', 'cItemF2', 'cRecF2', 'cIGZPoolServiceF',
-      'cPoolPtrF', 'line:extern cIGZPoolServiceF *g_poolF;', 'line:cIGZPoolServiceF *GetPoolF();',
-      'region:namespace _STL {', 'line:typedef std::list<int32_t, _STL::cPoolAllocF<int32_t> > ChildIdList;',
-      'cItemInfoF2', 'cAddArgF2', 'cIGZWinF2', 'cGZWinF2'],
-     ['<math.h>', '"models/GZWinCore.h"'],
-     'cGZWinF2, the framework\'s list/tree window (cIGZWinF2 + cGZWin;\n'
-     '// items cItemF2 with child id lists in a pool allocator, item records\n'
-     '// cItemInfoF2/cAddArgF2, scroll and sizing interfaces, cIGZWinScrollbarX).\n'
-     '// Includes GZWinCore.h. GetPoolF (0x009D0747) is declared only.'),
-    ('GZWinItems.h', 'reconstruction/src/o1/cGZWinItems/GZWinItems.cpp',
-     ['cIGZIcon', 'cIVoiceI', 'cIGZService22C2EB1F', 'line:typedef cRZSysServPtrGame<cIGZService22C2EB1F',
-      'cAutoRefV', 'cIGZItemsI', 'cAutoRefI', 'cItemI', 'cGZWinItems'],
-     ['"models/GZWinCore.h"'],
-     'cGZWinItems, the popup-menu-like items window (cGZWin + cIGZItemsI at\n'
-     '// +0xD8, Layout is its slot 9; items cItemI in a vector at +0x18C).\n'
-     '// cIVoiceI is a placeholder: d15 found the object at +0xF0 is a surface\n'
-     '// (GetWidth slot 9, GetHeight slot 10). Includes GZWinCore.h.'),
-    ('GZWinListBox.h', 'reconstruction/src/o1/cGZWinListBox/GZWinListBox2.cpp',
-     ['cIGZLineFont', 'cIGZLineInputService', 'line:cIGZLineInputService *RZGetLineInputService();',
-      'line:int32_t RZGetEncoding();', 'cLBItem', 'line:struct cLBItem;', 'cIGZLBFilter', 'cLBNode',
-      'cIGZSliderImage', 'cIGZLBSB', 'cIGZWinNotify', 'cIGZAsWinObj', 'cIGZLBMeasureA', 'cIGZLBMeasureB',
-      'line:#define LB_MAX(', 'cSpinTimer', 'cLBMember', 'cIGZWinListBox', 'cGZWinListBox'],
-     ['"models/GZWinCore.h"'],
-     'cGZWinListBox (cGZWin + the 66-slot cIGZWinListBox at +0xD8, 18 own\n'
-     '// virtuals after the cGZWin ones; items cLBItem in a list of cLBNode).\n'
-     '// Defines cIGZSliderImage: do not combine with GZWinF2.h. Includes GZWinCore.h.'),
-]
-CORE_BASED = {'GZWinF2.h', 'GZWinItems.h', 'GZWinListBox.h'}
+# None at present: cGZWinF2, cGZWinItems and cGZWinListBox have headers of their own in reconstruction/include.
+CLASS_MODELS = []
+CORE_BASED = set()
 
 # Additions to the per-class models (header, old text, new text), applied to
 # the cut text; non-virtual members only, so the layout stays the canonical one.
-CLASS_UPGRADES = [
-    ('GZWinF2.h', '\tvoid Setup0888();   // 0x009D0888\n',
-     '\tvoid Setup0888();   // 0x009D0888\n'
-     '\tvoid DrawCell(cIGZWinSurface *surface, cItemF2 *item, int32_t x, int32_t y);   // 0x009D0CB1 (d15/d16)\n'),
-]
+CLASS_UPGRADES = []
 
 # Call-site renames tools/modelcheck.py applies to a file's own code when it
-# swaps in a CORE_BASED model: the file named a core slot differently (cIGZWin
-# slot 6 is GetWinMgr in the core; GZWinListBox2.cpp calls it Slot006 and
-# uses the result as a cIGZWinNotify - a pointer cast, no codegen change).
-CALL_RENAMES = {
-    'GZWinListBox.h': [('Slot006()', '((cIGZWinNotify *)GetWinMgr())')],
-}
+# swaps in a CORE_BASED model whose slot names differ: {header: [(old, new)]}.
+CALL_RENAMES = {}
 
 
 def item_span(text, item):

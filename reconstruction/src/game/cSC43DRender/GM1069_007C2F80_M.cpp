@@ -1,5 +1,6 @@
 //@@block 007C2F80
-struct cS3DVector3 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct cSC4ViewportZ { float ProjectPointToViewportZ(const cS3DVector3&); };
 #pragma code_seg(".text$007C2F80")
 void FUN_007c2f80(float* out, cSC4ViewportZ* v)

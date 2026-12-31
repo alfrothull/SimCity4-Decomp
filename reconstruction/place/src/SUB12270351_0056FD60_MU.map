@@ -1,10 +1,10 @@
 # COMDATs of src/game/cSC4WatercraftManager/SUB12270351_0056FD60_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
-R ?GetDockPosition_0056FD60@cSC4WatercraftManager_0056FD60@@IAE_NPAVcISC4Occupant_0056FD60@@PAUcS3DVector3_0056FD60@@1_N@Z
+R ?GetDockPosition_0056FD60@cSC4WatercraftManager_0056FD60@@IAE_NPAVcISC4Occupant@@PAUcS3DVector3@@1_N@Z
 R __real@3f000000
 R __real@00000000
 R __real@3f800000
-R ??4?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@QAEAAV0@ABV0@@Z
+R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@ABV0@@Z
 R ??4?$vector@EV?$allocator@E@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 R ??4cFerryCourse_0056FD60@@QAEAAU0@ABU0@@Z
-R ?find@?$hash_map@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@UcOccupantHash_0056FD60@@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@5@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@2@@2@ABV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@@Z
+R ?find@?$hash_map@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@UcOccupantHash_0056FD60@@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@5@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@@2@ABV?$cRZAutoRefCount@VcISC4Occupant@@@@@Z

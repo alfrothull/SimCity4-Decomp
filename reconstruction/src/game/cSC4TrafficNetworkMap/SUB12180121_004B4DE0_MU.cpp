@@ -1,24 +1,16 @@
-// cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream_004B4DE0&) (004B4DE0): `this` arrives as the serializable subobject (+0xc).
+// cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream&) (004B4DE0): `this` arrives as the serializable subobject (+0xc).
 #include <vector>
 #include <list>
 #include <hash_map>
+#include "cIGZIStream.h"
+#include "cIGZSerializable.h"
 
 typedef unsigned int uint32_004B4DE0;
 typedef unsigned short uint16_004B4DE0;
 typedef int int32_004B4DE0;
 
-struct cIGZIStream_004B4DE0 {
-    virtual void vfn_0x00_004B4DE0(); virtual void vfn_0x04_004B4DE0(); virtual void vfn_0x08_004B4DE0(); virtual void vfn_0x0c_004B4DE0();
-    virtual bool GetSint8_004B4DE0(char &v); virtual bool GetUint8_004B4DE0(unsigned char &v);
-    virtual bool GetSint16_004B4DE0(short &v); virtual bool GetUint16(uint16_004B4DE0 &v);
-    virtual bool GetSint32(int32_004B4DE0 &v); virtual bool GetUint32(uint32_004B4DE0 &v);
-    virtual bool GetSint64_004B4DE0(__int64 &v); virtual bool GetUint64_004B4DE0(unsigned __int64 &v);
-    virtual bool GetFloat32(float &v); virtual bool GetFloat64_004B4DE0(double &v);
-    virtual void vfn_0x38_004B4DE0(); virtual void vfn_0x3c_004B4DE0(); virtual void vfn_0x40_004B4DE0(); virtual void vfn_0x44_004B4DE0();
-    virtual bool GetError();
-};
-bool ReadSerializablePtr_005D9730_004B4DE0(cIGZIStream_004B4DE0 *s, uint32_004B4DE0 clsid, void **out, int flags);
-cIGZIStream_004B4DE0 *ReadBool_005D9FA0_004B4DE0(cIGZIStream_004B4DE0 *s, bool *out);
+bool ReadSerializablePtr_005D9730_004B4DE0(cIGZIStream *s, uint32_004B4DE0 clsid, void **out, int flags);
+cIGZIStream *ReadBool_005D9FA0_004B4DE0(cIGZIStream *s, bool *out);
 void *NewArray_005E55E0_004B4DE0(unsigned bytes);
 
 // cPoolRing_004B4DE0 block allocator (0x00B09588)
@@ -110,16 +102,10 @@ struct NetworkMapBase_004B4DE0 {
 };
 struct MapListener4_004B4DE0 { virtual void vfn_0x00_004B4DE0(); };
 struct MapListener8_004B4DE0 { virtual void vfn_0x00_004B4DE0(); };
-struct cIGZSerializable_004B4DE0 {
-    virtual void QueryInterface(); virtual void AddRef(); virtual void Release();
-    virtual bool Write(cIGZIStream_004B4DE0 &s);
-    virtual bool Read(cIGZIStream_004B4DE0 &s);
-    virtual uint32_004B4DE0 GetGZCLSID();
-};
 
-class cSC4TrafficNetworkMap_004B4DE0 : public NetworkMapBase_004B4DE0, public MapListener4_004B4DE0, public MapListener8_004B4DE0, public cIGZSerializable_004B4DE0 {
+class cSC4TrafficNetworkMap_004B4DE0 : public NetworkMapBase_004B4DE0, public MapListener4_004B4DE0, public MapListener8_004B4DE0, public cIGZSerializable {
 public:
-    bool Read(cIGZIStream_004B4DE0 &s);
+    bool Read(cIGZIStream &s);
 
     int pad_0x10[2];
     NetworkTile_004B4DE0 **tiles;                                        // +0x18
@@ -148,7 +134,7 @@ __forceinline uint16_004B4DE0 FloatToUint16_004B4DE0(float f)
 }
 
 #pragma code_seg(".text$004B4DE0")
-bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream_004B4DE0 &s)
+bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream &s)
 {
     loading = true;
     uint32_004B4DE0 edgeId;

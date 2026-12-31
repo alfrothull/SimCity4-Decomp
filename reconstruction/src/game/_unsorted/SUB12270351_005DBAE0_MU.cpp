@@ -1,19 +1,6 @@
 // reads a table of flags: the outer and the inner count, then one bool per entry
 #include <vector>
-class cIGZIStream_005DBAE0
-{
-public:
-	virtual bool QueryInterface(unsigned int riid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	virtual void vfn_0x0c_005DBAE0();
-	virtual void vfn_0x10_005DBAE0();
-	virtual bool GetUint8(bool &value);          // +0x14 (GetUint8 in the interface; the caller reads a bool)
-	virtual void vfn_0x18_005DBAE0();
-	virtual void vfn_0x1c_005DBAE0();
-	virtual void vfn_0x20_005DBAE0();
-	virtual bool GetUint32(unsigned int &value); // +0x24
-};
+#include "cIGZIStream.h"
 typedef std::vector<bool> FlagRow_005DBAE0;
 // the game's vector takes the fill value by const reference , the build's STLport by value
 class FlagTable_005DBAE0 : public std::vector<FlagRow_005DBAE0>
@@ -29,7 +16,7 @@ public:
 	}
 };
 #pragma code_seg(".text$005DBAE0")
-cIGZIStream_005DBAE0 &operator>>(cIGZIStream_005DBAE0 &stream, FlagTable_005DBAE0 &table)
+cIGZIStream &operator>>(cIGZIStream &stream, FlagTable_005DBAE0 &table)
 {
 	unsigned int columnCount, rowCount;
 	stream.GetUint32(columnCount);
@@ -43,7 +30,7 @@ cIGZIStream_005DBAE0 &operator>>(cIGZIStream_005DBAE0 &stream, FlagTable_005DBAE
 			for (unsigned int row = 0; row < rowCount; ++row)
 			{
 				bool value;
-				stream.GetUint8(value);
+				stream.GetUint8(reinterpret_cast<unsigned char &>(value));
 				table[column][row] = value;
 			}
 		}

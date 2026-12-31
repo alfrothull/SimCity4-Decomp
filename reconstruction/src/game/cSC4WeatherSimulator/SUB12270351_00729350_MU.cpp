@@ -4,16 +4,9 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt, cos, fabs)
+#include "cRZRandom.h"
 typedef unsigned int uint32_t;
 
-class cRZRandom_00729350
-{
-public:
-	double RandomDoubleRangeUniform(double low, double high);   // 0x913761
-	double RandomDoubleGaussian();                  // 0x913777
-private:
-	char pad_0x00[0x18];
-};
 class cISC4Terrain_00729350
 {
 public:
@@ -87,7 +80,7 @@ private:
 	cWind_00729350 mWind;                                    // +0x124
 	cWind_00729350 mMonthStartWind;                          // +0x130
 	cWind_00729350 mMonthEndWind;                            // +0x13c
-	cRZRandom_00729350 mRandom;                              // +0x148
+	cRZRandom mRandom;                              // +0x148
 	int mWindMonth;                                 // +0x160
 	float mWindTurn;                                // +0x164
 };

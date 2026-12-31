@@ -7,53 +7,13 @@
 #include <set>
 #include <hash_map>
 #include "models/RZString.h"
-#include "models/RZCriticalSection.h"
+#include "cRZCriticalSection.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZMessageTarget2.h"
 
 #define SC4_ASSERT_OFFSET(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
 
-class cIGZMessage2_008FFAC2;
-class cIGZMessageTarget2_008FFAC2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_008FFAC2 *message) = 0;
-};
-
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_008FFAC2() = 0;
-	virtual void vfn_0x10_008FFAC2() = 0;
-	virtual void vfn_0x14_008FFAC2() = 0;
-	virtual void vfn_0x18_008FFAC2() = 0;
-	virtual void vfn_0x1c_008FFAC2() = 0;
-	virtual void vfn_0x20_008FFAC2() = 0;
-	virtual void vfn_0x24_008FFAC2() = 0;
-	virtual void vfn_0x28_008FFAC2() = 0;
-	virtual void vfn_0x2c_008FFAC2() = 0;
-	virtual void vfn_0x30_008FFAC2() = 0;
-	virtual void vfn_0x34_008FFAC2() = 0;
-	virtual void vfn_0x38_008FFAC2() = 0;
-	virtual void vfn_0x3c_008FFAC2() = 0;
-	virtual void vfn_0x40_008FFAC2() = 0;
-	virtual void vfn_0x44_008FFAC2() = 0;
-	virtual void vfn_0x48_008FFAC2() = 0;
-	virtual void vfn_0x4c_008FFAC2() = 0;
-	virtual void vfn_0x50_008FFAC2() = 0;
-	virtual void vfn_0x54_008FFAC2() = 0;
-	virtual void vfn_0x58_008FFAC2() = 0;
-	virtual void vfn_0x5c_008FFAC2() = 0;
-	virtual void vfn_0x60_008FFAC2() = 0;
-	virtual void vfn_0x64_008FFAC2() = 0;
-	virtual void vfn_0x68_008FFAC2() = 0;
-	virtual void vfn_0x6c_008FFAC2() = 0;
-	virtual void vfn_0x70_008FFAC2() = 0;
-	virtual void vfn_0x74_008FFAC2() = 0;
-	virtual void vfn_0x78_008FFAC2() = 0;
-	virtual void vfn_0x7c_008FFAC2() = 0;
-	virtual void vfn_0x80_008FFAC2() = 0;
-	virtual void vfn_0x84_008FFAC2() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint32_t red, uint32_t green, uint32_t blue) = 0;   // +0x88
-};
+class cIGZMessage2;
 
 class cIHTMLDocument_008FFAC2 : public cIGZUnknown
 {
@@ -71,7 +31,7 @@ struct cRZStringHash_008FFAC2
 };
 struct tURLToImageMapItem_008FFAC2;
 
-class cHTMLDocument_008FFAC2 : public cIHTMLDocument_008FFAC2, public cIGZMessageTarget2_008FFAC2
+class cHTMLDocument_008FFAC2 : public cIHTMLDocument_008FFAC2, public cIGZMessageTarget2
 {
 public:
 	cHTMLDocument_008FFAC2();
@@ -79,7 +39,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoMessage(cIGZMessage2_008FFAC2 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 	virtual const char *GetDocument_008FFAC2();
 	virtual bool SetDocument_008FFAC2(const cRZString &text);
 	virtual int GetFontSizeTable_008FFAC2(uint32_t *sizes, int count);

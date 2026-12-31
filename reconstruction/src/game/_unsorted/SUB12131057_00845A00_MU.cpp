@@ -1,7 +1,5 @@
 #include "sc4_mmx.h"
-
-struct Surf_00845A00 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_00845A00 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -38,21 +36,21 @@ __forceinline unsigned Blend4444_00845A00(unsigned d, unsigned s, int a)
     unsigned rb = ((s & 0xf0f) - (d & 0xf0f)) * a + ((d & 0xffffff0f) << 4) + 0x808;
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
-#define BODY unsigned t = row[sx >> 16] & 0xffffff; if (t != p.c) { unsigned m = MulColor(t + 0xff000000, p.alpha); *d = (unsigned short)Blend565_00845A00(*d, To565_00845A00(m), m >> 27); }
+#define BODY unsigned t = row[sx >> 16] & 0xffffff; if (t != p.colorKey) { unsigned m = MulColor(t + 0xff000000, p.color); *d = (unsigned short)Blend565_00845A00(*d, To565_00845A00(m), m >> 27); }
 #pragma code_seg(".text$00845A00")
-extern "C" void __cdecl FUN_00845A00_00845A00(unsigned* spans, int n, Surf_00845A00 dst, Surf_00845A00 src, Par_00845A00 p)
+extern "C" void __cdecl FUN_00845A00_00845A00(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
         unsigned s = spans[0];
         unsigned e = spans[1];
         spans += 2;
         unsigned x = s & 0xffff; unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned* row = (unsigned*)(src.base + ((y * p.a3 + p.y) >> 16) * src.pitch); unsigned sx = x * p.a2 + p.x;
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned* row = (unsigned*)(src.bits + ((y * p.dv + p.v) >> 16) * src.stride); unsigned sx = x * p.du + p.u;
         for (unsigned len = e - s; len; --len) {
             BODY
             d++;
-            sx += p.a2;
+            sx += p.du;
         }
     } while (--n);
     SC4_EMMS();

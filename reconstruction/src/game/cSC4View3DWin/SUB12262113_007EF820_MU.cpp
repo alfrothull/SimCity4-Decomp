@@ -7,44 +7,34 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZCmdLine.h"
+#include "cIGZFramework.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC4App.h"
+#include "cISCResExemplar.h"
 
-class cIGZCmdLine_007EF820 : public cIGZUnknown
+class cRZCmdLine_007EF820 : public cIGZCmdLine
 {
 public:
-	virtual int argc() const = 0;
-	virtual const char *argv_007EF820(int index) const = 0;
-	virtual bool GetCommandLineText_007EF820(cIGZString &out) const = 0;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual int FindSubString_007EF820(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch_007EF820(char option, int startIndex) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch_007EF820(const cIGZString &searchTerm, int startIndex) const = 0;
-	virtual bool InsertArgument_007EF820(const cIGZString &arg, int index) = 0;
-	virtual bool EraseArgument(int index) = 0;
-};
-class cRZCmdLine_007EF820 : public cIGZCmdLine_007EF820
-{
-public:
-	cRZCmdLine_007EF820(const cIGZCmdLine_007EF820 &cmdLine);   // 0x00914A30
+	cRZCmdLine_007EF820(const cIGZCmdLine &cmdLine);   // 0x00914A30
 	virtual ~cRZCmdLine_007EF820();   // 0x00419490
 
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual int argc() const;   // 0x00913E8A
-	virtual const char *argv_007EF820(int index) const;
-	virtual bool GetCommandLineText_007EF820(cIGZString &out) const;
+	virtual uint32_t argc() const;   // 0x00913E8A
+	virtual const char *const argv(int32_t index) const;
+	virtual bool GetCommandLineText(cIGZString &value) const;
 	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const;
-	virtual int FindSubString_007EF820(const cIGZString &searchTerm, bool caseSensitive) const;
+	virtual int32_t FindSubString(const cIGZString &value, bool caseSensitive) const;
 	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const;
-	virtual int GetIndexOfSwitch_007EF820(char option, int startIndex) const;
+	virtual int32_t GetIndexOfSwitch(char argument, int32_t startIndex) const;
 	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const;
 	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const;   // 0x009143CB
-	virtual int GetIndexOfSwitch_007EF820(const cIGZString &searchTerm, int startIndex) const;
-	virtual bool InsertArgument_007EF820(const cIGZString &arg, int index);
+	virtual int32_t GetIndexOfSwitch(const cIGZString &argument, int32_t startIndex) const;
+	virtual bool InsertArgument(const cIGZString &argument, int32_t index);
 	virtual bool EraseArgument(int index);   // 0x00914C25
 	virtual const cRZString &operator[](int index) const;
 
@@ -53,16 +43,6 @@ protected:
 	std::vector<cRZString> arguments;
 	cRZString fullText;
 	cRZString emptyStr;
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007EF820(); virtual void vfn_0x10_007EF820(); virtual void vfn_0x14_007EF820(); virtual void vfn_0x18_007EF820();
-	virtual void vfn_0x1c_007EF820(); virtual void vfn_0x20_007EF820(); virtual void vfn_0x24_007EF820(); virtual void vfn_0x28_007EF820();
-	virtual void vfn_0x2c_007EF820(); virtual void vfn_0x30_007EF820(); virtual void vfn_0x34_007EF820(); virtual void vfn_0x38_007EF820();
-	virtual void vfn_0x3c_007EF820(); virtual void vfn_0x40_007EF820(); virtual void vfn_0x44_007EF820(); virtual void vfn_0x48_007EF820();
-	virtual void vfn_0x4c_007EF820(); virtual void vfn_0x50_007EF820();
-	virtual cIGZCmdLine_007EF820 *CommandLine();   // +0x54
 };
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -78,40 +58,12 @@ private:
 	uint8_t pad_0x04[0x3c - 0x04];
 };
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
-class cISCPropertyHolder_007EF820;
-class cISCResExemplar_007EF820 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007EF820(); virtual void vfn_0x10_007EF820(); virtual void vfn_0x14_007EF820(); virtual void vfn_0x18_007EF820();
-	virtual cISCPropertyHolder_007EF820 *AsISCPropertyHolder();   // +0x1c
-};
-class cIGZPersistResourceManager_007EF820 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, cISCResExemplar_007EF820 **resource, uint32_t flags, void *filter);   // +0x0c
-};
-class cISC4App_007EF820 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007EF820(); virtual void vfn_0x10_007EF820(); virtual void vfn_0x14_007EF820(); virtual void vfn_0x18_007EF820();
-	virtual void vfn_0x1c_007EF820(); virtual void vfn_0x20_007EF820(); virtual void vfn_0x24_007EF820(); virtual void vfn_0x28_007EF820();
-	virtual void vfn_0x2c_007EF820(); virtual void vfn_0x30_007EF820(); virtual void vfn_0x34_007EF820(); virtual void vfn_0x38_007EF820();
-	virtual void vfn_0x3c_007EF820(); virtual void vfn_0x40_007EF820(); virtual void vfn_0x44_007EF820(); virtual void vfn_0x48_007EF820();
-	virtual void vfn_0x4c_007EF820(); virtual void vfn_0x50_007EF820(); virtual void vfn_0x54_007EF820(); virtual void vfn_0x58_007EF820();
-	virtual void vfn_0x5c_007EF820(); virtual void vfn_0x60_007EF820(); virtual void vfn_0x64_007EF820(); virtual void vfn_0x68_007EF820();
-	virtual void vfn_0x6c_007EF820(); virtual void vfn_0x70_007EF820();
-	virtual void GetAppIniFilePath(cIGZString &path);   // +0x74
-};
-extern cIGZPersistResourceManager_007EF820 *gResourceManager_007EF820;   // 0x00B43CA8
-extern cISC4App_007EF820 *gSC4App_007EF820;   // 0x00B43C94
+class cISCPropertyHolder;
+extern cIGZPersistResourceManager *gResourceManager_007EF820;   // 0x00B43CA8
+extern cISC4App *gSC4App_007EF820;   // 0x00B43C94
 
-bool GetPropertyValue_007EF820(cISCPropertyHolder_007EF820 *properties, uint32_t property, float *value);   // 0x005FD4F0
-bool GetPropertyValue_007EF820(cISCPropertyHolder_007EF820 *properties, uint32_t property, bool *value);   // 0x005FD390
+bool GetPropertyValue_007EF820(cISCPropertyHolder *properties, uint32_t property, float *value);   // 0x005FD4F0
+bool GetPropertyValue_007EF820(cISCPropertyHolder *properties, uint32_t property, bool *value);   // 0x005FD390
 bool RZSplitString_007EF820(const char *text, uint32_t length, char separator, cRZString *parts, uint32_t *count);   // 0x00910BD3
 void SetRenderPropertyCallback_007EF820(const cRZString *key, const cRZString *value, void *context);   // 0x007EDE30
 
@@ -135,10 +87,10 @@ void cSC4View3DWin_007EF820::ReadTunableValues()
 {
 	// (the key keeps a stack slot of its own)
 	cGZPersistResourceKey key(0x6534284a, 0x690f693f, 0xe90f6c84);
-	cISCResExemplar_007EF820 *exemplar;
-	if (gResourceManager_007EF820->GetResource(key, 0xa52160f5, &exemplar, 0, 0))
+	cISCResExemplar *exemplar;
+	if (gResourceManager_007EF820->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
 	{
-		cISCPropertyHolder_007EF820 *properties = exemplar->AsISCPropertyHolder();
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 		GetPropertyValue_007EF820(properties, 0x4975dd20, &field_0x334);
 		GetPropertyValue_007EF820(properties, 0x4975dd25, &field_0x338);
 		GetPropertyValue_007EF820(properties, 0x49e5522f, &field_0x340);

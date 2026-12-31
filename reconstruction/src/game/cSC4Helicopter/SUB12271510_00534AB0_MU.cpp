@@ -1,33 +1,13 @@
 // cSC4Helicopter_00534AB0: air drag on a body. Each axis of the body gets its own coefficient, depending on the speed and the height.
 #include <math.h>
 #pragma intrinsic(fabs)
+#include "cS3DTransform.h"
 
-struct cS3DVector3_00534AB0
-{
-	float x, y, z;
-	cS3DVector3_00534AB0() {}
-	cS3DVector3_00534AB0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00534AB0(const cS3DVector3_00534AB0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00534AB0 &operator=(const cS3DVector3_00534AB0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00534AB0 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-};
-struct cS3DMatrix3_00534AB0
-{
-	float m[3][3];
-};
-struct cS3DTransform_00534AB0
-{
-	unsigned char changeCount;
-	unsigned char changeFlags;
-	cS3DMatrix3_00534AB0 rotation;           // +0x04
-	cS3DVector3_00534AB0 position;           // +0x28
-	float scale;                    // +0x34
-};
 // same members as in 00538860
 struct cHelicopterPlace_00534AB0
 {
 	char pad_0x00[0x24];
-	cS3DTransform_00534AB0 body;             // +0x24
+	cS3DTransform body;             // +0x24
 };
 struct cHelicopterBody_00534AB0
 {
@@ -43,23 +23,23 @@ struct cHelicopterBody_00534AB0
 class cSC4Helicopter_00534AB0
 {
 public:
-	void GetDrag(float power, cHelicopterBody_00534AB0 *state, cS3DVector3_00534AB0 *drag, float height);
+	void GetDrag(float power, cHelicopterBody_00534AB0 *state, cS3DVector3 *drag, float height);
 };
 
 #pragma code_seg(".text$00534AB0")
-void cSC4Helicopter_00534AB0::GetDrag(float power, cHelicopterBody_00534AB0 *state, cS3DVector3_00534AB0 *drag, float height)
+void cSC4Helicopter_00534AB0::GetDrag(float power, cHelicopterBody_00534AB0 *state, cS3DVector3 *drag, float height)
 {
-	const cS3DMatrix3_00534AB0 &rotation = state->place->body.rotation;
-	cS3DVector3_00534AB0 side, up, front;
-	side.x = fabsf(rotation.m[0][0]);
-	side.y = fabsf(rotation.m[1][0]);
-	side.z = fabsf(rotation.m[2][0]);
-	up.x = fabsf(rotation.m[0][1]);
-	up.y = fabsf(rotation.m[1][1]);
-	up.z = fabsf(rotation.m[2][1]);
-	front.x = fabsf(rotation.m[0][2]);
-	front.y = fabsf(rotation.m[1][2]);
-	front.z = fabsf(rotation.m[2][2]);
+	const cS3DMatrix3 &rotation = state->place->body.rotation;
+	cS3DVector3 side, up, front;
+	side.x = fabsf(rotation.rows[0][0]);
+	side.y = fabsf(rotation.rows[1][0]);
+	side.z = fabsf(rotation.rows[2][0]);
+	up.x = fabsf(rotation.rows[0][1]);
+	up.y = fabsf(rotation.rows[1][1]);
+	up.z = fabsf(rotation.rows[2][1]);
+	front.x = fabsf(rotation.rows[0][2]);
+	front.y = fabsf(rotation.rows[1][2]);
+	front.z = fabsf(rotation.rows[2][2]);
 	float ground = 0.0f;
 	if (height < 100.0f)
 		ground = (100.0f - height) * 0.01f;

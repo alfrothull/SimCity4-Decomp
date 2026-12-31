@@ -5,32 +5,14 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessageTarget2.h"
 
 class cRZURL_008F833D
 {
 public:
 	const cRZString &ToString();   // 0x008216C0
 	int GetScheme();               // 0x008236A0
-};
-
-class cIGZMessageTarget2_008F833D
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
 };
 
 // one document request (0x50 bytes, the element of the two request lists)
@@ -51,7 +33,7 @@ struct sDocumentRequest_008F833D
 	int field_0x3c;
 	int field_0x40;
 	int field_0x44;
-	cIGZMessageTarget2_008F833D *target;
+	cIGZMessageTarget2 *target;
 	int userData;
 };
 
@@ -76,10 +58,10 @@ public:
 	virtual void vfn_0x04_008F833D();
 	virtual void vfn_0x08_008F833D();
 	virtual void vfn_0x0c_008F833D();
-	virtual int LoadScheme4_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData);
-	virtual int LoadScheme2_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData, int flag);
-	virtual int LoadScheme5_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData);
-	virtual int LoadScheme7_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData);
+	virtual int LoadScheme4_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme2_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag);
+	virtual int LoadScheme5_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme7_008F833D(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
 	virtual void vfn_0x20_008F833D();
 	virtual int GetRAMPreference_008F833D(cRZURL_008F833D *url, int *ramPreference);
 	virtual void vfn_0x28_008F833D();
@@ -87,7 +69,7 @@ public:
 	virtual void vfn_0x30_008F833D();
 	virtual void vfn_0x34_008F833D();
 	virtual void vfn_0x38_008F833D();
-	virtual void SendReply_008F833D(cIGZMessageTarget2_008F833D *target, sDocumentRequest_008F833D *request);
+	virtual void SendReply_008F833D(cIGZMessageTarget2 *target, sDocumentRequest_008F833D *request);
 };
 
 // the service interface (vtable at +4); only the slot implemented here is named
@@ -110,19 +92,19 @@ public:
 	virtual void vfn_0x34_008F833D();
 	virtual void vfn_0x38_008F833D();
 	virtual void vfn_0x3c_008F833D();
-	virtual int LoadDocument(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData, int flag);
+	virtual int LoadDocument(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag);
 };
 
 class cGZWWWSystem_008F833D : public cDocumentLoader_008F833D, public cIGZWWWSystem_008F833D
 {
 public:
-	virtual int LoadDocument(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData, int flag);
+	virtual int LoadDocument(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag);
 
 private:
 	char pad_0x08[0x2c - 0x08];
 	int lastRequestID;
 	cRZCriticalSection requestLock;
-	cIGZMessageTarget2_008F833D *defaultTarget;
+	cIGZMessageTarget2 *defaultTarget;
 	int defaultUserData;
 	std::list<sDocumentRequest_008F833D> list_0x40;
 	std::list<sDocumentRequest_008F833D> list_0x44;
@@ -131,7 +113,7 @@ private:
 };
 
 #pragma code_seg(".text$008F833D")
-int cGZWWWSystem_008F833D::LoadDocument(cRZURL_008F833D *url, cIGZMessageTarget2_008F833D *target, int ramPreference, int userData, int flag)
+int cGZWWWSystem_008F833D::LoadDocument(cRZURL_008F833D *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag)
 {
 	if (!target)
 		target = defaultTarget;

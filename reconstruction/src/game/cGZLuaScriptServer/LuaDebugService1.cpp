@@ -1,13 +1,11 @@
 #include "cIGZLua5Thread.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cGZMessage.h"
+#include "cIGZFramework.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
-
-struct cGZMessage { uint32_t type, data1, data2, data3; };
 
 struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 struct lua_Debug { int event; const char *name; const char *namewhat; const char *what; const char *source; int currentline; char rest[0x60 - 0x18]; };
@@ -25,7 +23,6 @@ class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cR
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
 typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef void *EnumParamsCallback;
-typedef int int32_t;
 struct cWinV
 {
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;   // 0
@@ -230,7 +227,6 @@ struct cWinV
 	virtual void s199() = 0;   // 199
 };
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

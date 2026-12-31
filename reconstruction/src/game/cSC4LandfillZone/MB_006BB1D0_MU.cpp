@@ -1,11 +1,11 @@
 //@@block 006BB1D0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Vec3_006BB1D0 { float x, y, z; };
 struct Xf_006BB1D0 { char a, b; char p[2]; float m[9]; float tx, ty, tz; float s; };
 struct Eff_006BB1D0 { V1 virtual void AddRef(); V4 V4 V1 V1 V1 virtual void f13(int, int); };
 struct EffM_006BB1D0 { V4 V1 virtual Eff_006BB1D0* f5(int, void*, void*); };
@@ -25,7 +25,7 @@ void Zone_006BB1D0::InitZoneEffects()
     float *a_333;
     {
         Xf_006BB1D0 xf;
-        Vec3_006BB1D0 p;
+        cS3DVector3 p;
         First(&m3c);
         a_333 = &p.z;
         m5c->f97(m3c, m40, &p.x, a_333);

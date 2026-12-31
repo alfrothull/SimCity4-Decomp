@@ -1,4 +1,6 @@
 //@@block 00515A80
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,29 +9,27 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct G995e_V3 { float x, y, z; };
-struct G995e_V2 { float x, y; };
 struct G995e_Terrain { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };
 extern G995e_Terrain* g995e_terrain;
-float __cdecl G995e_LengthOfLine2D(const G995e_V2& a, const G995e_V2& b);
+float __cdecl G995e_LengthOfLine2D(const cS3DVector2& a, const cS3DVector2& b);
 struct G995e_Ctl {
     V4 V4 V1
     virtual float GetRadius();
     V1
-    virtual void GetPosB(G995e_V3&);
+    virtual void GetPosB(cS3DVector3&);
     virtual bool TestFlag(unsigned long);
     V4 V1 V1 V1
-    virtual void GetBBox(G995e_V3&, G995e_V3&);
+    virtual void GetBBox(cS3DVector3&, cS3DVector3&);
     V1
-    virtual void GetPosA(G995e_V3&);
-    bool GetBoundingBoxIntersection(const G995e_V2& a, const G995e_V2& b, G995e_V2& out);
-    bool IsPointWithinRadius(const G995e_V3& p, float* dist);
+    virtual void GetPosA(cS3DVector3&);
+    bool GetBoundingBoxIntersection(const cS3DVector2& a, const cS3DVector2& b, cS3DVector2& out);
+    bool IsPointWithinRadius(const cS3DVector3& p, float* dist);
 };
 #pragma code_seg(".text$00515A80")
-bool G995e_Ctl::IsPointWithinRadius(const G995e_V3& p, float* dist)
+bool G995e_Ctl::IsPointWithinRadius(const cS3DVector3& p, float* dist)
 {
     bool r = false;
-    G995e_V3 mn, mx;
+    cS3DVector3 mn, mx;
     GetBBox(mn, mx);
     float rad = GetRadius();
     if (mn.x - rad <= p.x && mn.z - rad <= p.z && mx.x + rad >= p.x && mx.z + rad >= p.z) {
@@ -40,9 +40,9 @@ bool G995e_Ctl::IsPointWithinRadius(const G995e_V3& p, float* dist)
         }
         r = true;
         if (dist) {
-            G995e_V3 pos;
+            cS3DVector3 pos;
             if (TestFlag(0x10)) GetPosA(pos); else GetPosB(pos);
-            G995e_V2 a, b, hit;
+            cS3DVector2 a, b, hit;
             a.x = pos.x; a.y = pos.z;
             b.x = p.x; b.y = p.z;
             if (GetBoundingBoxIntersection(a, b, hit)) *dist = G995e_LengthOfLine2D(hit, b);

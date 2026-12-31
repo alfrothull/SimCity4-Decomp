@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "SC4DrawContext.h"
 
 struct LavaVert_0075D190 {
     float x, y, z;
@@ -18,14 +19,9 @@ struct PrimVert_0075D190 {
     float u, v;
 };
 
-class SC4DrawContext_0075D190 {
-public:
-    void DrawPrims(int type, int format, int count, void *verts);
-};
-
 class cSC4LavaView_0075D190 {
 public:
-    void DrawEdge(int row, int start, int end, SC4DrawContext_0075D190 *ctx);
+    void DrawEdge(int row, int start, int end, SC4DrawContext *ctx);
 
     virtual void v0_0075D190();
     char pad_0xad04[0x34];
@@ -39,7 +35,7 @@ public:
 };
 
 #pragma code_seg(".text$0075D190")
-void cSC4LavaView_0075D190::DrawEdge(int row, int start, int end, SC4DrawContext_0075D190 *ctx)
+void cSC4LavaView_0075D190::DrawEdge(int row, int start, int end, SC4DrawContext *ctx)
 {
     int dir = (end > start) ? 1 : -1;
     int n = abs(end - start);

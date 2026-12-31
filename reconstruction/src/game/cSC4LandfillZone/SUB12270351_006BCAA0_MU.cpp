@@ -1,9 +1,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cISC4City.h"
+#include "cISC4PropManager.h"
 #define SLOTS4_006BCAA0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16_006BCAA0(a) SLOTS4_006BCAA0(a##0) SLOTS4_006BCAA0(a##1) SLOTS4_006BCAA0(a##2) SLOTS4_006BCAA0(a##3)
 
 void *GameNew_006BCAA0(uint32_t size);   // 0x005E55E0
 void GameDelete_006BCAA0(void *p);       // 0x005E5620
@@ -68,31 +68,18 @@ public:
 	int field_0x10_006BCAA0, field_0x14_006BCAA0, field_0x18_006BCAA0;
 	int field_0x1c;
 };
-class cISC4Zot_006BCAA0
+class cISC4Occupant
 {
 public:
 	virtual void vfn_0x00_006BCAA0();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-class cISC4ZotManager_006BCAA0   // TODO(names): the object that the city returns at +0x8c
-{
-public:
-	SLOTS16_006BCAA0(vfn_a) SLOTS4_006BCAA0(vfn_b) SLOTS4_006BCAA0(vfn_c) SLOTS4_006BCAA0(vfn_d) virtual void vfn_0x70_006BCAA0();
-	virtual void Remove(cISC4Zot_006BCAA0 *zot);   // +0x74
-};
-class cISC4ZoneManager_006BCAA0
+class cISC4ZoneManager
 {
 public:
 	SLOTS4_006BCAA0(vfn_a) SLOTS4_006BCAA0(vfn_b) virtual void vfn_0x20_006BCAA0(); virtual void vfn_0x24_006BCAA0(); virtual void vfn_0x28_006BCAA0();
 	virtual bool PlaceZone(const cSC4CellRegion_006BCAA0 &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
-};
-class cISC4City_006BCAA0
-{
-public:
-	SLOTS16_006BCAA0(vfn_a) SLOTS16_006BCAA0(vfn_b) virtual void vfn_0x80_006BCAA0(); virtual void vfn_0x84_006BCAA0(); virtual void vfn_0x88_006BCAA0();
-	virtual cISC4ZotManager_006BCAA0 *vfn_0x8c();   // +0x8c
-	virtual cISC4ZoneManager_006BCAA0 *GetZoneManager();   // +0x90
 };
 
 class cSC4LandfillZone_006BCAA0
@@ -114,9 +101,9 @@ public:
 	char pad_0x31[7];
 	float mLevel;                         // +0x38
 	char pad_0x3c[8];
-	cRZAutoRefCount<cISC4Zot_006BCAA0> mZot;       // +0x44
+	cRZAutoRefCount<cISC4Occupant> mZot;       // +0x44
 	char pad_0x48[0x14];
-	cISC4City_006BCAA0 *mCity;                     // +0x5c
+	cISC4City *mCity;                     // +0x5c
 };
 
 #pragma code_seg(".text$006BCAA0")
@@ -126,9 +113,9 @@ void cSC4LandfillZone_006BCAA0::RemoveCell(int x, int z, bool demolish, bool rem
 	{
 		if (mCity)
 		{
-			cISC4ZotManager_006BCAA0 *manager = mCity->vfn_0x8c();
+			cISC4PropManager *manager = mCity->GetPropManager();
 			if (manager)
-				manager->Remove(mZot);
+				manager->RemovePropA(mZot);
 		}
 		mZot = 0;
 	}

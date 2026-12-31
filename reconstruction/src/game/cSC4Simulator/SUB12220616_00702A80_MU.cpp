@@ -1,8 +1,9 @@
 #include "gzcom.h"
 #include <map>
+#include "cRZDate.h"
 class cRZString;
 class cIGZString;
-// cRZDate_00702A80, cIGZDate_00702A80 and cGZDate_00702A80 as in the integrated GZDate.cpp
+// cRZDate, cIGZDate_00702A80 and cGZDate_00702A80 as in the integrated GZDate.cpp
 class cGZDate_00702A80;
 class cIGZDate_00702A80;
 
@@ -11,48 +12,6 @@ class cRZTime_00702A80
 public:
 	uint32_t Seconds_00702A80() const;
 	uint32_t mTime;
-};
-class cRZDate_00702A80
-{
-public:
-	cRZDate_00702A80();
-	cRZDate_00702A80(const cIGZDate_00702A80 &d);
-	cRZDate_00702A80(const cGZDate_00702A80 &d);
-	cRZDate_00702A80(const cRZDate_00702A80 &d) : dateCode(d.dateCode) {}
-	cRZDate_00702A80(uint32_t dateCode) : dateCode(dateCode) {}
-	cRZDate_00702A80(uint32_t day, uint32_t year);
-	cRZDate_00702A80(uint32_t month, uint32_t day, uint32_t year);
-
-	int Compare(const cRZDate_00702A80 &d) const;
-	bool Between_00702A80(const cRZDate_00702A80 &a, const cRZDate_00702A80 &b) const;
-	cRZDate_00702A80 Max(const cRZDate_00702A80 &d) const;
-	cRZDate_00702A80 Min_00702A80(const cRZDate_00702A80 &d) const;
-	cRZDate_00702A80 Previous_00702A80(uint32_t dayOfWeek) const;
-	uint32_t WeekDay() const;
-	uint32_t DayOfYear() const;
-	uint32_t DayOfMonth() const;
-	uint32_t FirstDayOfMonth_00702A80(uint32_t month) const;
-	uint32_t Month() const;
-	uint32_t Year() const;
-
-	void Set(uint32_t day, uint32_t year);
-	void Set(uint32_t month, uint32_t day, uint32_t year);
-	void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	void Set(const cRZTime_00702A80 &time);
-
-	static int ValidMonth_00702A80(uint32_t month);
-	static int LeapYear_00702A80(uint32_t year);
-	static uint32_t DaysInYear_00702A80(uint32_t year);
-	static int DayWithinMonth_00702A80(uint32_t month, uint32_t day, uint32_t year);
-	static uint32_t Jday_00702A80(uint32_t month, uint32_t day, uint32_t year);
-
-	virtual void NameOfDayString_00702A80(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString_00702A80(cRZString &out, uint32_t format) const;
-	virtual void DateString_00702A80(cRZString &out, uint32_t format) const;
-
-protected:
-	uint32_t dateCode;
-	friend class cGZDate_00702A80;
 };
 
 class cIGZDate_00702A80 : public cIGZUnknown
@@ -103,13 +62,13 @@ public:
 	virtual int LeapYear_00702A80(uint32_t year) = 0;
 };
 
-class cGZDate_00702A80 : public cRZDate_00702A80, public cIGZDate_00702A80
+class cGZDate_00702A80 : public cRZDate, public cIGZDate_00702A80
 {
 public:
 	cGZDate_00702A80();
 	cGZDate_00702A80(const cIGZDate_00702A80 &d);
 	cGZDate_00702A80(const cGZDate_00702A80 &d);
-	cGZDate_00702A80(const cRZDate_00702A80 &d);
+	cGZDate_00702A80(const cRZDate &d);
 	cGZDate_00702A80(uint32_t month, uint32_t day, uint32_t year);
 	cGZDate_00702A80(uint32_t dateCode);
 	virtual ~cGZDate_00702A80();   // 0x9128BF

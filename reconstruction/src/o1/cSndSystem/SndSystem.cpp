@@ -16,42 +16,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (constructor 0x0048C9F0)
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-class cRZTimer
-{
-public:
-	cRZTimer(int units);
-	~cRZTimer();
-	void Start();                  // 0x0089058F
-	uint32_t GetElapsedTime();     // 0x00890198
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageTarget2.h"
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -66,22 +35,6 @@ public:
 	virtual bool OnTick(int32_t totalTickFrames) = 0;
 	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
 	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t typeIID, void **out) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message) = 0;
 };
 
 // the interface of a sound's parameter block (obtained from cISnd5B523BA4)
@@ -305,17 +258,6 @@ public:
 	virtual const char *GetName() = 0;   // +0x1C
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cISndFaderThread
 {
@@ -1430,7 +1372,7 @@ bool cSndSystem::CallEach(tObjectCallback callback, uint32_t a, uint32_t b)
 				break;
 		if (timer.GetElapsedTime() > 250)
 		{
-			timer.Start();
+			timer.Restart();
 			tTargetList::iterator endB = soundsB.end();
 			for (tTargetList::iterator it = soundsB.begin(); it != endB; ++it)
 				if (!callback(*it, a, b))

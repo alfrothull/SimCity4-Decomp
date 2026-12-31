@@ -18,6 +18,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -26,18 +28,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -100,12 +90,6 @@ struct cGridMatrixB_009A903E
 	bool fixed;
 };
 
-class cIGZFont_009A903E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-};
-
 class cIGZCtlA_009A903E : public cIGZUnknown
 {
 public:
@@ -134,8 +118,8 @@ public:
 	virtual void ClearFlag_009A903E(uint32_t flag) = 0;   // 12
 	virtual bool IsFlagSet_009A903E(uint32_t flag) = 0;   // 13
 	virtual uint32_t GetFlags_009A903E() = 0;   // 14
-	virtual void SetDefaultFont_009A903E(cIGZFont_009A903E *font) = 0;   // 15
-	virtual cIGZFont_009A903E * GetDefaultFont_009A903E() = 0;   // 16
+	virtual void SetDefaultFont_009A903E(cIGZFont *font) = 0;   // 15
+	virtual cIGZFont * GetDefaultFont_009A903E() = 0;   // 16
 	virtual bool SetDefaultFontColor_009A903E(uint32_t color, uint32_t index) = 0;   // 17
 	virtual bool GetDefaultFontColor_009A903E(uint32_t *color, uint32_t index) = 0;   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count) = 0;   // 19
@@ -298,8 +282,8 @@ public:
 	virtual void ClearFlag_009A903E(uint32_t flag);   // 12
 	virtual bool IsFlagSet_009A903E(uint32_t flag);   // 13
 	virtual uint32_t GetFlags_009A903E();   // 14
-	virtual void SetDefaultFont_009A903E(cIGZFont_009A903E *font);   // 15
-	virtual cIGZFont_009A903E * GetDefaultFont_009A903E();   // 16
+	virtual void SetDefaultFont_009A903E(cIGZFont *font);   // 15
+	virtual cIGZFont * GetDefaultFont_009A903E();   // 16
 	virtual bool SetDefaultFontColor_009A903E(uint32_t color, uint32_t index);   // 17
 	virtual bool GetDefaultFontColor_009A903E(uint32_t *color, uint32_t index);   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count);   // 19
@@ -483,7 +467,7 @@ protected:
 	cGridMatrixA_009A903E m19C;   // +0x19C
 	cGridMatrixA_009A903E m1C0;   // +0x1C0
 	cGridMatrixB_009A903E m1E4;   // +0x1E4
-	cIGZFont_009A903E * defaultFont;   // +0x208
+	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
 	uint8_t pad224[8];
 	cGridSet22C_009A903E set22C;   // +0x22C

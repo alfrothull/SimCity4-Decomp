@@ -1,33 +1,24 @@
 #include <algorithm>
 #include <math.h>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define SLOT_0061E8A0(n) virtual void vfn_##n();
 
-struct cS3DVector3_0061E8A0
-{
-	float x, y, z;
-	cS3DVector3_0061E8A0() {}
-	cS3DVector3_0061E8A0(const cS3DVector3_0061E8A0 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_0061E8A0 &operator=(const cS3DVector3_0061E8A0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_0061E8A0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	float &operator[](int i) { return (&x)[i]; }
-	cS3DVector3_0061E8A0 operator-() const { return cS3DVector3_0061E8A0(-x, -y, -z); }
-};
 // codegen-only: __forceinline on the constructors and setters of cS3DMatrix3_0061E8A0 and cS3DTransform_0061E8A0, because the
 // original expands them; with plain inline bodies cl left them all as calls (tested in the first version of this file).
 struct cS3DMatrix3_0061E8A0
 {
-	cS3DVector3_0061E8A0 rows[3];
+	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3_0061E8A0() {}
-	void SetColumn_0061E8A0(int i, const cS3DVector3_0061E8A0 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	void SetColumn_0061E8A0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	void SetIdentity()
 	{
-		SetColumn_0061E8A0(0, cS3DVector3_0061E8A0(1.0f, 0.0f, 0.0f));
-		SetColumn_0061E8A0(1, cS3DVector3_0061E8A0(0.0f, 1.0f, 0.0f));
-		SetColumn_0061E8A0(2, cS3DVector3_0061E8A0(0.0f, 0.0f, 1.0f));
+		SetColumn_0061E8A0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn_0061E8A0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn_0061E8A0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
 	{
@@ -49,7 +40,7 @@ struct cS3DTransform_0061E8A0
 	uint8_t changeCount_0061E8A0;
 	uint8_t changeFlags_0061E8A0;
 	cS3DMatrix3_0061E8A0 rotation;                                        // +0x04
-	cS3DVector3_0061E8A0 position;                                        // +0x28
+	cS3DVector3 position;                                        // +0x28
 	float scale;                                                 // +0x34
 	__forceinline cS3DTransform_0061E8A0() : changeCount_0061E8A0(0), changeFlags_0061E8A0(0) { SetIdentity(); }
 	void SetIdentity()
@@ -72,7 +63,7 @@ struct cS3DTransform_0061E8A0
 		changeFlags_0061E8A0 |= 4;
 		++changeCount_0061E8A0;
 	}
-	__forceinline void SetPosition(const cS3DVector3_0061E8A0 &position_)
+	__forceinline void SetPosition(const cS3DVector3 &position_)
 	{
 		position = position_;
 		changeFlags_0061E8A0 |= 1;
@@ -114,7 +105,7 @@ class cISC4Occupant_0061E8A0
 {
 public:
 	SLOT_0061E8A0(occ_0x00) SLOT_0061E8A0(occ_0x04) SLOT_0061E8A0(occ_0x08) SLOT_0061E8A0(occ_0x0c) SLOT_0061E8A0(occ_0x10) SLOT_0061E8A0(occ_0x14) SLOT_0061E8A0(occ_0x18) SLOT_0061E8A0(occ_0x1c)
-	virtual void GetPosition_0061E8A0(cS3DVector3_0061E8A0 *position);             // +0x20
+	virtual void GetPosition_0061E8A0(cS3DVector3 *position);             // +0x20
 };
 class cISCResourceHolder_0061E8A0                                         // second base at +0x20 of the network occupant
 {
@@ -182,9 +173,9 @@ public:
 	void *operator new(size_t size);                             // 0x00801B00
 	bool Init(cIGZUnknown *model, int lod);                      // 0x00614890
 	void Prelight();                                             // 0x00614350
-	void DrapeOnPlanes(uint32_t rotation, bool flip, const cS3DVector3_0061E8A0 &planeA, const cS3DVector3_0061E8A0 &planeB, const cS3DVector3_0061E8A0 &origin, bool otherDiagonal);   // 0x00614A90
+	void DrapeOnPlanes(uint32_t rotation, bool flip, const cS3DVector3 &planeA, const cS3DVector3 &planeB, const cS3DVector3 &origin, bool otherDiagonal);   // 0x00614A90
 	void Update(bool rebuild);                                   // 0x00616800
-	void ClipToBox(const cS3DVector3_0061E8A0 &low, const cS3DVector3_0061E8A0 &high, bool);   // 0x00618B00
+	void ClipToBox(const cS3DVector3 &low, const cS3DVector3 &high, bool);   // 0x00618B00
 	char pad_0x24[0xe0 - 0x24];
 };
 
@@ -230,12 +221,12 @@ public:
 	virtual void GetModelInstances(int zoom, int rotation, cIS3DModelInstance_0061E8A0 **instances, int maxCount, int &count);
 	void UpdateShadow_0061E8A0(bool force);                               // 0x0061E340
 
-	cS3DVector3_0061E8A0 modelOffset;                                     // +0x178
-	cS3DVector3_0061E8A0 planeA;                                          // +0x184
-	cS3DVector3_0061E8A0 planeB;                                          // +0x190
+	cS3DVector3 modelOffset;                                     // +0x178
+	cS3DVector3 planeA;                                          // +0x184
+	cS3DVector3 planeB;                                          // +0x190
 	uint32_t secondaryModelID;                                   // +0x19c
 	float secondaryAngle;                                        // +0x1a0
-	cS3DVector3_0061E8A0 secondaryOffset;                                 // +0x1a4
+	cS3DVector3 secondaryOffset;                                 // +0x1a4
 	char pad_0x1b0[0x1c0 - 0x1b0];
 	signed char lastZoom;                                        // +0x1c0
 	cRZAutoRefCount<cIS3DModelInstance_0061E8A0> mModel;                  // +0x1c4
@@ -265,7 +256,7 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
             {
                 cS3DTransform_0061E8A0 transform;
                 instance->GetTransform(transform);
-                cS3DVector3_0061E8A0 position;
+                cS3DVector3 position;
                 GetPosition_0061E8A0(&position);
                 float angle = viewIndependent ? GetViewAngle_0061E8A0(modelRotation) : -DAT_00b43dd8_0061E8A0->yaw;
                 transform.SetRotation(0.0f, angle, 0.0f);
@@ -302,8 +293,8 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
                         float height3 = terrain->GetAltitudeAtVertex(x, z + 1);
                         lowest = std::min(std::min(height0, height1), std::min(height2, height3));
                     }
-                    cS3DVector3_0061E8A0 low(-3.4028235e38f, lowest - position.y, -3.4028235e38f);
-                    cS3DVector3_0061E8A0 high(3.4028235e38f, 3.4028235e38f, 3.4028235e38f);
+                    cS3DVector3 low(-3.4028235e38f, lowest - position.y, -3.4028235e38f);
+                    cS3DVector3 high(3.4028235e38f, 3.4028235e38f, 3.4028235e38f);
                     instance->ClipToBox(low, high, true);
                     if (!keepLighting)
                     {
@@ -313,7 +304,7 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
                 }
                 else if (!keepLighting)
                 {
-                    cS3DVector3_0061E8A0 origin(0.0f, 0.0f, 0.0f);
+                    cS3DVector3 origin(0.0f, 0.0f, 0.0f);
                     if (field_0x164)
                     {
                         // the original calls these three and does not use the results
@@ -359,7 +350,7 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
                 {
                     cS3DTransform_0061E8A0 transform;
                     instance->GetTransform(transform);
-                    cS3DVector3_0061E8A0 position;
+                    cS3DVector3 position;
                     GetPosition_0061E8A0(&position);
                     float angle = viewIndependent ? GetViewAngle_0061E8A0(modelRotation) : -DAT_00b43dd8_0061E8A0->yaw;
                     transform.SetRotation(0.0f, angle + secondaryAngle, 0.0f);

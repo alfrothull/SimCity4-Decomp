@@ -4,57 +4,12 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
+#include "cISC4App.h"
 
 // Smart pointer of the game code: assignment does nothing when the object stays the same.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other)
-	{
-		if (object)
-			object->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (object)
-			object->Release();
-	}
-	cRZAutoRefCount &operator=(T *other)
-	{
-		if (other != object)
-		{
-			T *old = object;
-			object = other;
-			if (object)
-				object->AddRef();
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	void **AsPPVoid()
-	{
-		if (object)
-		{
-			T *old = object;
-			object = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&object);
-	}
-	T *operator->() const { return object; }
-	operator T *() const { return object; }
 
-private:
-	T *object;
-};
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;   // +0x0C
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 // Receives the variables of a script; its first six methods are not used here.
@@ -121,23 +76,13 @@ struct cVideoCardInfo_007CFE10
 	cRZString name;                         // +0xF0
 };
 
-struct cGraphicsOptions_007CFE10
+struct SC4Preferences
 {
 	uint8_t pad_0x000[0xf0c];
 	bool firstTime;                         // +0xF0C
 };
 
-class cISC4App_007CFE10 : public cIGZUnknown
-{
-public:
-#define SLOTS4_007CFE10(n) virtual void vfn_##n##0(); virtual void vfn_##n##4(); virtual void vfn_##n##8(); virtual void vfn_##n##c();
-	virtual void vfn_0x0c_007CFE10();
-	SLOTS4_007CFE10(0x1) SLOTS4_007CFE10(0x2) SLOTS4_007CFE10(0x3) SLOTS4_007CFE10(0x4) SLOTS4_007CFE10(0x5) SLOTS4_007CFE10(0x6) SLOTS4_007CFE10(0x7) SLOTS4_007CFE10(0x8)
-	virtual void vfn_0x90_007CFE10();
-	virtual void vfn_0x94_007CFE10();
-	virtual cGraphicsOptions_007CFE10 *GetPreferences();   // +0x98
-};
-extern cISC4App_007CFE10 *DAT_00b43c94_007CFE10;
+extern cISC4App *DAT_00b43c94_007CFE10;
 
 void GetApplicationDirectory_007CFE10(cRZString *path);   // 0x00602230
 void GetUserDirectory_007CFE10(cRZString *path);          // 0x00602270

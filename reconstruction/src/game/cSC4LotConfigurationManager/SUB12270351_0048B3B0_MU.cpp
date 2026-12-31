@@ -1,6 +1,7 @@
 #include <vector>
 #include <math.h>
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cISC4PropManager.h"
 #define SLOT_0048B3B0(n) virtual void vfn_0x##n();
 #define SLOT4_0048B3B0(n) SLOT_0048B3B0(n##0) SLOT_0048B3B0(n##4) SLOT_0048B3B0(n##8) SLOT_0048B3B0(n##c)
 
@@ -47,11 +48,6 @@ struct cSC4LotConfigurationObject_0048B3B0
 	int field_0x24;
 	IDVector_0048B3B0 ids;                // +0x28
 };
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 class cISC4LotConfiguration_0048B3B0
 {
 public:
@@ -69,12 +65,6 @@ public:
 	virtual bool HasBuilding(uint32_t id);                                            // +0x40
 	SLOT_0048B3B0(44) SLOT_0048B3B0(48) SLOT_0048B3B0(4c) SLOT4_0048B3B0(5) SLOT4_0048B3B0(6)
 	virtual bool GetBuildingKey(uint32_t id, cGZPersistResourceKey &key);             // +0x70
-};
-class cISC4PropManager_0048B3B0
-{
-public:
-	SLOT4_0048B3B0(0) SLOT4_0048B3B0(1) SLOT_0048B3B0(20) SLOT_0048B3B0(24) SLOT_0048B3B0(28)
-	virtual bool IsPropFamilyTypeValid(uint32_t id);                                               // +0x2c
 };
 class cISC4FloraManager_0048B3B0
 {
@@ -94,7 +84,7 @@ public:
 	int pad_0x04[4];
 	cISC4BuildingManager_0048B3B0 *buildingManager;   // +0x14
 	cISC4FloraManager_0048B3B0 *floraManager;           // +0x18
-	cISC4PropManager_0048B3B0 *propManager;         // +0x1c
+	cISC4PropManager *propManager;         // +0x1c
 };
 #pragma code_seg(".text$0048B3B0")
 int cSC4LotConfigurationManager_0048B3B0::FixLotConfiguration(cISC4LotConfiguration_0048B3B0 *configuration)

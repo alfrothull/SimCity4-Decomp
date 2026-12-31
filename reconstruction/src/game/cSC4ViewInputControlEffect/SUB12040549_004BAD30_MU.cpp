@@ -1,17 +1,17 @@
 //@@block 004BAD30
-struct Vec4B_004BAD30 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct View4B_004BAD30 { virtual void s0_004BAD30(); virtual void s1(); virtual void s2(); virtual void s3_004BAD30(); virtual void s4_004BAD30(); virtual void s5_004BAD30(); virtual void s6_004BAD30(); virtual void s7_004BAD30();
     virtual void s8_004BAD30(); virtual void s9_004BAD30(); virtual void s10_004BAD30(); virtual void s11_004BAD30(); virtual void s12_004BAD30(); virtual void s13_004BAD30(); virtual void s14_004BAD30(); virtual void s15_004BAD30();
     virtual void s16_004BAD30(); virtual void s17_004BAD30(); virtual void s18_004BAD30(); virtual void s19_004BAD30(); virtual void s20_004BAD30(); virtual void s21_004BAD30(); virtual void s22_004BAD30(); virtual void s23_004BAD30();
     virtual void s24_004BAD30(); virtual void s25_004BAD30(); virtual void s26_004BAD30(); virtual void s27_004BAD30(); virtual void s28_004BAD30(); virtual void s29_004BAD30(); virtual void s30_004BAD30(); virtual void s31_004BAD30();
-    virtual void s32_004BAD30(); virtual void s33_004BAD30(); virtual void s34_004BAD30(); virtual void s35_004BAD30(); virtual bool Pick(int x, int z, Vec4B_004BAD30 *out, bool flag); };
+    virtual void s32_004BAD30(); virtual void s33_004BAD30(); virtual void s34_004BAD30(); virtual void s35_004BAD30(); virtual bool Pick(int x, int z, cS3DVector3 *out, bool flag); };
 struct Snd4B_004BAD30 { virtual void s0_004BAD30(); virtual void s1(); virtual void s2(); virtual void s3_004BAD30(); virtual void s4_004BAD30(); virtual void s5_004BAD30(); virtual void s6_004BAD30(); virtual void s7_004BAD30();
-    virtual void s8_004BAD30(); virtual void s9_004BAD30(); virtual void s10_004BAD30(); virtual void Update(int kind, Vec4B_004BAD30 *pos, int on); };
+    virtual void s8_004BAD30(); virtual void s9_004BAD30(); virtual void s10_004BAD30(); virtual void Update(int kind, cS3DVector3 *pos, int on); };
 #pragma code_seg(".text$004BAD30")
-struct V3B_004BAD30 { float x, y, z; V3B_004BAD30& operator=(const Vec4B_004BAD30& o){ x=o.x; y=o.y; z=o.z; return *this; } };
 struct Ev4B_004BAD30 {
-    unsigned char count; unsigned char flags; char pad_0x2[0x28 - 2]; V3B_004BAD30 pos;
-    void Set(const Vec4B_004BAD30 &p) { pos = p; flags |= 1; count++; }
+    unsigned char count; unsigned char flags; char pad_0x2[0x28 - 2]; cS3DVector3 pos;
+    void Set(const cS3DVector3 &p) { pos = p; flags |= 1; count++; }
 };
 struct Eff4B_004BAD30 { virtual void s0_004BAD30(); virtual void s1(); virtual void s2(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
     virtual void s6_004BAD30(); virtual void s7_004BAD30(); virtual void OnEvent(Ev4B_004BAD30 *ev); };
@@ -20,7 +20,7 @@ struct Ctl4B_004BAD30 {
     View4B_004BAD30 *view;
     char pad_0x20[0x28 - 0x20];
     bool f28; bool f29; bool f2a; char pad2b;
-    Vec4B_004BAD30 pos;
+    cS3DVector3 pos;
     Ev4B_004BAD30 ev;
     char pad_0x6c[0x8f - 0x6c];
     bool f8f;

@@ -4,6 +4,7 @@
 #include <vector>
 #include <math.h>
 #pragma intrinsic(atan2)
+#include "cS3DVector2.h"
 
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
@@ -47,7 +48,6 @@ __forceinline cS3DMatrix3_00582600 operator*(const cS3DMatrix3_00582600 &a, cons
 {
 	return cS3DMatrix3_00582600(RowTimesMatrix_00582600(a.rows[0], b), RowTimesMatrix_00582600(a.rows[1], b), RowTimesMatrix_00582600(a.rows[2], b));
 }
-
 
 struct cS3DTransform_00582600
 {
@@ -144,13 +144,6 @@ struct DecalDescription_00582600
     std::vector<float> scaleCurve;       // +0x1c
     bool TracksTransform() const { return (flags >> 6) & 1; }
 };
-struct Vec2_00582600
-{
-	float x, y;
-	Vec2_00582600(float px, float py) : x(px), y(py) {}
-	Vec2_00582600(const Vec2_00582600 &o) : x(o.x), y(o.y) {}
-	Vec2_00582600 &operator=(const Vec2_00582600 &o) { x = o.x; y = o.y; return *this; }
-};
 __forceinline cS3DTransform_00582600 operator*(const cS3DTransform_00582600 &parent, const cS3DTransform_00582600 &local)
 {
 	cS3DTransform_00582600 result(parent);
@@ -170,7 +163,7 @@ public:
     char pad_0x34[0x3c];
     int decal;                      // +0x70
     char pad_0x74[0x70];
-    Vec2_00582600 position;                  // +0xe4, ground position (world_00582600 x, z)
+    cS3DVector2 position;                  // +0xe4, ground position (world_00582600 x, z)
     float scale;                    // +0xec
     float rotation;                 // +0xf0
     float field_0xf4;
@@ -188,7 +181,7 @@ void cSC4DecalEffect_00582600::SetTransforms(const cS3DTransform_00582600 &local
     if (!screenSpace)
     {
         cS3DTransform_00582600 world_00582600(parent * local);
-        position = Vec2_00582600(world_00582600.position.x, world_00582600.position.z);
+        position = cS3DVector2(world_00582600.position.x, world_00582600.position.z);
         scale = world_00582600.scale * scaleFactor;
         cS3DVector3_00582600 side = world_00582600.rotation.GetColumn(0);   // as in the matched RotateY of 004C2660
         rotation = (float)atan2(-side.z, side.x) * DAT_00b0a210_00582600;

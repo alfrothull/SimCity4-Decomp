@@ -3,20 +3,13 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
 extern float g_unsetComponent_00B4525C_0061BB60;
 
-struct cS3DVector3_0061BB60
-{
-    float x, y, z;
-
-    cS3DVector3_0061BB60() : x(g_unsetComponent_00B4525C_0061BB60), y(g_unsetComponent_00B4525C_0061BB60), z(g_unsetComponent_00B4525C_0061BB60) {}
-    cS3DVector3_0061BB60(const cS3DVector3_0061BB60& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 struct cLitVertex_0061BB60
 {
-    cS3DVector3_0061BB60 position;
+    cS3DVector3 position;
     unsigned char blue, green, red, alpha;
     float u, v;
 
@@ -44,18 +37,18 @@ public:
     virtual void vfn_0x24();
     virtual void vfn_0x28();
     virtual void vfn_0x2c();
-    virtual void LightPoint(const cS3DVector3_0061BB60& position, unsigned char& red, unsigned char& green, unsigned char& blue);
+    virtual void LightPoint(const cS3DVector3& position, unsigned char& red, unsigned char& green, unsigned char& blue);
     virtual void vfn_0x34();
     virtual void vfn_0x38();
     virtual void vfn_0x3c();
     virtual void vfn_0x40();
     virtual void vfn_0x44();
     virtual void vfn_0x48();
-    virtual void LightNormal(const cS3DVector3_0061BB60& position, const cS3DVector3_0061BB60& normal,
+    virtual void LightNormal(const cS3DVector3& position, const cS3DVector3& normal,
                              unsigned char& red, unsigned char& green, unsigned char& blue);
 };
 
-void GetNormalToTriangle_0061BB60(const cS3DVector3_0061BB60* a, const cS3DVector3_0061BB60* b, const cS3DVector3_0061BB60* c, cS3DVector3_0061BB60* normal);
+void GetNormalToTriangle_0061BB60(const cS3DVector3* a, const cS3DVector3* b, const cS3DVector3* c, cS3DVector3* normal);
 
 class cSC4NetworkOccupant_0061BB60
 {
@@ -85,7 +78,7 @@ void cSC4NetworkOccupant_0061BB60::UpdateLighting(cISC4Lighting_0061BB60* lighti
 {
     for (int corner = 0; corner < 4; corner++)
     {
-        cS3DVector3_0061BB60 position(corners[corner].position);
+        cS3DVector3 position(corners[corner].position);
         lighting->LightPoint(position, corners[corner].red, corners[corner].green, corners[corner].blue);
     }
 
@@ -94,8 +87,8 @@ void cSC4NetworkOccupant_0061BB60::UpdateLighting(cISC4Lighting_0061BB60* lighti
         int count = triangles.size();
         for (int i = 0; i < count; i++)
         {
-            cS3DVector3_0061BB60 normal;
-            cS3DVector3_0061BB60 points[3] = { triangles[i].vertices[0].position,
+            cS3DVector3 normal(g_unsetComponent_00B4525C_0061BB60);
+            cS3DVector3 points[3] = { triangles[i].vertices[0].position,
                                       triangles[i].vertices[1].position,
                                       triangles[i].vertices[2].position };
             GetNormalToTriangle_0061BB60(&points[0], &points[1], &points[2], &normal);

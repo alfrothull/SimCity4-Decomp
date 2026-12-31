@@ -4,6 +4,7 @@
 #include <string>
 #include <list>
 #include "cRZString.h"
+#include "cRZCriticalSection.h"
 
 struct sLogMsg
 {
@@ -22,32 +23,7 @@ inline bool operator==(const sLogMsg&, const sLogMsg&) { return false; }
 inline bool operator<(const sLogMsg&, const sLogMsg&) { return false; }
 template class std::list<sLogMsg>;
 
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
 
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-private:
-	void *data;
-};
 
 // a log output (names inferred)
 class cIGZLogBackend : public cIGZUnknown

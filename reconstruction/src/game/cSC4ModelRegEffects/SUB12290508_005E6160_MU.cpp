@@ -5,6 +5,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIS3DModelInstance.h"
+#include "cISC4VisualEffect.h"
 #pragma intrinsic(sqrt, sin, cos)
 // __forceinline only where a plain inline function stays a call (tested one by one); the binary expands all of them
 
@@ -100,7 +102,7 @@ __forceinline cS3DMatrix3_005E6160 operator*(const cS3DMatrix3_005E6160 &a, cons
 	return result;
 }
 
-struct cS3DTransform_005E6160
+struct cS3DTransform
 {
 	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
 
@@ -110,7 +112,7 @@ struct cS3DTransform_005E6160
 	cS3DVector3_005E6160 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform_005E6160() { SetIdentity(); }
+	__forceinline cS3DTransform() { SetIdentity(); }
 	void SetIdentity()
 	{
 		rotation.SetIdentity();
@@ -119,8 +121,8 @@ struct cS3DTransform_005E6160
 		flags = 0;
 		changeCount = 0;
 	}
-	__forceinline cS3DTransform_005E6160(const cS3DTransform_005E6160 &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
-	__forceinline cS3DTransform_005E6160 &operator=(const cS3DTransform_005E6160 &o)
+	__forceinline cS3DTransform(const cS3DTransform &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
+	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
 		rotation = o.rotation;
@@ -145,7 +147,7 @@ struct cS3DTransform_005E6160
 	}
 	__forceinline cS3DVector3_005E6160 TransformPoint(const cS3DVector3_005E6160 &point) const { return rotation * point * scale + position; }
 	// the other transform is applied first
-	__forceinline void Multiply(const cS3DTransform_005E6160 &o)
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
 		if (o.flags)
 		{
@@ -163,9 +165,9 @@ struct cS3DTransform_005E6160
 	}
 };
 
-__forceinline cS3DTransform_005E6160 operator*(const cS3DTransform_005E6160 &a, const cS3DTransform_005E6160 &b)
+__forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransform &b)
 {
-	cS3DTransform_005E6160 result(a);
+	cS3DTransform result(a);
 	result.Multiply(b);
 	return result;
 }
@@ -177,23 +179,6 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-// this and cIS3DModelInstance: slot names and arguments from the interface tables (the first argument of Start, Stop and SetVectorParams is an enumeration there)
-class cISC4VisualEffect_005E6160
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int mode);                              // +0x0c
-	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsStarted() const;                            // +0x14
-	virtual bool IsStopping() const;
-	virtual void SetEffectTransform(const cS3DTransform_005E6160 &transform);
-	virtual void SetSourceTransform(const cS3DTransform_005E6160 &transform); // +0x20
-	virtual bool SetModelFromOccupant(class cISC4Occupant *occupant);
-	virtual void SetFinishNotifyMessage(uint32_t, uint32_t);
-	virtual bool SetVectorParams(int id, const cS3DVector3_005E6160 *values, int count);   // +0x2c
-};
 // the interface with the ID 0xA818EDD8 of an animated model; the reference count lies in a virtual base
 class cIS3DModelInstanceAnimated_005E6160 : public virtual cIUnknownBase_005E6160
 {
@@ -202,20 +187,6 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual int GetFrame();                                    // +0x2c
-};
-class cIS3DModelInstance_005E6160
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cIGZUnknown *GetOwner();                           // +0x0c
-	virtual void SetOwner(cIGZUnknown *owner);
-	virtual void *GetCustomData();
-	virtual void SetCustomData(void *data);
-	virtual void GetBounds(class cS3DBoundingBox &bounds);
-	virtual void GetWorldBounds(class cS3DBoundingBox &bounds);
-	virtual void GetTransform(cS3DTransform_005E6160 &transform);       // +0x24
 };
 struct tEffectKey_005E6160
 {
@@ -229,7 +200,7 @@ struct tEffectTrack_005E6160
 };
 struct tModelEffect_005E6160
 {
-	cRZAutoRefCount<cISC4VisualEffect_005E6160> effect;   // smart pointer as in 005E7580 and 005E82D0
+	cRZAutoRefCount<cISC4VisualEffect> effect;   // smart pointer as in 005E7580 and 005E82D0
 	tEffectTrack_005E6160 *track;
 	cRZString name;                              // compared in 005E7750
 };
@@ -241,7 +212,7 @@ public:
 	virtual bool UpdateEffects(const cS3DVector3_005E6160 *position, const cS3DVector3_005E6160 *direction, float speed);   // +0x10, 0x005E6B40
 	virtual bool UpdateTransforms();             // +0x14
 
-	cRZAutoRefCount<cIS3DModelInstance_005E6160> mModel;      // +0x4; a plain pointer is loaded a second time
+	cRZAutoRefCount<cIS3DModelInstance> mModel;      // +0x4; a plain pointer is loaded a second time
 	std::map<cRZString, tModelEffect_005E6160> mEffects;  // +0x8
 };
 
@@ -250,7 +221,7 @@ bool cSC4ModelRegEffects_005E6160::UpdateTransforms()
 {
 	if (mModel && !mEffects.empty())
 	{
-		cS3DTransform_005E6160 modelTransform;
+		cS3DTransform modelTransform;
 		mModel->GetTransform(modelTransform);
 		cRZAutoRefCount<cIS3DModelInstanceAnimated_005E6160> animated;
 		int frame = 0;
@@ -261,7 +232,7 @@ bool cSC4ModelRegEffects_005E6160::UpdateTransforms()
 		{
 			if (it->second.effect && it->second.effect->IsStarted())
 			{
-				cS3DTransform_005E6160 local;
+				cS3DTransform local;
 				if (it->second.track)
 				{
 					const tEffectKey_005E6160 *key = it->second.track->GetKey(frame);
@@ -271,7 +242,7 @@ bool cSC4ModelRegEffects_005E6160::UpdateTransforms()
 						local.SetPosition(key->position);
 					}
 				}
-				cS3DTransform_005E6160 world(modelTransform * local);
+				cS3DTransform world(modelTransform * local);
 				it->second.effect->SetSourceTransform(world);
 			}
 			++it;

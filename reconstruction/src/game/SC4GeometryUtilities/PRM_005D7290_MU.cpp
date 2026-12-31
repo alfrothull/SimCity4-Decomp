@@ -1,9 +1,10 @@
 //@@block 005D7290
+#include "cS3DVector2.h"
+
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct P12_005D7290 { float x, y; };
 #pragma code_seg(".text$005D7290")
-float FUN_005d7290_005D7290(const P12_005D7290* p, const P12_005D7290* mn, const P12_005D7290* mx)
+float FUN_005d7290_005D7290(const cS3DVector2* p, const cS3DVector2* mn, const cS3DVector2* mx)
 {
     float cx, cy;
     if (p->x < mn->x)

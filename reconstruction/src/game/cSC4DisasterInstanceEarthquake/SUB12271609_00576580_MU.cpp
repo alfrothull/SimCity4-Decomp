@@ -1,28 +1,12 @@
 #include "cRZString.h"
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
+#include "cS3DVector3.h"
+#include "cISC4AutomataController.h"
+#include "cISC4AutomataControllerManager.h"
+#include "cISC4City.h"
+#include "cISTETerrain.h"
 struct cS3DVector2_00576580 { float x, y; cS3DVector2_00576580() : x(0.0f), y(0.0f) {} };
-struct cS3DVector3_00576580 { float x, y, z; };
-struct cISTETerrain_00576580 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); }; // +0x34
-struct cISC4Occupant_00576580;
-struct cISC4AutomataController_00576580 { V1 virtual uint32_t AddRef(); };
-struct cISC4AutomataControllerManager_00576580
-{
-    V4 V1
-    virtual cISC4AutomataController_00576580 *AddControllerFromTemplateName(cISC4Occupant_00576580 *occupant, const cRZString &name, const float *position); // +0x14
-};
-struct cISC4City_00576580
-{
-    V16 V16 V4 V4 V4 V1 V1 V1
-    virtual cISC4AutomataControllerManager_00576580 *GetAutomataControllerManager(); // +0xbc
-    V16 V16 V4 V4 V1
-    virtual float SizeX(); // +0x164
-};
-extern cISC4City_00576580 *DAT_00b43cec_00576580;
+extern cISC4City *DAT_00b43cec_00576580;
 extern float DAT_00b0a1ac_00576580;
 extern float DAT_00a9e050_00576580;
 extern float DAT_00a85074_00576580;
@@ -76,15 +60,15 @@ private:
     // 0x00576490
     void PlaceAutomataRepulsor_00576580(cS3DVector2_00576580 *point)
     {
-        cS3DVector3_00576580 position;
+        cS3DVector3 position;
         position.y = DAT_00b22ae0_00576580;
         position.x = point->x;
         position.z = point->y;
         position.y = terrain->GetAltitude(position.x, position.z);
-        cISC4AutomataControllerManager_00576580 *manager = DAT_00b43cec_00576580->GetAutomataControllerManager();
+        cISC4AutomataControllerManager *manager = DAT_00b43cec_00576580->GetAutomataControllerManager();
         if (!manager)
             return;
-        cISC4AutomataController_00576580 *repulsor;
+        cISC4AutomataController *repulsor;
         {
             cRZString name(DAT_00b0a198_00576580);
             repulsor = manager->AddControllerFromTemplateName(0, name, &position.x);
@@ -103,7 +87,7 @@ private:
     }
 
     char pad_0x00[0x1c];
-    cISTETerrain_00576580 *terrain;               // +0x1c
+    cISTETerrain *terrain;               // +0x1c
     char pad_0x20[0x28];
     std::vector<cS3DVector2_00576580> firstLine;  // +0x48
     std::vector<cS3DVector2_00576580> secondLine; // +0x54
@@ -112,7 +96,7 @@ private:
     float step;                          // +0x64
     float distance;                      // +0x68
     char pad_0x6c[0x114 - 0x6c];
-    std::vector<cISC4AutomataController_00576580 *> repulsors; // +0x114
+    std::vector<cISC4AutomataController *> repulsors; // +0x114
 };
 #pragma code_seg(".text$00576580")
 // Called when the state (+0x14) becomes 1 (00576D20); our own name.

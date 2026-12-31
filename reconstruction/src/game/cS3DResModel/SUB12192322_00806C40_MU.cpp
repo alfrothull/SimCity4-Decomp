@@ -1,9 +1,7 @@
+#include "cIGZFramework.h"
 // cS3DResModel_00806C40::GetModelFrame (Mac name; member names inferred): fills the model
 // data with the meshes, materials and states of one animation frame, resolving
 // the state's texture bindings through the texture manager on first use.
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 void FreeBlock_00806C40(void *p, int size);   // 0x00800EC0
 
@@ -155,13 +153,6 @@ struct tTextureManagerRef_00806C40
 	cIS3DTextureManager_00806C40 *operator->() { return p; }
 };
 
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x0_00806C40(); virtual void vfn_0x4_00806C40(); virtual void vfn_0x8_00806C40(); virtual void vfn_0xc_00806C40();
-	virtual void vfn_0x10_00806C40();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void *out);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 __forceinline cS3DTextureBinding_00806C40 **ResetBinding_00806C40(sTextureSlot_00806C40 &slot)
@@ -235,7 +226,7 @@ bool cS3DResModel_00806C40::GetModelFrame(uint32_t frame, cS3DModelData_00806C40
 					tTextureManagerRef_00806C40 manager;
 					cIGZFramework *framework = RZGetFramework();
 					if (framework)
-						framework->GetSystemService(0x1ac0e11a, 0xfac0e219, &manager);
+						framework->GetSystemService(0x1ac0e11a, 0xfac0e219, reinterpret_cast<void **>(&manager));
 					if (!manager->GetTexture(slot.instance, ResetBinding_00806C40(slot)))
 					{
 						sResKey_00806C40 key(0x7ab50e44, const_cast<cIS3DResSource_00806C40 &>(source).GetGroup(), slot.instance);

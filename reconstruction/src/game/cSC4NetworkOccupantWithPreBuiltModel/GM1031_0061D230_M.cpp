@@ -1,4 +1,5 @@
 //@@block 0061D230
+#include "cS3DVector3.h"
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,8 +8,7 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct H8V { float x, y, z; };
-struct H8B { V4 V4 virtual void GetPos(H8V* v); };
+struct H8B { V4 V4 virtual void GetPos(cS3DVector3* v); };
 struct H8 {
     V4 V4 virtual bool Has(int f);
     H8B b4;
@@ -22,7 +22,7 @@ struct H8 {
 #pragma code_seg(".text$0061D230")
 void H8::Recompute()
 {
-    H8V p;
+    cS3DVector3 p;
     b4.GetPos(&p);
     float h;
     if (Has(0x1000000)) {

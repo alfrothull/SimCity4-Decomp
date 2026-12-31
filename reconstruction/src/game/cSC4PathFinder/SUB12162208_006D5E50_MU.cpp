@@ -1,8 +1,9 @@
+#include "cS3DVector3.h"
+
 float __cdecl G22Len_006D5E50(const float *a, const float *b);
 extern const float kZero_006D5E50_006D5E50;
 // cSC4PathFinder::DistanceToRectangle: distance from cell (x,z) to the rectangle [x0,x1]x[z0,z1]
-struct V3_6D5_006D5E50 { float x, y, z; };
-struct Segment_6D5_006D5E50 { V3_6D5_006D5E50 a; V3_6D5_006D5E50 b; };   // one aggregate: keeps a below b in the frame
+struct Segment_6D5_006D5E50 { cS3DVector3 a; cS3DVector3 b; };   // one aggregate: keeps a below b in the frame
 #pragma code_seg(".text$006D5E50")
 float __stdcall FUN_006d5e50_006D5E50(int x, int z, int x0, int z0, int x1, int z1)
 {

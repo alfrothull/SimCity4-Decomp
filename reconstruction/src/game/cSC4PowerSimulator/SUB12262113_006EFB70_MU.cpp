@@ -4,16 +4,8 @@
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
+#include "gzcom.h"
 
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 struct cRect_006EFB70 { int left, top, right, bottom; };
 struct cPoint_006EFB70 { int x, z; };
 class cISCPropertyHolder_006EFB70;

@@ -1,18 +1,16 @@
 // span loop: 16-bit 1555 destination blended (alpha = result >> 27) with 16-bit 1-5-5-5 texture expanded to 8888 * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_008342B0 { int bits; int stride; int w, h, f4, f5; };
+#include "GZDrawSoftRender.h"
 
 // 8888 -> 1555 through a component struct (unpack, then pack: both mask, as the original does)
-struct ARGB1555_008342B0 { unsigned a, r, g, b; };
-__forceinline void Unpack1555_008342B0(ARGB1555_008342B0 &p, unsigned c)
+__forceinline void Unpack1555_008342B0(cPixelChannels &p, unsigned c)
 {
     p.a = (c >> 16) & 0x8000;
     p.r = (c >> 9) & 0x7c00;
     p.g = (c >> 6) & 0x3e0;
     p.b = (c >> 3) & 0x1f;
 }
-__forceinline unsigned Pack1555_008342B0(const ARGB1555_008342B0 &p)
+__forceinline unsigned Pack1555_008342B0(const cPixelChannels &p)
 {
     return (p.a & 0xffff8000) + (p.r & 0x7c00) + (p.g & 0x3e0) + (p.b & 0x1f) | 0xffff0000;
 }
@@ -25,7 +23,7 @@ __forceinline unsigned Blend1555_008342B0(unsigned d, unsigned s, unsigned a)
 __forceinline unsigned Expand_008342B0(unsigned v) { unsigned t = (-(int)((v >> 15) & 1) & 0xff000000) + (((v & 0x1f) + ((v & 0x3e0) + (v & 0x7c00) * 8) * 8) * 8); return t + ((t >> 5) & 0x70707); }
 
 #pragma code_seg(".text$008342B0")
-extern "C" void __cdecl FUN_008342B0_008342B0(unsigned *spans, int count, SpanSurface_008342B0 dst, SpanSurface_008342B0 src,
+extern "C" void __cdecl FUN_008342B0_008342B0(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
                                      int, int, int, int, int, unsigned color, unsigned key)
 {
     do {
@@ -38,7 +36,7 @@ extern "C" void __cdecl FUN_008342B0_008342B0(unsigned *spans, int count, SpanSu
         for (int n = b - a; n != 0; --n) {
             if ((*s & 0x7fff) != key) {
                 unsigned c = MulColor(Expand_008342B0(*s), color);
-                ARGB1555_008342B0 p;
+                cPixelChannels p;
                 Unpack1555_008342B0(p, c);
                 unsigned pk = Pack1555_008342B0(p);
                 *d = (unsigned short)Blend1555_008342B0(*d, pk, c >> 27);

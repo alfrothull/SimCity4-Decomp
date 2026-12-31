@@ -4,7 +4,7 @@
 #include <string>
 #include <list>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
 #include "cIGZOStream.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
@@ -138,14 +138,6 @@ public:
 	int GetVersionPart(int index);    // 0x008916AB
 private:
 	char pad_0x00[0x24];
-};
-class cRZFile
-{
-public:
-	static bool FileExists(const cIGZString &path);                                // 0x00919E96
-	static bool DeleteFileByName(const cIGZString &path);                          // 0x0091A1A6
-	static bool Rename(const cIGZString &oldName, const cIGZString &newName);      // 0x0091A225
-	static bool MakeTempPathName(cIGZString &name, const cIGZString *suffix);      // 0x0091A497
 };
 bool operator!=(const cRZString &left, const cRZString &right);                   // 0x00454BB0
 
@@ -385,7 +377,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 			{
 				backupPath = savePath;
 				backupPath += '_';
-				if (cRZFile::FileExists(backupPath) && !cRZFile::DeleteFileByName(backupPath))
+				if (cRZFile::FileExists(backupPath) && !cRZFile::Remove(backupPath))
 					saved = false;
 				else if (!cRZFile::Rename(savePath, backupPath))
 					saved = false;
@@ -395,21 +387,21 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 				if (cRZFile::Rename(tempPath, savePath))
 				{
 					if (!backupPath.empty())
-						cRZFile::DeleteFileByName(backupPath);
+						cRZFile::Remove(backupPath);
 				}
 				else
 				{
-					cRZFile::DeleteFileByName(tempPath);
+					cRZFile::Remove(tempPath);
 					if (!backupPath.empty())
 						cRZFile::Rename(backupPath, savePath);
 					saved = false;
 				}
 				if (pathChanged && cRZFile::FileExists(path))
-					cRZFile::DeleteFileByName(path);
+					cRZFile::Remove(path);
 			}
 		}
 		if (!tempPath.empty())
-			cRZFile::DeleteFileByName(tempPath);
+			cRZFile::Remove(tempPath);
 		if (saved)
 			mpCity->SetCitySaveFilePath(savePath);
 		else

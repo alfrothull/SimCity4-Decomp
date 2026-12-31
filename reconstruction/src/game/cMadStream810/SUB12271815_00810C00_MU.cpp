@@ -1,5 +1,6 @@
 // flags: o2
 #include <vector>
+#include "cRZFile.h"
 // The game's vector takes the fill value of resize() by reference, the build's by value (as in 0x00471CF0 and 0x005A3FC0).
 template <class T> class cGameVector_00810C00 : public std::vector<T>
 {
@@ -12,27 +13,6 @@ public:
 			insert(end(), count - size(), value);
 	}
 	void resize(size_t count) { resize(count, T()); }
-};
-
-// slots used here: 11 cIGZFile::SeekToRelativePosition, 14 cIGZFile::Read
-class cIGZFile
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual int SeekToRelativePosition(int offset);
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual bool Read(void *buffer, unsigned int size);
 };
 
 struct sWaveFormat_00810C00                // same members and order as WAVEFORMATEX

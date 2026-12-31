@@ -4,21 +4,16 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "SC4Point.h"
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 void *AllocateObject_0051BDF0(unsigned int size);                     // 0x5E55E0
-struct tCurvePoint_0051BDF0
-{
-	tCurvePoint_0051BDF0(float px, float py) : x(px), y(py) {}
-	tCurvePoint_0051BDF0(const tCurvePoint_0051BDF0 &other) : x(other.x), y(other.y) {}
-	float x, y;
-};
 class cSC4ResponseCurve_0051BDF0
 {
 public:
-	unsigned int SetResponseCurveData(const std::vector<tCurvePoint_0051BDF0> &points);   // 0x5F4480
+	unsigned int SetResponseCurveData(const std::vector<SC4Point<float> > &points);   // 0x5F4480
 	char pad_0x00[0x10];                                 // TODO(layout): not used here
 };
 struct tControllerTemplate_0051BDF0
@@ -74,9 +69,9 @@ tControllerTemplate_0051BDF0 *CreateTemplateInstance_0051BDF0(const cRZString &n
 	controller->field_0x34 = -1;
 
 	{
-		std::vector<tCurvePoint_0051BDF0> curve;
-		curve.push_back(tCurvePoint_0051BDF0(0.0f, 1.0f));
-		curve.push_back(tCurvePoint_0051BDF0(24.0f, 1.0f));
+		std::vector<SC4Point<float> > curve;
+		curve.push_back(SC4Point<float>(0.0f, 1.0f));
+		curve.push_back(SC4Point<float>(24.0f, 1.0f));
 		controller->strength.SetResponseCurveData(curve);
 	}
 	result = controller;

@@ -1,7 +1,8 @@
+#define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+#include "cIGZFramework.h"
+#include "gzcom.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -32,7 +33,6 @@ public:
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -87,7 +87,6 @@ inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
 
 class cIGZString;
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

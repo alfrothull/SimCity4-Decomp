@@ -7,8 +7,12 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-typedef __int64 int64_t;
+#include "cIGZWin.h"
+#include "cIGZWinGen.h"
+#include "cIGZWinMgr.h"
+#include "cIGZWinSpinner.h"
+#include "cISC4City.h"
+#include "cISC4Simulator.h"
 
 // a localized string: a cRZString with its resource key
 class cSLString_00765C30 : public cRZString
@@ -17,54 +21,6 @@ public:
 	cSLString_00765C30(uint32_t group, uint32_t instance, bool load);   // 0x00603580
 private:
 	uint32_t mKey[3];
-};
-
-class cIGZWin
-{
-public:
-	virtual void vfn_0x00_00765C30();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_00765C30(); virtual void vfn_0x10_00765C30(); virtual void vfn_0x14_00765C30(); virtual void vfn_0x18_00765C30();
-	virtual void vfn_0x1C_00765C30(); virtual void vfn_0x20_00765C30(); virtual void vfn_0x24_00765C30(); virtual void vfn_0x28();
-	virtual cIGZWin *GetParentWin();   // +0x2C
-	virtual void vfn_0x30_00765C30(); virtual void vfn_0x34_00765C30(); virtual void vfn_0x38_00765C30(); virtual void vfn_0x3C_00765C30();
-	virtual void vfn_0x40_00765C30(); virtual void vfn_0x44_00765C30(); virtual void vfn_0x48_00765C30(); virtual void vfn_0x4C_00765C30();
-	virtual void vfn_0x50_00765C30(); virtual void vfn_0x54_00765C30(); virtual void vfn_0x58_00765C30();
-	virtual void vfn_0x5C();   // +0x5C
-	virtual void vfn_0x60_00765C30(); virtual void vfn_0x64_00765C30(); virtual void vfn_0x68_00765C30(); virtual void vfn_0x6C_00765C30();
-	virtual void vfn_0x70_00765C30(); virtual void vfn_0x74_00765C30(); virtual void vfn_0x78_00765C30(); virtual void vfn_0x7C_00765C30();
-	virtual void vfn_0x80_00765C30(); virtual void vfn_0x84_00765C30(); virtual void vfn_0x88_00765C30();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // +0x8C
-	virtual void vfn_0x90_00765C30();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **child);   // +0x94
-	virtual void vfn_0x98_00765C30(); virtual void vfn_0x9C_00765C30(); virtual void vfn_0xA0_00765C30();
-	virtual int GetW();   // +0xA4
-	virtual int GetH();   // +0xA8
-	virtual void vfn_0xAC_00765C30(); virtual void vfn_0xB0_00765C30(); virtual void vfn_0xB4_00765C30(); virtual void vfn_0xB8_00765C30();
-	virtual void vfn_0xBC_00765C30(); virtual void vfn_0xC0_00765C30(); virtual void vfn_0xC4_00765C30(); virtual void vfn_0xC8_00765C30();
-	virtual void vfn_0xCC_00765C30(); virtual void vfn_0xD0_00765C30(); virtual void vfn_0xD4_00765C30(); virtual void vfn_0xD8_00765C30();
-	virtual void vfn_0xDC_00765C30();
-	virtual void GZWinMoveTo(int x, int y);   // +0xE0
-	virtual void vfn_0xE4_00765C30(); virtual void vfn_0xE8_00765C30(); virtual void vfn_0xEC_00765C30(); virtual void vfn_0xF0_00765C30();
-	virtual void vfn_0xF4_00765C30(); virtual void vfn_0xF8_00765C30(); virtual void vfn_0xFC_00765C30(); virtual void vfn_0x100_00765C30();
-	virtual void vfn_0x104_00765C30(); virtual void vfn_0x108_00765C30();
-	virtual bool GetFlag(int flags);   // +0x10C
-	virtual void SetFlag(uint32_t flag, bool on);   // +0x110
-	virtual void vfn_0x114_00765C30(); virtual void vfn_0x118_00765C30(); virtual void vfn_0x11C_00765C30(); virtual void vfn_0x120_00765C30();
-	virtual void vfn_0x124_00765C30();
-	virtual void SetCaption(const cIGZString &caption);   // +0x128
-};
-class cIGZWinSpinner_00765C30
-{
-public:
-	virtual void vfn_0x00_00765C30();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_00765C30(); virtual void vfn_0x10_00765C30(); virtual void vfn_0x14_00765C30(); virtual void vfn_0x18_00765C30();
-	virtual void vfn_0x1C_00765C30(); virtual void vfn_0x20_00765C30();
-	virtual void SetValue(int value);   // +0x24
-	virtual void SetMinMax(int low, int high);   // +0x28
 };
 
 struct cLoanInfo_00765C30   // 0x20 bytes
@@ -76,7 +32,7 @@ struct cLoanInfo_00765C30   // 0x20 bytes
 	int64_t payment;   // +0x18, per month
 };
 
-class cISC4BudgetSimulator_00765C30
+class cISC4BudgetSimulator
 {
 public:
 	virtual void vfn_0x00_00765C30();
@@ -102,40 +58,8 @@ public:
 	virtual uint32_t GetLoanTimeInMonths();   // +0xBC
 	virtual int64_t GetMonthlyPaymentForLoan(int64_t amount);   // +0xC0
 };
-class cISC4City_00765C30
-{
-public:
-	virtual void vfn_0x00_00765C30(); virtual void vfn_0x04_00765C30(); virtual void vfn_0x08_00765C30(); virtual void vfn_0x0C_00765C30();
-	virtual void vfn_0x10_00765C30(); virtual void vfn_0x14_00765C30(); virtual void vfn_0x18_00765C30(); virtual void vfn_0x1C_00765C30();
-	virtual void vfn_0x20_00765C30(); virtual void vfn_0x24_00765C30(); virtual void vfn_0x28(); virtual void vfn_0x2C_00765C30();
-	virtual void vfn_0x30_00765C30(); virtual void vfn_0x34_00765C30(); virtual void vfn_0x38_00765C30(); virtual void vfn_0x3C_00765C30();
-	virtual void vfn_0x40_00765C30(); virtual void vfn_0x44_00765C30(); virtual void vfn_0x48_00765C30(); virtual void vfn_0x4C_00765C30();
-	virtual void vfn_0x50_00765C30(); virtual void vfn_0x54_00765C30(); virtual void vfn_0x58_00765C30(); virtual void vfn_0x5C();
-	virtual void vfn_0x60_00765C30(); virtual void vfn_0x64_00765C30(); virtual void vfn_0x68_00765C30(); virtual void vfn_0x6C_00765C30();
-	virtual void vfn_0x70_00765C30(); virtual void vfn_0x74_00765C30(); virtual void vfn_0x78_00765C30(); virtual void vfn_0x7C_00765C30();
-	virtual void vfn_0x80_00765C30(); virtual void vfn_0x84_00765C30(); virtual void vfn_0x88_00765C30(); virtual void vfn_0x8C_00765C30();
-	virtual void vfn_0x90_00765C30(); virtual void vfn_0x94_00765C30(); virtual void vfn_0x98_00765C30(); virtual void vfn_0x9C_00765C30();
-	virtual void vfn_0xA0_00765C30(); virtual void vfn_0xA4_00765C30(); virtual void vfn_0xA8_00765C30(); virtual void vfn_0xAC_00765C30();
-	virtual void vfn_0xB0_00765C30(); virtual void vfn_0xB4_00765C30(); virtual void vfn_0xB8_00765C30(); virtual void vfn_0xBC_00765C30();
-	virtual void vfn_0xC0_00765C30(); virtual void vfn_0xC4_00765C30(); virtual void vfn_0xC8_00765C30(); virtual void vfn_0xCC_00765C30();
-	virtual cISC4BudgetSimulator_00765C30 *GetBudgetSimulator();   // +0xD0
-};
-extern cISC4City_00765C30 *gpCity_00765C30;             // 0x00B43CEC
+extern cISC4City *gpCity_00765C30;             // 0x00B43CEC
 
-class cIGZWinGen_00765C30
-{
-public:
-	virtual void vfn_0x00_00765C30(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual cIGZWin *AsIGZWin();   // +0x0C
-};
-class cISC4Simulator_00765C30
-{
-public:
-	virtual void vfn_0x00_00765C30(); virtual void vfn_0x04_00765C30(); virtual void vfn_0x08_00765C30(); virtual void vfn_0x0C_00765C30();
-	virtual void vfn_0x10_00765C30(); virtual void vfn_0x14_00765C30(); virtual void vfn_0x18_00765C30(); virtual void vfn_0x1C_00765C30();
-	virtual void vfn_0x20_00765C30(); virtual void vfn_0x24_00765C30();
-	virtual void vfn_0x28();   // +0x28
-};
 class cModalWindowHost_00765C30
 {
 public:
@@ -151,24 +75,7 @@ public:
 	virtual void vfn_0x00_00765C30(); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual cIGZWin *AsIGZWin();   // +0x0C
 };
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_00765C30(); virtual void vfn_0x04_00765C30(); virtual void vfn_0x08_00765C30(); virtual void vfn_0x0C_00765C30();
-	virtual void vfn_0x10_00765C30(); virtual void vfn_0x14_00765C30(); virtual void vfn_0x18_00765C30(); virtual void vfn_0x1C_00765C30();
-	virtual void vfn_0x20_00765C30(); virtual void vfn_0x24_00765C30(); virtual void vfn_0x28(); virtual void vfn_0x2C_00765C30();
-	virtual void vfn_0x30_00765C30(); virtual void vfn_0x34_00765C30(); virtual void vfn_0x38_00765C30(); virtual void vfn_0x3C_00765C30();
-	virtual void vfn_0x40_00765C30(); virtual void vfn_0x44_00765C30(); virtual void vfn_0x48_00765C30(); virtual void vfn_0x4C_00765C30();
-	virtual void vfn_0x50_00765C30(); virtual void vfn_0x54_00765C30(); virtual void vfn_0x58_00765C30(); virtual void vfn_0x5C();
-	virtual void vfn_0x60_00765C30(); virtual void vfn_0x64_00765C30(); virtual void vfn_0x68_00765C30(); virtual void vfn_0x6C_00765C30();
-	virtual void vfn_0x70_00765C30(); virtual void vfn_0x74_00765C30(); virtual void vfn_0x78_00765C30(); virtual void vfn_0x7C_00765C30();
-	virtual void vfn_0x80_00765C30(); virtual void vfn_0x84_00765C30(); virtual void vfn_0x88_00765C30(); virtual void vfn_0x8C_00765C30();
-	virtual void vfn_0x90_00765C30();
-	virtual cIGZWin *GZSetFocus(cIGZWin *window);   // +0x94
-	virtual void vfn_0x98_00765C30(); virtual void vfn_0x9C_00765C30(); virtual void vfn_0xA0_00765C30();
-	virtual int32_t DoModalWin(cIGZWin *window);   // +0xA4
-};
-extern cISC4Simulator_00765C30 *gpSimulator_00765C30;   // 0x00B43D5C
+extern cISC4Simulator *gpSimulator_00765C30;   // 0x00B43D5C
 extern cModalWindowHost_00765C30 *gpModalControl_00765C30;             // 0x00B43CE0
 extern cISC4View3DWin_00765C30 *gpView3DWin_00765C30;           // 0x00B43DC4
 cIGZWinMgr *RZGetWindowManager_00765C30();              // 0x00913C46
@@ -183,8 +90,8 @@ private:
 	void RemoveLoanWindow_00765C30();                         // 0x00764CF0
 
 	char pad_0x00[0x10];
-	cRZAutoRefCount<cIGZWinGen_00765C30> mWindow; // +0x10
-	cRZAutoRefCount<cISC4BudgetSimulator_00765C30> mBudget;   // +0x14
+	cRZAutoRefCount<cIGZWinGen> mWindow; // +0x10
+	cRZAutoRefCount<cISC4BudgetSimulator> mBudget;   // +0x14
 	int pad_0x18;
 	std::vector<cLoanInfo_00765C30> mLoans;                   // +0x1C
 	char pad_0x28[0x180 - 0x28];
@@ -234,7 +141,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	window->GetChildWindowFromIDRecursive(0x0a4c3408)->SetCaption(emptyText);
 	window->GetChildWindowFromIDRecursive(0xca4c3429)->SetCaption(emptyText);
 
-	cRZAutoRefCount<cIGZWinSpinner_00765C30> amountSpinner;
+	cRZAutoRefCount<cIGZWinSpinner> amountSpinner;
 	if (window->GetChildAsRecursive(0x8a4c34d4, 0x612ce0c3, amountSpinner.AsPPVoid()))
 	{
 		int64_t available = mBudget->GetCurrentBorrowingLimit() - mBudget->GetTotalBorrowed();
@@ -300,7 +207,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	cRZAutoRefCount<cIGZWin> dialog_00765C30(window->GetChildWindowFromIDRecursive(0xca4c332d));
 	dialog_00765C30->SetFlag(1, true);
 	dialog_00765C30->SetFlag(0x800, true);
-	dialog_00765C30->vfn_0x5C();
+	dialog_00765C30->PullToFront();
 	dialog_00765C30->SetFlag(0x800, false);
 	dialog_00765C30->GetParentWin()->GetW();
 	dialog_00765C30->GZWinMoveTo((dialog_00765C30->GetParentWin()->GetW() - dialog_00765C30->GetW()) / 2, (dialog_00765C30->GetParentWin()->GetH() - dialog_00765C30->GetH()) / 2);
@@ -308,7 +215,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	gpCity_00765C30->GetBudgetSimulator()->GetCurrentMaxOutstandingBondsLimit();
 	if (mLoans.size() == gpCity_00765C30->GetBudgetSimulator()->GetCurrentMaxOutstandingBondsLimit())
 	{
-		cRZAutoRefCount<cIGZWinSpinner_00765C30> spinner;
+		cRZAutoRefCount<cIGZWinSpinner> spinner;
 		if (window->GetChildAsRecursive(0x8a4c34d4, 0x612ce0c3, spinner.AsPPVoid()))
 		{
 			spinner->SetMinMax(0, 0);
@@ -316,7 +223,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 			window->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, false);
 		}
 	}
-	gpSimulator_00765C30->vfn_0x28();
+	gpSimulator_00765C30->HiddenPause();
 	gpModalControl_00765C30->BeginModal(dialog_00765C30, true);
 	RZGetWindowManager_00765C30()->DoModalWin(dialog_00765C30);
 	if (dialog_00765C30->GetFlag(1))

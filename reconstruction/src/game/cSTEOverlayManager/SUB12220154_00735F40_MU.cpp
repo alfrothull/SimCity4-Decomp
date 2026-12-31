@@ -1,15 +1,11 @@
 // 00735F40: constructor of the decal/overlay record kept by cSTEOverlayManager
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 
 extern const float kDefaultComponent_00735F40;       // 0x00B4B3C8
 
-struct cS3DVector3_00735F40
-{
-	float x, y, z;
-	cS3DVector3_00735F40() {}
-	cS3DVector3_00735F40(const cS3DVector3_00735F40 &other) : x(other.x), y(other.y), z(other.z) {}
-};
-extern const cS3DVector3_00735F40 kWhite_00735F40;            // 0x00B0D4E4, (1, 1, 1)
+extern const cS3DVector3 kWhite_00735F40;            // 0x00B0D4E4, (1, 1, 1)
 
 struct cS3DVector4_00735F40
 {
@@ -49,7 +45,7 @@ struct cSTEOverlayRecord_00735F40   // TODO(layout)
 	cS3DMatrix4_00735F40 textureTransform_00735F40;           // +0x1c
 	cS3DMatrix4_00735F40 inverseTransform;           // +0x5c
 	float alpha;                            // +0x9c
-	cS3DVector3_00735F40 color;                      // +0xa0
+	cS3DVector3 color;                      // +0xa0
 	cRZAutoRefCount<cSTEOverlayResource_00735F40> resource;   // +0xac
 	cRZAutoRefCount<cSTEOverlayTexture_00735F40> texture;   // +0xb0
 };

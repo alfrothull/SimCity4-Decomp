@@ -10,23 +10,14 @@
 #include <vector>
 #include <string.h>
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistDBSegment.h"
 
 class cIGZString;
 class cIGZVariant;
 class cIGZSerializable;
 class cIGZOStream;
 class cIGZIStream;
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown
-{
-};
 
 class cIGZPersistDBRecord : public cIGZUnknown
 {

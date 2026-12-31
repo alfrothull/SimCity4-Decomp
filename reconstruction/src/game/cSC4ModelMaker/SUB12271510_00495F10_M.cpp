@@ -1,15 +1,9 @@
 //@@block 00495F10
 #include <stddef.h>
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
+#include "gzcom.h"
 #define SC4_ASSERT(name, condition) typedef char name[(condition) ? 1 : -1]
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t interfaceID, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 class cISC4Occupant : public cIGZUnknown
 {
 public:
@@ -44,13 +38,6 @@ public:
 };
 #define VFN4(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 #define VFN16(a) VFN4(a##0) VFN4(a##1) VFN4(a##2) VFN4(a##3)
-class cISC4Lot
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN16(0x4)
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual int vfn_0x8c();
-};
 class cISC4LotManager
 {
 public:
@@ -145,7 +132,7 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
             cISC4Lot *lot = DAT_00b43d08->GetLot(cellX, cellZ, 0);
             int state = 0;
             if (lot != 0)
-                state = lot->vfn_0x8c();
+                state = lot->GetCondition();
             ref.object->vfn_0x50();
             cISC4Occupant *occupant = ref.object;
             ApplyLotStateEffect(occupant, occupant->GetType(), state, state);

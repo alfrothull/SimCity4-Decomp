@@ -1,4 +1,5 @@
 #include <vector>
+#include "cRZRandom.h"
 //@@block 00705750
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,8 +9,7 @@
 struct XTract_00705750 { long type; int p1[6]; int n1c; int p2; int n24; int n28; int p3[2]; float score;
     char pad_0x38[0x7c - 0x38]; std::vector<int> a7c; std::vector<int> a88; std::vector<int> a94; };
 struct XMode_00705750 { V4 V1 virtual int Get(); };
-struct cRZRandom_00705750 { double RandomDoubleUniform(); };
-extern cRZRandom_00705750 gXRandom_00705750;
+extern cRZRandom gXRandom_00705750;
 struct cSC4TractDeveloper_00705750 {
     char pad_u1[0x50]; float w50, w54, w58, w5c; char pad_0x60[0x80 - 0x60]; XMode_00705750* mode; char pad_0x84[0xe4 - 0x84];
     std::vector<XTract_00705750*> tracts;

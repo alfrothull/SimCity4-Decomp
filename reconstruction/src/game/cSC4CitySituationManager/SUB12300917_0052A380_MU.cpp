@@ -2,6 +2,7 @@
 #include <list>
 #include <vector>
 #include <hash_set>
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 
 class cISC4Automaton_0052A380
@@ -65,52 +66,6 @@ public:
 	virtual void ReleaseAutomatonSet(cAutomatonSet_0052A380 &automata);   // +0x84
 };
 extern cISC4AutomataManager_0052A380 *gAutomataManager_0052A380;   // 0x00B43D44
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	// 0x0054DB10
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (&other != this)
-		{
-			T *old = p;
-			T *object = other.p;
-			if (object != old)
-			{
-				if (object)
-					object->AddRef();
-				p = object;
-				if (old)
-					old->Release();
-			}
-		}
-		return *this;
-	}
-	// 0x005447B0
-	cRZAutoRefCount &operator=(T *object)
-	{
-		if (object != p)
-		{
-			T *old = p;
-			if (object)
-				object->AddRef();
-			p = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	operator T *() const { return p; }
-	T *p;
-};
 
 struct cSituationEntry_0052A380
 {

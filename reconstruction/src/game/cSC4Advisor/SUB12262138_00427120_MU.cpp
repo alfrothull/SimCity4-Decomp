@@ -1,52 +1,11 @@
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4MySim.h"
+#include "cISC4Occupant.h"
 
 // smart pointer; the assignment from a pointer is called as an out-of-line copy (0x005447B0, not byte-verified here)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &src) : p(src.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
 
-	T *p;
-};
-
-class cISC4Occupant_00427120 : public cIGZUnknown
-{
-public:
-};
-class cISC4BuildingOccupant_00427120 : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant_00427120 *AsOccupant();   // 0x0c
-};
 class cISC4OccupantHit_00427120 : public cIGZUnknown
 {
 public:
@@ -95,9 +54,9 @@ public:
 	virtual void vfn_0xb4_00427120();
 	virtual void vfn_0xb8_00427120();
 	virtual void vfn_0xbc_00427120();
-	virtual cISC4BuildingOccupant_00427120 *AsBuildingOccupant();   // 0xc0
+	virtual cISC4BuildingOccupant *AsBuildingOccupant();   // 0xc0
 };
-class cISC4OccupantManager_00427120
+class cISC4OccupantManager
 {
 public:
 	virtual void vfn_0x00_00427120();
@@ -111,7 +70,7 @@ public:
 class cISC4SimView_00427120 : public cIGZUnknown
 {
 public:
-	virtual cISC4Occupant_00427120 *GetOccupant();   // 0x0c
+	virtual cISC4Occupant *GetOccupant();   // 0x0c
 	virtual void vfn_0x10_00427120();
 	virtual void vfn_0x14_00427120();
 	virtual void vfn_0x18_00427120();
@@ -125,7 +84,7 @@ public:
 	virtual void vfn_0x38_00427120();
 	virtual void vfn_0x3c_00427120();
 	virtual void vfn_0x40_00427120();
-	virtual void SetOccupant(cISC4Occupant_00427120 *occupant);   // 0x44
+	virtual void SetOccupant(cISC4Occupant *occupant);   // 0x44
 };
 
 struct cCell_00427120
@@ -141,7 +100,7 @@ inline bool operator!=(const cCell_00427120 &a, const cCell_00427120 &b) { retur
 // (the implicit copy constructor is the copy at 0x00425890)
 struct cLocation_00427120
 {
-	cRZAutoRefCount<cISC4Occupant_00427120> occupant;   // 0x00
+	cRZAutoRefCount<cISC4Occupant> occupant;   // 0x00
 	float x;                                   // 0x04
 	float z;                                   // 0x08
 	cCell_00427120 cell;                                // 0x0c
@@ -152,7 +111,7 @@ struct cLocation_00427120
 	int field_0x24;
 
 	cLocation_00427120();                                // 0x00431320
-	bool SetByOccupant(cISC4Occupant_00427120 *source);  // 0x00431430
+	bool SetByOccupant(cISC4Occupant *source);  // 0x00431430
 };
 class cSC4MySimDispatch_00427120 : public cIGZUnknown
 {
@@ -168,12 +127,7 @@ public:
 	int field_0x5c;
 	char pad_0x60[0xb8 - 0x60];
 };
-class cISC4MySim_00427120
-{
-public:
-	virtual void vfn_0x00_00427120();
-};
-class cSC4MySim_00427120 : public cSC4Advisor_00427120, public cISC4MySim_00427120   // the cISC4MySim_00427120 part starts at 0xb8
+class cSC4MySim_00427120 : public cSC4Advisor_00427120, public cISC4MySim   // the cISC4MySim part starts at 0xb8
 {
 public:
 	bool SetViewEnabled(bool enable);
@@ -188,21 +142,21 @@ public:
 	char pad_0x24c[0x298 - 0x24c];
 	int field_0x298;
 };
-extern cISC4OccupantManager_00427120 *DAT_00b43d08_00427120;
-void SC4SendMessage2_00427120(uint32_t message, int data1, int data2, int data3, int data4, cISC4MySim_00427120 *sender);   // 0x005F98C0
+extern cISC4OccupantManager *DAT_00b43d08_00427120;
+void SC4SendMessage2_00427120(uint32_t message, int data1, int data2, int data3, int data4, cISC4MySim *sender);   // 0x005F98C0
 #pragma code_seg(".text$00427120")
 // turns the sim's view on or off; when it goes on, the sim moves to the occupant that the view shows
 bool cSC4MySim_00427120::SetViewEnabled(bool enable)
 {
 	if (dispatch && enable)
 	{
-		cRZAutoRefCount<cISC4Occupant_00427120> occupant(view->GetOccupant());
+		cRZAutoRefCount<cISC4Occupant> occupant(view->GetOccupant());
 		cLocation_00427120 location;
 		location.SetByOccupant(occupant);
 		cISC4OccupantHit_00427120 *hit = DAT_00b43d08_00427120->GetOccupantAt(location.cell.x, location.cell.z, 0);
 		if (hit)
 		{
-			cISC4BuildingOccupant_00427120 *building = hit->AsBuildingOccupant();
+			cISC4BuildingOccupant *building = hit->AsBuildingOccupant();
 			if (building)
 			{
 				occupant = building->AsOccupant();

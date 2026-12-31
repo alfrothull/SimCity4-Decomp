@@ -3,8 +3,8 @@
 #include <vector>
 #include <list>
 #include <math.h>
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
-typedef unsigned int uint32_t;
 
 extern float DAT_00b46778_0064D510;                 // the coordinate a new vector starts with
 extern float DAT_00b46760, DAT_00b4675c;   // cell size in x and z
@@ -42,13 +42,6 @@ typedef std::vector<cS3DVector3> tWirePoints_0064D510;
 typedef std::vector<tWirePoints_0064D510> tWireList_0064D510;
 
 #define VFN4(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-class cISTETerrain
-{
-public:
-	VFN4(0x00) VFN4(0x01) VFN4(0x02) VFN4(0x03) VFN4(0x04) VFN4(0x05) VFN4(0x06) VFN4(0x07)
-	virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual bool CellHasWater(uint32_t cellX, uint32_t cellZ);   // +0x88
-};
 extern cISTETerrain *DAT_00b43cf4_0064D510;
 
 class cISC4PowerPoleOccupant

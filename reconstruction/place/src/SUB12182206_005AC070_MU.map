@@ -5,7 +5,7 @@ L __real@47400000
 S .rdata~10 .rdata$00AA0EF8
 R __real@4b400000
 R __real@3f000000
-R ?AsPPVoid@?$cRZAutoRefCount@UcISC4VisualEffect_005AD890@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4VisualEffect@@@@QAEPAPAXXZ
 R __real@0000000000000000
 R __real@40c90fdb
 R __real@3ff0000000000000

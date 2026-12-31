@@ -1,12 +1,20 @@
+#include "cISC4Occupant.h"
+#include "cISCPropertyHolder.h"
+#include "cGZPersistResourceKey.h"
 // cSC4ModelMaker_0048F380: apply the lot state effect to the models of an occupant, with its three
 // file-static helpers 0048F380 / 004906B0 / 00490820 (model set in eax), which compile with
 // that convention only next to their caller.
+#include "cRZAutoRefCount.h"
+#include "cIGZFramework.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISC4NetworkOccupant.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-typedef unsigned int uint32_t;
 void *OperatorNew_0048F380(uint32_t);
 void OperatorDelete_0048F380(void *);
 struct cGZTexture_0048F380 { void AddRef(); void Release(); };
@@ -47,12 +55,10 @@ struct ModelInstanceBuffer_0048F380 {
         return heap;
     }
 };
-struct cGZPersistResourceKey { uint32_t type, group, inst; };
 struct MaterialInfo_0048F380 { uint32_t group, inst; uint32_t extra[5]; };
 // interface 0xFAC0E219 of cS3DTextureBindingFactory
 struct cITextureBindingFactory_0048F380 { V4 V1 V1 virtual bool GetBinding(cGZPersistResourceKey *k, TexturePtr_0048F380 *t); V1 virtual void GetBindingInfo(uint32_t id, MaterialInfo_0048F380 *info); };
 struct TextureBindingFactoryPtr_0048F380 { cITextureBindingFactory_0048F380 *p; TextureBindingFactoryPtr_0048F380() : p(0) {} ~TextureBindingFactoryPtr_0048F380(); };
-struct cIGZFramework { V4 V1 virtual bool GetClassObject(uint32_t clsid, uint32_t iid, TextureBindingFactoryPtr_0048F380 *out); };
 cIGZFramework *RZGetFramework();
 struct SimulationClock_0048F380 { char pad[0x44]; float v; };
 struct cISC4App_0048F380 { char pad[0x24]; SimulationClock_0048F380 *p; };
@@ -125,7 +131,7 @@ static __declspec(noinline) bool ApplyModelEffect_0048F380(cISC4ModelInstanceSet
 {
     TextureBindingFactoryPtr_0048F380 factory;
     if (cIGZFramework *c = RZGetFramework())
-        c->GetClassObject(0x1ac0e11a, 0xfac0e219, &factory);
+        c->GetSystemService(0x1ac0e11a, 0xfac0e219, reinterpret_cast<void **>(&factory));
     if (!factory.p)
         return false;
     uint32_t n = r->Count();
@@ -150,7 +156,7 @@ static __declspec(noinline) bool ApplyModelEffect_0048F380(cISC4ModelInstanceSet
                             cGZPersistResourceKey k;
                             k.type = 0x7ab50e44;
                             k.group = info.group;
-                            k.inst = info.inst + base;
+                            k.instance = info.inst + base;
                             bool ok = factory.p->GetBinding(&k, &t);
                             if (ok) {
                                 it->inst = info.inst + base;
@@ -182,23 +188,10 @@ struct cISCPropertyValue_0048F380 { V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual char *
 struct cISCProperty_0048F380 { V4 V1 virtual cISCPropertyValue_0048F380 *GetPropertyValue(); };
 struct cISCPropertyHolder_0048F380 { V4 V4 V1 virtual cISCProperty_0048F380 *GetProperty(uint32_t); };
 struct cISC4Occupant_0048F380 { virtual bool QI(uint32_t, void **); V4 V1 virtual cISCPropertyHolder_0048F380 *AsPropertyHolder(); V4 virtual void GetBoundingCityCells(int *cells); V4 V1 V1 V1 virtual cISC4ModelInstanceSet_0048F380 *GetPlaceableObject(); };
-struct cISC4BuildingOccupant_0048F380 { V1 V1 virtual void Release(); V4 V4 V4 V1 virtual bool vfn_0x40(); };   // +0x40, used here as "is powered"
-struct cISC4NetworkOccupant_0048F380 { V1 V1 virtual void Release(); V16 V16 V16 V4 V4 V1 virtual bool IsLit(); };   // +0xf0
 struct cISC4PropOccupant_0048F380 { V1 V1 virtual void Release(); virtual cISC4Occupant_0048F380 *AsOccupant(); };
-struct cISC4Lot_0048F380 { V16 V16 V16 virtual cISC4BuildingOccupant_0048F380 *GetBuilding(); };
-struct cISC4LotManager_0048F380 { V4 V1 V1 virtual cISC4Lot_0048F380 *GetLot(int x, int z, int flags); };
-template <class T> struct cRZAutoRefCount {
-    T *p;
-    cRZAutoRefCount() : p(0) {}
-    cRZAutoRefCount(T *object) : p(object) { if (p) p->AddRef(); }
-    T *operator->() const { return p; }
-    operator T *() const { return p; }
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    void **AsPPVoid();
-};
 bool GetPropertyBool_0048F380(cISCPropertyHolder_0048F380 *, uint32_t, bool *);
 struct cSC4ModelMaker_0048F380 {
-    char pad_0x00[0x68]; cISC4LotManager_0048F380 *lotManager; char pad_0x6c[0xd0 - 0x6c]; cGZTexture_0048F380 *effectTextures[5];
+    char pad_0x00[0x68]; cISC4LotManager *lotManager; char pad_0x6c[0xd0 - 0x6c]; cGZTexture_0048F380 *effectTextures[5];
     void LoadEffectTexture_0048F380(int);
     bool ChangeModels_0048F380(cISC4Occupant_0048F380 *, uint32_t, int);
     bool ApplyLotStateEffect(cISC4Occupant_0048F380 *occupant, int, int state, int);
@@ -242,12 +235,12 @@ bool cSC4ModelMaker_0048F380::ApplyLotStateEffect(cISC4Occupant_0048F380 *occupa
         break;
     case 0:
     {
-        cRZAutoRefCount<cISC4BuildingOccupant_0048F380> building;
-        cRZAutoRefCount<cISC4NetworkOccupant_0048F380> network;
+        cRZAutoRefCount<cISC4BuildingOccupant> building;
+        cRZAutoRefCount<cISC4NetworkOccupant> network;
         cRZAutoRefCount<cISC4PropOccupant_0048F380> prop;
         bool powered = false;
         if (occupant->QI(0x87dda3a9, building.AsPPVoid()))
-            powered = building->vfn_0x40();
+            powered = building->IsLit();
         else if (occupant->QI(0xa821ef94, network.AsPPVoid()))
             powered = network->IsLit();
         else if (occupant->QI(0xe9793a65, prop.AsPPVoid()))
@@ -257,12 +250,12 @@ bool cSC4ModelMaker_0048F380::ApplyLotStateEffect(cISC4Occupant_0048F380 *occupa
             {
                 int rect[4];
                 prop->AsOccupant()->GetBoundingCityCells(rect);
-                cISC4Lot_0048F380 *lot = lotManager->GetLot((rect[0] + rect[2]) >> 1, (rect[1] + rect[3]) >> 1, 0);
+                cISC4Lot *lot = lotManager->GetLot((rect[0] + rect[2]) >> 1, (rect[1] + rect[3]) >> 1, 0);
                 if (lot)
                 {
-                    cISC4BuildingOccupant_0048F380 *lotBuilding = lot->GetBuilding();
+                    cISC4BuildingOccupant *lotBuilding = lot->GetBuilding();
                     if (lotBuilding)
-                        powered = lotBuilding->vfn_0x40();
+                        powered = lotBuilding->IsLit();
                 }
             }
         }

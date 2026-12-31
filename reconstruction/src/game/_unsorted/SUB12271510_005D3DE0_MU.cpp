@@ -1,8 +1,7 @@
 #include <map>
 #include <algorithm>
-
-typedef unsigned int uint32_t;
-typedef int int32_t;
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistDBSerialRecord.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -35,41 +34,6 @@ public:
 	T *p;
 };
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
-
-// The database record below a write stream; only the position calls are used here.
-class cIGZPersistDBSerialRecord_005D3DE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_005D3DE0(); virtual void vfn_0x10_005D3DE0(); virtual void vfn_0x14_005D3DE0(); virtual void vfn_0x18_005D3DE0();
-	virtual void vfn_0x1c_005D3DE0(); virtual void vfn_0x20_005D3DE0(); virtual void vfn_0x24_005D3DE0(); virtual void vfn_0x28_005D3DE0();
-	virtual void vfn_0x2c_005D3DE0(); virtual void vfn_0x30_005D3DE0(); virtual void vfn_0x34_005D3DE0(); virtual void vfn_0x38_005D3DE0();
-	virtual void vfn_0x3c_005D3DE0(); virtual void vfn_0x40_005D3DE0(); virtual void vfn_0x44_005D3DE0(); virtual void vfn_0x48_005D3DE0();
-	virtual void vfn_0x4c_005D3DE0(); virtual void vfn_0x50_005D3DE0(); virtual void vfn_0x54_005D3DE0(); virtual void vfn_0x58_005D3DE0();
-	virtual void vfn_0x5c_005D3DE0(); virtual void vfn_0x60_005D3DE0(); virtual void vfn_0x64_005D3DE0(); virtual void vfn_0x68_005D3DE0();
-	virtual void vfn_0x6c_005D3DE0(); virtual void vfn_0x70_005D3DE0(); virtual void vfn_0x74_005D3DE0(); virtual void vfn_0x78_005D3DE0();
-	virtual void vfn_0x7c_005D3DE0(); virtual void vfn_0x80_005D3DE0(); virtual void vfn_0x84_005D3DE0(); virtual void vfn_0x88_005D3DE0();
-	virtual void vfn_0x8c_005D3DE0(); virtual void vfn_0x90_005D3DE0(); virtual void vfn_0x94_005D3DE0(); virtual void vfn_0x98_005D3DE0();
-	virtual void vfn_0x9c_005D3DE0(); virtual void vfn_0xa0_005D3DE0(); virtual void vfn_0xa4_005D3DE0(); virtual void vfn_0xa8_005D3DE0();
-	virtual void vfn_0xac_005D3DE0(); virtual void vfn_0xb0_005D3DE0(); virtual void vfn_0xb4_005D3DE0(); virtual void vfn_0xb8_005D3DE0();
-	virtual void vfn_0xbc_005D3DE0(); virtual void vfn_0xc0_005D3DE0(); virtual void vfn_0xc4_005D3DE0(); virtual void vfn_0xc8_005D3DE0();
-	virtual void vfn_0xcc_005D3DE0(); virtual void vfn_0xd0_005D3DE0(); virtual void vfn_0xd4_005D3DE0();
-	virtual uint32_t GetPosition();
-	virtual bool SeekAbsolute(uint32_t position);
-};
-
 class cISC4DBSegmentOStream_005D3DE0 : public cIGZUnknown
 {
 public:
@@ -82,7 +46,7 @@ public:
 	virtual bool GetError();
 	virtual void vfn_0x4c_005D3DE0(); virtual void vfn_0x50_005D3DE0(); virtual void vfn_0x54_005D3DE0(); virtual void vfn_0x58_005D3DE0();
 	virtual void vfn_0x5c_005D3DE0();
-	virtual cIGZPersistDBSerialRecord_005D3DE0 *GetRecord();
+	virtual cIGZPersistDBSerialRecord *GetRecord();
 };
 
 class cIGZSerializable_005D3DE0 : public cIGZUnknown
@@ -132,7 +96,7 @@ class cGZDBSegmentPackedFile_005D3DE0_005D3DE0 : public cRZBaseUnknown_005D3DE0_
 {
 public:
 	virtual bool SaveObjects();
-	bool CalculateChecksum_005D3DE0(cIGZPersistDBSerialRecord_005D3DE0 *record, uint32_t length, uint32_t *checksum);
+	bool CalculateChecksum_005D3DE0(cIGZPersistDBSerialRecord *record, uint32_t length, uint32_t *checksum);
 
 	bool mWriting;
 	tClassMap_005D3DE0 mPending;
@@ -167,7 +131,7 @@ bool cGZDBSegmentPackedFile_005D3DE0_005D3DE0::SaveObjects()
 				cGZPersistResourceKey key((*current).first, 0x299b2d1b, 0);
 				if (mSegment->OpenOStream(key, stream.AsPPObj(), false))
 				{
-					cIGZPersistDBSerialRecord_005D3DE0 *record = stream->GetRecord();
+					cIGZPersistDBSerialRecord *record = stream->GetRecord();
 					for (tObjectMap_005D3DE0::iterator objectIt = entry.objects.begin(), lastObject = entry.objects.end(); objectIt != lastObject; )
 					{
 						uint32_t start = record->GetPosition();

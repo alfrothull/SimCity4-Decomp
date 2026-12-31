@@ -2,6 +2,7 @@
 #include <list>
 #include <vector>
 #include <math.h>
+#include "cS3DVector3.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -9,7 +10,6 @@ typedef unsigned char uint8_t;
 #define SLOTS4_006FD260(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16_006FD260(a) SLOTS4_006FD260(a##0) SLOTS4_006FD260(a##1) SLOTS4_006FD260(a##2) SLOTS4_006FD260(a##3)
 
-struct cS3DVector3_006FD260 { float x, y, z; };
 struct cCell_006FD260 { uint32_t x, z; };
 struct cCurvePoint_006FD260 { float x, y; };
 
@@ -44,7 +44,7 @@ public:
 	SLOTS4_006FD260(vfn_a) virtual void vfn_0x10_006FD260(); virtual void vfn_0x14_006FD260();
 	virtual cISCPropertyHolder_006FD260 *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_006FD260();
-	virtual void GetPosition_006FD260(cS3DVector3_006FD260 *position);  // +0x20
+	virtual void GetPosition_006FD260(cS3DVector3 *position);  // +0x20
 };
 
 template <class T> class cSC4SimGrid_006FD260

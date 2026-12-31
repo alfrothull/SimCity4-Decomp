@@ -1,16 +1,9 @@
 #include <list>
 #include <vector>
 #include "cRZRect.h"
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *p) : object(p) { if (object) object->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T *object;
-};
 class cISC4Lot_0072E080
 {
 public:

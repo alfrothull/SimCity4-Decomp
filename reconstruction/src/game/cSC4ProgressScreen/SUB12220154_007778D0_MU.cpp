@@ -3,6 +3,8 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZTimer.h"
+#include "cIGZFont.h"
 // cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
@@ -96,28 +98,12 @@ protected:
 };
 // A pixel format passed by value.
 struct tSurfaceFormat_007778D0 { int type, flags; tSurfaceFormat_007778D0(int t, int f) : type(t), flags(f) {} tSurfaceFormat_007778D0(const tSurfaceFormat_007778D0 &o) : type(o.type), flags(o.flags) {} };
-class cIGZFont_007778D0
-{
-public:
-	virtual void vfn_0x00_007778D0();
-	virtual unsigned AddRef();   // +0x4
-	virtual unsigned Release();   // +0x8
-	virtual void vfn_0x0c_007778D0(); virtual void vfn_0x10_007778D0(); virtual void vfn_0x14_007778D0(); virtual void vfn_0x18_007778D0();
-	virtual void vfn_0x1c_007778D0(); virtual void vfn_0x20_007778D0(); virtual void vfn_0x24_007778D0(); virtual void vfn_0x28_007778D0();
-	virtual void vfn_0x2c_007778D0(); virtual void vfn_0x30_007778D0(); virtual void vfn_0x34_007778D0(); virtual void vfn_0x38_007778D0();
-	virtual void vfn_0x3c_007778D0(); virtual void vfn_0x40_007778D0(); virtual void vfn_0x44_007778D0(); virtual void vfn_0x48_007778D0();
-	virtual void vfn_0x4c_007778D0(); virtual void vfn_0x50_007778D0(); virtual void vfn_0x54_007778D0(); virtual void vfn_0x58_007778D0();
-	virtual void vfn_0x5c_007778D0(); virtual void vfn_0x60_007778D0(); virtual void vfn_0x64_007778D0(); virtual void vfn_0x68_007778D0();
-	virtual void vfn_0x6c_007778D0(); virtual void vfn_0x70_007778D0(); virtual void vfn_0x74_007778D0(); virtual void vfn_0x78_007778D0();
-	virtual void vfn_0x7c_007778D0(); virtual void vfn_0x80_007778D0(); virtual void vfn_0x84_007778D0(); virtual void vfn_0x88_007778D0();
-	virtual int GetLineHeight();   // +0x8C
-};
 class cIGZFontSystem_007778D0
 {
 public:
 	virtual void vfn_0x00_007778D0(); virtual void vfn_0x04_007778D0(); virtual void vfn_0x08_007778D0(); virtual void vfn_0x0c_007778D0();
 	virtual void vfn_0x10_007778D0();
-	virtual cIGZFont_007778D0 *GetFont(unsigned id);   // +0x14
+	virtual cIGZFont *GetFont(unsigned id);   // +0x14
 };
 class cIGZBuffer
 {
@@ -199,7 +185,6 @@ public:
 	char pad_0x08[0x28];
 };
 class cRandom_007778D0 { public: cRandom_007778D0(int seed); char pad_0x00[0x18]; };   // 0x913A5C
-class cRZTimer_007778D0 { public: void Restart(); void SetElapsedTime(float milliseconds); char pad_0x00[0x18]; };   // 0x8905C4, 0x890501
 bool LoadStringResource_007778D0(cRZString *out, unsigned group, unsigned instance, int flags);    // 0x603040
 void ShuffleStrings_007778D0(cRZString *first, cRZString *last, cRandom_007778D0 *random);                  // 0x777700
 // Declared without a body: the original calls this instantiation out of line.
@@ -214,8 +199,8 @@ public:
 	char pad_0x00[0xc];
 	cRZAutoRefCount<cIGZBuffer> buffer;         // +0x0C
 	char pad_0x10[8];
-	cRZAutoRefCount<cIGZFont_007778D0> titleFont;        // +0x18
-	cRZAutoRefCount<cIGZFont_007778D0> textFont;         // +0x1C
+	cRZAutoRefCount<cIGZFont> titleFont;        // +0x18
+	cRZAutoRefCount<cIGZFont> textFont;         // +0x1C
 	std::vector<cRZString> messages;            // +0x20
 	char pad_0x2c[0x68 - 0x2c];
 	int colors[4];                              // +0x68
@@ -226,7 +211,7 @@ public:
 	int lineHeight;                             // +0x94
 	cTextureRef_007778D0 texture;                        // +0x98
 	char pad_0x9c[4];
-	cRZTimer_007778D0 timer;                             // +0xA0
+	cRZTimer timer;                             // +0xA0
 	bool initialized;                           // +0xB8
 	bool alternateColors;                       // +0xB9
 };
@@ -283,7 +268,7 @@ void cTextTicker_007778D0::Init()
 		}
 		cRandom_007778D0 random(-1);
 		ShuffleStrings_007778D0(messages.begin(), messages.end(), &random);
-		timer.Restart();
+		timer.Start();
 		timer.SetElapsedTime(1000.0f);
 	}
 }

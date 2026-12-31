@@ -2,6 +2,7 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -27,19 +28,6 @@ public:
 	char pad_0x3c[0x42 - 0x3c];
 	bool field_0x42;
 	char pad_0x43[0xc0 - 0x43];
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type, uint32_t group, uint32_t instance) : type(type), group(group), instance(instance) {}
-	cGZPersistResourceKey &operator=(const cGZPersistResourceKey &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-		return *this;
-	}
 };
 
 class cSC4WinLotConfigurationEditor_00483B20

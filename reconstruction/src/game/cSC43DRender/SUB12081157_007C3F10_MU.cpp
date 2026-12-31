@@ -1,8 +1,9 @@
-struct V3_007C3F10 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct Obj_7C3F10_007C3F10 { virtual void v0_007C3F10(); virtual void v1_007C3F10(); virtual void v2_007C3F10(); virtual void v3(); virtual void v4(); virtual void v5_007C3F10(); virtual void v6_007C3F10(); virtual void v7_007C3F10(); virtual void Get(void *); };
-struct X { V3_007C3F10 s; V3_007C3F10 t; };
+struct X { cS3DVector3 s; cS3DVector3 t; };
 struct S_7C3F10_007C3F10 {
-    void G_7c1b30_007C3F10(V3_007C3F10 *, V3_007C3F10 *, int, int);
+    void G_7c1b30_007C3F10(cS3DVector3 *, cS3DVector3 *, int, int);
     void F(Obj_7C3F10_007C3F10 *o, int a, int b);
 };
 #pragma code_seg(".text$007C3F10")

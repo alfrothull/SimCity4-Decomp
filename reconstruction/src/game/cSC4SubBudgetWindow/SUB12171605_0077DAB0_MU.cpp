@@ -2,37 +2,45 @@
 #include <vector>
 #include <list>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZPersistResourceManager.h"
 
 class cSLString : public cRZString
 {
 public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual void FromChar(const char *otherStr);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual cIGZString &Sprintf(const char *format, ...);
 	cSLString(uint32_t group, uint32_t instance, int flag);   // 0x00603580
 	uint32_t type, group, instance;
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T* q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount& o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount& operator=(T* q)
-	{
-		if (p != q)
-		{
-			if (q) q->AddRef();
-			T* old = p;
-			p = q;
-			if (old) old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount& operator=(const cRZAutoRefCount& o) { return *this = o.p; }
-	void** AsPPVoid() { if (p) { T* old = p; p = 0; old->Release(); } return (void**)&p; }
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
 };
 class cIGZWin
 {
@@ -208,16 +216,7 @@ public:
 	virtual bool TestFlag(uint32_t flag);   // 0x9c
 };
 // allocator service of the list (0x00B20D58), as in the shared list allocator
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *DAT_00b20d58;   // 0x00B20D58
 
@@ -307,15 +306,6 @@ public:
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual cISCPropertyHolder* GetPropertyHolder();   // 0x1c
-};
-struct cGZPersistResourceKey { uint32_t type, group, instance; };
-class cIGZPersistResourceManager
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual bool GetResource(const cGZPersistResourceKey& key, uint32_t iid, void* ppv, int a, int b);   // 0x0c
 };
 class cISC4NeighborDealSim
 {
@@ -541,14 +531,14 @@ void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32
 	key.group = 0x7a4a8458;
 	key.instance = 0x6a469021;
 	unsigned int selected = 0;
-	DAT_00b43ca8->GetResource(key, 0xa52160f5, &res, 0, 0);
+	DAT_00b43ca8->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&res), 0, 0);
 	float scale = 1.0f;
 	cGZPersistResourceKey key2;
 	key2.type = 0x6534284a;
 	key2.group = 0xe7e2c2db;
 	key2.instance = 0xc911e35b;
 	cIGZPersistResource* res2;
-	if (DAT_00b43ca8->GetResource(key2, 0xa52160f5, &res2, 0, 0))
+	if (DAT_00b43ca8->GetResource(key2, 0xa52160f5, reinterpret_cast<void **>(&res2), 0, 0))
 	{
 		cISCPropertyHolder* holder = res2->GetPropertyHolder();
 		GetPropertyFloat(holder, 0x9135482, &scale);

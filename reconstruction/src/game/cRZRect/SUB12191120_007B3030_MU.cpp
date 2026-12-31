@@ -8,6 +8,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZLanguageUtility.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -127,12 +132,6 @@ public:
 	SLOT(0x18) SLOT(0x1c) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80) SLOT(0x84) SLOT(0x88)
 	virtual uint32_t DefaultText(uint32_t id);                      // +0x8c
 };
-class cIGZFramework
-{
-public:
-	SLOT4(0x0) SLOT(0x10)
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t riid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();                                 // 0x008793EC
 class cFontServicePtr
 {
@@ -161,12 +160,6 @@ public:
 	virtual void vfn_0x5c(int);
 	SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT(0x90) SLOT(0x94)
 	virtual void Blt(cIGZBuffer *image, const cRZRect &from, const cRZRect &to);   // +0x98
-};
-class cIGZCOM
-{
-public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08)
-	virtual bool GetClassObject(uint32_t clsid, uint32_t riid, void **object);      // +0x0c
 };
 cIGZCOM *RZGetCOM();                                             // 0x0090DDF1
 class cISC4RegionalCity
@@ -826,11 +819,6 @@ public:
     cIGZBuffer *buffer;                                          // +0x04
     char pad_0x08[0x30 - 8];
 };
-struct cGZPersistResourceKey
-{
-    uint32_t type, group, instance;
-    cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cISCPropertyHolder;
 class cISCResExemplar : public cIGZUnknown                       // iid 0xA52160F5
 {
@@ -844,26 +832,6 @@ public:
     virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppvObj, uint32_t, void *);   // +0x0C
 };
 extern cIGZPersistResourceManager *gResourceManager_007B4B80;             // 0x00B43CA8
-class cIGZLanguage : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void MakeNumberString(__int64 value, cIGZString &text);   // +0x48
-};
-class cIGZLanguageManager : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-    virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-    virtual cIGZLanguage *GetLanguageUtility(uint32_t id);              // +0x98
-};
 cIGZLanguageManager *RZGetLanguageManager();                     // 0x913D7A
 void SC4MakeMoneyString_007B4B80(__int64 amount, cIGZString &text);          // 0x5F9AB0
 bool GetPropertyValue_007B4B80(cISCPropertyHolder *properties, uint32_t id, int &value);   // 0x5FD450
@@ -927,7 +895,7 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
                 window->ShowWindow();
             }
         }
-        cIGZLanguage *language = RZGetLanguageManager()->GetLanguageUtility(0);
+        cIGZLanguageUtility *language = RZGetLanguageManager()->GetLanguageUtility(0);
         cRZString number;
         cIGZWin *residentialWindow = signpost->GetChildWindowFromIDRecursive(0x4a552003);
         if (residentialWindow)

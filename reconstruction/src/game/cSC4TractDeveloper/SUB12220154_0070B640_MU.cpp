@@ -2,7 +2,9 @@
 #include <list>
 #include <map>
 #include "cIGZVariant.h"
-template <class T> class cRZAutoRefCount;
+#include "cGZPersistResourceKey.h"
+#include "cRZRandom.h"
+#include "cRZAutoRefCount.h"
 struct cRZRect
 {
 	int left, top, right, bottom;
@@ -63,15 +65,6 @@ public:
 	virtual void vfn_0xcc_0070B640(); virtual void vfn_0xd0_0070B640(); virtual void vfn_0xd4_0070B640(); virtual void vfn_0xd8_0070B640();
 	virtual void SetPopulation(int purpose, int capacity);   // +0xDC
 };
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *object) : pointer(object) { if (pointer) pointer->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : pointer(other.pointer) { if (pointer) pointer->AddRef(); }
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	operator T *() const { return pointer; }
-	T *pointer;
-};
 class cISC4LotDeveloper_0070B640
 {
 public:
@@ -85,11 +78,6 @@ public:
 	virtual void vfn_0x00_0070B640(); virtual void vfn_0x04_0070B640(); virtual void vfn_0x08_0070B640(); virtual void vfn_0x0c_0070B640();
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640(); virtual void vfn_0x18_0070B640(); virtual void vfn_0x1c_0070B640();
 	virtual int GetConfiguration(int building);   // +0x20
-};
-struct cGZPersistResourceKey
-{
-	unsigned type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
 };
 class cISCProperty_0070B640
 {
@@ -120,9 +108,7 @@ public:
 	virtual bool GetResource(const cGZPersistResourceKey &key, unsigned iid, void **resource, int a, int b);   // +0x0C
 };
 extern cIGZPersistResourceManager_0070B640 *gResourceManager_0070B640;   // 0x00B43CA8
-class cRZRandom_0070B640 { public: unsigned RandomUint32Uniform(unsigned limit); };   // 0x009136B1
-extern cRZRandom_0070B640 gRandom_0070B640;   // 0x00B4AFD8
-struct cGZPersistResourceKey;
+extern cRZRandom gRandom_0070B640;   // 0x00B4AFD8
 class cISC4BuildingClassifier_0070B640
 {
 public:

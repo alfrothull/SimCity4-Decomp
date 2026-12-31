@@ -3,70 +3,9 @@
 #include "cIGZBuffer.h"
 #include "cIGZWin.h"
 #include "cIGZWinMgr.h"
+#include "cGZPersistResourceKey.h"
+#include "cISC4App.h"
 
-class cISC4App_0043A730 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0043A730();
-	virtual void vfn_0x10_0043A730();
-	virtual void vfn_0x14_0043A730();
-	virtual void vfn_0x18_0043A730();
-	virtual void vfn_0x1c_0043A730();
-	virtual void vfn_0x20_0043A730();
-	virtual void vfn_0x24_0043A730();
-	virtual void vfn_0x28_0043A730();
-	virtual void vfn_0x2c_0043A730();
-	virtual void vfn_0x30_0043A730();
-	virtual void vfn_0x34_0043A730();
-	virtual void vfn_0x38_0043A730();
-	virtual void vfn_0x3c_0043A730();
-	virtual void vfn_0x40_0043A730();
-	virtual void vfn_0x44_0043A730();
-	virtual void vfn_0x48_0043A730();
-	virtual void vfn_0x4c_0043A730();
-	virtual void vfn_0x50_0043A730();
-	virtual void vfn_0x54_0043A730();
-	virtual void vfn_0x58_0043A730();
-	virtual void vfn_0x5c_0043A730();
-	virtual void vfn_0x60_0043A730();
-	virtual void vfn_0x64_0043A730();
-	virtual void vfn_0x68_0043A730();
-	virtual void vfn_0x6c_0043A730();
-	virtual void vfn_0x70_0043A730();
-	virtual void vfn_0x74_0043A730();
-	virtual void vfn_0x78_0043A730();
-	virtual void vfn_0x7c_0043A730();
-	virtual void vfn_0x80_0043A730();
-	virtual void vfn_0x84_0043A730();
-	virtual void vfn_0x88_0043A730();
-	virtual void vfn_0x8c_0043A730();
-	virtual void vfn_0x90_0043A730();
-	virtual void vfn_0x94_0043A730();
-	virtual void vfn_0x98_0043A730();
-	virtual void vfn_0x9c_0043A730();
-	virtual void vfn_0xa0_0043A730();
-	virtual void vfn_0xa4_0043A730();
-	virtual void vfn_0xa8_0043A730();
-	virtual void vfn_0xac_0043A730();
-	virtual void vfn_0xb0_0043A730();
-	virtual void vfn_0xb4_0043A730();
-	virtual void vfn_0xb8_0043A730();
-	virtual void vfn_0xbc_0043A730();
-	virtual void vfn_0xc0_0043A730();
-	virtual void vfn_0xc4_0043A730();
-	virtual void vfn_0xc8_0043A730();
-	virtual void vfn_0xcc_0043A730();
-	virtual void vfn_0xd0_0043A730();
-	virtual void vfn_0xd4_0043A730();
-	virtual void vfn_0xd8_0043A730();
-	virtual void vfn_0xdc_0043A730();
-	virtual void vfn_0xe0_0043A730();
-	virtual void vfn_0xe4_0043A730();
-	virtual void vfn_0xe8_0043A730();
-	virtual void vfn_0xec_0043A730();
-	virtual void vfn_0xf0_0043A730();
-	virtual void GetMySimDirectory(cRZString &folder);   // 0xf4
-};
 class cISC4City_0043A730 : public cIGZUnknown
 {
 public:
@@ -152,11 +91,6 @@ public:
 	virtual cIGZWin *AsWin();   // 0x0c
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 // builds the window from its UI script and returns its interface
 bool __cdecl SC4CreateWindowFromScript_0043A730(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id, uint32_t iid, void **object);   // 0x005F9480
 
@@ -211,7 +145,7 @@ public:
 class cSC4MySim_0043A730 : public cSC4Advisor_0043A730, public cISC4MySim_0043A730   // the cISC4MySim_0043A730 part starts at 0xb8
 {
 };
-extern cISC4App_0043A730 *DAT_00b43c94_0043A730;
+extern cISC4App *DAT_00b43c94_0043A730;
 extern cISC4City_0043A730 *DAT_00b43cec_0043A730;
 
 class cSC4ViewInputControl_0043A730

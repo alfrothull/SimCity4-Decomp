@@ -4,6 +4,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 
 struct sScriptState_008BCD50;
 
@@ -31,11 +32,6 @@ public:
 // the script object of a state is stored in front of the state
 inline cIScriptObject_008BCD50 *&ScriptObjectOf_008BCD50(sScriptState_008BCD50 *state) { return reinterpret_cast<cIScriptObject_008BCD50 **>(state)[-1]; }
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object) = 0;    // +0x0c
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 enum { kThreadIsChild = 0x10 };

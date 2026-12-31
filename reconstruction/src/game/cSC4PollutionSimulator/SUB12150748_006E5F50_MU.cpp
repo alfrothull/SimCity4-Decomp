@@ -1,6 +1,10 @@
 //@@block 006E5F50
 #include <vector>
 #include <list>
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "gzcom.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -9,14 +13,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cIGZUnknown {
-public:
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-class cIGZMessageTarget2_006E5F50 : public cIGZUnknown {};
-class cIGZSerializable_006E5F50 : public cIGZUnknown {};
 class cISC4Occupant_006E5F50;
 typedef std::list<cISC4Occupant_006E5F50 *> OccupantList_006E5F50;
 
@@ -33,13 +29,6 @@ public:
     virtual void vfn_0xc_006E5F50();
     virtual void Shutdown();
 };
-class cIGZMessageServer2_006E5F50 : public cIGZUnknown {
-public:
-    virtual void vfn_0xc_006E5F50();
-    virtual void vfn_0x10_006E5F50();
-    virtual void vfn_0x14_006E5F50();
-    virtual void RemoveNotification(cIGZMessageTarget2_006E5F50 *target, unsigned long msgType);
-};
 class cISC4OccupantManager_006E5F50 {
 public:
     V16 V16 V16                                        // 0x00..0xbc
@@ -48,12 +37,12 @@ public:
 class cISC4SimulatorList_006E5F50 {                             // returned by city slot 0x29 (+0xa4)
 public:
     V4 V1 V1
-    virtual void RemoveSimulator(cIGZSerializable_006E5F50 *sim);    // +0x18
+    virtual void RemoveSimulator(cIGZSerializable *sim);    // +0x18
 };
 class cISC4AdvisorList_006E5F50 {                               // returned by city slot 0x32 (+0xc8)
 public:
     V16 V4
-    virtual void RemoveAdvisor(cIGZMessageTarget2_006E5F50 *target); // +0x50
+    virtual void RemoveAdvisor(cIGZMessageTarget2 *target); // +0x50
 };
 class cISC4City_006E5F50 {
 public:
@@ -80,7 +69,7 @@ public:
     virtual void vfn_0x0_006E5F50();
 };
 
-class cSC4PollutionSimulator_006E5F50 : public cSC4PollutionSimulatorBase_006E5F50, public cIGZMessageTarget2_006E5F50, public cIGZSerializable_006E5F50 {
+class cSC4PollutionSimulator_006E5F50 : public cSC4PollutionSimulatorBase_006E5F50, public cIGZMessageTarget2, public cIGZSerializable {
 public:
     bool Shutdown();
 
@@ -89,7 +78,7 @@ public:
     char pad_0x11[3];
     int pad_0x14;
     cIGZUnknown *pad_0x18_obj;          // 0x18
-    cIGZMessageServer2_006E5F50 *messageServer_; // 0x1c
+    cIGZMessageServer2 *messageServer_; // 0x1c
     cIGZUnknown *services_[6];          // 0x20
     cIGZUnknown *budgetDepartment_;     // 0x38
     int pending_;                       // 0x3c

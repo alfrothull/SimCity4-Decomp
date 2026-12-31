@@ -1,43 +1,10 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DTransform.h"
 
 // default fill value of an unset vector component
 extern float DAT_00b45298_0061E1A0;
 
-struct cS3DVector3_0061E1A0 {
-    float x, y, z;
-    cS3DVector3_0061E1A0() : x(DAT_00b45298_0061E1A0), y(DAT_00b45298_0061E1A0), z(DAT_00b45298_0061E1A0) {}
-    cS3DVector3_0061E1A0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    float &operator[](int i) { return (&x)[i]; }
-};
-struct cS3DMatrix3_0061E1A0 {
-    cS3DVector3_0061E1A0 rows[3];
-    cS3DMatrix3_0061E1A0() {}
-    void SetColumn_0061E1A0(int i, const cS3DVector3_0061E1A0 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-    void SetIdentity()
-    {
-        SetColumn_0061E1A0(0, cS3DVector3_0061E1A0(1.0f, 0.0f, 0.0f));
-        SetColumn_0061E1A0(1, cS3DVector3_0061E1A0(0.0f, 1.0f, 0.0f));
-        SetColumn_0061E1A0(2, cS3DVector3_0061E1A0(0.0f, 0.0f, 1.0f));
-    }
-};
-struct cS3DTransform_0061E1A0 {
-    unsigned char changeCount_0061E1A0;
-    unsigned char changeFlags_0061E1A0;
-    cS3DMatrix3_0061E1A0 rotation;    // +0x04
-    cS3DVector3_0061E1A0 position;    // +0x28
-    float scale;             // +0x34
-    cS3DTransform_0061E1A0() : changeCount_0061E1A0(0), changeFlags_0061E1A0(0) { SetIdentity(); }
-    void SetIdentity()
-    {
-        rotation.SetIdentity();
-        scale = 1.0f;
-        position.Set(0.0f, 0.0f, 0.0f);
-        changeFlags_0061E1A0 = 0;
-        changeCount_0061E1A0 = 0;
-    }
-};
 // cSC4Occupant_0061E1A0, laid out as in the integrated constructor 0x5E9220
 struct cOccupantInterface0_0061E1A0 { virtual void a0_0061E1A0() = 0; };
 struct cOccupantInterface1_0061E1A0 { virtual void b0_0061E1A0() = 0; };
@@ -76,7 +43,6 @@ struct cS3DModelInstanceBasic_0061E1A0 : public virtual cS3DModelInstanceBase_00
     cS3DModelInstanceBasic_0061E1A0();          // 0x801CF0
 };
 
-
 struct cISC4NetworkOccupant_0061E1A0            // vtable 0x00AA7DB8
 {
 	virtual void vfn_0x00_0061E1A0() = 0;
@@ -103,7 +69,7 @@ public:
 	virtual void own();
 	virtual void d0_0061E1A0();
 
-	cS3DTransform_0061E1A0 transform;           // +0x64
+	cS3DTransform transform;           // +0x64
 	int edgeData[24];                  // +0x9c
 	int field_0xfc;
 	int field_0x100;
@@ -142,11 +108,11 @@ public:
 	virtual void d0_0061E1A0();
 
 	int pad_0x178[3];
-	cS3DVector3_0061E1A0 field_0x184;
-	cS3DVector3_0061E1A0 field_0x190;
+	cS3DVector3 field_0x184;
+	cS3DVector3 field_0x190;
 	int field_0x19c;
 	int pad_0x1a0;
-	cS3DVector3_0061E1A0 field_0x1a4;
+	cS3DVector3 field_0x1a4;
 	int field_0x1b0_0061E1A0;
 	bool field_0x1b4_0061E1A0;
 	int field_0x1b8_0061E1A0;
@@ -159,9 +125,7 @@ public:
 };
 
 #pragma code_seg(".text$0061E1A0")
-cSC4NetworkOccupantWithPreBuiltModel_0061E1A0::cSC4NetworkOccupantWithPreBuiltModel_0061E1A0()
-	: field_0x1b0_0061E1A0(0), field_0x1b4_0061E1A0(false), field_0x1b8_0061E1A0(-1), field_0x1bc_0061E1A0(-1), field_0x1c0_0061E1A0(-1), field_0x1c1_0061E1A0(-1)
-{
+cSC4NetworkOccupantWithPreBuiltModel_0061E1A0::cSC4NetworkOccupantWithPreBuiltModel_0061E1A0() : field_0x184(DAT_00b45298_0061E1A0), field_0x190(DAT_00b45298_0061E1A0), field_0x1a4(DAT_00b45298_0061E1A0), field_0x1b0_0061E1A0(0), field_0x1b4_0061E1A0(false), field_0x1b8_0061E1A0(-1), field_0x1bc_0061E1A0(-1), field_0x1c0_0061E1A0(-1), field_0x1c1_0061E1A0(-1) {
 	field_0x16c = 0;
 	field_0x168 = 0;
 	networkFlags |= 0x400000;

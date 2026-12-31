@@ -1,4 +1,5 @@
-struct G158V_007D77C0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G158P_007D77C0;
 struct G158_007D77C0;
 struct G158_007D77C0 {
@@ -25,20 +26,20 @@ struct G158_007D77C0 {
   virtual void v20();
   virtual void v21();
   virtual void v22();
-  virtual G158V_007D77C0 Virt(const G158V_007D77C0 *in);
+  virtual cS3DVector3 Virt(const cS3DVector3 *in);
   char pad_0x4[0x1d4 - 4];
   char flag;
   float Sub6950(const G158P_007D77C0 *p);
-  G158V_007D77C0 *Sub68b0(G158V_007D77C0 *out, const G158V_007D77C0 *in, float f);
-  G158V_007D77C0 F(const G158V_007D77C0 *in, const G158P_007D77C0 *p);
+  cS3DVector3 *Sub68b0(cS3DVector3 *out, const cS3DVector3 *in, float f);
+  cS3DVector3 F(const cS3DVector3 *in, const G158P_007D77C0 *p);
 };
 #pragma code_seg(".text$007D77C0")
-G158V_007D77C0 G158_007D77C0::F(const G158V_007D77C0 *in, const G158P_007D77C0 *p)
+cS3DVector3 G158_007D77C0::F(const cS3DVector3 *in, const G158P_007D77C0 *p)
 {
     if (flag) {
         float f = Sub6950(p);
         if (f > 0.0f) {
-            G158V_007D77C0 t;
+            cS3DVector3 t;
             return Virt(Sub68b0(&t, in, f));
         }
     }

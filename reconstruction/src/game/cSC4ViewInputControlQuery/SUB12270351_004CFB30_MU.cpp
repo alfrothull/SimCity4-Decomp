@@ -2,9 +2,7 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
 
 // A string from the localized text resources.
 class cSLString_004CFB30 : public cRZString
@@ -27,17 +25,10 @@ struct cTrafficTrip_004CFB30
 	uint32_t travelTypes; // +0x28, one bit per travel type
 };
 
-class cISC4TrafficSource_004CFB30 : public cIGZUnknown
+class cISC4TrafficSource : public cIGZUnknown
 {
 public:
 	virtual const std::list<cTrafficTrip_004CFB30> &GetTripDataList() = 0;   // +0x0c
-};
-
-class cISC4Lot_004CFB30 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004CFB30() = 0;
-	virtual cISC4TrafficSource_004CFB30 *AsTrafficSource() = 0;   // +0x10
 };
 
 const int kTravelTypeCount = 9;
@@ -45,11 +36,11 @@ extern const uint32_t kTravelTypeNames_004CFB30[kTravelTypeCount];   // 0x00B096
 
 //@@block 004CFB30
 #pragma code_seg(".text$004CFB30")
-void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot_004CFB30 *occupant, cRZString &text)
+void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot *occupant, cRZString &text)
 {
 	if (occupant)
 	{
-		cISC4TrafficSource_004CFB30 *trafficSource = occupant->AsTrafficSource();
+		cISC4TrafficSource *trafficSource = occupant->AsTrafficSource();
 		if (trafficSource)
 		{
 			const std::list<cTrafficTrip_004CFB30> &trips = trafficSource->GetTripDataList();

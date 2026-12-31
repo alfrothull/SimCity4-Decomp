@@ -1,8 +1,8 @@
+#include "cRZTimer.h"
 //@@block 004F6140
 void *__cdecl FUN_0090cf54_004F6140(unsigned n);
 extern unsigned DAT_00b21ae8_004F6140;
 template <class T> struct W_prmw_004F6140 { T v; W_prmw_004F6140() {} W_prmw_004F6140(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004F6140 &operator=(T x) { v = x; return *this; } };
-struct RZTimer6_004F6140 { RZTimer6_004F6140(int units); char d[0x18]; };
 struct CritSec6_004F6140 { CritSec6_004F6140(); char d[8]; };
 struct P6_004F6140 { void *p; P6_004F6140() : p(0) {} };
 struct ListN6_004F6140 { ListN6_004F6140 *next; ListN6_004F6140 *prev; void *data; };
@@ -25,7 +25,7 @@ struct C6_004F6140 : IA6_004F6140, IB6_004F6140, IC6_004F6140 {
     bool m14_004F6140;
     int m18_004F6140;
     int pad1c;
-    RZTimer6_004F6140 m20_004F6140;
+    cRZTimer m20_004F6140;
     int m38_004F6140;
     CritSec6_004F6140 m3c;
     CritSec6_004F6140 m44;

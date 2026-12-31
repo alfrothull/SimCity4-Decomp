@@ -1,9 +1,9 @@
+#include "cRZTimer.h"
 // 0048E2B0 Loader_0048E2B0 ctor
 //@@block 0048E2B0
 void* __cdecl RZAlloc_0048E2B0(unsigned);
 extern void* g_vt_a8ed5c_0048E2B0[];
 template <class T> struct W_prmw_0048E2B0 { T v; W_prmw_0048E2B0() {} W_prmw_0048E2B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0048E2B0 &operator=(T x) { v = x; return *this; } };
-struct Timer_0048E2B0 { char d[0x18]; Timer_0048E2B0(int); };
 struct Thread { char d[8]; Thread(); };
 struct CS_0048E2B0 { char d[8]; CS_0048E2B0(); };
 template <class T> struct Px_0048E2B0 { T *p; Px_0048E2B0(T *x) : p(x) {} };
@@ -28,7 +28,7 @@ struct HM2_0048E2B0 { int fd4_0048E2B0; HMap_0048E2B0 m; HM2_0048E2B0() : fd4_00
 struct Loader_0048E2B0 {
     void* vt_0048E2B0; char f4_0048E2B0; char pad_u1[3]; int f8_0048E2B0, fc_0048E2B0, f10, f14, f18_0048E2B0, f1c_0048E2B0, f20, f24;
     char f28, f29_0048E2B0; char pad_0x2a[6];
-    Timer_0048E2B0 t30_0048E2B0, t48_0048E2B0; Thread th60; char f68_0048E2B0; char pad_0x69[3]; CS_0048E2B0 cs6c;
+    cRZTimer t30_0048E2B0, t48_0048E2B0; Thread th60; char f68_0048E2B0; char pad_0x69[3]; CS_0048E2B0 cs6c;
     LHead_0048E2B0 f74; A78_0048E2B0 g78; char f88_0048E2B0; char pad_0x89[3]; int f8c_0048E2B0, f90_0048E2B0, f94_0048E2B0;
     Spiral_0048E2B0 sp; int fc8_0048E2B0, fcc_0048E2B0, fd0_0048E2B0; HM2_0048E2B0 hm; int fec_0048E2B0; char ff0_0048E2B0; char pad_0xf1[3];
     Curve_0048E2B0 c0, c1, c2, c3, c4, c5, c6;

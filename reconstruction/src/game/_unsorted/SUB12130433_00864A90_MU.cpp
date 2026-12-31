@@ -1,8 +1,7 @@
 #include "sc4_mmx.h"
-struct Surf_00864A90_00864A90 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_00864A90_00864A90 { unsigned uo, vo; int c, d, e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 #pragma code_seg(".text$00864A90")
-void FUN_00864A90_00864A90(unsigned *r, int n, Surf_00864A90_00864A90 ds, Surf_00864A90_00864A90 ss, Fl_00864A90_00864A90 fl)
+void FUN_00864A90_00864A90(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
@@ -10,18 +9,18 @@ void FUN_00864A90_00864A90(unsigned *r, int n, Surf_00864A90_00864A90 ds, Surf_0
         r += 2;
         unsigned y = a >> 16;
         unsigned x = a & 0xffff;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned u = (x + fl.uo) % ss.w;
-        unsigned v = (y + fl.vo) % ss.h;
-        unsigned char *row = (unsigned char *)(v * ss.pitch + ss.p);
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned u = (x + fl.u) % ss.width;
+        unsigned v = (y + fl.v) % ss.height;
+        unsigned char *row = (unsigned char *)(v * ss.stride + ss.bits);
         unsigned char *s = row + u;
         for (int k = b - a; k; --k) {
-            if (fl.key) {
-                MulColor((*s << 24) + 0xffffff, fl.col);
+            if (fl.colorKey) {
+                MulColor((*s << 24) + 0xffffff, fl.color);
                 *d = 0xff;
             }
             ++d; ++s;
-            if (++u >= ss.w) { u = 0; s = row; }
+            if (++u >= ss.width) { u = 0; s = row; }
         }
     } while (--n);
     SC4_EMMS();

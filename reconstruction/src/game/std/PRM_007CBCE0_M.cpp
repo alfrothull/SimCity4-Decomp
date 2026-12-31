@@ -2,6 +2,7 @@
 // camera may scroll over from the four corners of the terrain, projected onto
 // the view plane, widened by 500 units and moved down by half a view.
 #include <vector>
+#include "cS3DVector3.h"
 
 struct Q267_007C61A0 {
     float x, y;
@@ -18,11 +19,6 @@ typedef Q267_007C61A0 cS3DVector2_007CCC60;
 namespace _STL {
 template <> Q267_007C61A0* __copy<Q267_007C61A0*, Q267_007C61A0*, int>(Q267_007C61A0*, Q267_007C61A0*, Q267_007C61A0*, const random_access_iterator_tag &, int*);
 }
-struct cS3DVector3_007CCC60 {
-    float x, y, z;
-    cS3DVector3_007CCC60() {}
-    cS3DVector3_007CCC60(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 
 // the camera's view transform: a rotation, its translation and a uniform scale
 struct cS3DTransform_007CCC60 {
@@ -38,7 +34,7 @@ public:
 
 class cSC4View3DWin_007CCC60 {
 public:
-    void GetCorner(int corner, cS3DVector3_007CCC60 &out);
+    void GetCorner(int corner, cS3DVector3 &out);
 };
 extern cSC4View3DWin_007CCC60 *DAT_00b43dd8;
 extern float DAT_00b4e268;
@@ -48,7 +44,7 @@ class cSC4CameraControl_007CCC60 {
 public:
     char pad_0x00[0xc];
     cS3DCamera_007CCC60 *camera;            // +0x0c
-    cS3DVector3_007CCC60 cameraPosition;    // +0x10
+    cS3DVector3 cameraPosition;    // +0x10
     char pad_0x1c[0x6c - 0x1c];
     float viewScale;              // +0x6c
     char pad_0x70[0x130 - 0x70];
@@ -59,7 +55,7 @@ public:
     char pad_0x144[4];
     bool mbScrollBounds;
     std::vector<cS3DVector2_007CCC60> mScrollBounds; // +0x14c
-    void WorldToPlane(const cS3DVector3_007CCC60 &world, cS3DVector2_007CCC60 &plane);
+    void WorldToPlane(const cS3DVector3 &world, cS3DVector2_007CCC60 &plane);
     void UpdateScrollBounds();
 };
 
@@ -67,9 +63,9 @@ public:
 // point's address went to this method, so its body was visible (it is defined
 // ahead of UpdateScrollBounds in the same class, 0x007CBCE0).
 #pragma code_seg(".text$007CBCE0")
-void cSC4CameraControl_007CCC60::WorldToPlane(const cS3DVector3_007CCC60 &world, cS3DVector2_007CCC60 &plane)
+void cSC4CameraControl_007CCC60::WorldToPlane(const cS3DVector3 &world, cS3DVector2_007CCC60 &plane)
 {
-    cS3DVector3_007CCC60 d;
+    cS3DVector3 d;
     d.x = world.x - cameraPosition.x;
     d.y = world.y - cameraPosition.y;
     d.z = world.z - cameraPosition.z;
@@ -88,10 +84,10 @@ void cSC4CameraControl_007CCC60::UpdateScrollBounds()
     if (mbScrollBounds) {
         cSC4View3DWin_007CCC60 *view = DAT_00b43dd8;
         mScrollBounds.clear();
-        cS3DVector3_007CCC60 c1(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
-        cS3DVector3_007CCC60 c0(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
-        cS3DVector3_007CCC60 c2(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
-        cS3DVector3_007CCC60 c3(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
+        cS3DVector3 c1(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
+        cS3DVector3 c0(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
+        cS3DVector3 c2(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
+        cS3DVector3 c3(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
         view->GetCorner(1, c1);
         view->GetCorner(0, c0);
         view->GetCorner(2, c2);

@@ -1,14 +1,6 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
-class cIGZWinBtn_007ABDF0
-{
-public:
-    virtual bool QueryInterface(unsigned int riid, void **object);    // +0x0
-    virtual unsigned int AddRef();    // +0x4
-    virtual unsigned int Release();    // +0x8
-    virtual void vfn_0xc_007ABDF0(); virtual void vfn_0x10_007ABDF0(); virtual void vfn_0x14_007ABDF0(); virtual void vfn_0x18_007ABDF0(); virtual void vfn_0x1c_007ABDF0(); virtual void vfn_0x20_007ABDF0();
-    virtual void SetChecked(bool toggled);    // +0x24   // name inferred
-};
+#include "cIGZWinBtn.h"
 extern const unsigned int gTabToggleIDs_007ABDF0[3];   // 0xAB91AC
 const unsigned int kIID_cIGZWinBtn = 0x8810;
 class cSC4WinRegionScreen_007ABDF0 : public cIGZWin
@@ -58,7 +50,7 @@ void cSC4WinRegionScreen_007ABDF0::ShowTab(int tab)
     }
     for (unsigned int j = 0; j < 3; ++j)
     {
-        cRZAutoRefCount<cIGZWinBtn_007ABDF0> button;
+        cRZAutoRefCount<cIGZWinBtn> button;
         if (GetChildAsRecursive(gTabToggleIDs_007ABDF0[j], kIID_cIGZWinBtn, button.AsPPVoid()))
             button->SetChecked(j == selected);
     }

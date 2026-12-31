@@ -14,6 +14,8 @@
 #include <string>
 #include <new>
 #include <string.h>
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
@@ -22,16 +24,6 @@ template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 class cSndLockHolder
 {
 public:
@@ -201,12 +193,6 @@ struct cTmpStr
 	std::string s;
 	uint32_t ref;
 	cTmpStr(const char *p);   // 0x00408480
-};
-struct cSpinTimer
-{
-	cSpinTimer(int n);   // 0x0088FEDF
-	~cSpinTimer();       // 0x00A6D837
-	uint32_t d[6];
 };
 extern "C" void *__cdecl memset(void *, int, size_t);
 IFACE(Slot35, 35, void, (void *));
@@ -586,7 +572,7 @@ void V0::Dtor()
 	FLD(VecRaw2, 0x94).Dtor();
 	FLD(cBrowserString, 0x80).~cBrowserString();
 	FLD(cRZCriticalSection, 0x5C).cRZCriticalSection::~cRZCriticalSection();
-	FLD(cSpinTimer, 0x40).~cSpinTimer();
+	FLD(cRZTimer, 0x40).~cRZTimer();
 }
 
 #pragma code_seg(".text$008753EF")

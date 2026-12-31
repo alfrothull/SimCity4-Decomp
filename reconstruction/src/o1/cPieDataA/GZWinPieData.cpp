@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <vector>
 #include "gzcom.h"
+#include "cS3DVector2.h"
 
 struct cPieElem
 {
@@ -363,7 +364,6 @@ float cPieWinRows::GetMin(int32_t unused)
 }
 
 
-struct cPiePt { float x, y; };
 
 // (the same for the window that keeps rows of points)
 class cPieWinPoints
@@ -373,7 +373,7 @@ public:
 	float GetMax(int32_t axis);   // 0x009B6280
 	float GetMin(int32_t axis);   // 0x009B633C
 	uint8_t pad[0x234 - 4];
-	std::vector<std::vector<cPiePt> > rows;
+	std::vector<std::vector<cS3DVector2> > rows;
 };
 
 #pragma code_seg(".text$009B6280")
@@ -384,7 +384,7 @@ float cPieWinPoints::GetMax(int32_t axis)
 	{
 		for (uint32_t n = rows.size(), i = 0; i < n; i++)
 		{
-			cPiePt *q = rows[i].begin();
+			cS3DVector2 *q = rows[i].begin();
 			for (uint32_t k = rows[i].size(); k > 0; k--, q++)
 			{
 				float f = q->x;
@@ -397,7 +397,7 @@ float cPieWinPoints::GetMax(int32_t axis)
 	{
 		for (uint32_t n = rows.size(), i = 0; i < n; i++)
 		{
-			cPiePt *q = rows[i].begin();
+			cS3DVector2 *q = rows[i].begin();
 			for (uint32_t k = rows[i].size(); k > 0; k--, q++)
 			{
 				float f = q->y;
@@ -417,7 +417,7 @@ float cPieWinPoints::GetMin(int32_t axis)
 	{
 		for (uint32_t n = rows.size(), i = 0; i < n; i++)
 		{
-			cPiePt *q = rows[i].begin();
+			cS3DVector2 *q = rows[i].begin();
 			for (uint32_t k = rows[i].size(); k > 0; k--, q++)
 			{
 				float f = q->x;
@@ -430,7 +430,7 @@ float cPieWinPoints::GetMin(int32_t axis)
 	{
 		for (uint32_t n = rows.size(), i = 0; i < n; i++)
 		{
-			cPiePt *q = rows[i].begin();
+			cS3DVector2 *q = rows[i].begin();
 			for (uint32_t k = rows[i].size(); k > 0; k--, q++)
 			{
 				float f = q->y;

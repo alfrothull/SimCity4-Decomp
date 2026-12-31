@@ -6,19 +6,11 @@
 #include <float.h>
 #include <vector>
 #pragma intrinsic(memset)
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+
 extern const float DAT_00b4e268_007CC990;                     // fill value of an unset vector component
 
-struct cS3DVector2_007CC990
-{
-	float x, y;
-	cS3DVector2_007CC990(float ax, float ay) : x(ax), y(ay) {}
-};
-struct cS3DVector3_007CC990
-{
-	float x, y, z;
-	cS3DVector3_007CC990() : x(DAT_00b4e268_007CC990), y(DAT_00b4e268_007CC990), z(DAT_00b4e268_007CC990) {}
-	cS3DVector3_007CC990(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 struct cS3DVector4_007CC990
 {
 	float x, y, z, w;
@@ -50,23 +42,23 @@ public:
 	bool field_0x04_007CC990, field_0x05_007CC990;
 	unsigned int refCount;                           // +0x08
 	cS3DCamera_007CC990 *camera_007CC990;                              // +0x0c
-	cS3DVector3_007CC990 targetPlusOffset_007CC990;                    // +0x10
-	cS3DVector3_007CC990 target;                              // +0x1c
+	cS3DVector3 targetPlusOffset_007CC990;                    // +0x10
+	cS3DVector3 target;                              // +0x1c
 	cS3DVector4_007CC990 field_0x28;
 	// the vectors from here to 0xb0 as 0x007CC290 fills them
-	cS3DVector3_007CC990 cameraPosition_007CC990;                      // +0x38
-	cS3DVector3_007CC990 lookAt_007CC990;                              // +0x44
-	cS3DVector3_007CC990 field_0x50_007CC990;
-	cS3DVector3_007CC990 viewDirection_007CC990;                       // +0x5c, negated third row of the view rotation
-	cS3DVector3_007CC990 viewUp_007CC990;                              // +0x68
-	cS3DVector3_007CC990 viewRight_007CC990;                           // +0x74
+	cS3DVector3 cameraPosition_007CC990;                      // +0x38
+	cS3DVector3 lookAt_007CC990;                              // +0x44
+	cS3DVector3 field_0x50_007CC990;
+	cS3DVector3 viewDirection_007CC990;                       // +0x5c, negated third row of the view rotation
+	cS3DVector3 viewUp_007CC990;                              // +0x68
+	cS3DVector3 viewRight_007CC990;                           // +0x74
 	cS3DVector4_007CC990 viewPlane_007CC990;                           // +0x80
-	cS3DVector2_007CC990 planePosition_007CC990, planePixels_007CC990;          // +0x90
-	cS3DVector2_007CC990 previousPlanePosition_007CC990, previousPlanePixels_007CC990;   // +0xa0
-	cS3DVector2_007CC990 pixelOffset_007CC990;                         // +0xb0
+	cS3DVector2 planePosition_007CC990, planePixels_007CC990;          // +0x90
+	cS3DVector2 previousPlanePosition_007CC990, previousPlanePixels_007CC990;   // +0xa0
+	cS3DVector2 pixelOffset_007CC990;                         // +0xb0
 	float moveSpeeds[5];                             // +0xb8, one for each zoom
-	cS3DVector3_007CC990 field_0xcc_007CC990;
-	cS3DVector3_007CC990 field_0xd8_007CC990;
+	cS3DVector3 field_0xcc_007CC990;
+	cS3DVector3 field_0xd8_007CC990;
 	float field_0xe4_007CC990, field_0xe8_007CC990, field_0xec_007CC990;
 	float magnification_007CC990;                             // +0xf0
 	float field_0xf4_007CC990, field_0xf8_007CC990, field_0xfc_007CC990;
@@ -75,21 +67,13 @@ public:
 	float nearPlane_007CC990, farPlane_007CC990;                       // +0x124
 	int viewWidth_007CC990, viewHeight_007CC990;                       // +0x12c
 	float unitsPerPixel_007CC990, pixelsPerUnit_007CC990;              // +0x134
-	cS3DVector3_007CC990 cameraOffset;                        // +0x13c
+	cS3DVector3 cameraOffset;                        // +0x13c
 	bool mbScrollBounds_007CC990;                             // +0x148
-	std::vector<cS3DVector2_007CC990> mScrollBounds;          // +0x14c
+	std::vector<cS3DVector2> mScrollBounds;          // +0x14c
 	float citySizeX_007CC990, citySizeZ_007CC990;                      // +0x158
 };
 #pragma code_seg(".text$007CC990")
-cSC4CameraControl_007CC990::cSC4CameraControl_007CC990()
-	: field_0x04_007CC990(false), field_0x05_007CC990(false), refCount(0), camera_007CC990(0), targetPlusOffset_007CC990(0, 0, 0), target(0, 0, 0),
-	  cameraPosition_007CC990(0, 0, 0), lookAt_007CC990(0, 0, 0), field_0x50_007CC990(0, 0, 0), viewDirection_007CC990(0, 0, 0), viewUp_007CC990(0, 1.0f, 0), viewRight_007CC990(0, 0, 0),
-	  viewPlane_007CC990(0, 0, 0, 0), planePosition_007CC990(0, 0), planePixels_007CC990(0, 0), previousPlanePosition_007CC990(0, 0), previousPlanePixels_007CC990(0, 0), pixelOffset_007CC990(0, 0),
-	  field_0xcc_007CC990(0, 0, 0), field_0xd8_007CC990(FLT_MAX, FLT_MAX, FLT_MAX), field_0xe4_007CC990(FLT_MAX), field_0xe8_007CC990(FLT_MAX), field_0xec_007CC990(FLT_MAX),
-	  magnification_007CC990(1.0f), field_0xf4_007CC990(0), field_0xf8_007CC990(4.0f), field_0xfc_007CC990(5.0f),
-	  yawOffset_007CC990(-0.39269909f), tilt_007CC990(0.52359879f), distance(8192.0f), nearPlane_007CC990(0), farPlane_007CC990(0),
-	  viewWidth_007CC990(800), viewHeight_007CC990(600), unitsPerPixel_007CC990(1.0f), pixelsPerUnit_007CC990(1.0f), mbScrollBounds_007CC990(true), citySizeX_007CC990(4096.0f), citySizeZ_007CC990(4096.0f)
-{
+cSC4CameraControl_007CC990::cSC4CameraControl_007CC990() : field_0x04_007CC990(false), field_0x05_007CC990(false), refCount(0), camera_007CC990(0), targetPlusOffset_007CC990(0, 0, 0), target(0, 0, 0), cameraPosition_007CC990(0, 0, 0), lookAt_007CC990(0, 0, 0), field_0x50_007CC990(0, 0, 0), viewDirection_007CC990(0, 0, 0), viewUp_007CC990(0, 1.0f, 0), viewRight_007CC990(0, 0, 0), viewPlane_007CC990(0, 0, 0, 0), planePosition_007CC990(0, 0), planePixels_007CC990(0, 0), previousPlanePosition_007CC990(0, 0), previousPlanePixels_007CC990(0, 0), pixelOffset_007CC990(0, 0), field_0xcc_007CC990(0, 0, 0), field_0xd8_007CC990(FLT_MAX, FLT_MAX, FLT_MAX), field_0xe4_007CC990(FLT_MAX), field_0xe8_007CC990(FLT_MAX), field_0xec_007CC990(FLT_MAX), magnification_007CC990(1.0f), field_0xf4_007CC990(0), field_0xf8_007CC990(4.0f), field_0xfc_007CC990(5.0f), yawOffset_007CC990(-0.39269909f), tilt_007CC990(0.52359879f), distance(8192.0f), nearPlane_007CC990(0), farPlane_007CC990(0), viewWidth_007CC990(800), viewHeight_007CC990(600), unitsPerPixel_007CC990(1.0f), pixelsPerUnit_007CC990(1.0f), cameraOffset(DAT_00b4e268_007CC990), mbScrollBounds_007CC990(true), citySizeX_007CC990(4096.0f), citySizeZ_007CC990(4096.0f) {
 	view.zoom = 0;
 	view.rotation = 0;
 	previousView = view;

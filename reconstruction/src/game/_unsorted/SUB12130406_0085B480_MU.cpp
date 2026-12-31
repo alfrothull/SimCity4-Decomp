@@ -1,9 +1,8 @@
 #include "sc4_mmx.h"
-struct Surf_0085B480_0085B480 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_0085B480_0085B480 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 unsigned BlendPixel8888_0085B480(unsigned d, unsigned s, unsigned a);
 #pragma code_seg(".text$0085B480")
-void FUN_0085B480_0085B480(unsigned *r, int n, Surf_0085B480_0085B480 ds, Surf_0085B480_0085B480 ss, Fl_0085B480_0085B480 fl)
+void FUN_0085B480_0085B480(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
@@ -11,11 +10,11 @@ void FUN_0085B480_0085B480(unsigned *r, int n, Surf_0085B480_0085B480 ds, Surf_0
         r += 2;
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
-        unsigned *d = (unsigned *)(ds.pitch * y + ds.p) + x;
-        unsigned *row = (unsigned *)(((fl.dv * y + fl.v0) >> 16) * ss.pitch + ss.p);
-        unsigned u = fl.du * x + fl.u0;
+        unsigned *d = (unsigned *)(ds.stride * y + ds.bits) + x;
+        unsigned *row = (unsigned *)(((fl.dv * y + fl.v) >> 16) * ss.stride + ss.bits);
+        unsigned u = fl.du * x + fl.u;
         for (int k = b - a; k; --k) {
-            unsigned c = MulColor(row[u >> 16], fl.col);
+            unsigned c = MulColor(row[u >> 16], fl.color);
             *d = BlendPixel8888_0085B480(*d, c, c >> 24);
             ++d;
             u += fl.du;

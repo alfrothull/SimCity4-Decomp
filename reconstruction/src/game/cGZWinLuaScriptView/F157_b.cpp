@@ -1,9 +1,8 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZWinGrid.h"
 
-typedef int int32_t;
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
@@ -72,7 +71,6 @@ int cHost8B1A80::RunScriptFile(cIGZString *src, int extra)
 // --- cGZWinLuaScriptView::CreateScriptView (0x008B45C0): reads a script file and opens a view for it: a grid, a folder and an entry in the list
 #include <list>
 #include "cRZAutoRefCount.h"
-class cIGZWinGrid_008B45C0 : public cIGZUnknown {};
 struct ScriptViewInfo_008B45C0                               // sScriptSource in the file of 0x008B4720
 {
 	ScriptViewInfo_008B45C0();                               // 0x008B0600
@@ -81,7 +79,7 @@ struct ScriptViewInfo_008B45C0                               // sScriptSource in
 	cRZString name;                                // +0x00
 	cRZString title;                               // +0x14
 	cRZString script;                              // +0x28
-	cRZAutoRefCount<cIGZWinGrid_008B45C0> grid;       // +0x3c
+	cRZAutoRefCount<cIGZWinGrid> grid;       // +0x3c
 	int field_0x40;
 };
 class cIGZWinFolders_008B45C0 : public cIGZUnknown      // iid 0xa13351b8

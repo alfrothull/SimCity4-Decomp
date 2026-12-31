@@ -9,19 +9,14 @@
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZMessageServer2.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00498750 {
-	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00498750 { cIGZAllocatorService_00498750 *p; ~AllocHold_00498750(); };   // 0x411870
-extern cIGZAllocatorService_00498750 *gListAllocService_00498750;   // 0xB207E0
+struct AllocHold_00498750 { cIGZAllocatorService *p; ~AllocHold_00498750(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00498750;   // 0xB207E0
 
 template <class T> class ListAlloc_00498750
 {
@@ -35,7 +30,7 @@ public:
 	template <class U> ListAlloc_00498750(const ListAlloc_00498750<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00498750 *Service_00498750()
+	static cIGZAllocatorService *Service_00498750()
 	{
 		if (gListAllocService_00498750 == 0)
 		{
@@ -106,27 +101,14 @@ public:
 	virtual cSC4TutorialRegistry_00498750 *GetTutorialRegistry();   // +0xc4
 	virtual bool vfn_0xc8();   // +0xc8
 };
-class cIGZLanguageManager_00498750
-{
-public:
-	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750(); virtual void vfn_0x14_00498750();
-	virtual void vfn_0x18_00498750();
-	virtual long GetCurrentLanguage();   // +0x1c
-};
-class cIGZMessageTarget2_00498750
+class cIGZMessageTarget2
 {
 public:
 	virtual void vfn_0x00_00498750();
 };
-class cIGZMessageServer2_00498750
-{
-public:
-	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750();
-	virtual bool AddNotification(cIGZMessageTarget2_00498750 *target, uint32_t type);   // +0x14
-};
 extern cISC4App_00498750 *DAT_00b43c94_00498750;
-extern cIGZLanguageManager_00498750 *DAT_00b43c98_00498750;
-extern cIGZMessageServer2_00498750 *DAT_00b43ccc_00498750;
+extern cIGZLanguageManager *DAT_00b43c98_00498750;
+extern cIGZMessageServer2 *DAT_00b43ccc_00498750;
 
 void StaticInit_498160_00498750();
 cISC4Region_00498750 *CreateDefaultRegion_00498750();   // 0x004A6AC0
@@ -147,7 +129,7 @@ public:
 	virtual void vfn_0x00_00498750();
 };
 
-class cSC4Nation_00498750 : public cISC4Nation_00498750, public cIGZMessageTarget2_00498750, public cIGZSerializable_00498750
+class cSC4Nation_00498750 : public cISC4Nation_00498750, public cIGZMessageTarget2, public cIGZSerializable_00498750
 {
 public:
 	virtual bool Init();
@@ -218,7 +200,7 @@ bool cSC4Nation_00498750::Init()
 			}
 		}
 		bool noActiveRegion = mActiveRegion < 0 || !mRegions[mActiveRegion]->vfn_0x20();
-		cIGZMessageServer2_00498750 *messageServer = DAT_00b43ccc_00498750;
+		cIGZMessageServer2 *messageServer = DAT_00b43ccc_00498750;
 		if (messageServer)
 		{
 			messageServer->AddNotification(this, 0x26d31ec1);

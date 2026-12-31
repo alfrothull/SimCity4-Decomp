@@ -5,30 +5,12 @@
 #include <stdlib.h>
 #include <vector>
 #include <list>
-
-class cISC4NetworkOccupant
-{
-public:
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
+#include "cRZTimer.h"
+#include "cISC4NetworkOccupant.h"
 
 class cISC4Automaton;
 
 typedef std::list<cISC4NetworkOccupant *> tOccupantList;
-
-class cSpinTimer
-{
-public:
-    cSpinTimer(const cSpinTimer &);
-    ~cSpinTimer();
-    void Start();
-    int mode;
-    int pad_0x04;
-    unsigned __int64 start;
-    unsigned __int64 elapsed;
-};
 
 struct tCellPoint
 {
@@ -54,7 +36,7 @@ struct tCrew
     int field_0x0c;
     std::vector<cISC4Automaton *> automata;
     tOccupantList occupants;
-    cSpinTimer timer;
+    cRZTimer timer;
     bool field_0x38;
     char pad_0x39[0x47];
 };

@@ -3,18 +3,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZUnknown.h"
-
-class cRZRandom_0075E820
-{
-public:
-	cRZRandom_0075E820(uint32_t seed = 0xFFFFFFFF);   // 0x00913A5C
-
-private:
-	uint32_t mIntegerSeed;
-	uint32_t mDoubleSeed;
-	int mbHasSavedGaussianNoise;
-	double mSavedGaussianNoise;
-};
+#include "cRZRandom.h"
 
 struct cCellRect_0075E820
 {
@@ -107,7 +96,7 @@ private:
 	uint8_t pad_0x4c[0x40];
 	int field_0x8c_0075E820;
 	float field_0x90, field_0x94;
-	cRZRandom_0075E820 mRandom;              // +0x98
+	cRZRandom mRandom;              // +0x98
 	tLavaVertex_0075E820 mSideVertices[4];   // +0xb0
 	float field_0x110_0075E820, field_0x114_0075E820;
 	std::map<int, tSteamInfo_0075E820> mSteamEffects;   // +0x118

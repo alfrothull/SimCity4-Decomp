@@ -4,6 +4,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZGraphicSystem2.h"
 
 struct cTileSize_00991440
 {
@@ -39,16 +40,10 @@ public:
 template <class Base> class cSlotsTo_00991440<0, Base> : public Base {};
 
 // texture manager: only slot 60 is used here
-class cIGZTextureManager_00991440 : public cSlotsTo_00991440<57, cIGZUnknown>
+class cIGZGDriver : public cSlotsTo_00991440<57, cIGZUnknown>
 {
 public:
 	virtual uint32_t CreateTexture(uint32_t format, uint32_t width, uint32_t height, uint32_t mipLevels, uint32_t flags) = 0;   // +0xF0
-};
-
-class cIGZGraphicSystem2_00991440 : public cIGZUnknown
-{
-public:
-	virtual cIGZTextureManager_00991440 *GetGDriver() = 0;   // +0x0C
 };
 
 cIGZUnknown *RZGetFrameworkService_00991440();   // 0x00913C1A
@@ -109,10 +104,10 @@ bool cGfxSys_00991440::CreateTextures(uint32_t arg)
 		grid.Setup(size, 0x10, 0x100, 1);
 	}
 	cIGZUnknown *framework = RZGetFrameworkService_00991440();   // (the smart pointer is cleared after this call)
-	cRZAutoRefCount<cIGZGraphicSystem2_00991440> service;
+	cRZAutoRefCount<cIGZGraphicSystem2> service;
 	if (framework->QueryInterface(0xC47B747C, service.AsPPVoid()))
 	{
-		cIGZTextureManager_00991440 *manager = service->GetGDriver();
+		cIGZGDriver *manager = service->GetGDriver();
 		uint32_t count = grid.GetCount();
 		if (textures.empty())
 		{

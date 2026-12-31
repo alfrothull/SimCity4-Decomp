@@ -5,6 +5,7 @@
 #include <list>
 #include <map>
 #include <algorithm>
+#include "cIGZWin.h"
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
@@ -13,11 +14,12 @@
 #include "cIGZCursor.h"
 #include "cIGZDrawContext.h"
 #include "cIGZDrawSystem.h"
-#include "cIGZFont.h"
 #include "cIGZGraphicSystem.h"
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -26,18 +28,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -306,7 +296,7 @@ public:
 	virtual uint32_t GetSoundID_009B09B7(int32_t type);
 	virtual void SetID(uint32_t id);
 	virtual uint32_t GetID() const;
-	virtual cIGZString &SetCaption(cIGZString const &text);
+	virtual cIGZString & SetCaption(cIGZString const &text);
 	virtual cIGZString *GetCaption() const;
 	virtual bool ButtonActivated_009B09B7();
 	virtual bool ButtonRightClicked_009B09B7();
@@ -383,21 +373,21 @@ void cGZWinBtn_009B09B7::update_text_size()
 				available = GetW() - gutterR - gutterL - imageRect.Width();
 			else
 				available = GetW() - gutterR - gutterL;
-			int32_t lines = font->CalculateNumberOfLines(caption.Data(), caption.Strlen(), available);
+			int32_t lines = font->CalculateNumberOfLines(const_cast<char *>(caption.Data()), caption.Strlen(), available);
 			textH = font->CharHeight(NULL, 0) * lines;
 			if (lines == 1)
 			{
 				cRZRect area;
-				font->TextArea(caption.Data(), caption.Strlen(), area);
+				font->TextArea(const_cast<char *>(caption.Data()), caption.Strlen(), area);
 				textW = area.right - area.left;
 			}
 			else
-				textW = font->CalculateWidthOfLines(caption.Data(), caption.Strlen(), textH);
+				textW = font->CalculateWidthOfLines(const_cast<char *>(caption.Data()), caption.Strlen(), textH);
 		}
 		else
 		{
 			cRZRect area;
-			font->TextArea(caption.Data(), caption.Strlen(), area);
+			font->TextArea(const_cast<char *>(caption.Data()), caption.Strlen(), area);
 			textW = area.right - area.left;
 			textH = area.bottom - area.top;
 		}

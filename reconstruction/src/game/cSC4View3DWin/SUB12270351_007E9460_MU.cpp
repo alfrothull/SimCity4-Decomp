@@ -3,23 +3,14 @@
 #include <vector>
 #include "gzcom.h"
 #pragma intrinsic(abs)
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "cISC4TutorialSystem.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007E9460(n) SLOT_(n)
 #define SLOT4_007E9460(n) SLOT_007E9460(n##0) SLOT_007E9460(n##4) SLOT_007E9460(n##8) SLOT_007E9460(n##c)
 
 // as cRZAutoRefCount.h, with a copy constructor that adds a reference (the loops copy an element)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T *operator->() const { return object; }
-
-private:
-	T *object;
-};
 
 class cIViewInputControl_007E9460 : public cIGZUnknown
 {
@@ -32,25 +23,7 @@ public:
 	virtual bool ShouldScroll();                                                 // +0x64, the name is a guess
 };
 
-class cITutorial_007E9460                           // returned by slot +0x148 of the city, the name is a guess
-{
-public:
-	SLOT4_007E9460(0x0) SLOT4_007E9460(0x1)
-	virtual bool IsActive();                                                     // +0x20
-	virtual bool AllowScrolling();                                               // +0x24
-	SLOT_007E9460(0x28) SLOT_007E9460(0x2c) SLOT4_007E9460(0x3)
-	virtual bool FilterMousePosition(int32_t *x, int32_t *z, int mode);          // +0x40
-};
-
-class cISC4City_007E9460
-{
-public:
-	SLOT4_007E9460(0x0) SLOT4_007E9460(0x1) SLOT4_007E9460(0x2) SLOT4_007E9460(0x3) SLOT4_007E9460(0x4) SLOT4_007E9460(0x5) SLOT4_007E9460(0x6) SLOT4_007E9460(0x7)
-	SLOT4_007E9460(0x8) SLOT4_007E9460(0x9) SLOT4_007E9460(0xa) SLOT4_007E9460(0xb) SLOT4_007E9460(0xc) SLOT4_007E9460(0xd) SLOT4_007E9460(0xe) SLOT4_007E9460(0xf)
-	SLOT4_007E9460(0x10) SLOT4_007E9460(0x11) SLOT4_007E9460(0x12) SLOT4_007E9460(0x13) SLOT_007E9460(0x140) SLOT_007E9460(0x144)
-	virtual cITutorial_007E9460 *GetTutorialSystem();                                           // +0x148
-};
-extern cISC4City_007E9460 *gCity_007E9460;                                                             // 0x00B43CEC
+extern cISC4City *gCity_007E9460;                                                             // 0x00B43CEC
 
 struct tGameSettings_007E9460
 {
@@ -116,12 +89,12 @@ bool cSC4View3DWin_007E9460::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 	bool allowScrolling = true;
 	if (gCity_007E9460)
 	{
-		cITutorial_007E9460 *tutorial = gCity_007E9460->GetTutorialSystem();
-		if (tutorial && tutorial->IsActive())
+		cISC4TutorialSystem *tutorial = gCity_007E9460->GetTutorialSystem();
+		if (tutorial && tutorial->IsTutorial())
 		{
-			if (!tutorial->FilterMousePosition(&x, &z, 0))
+			if (!tutorial->FilterLeftMouseClick(x, z, 0))
 				return true;
-			allowScrolling = tutorial->AllowScrolling();
+			allowScrolling = tutorial->IsEdgeScrollingAllowed();
 		}
 	}
 	if (abs(mouseDownX - x) > 3 || abs(mouseDownZ - z) > 3)

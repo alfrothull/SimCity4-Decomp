@@ -1,30 +1,11 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	T *p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(T *other)
-	{
-		T *old = p;
-		if (other != old)
-		{
-			if (other)
-				other->AddRef();
-			p = other;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-};
+#include "cRZAutoRefCount.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Ordinance.h"
+#include "cISC4OrdinanceSimulator.h"
 
 struct cSC4BudgetLineItem_00767270
 {
@@ -32,148 +13,6 @@ struct cSC4BudgetLineItem_00767270
 	cRZString name;        // 0x04
 	__int64 income;        // 0x18
 	__int64 expense;       // 0x20
-};
-class cISC4BudgetSimulator_00767270
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00767270();
-	virtual void vfn_0x10_00767270();
-	virtual void vfn_0x14_00767270();
-	virtual __int64 vfn_0x18();   // 0x18
-	virtual void vfn_0x1c_00767270();
-	virtual void vfn_0x20_00767270();
-	virtual void vfn_0x24_00767270();
-	virtual void vfn_0x28_00767270();
-	virtual __int64 vfn_0x2c();   // 0x2c
-	virtual void vfn_0x30_00767270();
-	virtual __int64 vfn_0x34();   // 0x34
-	virtual __int64 vfn_0x38();   // 0x38
-	virtual void vfn_0x3c_00767270();
-	virtual __int64 vfn_0x40();   // 0x40
-	virtual void vfn_0x44_00767270();
-	virtual __int64 GetTaxIncome(int kind);   // 0x48
-	virtual void vfn_0x4c_00767270();
-	virtual void vfn_0x50_00767270();
-	virtual void vfn_0x54_00767270();
-	virtual void vfn_0x58_00767270();
-	virtual void vfn_0x5c_00767270();
-	virtual void vfn_0x60_00767270();
-	virtual void vfn_0x64_00767270();
-	virtual void vfn_0x68_00767270();
-	virtual void vfn_0x6c_00767270();
-	virtual void vfn_0x70_00767270();
-	virtual void GetAllGroups(std::vector<cSC4BudgetLineItem_00767270> &items);   // 0x74
-	virtual void vfn_0x78_00767270();
-	virtual void vfn_0x7c_00767270();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88_00767270();
-	virtual void vfn_0x8c_00767270();
-	virtual void vfn_0x90_00767270();
-	virtual void vfn_0x94_00767270();
-	virtual void vfn_0x98_00767270();
-	virtual void vfn_0x9c_00767270();
-	virtual void vfn_0xa0_00767270();
-	virtual void vfn_0xa4_00767270();
-	virtual void vfn_0xa8_00767270();
-	virtual void vfn_0xac_00767270();
-	virtual void vfn_0xb0_00767270();
-	virtual __int64 vfn_0xb4();   // 0xb4
-};
-class cISC4City_00767270
-{
-public:
-	virtual void vfn_0x00_00767270();
-	virtual void vfn_0x04_00767270();
-	virtual void vfn_0x08_00767270();
-	virtual void vfn_0x0c_00767270();
-	virtual void vfn_0x10_00767270();
-	virtual void vfn_0x14_00767270();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c_00767270();
-	virtual void vfn_0x20_00767270();
-	virtual void vfn_0x24_00767270();
-	virtual void vfn_0x28_00767270();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30_00767270();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c_00767270();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44_00767270();
-	virtual void vfn_0x48_00767270();
-	virtual void vfn_0x4c_00767270();
-	virtual void vfn_0x50_00767270();
-	virtual void vfn_0x54_00767270();
-	virtual void vfn_0x58_00767270();
-	virtual void vfn_0x5c_00767270();
-	virtual void vfn_0x60_00767270();
-	virtual void vfn_0x64_00767270();
-	virtual void vfn_0x68_00767270();
-	virtual void vfn_0x6c_00767270();
-	virtual void vfn_0x70_00767270();
-	virtual void vfn_0x74_00767270();
-	virtual void vfn_0x78_00767270();
-	virtual void vfn_0x7c_00767270();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88_00767270();
-	virtual void vfn_0x8c_00767270();
-	virtual void vfn_0x90_00767270();
-	virtual void vfn_0x94_00767270();
-	virtual void vfn_0x98_00767270();
-	virtual void vfn_0x9c_00767270();
-	virtual void vfn_0xa0_00767270();
-	virtual void vfn_0xa4_00767270();
-	virtual void vfn_0xa8_00767270();
-	virtual void vfn_0xac_00767270();
-	virtual void vfn_0xb0_00767270();
-	virtual void vfn_0xb4();
-	virtual void vfn_0xb8_00767270();
-	virtual void vfn_0xbc_00767270();
-	virtual void vfn_0xc0_00767270();
-	virtual void vfn_0xc4_00767270();
-	virtual void vfn_0xc8_00767270();
-	virtual void vfn_0xcc_00767270();
-	virtual cISC4BudgetSimulator_00767270 *GetBudgetSimulator();   // 0xd0
-};
-class cISC4Ordinance_00767270
-{
-public:
-	virtual void vfn_0x00_00767270();
-	virtual void vfn_0x04_00767270();
-	virtual void vfn_0x08_00767270();
-	virtual void vfn_0x0c_00767270();
-	virtual void vfn_0x10_00767270();
-	virtual int GetValue();   // 0x14
-};
-class cISC4OrdinanceSimulator_00767270
-{
-public:
-	virtual void vfn_0x00_00767270();
-	virtual void vfn_0x04_00767270();
-	virtual void vfn_0x08_00767270();
-	virtual void vfn_0x0c_00767270();
-	virtual void vfn_0x10_00767270();
-	virtual void vfn_0x14_00767270();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c_00767270();
-	virtual bool IsOrdinanceOn(uint32_t id);   // 0x20
-	virtual void vfn_0x24_00767270();
-	virtual void vfn_0x28_00767270();
-	virtual uint32_t GetOrdinanceAvailableCount();   // 0x2c
-	virtual void GetOrdinanceAvailableArray(uint32_t *ids, uint32_t *count);   // 0x30
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c_00767270();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44_00767270();
-	virtual void vfn_0x48_00767270();
-	virtual void vfn_0x4c_00767270();
-	virtual cISC4Ordinance_00767270 *GetOrdinanceByID(uint32_t id);   // 0x50
 };
 class cISC4NeighborDealSimulator_00767270
 {
@@ -213,16 +52,16 @@ public:
 	virtual __int64 vfn_0x80();   // 0x80
 	virtual __int64 vfn_0x84();   // 0x84
 };
-extern cISC4City_00767270 *DAT_00b43cec_00767270;
+extern cISC4City *DAT_00b43cec_00767270;
 extern cISC4NeighborDealSimulator_00767270 *DAT_00b43d8c_00767270;
-extern cISC4OrdinanceSimulator_00767270 *DAT_00b43d90_00767270;
+extern cISC4OrdinanceSimulator *DAT_00b43d90_00767270;
 
 // every monthly total is followed by its yearly value
 class cSC4BudgetUIWinProc_00767270
 {
 public:
 	char pad_0x00[0x14];
-	cRZAutoRefCount<cISC4BudgetSimulator_00767270> budgetSim;   // 0x14
+	cRZAutoRefCount<cISC4BudgetSimulator> budgetSim;   // 0x14
 	char pad_0x18[0x10];
 	__int64 total_0x28;   // 0x28
 	__int64 total_0x30;   // 0x30
@@ -271,11 +110,11 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 		budgetSim = DAT_00b43cec_00767270->GetBudgetSimulator();
 	if (budgetSim)
 	{
-		total_0x28 = budgetSim->vfn_0x18();
-		total_0x30 = budgetSim->vfn_0x40();
-		total_0x38 = budgetSim->vfn_0x2c();
-		total_0x40 = budgetSim->vfn_0x38();
-		total_0x48 = budgetSim->vfn_0x34();
+		total_0x28 = budgetSim->GetTotalFunds();
+		total_0x30 = budgetSim->GetTotalMonthlyIncome();
+		total_0x38 = budgetSim->GetEstIncome();
+		total_0x40 = budgetSim->GetTotalMonthlyExpense();
+		total_0x48 = budgetSim->GetEstExpenses();
 		// cl reorders the terms of each sum; the written orders are the ones whose evaluation order is the binary's
 		// (2 1 0 / 5 4 3 7 6 / 8 10 11 9)
 		sumLines0To2 = budgetSim->GetTaxIncome(1) + budgetSim->GetTaxIncome(2) + budgetSim->GetTaxIncome(0);
@@ -287,14 +126,14 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 
 		ordinanceIncome = 0;
 		ordinanceExpense = 0;
-		cISC4OrdinanceSimulator_00767270 *ordinances = DAT_00b43d90_00767270;
+		cISC4OrdinanceSimulator *ordinances = DAT_00b43d90_00767270;
 		uint32_t count = 0;
 		count = ordinances->GetOrdinanceAvailableCount();
 		uint32_t *ids = new uint32_t[count];
-		ordinances->GetOrdinanceAvailableArray(ids, &count);
+		ordinances->GetOrdinanceAvailableArray(ids, count);
 		for (uint32_t i = 0; i < count; i++)
 		{
-			int value = ordinances->GetOrdinanceByID(ids[i])->GetValue();
+			int value = ordinances->GetOrdinanceByID(ids[i])->GetCurrentMonthlyIncome();
 			if (ordinances->IsOrdinanceOn(ids[i]))
 			{
 				if (value >= 0)
@@ -314,7 +153,7 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 		deals_0x84Yearly = deals_0x84 * 12;
 
 		std::vector<cSC4BudgetLineItem_00767270> items;
-		budgetSim->GetAllGroups(items);
+		budgetSim->GetAllGroups(reinterpret_cast<std::vector<cISC4BudgetSimulator::BudgetGroupInfo> &>(items));
 		std::vector<cSC4BudgetLineItem_00767270>::iterator item = items.begin();
 		for (uint32_t remaining = items.size(); remaining != 0; --remaining, ++item)
 		{
@@ -354,7 +193,7 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 			}
 		}
 
-		total_0x140 = budgetSim->vfn_0xb4();
+		total_0x140 = budgetSim->GetTotalMonthlyBondPayments();
 		total_0x140Yearly = total_0x140 * 12;
 	}
 	else

@@ -1,6 +1,9 @@
 // cSC4MySimDispatch::basicDispatch: sends a My Sim's automaton (the given one if it fits the travel type, else a new one)
 // along a route; returns the travel type, or 0xff when nothing was dispatched.
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,8 +14,6 @@
 
 struct cRouteStep { char pad_0x00[2]; unsigned char travelType; };
 struct cRoute { int start; int field_0x04[3]; int end; cRouteStep *GetStep(int index); };
-struct cOccupant { V4 V1 V1 virtual void *GetProperties(); V4 V4 V4 V1 V1 V1 virtual bool IsOfGroup(int group); };
-struct cVec3 { float x, y, z; };
 struct cModelKey { int type, group, instance; cModelKey() : type(0), group(0), instance(0) {} };
 struct cCellPosition { int x, y, z; };
 
@@ -20,22 +21,9 @@ struct cISC4TrafficAutomaton {
     V1 V1 virtual unsigned long Release();
     V64 V64 V4 V4 V4 V1 V1 virtual bool SetRouteInfo(cRoute *route, int, int);      // +0x244
 };
-struct cISC4Automaton {
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    V1 V1 virtual cOccupant *AsOccupant();                                      // +0x14
-    V4 V1 V1 V1 virtual void vfn_0x34(int);
-    V4 V1 virtual void vfn_0x4c(int);
-    V4 V4 V1 V1 virtual void SetAutomataFlag(unsigned long flag, bool on);              // +0x78
-    virtual bool vfn_0x7c(int);
-    V4 V4 virtual void vfn_0xa0(void *);
-    V4 V4 V1 V1 virtual void vfn_0xcc(int, int, float, int, int, int, int);
-    V4 V4 V4 virtual void vfn_0x100(int);
-};
 struct cAutomataManager {
     V4 V4 V4 V1 V1 V1
-    virtual cISC4Automaton *CreateAutomaton(int kind, cVec3 *position, unsigned flags, cModelKey *model, void *owner, int, int);   // +0x3c
+    virtual cISC4Automaton *CreateAutomaton(int kind, cS3DVector3 *position, unsigned flags, cModelKey *model, void *owner, int, int);   // +0x3c
 };
 struct cMySimResidence { V4 V4 virtual void GetCell(cCellPosition *cell); };
 struct cSubObject_0xb8 { V16 V1 V1 virtual bool vfn_0x48(); };
@@ -56,7 +44,7 @@ public:
     char createAutomaton(int travelType, cISC4Automaton **out, int *group, int *modelType);   // 00435170
     void GetHomeCell(cCellPosition *cell, int mode);                               // 00432900
     int GetModelOffset(int modelType);                                             // 00432960
-    char SetOccupant(cOccupant *occupant);                                         // 00432030
+    char SetOccupant(cISC4Occupant *occupant);                                         // 00432030
     int basicDispatch(cRoute *route, cISC4Automaton *candidate, bool flag);
 
 private:
@@ -135,7 +123,7 @@ char cSC4MySimDispatch::createAutomaton(int travelType, cISC4Automaton **out, in
     model.type = type;
     model.group = groupId;
     model.instance = instance;
-    cVec3 position;
+    cS3DVector3 position;
     position.x = location.x;
     position.y = 0.0f;
     position.z = location.z;
@@ -155,7 +143,7 @@ char cSC4MySimDispatch::createAutomaton(int travelType, cISC4Automaton **out, in
         *out = created;
         held = created;
         created->AddRef();
-        SetBoolProperty(created->AsOccupant()->GetProperties(), 0x1bc42c49, 1);
+        SetBoolProperty(created->AsOccupant()->AsPropertyHolder(), 0x1bc42c49, 1);
     }
     bool ok = *out != 0;
     if (held)
@@ -174,7 +162,7 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
         cRZAutoRefCount<cISC4Automaton> automaton(candidate);
         int travelType = route->GetStep(0)->travelType;
         GetAutoGroupAndModelType(travelType, &group, &modelType);
-        if (!automaton || !automaton->AsOccupant()->IsOfGroup(group) || automaton->vfn_0x7c(1))
+        if (!automaton || !automaton->AsOccupant()->IsOccupantGroup(group) || automaton->CheckAutomataFlag(1))
             ok = createAutomaton(travelType, reinterpret_cast<cISC4Automaton **>(automaton.AsPPVoid()), &group, &modelType) != 0;
         if (automaton && ok)
         {
@@ -187,7 +175,7 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
             automaton->SetAutomataFlag(0x100, flag);
             automaton->SetAutomataFlag(0x40, !flag);
             automaton->SetAutomataFlag(0x20, !flag);
-            automaton->vfn_0x100(0xff);
+            automaton->SetPriority(0xff);
 
             cRZAutoRefCount<cISC4TrafficAutomaton> traffic;
             int modelOffset = GetModelOffset(modelType);
@@ -196,16 +184,16 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
                 if (flag)
                 {
                     if (modelOffset >= 0)
-                        automaton->vfn_0xcc(7, 0, -1.0f, 0, modelOffset, 0, 0);
+                        automaton->SetState(7, 0, -1.0f, 0, modelOffset, 0, 0);
                     else
-                        automaton->vfn_0xcc(7, 0, -1.0f, 0, 0, 0, 0);
+                        automaton->SetState(7, 0, -1.0f, 0, 0, 0, 0);
                 }
                 else
                 {
                     ok = traffic->SetRouteInfo(route, 1, 0);
                     if (modelOffset >= 0)
-                        automaton->vfn_0x4c(modelOffset);
-                    automaton->vfn_0xcc(0, 0, -1.0f, 0, 0, 0, 0);
+                        automaton->PlayAnim(modelOffset);
+                    automaton->SetState(0, 0, -1.0f, 0, 0, 0, 0);
                 }
             }
             else
@@ -222,8 +210,8 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
             }
             else
             {
-                automaton->vfn_0xa0(this ? owner : 0);
-                automaton->vfn_0x34(0);
+                automaton->RemoveCallback(reinterpret_cast<cIGZMessageTarget2 *>(this ? owner : 0));
+                automaton->Remove(0);
             }
         }
     }

@@ -1,23 +1,23 @@
 //@@block 004FB0B0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V1 V1 V1 V4 V4 V1 V4
 #define V64 V16 V16 V16 V16
-struct V3_4fb_004FB0B0 { float x, y, z; };
 struct Ter_4fb_004FB0B0 {
     V4 V4 V1 V1 V1 virtual bool IsValid(float, float); V1 virtual float H(float, float);
     V4 V4 V4 V1 V1 V1 virtual float Def(); virtual float W(float, float);
 };
 struct Occ_4fb_004FB0B0 { V4 V4 V4 virtual unsigned Flags(); V1 V1 V1 virtual float Alt(); };
-struct OM_4fb_004FB0B0 { V4 V1 virtual Occ_4fb_004FB0B0* Get(const V3_4fb_004FB0B0*); };
+struct OM_4fb_004FB0B0 { V4 V1 virtual Occ_4fb_004FB0B0* Get(const cS3DVector3*); };
 extern Ter_4fb_004FB0B0* DAT_00b43cf4_004FB0B0;
 extern OM_4fb_004FB0B0* DAT_00b43d08_004FB0B0;
 __forceinline const float& Max_4fb_004FB0B0(const float& a, const float& b) { return a < b ? b : a; }
-struct Air_4fb_004FB0B0 { float GetAltitude(const V3_4fb_004FB0B0* p); };
+struct Air_4fb_004FB0B0 { float GetAltitude(const cS3DVector3* p); };
 #pragma code_seg(".text$004FB0B0")
-float Air_4fb_004FB0B0::GetAltitude(const V3_4fb_004FB0B0* p)
+float Air_4fb_004FB0B0::GetAltitude(const cS3DVector3* p)
 {
     Occ_4fb_004FB0B0 *c_221;
     float a_45;
@@ -56,10 +56,10 @@ float Air_4fb_004FB0B0::GetAltitude(const V3_4fb_004FB0B0* p)
                         {
                             float r = Max_4fb_004FB0B0(h, w);
                             {
-                                const V3_4fb_004FB0B0* c_479 = p;
-                                const V3_4fb_004FB0B0* c_205 = c_479;
-                                const V3_4fb_004FB0B0* c_185 = c_205;
-                                const V3_4fb_004FB0B0* c_42 = c_185;
+                                const cS3DVector3* c_479 = p;
+                                const cS3DVector3* c_205 = c_479;
+                                const cS3DVector3* c_185 = c_205;
+                                const cS3DVector3* c_42 = c_185;
                                 c_156 = DAT_00b43d08_004FB0B0;
                                 c_123 = c_156;
                                 c_57 = c_123;

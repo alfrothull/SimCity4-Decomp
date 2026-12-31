@@ -1,8 +1,7 @@
 #include <math.h>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISTETerrain.h"
 
 struct cS3DVector4_00750CF0
 {
@@ -90,30 +89,6 @@ public:
 	virtual bool GetTexture(const cTextureKey_00750CF0 &key, void **texture);   // +0x18
 };
 
-class cISTETerrain_00750CF0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
-	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
-	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC();
-	virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
-	virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC();
-	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
-	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
-	virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual bool vfn_0x118(uint32_t x, uint32_t z);   // +0x118
-};
-
 class SC4DrawContext_00750CF0
 {
 public:
@@ -151,7 +126,7 @@ public:
 	uint8_t mTexturedQuad[0x50];                                 // +0x3C
 	std::hash_map<unsigned long, cSelectedCell_00750CF0> mTexturedCells;   // +0x8C
 	uint8_t pad_0xA0[0x14];
-	cISTETerrain_00750CF0 *mTerrain;                 // +0xB4
+	cISTETerrain *mTerrain;                 // +0xB4
 	uint8_t pad_0xB8[8];
 	uint32_t mCellCountX;                   // +0xC0
 	cIS3DTextureManager_00750CF0 *mTextureManager;   // +0xC4
@@ -214,7 +189,7 @@ bool cSTESelectedTerrainArea_00750CF0::DrawTexturedSelections(SC4DrawContext_007
 					uint32_t z = it->first / mCellCountX;
 					uint32_t x = it->first % mCellCountX;
 					drawContext->SetVertexBuffer(2, 4, mTexturedQuad);
-					if (mTerrain->vfn_0x118(x, z))
+					if (mTerrain->IsTriangulationFlipped(x, z))
 						drawContext->DrawPrimsIndexed(0, 6, DAT_00ab42c0_00750CF0);
 					else
 						drawContext->DrawPrimsIndexed(0, 6, DAT_00ab42b4_00750CF0);

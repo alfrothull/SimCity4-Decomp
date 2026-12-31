@@ -1,4 +1,4 @@
 # COMDATs of src/game/cSC4PathInfo/SUB12270125_005425C0_MU.cpp placed at their original addresses (tools/check.py)
 R ?begin@?$hashtable@U?$pair@$$CBKUcPath_005425C0@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUcPath_005425C0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUcPath_005425C0@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUcPath_005425C0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUcPath_005425C0@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUcPath_005425C0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUcPath_005425C0@@@_STL@@@2@@2@XZ
-R ?reserve@?$vector@UcS3DVector3_005425C0@@V?$allocator@UcS3DVector3_005425C0@@@_STL@@@_STL@@QAEXI@Z
-R ?_M_insert_overflow@?$vector@UcS3DVector3_005425C0@@V?$allocator@UcS3DVector3_005425C0@@@_STL@@@_STL@@IAEXPAUcS3DVector3_005425C0@@ABU3@ABU__false_type@2@I_N@Z
+R ?reserve@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEXI@Z
+R ?_M_insert_overflow@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@IAEXPAUcS3DVector3@@ABU3@ABU__false_type@2@I_N@Z

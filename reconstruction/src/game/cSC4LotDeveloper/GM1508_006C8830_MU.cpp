@@ -2,21 +2,21 @@
 // rewrite of cSC4LotDeveloper::DoOccupantRemoved (006C8830)
 #include <deque>
 #include <algorithm>
-struct cISC4BuildingOccupant_006C8830 { virtual void a(); virtual int AddRef(); virtual int Release(); };
-struct cIGZMessage2_6C8830_006C8830 { virtual bool QueryInterface(unsigned int, void **); };
+#include "cIGZMessage2.h"
+#include "cISC4BuildingOccupant.h"
 struct cSC4LotDeveloper_6C8830_006C8830 {
     char pad_u1[0x64];
-    std::deque<cISC4BuildingOccupant_006C8830 *> occ;
-    std::deque<cISC4BuildingOccupant_006C8830 *>::iterator cur;
-    void DoOccupantRemoved(cIGZMessage2_6C8830_006C8830 *msg);
+    std::deque<cISC4BuildingOccupant *> occ;
+    std::deque<cISC4BuildingOccupant *>::iterator cur;
+    void DoOccupantRemoved(cIGZMessage2 *msg);
 };
 #pragma code_seg(".text$006C8830")
-void cSC4LotDeveloper_6C8830_006C8830::DoOccupantRemoved(cIGZMessage2_6C8830_006C8830 *msg)
+void cSC4LotDeveloper_6C8830_006C8830::DoOccupantRemoved(cIGZMessage2 *msg)
 {
-    cISC4BuildingOccupant_006C8830 *o = 0;
+    cISC4BuildingOccupant *o = 0;
     if (msg->QueryInterface(0x87dda3a9, (void **)&o))
     {
-        std::deque<cISC4BuildingOccupant_006C8830 *>::iterator r = std::find(occ.begin(), occ.end(), o);
+        std::deque<cISC4BuildingOccupant *>::iterator r = std::find(occ.begin(), occ.end(), o);
         if (r != occ.end())
         {
             if (cur == r)
@@ -26,7 +26,7 @@ void cSC4LotDeveloper_6C8830_006C8830::DoOccupantRemoved(cIGZMessage2_6C8830_006
             else
             {
                 int idx = cur - occ.begin();
-                std::deque<cISC4BuildingOccupant_006C8830 *>::iterator b = occ.begin();
+                std::deque<cISC4BuildingOccupant *>::iterator b = occ.begin();
                 occ.erase(r);
                 if (idx > r - b)
                     idx--;

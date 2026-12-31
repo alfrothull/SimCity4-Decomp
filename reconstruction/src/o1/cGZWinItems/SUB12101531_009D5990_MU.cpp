@@ -19,6 +19,7 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -27,18 +28,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -178,7 +167,7 @@ struct cItemI
 	int32_t f20, f24, f28, f2C;
 };
 
-class cIGZStyleI_009D5990 : public cIGZUnknown
+class cIGZFont_009D5990 : public cIGZUnknown
 {
 public:
 	virtual void S3() = 0;
@@ -263,8 +252,8 @@ public:
 	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual void DrawFrame(uint32_t color, int32_t x, int32_t y, int32_t w, int32_t h);   // slot 151, 0x009D4720
-	virtual void DrawItem(uint32_t a0, int32_t idx, uint32_t a2, cIGZStyleI_009D5990 *style, uint32_t a4, uint32_t color, int32_t x, int32_t y, int32_t w, int32_t h);   // slot 152, 0x009D4899
+	virtual void DrawLabelFrame(uint32_t color, int32_t x, int32_t y, int32_t w, int32_t h);   // slot 151, 0x009D4720
+	virtual void DrawFramedLabel(const char *text, int32_t item, int32_t length, cIGZFont_009D5990 *font, uint32_t textColor, uint32_t frameColor, int32_t x, int32_t y, int32_t w, int32_t h);   // slot 152, 0x009D4899
 	virtual void S03();
 	virtual void S04();
 	virtual void ClearItems();

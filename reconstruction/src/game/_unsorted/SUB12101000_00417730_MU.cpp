@@ -7,6 +7,9 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZLanguageUtility.h"
+#include "cIGZWinText.h"
 
 extern unsigned int gTimeZoneOffset;                  // 0xB18BA8
 // cRZTime: seconds since the epoch. Test_417730 is IsDaylightSavingTime; the inline members have out-of-line copies
@@ -28,32 +31,6 @@ struct d26Date_00417730
 	uint32_t GetMinute() { return GetLocal() % 3600 / 60; }
 };
 typedef d26Date_00417730 cRZTime;
-class cIGZLanguageUtility
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void MakeTimeString(unsigned int hour, unsigned int minute, int second, cIGZString &text);
-};
-class cIGZLanguageManager
-{
-public:
-	virtual void vfn_0x00(); virtual unsigned int AddRef(); virtual unsigned int Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual cIGZLanguageUtility *GetLanguageUtility(int language);
-};
-class cIGZWinText
-{
-public:
-	virtual void vfn_0x00(); virtual unsigned int AddRef(); virtual unsigned int Release(); virtual void vfn_0x0c();
-	virtual void SetCaption(const cIGZString &text);
-};
 class cSC4TimeDisplayMiniWindowWinProc
 {
 public:

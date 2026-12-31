@@ -1,51 +1,9 @@
 // cSC4AudioSemManager_004ED750::Shutdown: puts the default hit-test handlers back and stops and releases the three emitter managers.
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 // cRZAutoRefCount.h with the test in operator= on the member itself, as in the matched 007898A0 and 0078B120: with
 // the header's `old = p` ahead of the test the zero register lands in edi instead of ebx.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (p != q)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 class cIGZSystemService : public cIGZUnknown   // interface id 0x89e51472
 {

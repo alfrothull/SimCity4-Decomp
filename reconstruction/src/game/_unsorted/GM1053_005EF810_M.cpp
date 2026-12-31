@@ -1,4 +1,5 @@
 #include <vector>
+#include "cS3DVector3.h"
 
 class cInterfaceA_005EF810
 {
@@ -67,27 +68,13 @@ private:
 
 extern const float gDefaultCoordinate_005EF810;   // 0x00B231A0
 
-struct tVector3_005EF810
-{
-	tVector3_005EF810() : x(gDefaultCoordinate_005EF810), y(gDefaultCoordinate_005EF810), z(gDefaultCoordinate_005EF810) {}
-	tVector3_005EF810(float x, float y, float z) : x(x), y(y), z(z) {}
-	void Set(float newX, float newY, float newZ)
-	{
-		x = newX;
-		y = newY;
-		z = newZ;
-	}
-	float x, y, z;
-};
-
 struct tTransform_005EF810
 {
-	tTransform_005EF810()
-	{
+	tTransform_005EF810() : scale(gDefaultCoordinate_005EF810), offset(gDefaultCoordinate_005EF810) {
 		scale.Set(1.0f, 1.0f, 1.0f);
 		offset.Set(0.0f, 0.0f, 0.0f);
 	}
-	tVector3_005EF810 scale, offset;
+	cS3DVector3 scale, offset;
 };
 
 class cObject_005EF810 : public cObjectBase_005EF810, public cModelBase_005EF810
@@ -106,14 +93,12 @@ public:
 private:
 	std::vector<int> items;       // +0x94
 	tTransform_005EF810 transform;       // +0xa0
-	tVector3_005EF810 rotation;          // +0xb8
-	tVector3_005EF810 position;          // +0xc4
+	cS3DVector3 rotation;          // +0xb8
+	cS3DVector3 position;          // +0xc4
 };
 
 #pragma code_seg(".text$005EF810")
-cObject_005EF810::cObject_005EF810()
-	: rotation(0.0f, 0.0f, 0.0f)
-{
+cObject_005EF810::cObject_005EF810() : rotation(0.0f, 0.0f, 0.0f), position(gDefaultCoordinate_005EF810) {
 }
 #pragma code_seg()
 // submitted: 68656c6c; model claude-opus-5-6

@@ -9,64 +9,14 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZIStream.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZOStream.h"
+#include "cIGZSerializable.h"
 
-class cIGZMessage2_00459E40;
-
-class cIGZIStream_00459E40;
-class cIGZOStream_00459E40;
-
-class cIGZOStream_00459E40 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_00459E40(int8_t value) = 0;
-	virtual bool SetUint8_00459E40(uint8_t value) = 0;
-	virtual bool SetSint16_00459E40(int16_t value) = 0;
-	virtual bool SetUint16_00459E40(uint16_t value) = 0;
-	virtual bool SetSint32_00459E40(int32_t value) = 0;
-	virtual bool SetUint32_00459E40(uint32_t value) = 0;
-	virtual bool SetSint64_00459E40(int64_t value) = 0;
-	virtual bool SetUint64_00459E40(uint64_t value) = 0;
-	virtual bool SetFloat32_00459E40(float value) = 0;
-	virtual bool SetFloat64_00459E40(double value) = 0;
-	virtual bool SetRZCharStr_00459E40(const char *str) = 0;
-	virtual bool SetGZStr_00459E40(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable_00459E40(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid_00459E40(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream_00459E40 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_00459E40(int8_t &v) = 0;
-	virtual bool GetUint8_00459E40(uint8_t &v) = 0;
-	virtual bool GetSint16_00459E40(int16_t &v) = 0;
-	virtual bool GetUint16_00459E40(uint16_t &v) = 0;
-	virtual bool GetSint32_00459E40(int32_t &v) = 0;
-	virtual bool GetUint32_00459E40(uint32_t &v) = 0;
-	virtual bool GetSint64_00459E40(int64_t &v) = 0;
-	virtual bool GetUint64_00459E40(uint64_t &v) = 0;
-	virtual bool GetFloat32_00459E40(float &v) = 0;
-	virtual bool GetFloat64_00459E40(double &v) = 0;
-	virtual bool GetRZCharStr_00459E40(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_00459E40(cIGZString &s) = 0;
-	virtual bool GetGZSerializable_00459E40(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_00459E40(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable_00459E40 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_00459E40 &out) = 0;
-	virtual bool Read(cIGZIStream_00459E40 &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
+class cIGZMessage2;
 
 struct RetainedRecordData_00459E40 { uint32_t type, group, instance; std::vector<char> data; };
-class cIGZMessageTarget2_00459E40 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2_00459E40 *msg) = 0; };
 class cGZPersistResource_00459E40   // framework base (+0xC, vtable 0xA87590); 0x14 bytes
 {
 public:
@@ -94,8 +44,8 @@ public:
 	virtual void S20();
 	virtual void S21();
 	virtual ~cGZPersistResource_00459E40();
-	virtual bool Write(cIGZOStream_00459E40 &s);
-	virtual bool Read(cIGZIStream_00459E40 &s);
+	virtual bool Write(cIGZOStream &s);
+	virtual bool Read(cIGZIStream &s);
 	uint32_t pad[4];
 };
 
@@ -213,15 +163,15 @@ public:
 
 #define AT(T, off) (*(T *)((char *)this + (off)))
 
-class cSC4City_00459E40 : public cISC4City_00459E40, public cIGZMessageTarget2_00459E40, public cIGZSerializable_00459E40, public cGZPersistResource_00459E40
+class cSC4City_00459E40 : public cISC4City_00459E40, public cIGZMessageTarget2, public cIGZSerializable, public cGZPersistResource_00459E40
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t GetGZCLSID();
-	virtual bool Write(cIGZOStream_00459E40 &s);
-	virtual bool Read(cIGZIStream_00459E40 &s);
-	virtual bool DoMessage(cIGZMessage2_00459E40 *msg);
+	virtual bool Write(cIGZOStream &s);
+	virtual bool Read(cIGZIStream &s);
+	virtual bool DoMessage(cIGZMessage2 *msg);
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();

@@ -69,7 +69,7 @@ R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV1
 R ?clear@?$_List_base@UToken@@V?$allocator@UToken@@@_STL@@@_STL@@QAEXXZ
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
-N ?Length@cRZFile@@UAEHXZ ?Length@cRZFile@@UAEHXZ$F
+N ?Length@cRZFile@@UAEIXZ ?Length@cRZFile@@UAEHXZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
 N ?SetLength@cRZFile@@UAE_NI@Z ?SetLength@cRZFile@@UAE_NI@Z$F
 N ?ReadWithCount@cRZFile@@UAE_NPAXAAI@Z ?ReadWithCount@cRZFile@@UAE_NPAXAAI@Z$F

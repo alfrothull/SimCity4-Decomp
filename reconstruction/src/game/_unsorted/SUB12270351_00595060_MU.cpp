@@ -2,54 +2,13 @@
 #include <hash_map>
 #include <vector>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer.h"
+#include "cIGZMessageTarget.h"
 
 // smart pointer whose copies share the object
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &src) : p(src.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &src)
-	{
-		if (this != &src)
-			*this = src.p;
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
 
-	T *p;
-};
-
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00595060() = 0;
-	virtual void vfn_0x10_00595060() = 0;
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t interfaceID, void **object) = 0;   // 0x14
-};
 cIGZFramework *RZGetFramework();                    // 0x008793EC
 
 // Smart pointer to a system service: the constructor looks the service up.
@@ -72,7 +31,6 @@ typedef cRZSysServPtrGame<cIGZLua5_00595060, 0xe898ed03, 0xebe0e860> cLuaService
 
 class cISC4EffectsManager_00595060 : public cIGZUnknown {};
 class cISC4DrawContributor_00595060 : public cIGZUnknown {};
-class cIGZMessageTarget_00595060 : public cIGZUnknown {};
 
 class cISC4WeatherSimulator_00595060 : public cIGZUnknown {};
 class cISC4DeviceEffects_00595060 : public cIGZUnknown {};
@@ -111,14 +69,6 @@ public:
 	virtual void AddDrawContributor_00595060(cISC4DrawContributor_00595060 *contributor, int pass, int priority) = 0;   // 0x80
 	virtual void RemoveDrawContributor(cISC4DrawContributor_00595060 *contributor) = 0;                        // 0x84
 };
-class cIGZMessageServer_00595060 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00595060() = 0;
-	virtual void vfn_0x10_00595060() = 0;
-	virtual void AddNotification_00595060(cIGZMessageTarget_00595060 *target, uint32_t messageID) = 0;      // 0x14
-	virtual void RemoveNotification(cIGZMessageTarget_00595060 *target, uint32_t messageID) = 0;   // 0x18
-};
 class cIGZCheatCodeManager_00595060 : public cIGZUnknown
 {
 public:
@@ -126,8 +76,8 @@ public:
 	virtual void UnregisterCheatCode(uint32_t cheatID) = 0;                               // 0x10
 	virtual void vfn_0x14_00595060() = 0;
 	virtual void vfn_0x18_00595060() = 0;
-	virtual void AddNotification2_00595060(cIGZMessageTarget_00595060 *target, uint32_t messageID) = 0;      // 0x1c
-	virtual void RemoveNotification2(cIGZMessageTarget_00595060 *target, uint32_t messageID) = 0;   // 0x20
+	virtual void AddNotification2_00595060(cIGZMessageTarget *target, uint32_t messageID) = 0;      // 0x1c
+	virtual void RemoveNotification2(cIGZMessageTarget *target, uint32_t messageID) = 0;   // 0x20
 };
 class cISC4App_00595060 : public cIGZUnknown
 {
@@ -157,8 +107,8 @@ class cISC4HotKeyManager_00595060 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c_00595060() = 0;
 	virtual void vfn_0x10_00595060() = 0;
-	virtual void AddTarget_00595060(cIGZMessageTarget_00595060 *target, uint32_t messageID) = 0;      // 0x14
-	virtual void RemoveTarget(cIGZMessageTarget_00595060 *target, uint32_t messageID) = 0;   // 0x18
+	virtual void AddTarget_00595060(cIGZMessageTarget *target, uint32_t messageID) = 0;      // 0x14
+	virtual void RemoveTarget(cIGZMessageTarget *target, uint32_t messageID) = 0;   // 0x18
 };
 class cISC4ModelCache_00595060 : public cIGZUnknown
 {
@@ -313,7 +263,7 @@ struct cMessageKeyEqual_00595060 { bool operator()(const cMessageKey_00595060 &a
 struct cTriggerEntry_00595060 { uint32_t messageID; uint32_t field_0x04[3]; };
 struct cIndexPair_00595060 { int first, second; };
 
-class cSC4EffectsManager_00595060 : public cISC4EffectsManager_00595060, public cISC4DrawContributor_00595060, public cIGZMessageTarget_00595060
+class cSC4EffectsManager_00595060 : public cISC4EffectsManager_00595060, public cISC4DrawContributor_00595060, public cIGZMessageTarget
 {
 public:
 	bool Shutdown();
@@ -370,7 +320,7 @@ typedef std::vector<cRZAutoRefCount<cSC4ComponentEffect_00595060> > cComponentPo
 
 extern cISC4App_00595060 *DAT_00b43c94_00595060;
 extern cIGZCheatCodeManager_00595060 *DAT_00b43cac_00595060;
-extern cIGZMessageServer_00595060 *DAT_00b43ccc_00595060;
+extern cIGZMessageServer *DAT_00b43ccc_00595060;
 
 cISC4HotKeyManager_00595060 *GetHotKeyManager_00595060();                                        // 0x00602600
 bool UnregisterLuaClass_00595060(cSC4EffectsManager_00595060 *object, cIGZLua5_00595060 *lua);            // 0x0058DF10
@@ -405,7 +355,7 @@ bool cSC4EffectsManager_00595060::Shutdown()
 				cheats->UnregisterCheatCode(0x4921ff8f);
 			}
 		}
-		if (cIGZMessageServer_00595060 *server = DAT_00b43ccc_00595060)
+		if (cIGZMessageServer *server = DAT_00b43ccc_00595060)
 		{
 			server->RemoveNotification(this, 0xa6b79620);
 			server->RemoveNotification(this, 0xa6b79602);

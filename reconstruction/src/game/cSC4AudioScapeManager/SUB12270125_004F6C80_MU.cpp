@@ -4,22 +4,14 @@
 #include <math.h>
 #include <list>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
-struct Vec3_004F6C80
-{
-	float x, y, z;
-	Vec3_004F6C80() {}
-	Vec3_004F6C80(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	Vec3_004F6C80 &operator=(const Vec3_004F6C80 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	Vec3_004F6C80 operator-(const Vec3_004F6C80 &o) const { return Vec3_004F6C80(x - o.x, y - o.y, z - o.z); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-};
 struct RunningAverage_004F6C80                        // integrated 004F5520
 {
-	Vec3_004F6C80 mean;                           // +0x00
-	Vec3_004F6C80 sum;                            // +0x0c
+	cS3DVector3 mean;                           // +0x00
+	cS3DVector3 sum;                            // +0x0c
 	int count;                           // +0x18
-	void Add(const Vec3_004F6C80 &sample);        // 0x004F5520
+	void Add(const cS3DVector3 &sample);        // 0x004F5520
 };
 
 // free list of fixed-size blocks
@@ -76,11 +68,11 @@ struct cAudioClusterGroup_004F6C80
 class cSC4AudioScapeManager_004F6C80
 {
 public:
-	bool AddSource(cAudioClusterGroup_004F6C80 *group, void *region, void *source, const Vec3_004F6C80 &position, int, bool create);
+	bool AddSource(cAudioClusterGroup_004F6C80 *group, void *region, void *source, const cS3DVector3 &position, int, bool create);
 	void UpdateCluster_004F6C80(cAudioClusterGroup_004F6C80 *group, void *region, cAudioCluster_004F6C80 *cluster);   // 0x004F6AB0
 };
 #pragma code_seg(".text$004F6C80")
-bool cSC4AudioScapeManager_004F6C80::AddSource(cAudioClusterGroup_004F6C80 *group, void *region, void *source, const Vec3_004F6C80 &position, int, bool create)
+bool cSC4AudioScapeManager_004F6C80::AddSource(cAudioClusterGroup_004F6C80 *group, void *region, void *source, const cS3DVector3 &position, int, bool create)
 {
 	if (!group)
 		return false;

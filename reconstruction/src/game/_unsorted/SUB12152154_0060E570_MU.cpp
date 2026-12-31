@@ -1,11 +1,8 @@
 #include <vector>
 #include <hash_map>
-struct cIGZMessageTarget2_0060E570_0060E570 { virtual void vfn_0x0_0060E570(); };
-struct cIGZMessageServer2_0060E570_0060E570 {
-    virtual void vfn_0x0_0060E570(); virtual void vfn_0x4_0060E570(); virtual void vfn_0x8_0060E570(); virtual void vfn_0xc_0060E570(); virtual void vfn_0x10_0060E570(); virtual void vfn_0x14_0060E570();
-    virtual bool RemoveNotification(cIGZMessageTarget2_0060E570_0060E570 *target, unsigned long type);
-};
-extern cIGZMessageServer2_0060E570_0060E570 *DAT_00b43ccc_0060E570;
+#include "cIGZMessageServer2.h"
+struct cIGZMessageTarget2 { virtual void vfn_0x0_0060E570(); };
+extern cIGZMessageServer2 *DAT_00b43ccc_0060E570;
 struct Obj_0060E570_0060E570 {
     virtual void vfn_0x0_0060E570(); virtual unsigned AddRef(); virtual unsigned Release();
     virtual void vfn_0xc_0060E570(); virtual void vfn_0x10_0060E570(); virtual void vfn_0x14_0060E570(); virtual void vfn_0x18_0060E570(); virtual void vfn_0x1c_0060E570();
@@ -15,7 +12,7 @@ typedef std::hash_map<unsigned short, Obj_0060E570_0060E570 *> ObjMap_0060E570_0
 typedef std::hash_map<unsigned long, std::vector<Obj_0060E570_0060E570 *> > ListMap_0060E570_0060E570;
 struct cSC4NetworkLotManager_0060E570_0060E570 {
     void *vt;
-    cIGZMessageTarget2_0060E570_0060E570 target;
+    cIGZMessageTarget2 target;
     char pad_0x8[4];
     ObjMap_0060E570_0060E570 lots;
     ListMap_0060E570_0060E570 lists;

@@ -1,19 +1,13 @@
 #include <list>
 #include <new>
 #include <stddef.h>
-typedef unsigned int uint32_t;
-struct cIGZFramework {
-	virtual void vfn_0x00_004ABD40_004ABD40(); virtual void vfn_0x04_004ABD40_004ABD40(); virtual void vfn_0x08_004ABD40_004ABD40(); virtual void vfn_0x0c_004ABD40_004ABD40(); virtual void vfn_0x10_004ABD40_004ABD40();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4App.h"
+#include "cISC4City.h"
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004ABD40_004ABD40 {
-	virtual void vfn_0x00_004ABD40_004ABD40(); virtual void vfn_0x04_004ABD40_004ABD40(); virtual void vfn_0x08_004ABD40_004ABD40();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004ABD40_004ABD40 { cIGZAllocatorService_004ABD40_004ABD40 *p; ~AllocHold_004ABD40_004ABD40(); };   // 0x411870
-extern cIGZAllocatorService_004ABD40_004ABD40 *gListAllocService_004ABD40_004ABD40;   // 0xB20D58
+struct AllocHold_004ABD40_004ABD40 { cIGZAllocatorService *p; ~AllocHold_004ABD40_004ABD40(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_004ABD40_004ABD40;   // 0xB20D58
 
 template <class T> class ListAlloc_004ABD40_004ABD40
 {
@@ -27,7 +21,7 @@ public:
 	template <class U> ListAlloc_004ABD40_004ABD40(const ListAlloc_004ABD40_004ABD40<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004ABD40_004ABD40 *Service_004ABD40_004ABD40()
+	static cIGZAllocatorService *Service_004ABD40_004ABD40()
 	{
 		if (gListAllocService_004ABD40_004ABD40 == 0)
 		{
@@ -64,8 +58,6 @@ struct F6Msg_004ABD40 {
     V1 V1 V1 virtual void f14();
     V4 virtual int f19();
 };
-struct cISC4City_004ABD40 { V16 V4 V1 V1 virtual char f22(); };
-struct cISC4App_004ABD40 { V16 V16 V4 virtual void *f36(); };
 struct F6Ref_004ABD40 { V1 virtual void AddRef(); virtual void Release(); };
 template <class T> class AutoRef_004ABD40_004ABD40
 {
@@ -77,11 +69,11 @@ private:
 };
 typedef AutoRef_004ABD40_004ABD40<F6Ref_004ABD40> tItem_004ABD40_004ABD40;
 typedef std::list<tItem_004ABD40_004ABD40, ListAlloc_004ABD40_004ABD40<tItem_004ABD40_004ABD40> > tItemList_004ABD40_004ABD40;
-extern cISC4City_004ABD40 *DAT_00b43cec_004ABD40;
-extern cISC4App_004ABD40 *DAT_00b43c94_004ABD40;
+extern cISC4City *DAT_00b43cec_004ABD40;
+extern cISC4App *DAT_00b43c94_004ABD40;
 struct F6Sub_004ABD40 { void FUN_004a8570(); };
 struct F6City0_004ABD40 {
-    V16 V4 V4 virtual void f24(cISC4City_004ABD40 *);
+    V16 V4 V4 virtual void f24(cISC4City *);
 };
 struct F6Target_004ABD40 {
     V1 V1 V1 virtual char DoMessage(F6Msg_004ABD40 *message);
@@ -98,17 +90,17 @@ struct F6City_004ABD40 : F6City0_004ABD40, F6Target_004ABD40 {
     void FUN_004a9580();
     void FUN_004a9220();
     void FUN_004aa6d0();
-    void FUN_004a9890(cISC4City_004ABD40 *);
-    void FUN_004a9970(cISC4City_004ABD40 *);
+    void FUN_004a9890(cISC4City *);
+    void FUN_004a9970(cISC4City *);
 };
 #pragma code_seg(".text$004ABD40")
 char F6City_004ABD40::DoMessage(F6Msg_004ABD40 *message)
 {
     unsigned long type = message->f4();
-    cISC4City_004ABD40 *sim = DAT_00b43cec_004ABD40;
+    cISC4City *sim = DAT_00b43cec_004ABD40;
     if (type != 0x26c63342 && (type != 0x26d31ec3 || sim != message->f10()))
     {
-        void *currentCity = DAT_00b43c94_004ABD40->f36();
+        void *currentCity = DAT_00b43c94_004ABD40->GetRegionalCity();
         F6City_004ABD40 *city = this;
         switch (type)
         {
@@ -118,7 +110,7 @@ char F6City_004ABD40::DoMessage(F6Msg_004ABD40 *message)
                 message->f9();
                 message->f14();
                 bool forced = message->f19() != 0;
-                char running = sim->f22();
+                char running = sim->GetEstablished();
                 if (!running || forced || needsRefresh)
                 {
                     s90.FUN_004a8570();

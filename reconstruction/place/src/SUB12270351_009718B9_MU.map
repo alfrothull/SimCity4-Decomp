@@ -1,5 +1,4 @@
 # COMDATs of src/o1/cGZDBSegmentPackedFile/SUB12270351_009718B9_MU.cpp placed at their original addresses (tools/check.py)
-R ??8cGZPersistResourceKey@@QBE_NABU0@@Z
 R ??0cGZPersistResourceKey@@QAE@XZ
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z

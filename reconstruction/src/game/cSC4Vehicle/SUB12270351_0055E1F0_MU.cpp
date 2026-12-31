@@ -3,31 +3,24 @@
 // terrain or the water, where a splash effect is started.
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
+#include "cISTETerrain.h"
 
 extern const float DAT_00b0a0e8_0055E1F0;    // 1.0f
 
-struct cS3DVector3_0055E1F0
-{
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3_0055E1F0() {}
-	cS3DVector3_0055E1F0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0055E1F0(const cS3DVector3_0055E1F0 &o) : x(o[0]), y(o[1]), z(o[2]) {}
-	cS3DVector3_0055E1F0 &operator=(const cS3DVector3_0055E1F0 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
-	cS3DVector3_0055E1F0 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float LengthSquared_0055E1F0() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_0055E1F0()); }
-};
-struct cS3DTransform_0055E1F0
+struct cS3DTransform
 {
 	unsigned char changeCount_0055E1F0;
 	unsigned char changeFlags_0055E1F0;
 	float rotation[9];
-	cS3DVector3_0055E1F0 position;
+	cS3DVector3 position;
 	float scale;
 	// codegen-only: __forceinline here and on SetPosition, each tested alone as a plain member: cl calls it, the binary expands it
-	__forceinline cS3DTransform_0055E1F0() : changeCount_0055E1F0(0), changeFlags_0055E1F0(0) { SetIdentity_0055E1F0(); }
+	__forceinline cS3DTransform() : changeCount_0055E1F0(0), changeFlags_0055E1F0(0) { SetIdentity_0055E1F0(); }
 	void SetIdentity_0055E1F0()
 	{
 		rotation[0] = 1.0f; rotation[3] = 0.0f; rotation[6] = 0.0f;
@@ -36,7 +29,7 @@ struct cS3DTransform_0055E1F0
 		scale = 1.0f;
 		position[0] = 0.0f; position[1] = 0.0f; position[2] = 0.0f;
 	}
-	__forceinline void SetPosition(const cS3DVector3_0055E1F0 &newPosition) { position = newPosition; changeFlags_0055E1F0 |= 1; changeCount_0055E1F0++; }
+	__forceinline void SetPosition(const cS3DVector3 &newPosition) { position = newPosition; changeFlags_0055E1F0 |= 1; changeCount_0055E1F0++; }
 };
 
 #define VP_(a, b) a##b
@@ -44,48 +37,12 @@ struct cS3DTransform_0055E1F0
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
-class cISC4VisualEffect_0055E1F0
-{
-public:
-	V1 V1
-	virtual unsigned int Release();                               // +0x08
-	virtual void Start(int arg);                                  // +0x0c
-	virtual void Stop(int arg);                                   // +0x10
-	V1 V1 V1
-	virtual void SetSourceTransform(const cS3DTransform_0055E1F0 *transform);    // +0x20
-};
-class cISC4EffectsManager_0055E1F0
-{
-public:
-	V4 V1 V1 V1
-	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_0055E1F0 **effect);   // +0x1c
-};
-class cISTETerrain_0055E1F0
-{
-public:
-	V4 V4 V4 V1
-	virtual float GetAltitude(float x, float z);                  // +0x34
-	V16
-	virtual float GetWaterLevel(float x, float z);             // +0x78
-};
-class cISC4City_0055E1F0
-{
-public:
-	V64 V16 V16 V1 V1
-	virtual bool LocationIsInBounds(float x, float z);            // +0x188
-};
-class cRZRandomMT_0055E1F0
-{
-public:
-	double Rand();   // 0x00913A29
-};
-extern cISTETerrain_0055E1F0 *DAT_00b43cf4_0055E1F0;
-extern cISC4City_0055E1F0 *DAT_00b43cec_0055E1F0;
-extern cISC4EffectsManager_0055E1F0 *DAT_00b43d1c_0055E1F0;
+extern cISTETerrain *DAT_00b43cf4_0055E1F0;
+extern cISC4City *DAT_00b43cec_0055E1F0;
+extern cISC4EffectsManager *DAT_00b43d1c_0055E1F0;
 extern const char *PTR_00b0a0d4_0055E1F0;    // name of the splash effect
-extern cRZRandomMT_0055E1F0 DAT_00b21d78_0055E1F0;
+extern cRZRandomSuper DAT_00b21d78_0055E1F0;
 
 struct cPlummetState_0055E1F0
 {
@@ -95,7 +52,7 @@ struct cPlummetState_0055E1F0
 	float rockCenter;                   // +0x30
 	float rockTime;                     // +0x34
 	float sinkTime;                     // +0x38
-	cISC4VisualEffect_0055E1F0 *splash;          // +0x3c
+	cISC4VisualEffect *splash;          // +0x3c
 };
 
 // Speed change per second into speed change per tick (60 ticks a second). The binary initialises the static at the first
@@ -110,7 +67,7 @@ public:
 	V4 V4 V4 V1
 	virtual void Remove(int visible);                         // +0x34
 	V1 V1
-	virtual void MoveTo(const cS3DVector3_0055E1F0 *position, const cS3DVector3_0055E1F0 *direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
 	V4 V4 V4 V1 V1
 	virtual bool CheckAutomataFlag_0055E1F0(int flag);                               // +0x7c
 	V1
@@ -121,9 +78,9 @@ public:
 	bool DoPlummetTick(float elapsed);
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_0055E1F0 position;               // +0x40
+	cS3DVector3 position;               // +0x40
 	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3_0055E1F0 direction;              // +0x58
+	cS3DVector3 direction;              // +0x58
 };
 
 #pragma code_seg(".text$0055E1F0")
@@ -136,7 +93,7 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 	if (state->rockTime > 0.0f)
 	{
 		state->rockTime -= elapsed;
-		cS3DVector3_0055E1F0 newDirection = direction;
+		cS3DVector3 newDirection = direction;
 		newDirection[1] += (elapsed * 0.01f) * state->rockSpeed;
 		if (newDirection[1] < state->rockCenter - 0.05f)
 		{
@@ -154,7 +111,7 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 	}
 	else
 	{
-		cS3DVector3_0055E1F0 newPosition = position;
+		cS3DVector3 newPosition = position;
 		newPosition[1] += elapsed * state->fallSpeed;
 		if (state->sinkTime > 0.0f)
 		{
@@ -183,11 +140,11 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 					if (newPosition[1] > ground)
 					{
 						DAT_00b43d1c_0055E1F0->CreateVisualEffect(PTR_00b0a0d4_0055E1F0, &state->splash);
-						cS3DTransform_0055E1F0 transform;
+						cS3DTransform transform;
 						transform.SetPosition(newPosition);
-						state->splash->SetSourceTransform(&transform);
+						state->splash->SetSourceTransform(transform);
 						state->splash->Start(0);
-						float fade = (float)DAT_00b21d78_0055E1F0.Rand();
+						float fade = (float)DAT_00b21d78_0055E1F0.RandomDoubleUniform();
 						SetOpacity_0055E1F0(0.0f, fade);
 						state->sinkTime = fade * 1000.0f;
 					}

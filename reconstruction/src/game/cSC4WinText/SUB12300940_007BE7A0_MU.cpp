@@ -3,34 +3,12 @@
 #include "cGZWin.h"
 #include "cIGZBuffer.h"
 #include "cIGZWinCtrlMgr.h"
+#include "cIGZFont.h"
+#include "cIGZFramework.h"
+#include "cIGZWinText.h"
 
-#define SLOT(n) virtual void vfn_0x##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
-class cIGZFont : public cIGZUnknown   // the slots used here
-{
-public:
-	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT(80) SLOT(84) SLOT(88)
-	virtual int GetLineHeight();                                                   // +0x8c
-	SLOT4(9) SLOT(a0)
-	virtual uint32_t CalculateWordsToFitInWidth(const char *text, uint32_t length, int width, uint32_t *, int wrapMode);   // +0xa4
-	virtual uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int width, uint32_t *);   // +0xa8
-	SLOT(ac) SLOT4(b)
-	virtual int GetStringWidth(const char *text, uint32_t length);                 // +0xc0
-	SLOT(c4)
-	virtual uint32_t FormatForEllipsis(cIGZString &text, const cIGZString &ellipsis, const cRZRect &area, bool);   // +0xc8
-	SLOT(cc)
-	virtual void DrawTextParagraph(cIGZBuffer *surface, const cRZRect &area, const char *text, uint32_t length,
-		uint32_t alignment, uint32_t color, uint32_t background, const cRZRect *, cRZPoint *);        // +0xd0
-};
 bool DrawRectOutline_007BE7A0(cIGZBuffer *surface, const cRZRect *rect, uint32_t color, int width);   // 0x00931180
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	SLOT(0c) SLOT(10)
-	virtual bool GetSystemService(uint32_t service, uint32_t iid, void **out);     // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // cRZSysServPtr<cIGZWinCtrlMgr, 0x22C2EB1F, 0xC2C2EB0F> of the game, with the constructor in place
@@ -56,7 +34,6 @@ struct TextLine_007BE7A0
 	TextLine_007BE7A0(const char *lineText, uint32_t lineLength) : text(lineText), length(lineLength) {}
 };
 
-class cIGZWinText : public cIGZUnknown {};   // its other 26 slots are not used here
 class cGZWinText_007BE7A0 : public cGZWin, public cIGZWinText
 {
 protected:
@@ -106,7 +83,7 @@ bool cSC4WinText_007BE7A0::GZPaint()
 				bool truncated = false;
 				while (text != textEnd && linesLeft > 0) {
 					uint32_t remaining = textEnd - text;
-					uint32_t length = font->CalculateWordsToFitInWidth(text, remaining, width, 0, 2);
+					uint32_t length = font->CalculateWordsToFitInWidth(const_cast<char *>(text), remaining, width, 0, 2);
 					// codegen-only: length tested twice; known only from the bytes
 					if (length != 0)
 						lines.push_back(TextLine_007BE7A0(text, length));
@@ -143,21 +120,21 @@ bool cSC4WinText_007BE7A0::GZPaint()
 				lineRect.bottom = lineRect.top + lineHeight;
 				for (std::vector<TextLine_007BE7A0>::iterator line = lines.begin(); line != lines.end(); ++line) {
 					if (truncated && line == lines.end() - 1) {
-						int ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
+						int ellipsisWidth = font->GetStringWidth(const_cast<char *>(ellipsis->Data()), ellipsis->Strlen());
 						if (ellipsisWidth <= lineRect.Width()) {
-							cRZString last(line->text, font->CalculateCharsToFitInWidth(line->text, line->length, lineRect.Width() - ellipsisWidth, 0));
+							cRZString last(line->text, font->CalculateCharsToFitInWidth(const_cast<char *>(line->text), line->length, lineRect.Width() - ellipsisWidth, 0));
 							last.Append(*ellipsis);
-							font->DrawTextParagraph(member68, lineRect, last.data(), last.size(), horizontalAlign, color, background, 0, 0);
+							font->DrawTextParagraph(member68, lineRect, const_cast<char *>(last.data()), last.size(), horizontalAlign, color, background, 0, 0);
 						}
 					} else {
-						font->DrawTextParagraph(member68, lineRect, line->text, line->length, horizontalAlign, color, background, 0, 0);
+						font->DrawTextParagraph(member68, lineRect, const_cast<char *>(line->text), line->length, horizontalAlign, color, background, 0, 0);
 					}
 					lineRect.Offset(0, lineHeight);
 				}
 			} else {
 				cRZString text(caption);
 				font->FormatForEllipsis(text, *ellipsis, textPos, false);
-				font->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), text.data(), text.size(), horizontalAlign, color, background, 0, 0);
+				font->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), const_cast<char *>(text.data()), text.size(), horizontalAlign, color, background, 0, 0);
 			}
 		}
 		if ((textFlags & 8) && member68->Lock(0x8008)) {

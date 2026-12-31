@@ -1,25 +1,12 @@
 #include "cRZVariant.h"
+#include "cIGZWin.h"
+#include "cIGZWinCombo.h"
 #define SLOT_NAME_(a, b) a##b
 #define SLOT_NAME(a, b) SLOT_NAME_(a, b)
 #define SLOT virtual void SLOT_NAME(vslot, __COUNTER__)();
 #define SLOTS4 SLOT SLOT SLOT SLOT
 #define SLOTS16 SLOTS4 SLOTS4 SLOTS4 SLOTS4
 #define SLOTS64 SLOTS16 SLOTS16 SLOTS16 SLOTS16
-class cIGZWin
-{
-public:
-	SLOTS16 SLOTS16 SLOTS16 SLOTS4 SLOTS4
-	virtual void vfn_0xe0(int x, int y);   // moves the window
-	SLOTS4 SLOT SLOT SLOT
-	virtual void SetID(unsigned int id);   // +0x100
-};
-class cIGZWinCombo_0068AE30
-{
-public:
-	SLOT SLOT
-	virtual void Release();
-	virtual cIGZWin *AsIGZWin();   // +0x0c
-};
 class cPropertyVariant_0068AE30   // the property's value: one entry or an array
 {
 public:
@@ -38,7 +25,7 @@ public:
 	bool IsInitialized();        // 0x99BC31
 	void CollectTypes_0068AE30();         // 0x68AB90
 	void AddBackground_0068AE30();        // 0x687960
-	void CreateCombo_0068AE30(cIGZWinCombo_0068AE30 **combo, const void *value);   // 0x689C70
+	void CreateCombo_0068AE30(cIGZWinCombo **combo, const void *value);   // 0x689C70
 	bool InitBase_0068AE30();             // 0x99C2C3
 
 	char pad_0x04[0xd8];
@@ -58,12 +45,12 @@ bool cSCByteTypeEntryView_0068AE30::Init()
 	int y = 5;
 	if (values->GetKind() == 2)
 	{
-		cIGZWinCombo_0068AE30 *combo = 0;
+		cIGZWinCombo *combo = 0;
 		CreateCombo_0068AE30(&combo, values);
 		if (combo)
 		{
 			combo->AsIGZWin()->SetID(0xc7c34b1a);
-			combo->AsIGZWin()->vfn_0xe0(y, y);
+			combo->AsIGZWin()->GZWinMoveTo(y, y);
 			combo->Release();
 			return InitBase_0068AE30();
 		}
@@ -72,14 +59,14 @@ bool cSCByteTypeEntryView_0068AE30::Init()
 	{
 		for (unsigned char i = 0; i < values->GetCount(); i++)
 		{
-			cIGZWinCombo_0068AE30 *combo = 0;
+			cIGZWinCombo *combo = 0;
 			cRZVariant entry;
 			entry.SetValUint8(values->GetUint8Array()[i]);
 			CreateCombo_0068AE30(&combo, &entry);
 			if (combo)
 			{
 				combo->AsIGZWin()->SetID(0xc7c34b1a + i);
-				combo->AsIGZWin()->vfn_0xe0(5, y);
+				combo->AsIGZWin()->GZWinMoveTo(5, y);
 				combo->Release();
 				combo = 0;
 			}

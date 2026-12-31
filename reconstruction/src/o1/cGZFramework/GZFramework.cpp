@@ -11,26 +11,14 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZCriticalSection.h"
+#include "cIGZSystemService.h"
 
 class cIGZApp;
 class cIGZCOM;
 class cIGZDebugStream;
 class cIGZFrameworkHooks : public cIGZUnknown
 {
-};
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() { return 0; }
 };
 class cIGZUnknownEnumerator;
 class cRZCmdLine;
@@ -64,29 +52,6 @@ public:
 	virtual uint32_t Release();
 private:
 	uint8_t data[0x14 - 4];
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (constructor at 0x0048C9F0; see
-// RZMessage2Standard.cpp for why the vtable slot is a plain member).
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
 };
 
 // SetEnvironmentVariable() wrapper (0x0090FF9C)

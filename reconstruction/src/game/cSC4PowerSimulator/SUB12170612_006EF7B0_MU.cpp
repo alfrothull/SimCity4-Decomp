@@ -3,6 +3,7 @@
 #include <string>
 #include <list>
 #include <utility>
+#include "cRZRandom.h"
 extern int DAT_00b4a5b0_006EF7B0;
 struct __declspec(novtable) ZIS_6EF_006EF7B0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_6EF_006EF7B0 : public ZIS_6EF_006EF7B0, public std::string {
@@ -11,7 +12,6 @@ public:
     virtual ~ZRS_6EF_006EF7B0() {}
     unsigned refCount;
 };
-class cRZRandom_6EF_006EF7B0 { public: cRZRandom_6EF_006EF7B0(unsigned startSeed); unsigned i, d; int has; double g; };
 struct Z19_6EF_006EF7B0 { int v[19]; Z19_6EF_006EF7B0() { v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; v[4] = 0; v[5] = 0; v[6] = 0; v[7] = 0; v[8] = 0; v[9] = 0; v[10] = 0; v[11] = 0; v[12] = 0; v[13] = 0; v[14] = 0; v[15] = 0; v[16] = 0; v[17] = 0; v[18] = 0; } };
 
 struct Z10_6EF_006EF7B0 { int v[10]; Z10_6EF_006EF7B0() { v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; v[4] = 0; v[5] = 0; v[6] = 0; v[7] = 0; v[8] = 0; v[9] = 0; } };
@@ -51,7 +51,7 @@ public:
         int m2e0[10];
         int m308_006EF7B0, m30c_006EF7B0, m310_006EF7B0;
         int p314;
-        cRZRandom_6EF_006EF7B0 rng_006EF7B0;
+        cRZRandom rng_006EF7B0;
         GR_6EF_006EF7B0() : m2dc_006EF7B0(0), m308_006EF7B0(0), m30c_006EF7B0(0), m310_006EF7B0(0), rng_006EF7B0(0xffffffff) {}
     } gr;
 #pragma pack(pop)

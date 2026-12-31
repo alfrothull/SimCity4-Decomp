@@ -3,6 +3,10 @@
 #include <math.h>
 #include "cRZRect.h"
 #pragma intrinsic(sin, cos, sqrt)
+#include "cRZRandom.h"
+#include "cISC43DRender.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 
 extern float DAT_00b228f0_00547EF0;          // fill value of an unset vector component
 extern const float DAT_00b0a05c_00547EF0;    // 1.0f
@@ -113,17 +117,11 @@ void __cdecl DirectionToMatrix_00547EF0(const cS3DVector3_00547EF0 &direction, c
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4Occupant_00547EF0
+class cISC4Occupant
 {
 public:
 	V4 V4 V1 V1 V1
 	virtual void GetBoundingCityCells(cRZRect *cells);                      // +0x2c
-};
-class cISC4NetworkOccupant_00547EF0
-{
-public:
-	V16 V16 V16
-	virtual cISC4Occupant_00547EF0 *AsOccupant();                                    // +0xc0
 };
 class cISC4TrafficAutomaton_00547EF0
 {
@@ -139,16 +137,16 @@ public:
 	V16 V4 V4 V4 V1 V1
 	virtual int FindState(int flag);                                          // +0xe4
 	V64 V4 V4 V4 V1 V1 V1
-	virtual cISC4NetworkOccupant_00547EF0 *GetNetworkOccupant();                                             // +0x224
+	virtual cISC4NetworkOccupant *GetNetworkOccupant();                                             // +0x224
 	V4 V1
 	virtual const cS3DVector3_00547EF0 *GetDispatchDestination();                                 // +0x23c
 };
 // the vehicle this member came with: an automaton first, its occupant interface at +4
-class cSC4Automaton_00547EF0 : public cISC4TrafficAutomaton_00547EF0, public cISC4Occupant_00547EF0
+class cSC4Automaton_00547EF0 : public cISC4TrafficAutomaton_00547EF0, public cISC4Occupant
 {
 };
 
-class cISC4TrafficNetwork_00547EF0
+class cISC4TrafficNetwork
 {
 public:
 	V1
@@ -157,15 +155,7 @@ public:
 	V4 V4 V4 V1 V1 V1
 	virtual float GetRoadAltitude(float x, float z);                            // +0x48
 };
-class cISC4City_00547EF0
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_00547EF0 *GetTrafficNetwork();                                     // +0xa0
-	V16 V16 V16 V4 V1 V1
-	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);  // +0x17c
-};
-extern cISC4City_00547EF0 *DAT_00b43cec_00547EF0;
+extern cISC4City *DAT_00b43cec_00547EF0;
 
 // the models of the automata: the reference count and the transform are in a virtual base
 class cIS3DModelInstance_00547EF0
@@ -178,29 +168,18 @@ public:
 	virtual void GetTransform(cS3DTransform_00547EF0 *transform);                    // +0x24
 	virtual void SetTransform(const cS3DTransform_00547EF0 *transform);              // +0x28
 };
-class cIS3DModel_00547EF0;
+class cIS3DModelInstance;
 class cIS3DModelInstanceAnimated_00547EF0 : public virtual cIS3DModelInstance_00547EF0
 {
 public:
-	virtual cIS3DModel_00547EF0 *GetModel();                                         // +0x00
+	virtual cIS3DModelInstance *GetModel();                                         // +0x00
 	virtual void SetPosition(const cS3DVector3_00547EF0 *position);                  // +0x04
 };
-class cISC43DRender_00547EF0
-{
-public:
-	V16 V4 V4 V4 V1 V1
-	virtual void MoveModel(cIS3DModel_00547EF0 *model);                              // +0x78
-};
-extern cISC43DRender_00547EF0 *DAT_00b43dd0_00547EF0;
+extern cISC43DRender *DAT_00b43dd0_00547EF0;
 struct SC4ViewUtilities_00547EF0 { char pad_0x00[0x54]; cS3DVector3_00547EF0 direction; };
 extern SC4ViewUtilities_00547EF0 *DAT_00b43dd8_00547EF0;
 
-class cRZRandomMT_00547EF0
-{
-public:
-	unsigned int Rand();                                                    // 0x009139B9
-};
-extern cRZRandomMT_00547EF0 DAT_00b21d78_00547EF0;
+extern cRZRandomSuper DAT_00b21d78_00547EF0;
 extern unsigned int DAT_00a9b2b8_00547EF0[];   // sounds by kind
 
 class cSC4CrewMember_00547EF0
@@ -213,9 +192,9 @@ public:
 
 	void Setup();
 	void AdjustPosition(cS3DVector3_00547EF0 *position);                             // 0x00547930
-	void PostSound(unsigned int id, cISC4Occupant_00547EF0 *source, unsigned int sound, int, int, int);   // 0x00546D20
+	void PostSound(unsigned int id, cISC4Occupant *source, unsigned int sound, int, int, int);   // 0x00546D20
 
-	void PlaceOnGround(cISC4TrafficNetwork_00547EF0 *trafficNetwork, cS3DVector3_00547EF0 &place)
+	void PlaceOnGround(cISC4TrafficNetwork *trafficNetwork, cS3DVector3_00547EF0 &place)
 	{
 		AdjustPosition(&place);
 		place.y = trafficNetwork->GetRoadAltitude(place.x, place.z);
@@ -236,7 +215,7 @@ public:
 #pragma code_seg(".text$00547EF0")
 void cSC4CrewMember_00547EF0::Setup()
 {
-	cISC4TrafficNetwork_00547EF0 *trafficNetwork = DAT_00b43cec_00547EF0->GetTrafficNetwork();
+	cISC4TrafficNetwork *trafficNetwork = DAT_00b43cec_00547EF0->GetTrafficNetwork();
 	if (trafficNetwork)
 		trafficNetwork->AddRef();
 	if (leader->GetDispatchState() == 5)
@@ -251,7 +230,7 @@ void cSC4CrewMember_00547EF0::Setup()
 		{
 			leader->GetOrientation(&direction);
 			cS3DTransform_00547EF0 turn;
-			if (DAT_00b21d78_00547EF0.Rand() < 0x7fffffff)
+			if (DAT_00b21d78_00547EF0.RandomUint32Uniform() < 0x7fffffff)
 				turn.RotateY(1.5707964f);
 			else
 				turn.RotateY(-1.5707964f);
@@ -288,7 +267,7 @@ void cSC4CrewMember_00547EF0::Setup()
 		model->GetTransform(&transform);
 		transform.SetRotation(modelRotation);
 		model->SetTransform(&transform);
-		cISC43DRender_00547EF0 *renderer = DAT_00b43dd0_00547EF0;   // kept in ebp across GetModel (0x005486C4), not read again
+		cISC43DRender *renderer = DAT_00b43dd0_00547EF0;   // kept in ebp across GetModel (0x005486C4), not read again
 		renderer->MoveModel(model->GetModel());
 		target = aim;
 		currentTarget = target;
@@ -311,7 +290,7 @@ void cSC4CrewMember_00547EF0::Setup()
 		transform.TransformDirection(forward);
 		position = leaderPosition + forward * DAT_00b21ccc_00547EF0;
 		cRZRect cells;   // in the scope of the whole branch: its frame slot (+0x4c) is given out before those of the vectors
-		cISC4NetworkOccupant_00547EF0 *occupant = leader->GetNetworkOccupant();
+		cISC4NetworkOccupant *occupant = leader->GetNetworkOccupant();
 		if (occupant)
 		{
 			occupant->AsOccupant()->GetBoundingCityCells(&cells);

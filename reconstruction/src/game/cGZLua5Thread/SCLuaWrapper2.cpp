@@ -4,6 +4,7 @@
 #include <vector>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
+#include "cFPUGuard.h"
 
 struct sLuaGlobal;
 struct lua_State { char pad_0xad0[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
@@ -19,25 +20,7 @@ void lua_pushnumber(lua_State *L, double n);
 void lua_pushstring(lua_State *L, const char *s);
 }
 
-int FPUGetPrecision();       // 0x00892A0A
-void FPUSetPrecision(int p); // 0x008929E0
-
 // scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard
-{
-	cFPUGuard() : prev(FPUGetPrecision()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision(1);
-	}
-	~cFPUGuard()
-	{
-		if (changed)
-			FPUSetPrecision(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 class cSCLua;
 typedef void (*LuaErrFn)(cSCLua *self, int status, const char *msg);

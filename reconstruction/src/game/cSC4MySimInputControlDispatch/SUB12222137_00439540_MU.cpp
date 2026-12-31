@@ -1,32 +1,19 @@
 // cSC4MySimInputControlDispatch_00439540::Shutdown
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4View3DWin.h"
 
-class cIGZMessage2_00439540;
-class cIGZMessageTarget2_00439540 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_00439540 *message) = 0;
-};
-class cIGZMessageServer2_00439540 : public cIGZUnknown
+class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
 	virtual bool vfn_0x0c() = 0; virtual bool vfn_0x10_00439540() = 0; virtual bool vfn_0x14_00439540() = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget2_00439540 *target, uint32_t messageType) = 0;   // +0x18
+	virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t messageType) = 0;   // +0x18
 };
-extern cIGZMessageServer2_00439540 *gMessageServer_00439540;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_00439540;   // 0x00B43CCC
 
 #define F4_00439540(a, b, c, d) virtual void vfn_##a() = 0; virtual void vfn_##b() = 0; virtual void vfn_##c() = 0; virtual void vfn_##d() = 0;
-class cISC4View3DWin_00439540 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c() = 0;
-	F4_00439540(0x10, 0x14, 0x18, 0x1c) F4_00439540(0x20, 0x24, 0x28, 0x2c) F4_00439540(0x30, 0x34, 0x38, 0x3c) F4_00439540(0x40, 0x44, 0x48, 0x4c)
-	F4_00439540(0x50, 0x54, 0x58, 0x5c) F4_00439540(0x60, 0x64, 0x68, 0x6c) F4_00439540(0x70, 0x74, 0x78, 0x7c) F4_00439540(0x80, 0x84, 0x88, 0x8c)
-	F4_00439540(0x90, 0x94, 0x98, 0x9c) virtual void vfn_0xa0_00439540() = 0;
-	virtual bool vfn_0xa4(uint32_t id) = 0;   // +0xa4
-};
-class cISC4Occupant_00439540 : public cIGZUnknown
+class cISC4Occupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0; virtual void vfn_0x10_00439540() = 0; virtual void vfn_0x14_00439540() = 0;
@@ -40,7 +27,7 @@ public:
 	F4_00439540(0x10, 0x14, 0x18, 0x1c) virtual void vfn_0x20_00439540() = 0;
 	virtual void vfn_0x24(void *state) = 0;   // +0x24
 };
-class cIGZDrawContext_00439540 : public cIGZUnknown
+class cIGZDrawContext : public cIGZUnknown
 {
 public:
 	virtual cIGZPainter_00439540 *vfn_0x0c() = 0;
@@ -57,7 +44,7 @@ public:
 	F4_00439540(0x10, 0x14, 0x18, 0x1c) virtual void vfn_0x20_00439540() = 0; virtual void vfn_0x24() = 0;
 	virtual void vfn_0x28() = 0;              // +0x28
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30_00439540() = 0;
-	virtual cIGZDrawContext_00439540 *vfn_0x34() = 0;  // +0x34
+	virtual cIGZDrawContext *vfn_0x34() = 0;  // +0x34
 };
 
 class cSC4ViewInputControl_00439540
@@ -67,16 +54,16 @@ public:
 	bool Shutdown();   // 0x005FAFD0
 	bool initialized;                          // +0x04
 	char pad_0x05[0x1c - 5];
-	cISC4View3DWin_00439540 *view;                                // +0x1c
+	cISC4View3DWin *view;                                // +0x1c
 	char pad_0x20[0x28 - 0x20];
 };
 
-class cSC4MySimInputControlDispatch_00439540 : public cSC4ViewInputControl_00439540, public cIGZMessageTarget2_00439540
+class cSC4MySimInputControlDispatch_00439540 : public cSC4ViewInputControl_00439540, public cIGZMessageTarget2
 {
 public:
 	bool Shutdown();
 	char pad_0x2c[0x5c - 0x2c];
-	cRZAutoRefCount<cISC4Occupant_00439540> occupant;   // +0x5c
+	cRZAutoRefCount<cISC4Occupant> occupant;   // +0x5c
 	char pad_0x60[0x78 - 0x60];
 	cRZAutoRefCount<cIGZUnknown> filter;       // +0x78
 	cIGZDrawSource_00439540 *drawSource;                // +0x7c
@@ -90,9 +77,9 @@ bool cSC4MySimInputControlDispatch_00439540::Shutdown()
 	if (initialized)
 	{
 		if (view)
-			view->vfn_0xa4(0x49d02c4d);
+			view->ClearCursorText(0x49d02c4d);
 
-		cIGZMessageServer2_00439540 *server = gMessageServer_00439540;
+		cIGZMessageServer2 *server = gMessageServer_00439540;
 		if (server)
 		{
 			server->RemoveNotification(this, 0xaa25827c);
@@ -106,7 +93,7 @@ bool cSC4MySimInputControlDispatch_00439540::Shutdown()
 			occupant->SetHighlight(1);
 		occupant = 0;
 
-		cIGZDrawContext_00439540 *context = drawSource->vfn_0x34();
+		cIGZDrawContext *context = drawSource->vfn_0x34();
 		if (context && context->vfn_0x40())
 		{
 			context->vfn_0x0c()->vfn_0x24(savedState);

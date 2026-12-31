@@ -2,16 +2,11 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+#include "cISC4EffectsManager.h"
 
-struct cS3DVector3_005AEC90
-{
-	float x, y, z;
-	cS3DVector3_005AEC90(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-class cRZRandom_005AEC90 { public: uint32_t RandomUint32Uniform(uint32_t limit); };   // 0x9136B1
-extern cRZRandom_005AEC90 gParticleRandom_005AEC90;       // 0xB22DF8
+extern cRZRandom gParticleRandom_005AEC90;       // 0xB22DF8
 struct cSC4ParticlesDescription_005AEC90
 {
 	uint32_t drawFlags;             // +0x00
@@ -44,11 +39,10 @@ struct cISTEAnimation_005AEC90 { virtual void vfn_0x00_005AEC90(); virtual void 
 struct cRefCountBase_005AEC90 { virtual void vfn_0x00_005AEC90(); virtual uint32_t AddRef(); virtual uint32_t Release(); };   // +0x08
 struct cInstanceData_005AEC90 { int field_0x00; };
 struct cModelInstanceData_005AEC90 : cInstanceData_005AEC90, virtual cRefCountBase_005AEC90 {};
-struct cISC4EffectsManager_005AEC90 { virtual void vfn_0x00_005AEC90(); virtual void vfn_0x04_005AEC90(); virtual void vfn_0x08_005AEC90(); virtual void vfn_0x0c_005AEC90(); virtual void vfn_0x10_005AEC90(); virtual bool HasVisualEffect(const char *name); };   // +0x14
-extern cISC4EffectsManager_005AEC90 *gEffectsManager_005AEC90;                 // 0xB43D1C
+extern cISC4EffectsManager *gEffectsManager_005AEC90;                 // 0xB43D1C
 inline bool HasEffect_005AEC90(const cIGZString &name)
 {
-	cISC4EffectsManager_005AEC90 *manager = gEffectsManager_005AEC90;
+	cISC4EffectsManager *manager = gEffectsManager_005AEC90;
 	return manager->HasVisualEffect(name.ToChar());
 }
 class cS3DModelProcessor_005AEC90
@@ -57,7 +51,7 @@ public:
 	bool SetModel(cISC4ModelInstance_005AEC90 *model);                // 0x8038D0
 	void SetDescription(cSC4ParticlesDescription_005AEC90 *newDescription);   // 0x5AC110
 	void SetVertexFormat(uint32_t format);                   // 0x989A60
-	void SortMeshes(const cS3DVector3_005AEC90 &direction);           // 0x802DB0
+	void SortMeshes(const cS3DVector3 &direction);           // 0x802DB0
 private:
 	char pad_0x00[0x44];
 };
@@ -124,7 +118,7 @@ void cSC4ModelBasedParticlesEffect_005AEC90::SetDescription(cSC4ParticlesDescrip
 				modelProcessor.SetVertexFormat(10);
 				modelReady = modelProcessor.SetModel(model);
 				if (modelReady)
-					modelProcessor.SortMeshes(cS3DVector3_005AEC90(0.0f, 0.0f, -1.0f));
+					modelProcessor.SortMeshes(cS3DVector3(0.0f, 0.0f, -1.0f));
 			}
 		}
 	}

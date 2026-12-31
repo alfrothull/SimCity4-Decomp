@@ -1,5 +1,6 @@
 //@@block 006C9C80
 #include <vector>
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -31,14 +32,13 @@ struct Node692_006C9C80 { Node692_006C9C80* next; Node692_006C9C80* prev; int va
 struct List692_006C9C80 { Node692_006C9C80* head; void Clear(); };
 struct Item692_006C9C80 { char type; char pad_0xad[0x27]; std::vector<unsigned> ids; };
 typedef std::vector<Item692_006C9C80> IVec692_006C9C80;
-struct V3692_006C9C80 { float x, y, z; };
 struct Pt692_006C9C80 { int x, z; };
 struct Obj692_006C9C80 { V16 V4 V1 V1 V1 virtual IVec692_006C9C80* Get(); };
 struct Mgr692_006C9C80 { V16 V4 virtual void Add(int*, unsigned, Pt692_006C9C80*, unsigned, unsigned, unsigned, int); virtual void Set(int, List692_006C9C80*); };
 struct Child692_006C9C80 { V16 V16 V16 virtual void Apply(List692_006C9C80*); };
 Mgr692_006C9C80* FUN_00602680_006C9C80();
 struct Self692_006C9C80 {
-    V16 V16 V4 V1 V1 V1 virtual void Calc_006C9C80(int, Obj692_006C9C80*, Item692_006C9C80*, V3692_006C9C80*, int*);
+    V16 V16 V4 V1 V1 V1 virtual void Calc_006C9C80(int, Obj692_006C9C80*, Item692_006C9C80*, cS3DVector3*, int*);
     char pad_0xad[0x24];
     Child692_006C9C80* m28;
     void Run(int a1, Obj692_006C9C80* a2, int a3);
@@ -74,7 +74,7 @@ void Self692_006C9C80::Run(int a1, Obj692_006C9C80 *a2, int a3)
             Item692_006C9C80 *it = &(*v)[i];
             if (it->type == 7)
             {
-                V3692_006C9C80 vec;
+                cS3DVector3 vec;
                 vec.x = DAT_00b49aec_006C9C80;
                 vec.y = DAT_00b49aec_006C9C80;
                 vec.z = DAT_00b49aec_006C9C80;

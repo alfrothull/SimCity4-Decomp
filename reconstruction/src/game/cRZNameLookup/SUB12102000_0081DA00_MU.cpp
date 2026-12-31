@@ -2,9 +2,9 @@
 #include <string>
 #include <list>
 #include "cRZString.h"
+#include "cRZCriticalSection.h"
 
 struct cIRZNameLookupListener_0081DA00 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void OnCancel(); };
-struct cRZCriticalSection { int Lock(); unsigned char Unlock(); };
 struct cRZNameLookupEntry_0081DA00 {
     cIRZNameLookupListener_0081DA00* listener;
     unsigned int id;

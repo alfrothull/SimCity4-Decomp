@@ -6,6 +6,7 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 class cRZPathParts_0093906D
 {
@@ -26,23 +27,6 @@ struct cIGZHitFile_0093906D : cIGZUnknown
 	virtual void GetName(cRZString *out) = 0;   // +0x18
 };
 // (its copy constructor is 0x00966956; the body is visible as in the matched 0093880A)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *operator->() const { return p; }
-
-	T *p;
-};
 
 void __cdecl RZFree_0093906D(void *p);   // 0x005E5620
 

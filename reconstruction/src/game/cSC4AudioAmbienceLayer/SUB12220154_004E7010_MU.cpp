@@ -2,42 +2,10 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 
-template <class T> class cRZAutoRefCount {
-public:
-    cRZAutoRefCount() : p(0) {}
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    cRZAutoRefCount &operator=(T *q)
-    {
-        T *old = p;
-        if (q != old)
-        {
-            if (q)
-                q->AddRef();
-            p = q;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-    void **AsPPVoid()
-    {
-        if (p)
-        {
-            T *old = p;
-            p = 0;
-            old->Release();
-        }
-        return (void **)&p;
-    }
-    T *operator->() const { return p; }
-    operator T *() const { return p; }
-
-    T *p;
-};
 struct cISC4AudioFilter_004E7010 : cIGZUnknown { virtual bool Init(); };
-struct cIGZCOM : cIGZUnknown { virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppvObj); };
 cIGZCOM *RZGetCOM_004E7010();   // 0x90DDF1
 
 typedef std::hash_map<uint32_t, cISC4AudioFilter_004E7010 *> FilterMap_004E7010;

@@ -1,8 +1,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-class cISC4NetworkOccupant_00633250 : public cIGZUnknown {};
+#include "cISC4NetworkOccupant.h"
+#include "cISTESurfaceWater.h"
 
 struct sHeightRange_00633250 { float low, high; };
 
@@ -14,7 +14,7 @@ public:
 
 	int x, z;                                          // +0x00
 	uint32_t networkFlags;                             // +0x08
-	cRZAutoRefCount<cISC4NetworkOccupant_00633250> occupant;    // +0x0c
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;    // +0x0c
 	bool isNew;                                        // +0x10
 	int segment;                                       // +0x14
 	int edges[13];                                     // +0x18
@@ -39,12 +39,6 @@ public:
 	char pad_0x00[0x28];                               // TODO(layout): a hash_map keyed by the cell
 };
 
-class cISTESurfaceWater_00633250
-{
-public:
-	virtual void vfn_0x00_00633250(); virtual void vfn_0x04_00633250(); virtual void vfn_0x08_00633250(); virtual void vfn_0x0c_00633250(); virtual void vfn_0x10_00633250(); virtual void vfn_0x14_00633250(); virtual void vfn_0x18_00633250(); virtual void vfn_0x1c_00633250(); virtual void vfn_0x20_00633250(); virtual void vfn_0x24_00633250();
-	virtual float AltitudeAtWhichFloodingWillOccur(int x, int z);                      // +0x28
-};
 class cISC4CornerGrid_00633250
 {
 public:
@@ -57,7 +51,7 @@ public:
 struct sPlacementSegment_00633250 { uint32_t first, last; int kind; };
 struct sPlacementCell_00633250 { int x, z; };
 
-extern cISTESurfaceWater_00633250 *gSurfaceWater_00633250;            // 0x00B43CF0
+extern cISTESurfaceWater *gSurfaceWater_00633250;            // 0x00B43CF0
 extern const uint32_t kNetworkFlags_00633250[];    // 0x00AA8980
 
 class cSC4NetworkTool_00633250
@@ -153,7 +147,7 @@ void cSC4NetworkTool_00633250::CreateCellInfosForCurrentPlacementTiles(int netwo
 				info->networkFlags |= 0x40000;
 			else if (segments[s].kind == 2)
 				info->networkFlags |= 0x80000;
-			cISTESurfaceWater_00633250 *surfaceWater = gSurfaceWater_00633250;
+			cISTESurfaceWater *surfaceWater = gSurfaceWater_00633250;
 			for (int c = 0; c < 4; ++c)
 			{
 				int cornerX, cornerZ;

@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned char undefined;
 typedef unsigned int undefined4;
@@ -242,8 +243,6 @@ uint FUN_0057d270(...);
 uint FUN_0057d300(...);
 uint FUN_0057e3d0(...);
 uint FUN_00602600(...);
-uint FUN_00890181(...);
-uint FUN_008905c4(...);
 extern undefined DAT_00b22b78;
 extern undefined DAT_00b43c94;
 extern undefined DAT_00b43cec;
@@ -264,7 +263,6 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 //@@block 0057E770
-struct G9Tm { void FUN_00890181(int); void FUN_008905c4(); };
 struct G9Ri { void FUN_0057e3d0(); void FUN_0057d300(int *, int, int); };
 #pragma code_seg(".text$0057E770")
 char __fastcall FUN_0057e770(char *self)
@@ -292,9 +290,9 @@ char __fastcall FUN_0057e770(char *self)
     {
         VC2(atm,5,self + 0x10,0xc0);
     }
-    G9Tm *t = (G9Tm *)(self + 0x30);
-    t->FUN_00890181(5);
-    t->FUN_008905c4();
+    cRZTimer *t = (cRZTimer *)(self + 0x30);
+    t->SetUnits(5);
+    t->Start();
     int **n = (int **)**(int ***)(self + 0x1c);
     if (n != *(int ***)(self + 0x1c))
     {

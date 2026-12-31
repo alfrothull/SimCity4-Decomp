@@ -5,55 +5,8 @@
 // one-slot runnable base at +4 (vtable 0x00AD1F68).
 #include <vector>
 #include "gzcom.h"
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
-
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-// the high-resolution stopwatch (Scion's cRZTimer)
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-private:
-	uint32_t data[6];
-};
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
 
 // the framework's thread wrapper (vtable 0x00ACFB90); slot meanings guessed
 class cRZThreadObj
@@ -155,7 +108,7 @@ private:
 cRZScheduler::cRZScheduler()
 	: running(false), refCounted(false), refCount(0), clock(4), nextId(1)
 {
-	clock.Restart();
+	clock.Start();
 	running = true;
 }
 

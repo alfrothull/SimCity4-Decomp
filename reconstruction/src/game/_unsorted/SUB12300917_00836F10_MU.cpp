@@ -1,26 +1,7 @@
 // Fills spans of a 1-5-5-5 surface from a scaled 5-6-5 surface (16.16 source steps).
-struct Surface_00836F10
-{
-    char *bits;
-    int pitch;
-    unsigned width, height;
-    int field_0x10, field_0x14;
-};
+#include "GZDrawSoftRender.h"
 
 // packed end points of a horizontal run: x in the low, y in the high half
-struct Span_00836F10
-{
-    unsigned start, end;
-};
-
-struct BlitParams_00836F10
-{
-    unsigned x, y;
-    unsigned stepX, stepY;
-    int field_0x10;
-    unsigned color;
-    unsigned colorKey;
-};
 
 struct Channels_00836F10
 {
@@ -50,27 +31,29 @@ inline unsigned Convert565To1555_00836F10(unsigned color)
     return Pack1555_00836F10(pixel);
 }
 
-inline char *GetRow_00836F10(Surface_00836F10 surface, unsigned y)
+inline char *GetRow_00836F10(cGZBufferSurfaceDesc surface, unsigned y)
 {
-    return surface.bits + surface.pitch * y;
+    return surface.bits + surface.stride * y;
 }
 
 #pragma code_seg(".text$00836F10")
-void __cdecl FUN_00836f10(const Span_00836F10 *spans, int spanCount, Surface_00836F10 dstSurface, Surface_00836F10 srcSurface, BlitParams_00836F10 params)
+void __cdecl FUN_00836f10(const unsigned *spans, int spanCount, cGZBufferSurfaceDesc dstSurface, cGZBufferSurfaceDesc srcSurface, cSpanImageInfo params)
 {
     do {
-        const Span_00836F10 span = *spans++;
-        const unsigned x = span.start & 0xffff;
-        const unsigned y = span.start >> 16;
+        const unsigned spanStart = spans[0];
+        const unsigned spanEnd = spans[1];
+        spans += 2;
+        const unsigned x = spanStart & 0xffff;
+        const unsigned y = spanStart >> 16;
         unsigned short *dst = (unsigned short *)GetRow_00836F10(dstSurface, y) + x;
-        const unsigned srcY = (y * params.stepY + params.y) >> 16;
+        const unsigned srcY = (y * params.dv + params.v) >> 16;
         const unsigned short *srcRow = (const unsigned short *)GetRow_00836F10(srcSurface, srcY);
-        unsigned column = x * params.stepX + params.x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        unsigned column = x * params.du + params.u;
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             const unsigned color = srcRow[column >> 16];
             *dst = (unsigned short)Convert565To1555_00836F10(color);
             ++dst;
-            column += params.stepX;
+            column += params.du;
         }
     } while (--spanCount);
 }

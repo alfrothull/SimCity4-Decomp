@@ -1,13 +1,15 @@
 // flags: o1
 // cRZRadio_008D319B (service id 0x1D07B39F, ctor 0x008D35AB, size 0x90): the radio service.
 // Bases: cRZSystemService_008D319B (+0, cRZUnknown at +4), cIGZRadio_008D319B (+0x1C, vtable 0x00ACC310),
-// cIGZMessageTarget_008D319B (+0x20, vtable 0x00ACC2FC). Methods that override cIGZRadio_008D319B
+// cIGZMessageTarget (+0x20, vtable 0x00ACC2FC). Methods that override cIGZRadio_008D319B
 // virtuals only are compiled with the secondary this. Names from the Mac build / gzcom.
 #include <string>
 #include <vector>
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZSystemService.h"
 
 struct sStr78_008D319B;
 
@@ -93,22 +95,6 @@ public:
 };
 
 // the framework (0x008793EC): slots 9-12
-class cIGZSystemService;
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_008D319B() = 0;
-	virtual void SetServiceID_008D319B(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_008D319B() = 0;
-	virtual bool IsServiceRunning_008D319B() = 0;
-	virtual void SetServiceRunning_008D319B(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_008D319B(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_008D319B(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_008D319B() = 0;
-};
 
 class cRZUnknown : public cIGZUnknown
 {
@@ -134,16 +120,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual uint32_t GetServiceID_008D319B();
-	virtual void SetServiceID_008D319B(uint32_t id);
-	virtual int32_t GetServicePriority_008D319B();
-	virtual bool IsServiceRunning_008D319B();
-	virtual void SetServiceRunning_008D319B(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_008D319B(int32_t totalTickFrames);
-	virtual bool OnIdle_008D319B(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_008D319B();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 
 protected:
 	uint32_t serviceId;        // +0x0C
@@ -242,15 +228,9 @@ public:
 	virtual void PlayKind(u32_008D319B kind) = 0;
 };
 
-class cIGZMessageTarget_008D319B : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage &message) = 0;
-};
-
 class cIGZService0054B7D5_008D319B;
 
-class cRZRadio_008D319B : public cRZSystemService_008D319B, public cIGZRadio_008D319B, public cIGZMessageTarget_008D319B
+class cRZRadio_008D319B : public cRZSystemService_008D319B, public cIGZRadio_008D319B, public cIGZMessageTarget
 {
 public:
 	cRZRadio_008D319B();
@@ -309,7 +289,7 @@ public:
 	virtual void ReadSettings_008D319B(void *settings);
 	virtual void WriteSettings_008D319B(void *settings);
 
-	// cIGZMessageTarget_008D319B
+	// cIGZMessageTarget
 	virtual bool DoMessage(cGZMessage &message);
 
 	void NotifyStop_008D319B();                 // 0x008D2C20

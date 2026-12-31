@@ -1,5 +1,6 @@
 //@@block 00554360
 #include <list>
+#include "cRZTimer.h"
 struct I0_00554360 { virtual void a0(); };
 struct I1_00554360 { virtual void a1(); };
 struct I2_00554360 { virtual void a2(); };
@@ -8,7 +9,6 @@ struct cSC4AutomataManager_00554360 : I0_00554360, I1_00554360, I2_00554360, I3_
     cSC4AutomataManager_00554360();
     char d[0xa88 - 0x10];
 };
-struct cRZTimer_00554360 { cRZTimer_00554360(int); char d[0x18]; };
 struct N8_00554360 { int a, b; };
 struct N38_00554360 { int a[14]; };
 struct cSC4TrafficAutomataManager_00554360 : cSC4AutomataManager_00554360 {
@@ -22,7 +22,7 @@ struct cSC4TrafficAutomataManager_00554360 : cSC4AutomataManager_00554360 {
     int fb4;
     std::list<N38_00554360> lb8;
     int fbc;
-    cRZTimer_00554360 tm;
+    cRZTimer tm;
     int fd8, fdc;
 };
 #pragma code_seg(".text$00554360")

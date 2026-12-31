@@ -3,158 +3,16 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZCOM.h"
+#include "cIGZWin.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinCtrlMgr.h"
+#include "cIGZWinSpinner.h"
+#include "cIGZWinText.h"
+#include "cIGZWinTextEdit.h"
+#include "cIGZWinMgr.h"
 
-class cIGZWin;
-class cIGZWinMgr : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88();
-	virtual void vfn_0x8c();
-	virtual void vfn_0x90();
-	virtual bool GZSetFocus(cIGZWin *win);   // 0x94
-};
-// cIGZWin and cGZWin: slots as in models/GZWinCore.h; only the ones used here are named
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message);   // 0x0c
-	virtual bool Init();   // 0x10
-	virtual void vfn_0x14();
-	virtual cIGZWinMgr *GetWindowManager();   // 0x18
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual bool ChildAdd(cIGZWin *win);   // 0x38
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88();
-	virtual void vfn_0x8c();
-	virtual void vfn_0x90();
-	virtual void vfn_0x94();
-	virtual void vfn_0x98();
-	virtual void vfn_0x9c();
-	virtual void vfn_0xa0();
-	virtual int GetW() const;   // 0xa4
-	virtual int GetH() const;   // 0xa8
-	virtual void vfn_0xac();
-	virtual void vfn_0xb0();
-	virtual void vfn_0xb4();
-	virtual void vfn_0xb8();
-	virtual void vfn_0xbc();
-	virtual void vfn_0xc0();
-	virtual void vfn_0xc4();
-	virtual void vfn_0xc8();
-	virtual void vfn_0xcc();
-	virtual void vfn_0xd0();
-	virtual void SetSize(int width, int height);   // 0xd4
-	virtual void vfn_0xd8();
-	virtual void SetArea(int left, int top, int right, int bottom);   // 0xdc
-	virtual void GZWinMoveTo(int x, int y);   // 0xe0
-	virtual void vfn_0xe4();
-	virtual void vfn_0xe8();
-	virtual void vfn_0xec();
-	virtual void vfn_0xf0();
-	virtual void vfn_0xf4();
-	virtual void vfn_0xf8();
-	virtual void vfn_0xfc();
-	virtual void SetID(uint32_t id);   // 0x100
-	virtual void vfn_0x104();
-	virtual void vfn_0x108();
-	virtual void vfn_0x10c();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);   // 0x110
-	virtual void vfn_0x114();
-	virtual void vfn_0x118();
-	virtual void vfn_0x11c();
-	virtual void vfn_0x120();
-	virtual void vfn_0x124();
-	virtual void SetCaption(const cIGZString &text);   // 0x128
-	virtual void vfn_0x12c();
-	virtual void vfn_0x130();
-	virtual void vfn_0x134();
-	virtual void vfn_0x138();
-	virtual void vfn_0x13c();
-	virtual void vfn_0x140();
-	virtual void vfn_0x144();
-	virtual void vfn_0x148();
-	virtual void vfn_0x14c();
-	virtual void vfn_0x150();
-	virtual void vfn_0x154();
-	virtual void vfn_0x158();
-	virtual void vfn_0x15c();
-	virtual void vfn_0x160();
-	virtual void vfn_0x164();
-	virtual void vfn_0x168();
-	virtual void vfn_0x16c();
-	virtual void vfn_0x170();
-	virtual void vfn_0x174();
-	virtual void vfn_0x178();
-	virtual void vfn_0x17c();
-	virtual void vfn_0x180();
-	virtual void vfn_0x184();
-	virtual void vfn_0x188();
-	virtual void vfn_0x18c();
-	virtual void vfn_0x190();
-	virtual void vfn_0x194();
-	virtual void vfn_0x198();
-	virtual void vfn_0x19c();
-	virtual void vfn_0x1a0();
-	virtual void vfn_0x1a4();
-	virtual void SetFillColor(uint32_t color);   // 0x1a8
-	virtual void vfn_0x1ac();
-	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x1b0
-};
 class cGZWin : public cIGZWin
 {
 public:
@@ -186,156 +44,7 @@ public:
 	virtual void vfn_0x44();
 	virtual void vfn_0x48(int value);   // 0x48
 };
-class cIGZWinBtn : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual int GetImageW();   // 0x38
-	virtual int GetImageH();   // 0x3c
-};
-// the text window (iid 0x212CDC1F)
-class cIGZWinText : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-};
-// the edit window (iid 0x231A1C57)
-class cIGZWinTextEdit : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual cIGZWin *AsIGZWin();   // 0x14
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void SetFont(void *font);   // 0x24
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void SetColor(int index, uint32_t color);   // 0x30
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88();
-	virtual void vfn_0x8c();
-	virtual void vfn_0x90();
-	virtual void vfn_0x94();
-	virtual void vfn_0x98();
-	virtual void vfn_0x9c();
-	virtual void vfn_0xa0();
-	virtual void vfn_0xa4();
-	virtual void vfn_0xa8();
-	virtual void vfn_0xac();
-	virtual void vfn_0xb0();
-	virtual void vfn_0xb4();
-	virtual void vfn_0xb8();
-	virtual uint32_t GetTextLength();   // 0xbc
-	virtual void SetText(const cIGZString &text, bool notify);   // 0xc0
-	virtual void vfn_0xc4();
-	virtual void vfn_0xc8();
-	virtual void vfn_0xcc();
-	virtual void vfn_0xd0();
-	virtual void vfn_0xd4();
-	virtual void vfn_0xd8();
-	virtual void vfn_0xdc();
-	virtual void vfn_0xe0();
-	virtual void vfn_0xe4();
-	virtual void vfn_0xe8();
-	virtual void vfn_0xec();
-	virtual void vfn_0xf0();
-	virtual void vfn_0xf4();
-	virtual void vfn_0xf8();
-	virtual void vfn_0xfc();
-	virtual void vfn_0x100();
-	virtual void vfn_0x104();
-	virtual void vfn_0x108();
-	virtual void vfn_0x10c();
-	virtual void vfn_0x110();
-	virtual void vfn_0x114();
-	virtual void vfn_0x118();
-	virtual void vfn_0x11c();
-	virtual void vfn_0x120();
-	virtual void vfn_0x124();
-	virtual void vfn_0x128();
-	virtual void SetSelection(uint32_t start, uint32_t end);   // 0x12c
-	virtual void SetFlag(uint32_t option);   // 0x130
-};
-class cIGZWinSpinner : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18(int which, int value);   // 0x18
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);   // 0x0c
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
-class cIGZButtonImage : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual int vfn_0x30();   // 0x30
-};
-class cIGZWinCtrlMgr : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void *SystemFont(uint32_t id);   // 0x14
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual cIGZWinBtn *CreateButton(int style, uint32_t id, const cIGZString &caption, cIGZButtonImage *image, int size, int a);   // 0x28
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual cIGZWinSpinner *CreateSpinner(uint32_t id, int a, int minimum, int maximum, int step, int value);   // 0x48
-};
 cIGZWinCtrlMgr *RZGetWinCtrlMgr();   // 0x00913C72
 
 class cSCResKeyInputView : public cGZWin
@@ -363,10 +72,10 @@ class cImageResource
 public:
 	cImageResource(uint32_t type, uint32_t group, uint32_t instance, int a, int b);   // 0x00602B70
 	~cImageResource();                                                                // 0x00602BE0
-	cIGZButtonImage *GetImage() const { return mImage; }
+	cIGZBuffer *GetImage() const { return mImage; }
 private:
 	uint32_t field_0x00;
-	cIGZButtonImage *mImage;   // +0x04
+	cIGZBuffer *mImage;   // +0x04
 	uint8_t pad_0x08[0x30 - 8];
 };
 
@@ -377,10 +86,10 @@ void cSCResKeyInputView::CreateButton(cIGZWinBtn **button, uint32_t instance, ui
 {
 	cImageResource resource(0, group, instance, 1, 0);
 	cRZString caption;
-	cIGZButtonImage *image = resource.GetImage();
+	cIGZBuffer *image = resource.GetImage();
 	if (image)
 	{
-		*button = RZGetWinCtrlMgr()->CreateButton(2, id, caption, image, image->vfn_0x30(), 0);
+		*button = RZGetWinCtrlMgr()->CreateButton(2, id, caption, image, image->GetBufferArea(), 0);
 	}
 	else
 	{
@@ -485,8 +194,8 @@ bool cSCResKeyInputView::Init()
 		mInstanceEdit->SetText(value, false);
 		mInstanceEdit->SetSelection(0, mInstanceEdit->GetTextLength());
 		ChildAdd(win);
-		mInstanceEdit->SetColor(0, black);
-		mInstanceEdit->SetColor(4, black);
+		mInstanceEdit->SetFontColor(0, black);
+		mInstanceEdit->SetFontColor(4, black);
 		GetWindowManager()->GZSetFocus(win);
 		x = 0xaa;
 	}
@@ -494,8 +203,8 @@ bool cSCResKeyInputView::Init()
 	if (spinner)
 	{
 		cIGZWin *win = spinner->AsIGZWin();
-		spinner->vfn_0x18(1, 1);
-		spinner->vfn_0x18(2, 1);
+		spinner->SetSpinnerFlag(1, 1);
+		spinner->SetSpinnerFlag(2, 1);
 		win->SetFillColor(grey);
 		win->SetArea(x, y, x + 0x3c, y + 0x14);
 		ChildAdd(win);
@@ -522,7 +231,7 @@ bool cSCResKeyInputView::Init()
 		mNameEdit->SetFlag(0x800);
 		mNameEdit->SetFont(RZGetWinCtrlMgr()->SystemFont(0xc8963c5c));
 		ChildAdd(win);
-		mNameEdit->SetColor(0, black);
+		mNameEdit->SetFontColor(0, black);
 		y += 0x17;
 	}
 

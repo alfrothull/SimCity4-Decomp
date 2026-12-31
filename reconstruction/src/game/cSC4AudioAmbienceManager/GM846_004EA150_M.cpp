@@ -1,16 +1,16 @@
+#include "cRZTimer.h"
 //@@block 004EA150
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Timer { int x; int GetElapsed(); void Restart(); };
 struct Filt { int x; void Set(int*); void Reset(int); };
 struct Snd { V16 V4 V4 V1 virtual void Play25(void*); V1 virtual void Stop27(); };
 struct Node { Node* next; Node* prev; Snd* v; };
 struct AM {
     char pad_u1[0x2c]; Node* m2c; char pad_0x30[0x20]; char m50; char pad_0x51[0x1b]; int m6c, m70, m74, m78;
-    char pad_0x7c[0x10]; int m8c; char pad_0x90[0x20]; int mB0; Filt mB4; char pad_0xb8[0x48]; Timer m100;
+    char pad_0x7c[0x10]; int m8c; char pad_0x90[0x20]; int mB0; Filt mB4; char pad_0xb8[0x48]; cRZTimer m100;
     void UpdateAlarms(); bool DoStage(int); bool OnTick(int);
 };
 #pragma code_seg(".text$004EA150")
@@ -18,7 +18,7 @@ bool AM::OnTick(int)
 {
     if (!m50)
         return true;
-    int dt = m100.GetElapsed();
+    int dt = m100.GetElapsedTime();
     m100.Restart();
     UpdateAlarms();
     switch (mB0) {

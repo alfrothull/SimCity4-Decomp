@@ -1,26 +1,7 @@
 // Fills pixel spans of an RGB565 surface with an RGB555 image that repeats in both directions; pixels of the key colour are skipped.
-struct Surface_00842010
-{
-    char *bits;
-    int pitch;
-    unsigned width, height;
-    int field_0x10, field_0x14;
-};
+#include "GZDrawSoftRender.h"
 
 // packed end points of a horizontal run: x in the low, y in the high half
-struct Span_00842010
-{
-    unsigned start, end;
-};
-
-struct BlitParams_00842010
-{
-    unsigned x, y;
-    int stepX, stepY;
-    int field_0x10;
-    unsigned color;
-    unsigned colorKey;
-};
 
 struct Channels_00842010
 {
@@ -50,24 +31,26 @@ inline unsigned Convert555To565_00842010(unsigned color)
 }
 
 // codegen-only: the surface by value; known only from the bytes
-inline char *GetRow_00842010(Surface_00842010 surface, unsigned y)
+inline char *GetRow_00842010(cGZBufferSurfaceDesc surface, unsigned y)
 {
-    return surface.bits + surface.pitch * y;
+    return surface.bits + surface.stride * y;
 }
 
 #pragma code_seg(".text$00842010")
-void __cdecl FUN_00842010(const Span_00842010 *spans, int spanCount, Surface_00842010 dstSurface, Surface_00842010 srcSurface, BlitParams_00842010 params)
+void __cdecl FUN_00842010(const unsigned *spans, int spanCount, cGZBufferSurfaceDesc dstSurface, cGZBufferSurfaceDesc srcSurface, cSpanImageInfo params)
 {
     do {
-        const Span_00842010 span = *spans++;
-        const unsigned x = span.start & 0xffff;
-        const unsigned y = span.start >> 16;
+        const unsigned spanStart = spans[0];
+        const unsigned spanEnd = spans[1];
+        spans += 2;
+        const unsigned x = spanStart & 0xffff;
+        const unsigned y = spanStart >> 16;
         unsigned short *dst = (unsigned short *)GetRow_00842010(dstSurface, y) + x;
-        unsigned column = (x + params.x) % srcSurface.width;
-        const unsigned srcY = (y + params.y) % srcSurface.height;
+        unsigned column = (x + params.u) % srcSurface.width;
+        const unsigned srcY = (y + params.v) % srcSurface.height;
         const unsigned short *srcRow = (const unsigned short *)GetRow_00842010(srcSurface, srcY);
         const unsigned short *src = srcRow + column;
-        for (unsigned length = span.end - span.start; length; --length) {
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             const unsigned color = *src;
             if ((color & 0x7fff) != params.colorKey) {
                 *dst = (unsigned short)Convert555To565_00842010(color);

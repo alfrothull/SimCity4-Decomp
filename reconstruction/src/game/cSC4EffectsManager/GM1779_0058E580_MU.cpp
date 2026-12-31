@@ -1,4 +1,5 @@
 //@@block 0058E580
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,19 +7,18 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Spd_0058E580 { V16 V16 virtual float f32(); };
-struct V3_E58_0058E580 { float x, y, z; V3_E58_0058E580(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Win { V16 V16 V1 virtual void f33(int*,int*); };
 struct WinPtr_0058E580 { Win* p; WinPtr_0058E580() : p(0) {} ~WinPtr_0058E580(); Win* operator->() const { return p; } };
 struct Fac_0058E580 { V4 V1 virtual void f5(unsigned,int,WinPtr_0058E580*); };
 Fac_0058E580* __cdecl FUN_008793ec_0058E580();
-struct Vp_0058E580 { char FUN_007f9080(int,int,V3_E58_0058E580*,V3_E58_0058E580*); };
+struct Vp_0058E580 { char FUN_007f9080(int,int,cS3DVector3*,cS3DVector3*); };
 extern Spd_0058E580* DAT_00b43d5c_0058E580;
 extern Vp_0058E580* DAT_00b43dd8_0058E580;
 extern float DAT_00b22c5c_0058E580;
 struct Sub_0058E580 { V4 virtual void f4(float); };
 struct Eff_0058E580 {
     V4 V1 virtual char f5();
-    V4 V1 virtual void f11(int,V3_E58_0058E580*,int);
+    V4 V1 virtual void f11(int,cS3DVector3*,int);
     Sub_0058E580 s;
     char pad_u1[0x20];
     unsigned b0 : 5;
@@ -47,8 +47,8 @@ void EfMgr_0058E580::Tick(unsigned dt)
     Fac_0058E580* f = FUN_008793ec_0058E580();
     if (f)
         f->f5(0xa417445e, 0x5a4, &win);
-    V3_E58_0058E580 A(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
-    V3_E58_0058E580 B(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
+    cS3DVector3 A(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
+    cS3DVector3 B(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
     int x, y;
     win->f33(&x, &y);
     DAT_00b43dd8_0058E580->FUN_007f9080(x, y, &A, &B);

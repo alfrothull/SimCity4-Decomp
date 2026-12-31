@@ -1,15 +1,7 @@
 //@@block 007D9820
-struct F5V_007D9820 {
-    float x, y, z;
-    __forceinline F5V_007D9820() {}
-    __forceinline F5V_007D9820(float a, float b, float c) { x = a; y = b; z = c; }
-    __forceinline F5V_007D9820& operator=(const F5V_007D9820 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    __forceinline F5V_007D9820(const F5V_007D9820 &o) { x = o.x; y = o.y; z = o.z; }
-    __forceinline F5V_007D9820 operator*(float s) const { return F5V_007D9820(s * x, s * y, s * z); }
-    __forceinline F5V_007D9820 operator+(const F5V_007D9820 &o) const { return F5V_007D9820(x + o.x, y + o.y, z + o.z); }
-    __forceinline F5V_007D9820 operator-(const F5V_007D9820 &o) const { return F5V_007D9820(x - o.x, y - o.y, z - o.z); }
-};
-struct F5VecV_007D9820 { F5V_007D9820 *b; F5V_007D9820 *e; __forceinline unsigned size() const { return e - b; } };
+#include "cS3DVector3.h"
+
+struct F5VecV_007D9820 { cS3DVector3 *b; cS3DVector3 *e; __forceinline unsigned size() const { return e - b; } };
 struct F5VecF_007D9820 { float *b; float *e; __forceinline unsigned size() const { return e - b; } };
 __forceinline int F5Floor_007D9820(float x)
 {
@@ -19,7 +11,7 @@ __forceinline int F5Floor_007D9820(float x)
         i = i + 1;
     return i;
 }
-__forceinline F5V_007D9820 F5Interp_007D9820(const F5VecV_007D9820 &v, float u)
+__forceinline cS3DVector3 F5Interp_007D9820(const F5VecV_007D9820 &v, float u)
 {
     unsigned n = v.size() - 1;
     if (n == 0)
@@ -43,11 +35,11 @@ __forceinline float F5InterpF_007D9820(const F5VecF_007D9820 &v, float u)
         return (v.b[i + 1] - v.b[i]) * frac + v.b[i];
     return v.b[i];
 }
-struct F5Img_007D9820 { F5V_007D9820 Sample(float u, float v); };
+struct F5Img_007D9820 { cS3DVector3 Sample(float u, float v); };
 struct F5Opt_007D9820 { char p0[0x39c]; unsigned char b39c; };
 struct F5App_007D9820 { char p0[0xc]; F5Opt_007D9820 *opt; };
 extern F5App_007D9820 *DAT_00b43cc4_007D9820;
-extern F5V_007D9820 DAT_00b4e338_007D9820;
+extern cS3DVector3 DAT_00b4e338_007D9820;
 extern const float DAT_00b0dc50_007D9820;
 struct F5Obj_007D9820 {
     char p0[0x1c];
@@ -60,20 +52,20 @@ struct F5Obj_007D9820 {
     char p3c[4];
     F5VecV_007D9820 vb;               // 40
     char p48[0x70 - 0x48];
-    F5V_007D9820 scaled;              // 70
+    cS3DVector3 scaled;              // 70
     char p7c[0x8c - 0x7c];
-    F5V_007D9820 out;                 // 8c
-    F5V_007D9820 posA;                // 98
+    cS3DVector3 out;                 // 8c
+    cS3DVector3 posA;                // 98
     char pa4[0xcc - 0xa4];
     F5Img_007D9820 *imgA;             // cc
     F5Img_007D9820 *imgB;             // d0
     char pd4[0x164 - 0xd4];
     float f164;              // 164
-    F5V_007D9820 posB;                // 168
+    cS3DVector3 posB;                // 168
     char p174[4];
     unsigned char b178;      // 178
     char p179[3];
-    F5V_007D9820 target;              // 17c
+    cS3DVector3 target;              // 17c
     float blend;             // 188
     void Update();
 };
@@ -119,7 +111,7 @@ void F5Obj_007D9820::Update()
     {
         out = posA;
     }
-    scaled = F5V_007D9820(DAT_00b0dc50_007D9820 * out.x, DAT_00b0dc50_007D9820 * out.y, DAT_00b0dc50_007D9820 * out.z);
+    scaled = cS3DVector3(DAT_00b0dc50_007D9820 * out.x, DAT_00b0dc50_007D9820 * out.y, DAT_00b0dc50_007D9820 * out.z);
 }
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5

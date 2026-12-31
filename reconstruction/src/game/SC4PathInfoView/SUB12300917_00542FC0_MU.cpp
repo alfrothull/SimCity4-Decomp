@@ -3,6 +3,8 @@
 #include <math.h>
 #include <vector>
 #include <hash_map>
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 #pragma intrinsic(sqrt, sin, cos)
 
 extern unsigned char DAT_00b228c8_00542FC0;   // brightness of the marked paths, grows with every frame
@@ -126,35 +128,14 @@ public:
 	virtual void vfn_0x74();
 	virtual cPathMap_00542FC0 *GetPathMap();                                // +0x78
 };
-class cISC4NetworkOccupant_00542FC0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
-	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual void vfn_0xc0();
-	virtual cISC4PathInfo_00542FC0 *GetPathInfo();                        // +0xc4
-	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4();
-	virtual void vfn_0xd8(); virtual void vfn_0xdc();
-	virtual float GetAltitude(float x, float z) const;               // +0xe0
-};
 struct tTileInfo_00542FC0
 {
-	cISC4NetworkOccupant_00542FC0 *occupant;
+	cISC4NetworkOccupant *occupant;
 	char pad_0x04[0x54 - 4];
 	tTileInfo_00542FC0 *next;                                          // +0x54
 };
 struct cCellRect_00542FC0 { int left, top, right, bottom; };
-class cISC4TrafficNetwork_00542FC0
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -165,22 +146,7 @@ public:
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual const cCellRect_00542FC0 *GetVisibleCellRect();                        // +0x44
 };
-class cISC4City_00542FC0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual cISC4TrafficNetwork_00542FC0 *GetTrafficNetwork() const;          // +0xa0
-};
-extern cISC4City_00542FC0 *DAT_00b43cec_00542FC0;
+extern cISC4City *DAT_00b43cec_00542FC0;
 
 class SC4PathInfoView
 {
@@ -200,7 +166,7 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 	else
 		DAT_00b228c8_00542FC0 += 5;
 	cColouredVertex_00542FC0 vertices[25];   // outside the loops: the binary reads the vtable of the path info only after the vertex stores
-	cISC4TrafficNetwork_00542FC0 *network = DAT_00b43cec_00542FC0->GetTrafficNetwork();
+	cISC4TrafficNetwork *network = DAT_00b43cec_00542FC0->GetTrafficNetwork();
 	if (network)
 	{
 		context->ResetModelViewTransform();
@@ -212,8 +178,8 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 			{
 				for (tTileInfo_00542FC0 *tile = network->GetTileInfoAtCell(cellX, cellZ); tile; tile = tile->next)
 				{
-					cISC4NetworkOccupant_00542FC0 *occupant = tile->occupant;
-					cISC4PathInfo_00542FC0 *info = occupant->GetPathInfo();
+					cISC4NetworkOccupant *occupant = tile->occupant;
+					cISC4PathInfo_00542FC0 *info = reinterpret_cast<cISC4PathInfo_00542FC0 *>(occupant->GetPathInfo());
 					if (!info)
 						continue;
 					cPathMap_00542FC0 *paths = info->GetPathMap();

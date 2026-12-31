@@ -2,6 +2,7 @@
 // (classes as in the matched cGfxScreenBuffer_00991DA0::Init, 0x00991EC0).
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZDrawContext.h"
 
 struct cGZRect_00991DA0
 {
@@ -15,30 +16,10 @@ struct cGfxSurfaceFormat_00991DA0
 	int32_t type, flags;
 };
 
-class cIGZDrawContext_00991DA0 : public cIGZUnknown
-{
-public:
-	virtual bool vfn_0x0C_00991DA0(uint32_t width, uint32_t height, int32_t type, int32_t flags);   // 0x0c
-	virtual void vfn_0x10_00991DA0();
-	virtual void vfn_0x14_00991DA0();
-	virtual bool ClipAbsolute_00991DA0(uint32_t flags);   // 0x18
-	virtual void Offset(uint32_t flags);   // 0x1c
-	virtual void vfn_0x20_00991DA0();
-	virtual void vfn_0x24_00991DA0();
-	virtual void vfn_0x28_00991DA0();
-	virtual void vfn_0x2c_00991DA0();
-	virtual void vfn_0x30_00991DA0();
-	virtual void vfn_0x34_00991DA0();
-	virtual void vfn_0x38_00991DA0();
-	virtual void vfn_0x3c_00991DA0();
-	virtual void vfn_0x40_00991DA0();
-	virtual void vfn_0x44_00991DA0();
-	virtual void vfn_0x48_00991DA0(void *value, int32_t param);   // 0x48
-};
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual bool CreateBuffer_00991DA0(cIGZDrawContext_00991DA0 **context);   // 0x0c
+	virtual bool CreateBuffer_00991DA0(cIGZDrawContext **context);   // 0x0c
 };
 
 class cGZBuffer_00991DA0;
@@ -132,7 +113,7 @@ private:
 	cGZRect_00991DA0 fullArea;                       // +0x64
 	cIGZGraphicSystem *graphicSystem_00991DA0;       // +0x74
 	void *driver;                           // +0x78
-	cIGZDrawContext_00991DA0 *drawContext_00991DA0;           // +0x7c
+	cIGZDrawContext *drawContext_00991DA0;           // +0x7c
 	void *field_0x80_00991DA0;
 	cRZAutoRefCount<cIGZUnknown> target;    // +0x84
 };

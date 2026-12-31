@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <string>
 #include "cRZString.h"
+#include "cIGZWin.h"
 
 struct cRZDirectory_007BA9D0 {
     cRZDirectory_007BA9D0(const cRZString& path, bool a, bool b, bool c);
@@ -50,29 +51,6 @@ struct cIGZWinTextEdit {
     virtual void vfn_0xa0_007BA9D0(); virtual void vfn_0xa4_007BA9D0(); virtual void vfn_0xa8_007BA9D0(); virtual void vfn_0xac_007BA9D0();
     virtual void vfn_0xb0_007BA9D0(); virtual void vfn_0xb4_007BA9D0(); virtual void vfn_0xb8_007BA9D0(); virtual void vfn_0xbc_007BA9D0();
     virtual void SetText(cRZString* text, int notify);   // +0xc0
-};
-struct cIGZWin {
-    virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
-    virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
-    virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0(); virtual void vfn_0x28_007BA9D0(); virtual void vfn_0x2c_007BA9D0();
-    virtual void vfn_0x30_007BA9D0(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
-    virtual void vfn_0x40_007BA9D0(); virtual void vfn_0x44_007BA9D0(); virtual void vfn_0x48_007BA9D0(); virtual void vfn_0x4c_007BA9D0();
-    virtual void vfn_0x50_007BA9D0(); virtual void vfn_0x54_007BA9D0(); virtual void vfn_0x58_007BA9D0(); virtual void vfn_0x5c_007BA9D0();
-    virtual void vfn_0x60_007BA9D0(); virtual void vfn_0x64_007BA9D0(); virtual void vfn_0x68_007BA9D0(); virtual void vfn_0x6c_007BA9D0();
-    virtual void vfn_0x70_007BA9D0(); virtual void vfn_0x74_007BA9D0(); virtual void vfn_0x78_007BA9D0(); virtual void vfn_0x7c_007BA9D0();
-    virtual void vfn_0x80_007BA9D0(); virtual void vfn_0x84_007BA9D0();
-    virtual cIGZWin* GetChildWindowFromID(unsigned id);
-    virtual void vfn_0x8c_007BA9D0();
-    virtual void vfn_0x90_007BA9D0(); virtual void vfn_0x94_007BA9D0(); virtual void vfn_0x98_007BA9D0(); virtual void vfn_0x9c_007BA9D0();
-    virtual void vfn_0xa0_007BA9D0(); virtual void vfn_0xa4_007BA9D0(); virtual void vfn_0xa8_007BA9D0(); virtual void vfn_0xac_007BA9D0();
-    virtual void vfn_0xb0_007BA9D0(); virtual void vfn_0xb4_007BA9D0(); virtual void vfn_0xb8_007BA9D0(); virtual void vfn_0xbc_007BA9D0();
-    virtual void vfn_0xc0_007BA9D0();
-    virtual void vfn_0xc4_007BA9D0(); virtual void vfn_0xc8_007BA9D0(); virtual void vfn_0xcc_007BA9D0();
-    virtual void vfn_0xd0_007BA9D0(); virtual void vfn_0xd4_007BA9D0(); virtual void vfn_0xd8_007BA9D0(); virtual void vfn_0xdc_007BA9D0();
-    virtual void vfn_0xe0_007BA9D0(); virtual void vfn_0xe4_007BA9D0(); virtual void vfn_0xe8_007BA9D0(); virtual void vfn_0xec_007BA9D0();
-    virtual void vfn_0xf0_007BA9D0(); virtual void vfn_0xf4_007BA9D0(); virtual void vfn_0xf8_007BA9D0(); virtual void vfn_0xfc_007BA9D0();
-    virtual void vfn_0x100_007BA9D0(); virtual void vfn_0x104_007BA9D0(); virtual void vfn_0x108_007BA9D0(); virtual void vfn_0x10c_007BA9D0();
-    virtual void SetFlag(int flag, bool on);
 };
 struct cIGZWinBmp_007BA9D0 {
     virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();

@@ -1,14 +1,12 @@
 // flags: o1
+#include "cIGZFramework.h"
 // f13: cClass2AC4516D (name from the ctor at 0x994A68) service-like helper: Init/Shutdown etc.
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cIGZFramework : Fill<9> { virtual void a9(void *) = 0; virtual void a10(void *) = 0; };
 cIGZFramework *RZGetFramework();
 
 class cIGZServiceC1085722 : public Fill<5> { public: virtual void a5(void *, uint32_t) = 0; virtual void a6(void *, uint32_t) = 0; };
@@ -90,7 +88,7 @@ bool Obj::Init()
 	{
 		cIGZFramework *fw = RZGetFramework();
 		if (fw)
-			fw->a9((char *)this + 8);
+			fw->AddToTick(reinterpret_cast<cIGZSystemService *>((char *)this + 8));
 	}
 	return true;
 }
@@ -108,7 +106,7 @@ bool Obj::Shutdown_00993C1A()
 		FLD(uint8_t, 0x2c) = 0;
 		cIGZFramework *fw = RZGetFramework();
 		if (fw)
-			fw->a10((char *)this + 8);
+			fw->RemoveFromTick(reinterpret_cast<cIGZSystemService *>((char *)this + 8));
 		VM(0x34) = 0;
 		DBM(0x44) = 0;
 		VM(0x48) = 0;

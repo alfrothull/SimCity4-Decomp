@@ -1,19 +1,5 @@
 #include <string>
-#include "cRZString.h"
-
-class cRZFile
-{
-public:
-	cRZFile(const cRZString &path);                     // 0x00918C00
-	~cRZFile();                                         // 0x00918C70
-	bool OpenFile(unsigned access, unsigned newCreateMode, unsigned share); // 0x00919B00
-	bool SetLength(unsigned length);                      // 0x009188F1
-	int SeekToPosition(int position);                   // 0x00918374
-	bool Write(const void *data, int size);             // 0x009183AD
-	bool Close();                                       // 0x009188A5
-
-	char pad_0x00[0x80];
-};
+#include "cRZFile.h"
 
 //@@block 007B7F20
 #pragma code_seg(".text$007B7F20")
@@ -45,7 +31,7 @@ bool cSC4WinSnapshotAlbum::Save(cRZString *name, cRZString *text)
 	FUN_007b7f20(text, &scrambled);
 
 	cRZFile file(path);
-	if (file.OpenFile(2, 3, 1))
+	if (file.Open(2, 3, 1))
 	{
 		file.SetLength(0);
 		file.SeekToPosition(0);

@@ -9,6 +9,7 @@
 #include "cRZString.h"
 #include <new>
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 class cIGZServiceBB1BD9A8_0093C229;
 class cISndSync_0093C229;
 class cIGZService3AF85BB7_0093C229;
@@ -321,17 +322,6 @@ public:
 	virtual void Bind_0093C229(cIPropertyStore_0093C229 *store, cIGZUnknown *sound) = 0;     // +0x18
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cSndValue_0093C229;
 class cIGZServiceBB1BD9A8_0093C229;

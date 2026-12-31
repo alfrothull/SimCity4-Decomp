@@ -11,61 +11,15 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZCriticalSection.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZApp.h"
+#include "cIGZCOM.h"
+#include "cIGZIStream.h"
 // (cRZAutoRefCount.h, with the copy constructor the original has)
 
-
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-class cIGZApp;
-class cIGZCOM;
 class cIGZDebugStream;
 class cIGZFrameworkHooks : public cIGZUnknown
 {
@@ -99,34 +53,6 @@ class cRZExceptionNotification;
 
 class cIGZOStream : public cIGZUnknown
 {
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-};
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (constructor at 0x0048C9F0; see
-// RZMessage2Standard.cpp for why the vtable slot is a plain member).
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
 };
 
 enum FrameworkState
@@ -343,23 +269,6 @@ protected:
 	HWND mainHwnd;                         // +0x14C
 };
 
-class cIGZApp : public cIGZUnknown
-{
-public:
-	virtual cIGZSystemService *AsIGZSystemService() = 0;
-	virtual bool AddApplicationService(cIGZSystemService *service) = 0;
-	virtual const char *ModuleName() = 0;
-	virtual bool PreFrameWorkInit() = 0;
-	virtual bool PostFrameWorkInit() = 0;
-	virtual bool GZRun() = 0;
-	virtual bool PreFrameWorkShutdown() = 0;
-	virtual cIGZFramework *FrameWork() = 0;
-	virtual void AddDynamicLibrariesHere() = 0;
-	virtual void AddCOMDirectorsHere() = 0;
-	virtual void AddApplicationServicesHere() = 0;
-	virtual bool LoadRegistry() = 0;
-};
-
 // (the copy assignment is the implicit one, out of line at 0x0087AEA8)
 class cIGZCmdLine : public cIGZUnknown
 {
@@ -372,21 +281,6 @@ protected:
 	std::vector<cRZString> arguments;
 	cRZString fullText;
 	cRZString emptyStr;
-};
-
-// (only the slots used here)
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0;
-	virtual void Slot04() = 0;
-	virtual void Slot05() = 0;
-	virtual void Slot06() = 0;
-	virtual void Slot07() = 0;
-	virtual void Slot08() = 0;
-	virtual bool RealInit() = 0;
-	virtual void RealShutdown() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
 };
 
 // puts the module's path into the command line as its first argument

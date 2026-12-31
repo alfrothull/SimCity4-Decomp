@@ -6,10 +6,8 @@
 #include <list>
 #include <math.h>
 #include "cRZAutoRefCount.h"
+#include "cISC4VisualEffect.h"
 #pragma intrinsic(sqrt, sin, cos, atan2)
-
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
 extern float DAT_00b0a5a4_005AE6E0;                                     // turns for one radian
 extern float DAT_00b0a5a8_005AE6E0;                                     // 1.0f
@@ -72,7 +70,7 @@ inline cS3DMatrix3_005AE6E0 operator*(const cS3DMatrix3_005AE6E0 &a, const cS3DM
 inline float Sin_005AE6E0(float angle) { return sin(angle); }
 inline float Cos_005AE6E0(float angle) { return cos(angle); }
 
-struct cS3DTransform_005AE6E0
+struct cS3DTransform
 {
 	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
 
@@ -82,7 +80,7 @@ struct cS3DTransform_005AE6E0
 	cS3DVector3_005AE6E0 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform_005AE6E0()
+	__forceinline cS3DTransform()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -90,7 +88,7 @@ struct cS3DTransform_005AE6E0
 		flags = 0;
 		changeCount_005AE6E0 = 0;
 	}
-	__forceinline explicit cS3DTransform_005AE6E0(const cS3DVector3_005AE6E0 &translation)
+	__forceinline explicit cS3DTransform(const cS3DVector3_005AE6E0 &translation)
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -98,8 +96,8 @@ struct cS3DTransform_005AE6E0
 		flags = kTranslated;
 		changeCount_005AE6E0 = 1;
 	}
-	inline cS3DTransform_005AE6E0(const cS3DTransform_005AE6E0 &o) : changeCount_005AE6E0(0), rotation(o.rotation), position(o.position), scale(o.scale) { flags = o.flags; }
-	inline cS3DTransform_005AE6E0 &operator=(const cS3DTransform_005AE6E0 &o)
+	inline cS3DTransform(const cS3DTransform &o) : changeCount_005AE6E0(0), rotation(o.rotation), position(o.position), scale(o.scale) { flags = o.flags; }
+	inline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount_005AE6E0;
 		rotation = o.rotation;
@@ -151,7 +149,7 @@ struct cS3DTransform_005AE6E0
 		flags |= kRotated;
 		++changeCount_005AE6E0;
 	}
-	inline void Multiply(const cS3DTransform_005AE6E0 &o)
+	inline void Multiply(const cS3DTransform &o)
 	{
 		if (flags)
 		{
@@ -256,22 +254,6 @@ inline void ApplyWarp_005AE6E0(float time, const std::vector<tWarpWave_005AE6E0>
 		*position += wave->amplitude * (float)sin(time * wave->frequency + Dot_005AE6E0(wave->direction, start));
 }
 
-class cISC4VisualEffect_005AE6E0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int mode);                               // +0x0c
-	virtual void Stop_005AE6E0(int mode);                                // +0x10
-	virtual bool IsStarted();                                   // +0x14
-	virtual void vfn_0x18_005AE6E0();
-	virtual void SetEffectTransform(const cS3DTransform_005AE6E0 &transform);   // +0x1c
-	virtual void SetSourceTransform(const cS3DTransform_005AE6E0 &transform);     // +0x20
-	virtual void vfn_0x24_005AE6E0(); virtual void vfn_0x28_005AE6E0(); virtual void vfn_0x2c_005AE6E0();
-	virtual void SetFloatParams(int id, const float *values, int count);   // +0x30
-};
-
 struct tModelParticle_005AE6E0                                           // see 0x005ADCB0
 {
 	uint8_t pad_0x00[0x04];
@@ -285,7 +267,7 @@ struct tModelParticle_005AE6E0                                           // see 
 	float rotation;                                             // +0x30
 	float alpha;                                                // +0x34
 	uint8_t pad_0x38[0x44 - 0x38];
-	cRZAutoRefCount<cISC4VisualEffect_005AE6E0> effect;                  // +0x44
+	cRZAutoRefCount<cISC4VisualEffect> effect;                  // +0x44
 	uint8_t pad_0x48[0x4c - 0x48];
 	float bank;                                                 // +0x4c, in radians
 	float heading;                                              // +0x50, in turns, -999 when it is not known yet
@@ -322,7 +304,7 @@ class cSC4ModelBasedParticlesEffect_005AE6E0
 {
 public:
 	void UpdateActiveParticles();                               // 0x005AE6E0
-	void ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3_005AE6E0 *position, cS3DTransform_005AE6E0 &transform);
+	void ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3_005AE6E0 *position, cS3DTransform &transform);
 
 private:
 	uint8_t pad_0x000[0x14];
@@ -330,7 +312,7 @@ private:
 	uint8_t pad_0x018[0x24 - 0x18];
 	cRZAutoRefCount<cSC4ParticlesDescription_005AE6E0> mDescription;     // +0x24
 	uint8_t pad_0x028[0xc4 - 0x28];
-	cS3DTransform_005AE6E0 mTransform;                                   // +0xc4
+	cS3DTransform mTransform;                                   // +0xc4
 	uint8_t pad_0x0fc[0x108 - 0xfc];
 	float mTimeStep;                                            // +0x108
 	uint8_t pad_0x10c[0x110 - 0x10c];
@@ -347,9 +329,9 @@ private:
 };
 
 // 0x005ACA30, visible body, see above.
-inline void cSC4ModelBasedParticlesEffect_005AE6E0::ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3_005AE6E0 *position, cS3DTransform_005AE6E0 &transform)
+inline void cSC4ModelBasedParticlesEffect_005AE6E0::ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3_005AE6E0 *position, cS3DTransform &transform)
 {
-	cS3DTransform_005AE6E0 local;
+	cS3DTransform local;
 	local.SetScale(scale);
 	if (mDescription->emitterType >= 2 && mDescription->emitterType <= 4)
 	{
@@ -406,7 +388,7 @@ inline void cSC4ModelBasedParticlesEffect_005AE6E0::ComputeParticleTransform(tMo
 		ApplyWarp_005AE6E0(mTime, mDescription->warpWaves, position);
 	local.SetPosition(*position);
 
-	cS3DTransform_005AE6E0 result(mTransform);
+	cS3DTransform result(mTransform);
 	result.Multiply(local);
 	transform = result;
 	mBounds.Add(transform.position);
@@ -424,16 +406,16 @@ void cSC4ModelBasedParticlesEffect_005AE6E0::UpdateActiveParticles()
 		{
 			float age = particle->age / particle->lifeTime;
 			float size = EvaluateCurve_005AE6E0(mDescription->sizeCurve, age) * particle->size * 0.02;
-			cS3DTransform_005AE6E0 transform;
+			cS3DTransform transform;
 			ComputeParticleTransform(particle, age, size, &position, transform);
-			cISC4VisualEffect_005AE6E0 *effect = particle->effect;
+			cISC4VisualEffect *effect = particle->effect;
 			if (mDescription->HasFlag(4))
 			{
 				float alpha = EvaluateCurve_005AE6E0(mDescription->alphaCurve, age) * (mAlpha * particle->alpha);
 				effect->SetFloatParams(3, &alpha, 1);
 			}
 			if (mDescription->HasFlag(3))
-				effect->SetEffectTransform(cS3DTransform_005AE6E0(transform.position));
+				effect->SetEffectTransform(cS3DTransform(transform.position));
 			else
 				effect->SetSourceTransform(transform);
 		}

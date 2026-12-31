@@ -1,13 +1,13 @@
 //@@block 004BBC80
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Vec3_004BBC80 { float x, y, z; };
-struct IView887_004BBC80 { V16 V16 V4 virtual bool Pick(int, int, Vec3_004BBC80*, int); V4 V1 virtual void SetTime(unsigned, unsigned); };
-struct IFlora887_004BBC80 { V4 V4 V4 V1 V1 V1 virtual bool Place(int, float, float, int); V1 virtual void* Find(int, Vec3_004BBC80*, int); };
+struct IView887_004BBC80 { V16 V16 V4 virtual bool Pick(int, int, cS3DVector3*, int); V4 V1 virtual void SetTime(unsigned, unsigned); };
+struct IFlora887_004BBC80 { V4 V4 V4 V1 V1 V1 virtual bool Place(int, float, float, int); V1 virtual void* Find(int, cS3DVector3*, int); };
 struct IClock887_004BBC80 { V4 V1 V1 virtual __int64 Now(); V1 virtual void Advance(__int64); };
 struct ITerr887_004BBC80 { V4 V1 V1 virtual void Touch(float, float, int); };
 struct ISnd887_004BBC80 { V1 V1 virtual void Release(); V4 V4 virtual void Post(unsigned, unsigned, int, int, int); };
@@ -28,7 +28,7 @@ struct Flora887_004BBC80 {
 bool Flora887_004BBC80::OnMouseMove(int x, int y, unsigned flags)
 {
     bool h = false;
-    Vec3_004BBC80 pt;
+    cS3DVector3 pt;
     if (m1c && m1c->Pick(x, y, &pt, 0))
     {
         if (m31)

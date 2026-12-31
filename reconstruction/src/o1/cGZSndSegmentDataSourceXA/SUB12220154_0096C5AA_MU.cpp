@@ -3,6 +3,7 @@
 // ADPCM file reader; called cStmD / cStmC in the f16 / integrated files). All
 // names are inferred.
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
 
 class cISrcU_0096C5AA : public cIGZUnknown
 {
@@ -81,14 +82,6 @@ extern float gXAFiltA_0096C5AA[4];
 extern float gXAFiltB_0096C5AA[4];
 extern float gXATab[16][16];
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t type, uint32_t group, uint32_t instance) : type(type), group(group), instance(instance) {}
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
 class cStmXA_0096C5AA
 {
 public:
@@ -116,7 +109,6 @@ public:
 	virtual void v20_0096C5AA(uint32_t);
 	virtual ~cStmXA_0096C5AA();
 
-
 	bool DecodeBlock_0096C5AA();   // 0x0096C7AF
 	bool Decode16_0096C5AA();      // 0x0096C893
 	uint32_t ReadSamples_0096C5AA(void *dst, uint32_t n);   // 0x0096CA20
@@ -141,7 +133,6 @@ public:
 	uint8_t out[0x70];                   // +0x7C
 	uint8_t buf[0xF00];                  // +0xEC
 };
-
 
 #pragma code_seg(".text$0096C5AA")
 cStmXA_0096C5AA::cStmXA_0096C5AA(uint32_t type, uint32_t group, uint32_t instance)

@@ -1,18 +1,6 @@
 #include "cRZString.h"
-template <class T> class cRZAutoRefCount {
-public:
-    cRZAutoRefCount() : object(0) {}
-    cRZAutoRefCount(T *source) : object(source) { if (object) object->AddRef(); }
-    ~cRZAutoRefCount() { if (object) object->Release(); }
-    void **AsPPVoid();                                  // 0x4F20A0
-    T *operator->() const { return object; }
-    operator T *() const { return object; }
-    T *object;
-};
-struct cGZPersistResourceKey {
-    unsigned type, group, instance;
-    cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {}
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
 struct cIGZSndEventData_004E9870 : cIGZUnknown {
     virtual void vfn_0x0c_004E9870(); virtual void vfn_0x10_004E9870(); virtual void vfn_0x14_004E9870(); virtual void vfn_0x18_004E9870();
     virtual void vfn_0x1c_004E9870(); virtual void vfn_0x20_004E9870();
@@ -71,7 +59,7 @@ bool cSC4AudioAmbienceManager_004E9870::DoEvent(cIGZSndEventStd_004E9870 *event)
         if (!target)
             return false;
         cRZAutoRefCount<cISC4AudioAmbienceLayer_004E9870> layer;
-        if (target->QueryInterface(0xdc1cf595, (void **)&layer.object))
+        if (target->QueryInterface(0xdc1cf595, (void **)&layer.p))
         {
             if (!layer)
                 return false;

@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 struct G225Q_0080FC30 {
     virtual bool QI(unsigned id, void** out);
     virtual void AddRef();
@@ -32,7 +33,6 @@ struct G225W_0080FC30 {
     virtual void Off();
     virtual bool Active();
 };
-struct G225B_0080FC30 { void Stop_008905c4(); void Start_008905f0(); };
 struct G225P_0080FC30 {
     virtual void V5_0(){}
     virtual void V5_1(){}
@@ -130,7 +130,7 @@ struct G225P_0080FC30 {
     char f174;
     char pad_0x175[0x190 - 0x175];
     G225W_0080FC30* w190;
-    G225B_0080FC30* B() { return (G225B_0080FC30*)((char*)this + 0xe0); }
+    cRZTimer* B() { return (cRZTimer*)((char*)this + 0xe0); }
 };
 struct G225_0080FC30 {
     bool Handle(G225Q_0080FC30* m);
@@ -152,7 +152,7 @@ bool G225_0080FC30::Handle(G225Q_0080FC30* m)
                     {
                         p->w190->Off();
                     }
-                    p->B()->Stop_008905c4();
+                    p->B()->Start();
                     p->Close();
                     p->f174 = 0;
                 }
@@ -169,7 +169,7 @@ bool G225_0080FC30::Handle(G225Q_0080FC30* m)
             {
                 w->SetOn(true);
             }
-            ((G225B_0080FC30*)(t - 0x144))->Start_008905f0();
+            ((cRZTimer*)(t - 0x144))->Stop();
             *(char*)(t - 0xb0) = 1;
             break;
             return true;

@@ -4,57 +4,14 @@
 // Layout and method set follow Scion; methods Scion's sources reproduce
 // exactly are linked from Scion and only declared here.
 #include "gzcom.h"
-
-class cIGZPersistDBRecord;
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistDBSegment.h"
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-// (only the slot used here)
-class cIGZPersistDBSegment : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual bool CloseRecord(cIGZPersistDBRecord *record) = 0;
-};
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual int32_t GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
 };
 
 class cGZPersistDBRecord : public cIGZPersistDBRecord
@@ -66,8 +23,8 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cGZPersistResourceKey GetKey();
-	virtual int32_t GetAccessFlags();
+	virtual cGZPersistResourceKey GetKey() const;
+	virtual uint16_t GetAccessFlags() const;
 	virtual bool Close();
 
 	virtual void SetKey(cGZPersistResourceKey const &key);

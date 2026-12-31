@@ -1,35 +1,9 @@
 // flags: o2
 // The pair unsigned char rotation and int facing for one value was found by trying: one variable alone is not exact.
-#define SLOT_(a, b) a##b
-#define SLOT(a, b) SLOT_(a, b)
-#define S1 virtual void SLOT(slot_, __COUNTER__)();
-#define S4 S1 S1 S1 S1
-#define S16 S4 S4 S4 S4
+#include "cS3DVector3.h"
+#include "cISC4NetworkLot.h"
+#include "cISC4NetworkOccupant.h"
 
-struct cS3DVector3_0060C9B0
-{
-	float x, y, z;
-	cS3DVector3_0060C9B0() {}
-	cS3DVector3_0060C9B0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_0060C9B0(const cS3DVector3_0060C9B0 &o) : x(o.x), y(o.y), z(o.z) {}
-};
-class cISC4NetworkOccupant_0060C9B0
-{
-public:
-	S16 S4 S4
-	virtual unsigned char GetRotation() const;                             // +0x60
-	virtual bool GetFlip() const;                                          // +0x64
-	S16 S4 S4 S4 S1 S1
-	virtual float GetAltitude(float x, float z) const;                     // +0xe0
-	S1 S1
-	virtual void GetOccupiedCell(unsigned int &cellX, unsigned int &cellZ);   // +0xec
-};
-class cISC4NetworkLot_0060C9B0
-{
-public:
-	S1 S1 S1
-	virtual cISC4NetworkOccupant_0060C9B0 *GetNetworkOccupant() const;              // +0x0c
-};
 // One object of a lot configuration.
 struct cLotConfigurationObject_0060C9B0
 {
@@ -37,17 +11,17 @@ struct cLotConfigurationObject_0060C9B0
 	unsigned char field_0x01;
 	unsigned char orientation;   // +0x02
 	unsigned char field_0x03;
-	cS3DVector3_0060C9B0 position;        // +0x04
+	cS3DVector3 position;        // +0x04
 };
 extern const int DAT_00aa78a0[4][4];
 class cSC4NetworkLotManager_0060C9B0
 {
 public:
-	void GetObjectPlacement(cISC4NetworkLot_0060C9B0 *lot, const cLotConfigurationObject_0060C9B0 &object, cS3DVector3_0060C9B0 &position, int &orientation);
+	void GetObjectPlacement(cISC4NetworkLot *lot, const cLotConfigurationObject_0060C9B0 &object, cS3DVector3 &position, int &orientation);
 };
 
 #pragma code_seg(".text$0060C9B0")
-void cSC4NetworkLotManager_0060C9B0::GetObjectPlacement(cISC4NetworkLot_0060C9B0 *lot, const cLotConfigurationObject_0060C9B0 &object, cS3DVector3_0060C9B0 &position, int &orientation)
+void cSC4NetworkLotManager_0060C9B0::GetObjectPlacement(cISC4NetworkLot *lot, const cLotConfigurationObject_0060C9B0 &object, cS3DVector3 &position, int &orientation)
 {
 	unsigned int cellX, cellZ;
 	lot->GetNetworkOccupant()->GetOccupiedCell(cellX, cellZ);
@@ -57,7 +31,7 @@ void cSC4NetworkLotManager_0060C9B0::GetObjectPlacement(cISC4NetworkLot_0060C9B0
 	float maxZ = minZ + 16.0f;
 	unsigned char rotation = lot->GetNetworkOccupant()->GetRotation();
 	int facing = rotation;
-	cS3DVector3_0060C9B0 local(object.position);
+	cS3DVector3 local(object.position);
 	switch (rotation)
 	{
 	case 0:

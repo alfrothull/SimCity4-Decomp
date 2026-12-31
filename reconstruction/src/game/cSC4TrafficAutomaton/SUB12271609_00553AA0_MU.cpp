@@ -2,14 +2,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4NetworkOccupant.h"
 
-struct cS3DVector3_00553AA0
-{
-	float x, y, z;
-	cS3DVector3_00553AA0(const cS3DVector3_00553AA0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00553AA0 &operator=(const cS3DVector3_00553AA0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-typedef std::vector<cS3DVector3_00553AA0> cPathPoints_00553AA0;
+typedef std::vector<cS3DVector3> cPathPoints_00553AA0;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -23,18 +19,9 @@ public:
 	V1 V1 V1
 	virtual cPathPoints_00553AA0 *GetPath(int pathId, int);                              // +0x0c
 };
-class cISC4NetworkOccupant_00553AA0
-{
-public:
-	virtual bool QueryInterface(uint32_t id, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	V1 V4 V16 V16 V4 V4 V1
-	virtual cISC4PathInfo_00553AA0 *GetPathInfo();                          // +0xc4
-};
 struct tLookaheadNode_00553AA0                                // 12 bytes, ten in each node of the deque
 {
-	cRZAutoRefCount<cISC4NetworkOccupant_00553AA0> occupant;
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
 	int pathId;
 	bool deadEnd;
 };
@@ -52,21 +39,21 @@ public:
 	V4 V4
 	virtual bool GetSpecialRouteFlag_00553AA0();                                                 // +0x160
 	V16 V16 V4 V4 V1 V1
-	virtual void StartTrip_00553AA0(cISC4NetworkOccupant_00553AA0 *occupant, int pathId, bool);          // +0x20c
+	virtual void StartTrip_00553AA0(cISC4NetworkOccupant *occupant, int pathId, bool);          // +0x20c
 	V4 V4
-	virtual const cS3DVector3_00553AA0 &GetPathPos_00553AA0();                               // +0x230
+	virtual const cS3DVector3 &GetPathPos_00553AA0();                               // +0x230
 	V16 V4 V4
 	virtual bool ChooseNewDestination();                                        // +0x294
 	virtual bool ChooseLookaheadTiles_00553AA0();                                        // +0x298
 	V1 V1
-	virtual bool ChooseBestPath_00553AA0(tLookaheadIterator_00553AA0 tile, const cS3DVector3_00553AA0 &position, int &pathId, float &cost);   // +0x2a4
+	virtual bool ChooseBestPath_00553AA0(tLookaheadIterator_00553AA0 tile, const cS3DVector3 &position, int &pathId, float &cost);   // +0x2a4
 	V4
 	virtual class cSC4TrafficAutomataManager_00553AA0 *GetTrafficAutomataManager_00553AA0();                                         // +0x2b8
 
 	char pad_0x004[0x1e8 - 4];
 	uint8_t cellLifespan;                            // +0x1e8, returned by 0x00504FB0
 	char pad_0x1e9[3];
-	cRZAutoRefCount<cISC4NetworkOccupant_00553AA0> occupant;  // +0x1ec
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;  // +0x1ec
 	char pad_0x1f0[0x1f8 - 0x1f0];
 	cPathPoints_00553AA0 *path;                               // +0x1f8
 	char pad_0x1fc[8];
@@ -104,7 +91,7 @@ bool cSC4TrafficAutomaton_00553AA0::ChooseNewDestination()
 			Remove(false);
 			return false;
 		}
-		cS3DVector3_00553AA0 position = path ? path->back() : GetPathPos_00553AA0();
+		cS3DVector3 position = path ? path->back() : GetPathPos_00553AA0();
 		tLookaheadIterator_00553AA0 it;
 		for (it = lookahead.begin(); it != lookahead.end(); ++it)
 		{
@@ -114,7 +101,7 @@ bool cSC4TrafficAutomaton_00553AA0::ChooseNewDestination()
 			{
 				it->pathId = pathId;
 				found = true;
-				cISC4PathInfo_00553AA0 *pathInfo = it->occupant->GetPathInfo();
+				cISC4PathInfo_00553AA0 *pathInfo = reinterpret_cast<cISC4PathInfo_00553AA0 *>(it->occupant->GetPathInfo());
 				if (pathInfo)
 				{
 					cPathPoints_00553AA0 *points = pathInfo->GetPath(pathId, 0);

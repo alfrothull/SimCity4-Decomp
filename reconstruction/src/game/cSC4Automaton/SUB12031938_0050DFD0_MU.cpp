@@ -1,6 +1,9 @@
 //@@block 0050DFD0
 #include <vector>
 #include <list>
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+
 struct cIGZUnknown_50DF_0050DFD0 { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct cIGZIStream_50DF_0050DFD0 : cIGZUnknown_50DF_0050DFD0 {
     virtual void s3_0050DFD0(); virtual void s4_0050DFD0();
@@ -13,29 +16,12 @@ struct cIGZIStream_50DF_0050DFD0 : cIGZUnknown_50DF_0050DFD0 {
     virtual bool GetFloat32(float &v);
 };
 #pragma code_seg(".text$0050DFD0")
-template <class T> struct cRZAutoRefCount_50DF_0050DFD0 {
-    T *p;
-    cRZAutoRefCount_50DF_0050DFD0() : p(0) {}
-    cRZAutoRefCount_50DF_0050DFD0(const cRZAutoRefCount_50DF_0050DFD0 &o) : p(o.p) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount_50DF_0050DFD0() { if (p) p->Release(); }
-    cRZAutoRefCount_50DF_0050DFD0 &operator=(T *n) {
-        T *old = p;
-        if (n != old) {
-            if (n) n->AddRef();
-            p = n;
-            if (old) old->Release();
-        }
-        return *this;
-    }
-    void **AsPPVoid() { return (void **)&p; }
-};
 struct cISerializable_50DF_0050DFD0 { virtual void v0_0050DFD0(); virtual void v1_0050DFD0(); virtual bool Read(cIGZIStream_50DF_0050DFD0 *s); };
-typedef cRZAutoRefCount_50DF_0050DFD0<cIGZUnknown_50DF_0050DFD0> RefU_50DF_0050DFD0;
-struct cS3DVector3_50DF_0050DFD0 { float x, y, z; };
+typedef cRZAutoRefCount<cIGZUnknown_50DF_0050DFD0> RefU_50DF_0050DFD0;
 struct cRGBA_50DF_0050DFD0 { float r, g, b, a; };
 struct cSize3_50DF_0050DFD0 { long x, y, z; };
 namespace std { template <> struct __type_traits<cSize3_50DF_0050DFD0> : __type_traits_aux<1> {}; }
-bool __cdecl ReadVec3_5DA550_0050DFD0(cIGZIStream_50DF_0050DFD0 *s, cS3DVector3_50DF_0050DFD0 *v);
+bool __cdecl ReadVec3_5DA550_0050DFD0(cIGZIStream_50DF_0050DFD0 *s, cS3DVector3 *v);
 bool __cdecl ReadSize3_5DA070_0050DFD0(cIGZIStream_50DF_0050DFD0 *s, cSize3_50DF_0050DFD0 *v);
 bool __cdecl ReadRef_5D9730_0050DFD0(cIGZIStream_50DF_0050DFD0 *s, unsigned iid, void **out, int flags);
 
@@ -59,9 +45,9 @@ struct cAutomatonBase_50DF_0050DFD0 {
     char pad_0xad4[0x30];
     bool loaded;
     char pad_0xad35[3];
-    cS3DVector3_50DF_0050DFD0 pos;
-    cS3DVector3_50DF_0050DFD0 vel;
-    cS3DVector3_50DF_0050DFD0 dir;
+    cS3DVector3 pos;
+    cS3DVector3 vel;
+    cS3DVector3 dir;
     char pad_0xad5c[0x18];
     float f74;
     float f78;
@@ -73,7 +59,7 @@ struct cAutomatonBase_50DF_0050DFD0 {
     RefU_50DF_0050DFD0 f90;
     float f94;
     float f98;
-    cS3DVector3_50DF_0050DFD0 f9c;
+    cS3DVector3 f9c;
     RefU_50DF_0050DFD0 fa8;
     std::vector<cISerializable_50DF_0050DFD0 *> fac;
     std::vector<cSize3_50DF_0050DFD0> fb8;

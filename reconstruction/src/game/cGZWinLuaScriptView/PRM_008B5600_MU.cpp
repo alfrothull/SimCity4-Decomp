@@ -18,10 +18,8 @@
 #include <string>
 #include <list>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
 
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx_008B5600 {};
@@ -30,7 +28,6 @@ template <> struct Fill<0> {};
 
 struct lua_State_008B5600 { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

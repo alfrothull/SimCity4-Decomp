@@ -13,9 +13,10 @@ import types
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
+import coff  # noqa: E402
 import struct_work  # noqa: E402
 from structnotes import cxx  # noqa: E402
-from structwork import gate, lost, objeq, original, register, trees, vslots  # noqa: E402
+from structwork import gate, lost, objeq, original, register, results, trees, vslots  # noqa: E402
 
 P = 'reconstruction/src/game/cFoo/Foo.cpp'
 OLD = ('// flags: o1\n#include "gzcom.h"\n#pragma intrinsic(memcpy)\nstruct T { int a; };\n#pragma code_seg(".text$00401000")\n'
@@ -240,8 +241,38 @@ class Patch(unittest.TestCase):
             self.assertEqual(w[6], [('vtable = &PTR_FUN_00abcb60', '*a = &PTR_FUN_00abcb60')])
 
     def test_not_scanned(self):
+        self.write('.git/info/exclude', '.local/\n')             # as in the real repository: the index and the reports
+        self.write('reconstruction/decompiled.txt', '00401000 10 text  # ?F@@YAHPAUT@@@Z  src/game/cFoo/Foo.cpp\n')
+        self.base = self.commit()
         self.write(P, OLD + '#define HEAD(n) int n() {\nHEAD(f)\n    return 1;\n}\n')
         self.assertEqual([p for p, _ in gate.ratchet(self.base, [P], {})[3]], [P])
+        for head in (None, self.commit()):
+            self.assertIn('NOT SCANNED', dict(gate.gate(self.base, head, {'files': [P]})[1])[P])
+        code, text = self.run_main('gate', '--pr', '--base', self.base)
+        self.assertEqual((code, text.splitlines()[-1][:8]), (1, 'NOT GOOD'))
+        self.assertIn('1 refusals', text)
+        code, text = self.run_main('verify', '--pr', '--base', self.base)
+        self.assertEqual(code, 1)
+        self.assertRegex(text, 'objects: not compared, this comes first: .*NOT SCANNED')
+
+    def run_main(self, *args):
+        with contextlib.redirect_stdout(io.StringIO()) as f:
+            code = struct_work.main(list(args))
+        return code, f.getvalue()
+
+    def test_base_behind_main(self):
+        self.write('tools/x.py', 'x\n')
+        later = self.commit()
+        self.git('update-ref', 'refs/remotes/origin/main', later)
+        self.assertIsNone(gate.behind(later, None))
+        self.assertEqual(gate.behind(self.base, None), (later, 1))
+        self.write(P, OLD.replace('F(', 'Get('))
+        code, text = self.run_main('gate', '--pr', '--base', self.base)
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith('BASE TOO OLD: %s is 1 commits behind %s' % (self.base[:9], later[:9])), text)
+        self.assertNotIn('TOO OLD', self.run_main('gate', '--pr')[1])
+        self.write('tools/x.py', 'y\n')
+        self.assertIn('git fetch', self.run_main('gate', '--pr')[1].splitlines()[0])
 
     def test_sample(self):
         h, folders = 'reconstruction/include/a.h', ('game', 'o1', 'vc6pp')
@@ -355,6 +386,20 @@ class Report(unittest.TestCase):
         self.assertIn('1 ACCEPTED', text)
         self.assertIn('an unused inline copy', text)
         self.assertNotIn('UNDECIDED', text)
+
+    def test_one_name_in_two_sources_counts_once(self):
+        r = {'path': P, 'verdict': 'EQUAL', 'diff': [], 'unsure': [], 'functions': 1, 'ren': {'?f@@YAXXZ': ['?g@@YAXXZ']}, 'bind': {'?g@@YAXXZ': 0x401000}}
+        text = struct_work.show_check([r, dict(r, path=P.replace('Foo.cpp', 'Bar.cpp'))])
+        self.assertIn('linker names changed: 1 (1 new', '\n'.join(text))
+        self.assertEqual(sum('?g@@YAXXZ' in x for x in text), 1)
+
+    def test_every_option_is_explained(self):
+        args = [sys.executable, os.path.join(os.path.dirname(struct_work.__file__), 'sc4.py'), 'struct', 'verify', '--help']
+        r = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        listed = r.stdout[r.stdout.index('options:'):]
+        for o in ('--base BASE', '--head HEAD', '--pr ', '--accept ACCEPT', '--jobs JOBS'):
+            self.assertRegex(listed, re.escape(o) + r'\s+\S')
 
     def test_a_source_of_which_nothing_is_placed(self):
         def judge(rows, shard={}, **k):
@@ -480,6 +525,44 @@ class Static(unittest.TestCase):
                 self.assertEqual(new[p], texts[p].replace(self.OLD, self.NEW))
 
 
+class DroppedByName(unittest.TestCase):
+    """a placed function calls an inline copy that drops.txt drops for the original's; the copy gets another name and other code at once"""
+    OLD, NEW, AT = '??0?$Ref@UcFoo_00401000@@@@QAE@XZ', '??0?$Ref@UcFoo@@@@QAE@XZ', 0x402000
+
+    def plan(self, edit=lambda r: None):
+        with tempfile.TemporaryDirectory() as d:
+            texts = {'decompiled.txt': '00401000 6 text  # ?f@@YAXXZ  src/game/cFoo/Foo.cpp\n', 'symbols_src.txt': '', 'symbols_placeholder.txt': '',
+                     'symbols.txt': '00402000 F %s\n' % self.OLD, 'place/drops.txt': self.OLD + '\n'}
+            for p, t in texts.items():
+                os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
+                with open(os.path.join(d, p), 'w', newline='') as f:
+                    f.write(t)
+            for n, name, code in (('a', self.OLD, b'\x90\xc3'), ('b', self.NEW, b'\x40\x40\xc3')):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xe8\0\0\0\0\xc3', [(1, 1, 20)], 0), ('.text', 0x60001020, code, [], 2)],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2), (name, 0, 2, 0x20, 2)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            r = dict(path=P, verdict=c.verdict, accepted='tried', ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, asks=c.asks,
+                     undefined=c.undefined, was_defined=c.was_defined, defined=c.defined, weak=c.weak, static=c.static)
+            edit(r)
+            real, register.EP = register.EP, d
+            names, objeq.Names = objeq.Names, lambda real=objeq.Names: real(d)
+            try:
+                new, bad, _ = register.plan([r], 1)
+            finally:
+                register.EP, objeq.Names = real, names
+            return c.asks, new.get('symbols.txt'), bad
+
+    def test_new_name_gets_the_address(self):
+        self.assertEqual(self.plan(), ([self.NEW], '00402000 F %s\n' % self.NEW, []))
+
+    def test_refused_without_an_address(self):
+        _, _, bad = self.plan(lambda r: r.update(bind={}, ren={}))
+        self.assertEqual(len(bad), 1)
+        self.assertIn('its inline copy would be linked', bad[0])
+        _, _, bad = self.plan(lambda r: r.update(asks=['?gone@@YAXXZ']))
+        self.assertIn('?gone@@YAXXZ has no address: unresolved', bad[0])
+
+
 class UnusedCopy(unittest.TestCase):
     """an inline copy that the build does not use, and the name of a function it calls"""
     def verdict(self, new, linked=True):
@@ -509,6 +592,39 @@ class Rows(unittest.TestCase):
         self.assertEqual((n, text), (3, '\r\n'.join(rows[:3] + rows[5:9]) + '\r\n'))
         r['defined'].append('?Placed@@YAXXZ')                 # its old name stood for a copy that is gone, the new one for a placed function
         self.assertEqual(register.without_void(rows[1] + '\nR ?Placed@@YAXXZ\n', r), (rows[1] + '\n', 1))
+
+    def test_name_that_is_defined_now(self):
+        r = {'static': [], 'defined': ['??0cFoo@@QAE@XZ'], 'undefined': [], 'weak': []}
+        row = 'N ??0cFoo@@QAE@XZ ??0cFoo@@QAE@XZ$D\n'          # objplace: no undefined symbol, unless the inline copy goes first
+        self.assertEqual(register.without_void(row, r), ('R ??0cFoo@@QAE@XZ\n' + row, 0))
+        self.assertEqual(register.without_void('R ??0cFoo@@QAE@XZ\n' + row, r), ('R ??0cFoo@@QAE@XZ\n' + row, 0))
+
+    def test_sections_by_place(self):
+        """a header that brings a vtable puts a section before the constant that the map calls the second .rdata"""
+        code, data = 0x60000020, 0x40001040
+
+        def compile(d, more, value=b'2222'):
+            os.mkdir(d)
+            const = [b'1111'] + more + [value, b'3333']
+            n = len(const)
+            coff_object(os.path.join(d, 'x.obj'), [('.text$00401000', code, b'\xa1\0\0\0\0\xa1\0\0\0\0\xc3', [(1, 1, 6), (6, n - 1, 6)], 0)] + [('.rdata', data, c, [], 2) for c in const],
+                        [('?f@@YAXXZ', 0, 1, 0x20, 2)] + [('$T%d' % i, 0, i + 2, 0, 3) for i in range(n)])
+            return os.path.join(d, 'x.obj')
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'place', 'src'))
+            text = '# made by a tool\nS .rdata~1 .rdata$00A80000\nS .rdata~1 .rdata$00A80010\n'      # (the first has its new name by then)
+            with open(os.path.join(d, 'place', 'src', 'Foo.map'), 'w') as f:
+                f.write(text)
+            old, names = compile(os.path.join(d, 'a'), []), objeq.Names(d)
+            same = objeq.Compare(old, compile(os.path.join(d, 'b'), []), names, 'Foo', True)
+            self.assertEqual((same.rows, same.unsure), ({}, []))
+            more = objeq.Compare(old, compile(os.path.join(d, 'c'), [b'vtab']), names, 'Foo', True)
+            self.assertEqual((more.diff, more.rows), ([], {2: ('.rdata~1', '.rdata~2')}))
+            self.assertEqual(register.renumbered(text, more.rows), (text[:-len('1 .rdata$00A80010\n')] + '2 .rdata$00A80010\n', []))
+            self.assertEqual(len(register.renumbered('S .data x\n', more.rows)[1]), 1)
+        with tempfile.TemporaryDirectory() as d:             # nothing leads to it, and nothing is like it
+            a, b = [coff.Obj(compile(os.path.join(d, n), [], v)) for n, v in (('a', b'2222'), ('b', b'4444'))]
+            self.assertEqual(objeq.positions([['S', '.rdata~2', 'x']], a, b, {}), ({}, [(0, '.rdata~2')]))
 
     def test_placeholders(self):
         r = {'defined': ['a'], 'undefined': ['b'], 'weak': ['c']}
@@ -562,6 +678,58 @@ class Reports(unittest.TestCase):
             coff_object(os.path.join(d, 'a'), [('.text', 0x60001020, b'\xc3', [], 2)], [('??$f@H@@YAXH@Z', 0, 1, 0x20, 2)])
             c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'a'), objeq.Names(d), 'Foo', True)
         self.assertEqual((c.verdict, c.functions), ('EQUAL', 1))
+
+
+class Exchanged(unittest.TestCase):
+    """two functions whose names change places, in a commit that has the exchange in its tables"""
+    A, B, OWN = '?Start@T@@QAEXXZ', '?Restart@T@@QAEXXZ', '.text$00401000'
+
+    def compare(self, old, new, exchanged=True):
+        """old, new: (the function at 00401000, the function it calls)"""
+        table = '00401000 F %s\n00402000 F %s\n'
+        with tempfile.TemporaryDirectory() as d:
+            for n, (own, called) in (('a', old), ('b', new)):
+                coff_object(os.path.join(d, n), [(self.OWN, 0x60000020, b'\xe8\0\0\0\0\xc3', [(1, 1, 20)], 0)], [(own, 0, 1, 0x20, 2), (called, 0, 0, 0x20, 2)])
+            with open(os.path.join(d, 'symbols.txt'), 'w') as f:
+                f.write(table % ((self.B, self.A) if exchanged else (self.A, self.B)))
+            names = objeq.Names(d)
+            before = objeq.OldNames({'symbols.txt': table % (self.A, self.B)}) if exchanged else None
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), names, 'Foo', True, before)
+            return c.verdict, dict(c.ren), c.had
+
+    def test_is_not_registered_again(self):
+        self.assertEqual(self.compare((self.A, self.B), (self.B, self.A)), ('EQUAL', {}, []))
+        self.assertEqual(self.compare(('?f@@YAXXZ', self.B), ('?f@@YAXXZ', self.A)), ('EQUAL', {}, []))
+
+    def test_a_source_that_kept_the_old_name_is_seen(self):
+        self.assertEqual(self.compare(('?f@@YAXXZ', self.B), ('?f@@YAXXZ', self.B))[0], 'DIFFERENT')
+
+    def test_after_the_commit(self):
+        self.assertEqual(self.compare(('?f@@YAXXZ', self.B), ('?f@@YAXXZ', self.B), False), ('EQUAL', {}, []))
+        self.assertEqual(self.compare(('?f@@YAXXZ', self.B), ('?f@@YAXXZ', self.A), False)[0], 'DIFFERENT')
+
+
+class DroppedCopy(unittest.TestCase):
+    """an inline copy the build drops for the original's: another type in its name and other code at once"""
+    def compare(self, old, new, drops=True):
+        """old, new: (name, code) of the copy the linked function calls"""
+        with tempfile.TemporaryDirectory() as d:
+            for n, (name, code) in (('a', old), ('b', new)):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xe8\0\0\0\0\xc3', [(1, 1, 20)], 0), ('.text', 0x60001020, code, [], 2)],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2), (name, 0, 2, 0x20, 2)])
+            os.makedirs(os.path.join(d, 'place'))
+            for f, t in (('symbols.txt', '00402000 F %s\n' % old[0]), ('place/drops.txt', old[0] * drops + '\n')):
+                with open(os.path.join(d, *f.split('/')), 'w') as h:
+                    h.write(t)
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            return c.verdict, dict(c.ren), c.bind
+
+    def test_is_undecided_and_registered(self):
+        old, new = ('??$g@UcLot_00401000@@@@YAXXZ', b'\x90\xc3'), ('??$g@VcLot@@@@YAXXZ', b'\x40\x40\xc3')
+        self.assertEqual(self.compare(old, new), ('UNDECIDED', {old[0]: {new[0]}}, {new[0]: 0x402000}))
+        self.assertEqual(self.compare(old, new, False)[0], 'DIFFERENT')
+        self.assertEqual(self.compare(old, ('??$h@VcLot@@@@YAXXZ', new[1]))[0], 'DIFFERENT')
+        self.assertEqual(self.compare(old, (new[0], old[1]))[0], 'EQUAL')
 
 
 class Unplaced(unittest.TestCase):
@@ -800,6 +968,43 @@ class Ledger(unittest.TestCase):
         a = gate.ledger_rows('00401000 10 text  # ?F  src/a.cpp\n00401000 10 text  # ?F  src/b.cpp\n00402000 4 rdata  # x  src/a.cpp\n# c\n')
         self.assertEqual((a['text'], a['data']), ({('00401000', '10')}, {('00402000', '4')}))
         self.assertNotEqual(a['text'], gate.ledger_rows('00401000 11 text  # ?F  src/a.cpp\n')['text'])
+
+
+class Results(unittest.TestCase):
+    """What the code leaves in eax and st0 at the ret, against the declared result."""
+
+    def states(self, code):
+        try:
+            import capstone  # noqa: F401
+        except ImportError:
+            self.skipTest('no capstone')
+        data = bytes.fromhex(code)
+        return ''.join(sorted(results.at_ret(types.SimpleNamespace(exe=types.SimpleNamespace(read=lambda a, n: data[a:a + n])), 0)))
+
+    def test_states(self):
+        for code, want in (('c20400', 'N'),                                 # ret 4
+                           ('b001c3', '1'),                                 # mov al, 1
+                           ('8b4108c3', '4'),                               # mov eax, [ecx+8]
+                           ('8b442404894108c20400', 'U'),                   # mov eax, [esp+4]; mov [ecx+8], eax
+                           ('8a442404884108c20400', 'u'),                   # the same with al
+                           ('d94108c3', 'F'),                               # fld [ecx+8]
+                           ('e800000000d95904d94108c3', 'F'),               # call; fstp [ecx+4]: the result of the call; fld [ecx+8]
+                           ('e800000000c3', 'C'),
+                           ('85c97403b001c3c3', '1N'),                      # test ecx, ecx; je; mov al, 1; ret; ret
+                           ('ff20', 'J')):
+            self.assertEqual(self.states(code), want, code)
+
+    def test_tables(self):
+        self.assertEqual(results.tables()['cIGZRadioStation'], [0x00ACC290])     # 0x00A92EC0 only looks like it
+        self.assertNotIn('cISC4TrafficSource', results.tables())
+
+    def test_verdict(self):
+        for ret, states, word in (('void', '4', 'by-product'), ('void', '1', 'returns a value'), ('void', '4U', None), ('void', 'C', None), ('bool', 'N', 'nothing'), ('bool', 'U', 'nothing'),
+                                  ('bool', 'u', 'or what it stores'), ('bool', '1U', None), ('bool', '4', None), ('bool', 'CU', None), ('bool', '1N', 'nothing'),
+                                  ('float', '1', 'no x87'), ('float', 'F', None), ('int32_t', 'F', 'an x87'), ('int32_t', '1', 'only al'),
+                                  ('uint8_t', '1', None), ('uint8_t', '4', 'wider'), ('int32_t', 'CN', 'nothing'), ('cIGZVariant *', '4', None), ('uint8_t', '14', None), ('SC4Percentage', 'U', None), ('cISC4Lot *', 'U', 'or what it stores')):
+            got = results.verdict(ret, set(states))
+            self.assertTrue(got is None if word is None else got and word in got, (ret, states, got))
 
 
 if __name__ == '__main__':

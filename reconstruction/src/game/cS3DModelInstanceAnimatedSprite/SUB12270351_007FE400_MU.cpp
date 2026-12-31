@@ -1,39 +1,20 @@
 // cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners: places the four corners of the sprite quad for the current view and
 // rebuilds the bounding box. Class and context as in 007FEA90 (cS3DModelInstanceAnimatedSprite_007FE400::Draw).
+#include "cS3DTransform.h"
+
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
-struct cS3DVector3_007FE400
-{
-	float x, y, z;
-	cS3DVector3_007FE400() {}
-	cS3DVector3_007FE400(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_007FE400(const cS3DVector3_007FE400 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_007FE400 &operator=(const cS3DVector3_007FE400 &other)
-	{
-		x = other.x;
-		y = other.y;
-		z = other.z;
-		return *this;
-	}
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	void Set(float newX, float newY, float newZ) { x = newX; y = newY; z = newZ; }
-	cS3DVector3_007FE400 operator+(const cS3DVector3_007FE400 &other) const { return cS3DVector3_007FE400(x + other.x, y + other.y, z + other.z); }
-	cS3DVector3_007FE400 operator-(const cS3DVector3_007FE400 &other) const { return cS3DVector3_007FE400(x - other.x, y - other.y, z - other.z); }
-	cS3DVector3_007FE400 operator*(float factor) const { return cS3DVector3_007FE400(x * factor, y * factor, z * factor); }
-	cS3DVector3_007FE400 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-};
 inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min_007FE400(float a, float b) { return a < b ? a : b; }
 struct cS3DBox3_007FE400
 {
-	cS3DVector3_007FE400 min, max;
+	cS3DVector3 min, max;
 	// an empty box: the minimum is above the maximum
 	bool IsEmpty_007FE400() const { return min.x > max.x; }
 	void Reset() { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
 	// codegen-only: __forceinline, tested alone without it: cl calls Add (775 bytes, 0.785), the original expands it
-	__forceinline void Add(const cS3DVector3_007FE400 &point)
+	__forceinline void Add(const cS3DVector3 &point)
 	{
 		if (!IsEmpty_007FE400())
 		{
@@ -51,23 +32,10 @@ struct cS3DBox3_007FE400
 		}
 	}
 };
-struct cS3DMatrix3_007FE400
-{
-	float m[3][3];
-	cS3DVector3_007FE400 GetColumn(int i) const { return cS3DVector3_007FE400(m[0][i], m[1][i], m[2][i]); }
-};
-struct cS3DTransform_007FE400
-{
-	uint8_t revision;
-	uint8_t flags;
-	cS3DMatrix3_007FE400 rotation;     // +0x04
-	cS3DVector3_007FE400 position;     // +0x28
-	float scale;              // +0x34
-};
 class cS3DCamera_007FE400
 {
 public:
-	const cS3DTransform_007FE400 &GetTransform() const;                                     // 0x007FF0E0
+	const cS3DTransform &GetTransform() const;                                     // 0x007FF0E0
 	void GetViewVolume(float *left, float *right, float *bottom, float *top, float *nearPlane, float *farPlane) const;  // 0x007FF340
 };
 class cSC4CameraControl_007FE400
@@ -107,7 +75,7 @@ public:
 	char pad_0x88[0x94 - 0x88];
 	sSpriteFrame_007FE400 *frame;      // +0x94
 	char pad_0x98[0x13c - 0x98];
-	cS3DVector3_007FE400 corners[4];   // +0x13c
+	cS3DVector3 corners[4];   // +0x13c
 };
 
 #pragma code_seg(".text$007FE400")
@@ -124,11 +92,11 @@ void cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners(SC4DrawContext_007F
 		camera->GetViewVolume(&left, &right, &bottom, &top, &nearPlane, &farPlane);
 		unitsPerPixel = (right - left) / context->viewWidth;
 	}
-	const cS3DMatrix3_007FE400 &view = camera->GetTransform().rotation;
-	cS3DVector3_007FE400 origin;
-	cS3DVector3_007FE400 direction = view.GetColumn(2);
+	const cS3DMatrix3 &view = camera->GetTransform().rotation;
+	cS3DVector3 origin;
+	cS3DVector3 direction = view.GetColumn(2);
 	float height = frame->height - frame->originY;
-	float scale = unitsPerPixel / view.m[1][1] * magnification;
+	float scale = unitsPerPixel / view.rows[1][1] * magnification;
 	if (height < 0.0f)
 		origin.Set(0.0f, 0.0f, 0.0f);
 	else
@@ -137,21 +105,21 @@ void cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners(SC4DrawContext_007F
 		distance /= direction.y;
 		origin = direction * distance;
 	}
-	cS3DVector3_007FE400 across = view.GetColumn(0) * unitsPerPixel;
+	cS3DVector3 across = view.GetColumn(0) * unitsPerPixel;
 	bounds.Reset();
 	across *= magnification;
-	bounds.Add(cS3DVector3_007FE400(0.0f, 0.0f, 0.0f));
-	cS3DVector3_007FE400 top = origin;
+	bounds.Add(cS3DVector3(0.0f, 0.0f, 0.0f));
+	cS3DVector3 top = origin;
 	top.y += scale * frame->originY;
-	cS3DVector3_007FE400 toLeft = across * frame->originX;
-	cS3DVector3_007FE400 toRight = across * (frame->width - frame->originX);
+	cS3DVector3 toLeft = across * frame->originX;
+	cS3DVector3 toRight = across * (frame->width - frame->originX);
 	bounds.Add(corners[0] = top - toLeft);
 	bounds.Add(corners[3] = toRight + top);
-	cS3DVector3_007FE400 bottom = origin;
+	cS3DVector3 bottom = origin;
 	bottom.y -= scale * height;
 	corners[1] = bottom - toLeft;
 	corners[2] = toRight + bottom;
-	bounds.Add(cS3DVector3_007FE400(-bounds.max.x, bounds.max.y, -bounds.max.z));
+	bounds.Add(cS3DVector3(-bounds.max.x, bounds.max.y, -bounds.max.z));
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

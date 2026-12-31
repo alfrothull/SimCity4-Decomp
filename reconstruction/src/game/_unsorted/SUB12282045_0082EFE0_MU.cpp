@@ -1,6 +1,6 @@
 #include <vector>
+#include "cS3DVector2.h"
 
-struct cPoint_0082EFE0 { float x, y; };
 struct cGZDrawContext_0082EFE0
 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -20,22 +20,22 @@ struct cGZDrawContext_0082EFE0
     std::vector<float> verts;
 
     void TesselateLineAdd(const float* seg);   // 0x82EE10
-    void DrawCubicBeziers(const cPoint_0082EFE0* pts, int count);
+    void DrawCubicBeziers(const cS3DVector2* pts, int count);
 };
 
 #pragma code_seg(".text$0082EFE0")
 // Draws cubic Bezier curves given by four control points each; count is the number of control points.
 // Every curve becomes 16 straight pieces, which TesselateLineAdd turns into quads.
-void cGZDrawContext_0082EFE0::DrawCubicBeziers(const cPoint_0082EFE0* pts, int count)
+void cGZDrawContext_0082EFE0::DrawCubicBeziers(const cS3DVector2* pts, int count)
 {
     int curves = count >> 2;
     verts.clear();
     while (curves-- > 0)
     {
-        const cPoint_0082EFE0 &p0 = pts[0], &p1 = pts[1];
-        const cPoint_0082EFE0 &p2 = pts[2], &p3 = pts[3];
+        const cS3DVector2 &p0 = pts[0], &p1 = pts[1];
+        const cS3DVector2 &p2 = pts[2], &p3 = pts[3];
         // polynomial coefficients of t^3, t^2 and t; the constant term is p0, k[3] is not used
-        cPoint_0082EFE0 k[4];
+        cS3DVector2 k[4];
         float x0 = p0.x, x1 = p1.x, x2 = p2.x, x3 = p3.x;
         k[0].x = x3 - x0 - 3.0f * (x2 - x1);
         k[1].x = 3.0f * (x0 + x2) - 6.0f * x1;

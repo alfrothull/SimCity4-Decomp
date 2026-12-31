@@ -9,13 +9,12 @@
 #include "models/RZString.h"
 #include <map>
 #include <vector>
-
-struct cGZPersistResourceKey_007EFF40_007EFF40
-{
-	cGZPersistResourceKey_007EFF40_007EFF40() : type(0), group(0), instance(0) {}
-	cGZPersistResourceKey_007EFF40_007EFF40(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-	uint32_t type, group, instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZBuffer.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
 
 class cISCPropertyValue_007EFF40_007EFF40
 {
@@ -52,38 +51,7 @@ public:
 	virtual void vfn_0x194_007EFF40(); virtual void vfn_0x198_007EFF40();
 	virtual const uint32_t *GetUint32Array();   // +0x19C
 };
-class cISCProperty_007EFF40_007EFF40
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x00
-};
-class cISCPropertyHolder_007EFF40_007EFF40
-{
-public:
-	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40();
-	virtual bool HasProperty(uint32_t id);   // +0x0C
-	virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40(); virtual void vfn_0x1C_007EFF40();
-	virtual void vfn_0x20_007EFF40();
-	virtual cISCProperty_007EFF40_007EFF40 *GetProperty(uint32_t id);   // +0x24
-};
-class cISCResExemplar_007EFF40_007EFF40
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x00
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_007EFF40(); virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40();
-	virtual cISCPropertyHolder_007EFF40_007EFF40 *AsISCPropertyHolder();   // +0x1C
-	virtual void vfn_0x20_007EFF40(); virtual void vfn_0x24_007EFF40(); virtual void vfn_0x28_007EFF40();
-	virtual void GetKey(cGZPersistResourceKey_007EFF40_007EFF40 *key);   // +0x2C
-};
-class cIGZPersistResourceManager_007EFF40_007EFF40
-{
-public:
-	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40();
-	virtual bool GetResource(const cGZPersistResourceKey_007EFF40_007EFF40 *key, uint32_t iid, void **out, int unknown, int unknown2);   // +0x0C
-};
-extern cIGZPersistResourceManager_007EFF40_007EFF40 *g_b43ca8_007EFF40;
+extern cIGZPersistResourceManager *g_b43ca8_007EFF40;
 
 // what is known about one building type
 struct cSC4BuildingInfo_007EFF40_007EFF40
@@ -100,7 +68,7 @@ public:
 	virtual void GetBuildingTypes(std::vector<uint32_t> *types);   // +0x2C
 	virtual uint32_t GetBuildingTypeCount(int unknown, uint32_t *count);   // +0x30
 	virtual void vfn_0x34_007EFF40();
-	virtual bool GetBuildingKey(uint32_t type, cGZPersistResourceKey_007EFF40_007EFF40 *key);   // +0x38
+	virtual bool GetBuildingKey(uint32_t type, cGZPersistResourceKey *key);   // +0x38
 	virtual void vfn_0x3C_007EFF40(); virtual void vfn_0x40_007EFF40(); virtual void vfn_0x44_007EFF40(); virtual void vfn_0x48_007EFF40();
 	virtual void vfn_0x4C_007EFF40(); virtual void vfn_0x50_007EFF40(); virtual void vfn_0x54_007EFF40(); virtual void vfn_0x58_007EFF40();
 	virtual void vfn_0x5C_007EFF40(); virtual void vfn_0x60_007EFF40(); virtual void vfn_0x64_007EFF40(); virtual void vfn_0x68_007EFF40();
@@ -158,7 +126,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_007EFF40(); virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40();
-	virtual void SetTokenCallback(void (*callback)(), cISCPropertyHolder_007EFF40_007EFF40 *holder, bool add);   // +0x1C
+	virtual void SetTokenCallback(void (*callback)(), cISCPropertyHolder *holder, bool add);   // +0x1C
 	cSCStringDetokenizer_007EFF40_007EFF40();   // 0x0044B990
 	void *operator new(size_t size) { return SC4OperatorNew_007EFF40(size); }
 	uint32_t pad_0x04[0x24];
@@ -173,25 +141,14 @@ public:
 	uint32_t type, group, instance;
 };
 
-class cIGZBuffer_007EFF40_007EFF40
-{
-public:
-	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40(); virtual void vfn_0x0C_007EFF40();
-	virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40(); virtual void vfn_0x1C_007EFF40();
-	virtual void vfn_0x20_007EFF40(); virtual void vfn_0x24_007EFF40(); virtual void vfn_0x28_007EFF40(); virtual void vfn_0x2C_007EFF40();
-	virtual void vfn_0x30_007EFF40(); virtual void vfn_0x34_007EFF40(); virtual void vfn_0x38_007EFF40(); virtual void vfn_0x3C_007EFF40();
-	virtual void vfn_0x40_007EFF40(); virtual void vfn_0x44_007EFF40(); virtual void vfn_0x48_007EFF40(); virtual void vfn_0x4C_007EFF40();
-	virtual void vfn_0x50_007EFF40(); virtual void vfn_0x54_007EFF40(); virtual void vfn_0x58_007EFF40();
-	virtual void SetTransparency(uint32_t color);   // +0x5C
-};
 // an image, loaded from its key on construction
 class cSLBuffer_007EFF40_007EFF40
 {
 public:
-	cSLBuffer_007EFF40_007EFF40(const cGZPersistResourceKey_007EFF40_007EFF40 &key, int unknown, bool unknown2);   // 0x00602B00
+	cSLBuffer_007EFF40_007EFF40(const cGZPersistResourceKey &key, int unknown, bool unknown2);   // 0x00602B00
 	virtual ~cSLBuffer_007EFF40_007EFF40();   // 0x00602BE0
-	cIGZBuffer_007EFF40_007EFF40 *buffer;
-	cGZPersistResourceKey_007EFF40_007EFF40 key;
+	cIGZBuffer *buffer;
+	cGZPersistResourceKey key;
 	cRZString name;
 	int unknown_0x28;
 	bool unknown_0x2c;
@@ -208,7 +165,7 @@ public:
 	virtual void SetEnabled(bool enabled);   // +0x28
 	cSC4CatalogItem_007EFF40_007EFF40();   // 0x0079B6B0
 	void *operator new(size_t size) { return SC4OperatorNew_007EFF40(size); }
-	void SetIcon(cIGZBuffer_007EFF40_007EFF40 *icon);   // 0x0078DAF0
+	void SetIcon(cIGZBuffer *icon);   // 0x0078DAF0
 	cRZString name;          // +0x04
 	cRZString description;   // +0x18
 	uint32_t cost;           // +0x2c
@@ -218,11 +175,11 @@ public:
 	uint32_t pad_0x3c[2];
 };
 
-bool GetPropertyUint32_007EFF40_007EFF40(cISCPropertyHolder_007EFF40_007EFF40 *holder, uint32_t id, uint32_t &value);   // 0x005FD480
-bool GetPropertyBool_007EFF40_007EFF40(cISCPropertyHolder_007EFF40_007EFF40 *holder, uint32_t id, bool &value);         // 0x005FD390
-bool GetPropertyUint8_007EFF40_007EFF40(cISCPropertyHolder_007EFF40_007EFF40 *holder, uint32_t id, uint8_t &value);     // 0x005FD3C0
-bool GetPropertyString_007EFF40_007EFF40(cISCPropertyHolder_007EFF40_007EFF40 *holder, uint32_t id, cRZString &value);  // 0x005FD570
-bool GetPropertyLocaleString_007EFF40_007EFF40(cRZString &value, cISCPropertyHolder_007EFF40_007EFF40 *holder, uint32_t id, cSCStringDetokenizer_007EFF40_007EFF40 *detokenizer);   // 0x00603220
+bool GetPropertyUint32_007EFF40_007EFF40(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
+bool GetPropertyBool_007EFF40_007EFF40(cISCPropertyHolder *holder, uint32_t id, bool &value);         // 0x005FD390
+bool GetPropertyUint8_007EFF40_007EFF40(cISCPropertyHolder *holder, uint32_t id, uint8_t &value);     // 0x005FD3C0
+bool GetPropertyString_007EFF40_007EFF40(cISCPropertyHolder *holder, uint32_t id, cRZString &value);  // 0x005FD570
+bool GetPropertyLocaleString_007EFF40_007EFF40(cRZString &value, cISCPropertyHolder *holder, uint32_t id, cSCStringDetokenizer_007EFF40_007EFF40 *detokenizer);   // 0x00603220
 
 typedef std::map<uint32_t, uint32_t> cOccupantGroups_007EFF40_007EFF40;
 typedef std::multimap<int, cSC4CatalogItem_007EFF40_007EFF40 *> cCatalogItems_007EFF40_007EFF40;
@@ -279,7 +236,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 {
 	cISC4ConditionalBuildings_007EFF40_007EFF40 *conditionalBuildings = g_b43db4_007EFF40;
 	cISC4BuildingManager_007EFF40_007EFF40 *buildingManager = g_b43d68_007EFF40;
-	cIGZPersistResourceManager_007EFF40_007EFF40 *resourceManager = g_b43ca8_007EFF40;
+	cIGZPersistResourceManager *resourceManager = g_b43ca8_007EFF40;
 	std::vector<uint32_t> types;
 	uint32_t count = 0;
 	cSCStringDetokenizer_007EFF40_007EFF40 *detokenizer = new cSCStringDetokenizer_007EFF40_007EFF40;
@@ -289,13 +246,13 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 	buildingManager->GetBuildingTypes(&types);
 	for (std::vector<uint32_t>::iterator it = types.begin(), end = types.end(); it != end; ++it)
 	{
-		cGZPersistResourceKey_007EFF40_007EFF40 key;
-		cISCResExemplar_007EFF40_007EFF40 *exemplar;
+		cGZPersistResourceKey key;
+		cISCResExemplar *exemplar;
 		if ((buildingManager->GetBuildingInfo(*it)->flags & 7) == 0 && buildingManager->GetBuildingKey(*it, &key)
-			&& resourceManager->GetResource(&key, 0xa52160f5, (void **)&exemplar, 0, 0))
+			&& resourceManager->GetResource(key, 0xa52160f5, (void **)&exemplar, 0, 0))
 		{
-			cISCPropertyHolder_007EFF40_007EFF40 *properties = exemplar->AsISCPropertyHolder();
-			cISCProperty_007EFF40_007EFF40 *groupProperty = properties->GetProperty(0xaa1dd396);
+			cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
+			cISCProperty *groupProperty = properties->GetProperty(0xaa1dd396);
 			if (groupProperty)
 			{
 				bool show = false;
@@ -339,17 +296,17 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 							detokenizer->SetTokenCallback(BuildingTokenCallback_0078EAC0_007EFF40, properties, false);
 							if (!name.empty() && !description.empty())
 							{
-								cGZPersistResourceKey_007EFF40_007EFF40 buildingKey;
+								cGZPersistResourceKey buildingKey;
 								uint32_t icon = 0x144161ec;
 								uint32_t cost = 0;
 								bool conditional = false;
 								bool enabled = true;
 								show = true;
-								exemplar->GetKey(&buildingKey);
+								exemplar->GetKey(buildingKey);
 								GetPropertyUint32_007EFF40_007EFF40(properties, 0x49cac341, cost);
 								GetPropertyBool_007EFF40_007EFF40(properties, 0xea3209f8, conditional);
 								GetPropertyUint32_007EFF40_007EFF40(properties, 0x8a2602b8, icon);
-								cGZPersistResourceKey_007EFF40_007EFF40 iconKey_007EFF40(0x856ddbac, 0x6a386d26, icon);
+								cGZPersistResourceKey iconKey_007EFF40(0x856ddbac, 0x6a386d26, icon);
 								uint32_t uniqueBuilding;
 								if (GetPropertyUint32_007EFF40_007EFF40(exemplar->AsISCPropertyHolder(), 0xea2e078b, uniqueBuilding)
 									&& conditionalBuildings->IsPlaced(uniqueBuilding))
@@ -392,7 +349,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 									cSC4CatalogItem_007EFF40_007EFF40 *item = new cSC4CatalogItem_007EFF40_007EFF40;
 									item->AddRef();
 									cSLBuffer_007EFF40_007EFF40 image(iconKey_007EFF40, 1, false);
-									cIGZBuffer_007EFF40_007EFF40 *buffer = image.buffer;
+									cIGZBuffer *buffer = image.buffer;
 									if (buffer)
 									{
 										buffer->SetTransparency(MakeColor(0xff, 0, 0xff));

@@ -2,22 +2,14 @@
 #include <math.h>
 #include <new>
 #include <stddef.h>
+#include "cS3DVector2.h"
 
 typedef unsigned int uint32_t;
 
 extern float DAT_00b22e40_005BBC10;	// default for the three limits of a body
 
-struct cVector2D_005BBC10
-{
-	cVector2D_005BBC10() {}
-	cVector2D_005BBC10(float newX, float newY) : x(newX), y(newY) {}
-	cVector2D_005BBC10 &operator=(const cVector2D_005BBC10 &other) { x = other.x; y = other.y; return *this; }
-	float x;
-	float y;
-};
-
 // A running sum. As one expression the extents_005BBC10 of 0x005BBC10 come out in another order (11 rows differ).
-inline float Dot_005BBC10(const cVector2D_005BBC10 &a, const cVector2D_005BBC10 &b)
+inline float Dot_005BBC10(const cS3DVector2 &a, const cS3DVector2 &b)
 {
 	float sum = a.x * b.x;
 	sum += a.y * b.y;
@@ -68,23 +60,23 @@ struct cRigidBodyDescription_005BBC10
 	cRigidBodyDescription_005BBC10(const cRigidBodyDescription_005BBC10 &other);
 	cRigidBodyDescription_005BBC10 &operator=(const cRigidBodyDescription_005BBC10 &other);	// 0x5BADA0, folded with the copy constructor
 
-	cVector2D_005BBC10 mPosition;
-	cVector2D_005BBC10 mVelocity_005BBC10;
+	cS3DVector2 mPosition;
+	cS3DVector2 mVelocity_005BBC10;
 	float mHeight;
 	float mVerticalSpeed;
 	float mAngle;
 	float mAngularSpeed;
-	cVector2D_005BBC10 mSize;	// half extents_005BBC10
+	cS3DVector2 mSize;	// half extents_005BBC10
 	float field_0x28;
 	float mMass;
-	cVector2D_005BBC10 mFriction_005BBC10;
+	cS3DVector2 mFriction_005BBC10;
 	float mAngularFriction;
 	bool mHasFriction;
-	cVector2D_005BBC10 mAcceleration_005BBC10;
+	cS3DVector2 mAcceleration_005BBC10;
 	float mLimit1_005BBC10;
 	float mLimit2_005BBC10;
 	float mLimit3_005BBC10;
-	cVector2D_005BBC10 field_0x54_005BBC10;
+	cS3DVector2 field_0x54_005BBC10;
 	float field_0x5c;
 };
 struct cRigidBody_005BBC10 : public cRigidBodyDescription_005BBC10
@@ -97,10 +89,10 @@ struct cRigidBody_005BBC10 : public cRigidBodyDescription_005BBC10
 	{
 		float sine = fabsf(mRotation.sine);
 		float cosine = fabsf(mRotation.cosine);
-		cVector2D_005BBC10 extents_005BBC10(Dot_005BBC10(cVector2D_005BBC10(cosine, sine), mSize), Dot_005BBC10(cVector2D_005BBC10(sine, cosine), mSize));
+		cS3DVector2 extents_005BBC10(Dot_005BBC10(cS3DVector2(cosine, sine), mSize), Dot_005BBC10(cS3DVector2(sine, cosine), mSize));
 		mExtents = extents_005BBC10;
 	}
-	cVector2D_005BBC10 mExtents;	// half extents_005BBC10 of the axis aligned box around the rotated body
+	cS3DVector2 mExtents;	// half extents_005BBC10 of the axis aligned box around the rotated body
 	float mInverseInertia;
 	cRotation2D_005BBC10 mRotation;
 	bool mWeightless;

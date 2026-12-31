@@ -1,28 +1,5 @@
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned int iid, void** ppv);
-    virtual unsigned int AddRef();
-    virtual unsigned int Release();
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-    operator T*() const { return mpObject; }
-    T* operator->() const { return mpObject; }
-    void Reset()
-    {
-        T* p = mpObject;
-        if (p)
-        {
-            mpObject = 0;
-            p->Release();
-        }
-    }
-protected:
-    T* mpObject;
-};
+#include "cRZAutoRefCount.h"
+#include "gzcom.h"
 
 class cISC4SoundLoop_00564450 : public cIGZUnknown
 {
@@ -78,7 +55,7 @@ void cSC4ViewInputControlPlayerDrive_00564450::EndInput()
     StopDriving_00564450();
     if (mpDriveTarget)
     {
-        mpDriveTarget.Reset();
+        mpDriveTarget = 0;
         mpMS2->RemoveNotification(0xab73510c);
     }
     if (mpStartSound)

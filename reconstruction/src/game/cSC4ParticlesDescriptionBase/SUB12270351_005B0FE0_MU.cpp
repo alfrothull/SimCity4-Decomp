@@ -1,5 +1,7 @@
 #include <vector>
 #include <string>
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -19,34 +21,23 @@ inline float ReadFloat_005B0FE0(const tFloatBits_005B0FE0 &constant)
     return copy.value;
 }
 
-struct cS3DVector3_005B0FE0 {
-    float x, y, z;
-    explicit cS3DVector3_005B0FE0(const float &v) : x(v), y(v), z(v) {}
-    cS3DVector3_005B0FE0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    cS3DVector3_005B0FE0(const cS3DVector3_005B0FE0 &other) : x(other.x), y(other.y), z(other.z) {}
-    cS3DVector3_005B0FE0 operator-() const { return cS3DVector3_005B0FE0(-x, -y, -z); }
-};
-struct cS3DVector2_005B0FE0 {
-    float x, y;
-    cS3DVector2_005B0FE0(float ax, float ay) : x(ax), y(ay) {}
-};
-extern cS3DVector3_005B0FE0 DAT_00b0a5d4_005B0FE0;       // (1, 1, 1)
+extern cS3DVector3 DAT_00b0a5d4_005B0FE0;       // (1, 1, 1)
 
 struct cS3DBox3_005B0FE0 {
-    cS3DVector3_005B0FE0 min;
-    cS3DVector3_005B0FE0 max;
-    cS3DBox3_005B0FE0(const cS3DVector3_005B0FE0 &lo, const cS3DVector3_005B0FE0 &hi) : min(lo), max(hi) {}
+    cS3DVector3 min;
+    cS3DVector3 max;
+    cS3DBox3_005B0FE0(const cS3DVector3 &lo, const cS3DVector3 &hi) : min(lo), max(hi) {}
 };
 
 // Elements of the vectors at 0x108 and 0x1b8, from their read functions 0x005B0930 and 0x005B09D0.
 struct sEntry_005B0930_005B0FE0 {
     float field_0x00_005B0FE0;
-    cS3DVector3_005B0FE0 vector_0x04;
-    cS3DVector3_005B0FE0 vector_0x10;
+    cS3DVector3 vector_0x04;
+    cS3DVector3 vector_0x10;
 };
 struct sEntry_005B09D0_005B0FE0 {
-    cS3DVector3_005B0FE0 vector_0x00;
-    cS3DVector3_005B0FE0 vector_0x0c;
+    cS3DVector3 vector_0x00;
+    cS3DVector3 vector_0x0c;
     float field_0x18_005B0FE0;
     float field_0x1c_005B0FE0;
 };
@@ -58,7 +49,7 @@ struct sParticleModelEntry_005B0FE0 {
 };
 
 // The members follow the read function 0x005B1DC0, which reads each of them with the reader of its type
-// (0x005DA4F0 a cS3DVector2_005B0FE0, 0x005DA550 a cS3DVector3_005B0FE0, 0x005DA5B0 a cS3DBox3_005B0FE0, stream slots for the numbers).
+// (0x005DA4F0 a cS3DVector2, 0x005DA550 a cS3DVector3, 0x005DA5B0 a cS3DBox3_005B0FE0, stream slots for the numbers).
 class cSC4ParticlesDescriptionBase_005B0FE0 {
 public:
     cSC4ParticlesDescriptionBase_005B0FE0();
@@ -66,24 +57,24 @@ public:
     uint32_t field_0x00_005B0FE0;
     uint32_t field_0x04_005B0FE0;
     uint32_t field_0x08_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x0c_005B0FE0;
+    cS3DVector2 range_0x0c_005B0FE0;
     float field_0x14_005B0FE0;
     uint32_t field_0x18_005B0FE0;
     float field_0x1c_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x20_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x28_005B0FE0;
+    cS3DVector2 range_0x20_005B0FE0;
+    cS3DVector2 range_0x28_005B0FE0;
     cS3DBox3_005B0FE0 box_0x30_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x48_005B0FE0;
+    cS3DVector2 range_0x48_005B0FE0;
     cS3DBox3_005B0FE0 bounds;                       // +0x50
     float field_0x68_005B0FE0;
     float field_0x6c_005B0FE0;
     float field_0x70_005B0FE0;
     float field_0x74_005B0FE0;
     float field_0x78_005B0FE0;
-    cS3DVector3_005B0FE0 vector_0x7c_005B0FE0;
+    cS3DVector3 vector_0x7c_005B0FE0;
     // the vectors are the members that the destructor 0x0059ECB0 frees
     std::vector<float> values_0x88;
-    std::vector<cS3DVector3_005B0FE0> values_0x94;
+    std::vector<cS3DVector3> values_0x94;
     std::vector<float> values_0xa0;
     std::vector<float> values_0xac;
     std::vector<float> values_0xb8;
@@ -93,16 +84,16 @@ public:
     bool field_0xd5_005B0FE0;
     float field_0xd8_005B0FE0;
     float field_0xdc_005B0FE0;
-    cS3DVector3_005B0FE0 vector_0xe0_005B0FE0;
+    cS3DVector3 vector_0xe0_005B0FE0;
     float field_0xec_005B0FE0;
     float field_0xf0_005B0FE0;
-    cS3DVector3_005B0FE0 vector_0xf4_005B0FE0;
+    cS3DVector3 vector_0xf4_005B0FE0;
     float field_0x100_005B0FE0;
     float field_0x104_005B0FE0;
     std::vector<sEntry_005B0930_005B0FE0> values_0x108;
     float field_0x114_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x118_005B0FE0;
-    cS3DVector3_005B0FE0 vector_0x120_005B0FE0;
+    cS3DVector2 range_0x118_005B0FE0;
+    cS3DVector3 vector_0x120_005B0FE0;
     std::vector<float> values_0x12c;
     float field_0x138_005B0FE0;
     float field_0x13c_005B0FE0;
@@ -112,16 +103,16 @@ public:
     float field_0x14c_005B0FE0;
     float field_0x150_005B0FE0;
     float field_0x154_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x158_005B0FE0;
+    cS3DVector2 range_0x158_005B0FE0;
     std::string name;                      // +0x160
     uint16_t field_0x16c_005B0FE0;
     uint16_t field_0x16e_005B0FE0;
     float field_0x170_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x174_005B0FE0;
-    cS3DVector2_005B0FE0 range_0x17c_005B0FE0;
+    cS3DVector2 range_0x174_005B0FE0;
+    cS3DVector2 range_0x17c_005B0FE0;
     float field_0x184_005B0FE0;
     float field_0x188_005B0FE0;
-    cS3DVector3_005B0FE0 vector_0x18c_005B0FE0;
+    cS3DVector3 vector_0x18c_005B0FE0;
     float field_0x198_005B0FE0;
     float field_0x19c_005B0FE0;
     float field_0x1a0_005B0FE0;
@@ -152,9 +143,9 @@ cSC4ParticlesDescriptionBase_005B0FE0::cSC4ParticlesDescriptionBase_005B0FE0()
       field_0x1c_005B0FE0(0.0f),
       range_0x20_005B0FE0(-1.0f, -1.0f),
       range_0x28_005B0FE0(-1.0f, -1.0f),
-      box_0x30_005B0FE0(cS3DVector3_005B0FE0(0.0f, 1.0f, 0.0f), cS3DVector3_005B0FE0(0.0f, 1.0f, 0.0f)),
+      box_0x30_005B0FE0(cS3DVector3(0.0f, 1.0f, 0.0f), cS3DVector3(0.0f, 1.0f, 0.0f)),
       range_0x48_005B0FE0(0.0f, 0.0f),
-      bounds(-cS3DVector3_005B0FE0(ReadFloat_005B0FE0(DAT_00b0a5d0_005B0FE0)), cS3DVector3_005B0FE0(ReadFloat_005B0FE0(DAT_00b0a5d0_005B0FE0))),
+      bounds(-cS3DVector3(ReadFloat_005B0FE0(DAT_00b0a5d0_005B0FE0)), cS3DVector3(ReadFloat_005B0FE0(DAT_00b0a5d0_005B0FE0))),
       field_0x68_005B0FE0(0.0f),
       field_0x6c_005B0FE0(0.0f),
       field_0x70_005B0FE0(0.0f),

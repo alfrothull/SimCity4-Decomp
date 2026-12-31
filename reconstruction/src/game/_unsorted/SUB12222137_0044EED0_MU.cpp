@@ -7,33 +7,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "cRZString.h"
+#include "cIGZCmdLine.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageTarget.h"
 
-class cIGZCmdLine_0044EED0 : public cIGZUnknown
-{
-public:
-	virtual int argc_0044EED0() const = 0;
-	virtual const char *argv_0044EED0(int index) const = 0;
-	virtual bool GetCommandLineText_0044EED0(cIGZString &out) const = 0;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual int FindSubString_0044EED0(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const = 0;                      // +0x28
-	virtual int GetIndexOfSwitch(char option, int startIndex) const = 0;                                          // +0x30
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const = 0;                                         // +0x24
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const = 0;     // +0x20
-	virtual int GetIndexOfSwitch(const cIGZString &searchTerm, int startIndex) const = 0;                         // +0x2C
-	virtual bool InsertArgument_0044EED0(const cIGZString &arg, int index) = 0;
-	virtual bool EraseArgument_0044EED0(int index) = 0;
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044EED0(); virtual void vfn_0x10_0044EED0(); virtual void vfn_0x14_0044EED0(); virtual void vfn_0x18_0044EED0();
-	virtual void vfn_0x1C_0044EED0(); virtual void vfn_0x20_0044EED0(); virtual void vfn_0x24_0044EED0(); virtual void vfn_0x28_0044EED0();
-	virtual void vfn_0x2C_0044EED0(); virtual void vfn_0x30_0044EED0(); virtual void vfn_0x34_0044EED0(); virtual void vfn_0x38_0044EED0();
-	virtual void vfn_0x3C_0044EED0(); virtual void vfn_0x40_0044EED0(); virtual void vfn_0x44_0044EED0(); virtual void vfn_0x48_0044EED0();
-	virtual void vfn_0x4C_0044EED0(); virtual void vfn_0x50_0044EED0();
-	virtual cIGZCmdLine_0044EED0 *CommandLine();   // +0x54
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 class cRZCrashReporter_0044EED0
@@ -84,12 +61,7 @@ void SC4SetProcessorCount_0044EED0(int count);                // 0x005F8CD0
 extern "C" __declspec(dllimport) void *__stdcall GetCurrentProcess();
 extern "C" __declspec(dllimport) int __stdcall SetPriorityClass_0044EED0(void *process, unsigned long priorityClass);
 
-class cIGZMessageTarget_0044EED0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(class cGZMessage &message);
-};
-class cSC4App_0044EED0 : public cIGZMessageTarget_0044EED0
+class cSC4App_0044EED0 : public cIGZMessageTarget
 {
 public:
 	virtual bool WindowSetup_0044EED0();         // +0x10
@@ -115,7 +87,7 @@ private:
 #pragma code_seg(".text$0044EED0")
 void cSC4App_0044EED0::ReadCommandLine()
 {
-	cIGZCmdLine_0044EED0 *commandLine = RZGetFramework()->CommandLine();
+	cIGZCmdLine *commandLine = RZGetFramework()->CommandLine();
 	cRZString option;
 	cRZString alternateOption;
 	cRZString value;

@@ -81,8 +81,8 @@ bool nS3D::CreateTextureFromText(const char *text, uint32_t *texture, cIGZFont *
 	uint32_t color = gTextColor_0080AB90;
 	uint32_t oldMode = font->GetAntialiasing();
 	font->SetAntialiasing(3);
-	int32_t textWidth = font->GetStringWidth(text, length);
-	int32_t textHeight = font->CharHeight(text, length);
+	int32_t textWidth = font->GetStringWidth(const_cast<char *>(text), length);
+	int32_t textHeight = font->CharHeight(const_cast<char *>(text), length);
 	int32_t width = NextPowerOf2_0080AB90(textWidth + 2);
 	int32_t height = NextPowerOf2_0080AB90(textHeight + 2);
 	int32_t x = (width - textWidth) / 2 + 1;
@@ -98,7 +98,7 @@ bool nS3D::CreateTextureFromText(const char *text, uint32_t *texture, cIGZFont *
 			buffer->Fill(0, 0);
 			buffer->Unlock(0x8001);
 		}
-		font->DrawTextLine(buffer, x, y, text, length, color, 0x8000000, 0, 0);
+		font->DrawTextLine(buffer, x, y, const_cast<char *>(text), length, color, 0x8000000, 0, 0);
 		if (buffer->Lock(0x8004))
 		{
 			// clear the border

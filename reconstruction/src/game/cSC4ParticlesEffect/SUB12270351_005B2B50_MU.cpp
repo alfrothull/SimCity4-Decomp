@@ -1,6 +1,5 @@
 #include "cRZAutoRefCount.h"
-
-typedef unsigned int uint32_t;
+#include "gzcom.h"
 
 // The two reference-counted game classes below are released without a virtual call.
 class cSC4ParticlesDescription_005B2B50 {
@@ -12,13 +11,6 @@ class cSharedObject_008090E0_005B2B50 {
 public:
     uint32_t AddRef();
     uint32_t Release();    // 0x008090E0
-};
-
-class cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32_t iid, void **out);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
 };
 
 // Value of a vector component that has not been set. The default constructor below copies it straight into each

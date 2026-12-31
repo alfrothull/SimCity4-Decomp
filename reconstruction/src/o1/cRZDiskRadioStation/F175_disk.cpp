@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cRZTimer.h"
 
 struct sStr78;
 struct sStrP;
@@ -109,17 +110,6 @@ public:
 	virtual bool IsPlaying() = 0;
 };
 
-// the timer at +0x28 of a station (0x0088FEDF, 0x00890181, 0x00890198, 0x0088FF0A, 0x008905C4)
-struct cSpinTimer
-{
-	cSpinTimer(int mode);
-	~cSpinTimer();
-	void InitMode(int mode);
-	u32 GetElapsed();
-	void ResetTimer();
-	void RestartTimer();
-	char b[0x18];
-};
 struct cAlloc { char c; cAlloc() {} };
 struct cSNode { cSNode *next; cSNode *prev; cRZString val; };
 
@@ -145,7 +135,7 @@ struct cPool
 {
 	std::vector<u32> v;
 	u32 pad[3];
-	cSpinTimer timer;
+	cRZTimer timer;
 	cPool();
 	~cPool();
 };

@@ -1,11 +1,8 @@
 #include <map>
+#include "cGZPersistResourceKey.h"
+#include "cRZRandom.h"
 typedef unsigned int uint32_t;
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t newType, uint32_t newGroup, uint32_t newInstance) : type(newType), group(newGroup), instance(newInstance) {}
-	uint32_t type, group, instance;
-};
 struct cPoint2_00749130                                          // x and z of a terrain position
 {
 	cPoint2_00749130() : x(0.0f), z(0.0f) {}
@@ -33,8 +30,7 @@ struct cFloraState_00749130
 	int pad_0x1c;
 	cFloraType_00749130 *type;                                   // +0x20
 };
-class cRZRandom_00749130 { public: double RandomDoubleRangeUniform(double low, double high); };   // 0x00913761
-extern cRZRandom_00749130 gFloraRandom_00749130;                          // 0x00B4BC78
+extern cRZRandom gFloraRandom_00749130;                          // 0x00B4BC78
 typedef std::map<uint32_t, uint32_t> tCellCountMap_00749130;
 
 class cSTETerrain_00749130                                       // as in the integrated 0x00749310

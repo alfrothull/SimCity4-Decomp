@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 005F9140
 void  FUN_005f9140(int arg1, char arg2);
 
@@ -20,11 +21,10 @@ struct cGZWin_gm1289g {
     virtual int s0(); virtual int AddRef(); virtual int Release(); virtual int s3(); virtual int s4(); virtual int s5();
     char body[0xd4];
 };
-struct cRZTimer_gm1289g { cRZTimer_gm1289g(int units); char body[0x18]; };
 struct W_gm1289g : cGZWin_gm1289g {
     int d8;
     int dc;
-    cRZTimer_gm1289g timer;
+    cRZTimer timer;
     int f8, fc;
     W_gm1289g(int a, char b) : d8(b == 0), timer(4), f8(a), fc(a) {}
     int s0();

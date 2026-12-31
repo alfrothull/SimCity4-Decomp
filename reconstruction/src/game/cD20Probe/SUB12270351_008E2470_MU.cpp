@@ -9,6 +9,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 extern "C"
 {
@@ -154,27 +155,6 @@ public:
 	virtual void GetModeInfo(uint32_t index, sVideoMode_008E2470 &mode);
 	virtual IUnknownBase_008E2470 *GetDirectDraw();
 	char pad_0x04[0x118 - 4];
-};
-template<class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount &operator=(T *other)
-	{
-		T *old = mObject;
-		if (other != old)
-		{
-			if (other)
-				other->AddRef();
-			mObject = other;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return mObject; }
-	operator T *() const { return mObject; }
-private:
-	T *mObject;
 };
 
 void *operator new(size_t size);                // 0x005E55E0

@@ -6,48 +6,20 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZMessage.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZWin.h"
+#include "cIGZWinGen.h"
+#include "cISC4App.h"
 
 #define SLOT_007EB320(n) virtual void vfn_##n();
 #define SLOT4_007EB320(n) SLOT_007EB320(n##0) SLOT_007EB320(n##4) SLOT_007EB320(n##8) SLOT_007EB320(n##c)
-struct cGZMessage
-{
-	uint32_t type, data1, data2, data3;
-};
 class cIGZWinMessageFilter
 {
 public:
 	SLOT_007EB320(0x00)
 	virtual uint32_t AddRef();                            // +0x04
 	virtual uint32_t Release();                           // +0x08
-};
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();                            // +0x04
-	virtual uint32_t Release();                           // +0x08
-	virtual bool DoMessage(cGZMessage &message);          // +0x0c
-	SLOT4_007EB320(0x1) SLOT4_007EB320(0x2) SLOT4_007EB320(0x3) SLOT4_007EB320(0x4) SLOT_007EB320(0x50) SLOT_007EB320(0x54) SLOT_007EB320(0x58)
-	virtual bool PullToFront();                           // +0x5c
-	SLOT4_007EB320(0x6) SLOT4_007EB320(0x7) SLOT4_007EB320(0x8) SLOT_007EB320(0x90)
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
-	SLOT_007EB320(0x98) SLOT_007EB320(0x9c) SLOT_007EB320(0xa0)
-	virtual int GetW();                                   // +0xa4
-	virtual int GetH();                                   // +0xa8
-	SLOT_007EB320(0xac) SLOT4_007EB320(0xb) SLOT4_007EB320(0xc) SLOT4_007EB320(0xd)
-	virtual void GZWinMoveTo(int x, int y);               // +0xe0
-	SLOT_007EB320(0xe4) SLOT_007EB320(0xe8) SLOT_007EB320(0xec) SLOT4_007EB320(0xf) SLOT4_007EB320(0x10) SLOT4_007EB320(0x11) SLOT4_007EB320(0x12) SLOT4_007EB320(0x13) SLOT4_007EB320(0x14)
-	SLOT4_007EB320(0x15) SLOT4_007EB320(0x16) SLOT4_007EB320(0x17) SLOT4_007EB320(0x18) SLOT4_007EB320(0x19) SLOT4_007EB320(0x1a) SLOT4_007EB320(0x1b) SLOT4_007EB320(0x1c)
-	virtual bool AddMessageFilter(cIGZWinMessageFilter *filter);          // +0x1d0
 };
 class cIGZWinTextEdit_007EB320
 {
@@ -69,30 +41,20 @@ public:
 	virtual void SetSelection(uint32_t first, uint32_t last);   // +0x12c
 	virtual void vfn_0x130(uint32_t);                     // +0x130
 };
-class cSC4EstablishCityWinProc_007EB320;
-class cIGZWinGen_007EB320
-{
-public:
-	SLOT_007EB320(0x00)
-	virtual uint32_t AddRef();                            // +0x04
-	virtual uint32_t Release();                           // +0x08
-	virtual cIGZWin *AsIGZWin();                          // +0x0c
-	SLOT_007EB320(0x10) SLOT_007EB320(0x14) SLOT_007EB320(0x18)
-	virtual void SetWinProc(cSC4EstablishCityWinProc_007EB320 *winProc);   // +0x1c
-};
+class cIGZWinProc;
 void *AllocateItem_007EB320(size_t size);   // 0x005E55E0
-class cSC4EstablishCityWinProc_007EB320
+class cIGZWinProc
 {
 public:
 	void *operator new(size_t size) { return AllocateItem_007EB320(size); }
-	cSC4EstablishCityWinProc_007EB320(cIGZWinGen_007EB320 *window);         // 0x0076A840
+	cIGZWinProc(cIGZWinGen *window);         // 0x0076A840
 	SLOT_007EB320(0x00)
 	virtual uint32_t AddRef();                            // +0x04
 	virtual uint32_t Release();                           // +0x08
 	bool Shutdown();                                      // 0x0076A4E0
 	int field_0x04, field_0x08, field_0x0c, field_0x10, field_0x14;
 	int difficulty;                                       // +0x18
-	cIGZWinGen_007EB320 *window;                                   // +0x1c
+	cIGZWinGen *window;                                   // +0x1c
 };
 class cSC4TextEntryFilter_007EB320 : public cIGZWinMessageFilter
 {
@@ -119,23 +81,12 @@ public:
 	virtual void AddWindow(cIGZWin *window, int);         // +0x28
 };
 // TODO(layout): only the members used here are named.
-struct sPreferences_007EB320
+struct SC4Preferences
 {
 	char pad_0x000[0x6c];
 	char cityName[0x200];                                 // +0x6c
 	char mayorName[0x200];                                // +0x26c
 	int difficulty;                                       // +0x46c
-};
-class cISC4App_007EB320
-{
-public:
-	SLOT_007EB320(0x00)
-	virtual uint32_t AddRef();                            // +0x04
-	virtual uint32_t Release();                           // +0x08
-	SLOT_007EB320(0x0c) SLOT4_007EB320(0x1) SLOT4_007EB320(0x2) SLOT4_007EB320(0x3) SLOT_007EB320(0x40)
-	virtual void SavePreferences();                       // +0x44
-	SLOT_007EB320(0x48) SLOT_007EB320(0x4c) SLOT4_007EB320(0x5) SLOT4_007EB320(0x6) SLOT4_007EB320(0x7) SLOT4_007EB320(0x8) SLOT_007EB320(0x90) SLOT_007EB320(0x94)
-	virtual sPreferences_007EB320 *GetPreferences();              // +0x98
 };
 class cISC4City_007EB320
 {
@@ -151,7 +102,7 @@ public:
 	SLOT_007EB320(0x60)
 	virtual void SetDifficultyLevel(int difficulty);           // +0x64
 };
-extern cISC4App_007EB320 *gApp_007EB320;             // 0x00B43C94
+extern cISC4App *gApp_007EB320;             // 0x00B43C94
 extern cModalWindowHost_007EB320 *gModalWindows_007EB320; // 0x00B43CE0
 extern cISC4City_007EB320 *gCity_007EB320;                 // 0x00B43CEC
 cIGZWin *CreateWindowFromScript_007EB320(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
@@ -182,11 +133,11 @@ public:
 bool cSC4View3DWin_007EB320::DoEstablishCityDialog()
 {
 	bool accepted = false;
-	sPreferences_007EB320 *preferences = gApp_007EB320->GetPreferences();
+	SC4Preferences *preferences = gApp_007EB320->GetPreferences();
 	cGZPersistResourceKey key(0, 0x96a006b0, 0x2a41436b);
 	cIGZWin *dialog = CreateWindowFromScript_007EB320(key, this, 0x6a414973);
-	cRZAutoRefCount<cIGZWinGen_007EB320> dialogGen;
-	cRZAutoRefCount<cSC4EstablishCityWinProc_007EB320> winProc;
+	cRZAutoRefCount<cIGZWinGen> dialogGen;
+	cRZAutoRefCount<cIGZWinProc> winProc;
 	if (dialog)
 	{
 		gCity_007EB320->SetDifficultyLevel(preferences->difficulty);
@@ -194,7 +145,7 @@ bool cSC4View3DWin_007EB320::DoEstablishCityDialog()
 		dialog->GZWinMoveTo((GetW() - dialog->GetW()) / 2, (GetH() - dialog->GetH()) / 3);
 		if (dialog->QueryInterface(0x5386d516, dialogGen.AsPPVoid()))
 		{
-			winProc = new cSC4EstablishCityWinProc_007EB320(dialogGen);
+			winProc = new cIGZWinProc(dialogGen);
 			dialogGen->SetWinProc(winProc);
 		}
 		cIGZWinTextEdit_007EB320 *textEdit;
@@ -253,7 +204,7 @@ bool cSC4View3DWin_007EB320::DoEstablishCityDialog()
 				gCity_007EB320->SetMayorName(name);
 				nameEdit->Release();
 			}
-			cRZAutoRefCount<cISC4App_007EB320> app(gApp_007EB320);
+			cRZAutoRefCount<cISC4App> app(gApp_007EB320);
 			app->SavePreferences();
 			gCity_007EB320->vfn_0x5c(true);
 		}

@@ -4,8 +4,9 @@
 #include <math.h>
 #include <map>
 #include <set>
+#include "cISC4BudgetSimulator.h"
 
-class cISCPropertyHolder_006ABFD0;
+class cISCPropertyHolder;
 
 class SC4Percentage_006ABFD0
 {
@@ -18,7 +19,7 @@ private:
 };
 
 // one budget item of an object, filled by the budget simulator
-struct BudgetItem_006ABFD0
+struct BudgetItem
 {
 	unsigned long budgetGroup;
 	unsigned long lineItemId;                           // +0x04
@@ -42,20 +43,11 @@ public:
 	char pad_0x08[0x38];                                // the vptr is padded to 8 bytes before this
 	__int64 currentExpenses;                            // +0x40
 };
-class cISC4BudgetSimulator_006ABFD0
-{
-public:
-	V4_006ABFD0(0x0) V4_006ABFD0(0x1) V4_006ABFD0(0x2) V4_006ABFD0(0x3) V4_006ABFD0(0x4) V4_006ABFD0(0x5) V4_006ABFD0(0x6) V4_006ABFD0(0x7) V4_006ABFD0(0x8) V4_006ABFD0(0x9) V4_006ABFD0(0xa) V4_006ABFD0(0xb)
-	V_006ABFD0(0xc0) V_006ABFD0(0xc4) V_006ABFD0(0xc8)
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006ABFD0 *object, unsigned long purpose, BudgetItem_006ABFD0 &item); // +0xcc
-	V_006ABFD0(0xd0)
-	virtual void ChangeBudgetItemCost(cISCPropertyHolder_006ABFD0 *object, int index, __int64 cost); // +0xd4
-};
-extern cISC4BudgetSimulator_006ABFD0 *DAT_00b43d64_006ABFD0;
+extern cISC4BudgetSimulator *DAT_00b43d64_006ABFD0;
 extern const SC4Percentage_006ABFD0 DAT_00b0d284_006ABFD0;
 
 typedef std::map<unsigned long, cSC4LineItem_006ABFD0 *> LineItemMap_006ABFD0;
-typedef std::set<std::pair<cISCPropertyHolder_006ABFD0 *, unsigned long> > FundedObjectSet_006ABFD0;
+typedef std::set<std::pair<cISCPropertyHolder *, unsigned long> > FundedObjectSet_006ABFD0;
 
 // the funded part of a cost, in hundredths
 inline int GetFundedCents_006ABFD0(__int64 cost, const SC4Percentage_006ABFD0 &funding)
@@ -77,15 +69,15 @@ public:
 	FundedObjectSet_006ABFD0 fundedObjects;                      // +0x58
 	void SendExpensesChanged_006ABFD0();                         // 0x006A9980
 	void SetFundingPercentage_006ABFD0(const SC4Percentage_006ABFD0 &funding, int arg, bool notify);   // 0x006AB810
-	void SetLocalFullFunding(cISCPropertyHolder_006ABFD0 *object, __int64 cost, unsigned long purpose);
+	void SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, unsigned long purpose);
 };
 #pragma code_seg(".text$006ABFD0")
-void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder_006ABFD0 *object, __int64 cost, unsigned long purpose)
+void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, unsigned long purpose)
 {
-	if (fundedObjects.count(std::pair<cISCPropertyHolder_006ABFD0 *, unsigned long>(object, purpose)) > 0)
+	if (fundedObjects.count(std::pair<cISCPropertyHolder *, unsigned long>(object, purpose)) > 0)
 	{
-		BudgetItem_006ABFD0 item;
-		if (DAT_00b43d64_006ABFD0->GetBudgetItemForPurpose(object, purpose, item))
+		BudgetItem item;
+		if (DAT_00b43d64_006ABFD0->GetBudgetItemForPurpose(object, purpose, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
 		{
 			__int64 oldCost = item.cost;
 			DAT_00b43d64_006ABFD0->ChangeBudgetItemCost(object, item.index, cost);

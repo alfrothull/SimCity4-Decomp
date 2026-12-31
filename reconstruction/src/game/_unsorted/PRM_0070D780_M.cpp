@@ -4,9 +4,9 @@
 #include <hash_map>
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISC4OrdinanceSimulator.h"
 
 struct cSC4Rect
 {
@@ -16,31 +16,8 @@ struct cSC4Rect
 	int left, top, right, bottom;
 };
 
-class cISC4OrdinanceSimulator                                // TODO(layout): the interface is not identified
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool vfn_0x20(uint32_t id);
-};
 extern cISC4OrdinanceSimulator *gOrdinanceSimulator;                  // 0xB43D90
 
-class cISC4Lot
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBoundingRect(cSC4Rect &rect);   // +0x38
-};
-class cISC4LotManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, bool unknown);   // +0x18
-};
 extern cISC4LotManager *gLotManager;                // 0xB43D08
 
 template <class T> class cSC4SimGrid
@@ -252,7 +229,7 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 	cSC4CompressedRouteReader reader(route);
 	std::vector<std::vector<unsigned long> > &junctionIDs = junctionGrid->GetData();
 	float cars = (float)travellers;
-	if (gOrdinanceSimulator->vfn_0x20(0xa2bf1ddc))
+	if (gOrdinanceSimulator->IsOrdinanceOn(0xa2bf1ddc))
 		cars = (float)ceil((float)travellers * 0.8f);
 	float tripCost = 0.0f;
 	float junctionCost = 0.0f;
@@ -270,7 +247,7 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 		{
 			cISC4Lot *lot = gLotManager->GetLot(toX, toZ, false);
 			if (lot)
-				lot->GetBoundingRect(bounds);
+				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 		}
 	}
 

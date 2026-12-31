@@ -2,6 +2,7 @@
 // cSC4Vehicle_0055CAF0::DoPathTick: moves a vehicle along its path and turns it smoothly into the direction of the path.
 #include <math.h>
 #include <vector>
+#include "cISC4City.h"
 #pragma intrinsic(fabs, sqrt)
 
 extern const float DAT_00b0a0e8_0055CAF0;    // 1.0f
@@ -38,14 +39,8 @@ typedef std::vector<cS3DVector3_0055CAF0> cPathPoints_0055CAF0;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4TrafficNetwork_0055CAF0;
-class cISC4City_0055CAF0
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_0055CAF0 *GetTrafficNetwork();                         // +0xa0
-};
-extern cISC4City_0055CAF0 *DAT_00b43cec_0055CAF0;
+class cISC4TrafficNetwork;
+extern cISC4City *DAT_00b43cec_0055CAF0;
 class cISC4PathFollower_0055CAF0
 {
 public:

@@ -3,6 +3,7 @@
 #include <map>
 #include <vector>
 #include "cRZString.h"
+#include "cIS3DResModel.h"
 
 struct cGZPersistResourceKey
 {
@@ -168,30 +169,19 @@ struct sGroup_00806640   // 0x2c bytes
 	cRZString parent;
 };
 
-class cIS3DResModel_00806640 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00806640() = 0;
-	virtual void vfn_0x10_00806640() = 0;
-	virtual void vfn_0x14_00806640() = 0;
-	virtual void vfn_0x18_00806640() = 0;
-	virtual void vfn_0x1c_00806640() = 0;
-	virtual void vfn_0x20_00806640() = 0;
-};
-
-class cS3DResModel_00806640 : public cIS3DResModel_00806640, public cGZPersistResourceImpl_00806640
+class cS3DResModel_00806640 : public cIS3DResModel, public cGZPersistResourceImpl_00806640
 {
 public:
 	virtual ~cS3DResModel_00806640();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void vfn_0x0c_00806640();
-	virtual void vfn_0x10_00806640();
-	virtual void vfn_0x14_00806640();
-	virtual void vfn_0x18_00806640();
-	virtual void vfn_0x1c_00806640();
-	virtual void vfn_0x20_00806640();
+	virtual const cS3DAnimInfo *GetAnimInfo() const;
+	virtual bool GetModelInstance(uint32_t, cIS3DModelInstanceAnimated **);
+	virtual bool GetModelInstance(uint32_t, cIS3DModelInstance **);
+	virtual bool GetMeshAndMaterial(uint32_t, cIS3DMeshAndMaterial **);
+	virtual void GetModelBounds(cS3DBoundingBox &) const;
+	virtual bool GetModelFrame(uint32_t, cS3DModelData *) const;
 
 private:
 	std::vector<tSharedRef_00806640<cS3DMesh_00806640> > meshes;                   // +0x1c

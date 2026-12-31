@@ -5,7 +5,7 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
 
 class cGZPlayListEntry_008D5827
 {
@@ -29,16 +29,6 @@ public:
 	cRZString path;                          // +0x0C
 	cRZString dir;                           // +0x20
 	cRZString text;                          // +0x34
-};
-
-class cRZFile
-{
-public:
-	cRZFile(const cIGZString &path);                   // 0x00918C00
-	virtual ~cRZFile();                                // 0x00918C70
-	static bool FileExists(const cIGZString &path);    // 0x00919E96
-private:
-	uint8_t data[0x80 - 4];
 };
 
 extern const char *DAT_00b16060_008D5827;   // comma separated playlist extensions

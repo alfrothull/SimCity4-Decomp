@@ -2,6 +2,7 @@
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "gzcom.h"
 #pragma intrinsic(sqrt, sin, cos, acos)
 
 extern const float DAT_00b0a18c_00572770;   // 1.0f
@@ -49,14 +50,6 @@ inline bool IsNaN_00572770(float value)
 	unsigned int bits = *reinterpret_cast<unsigned int *>(&value);
 	return (bits & 0x7f800000) == 0x7f800000 && (bits & 0x7fffff) != 0;
 }
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **result);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
 
 // What the ferry knows about one of its two stations.
 struct cStationInformation_00572770

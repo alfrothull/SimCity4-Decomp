@@ -1,19 +1,16 @@
 // span loop: 16-bit 1555 destination blended (alpha = result >> 27) with 8-bit alpha texture (gated) * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_0083D790_0083D790 { int bits; int stride; int w, h, f4, f5; };
-struct Fl_0083D790_0083D790 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 
 // 8888 -> 1555 through a component struct (unpack, then pack: both mask, as the original does)
-struct ARGB1555_0083D790_0083D790 { unsigned a, r, g, b; };
-__forceinline void Unpack1555_0083D790_0083D790(ARGB1555_0083D790_0083D790 &p, unsigned c)
+__forceinline void Unpack1555_0083D790_0083D790(cPixelChannels &p, unsigned c)
 {
     p.a = (c >> 16) & 0x8000;
     p.r = (c >> 9) & 0x7c00;
     p.g = (c >> 6) & 0x3e0;
     p.b = (c >> 3) & 0x1f;
 }
-__forceinline unsigned Pack1555_0083D790_0083D790(const ARGB1555_0083D790_0083D790 &p)
+__forceinline unsigned Pack1555_0083D790_0083D790(const cPixelChannels &p)
 {
     return (p.a & 0xffff8000) + (p.r & 0x7c00) + (p.g & 0x3e0) + (p.b & 0x1f) | 0xffff0000;
 }
@@ -24,8 +21,8 @@ __forceinline unsigned Blend1555_0083D790_0083D790(unsigned d, unsigned s, unsig
 }
 
 #pragma code_seg(".text$0083D790")
-extern "C" void __cdecl FUN_0083D790_0083D790(unsigned *spans, int count, SpanSurface_0083D790_0083D790 dst, SpanSurface_0083D790_0083D790 src,
-                                     Fl_0083D790_0083D790 fl)
+extern "C" void __cdecl FUN_0083D790_0083D790(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
+                                     cSpanImageInfo fl)
 {
     do {
         unsigned a = spans[0];
@@ -33,13 +30,13 @@ extern "C" void __cdecl FUN_0083D790_0083D790(unsigned *spans, int count, SpanSu
         spans += 2;
         unsigned x = a & 0xffff, y = a >> 16;
         unsigned short *d = (unsigned short *)(dst.bits + dst.stride * y) + x;
-        unsigned char *row = (unsigned char *)(((fl.dv * y + fl.v0) >> 16) * src.stride + src.bits);
-        unsigned u = fl.du * x + fl.u0;
+        unsigned char *row = (unsigned char *)(((fl.dv * y + fl.v) >> 16) * src.stride + src.bits);
+        unsigned u = fl.du * x + fl.u;
         for (int n = b - a; n != 0; --n) {
-            if (fl.key) {
-                unsigned c = MulColor((row[u >> 16] << 24) + 0xffffff, fl.col);
+            if (fl.colorKey) {
+                unsigned c = MulColor((row[u >> 16] << 24) + 0xffffff, fl.color);
                 unsigned al = c >> 27;
-                ARGB1555_0083D790_0083D790 p;
+                cPixelChannels p;
                 Unpack1555_0083D790_0083D790(p, c);
                 unsigned pk = Pack1555_0083D790_0083D790(p);
                 *d = (unsigned short)Blend1555_0083D790_0083D790(*d, pk, al);

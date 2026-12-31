@@ -2,35 +2,25 @@
 // above sea level is folded onto the four side planes of the city and every piece is tested.
 // (Class name from the vtable tables; member, method and parameter names follow the use in this function.)
 #include <vector>
+#include "cS3DVector3.h"
 
 extern const float DAT_00b0dc20_007C7E20;      // default fourth component of a vector
 
-struct cS3DVector3_007C7E20
-{
-	float x, y, z;
-	cS3DVector3_007C7E20() {}
-	cS3DVector3_007C7E20(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_007C7E20(const cS3DVector3_007C7E20 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_007C7E20 &operator=(const cS3DVector3_007C7E20 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float Dot(const cS3DVector3_007C7E20 &o) const { return x * o.x + y * o.y + z * o.z; }
-};
-inline cS3DVector3_007C7E20 operator-(const cS3DVector3_007C7E20 &a, const cS3DVector3_007C7E20 &b) { return cS3DVector3_007C7E20(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_007C7E20 operator*(const cS3DVector3_007C7E20 &a, float factor) { return cS3DVector3_007C7E20(a.x * factor, a.y * factor, a.z * factor); }
 struct cS3DVector4_007C7E20
 {
 	float x, y, z, w;
 	cS3DVector4_007C7E20() {}
 	cS3DVector4_007C7E20(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-	cS3DVector4_007C7E20(const cS3DVector3_007C7E20 &v, float aw = DAT_00b0dc20_007C7E20) : x(v.x), y(v.y), z(v.z), w(aw) {}
+	cS3DVector4_007C7E20(const cS3DVector3 &v, float aw = DAT_00b0dc20_007C7E20) : x(v.x), y(v.y), z(v.z), w(aw) {}
 	cS3DVector4_007C7E20(const cS3DVector4_007C7E20 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 	cS3DVector4_007C7E20 &operator=(const cS3DVector4_007C7E20 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
-	cS3DVector4_007C7E20 &operator=(const cS3DVector3_007C7E20 &v) { x = v.x; y = v.y; z = v.z; w = DAT_00b0dc20_007C7E20; return *this; }
+	cS3DVector4_007C7E20 &operator=(const cS3DVector3 &v) { x = v.x; y = v.y; z = v.z; w = DAT_00b0dc20_007C7E20; return *this; }
 	cS3DVector4_007C7E20 &operator-=(const cS3DVector4_007C7E20 &o) { x -= o.x; y -= o.y; z -= o.z; w -= o.w; return *this; }
 	cS3DVector4_007C7E20 operator+(const cS3DVector4_007C7E20 &o) const { return cS3DVector4_007C7E20(x + o.x, y + o.y, z + o.z, w + o.w); }
 	cS3DVector4_007C7E20 operator-(const cS3DVector4_007C7E20 &o) const { return cS3DVector4_007C7E20(x - o.x, y - o.y, z - o.z, w - o.w); }
 	cS3DVector4_007C7E20 operator*(float factor) const { return cS3DVector4_007C7E20(x * factor, y * factor, z * factor, w * factor); }
 	float Dot(const cS3DVector4_007C7E20 &o) const { return x * o.x + y * o.y + z * o.z + w * o.w; }
-	const cS3DVector3_007C7E20 &AsVector3() const { return *reinterpret_cast<const cS3DVector3_007C7E20 *>(this); }
+	const cS3DVector3 &AsVector3() const { return *reinterpret_cast<const cS3DVector3 *>(this); }
 };
 struct cPlane_007C7E20
 {
@@ -53,9 +43,9 @@ class cSC43DRender_007C7E20
 public:
 	SLOT4_007C7E20(0x0) SLOT4_007C7E20(0x1) SLOT4_007C7E20(0x2) SLOT4_007C7E20(0x3) SLOT4_007C7E20(0x4) SLOT4_007C7E20(0x5) SLOT4_007C7E20(0x6) SLOT4_007C7E20(0x7)
 	SLOT4_007C7E20(0x8) SLOT4_007C7E20(0x9) SLOT4_007C7E20(0xa) SLOT4_007C7E20(0xb) SLOT4_007C7E20(0xc) SLOT4_007C7E20(0xd) SLOT4_007C7E20(0xe) SLOT_007C7E20(0xf0)
-	virtual bool PickTerrain_007C7E20(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, bool extend, int options);   // +0xf4
+	virtual bool PickTerrain_007C7E20(const cS3DVector3 &origin, const cS3DVector3 &direction, cS3DVector3 &hit, bool extend, int options);   // +0xf4
 	SLOT_007C7E20(0xf8)
-	virtual bool PickTerrainAlways(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, int options);         // +0xfc
+	virtual bool PickTerrainAlways(const cS3DVector3 &origin, const cS3DVector3 &direction, cS3DVector3 &hit, int options);         // +0xfc
 
 	char pad_0x004[0x19c - 0x4];
 	cTerrain_007C7E20 *mTerrain;               // +0x19c
@@ -63,7 +53,7 @@ public:
 
 // Every use of origin and direction as a whole vector works on a copy of the parameter (the copies share one stack slot in the binary).
 #pragma code_seg(".text$007C7E20")
-bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, int options)
+bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3 &origin, const cS3DVector3 &direction, cS3DVector3 &hit, int options)
 {
 	if (!mTerrain)
 		return false;
@@ -75,8 +65,8 @@ bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3_007C7E20 &origin
 	std::vector<cS3DVector4_007C7E20> points(2);
 	// The listing shows the copies of origin and direction in the second line. The copy in the first line is inferred:
 	// without it 33 rows differ.
-	points[0] = cS3DVector3_007C7E20(origin);
-	points[1] = cS3DVector3_007C7E20(origin) - cS3DVector3_007C7E20(direction) * (origin.y / direction.y);
+	points[0] = cS3DVector3(origin);
+	points[1] = cS3DVector3(origin) - cS3DVector3(direction) * (origin.y / direction.y);
 
 	float width = mTerrain->GetCellCountX() * 16;
 	float depth = mTerrain->GetCellCountZ() * 16;
@@ -126,9 +116,9 @@ bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3_007C7E20 &origin
 		cS3DVector4_007C7E20 way = points[piece + 1] - points[piece];
 		if (PickTerrain_007C7E20(points[piece].AsVector3(), way.AsVector3(), hit, false, options))
 		{
-			cS3DVector3_007C7E20 start = points[piece].AsVector3();
-			cS3DVector3_007C7E20 end = points[piece + 1].AsVector3();
-			cS3DVector3_007C7E20 place = hit;
+			cS3DVector3 start = points[piece].AsVector3();
+			cS3DVector3 end = points[piece + 1].AsVector3();
+			cS3DVector3 place = hit;
 			if ((place - end).Dot(end - start) <= 0.0f)
 			{
 				found = true;

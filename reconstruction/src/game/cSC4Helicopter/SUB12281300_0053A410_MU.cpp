@@ -8,6 +8,9 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include <math.h>
+#include "cIS3DModelInstance.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4Occupant.h"
 #pragma intrinsic(sqrt, sin, cos)
 
 extern float gVectorZero_0053A410;           // 0x00B22898
@@ -177,30 +180,10 @@ struct cS3DAnimInfo_0053A410
 	}
 };
 // this, cIS3DModelInstance and cISC4EffectsManager: slot names and types from the interface tables
-class cIS3DResModel_0053A410 : public cIGZUnknown
+class cIS3DResModel : public cIGZUnknown
 {
 public:
 	virtual const cS3DAnimInfo_0053A410 *GetAnimInfo() const;   // +0x0c
-};
-class cIS3DModelInstance_0053A410 : public cIGZUnknown
-{
-public:
-	virtual cIGZUnknown *GetOwner();   // +0x0c
-	virtual void SetOwner(cIGZUnknown *owner);
-	virtual void *GetCustomData();
-	virtual void SetCustomData(void *data);
-	virtual void GetBounds(class cS3DBoundingBox &bounds);
-	virtual void GetWorldBounds(class cS3DBoundingBox &bounds);
-	virtual void GetTransform(cS3DTransform_0053A410 &transform);
-	virtual void SetTransform(const cS3DTransform_0053A410 &transform);
-	virtual bool Pick(class cSC4PickContext *context);
-	virtual bool Draw(class SC4DrawContext *context, bool);
-	virtual int16_t GetProperties();   // +0x34
-	virtual void SetProperties(short properties);
-	virtual struct SC4DrawAttributes GetDrawAttributes() const;
-	virtual void SetDrawAttributes(struct SC4DrawAttributes &attributes);
-	virtual void GetSortValue(uint32_t &value) const;
-	virtual cIS3DResModel_0053A410 *GetResModel() const;   // +0x48
 };
 class cIGZGraphicNode_0053A410
 {
@@ -216,7 +199,7 @@ class cSC4AircraftModel_0053A410
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cIS3DModelInstance_0053A410 *GetInstance();   // +0x0c
+	virtual cIS3DModelInstance *GetInstance();   // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void AddModel(const cRZString &name, bool visible);   // +0x34
@@ -237,28 +220,9 @@ public:
 class cISC4VisualEffect_0053A410 : public cIGZUnknown
 {
 };
-class cISC4EffectsManager_0053A410
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool HasVisualEffect(const char *name);
-	virtual void vfn_0x18();   // the other CreateVisualEffect (two IDs)
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
-};
-extern cISC4EffectsManager_0053A410 *DAT_00b43d1c_0053A410;
+extern cISC4EffectsManager *DAT_00b43d1c_0053A410;
 // The global is read before the arguments of each call are evaluated.
-inline cISC4EffectsManager_0053A410 *GetEffectCreator_0053A410() { return DAT_00b43d1c_0053A410; }
-class cISC4Occupant_0053A410 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual bool IsOccupantGroup(uint32_t group);   // +0x58
-};
+inline cISC4EffectsManager *GetEffectCreator_0053A410() { return DAT_00b43d1c_0053A410; }
 struct HELI_DATA_0053A410;
 struct HELI_CONTROL_0053A410;
 class cSC4AircraftBase_0053A410
@@ -267,7 +231,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool Init();   // +0x0c
 	virtual void vfn_0x10();
-	virtual cISC4Occupant_0053A410 *AsOccupant();   // +0x14
+	virtual cISC4Occupant *AsOccupant();   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void SetOrientation(const cS3DVector3_0053A410 &up);   // +0x38
@@ -340,10 +304,10 @@ bool cSC4Helicopter_0053A410::Init()
 		{
 			// put the model's helipad attachment point, not its origin, on the take-off position
 			cRZString helipad("fx_00_helipad");
-			cIS3DModelInstance_0053A410 *instance = GetModel()->GetInstance();
+			cIS3DModelInstance *instance = GetModel()->GetInstance();
 			if (instance)
 			{
-				cIS3DResModel_0053A410 *resource = instance->GetResModel();
+				cIS3DResModel *resource = instance->GetResModel();
 				if (resource)
 				{
 					const std::vector<cS3DVector3_0053A410> *points = resource->GetAnimInfo()->Find(helipad);
@@ -370,12 +334,12 @@ bool cSC4Helicopter_0053A410::Init()
 		PhysicsInit(mHeliData, mPosition);
 		SetOrientation(mUp);
 		mSearchlight = CreateAttachedEffect("fx_00_searchlight");
-		GetEffectCreator_0053A410()->CreateVisualEffect("copter_spotlight", mSpotlight.AsPPVoid());
+		GetEffectCreator_0053A410()->CreateVisualEffect("copter_spotlight", reinterpret_cast<cISC4VisualEffect **>(mSpotlight.AsPPVoid()));
 		mSearchlightDirection = cS3DVector3_0053A410(0.0f, -1.0f, 1.0f);
 		mSearchlightDirection.Normalize();
 		mSearchPosition = mTakeOffPosition;
-		GetEffectCreator_0053A410()->CreateVisualEffect("heli_closetoground", mGroundEffect.AsPPVoid());
-		GetEffectCreator_0053A410()->CreateVisualEffect("aircraftindicate", mIndicator.AsPPVoid());
+		GetEffectCreator_0053A410()->CreateVisualEffect("heli_closetoground", reinterpret_cast<cISC4VisualEffect **>(mGroundEffect.AsPPVoid()));
+		GetEffectCreator_0053A410()->CreateVisualEffect("aircraftindicate", reinterpret_cast<cISC4VisualEffect **>(mIndicator.AsPPVoid()));
 		if (mModels.size() != 0)
 		{
 			GetStillBlade()->SetParent(mModels[0]);

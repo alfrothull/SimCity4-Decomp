@@ -3,13 +3,7 @@
 // RemoveRef are placed from the Scion library; the other virtuals not here
 // are shared one-line code elsewhere.
 #include "cRZCOMDllDirector.h"
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool Unknown03() = 0;
-	virtual cIGZFramework *FrameWork() = 0;
-};
+#include "cIGZCOM.h"
 
 uint32_t RZGetHeapAllocatedSize();  // 0x00949B47
 

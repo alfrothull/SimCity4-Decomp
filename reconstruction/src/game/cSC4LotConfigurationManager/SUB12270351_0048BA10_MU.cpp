@@ -1,5 +1,6 @@
 #include <hash_set>
 #include <vector>
+#include "cISC4PropManager.h"
 
 typedef std::vector<unsigned long> IdVector_0048BA10;
 typedef std::hash_set<unsigned long> IdSet_0048BA10;
@@ -21,14 +22,6 @@ struct cISC4FloraSimulator_0048BA10
     virtual void GetFloraTypesByFamily(IdSet_0048BA10 *out, unsigned long id);   // +0x38
 };
 
-struct cISC4PropManager_0048BA10
-{
-    virtual void vfn_0x00_0048BA10(); virtual void vfn_0x04_0048BA10(); virtual void vfn_0x08_0048BA10(); virtual void vfn_0x0c_0048BA10();
-    virtual void vfn_0x10_0048BA10(); virtual void vfn_0x14_0048BA10(); virtual void vfn_0x18_0048BA10(); virtual void vfn_0x1c_0048BA10();
-    virtual bool IsPropTypeValid(unsigned long id);                          // +0x20
-    virtual void GetPropTypesByFamily(IdVector_0048BA10 *out, unsigned long id); // +0x24
-};
-
 struct cISC4BuildingDevelopmentSimulator_0048BA10
 {
     virtual void vfn_0x00_0048BA10(); virtual void vfn_0x04_0048BA10(); virtual void vfn_0x08_0048BA10(); virtual void vfn_0x0c_0048BA10();
@@ -41,7 +34,7 @@ struct cISC4BuildingDevelopmentSimulator_0048BA10
 };
 
 extern cISC4BuildingDevelopmentSimulator_0048BA10 *DAT_00b43d68_0048BA10;
-extern cISC4PropManager_0048BA10 *DAT_00b43d10_0048BA10;
+extern cISC4PropManager *DAT_00b43d10_0048BA10;
 extern cISC4FloraSimulator_0048BA10 *DAT_00b43d80_0048BA10;
 
 struct cSC4LotConfigurationManager_0048BA10
@@ -57,7 +50,7 @@ void cSC4LotConfigurationManager_0048BA10::GetObjectIDArray(cSC4LotConfiguration
     {
         int count = obj->ids.size();
         cISC4BuildingDevelopmentSimulator_0048BA10 *flora = DAT_00b43d68_0048BA10;
-        cISC4PropManager_0048BA10 *props = DAT_00b43d10_0048BA10;
+        cISC4PropManager *props = DAT_00b43d10_0048BA10;
         cISC4FloraSimulator_0048BA10 *buildings = DAT_00b43d80_0048BA10;
         for (int i = 0; i < count; i++)
         {
@@ -76,7 +69,7 @@ void cSC4LotConfigurationManager_0048BA10::GetObjectIDArray(cSC4LotConfiguration
                 else
                 {
                     IdVector_0048BA10 family;
-                    props->GetPropTypesByFamily(&family, id);
+                    props->GetPropTypesByFamily(reinterpret_cast<std::vector<uint32_t> &>(family), id);
                     out.insert(out.end(), family.begin(), family.end());
                 }
                 break;

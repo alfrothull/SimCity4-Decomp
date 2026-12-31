@@ -1,10 +1,9 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
 #include "cIGZLua5Thread.h"
 
-typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -20,7 +19,6 @@ int lua_getinfo(lua_State *L, const char *what, lua_Debug *ar);
 
 inline cIGZLua5Thread *LuaHostOf(lua_State *L) { return ((cIGZLua5Thread **)L)[-1]; }
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

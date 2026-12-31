@@ -11,22 +11,10 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZUnknown.h"
-#include "cRZString.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_00890FC4() = 0;
-	virtual void SetServiceID_00890FC4(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_00890FC4() = 0;
-	virtual bool IsServiceRunning_00890FC4() = 0;
-	virtual void SetServiceRunning_00890FC4(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_00890FC4(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_00890FC4(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_00890FC4() = 0;
-};
+#include "cRZFile.h"
+#include "cIGZFramework.h"
+#include "cIGZSystemService.h"
+#include "cIGZApp.h"
 
 class cRZSystemService_00890FC4 : public cIGZSystemService, public cRZUnknown
 {
@@ -38,16 +26,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual uint32_t GetServiceID_00890FC4();
-	virtual void SetServiceID_00890FC4(uint32_t id);
-	virtual int32_t GetServicePriority_00890FC4();
-	virtual bool IsServiceRunning_00890FC4();
-	virtual void SetServiceRunning_00890FC4(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_00890FC4(int32_t totalTickFrames);
-	virtual bool OnIdle_00890FC4(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_00890FC4();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 
 protected:
 	uint32_t serviceId;        // +0x0C
@@ -97,61 +85,8 @@ private:
 	char data[0x3c - 4];
 };
 
-class cIGZApp_00890FC4 : public cIGZUnknown
-{
-public:
-	virtual cIGZSystemService *AsIGZSystemService_00890FC4() = 0;
-	virtual bool AddApplicationService_00890FC4(cIGZSystemService *service) = 0;
-	virtual const char *ModuleName() = 0;
-};
-
-// TODO(layout): only slot 37 (+0x94) is known here
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00890FC4();
-	virtual void vfn_0x10_00890FC4();
-	virtual void vfn_0x14_00890FC4();
-	virtual void vfn_0x18_00890FC4();
-	virtual void vfn_0x1c_00890FC4();
-	virtual void vfn_0x20_00890FC4();
-	virtual void vfn_0x24_00890FC4();
-	virtual void vfn_0x28_00890FC4();
-	virtual void vfn_0x2c_00890FC4();
-	virtual void vfn_0x30_00890FC4();
-	virtual void vfn_0x34_00890FC4();
-	virtual void vfn_0x38_00890FC4();
-	virtual void vfn_0x3c_00890FC4();
-	virtual void vfn_0x40_00890FC4();
-	virtual void vfn_0x44_00890FC4();
-	virtual void vfn_0x48_00890FC4();
-	virtual void vfn_0x4c_00890FC4();
-	virtual void vfn_0x50_00890FC4();
-	virtual void vfn_0x54_00890FC4();
-	virtual void vfn_0x58_00890FC4();
-	virtual void vfn_0x5c_00890FC4();
-	virtual void vfn_0x60_00890FC4();
-	virtual void vfn_0x64_00890FC4();
-	virtual void vfn_0x68_00890FC4();
-	virtual void vfn_0x6c_00890FC4();
-	virtual void vfn_0x70_00890FC4();
-	virtual void vfn_0x74_00890FC4();
-	virtual void vfn_0x78_00890FC4();
-	virtual void vfn_0x7c_00890FC4();
-	virtual void vfn_0x80_00890FC4();
-	virtual void vfn_0x84_00890FC4();
-	virtual void vfn_0x88_00890FC4();
-	virtual void vfn_0x8c_00890FC4();
-	virtual void vfn_0x90_00890FC4();
-	virtual cIGZApp_00890FC4 *Application();   // +0x94
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cRZFile
-{
-public:
-	static bool FileExists(const cIGZString &path);   // 0x00919E96
-};
 bool __cdecl RZPathDirectory_00890FC4(const cIGZString &path, cIGZString &out);   // 0x0091A847
 bool RZGetVolumeName_00890FC4(const cIGZString &path, cIGZString &label);   // 0x00918E00
 

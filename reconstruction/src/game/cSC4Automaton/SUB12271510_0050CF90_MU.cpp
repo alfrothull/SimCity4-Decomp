@@ -5,37 +5,21 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #pragma intrinsic(sqrt, fabs, sin, cos, atan2)
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+#include "cISC4City.h"
 
 extern const float DAT_00b09978_0050CF90;   // 1.0f
 
-struct cS3DVector3_0050CF90
+inline void Normalize(cS3DVector3 &v)
 {
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
+	float inverse = DAT_00b09978_0050CF90 / v.Length();
+	v.x *= inverse;
+	v.y *= inverse;
+	v.z *= inverse;
+}
 
-	cS3DVector3_0050CF90() {}
-	cS3DVector3_0050CF90(float x, float y, float z) : x(x), y(y), z(z) {}
-	cS3DVector3_0050CF90(const cS3DVector3_0050CF90 &other) : x(other[0]), y(other[1]), z(other[2]) {}
-	void Set(float a, float b, float c) { x = a; y = b; z = c; }
-
-	cS3DVector3_0050CF90 &operator=(const cS3DVector3_0050CF90 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
-	cS3DVector3_0050CF90 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
-	cS3DVector3_0050CF90 &operator+=(const cS3DVector3_0050CF90 &other) { x += other[0]; y += other[1]; z += other[2]; return *this; }
-	cS3DVector3_0050CF90 operator+(const cS3DVector3_0050CF90 &other) const { return cS3DVector3_0050CF90(x + other[0], y + other[1], z + other[2]); }
-	cS3DVector3_0050CF90 operator-(const cS3DVector3_0050CF90 &other) const { return cS3DVector3_0050CF90(x - other[0], y - other[1], z - other[2]); }
-	cS3DVector3_0050CF90 operator*(float scale) const { return cS3DVector3_0050CF90(x * scale, y * scale, z * scale); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize()
-	{
-		float inverse = DAT_00b09978_0050CF90 / Length();
-		x *= inverse;
-		y *= inverse;
-		z *= inverse;
-	}
-};
-
-class cISC4TrafficNetwork_0050CF90 : public cIGZUnknown
+class cISC4TrafficNetwork : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc_0050CF90() = 0; virtual void vfn_0x10_0050CF90() = 0; virtual void vfn_0x14_0050CF90() = 0; virtual void vfn_0x18_0050CF90() = 0;
@@ -50,31 +34,11 @@ public:
 	virtual void vfn_0x8c_0050CF90() = 0; virtual void vfn_0x90_0050CF90() = 0; virtual void vfn_0x94_0050CF90() = 0; virtual void vfn_0x98_0050CF90() = 0;
 	virtual void vfn_0x9c_0050CF90() = 0; virtual void vfn_0xa0_0050CF90() = 0; virtual void vfn_0xa4_0050CF90() = 0; virtual void vfn_0xa8_0050CF90() = 0;
 	virtual void vfn_0xac_0050CF90() = 0;
-	virtual void ConstrainVectorToNetworkTile(const cS3DVector3_0050CF90 &from, const cS3DVector3_0050CF90 &to, uint32_t type) = 0;   // +0xb0
+	virtual void ConstrainVectorToNetworkTile(const cS3DVector3 &from, const cS3DVector3 &to, uint32_t type) = 0;   // +0xb0
 };
-class cISC4City_0050CF90 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_0050CF90() = 0; virtual void vfn_0x10_0050CF90() = 0; virtual void vfn_0x14_0050CF90() = 0; virtual void vfn_0x18_0050CF90() = 0;
-	virtual void vfn_0x1c_0050CF90() = 0; virtual void vfn_0x20_0050CF90() = 0; virtual void vfn_0x24_0050CF90() = 0; virtual void vfn_0x28_0050CF90() = 0;
-	virtual void vfn_0x2c_0050CF90() = 0; virtual void vfn_0x30_0050CF90() = 0; virtual void vfn_0x34_0050CF90() = 0; virtual void vfn_0x38_0050CF90() = 0;
-	virtual void vfn_0x3c_0050CF90() = 0; virtual void vfn_0x40_0050CF90() = 0; virtual void vfn_0x44_0050CF90() = 0; virtual void vfn_0x48_0050CF90() = 0;
-	virtual void vfn_0x4c_0050CF90() = 0; virtual void vfn_0x50_0050CF90() = 0; virtual void vfn_0x54_0050CF90() = 0; virtual void vfn_0x58_0050CF90() = 0;
-	virtual void vfn_0x5c_0050CF90() = 0; virtual void vfn_0x60_0050CF90() = 0; virtual void vfn_0x64_0050CF90() = 0; virtual void vfn_0x68_0050CF90() = 0;
-	virtual void vfn_0x6c_0050CF90() = 0; virtual void vfn_0x70_0050CF90() = 0; virtual void vfn_0x74_0050CF90() = 0; virtual void vfn_0x78_0050CF90() = 0;
-	virtual void vfn_0x7c_0050CF90() = 0; virtual void vfn_0x80_0050CF90() = 0; virtual void vfn_0x84_0050CF90() = 0; virtual void vfn_0x88_0050CF90() = 0;
-	virtual void vfn_0x8c_0050CF90() = 0; virtual void vfn_0x90_0050CF90() = 0; virtual void vfn_0x94_0050CF90() = 0; virtual void vfn_0x98_0050CF90() = 0;
-	virtual void vfn_0x9c_0050CF90() = 0;
-	virtual cISC4TrafficNetwork_0050CF90 *GetTrafficNetwork() = 0;   // +0xa0
-};
-extern cISC4City_0050CF90 *DAT_00b43cec_0050CF90;
+extern cISC4City *DAT_00b43cec_0050CF90;
 
-class cRZRandomMT_0050CF90
-{
-public:
-	double Rand(double low, double high);   // 0x00913A46
-};
-extern cRZRandomMT_0050CF90 DAT_00b21d78_0050CF90;
+extern cRZRandomSuper DAT_00b21d78_0050CF90;
 
 // A value that moves from start to target over the duration.
 struct cTimedValue_0050CF90
@@ -106,7 +70,7 @@ struct tRandomWalkState_0050CF90
 	int walkArgument;             // +0x1c
 	int field_0x20;
 	tRandomWalkParams_0050CF90 *params;    // +0x24
-	cS3DVector3_0050CF90 direction;        // +0x28
+	cS3DVector3 direction;        // +0x28
 	float turnTime;               // +0x34, seconds to the next turn
 	float stateTime;              // +0x38, positive: walking, negative: standing
 	bool isIdle;                  // +0x3c, the idle animation runs
@@ -121,7 +85,7 @@ public:
 	virtual void vfn_0x1c_0050CF90() = 0; virtual void vfn_0x20_0050CF90() = 0; virtual void vfn_0x24_0050CF90() = 0; virtual void vfn_0x28_0050CF90() = 0;
 	virtual void vfn_0x2c_0050CF90() = 0; virtual void vfn_0x30_0050CF90() = 0; virtual void vfn_0x34_0050CF90() = 0; virtual void vfn_0x38_0050CF90() = 0;
 	virtual void vfn_0x3c_0050CF90() = 0;
-	virtual void MoveTo(const cS3DVector3_0050CF90 &position, const cS3DVector3_0050CF90 &direction) = 0;   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction) = 0;   // +0x40
 	virtual void vfn_0x44_0050CF90() = 0; virtual void vfn_0x48_0050CF90() = 0;
 	virtual void vfn_0x4c_0050CF90(int) = 0;   // +0x4c
 	virtual void vfn_0x50_0050CF90() = 0;
@@ -170,11 +134,11 @@ public:
 
 private:
 	char pad_0x04[0x3c];
-	cS3DVector3_0050CF90 position;      // +0x40
-	cS3DVector3_0050CF90 destination;   // +0x4c
-	cS3DVector3_0050CF90 direction;     // +0x58
+	cS3DVector3 position;      // +0x40
+	cS3DVector3 destination;   // +0x4c
+	cS3DVector3 direction;     // +0x58
 	char pad_0x64[0x40];
-	cS3DVector3_0050CF90 field_0xa4;    // added to the walking direction
+	cS3DVector3 field_0xa4;    // added to the walking direction
 	char pad_0xb0[0xf0];
 	cTimedValue_0050CF90 currentSpeed;  // +0x1a0
 };
@@ -192,7 +156,7 @@ bool cSC4Automaton_0050CF90::DoRandomWalkTick(float elapsed)
 		walk->stateTime += seconds;
 		if (walk->stateTime >= 0.0f)
 		{
-			walk->stateTime = (float)DAT_00b21d78_0050CF90.Rand(params->walkTimeMin, params->walkTimeMax);
+			walk->stateTime = (float)DAT_00b21d78_0050CF90.RandomDoubleRangeUniform(params->walkTimeMin, params->walkTimeMax);
 			vfn_0x150_0050CF90(params);
 			walk->isIdle = false;
 			vfn_0x4c_0050CF90(walk->walkArgument);
@@ -211,7 +175,7 @@ bool cSC4Automaton_0050CF90::DoRandomWalkTick(float elapsed)
 			walk->stateTime -= seconds;
 			if (walk->stateTime <= 0.0f)
 			{
-				walk->stateTime = (float)-DAT_00b21d78_0050CF90.Rand(params->idleTimeMin, params->idleTimeMax);
+				walk->stateTime = (float)-DAT_00b21d78_0050CF90.RandomDoubleRangeUniform(params->idleTimeMin, params->idleTimeMax);
 				vfn_0x90_0050CF90(0, params->idleArgument);
 				return true;
 			}
@@ -219,9 +183,9 @@ bool cSC4Automaton_0050CF90::DoRandomWalkTick(float elapsed)
 		walk->turnTime -= seconds;
 		while (walk->turnTime <= 0.0f)
 		{
-			walk->turnTime += (float)DAT_00b21d78_0050CF90.Rand(params->turnTimeMin, params->turnTimeMax);
+			walk->turnTime += (float)DAT_00b21d78_0050CF90.RandomDoubleRangeUniform(params->turnTimeMin, params->turnTimeMax);
 			float angle = (float)atan2(walk->direction[2], walk->direction[0]);
-			float turn = (float)DAT_00b21d78_0050CF90.Rand(-params->turnRange - 1e-05, params->turnRange + 1e-05);
+			float turn = (float)DAT_00b21d78_0050CF90.RandomDoubleRangeUniform(-params->turnRange - 1e-05, params->turnRange + 1e-05);
 			angle += turn * 6.2831855f;
 			if (turn < 0.0f)
 				angle = angle - params->turnMinimum * 6.2831855f;
@@ -230,14 +194,14 @@ bool cSC4Automaton_0050CF90::DoRandomWalkTick(float elapsed)
 			walk->direction.Set((float)cos(angle), 0.0f, (float)sin(angle));
 		}
 
-		cS3DVector3_0050CF90 newDirection = walk->direction;
+		cS3DVector3 newDirection = walk->direction;
 		if (!CheckAutomataFlag_0050CF90(0x4000))
 			newDirection += field_0xa4;
-		cS3DVector3_0050CF90 newPosition = position;
+		cS3DVector3 newPosition = position;
 		newDirection = newDirection * (elapsed * 0.002f) + direction;
-		newDirection.Normalize();
+		Normalize(newDirection);
 		newPosition += newDirection * currentSpeed.GetCurrent() * GetSpeedModifier_0050CF90() * elapsed;
-		cISC4TrafficNetwork_0050CF90 *trafficNetwork = DAT_00b43cec_0050CF90->GetTrafficNetwork();
+		cISC4TrafficNetwork *trafficNetwork = DAT_00b43cec_0050CF90->GetTrafficNetwork();
 		if (!CheckAutomataFlag_0050CF90(0x20000))
 			trafficNetwork->ConstrainVectorToNetworkTile(position, newPosition, 0xc49);
 		else if (!CheckAutomataFlag_0050CF90(0x40000))

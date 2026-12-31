@@ -1,6 +1,7 @@
 //@@block 004484D0
 #include <hash_set>
 #include <list>
+#include "cRZTimer.h"
 #define P1_004484D0(a) virtual void a();
 #define P4_004484D0(a) P1_004484D0(a##0) P1_004484D0(a##1) P1_004484D0(a##2) P1_004484D0(a##3)
 #define P8_004484D0(a) P4_004484D0(a##0) P4_004484D0(a##1)
@@ -12,13 +13,12 @@ struct Dev448_004484D0 : Obj448_004484D0 { P8_004484D0(a) P8_004484D0(b) P8_0044
 struct Svc448_004484D0 { void Shutdown(); char p[0x20]; };
 struct Srv448_004484D0 { P4_004484D0(a) virtual void Remove(Svc448_004484D0*); P4_004484D0(b) P1_004484D0(c0) virtual void Unregister(Svc448_004484D0*); };
 Srv448_004484D0* __cdecl GetSrv448_004484D0();
-struct Timer448_004484D0 { void Reset(); };
 struct C448_004484D0 {
     char pad_u1[0xc];
     Svc448_004484D0 mc;
     bool m2c; char pad_0x2d[3];
     Dev448_004484D0* m30; int p34;
-    Timer448_004484D0 m38; char pad_0x39[0x84 - 0x39];
+    cRZTimer m38; char pad_0x39[0x84 - 0x39 - 0x17];
     int m84; int p88; bool m8c; char pad_0x8d[0xb0 - 0x8d];
     std::list<std::pair<int, Obj448_004484D0*> > mb0;
     Set448_004484D0 mb4;

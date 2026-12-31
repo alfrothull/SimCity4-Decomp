@@ -1,6 +1,5 @@
 #include "sc4_mmx.h"
-
-struct SpanSurface_00841440 { int bits; int stride; unsigned w, h; int f4, f5; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -10,10 +9,9 @@ struct SpanSurface_00841440 { int bits; int stride; unsigned w, h; int f4, f5; }
 #define RGB565X(v) (((((((v) & 0x7e0) << 5) >> 6) + (((v) & 0x7e0) << 5)) & 0xff00) + (((((v) & 0xf800) + 0xff0000) << 5) + ((v) & 0x1f)) * 8)
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
-struct ARGB_00841440 { unsigned a, r, g, b; };
 __forceinline unsigned To1555_00841440(unsigned m)
 {
-    ARGB_00841440 p;
+    cPixelChannels p;
     p.g = (m >> 6) & 0x3e0;
     p.a = (m >> 16) & 0x8000;
     p.r = (m >> 9) & 0x7c00;
@@ -51,7 +49,7 @@ __forceinline unsigned Blend4444_00841440(unsigned d, unsigned s, int a)
 }
 #define BODY unsigned v = *s; unsigned t = RGB555X(v); unsigned m = MulColor(EXPAND5(t), color); *d = (unsigned short)To565_00841440(m);
 #pragma code_seg(".text$00841440")
-extern "C" void __cdecl FUN_00841440_00841440(unsigned *spans, int count, SpanSurface_00841440 dst, SpanSurface_00841440 src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color)
+extern "C" void __cdecl FUN_00841440_00841440(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color)
 {
     do {
         unsigned a = spans[0];
@@ -59,10 +57,10 @@ extern "C" void __cdecl FUN_00841440_00841440(unsigned *spans, int count, SpanSu
         spans += 2;
         unsigned x = a & 0xffff, y = a >> 16;
         unsigned short *d = (unsigned short *)(dst.bits + dst.stride * y) + x;
-        unsigned sx = (x + x0) % src.w; unsigned short *row = (unsigned short *)(src.bits + (y + y0) % src.h * src.stride); unsigned short *s = row + sx;
+        unsigned sx = (x + x0) % src.width; unsigned short *row = (unsigned short *)(src.bits + (y + y0) % src.height * src.stride); unsigned short *s = row + sx;
         for (int n = b - a; n != 0; --n) {
             BODY
-            ++d; ++s; if (++sx >= src.w) { sx = 0; s = row; }
+            ++d; ++s; if (++sx >= src.width) { sx = 0; s = row; }
         }
     } while (--count);
     SC4_EMMS();

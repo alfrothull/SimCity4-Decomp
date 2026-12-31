@@ -1,12 +1,7 @@
+#include "cISC4Occupant.h"
+#include "cISCPropertyHolder.h"
 // occupants that count as obstacles (called from 0x584BB0)
 class cISC4Flammable_00583B10 { public: virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class cISCPropertyHolder_00583B10 { public: virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual bool HasProperty(unsigned long id); };
-class cISC4Occupant_00583B10
-{
-public:
-	virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c_00583B10(); virtual void vfn_0x10_00583B10(); virtual void vfn_0x14_00583B10();
-	virtual cISCPropertyHolder_00583B10 *AsPropertyHolder();
-};
 struct cAutoRef_00583B10
 {
 	cISC4Flammable_00583B10 *mPtr_00583B10;
@@ -15,13 +10,13 @@ struct cAutoRef_00583B10
 	~cAutoRef_00583B10() { if (mPtr_00583B10) mPtr_00583B10->Release(); }
 	operator cISC4Flammable_00583B10 *() const { return mPtr_00583B10; }
 };
-cAutoRef_00583B10 __cdecl GetOccupantAs_00583B10(cISC4Occupant_00583B10 *occupant, unsigned long id, int kind);        // 0x48FF50
-bool __cdecl GetBoolProperty_00583B10(cISCPropertyHolder_00583B10 *properties, unsigned long id, bool *value); // 0x5FD390
-struct cSC4ObstacleFilter_00583B10 { static bool __cdecl IsObstacle(cISC4Occupant_00583B10 *occupant); };
+cAutoRef_00583B10 __cdecl GetOccupantAs_00583B10(cISC4Occupant *occupant, unsigned long id, int kind);        // 0x48FF50
+bool __cdecl GetBoolProperty_00583B10(cISCPropertyHolder *properties, unsigned long id, bool *value); // 0x5FD390
+struct cSC4ObstacleFilter_00583B10 { static bool __cdecl IsObstacle(cISC4Occupant *occupant); };
 #pragma code_seg(".text$00583B10")
-bool __cdecl cSC4ObstacleFilter_00583B10::IsObstacle(cISC4Occupant_00583B10 *occupant)
+bool __cdecl cSC4ObstacleFilter_00583B10::IsObstacle(cISC4Occupant *occupant)
 {
-	cISCPropertyHolder_00583B10 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	if (!properties)
 		return false;
 	if (properties->HasProperty(0x029244db))

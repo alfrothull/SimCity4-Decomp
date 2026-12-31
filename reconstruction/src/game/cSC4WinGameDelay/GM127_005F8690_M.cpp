@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 struct G127_Own_005F8690 {
     virtual void v00();
     virtual void v04();
@@ -10,15 +11,14 @@ struct G127_Own_005F8690 {
     virtual void v20();
     virtual void v24(int a, void *b, int c);
 };
-struct G127_Tm_005F8690 { unsigned Get(); };
 struct G127_G_005F8690 {
     int pad0;
     G127_Own_005F8690 *own;
     char pad_0x8[0xd8 - 8];
     int flag;
     int pad2;
-    G127_Tm_005F8690 tm;
-    char pad_0xe1[0xf8 - 0xe1];
+    cRZTimer tm;
+    
     unsigned limit;
     int cnt;
     bool GZPaint();
@@ -27,7 +27,7 @@ struct G127_G_005F8690 {
 bool G127_G_005F8690::GZPaint()
 {
     if (flag == 0) {
-        if (tm.Get() >= limit) own->v24(0xf, this, 0);
+        if (tm.GetElapsedTime() >= limit) own->v24(0xf, this, 0);
     } else if (--cnt == 0) {
         own->v24(0xf, this, 0);
     }

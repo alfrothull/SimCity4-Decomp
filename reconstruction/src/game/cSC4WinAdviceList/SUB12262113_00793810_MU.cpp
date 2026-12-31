@@ -9,6 +9,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZWin.h"
 
 struct sAdviceItem_00793810_00793810
 {
@@ -23,53 +24,10 @@ struct sAdviceItem_00793810_00793810
 	uint8_t pad_0x65[7];
 	bool fixed;                  // +0x6c, without the links that open and close it
 };
-class cIGZWin_00793810_00793810 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00793810();
-	virtual void vfn_0x10_00793810();
-	virtual void vfn_0x14_00793810();
-	virtual void vfn_0x18_00793810();
-	virtual void vfn_0x1c_00793810();
-	virtual void vfn_0x20_00793810();
-	virtual void vfn_0x24_00793810();
-	virtual void vfn_0x28_00793810();
-	virtual void vfn_0x2c_00793810();
-	virtual void vfn_0x30_00793810();
-	virtual void vfn_0x34_00793810();
-	virtual void vfn_0x38_00793810();
-	virtual void vfn_0x3c_00793810();
-	virtual void vfn_0x40_00793810();
-	virtual void vfn_0x44_00793810();
-	virtual void vfn_0x48_00793810();
-	virtual void vfn_0x4c_00793810();
-	virtual void vfn_0x50_00793810();
-	virtual void vfn_0x54_00793810();
-	virtual void vfn_0x58_00793810();
-	virtual void vfn_0x5c_00793810();
-	virtual void vfn_0x60_00793810();
-	virtual void vfn_0x64_00793810();
-	virtual void vfn_0x68_00793810();
-	virtual void vfn_0x6c_00793810();
-	virtual void vfn_0x70_00793810();
-	virtual void vfn_0x74_00793810();
-	virtual void vfn_0x78_00793810();
-	virtual void vfn_0x7c_00793810();
-	virtual void vfn_0x80_00793810();
-	virtual void vfn_0x84_00793810();
-	virtual void vfn_0x88_00793810();
-	virtual void vfn_0x8c_00793810();
-	virtual void vfn_0x90_00793810();
-	virtual void vfn_0x94_00793810();
-	virtual void vfn_0x98_00793810();
-	virtual void vfn_0x9c_00793810();
-	virtual void vfn_0xa0_00793810();
-	virtual int GetW();   // 0xa4
-};
 class cIGZWinHTML_00793810_00793810 : public cIGZUnknown
 {
 public:
-	virtual cIGZWin_00793810_00793810 *AsGZWin();   // 0x0c
+	virtual cIGZWin *AsGZWin();   // 0x0c
 	virtual void vfn_0x10_00793810();
 	virtual void vfn_0x14_00793810();
 	virtual void GetScrollPosition(long *x, long *y);   // 0x18

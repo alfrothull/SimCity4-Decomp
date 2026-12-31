@@ -1,10 +1,6 @@
-typedef unsigned char uint8_t;
+#include "cRZRandom.h"
 
-class cRZRandomMT_004AE200
-{
-public:
-	double RandomDoubleUniform();   // 0x00913A29
-};
+typedef unsigned char uint8_t;
 
 class cSC4TrafficNetworkMap_004AE200
 {
@@ -12,7 +8,7 @@ public:
 	uint8_t ChooseWeightedEdge(const float *edgeWeights, uint8_t *edgeOrder);
 private:
 	char pad_0x00[0x7c];
-	cRZRandomMT_004AE200 mRandom;   // 0x7c
+	cRZRandomSuper mRandom;   // 0x7c
 };
 
 #pragma code_seg(".text$004AE200")

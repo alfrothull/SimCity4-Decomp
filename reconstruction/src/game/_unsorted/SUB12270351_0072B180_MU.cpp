@@ -1,4 +1,6 @@
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISC4ZoneDeveloper.h"
 
 struct tCellRect_0072B180
 {
@@ -50,44 +52,6 @@ public:
 
 	tCellRect_0072B180 mBounds;
 	cRZCellMapBool_0072B180 mCells_0072B180;   // +0x10
-};
-class cISC4Lot_0072B180
-{
-public:
-	virtual void vfn_0x00_0072B180(); virtual void vfn_0x04_0072B180(); virtual void vfn_0x08_0072B180(); virtual void vfn_0x0c_0072B180();
-	virtual void vfn_0x10_0072B180(); virtual void vfn_0x14_0072B180(); virtual void vfn_0x18_0072B180(); virtual void vfn_0x1c_0072B180();
-	virtual void vfn_0x20_0072B180();
-	virtual void vfn_0x24_0072B180();
-	virtual void vfn_0x28_0072B180(); virtual void vfn_0x2c_0072B180(); virtual void vfn_0x30_0072B180(); virtual void vfn_0x34_0072B180();
-	virtual void vfn_0x38_0072B180(); virtual void vfn_0x3c_0072B180(); virtual void vfn_0x40_0072B180(); virtual void vfn_0x44_0072B180();
-	virtual void vfn_0x48_0072B180(); virtual void vfn_0x4c_0072B180(); virtual void vfn_0x50_0072B180(); virtual void vfn_0x54_0072B180();
-	virtual void vfn_0x58_0072B180(); virtual void vfn_0x5c_0072B180(); virtual void vfn_0x60_0072B180(); virtual void vfn_0x64_0072B180();
-	virtual void vfn_0x68_0072B180(); virtual void vfn_0x6c_0072B180(); virtual void vfn_0x70_0072B180(); virtual void vfn_0x74_0072B180();
-	virtual void vfn_0x78_0072B180();
-	virtual int GetZoneType() const;   // +0x7c
-	virtual void vfn_0x80();
-	virtual int vfn_0x84();
-};
-class cISC4LotManager_0072B180
-{
-public:
-	virtual void vfn_0x00_0072B180(); virtual void vfn_0x04_0072B180(); virtual void vfn_0x08_0072B180(); virtual void vfn_0x0c_0072B180();
-	virtual void vfn_0x10_0072B180(); virtual void vfn_0x14_0072B180();
-	virtual cISC4Lot_0072B180 *GetLot_0072B180(int x, int z, bool);
-	virtual void vfn_0x1c_0072B180(); virtual void vfn_0x20_0072B180(); virtual void vfn_0x24_0072B180(); virtual void vfn_0x28_0072B180();
-	virtual void vfn_0x2c_0072B180(); virtual void vfn_0x30_0072B180(); virtual void vfn_0x34_0072B180(); virtual void vfn_0x38_0072B180();
-	virtual void vfn_0x3c_0072B180(); virtual void vfn_0x40_0072B180(); virtual void vfn_0x44_0072B180(); virtual void vfn_0x48_0072B180();
-	virtual void vfn_0x4c_0072B180(); virtual void vfn_0x50_0072B180(); virtual void vfn_0x54_0072B180(); virtual void vfn_0x58_0072B180();
-	virtual void vfn_0x5c_0072B180();
-	virtual void vfn_0x60_0072B180(cISC4Lot_0072B180 *lot);
-};
-class cISC4ZoneDeveloper_0072B180
-{
-public:
-	virtual void vfn_0x00_0072B180(); virtual void vfn_0x04_0072B180(); virtual void vfn_0x08_0072B180(); virtual void vfn_0x0c_0072B180();
-	virtual void vfn_0x10_0072B180(); virtual void vfn_0x14_0072B180(); virtual void vfn_0x18_0072B180(); virtual void vfn_0x1c_0072B180();
-	virtual bool ExistsNetworkOfType_0072B180(int x, int z, uint32_t networkMask);   // +0x20
-	virtual bool zone_vfn_0x24_0072B180(int x, int z);
 };
 class cRegionView_0x40_0072B180   // the class name is not known
 {
@@ -151,12 +115,12 @@ public:
 	virtual void vfn_0xa0_0072B180();
 	virtual void vfn_0xa4_0072B180();
 	virtual void vfn_0xa8_0072B180();
-	virtual void LotChanged(cISC4Lot_0072B180 *lot);   // +0xac
+	virtual void LotChanged(cISC4Lot *lot);   // +0xac
 	virtual void vfn_0xb0_0072B180();
 	virtual void vfn_0xb4_0072B180();
 	virtual bool vfn_0xb8();
 };
-class cSC4ZoneDeveloper_0072B180 : public cISC4ZoneDeveloper_0072B180, public cISC4LotManager_0072B180
+class cSC4ZoneDeveloper_0072B180 : public cISC4ZoneDeveloper, public cISC4LotManager
 {
 public:
 	void UpdateRegion(const cSC4CellRegion_0072B180 &region);
@@ -225,15 +189,15 @@ void cSC4ZoneDeveloper_0072B180::UpdateRegion(const cSC4CellRegion_0072B180 &reg
 	{
 		if (!region.GetCell(cell.x, cell.z))
 			continue;
-		cISC4Lot_0072B180 *lot = GetLot_0072B180(cell.x, cell.z, true);
+		cISC4Lot *lot = GetLot(cell.x, cell.z, true);
 		if (lot)
 		{
 			int oldZoneType = lot->GetZoneType();
-			lot->vfn_0x80();
-			if (lot->GetZoneType() != oldZoneType && (updateAll || lot->vfn_0x84() < 2))
+			lot->UpdateZoneType();
+			if (lot->GetZoneType() != oldZoneType && (updateAll || lot->GetState() < 2))
 				field_0x50->LotChanged(lot);
 		}
-		else if (!GetLot_0072B180(cell.x, cell.z, false))
+		else if (!GetLot(cell.x, cell.z, false))
 		{
 			emptyCells_0072B180.SetCell(cell.x, cell.z, true);
 			changed = true;

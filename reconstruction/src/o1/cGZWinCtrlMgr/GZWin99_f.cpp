@@ -2,16 +2,12 @@
 // Window-creation helpers (name inferred): each fetches a window-object factory
 // from GZCOM or builds the default one, then configures it.
 #include "gzcom.h"
+#include "cIGZCOM.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 struct WinW : Fill<0xdc / 4>

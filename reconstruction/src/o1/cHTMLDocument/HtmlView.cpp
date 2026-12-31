@@ -3,12 +3,8 @@
 // subobject (vtable 0x00ACD928) and a few helpers.
 #include <vector>
 #include "gzcom.h"
+#include "cIGZCOM.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppv) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 // a window object with a big vtable (cGZWin family); slot 92 is used here

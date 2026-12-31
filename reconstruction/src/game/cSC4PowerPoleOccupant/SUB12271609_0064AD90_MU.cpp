@@ -2,32 +2,23 @@
 #include <math.h>
 #pragma intrinsic(sin, cos)
 #include "cRZAutoRefCount.h"
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "gzcom.h"
 
 // Matrix and transform text as in 0x005EE800 (SetRotation as in the matched 0x0061E8A0). The vector constructor leaves its fields unset here:
 // SetModelPosition_0064AD90 (0x0064AC70) of the same class passes such a vector to GetPosition without a store before it.
-struct cS3DVector3_0064AD90
-{
-	float x, y, z;
-	cS3DVector3_0064AD90() {}
-	cS3DVector3_0064AD90(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-	float &operator[](int i) { return (&x)[i]; }
-};
 // codegen-only: __forceinline on the two constructors and the two SetRotation members, as in the matched 0x0061E8A0; each
 // was compiled as a plain member in this file, and the result is then not exact.
 struct cS3DMatrix3_0064AD90
 {
-	cS3DVector3_0064AD90 rows[3];
+	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3_0064AD90() {}
-	void SetColumn_0064AD90(int i, const cS3DVector3_0064AD90 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	void SetColumn_0064AD90(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	void SetIdentity()
 	{
-		SetColumn_0064AD90(0, cS3DVector3_0064AD90(1.0f, 0.0f, 0.0f));
-		SetColumn_0064AD90(1, cS3DVector3_0064AD90(0.0f, 1.0f, 0.0f));
-		SetColumn_0064AD90(2, cS3DVector3_0064AD90(0.0f, 0.0f, 1.0f));
+		SetColumn_0064AD90(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn_0064AD90(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn_0064AD90(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
 	{
@@ -49,7 +40,7 @@ struct cS3DTransform_0064AD90
 	uint8_t changeCount;
 	uint8_t changeFlags;                                    // +0x01: 1 position, 4 rotation
 	cS3DMatrix3_0064AD90 rotation;                                   // +0x04
-	cS3DVector3_0064AD90 position;                                   // +0x28
+	cS3DVector3 position;                                   // +0x28
 	float scale;                                            // +0x34
 
 	__forceinline cS3DTransform_0064AD90()
@@ -72,14 +63,6 @@ struct cGZPersistResourceKey
 {
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 	uint32_t type, group, instance;
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
 };
 
 class cISC4Occupant_0064AD90;
@@ -114,7 +97,12 @@ public:
 	virtual cISCPropertyHolder_0064AD90 *AsISCPropertyHolder();                         // +0x1c
 };
 
-class cISC4Occupant_0064AD90 : public cIGZUnknown {};
+class cISC4Occupant_0064AD90 : public cIGZUnknown {
+public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+private:};
 class cISCExemplarHolder_0064AD90
 {
 public:

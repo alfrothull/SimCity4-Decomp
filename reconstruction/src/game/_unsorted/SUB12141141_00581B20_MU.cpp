@@ -1,21 +1,13 @@
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
-struct V3_581B20_00581B20 {
-    float x, y, z;
-    V3_581B20_00581B20() {}
-    V3_581B20_00581B20(float a, float b, float c) : x(a), y(b), z(c) {}
-    V3_581B20_00581B20 operator-(const V3_581B20_00581B20 &o) const { return V3_581B20_00581B20(x - o.x, y - o.y, z - o.z); }
-    V3_581B20_00581B20 operator+(const V3_581B20_00581B20 &o) const { return V3_581B20_00581B20(x + o.x, y + o.y, z + o.z); }
-    V3_581B20_00581B20 operator*(float s) const { return V3_581B20_00581B20(x * s, y * s, z * s); }
-    float Dot(const V3_581B20_00581B20 &o) const { return x * o.x + (y * o.y + z * o.z); }
-    float Len2() const { return x * x + y * y + z * z; }
-};
+inline float Dot(const cS3DVector3 &v, const cS3DVector3 &o) { return v.x * o.x + (v.y * o.y + v.z * o.z); }
+inline float Len2(const cS3DVector3 &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 struct Q581_00581B20 { char pad[0x14]; float r; };
 // cSC4CameraEffect
 struct B581_00581B20 {
     char pad0[0x10];
     Q581_00581B20 *q;
-    V3_581B20_00581B20 pos;
+    cS3DVector3 pos;
     char pad1[0x22 - 0x20];
     char flag;
     char F(int t, float *p, int u);
@@ -29,12 +21,12 @@ char B581_00581B20::F(int t, float *p, int u)
     Q581_00581B20 *qq = q;
     if (qq->r > 0.0f)
     {
-        const V3_581B20_00581B20 &a = *(const V3_581B20_00581B20 *)p;
-        const V3_581B20_00581B20 &n = *(const V3_581B20_00581B20 *)(p + 3);
-        V3_581B20_00581B20 d = a - pos;
-        float k = -d.Dot(n);
-        V3_581B20_00581B20 r = n * k + d;
-        float len = (float)sqrt(r.Len2());
+        const cS3DVector3 &a = *(const cS3DVector3 *)p;
+        const cS3DVector3 &n = *(const cS3DVector3 *)(p + 3);
+        cS3DVector3 d = a - pos;
+        float k = -Dot(d, n);
+        cS3DVector3 r = n * k + d;
+        float len = (float)sqrt(Len2(r));
         if (len < qq->r)
             flag = 1;
     }

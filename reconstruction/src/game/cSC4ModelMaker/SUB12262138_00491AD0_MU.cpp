@@ -1,18 +1,10 @@
 #include <string.h>
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cIGZMessageTarget.h"
+#include "gzcom.h"
 
 extern float DAT_00b216f8_00491AD0;   // 0xB216F8, not in the image: set at start-up
 
-// the binary stores no vtable of this interface, only the one of cIGZSerializable_00491AD0 (0xA80784)
-class cIGZMessageTarget_00491AD0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual bool DoMessage(void *message) = 0;
-};
 class cIGZSerializable_00491AD0
 {
 public:
@@ -22,13 +14,6 @@ public:
 	virtual bool Write(void *stream);
 	virtual bool Read(void *stream);
 	virtual uint32_t GetGZCLSID();
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
 };
 
 // a cell position; 0x00495F10 copies one from a message as two integers
@@ -62,7 +47,7 @@ struct cCellRect_00491AD0   // 0x0048F200 tests a cell against the one at +0x30
 struct cRefCountedModel_00491AD0 { void AddRef(); void Release(); };   // Release: 0x008090E0
 struct cModelEntry_00491AD0 { cRZAutoRefCount<cIGZUnknown> model; uint32_t data; };   // 8 bytes, see 0x007B3BD0
 
-class cSC4ModelMaker_00491AD0 : public cIGZMessageTarget_00491AD0, public cIGZSerializable_00491AD0
+class cSC4ModelMaker_00491AD0 : public cIGZMessageTarget, public cIGZSerializable_00491AD0
 {
 public:
 	cSC4ModelMaker_00491AD0();
@@ -70,7 +55,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool DoMessage(void *message);
+	virtual bool DoMessage(cGZMessage &sMessage);
 	virtual bool Write(void *stream);
 	virtual bool Read(void *stream);
 	virtual uint32_t GetGZCLSID();

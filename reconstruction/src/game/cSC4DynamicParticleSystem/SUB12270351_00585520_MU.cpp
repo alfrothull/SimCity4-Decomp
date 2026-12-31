@@ -2,6 +2,7 @@
 #include <list>
 #include <algorithm>
 #pragma intrinsic(sqrt, fabs)
+#include "cS3DTransform.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -17,85 +18,46 @@ struct Vec2_00585520
 	Vec2_00585520(const Vec2_00585520 &o) : x(o.x), z(o.z) {}
 	Vec2_00585520 &operator=(const Vec2_00585520 &o) { x = o.x; z = o.z; return *this; }
 };
-struct Vec3_00585520
-{
-	float x, y, z;
-	Vec3_00585520() : x(gDefaultCoordinate_00585520), y(gDefaultCoordinate_00585520), z(gDefaultCoordinate_00585520) {}
-	Vec3_00585520(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	Vec3_00585520(const Vec3_00585520 &o) : x(o.x), y(o.y), z(o.z) {}
-	Vec3_00585520 &operator=(const Vec3_00585520 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	float &operator[](int i) { return (&x)[i]; }
-};
-inline Vec3_00585520 operator-(const Vec3_00585520 &a) { return Vec3_00585520(-a.x, -a.y, -a.z); }
-inline Vec3_00585520 operator*(float s, const Vec3_00585520 &a) { return Vec3_00585520(a.x * s, a.y * s, a.z * s); }
-inline float Dot_00585520(Vec3_00585520 a, Vec3_00585520 b)
+inline cS3DVector3 operator*(float s, const cS3DVector3 &a) { return cS3DVector3(a.x * s, a.y * s, a.z * s); }
+inline float Dot_00585520(cS3DVector3 a, cS3DVector3 b)
 {
 	return a.x * b.x + a.y * b.y + a.z * b.z;
 }
-inline Vec3_00585520 Cross_00585520(const Vec3_00585520 &a, const Vec3_00585520 &b)
+inline cS3DVector3 Cross_00585520(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-	return Vec3_00585520(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-inline float Length(const Vec3_00585520 &a) { return (float)sqrt(Dot_00585520(a, a)); }
-inline Vec3_00585520 operator/(const Vec3_00585520 &a, float s)
+inline float Length(const cS3DVector3 &a) { return (float)sqrt(Dot_00585520(a, a)); }
+inline cS3DVector3 operator/(const cS3DVector3 &a, float s)
 {
 	float inverse = kOne_00585520 / s;
-	return Vec3_00585520(a.x * inverse, a.y * inverse, a.z * inverse);
+	return cS3DVector3(a.x * inverse, a.y * inverse, a.z * inverse);
 }
 
-
-struct Matrix3_00585520
+inline void SetColumns(cS3DMatrix3 &matrix, const cS3DVector3 &a, const cS3DVector3 &b, const cS3DVector3 &c)
 {
-	Vec3_00585520 rows[3];
-	void SetColumn_00585520(int i, const Vec3_00585520 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_00585520(0, Vec3_00585520(1.0f, 0.0f, 0.0f));
-		SetColumn_00585520(1, Vec3_00585520(0.0f, 1.0f, 0.0f));
-		SetColumn_00585520(2, Vec3_00585520(0.0f, 0.0f, 1.0f));
-	}
-	void SetColumns(const Vec3_00585520 &a, const Vec3_00585520 &b, const Vec3_00585520 &c)
-	{
-		rows[0].Set(a.x, b.x, c.x);
-		rows[1].Set(a.y, b.y, c.y);
-		rows[2].Set(a.z, b.z, c.z);
-	}
-};
+	matrix.rows[0].Set(a.x, b.x, c.x);
+	matrix.rows[1].Set(a.y, b.y, c.y);
+	matrix.rows[2].Set(a.z, b.z, c.z);
+}
 
-class cS3DTransform_00585520
+inline void Reset(cS3DTransform &transform)
 {
-public:
-	uint8_t serial;
-	uint8_t flags;           // 1 = translated, 4 = rotated
-	Matrix3_00585520 rotation;        // +0x04
-	Vec3_00585520 translation;        // +0x28
-	float scale;             // +0x34
-
-	void Reset()
+	if (transform.changeFlags)
 	{
-		if (flags)
-		{
-			rotation.SetIdentity();
-			scale = 1.0f;
-			translation.Set(0.0f, 0.0f, 0.0f);
-			flags = 0;
-			++serial;
-		}
+		transform.rotation.SetIdentity();
+		transform.scale = 1.0f;
+		transform.position.Set(0.0f, 0.0f, 0.0f);
+		transform.changeFlags = 0;
+		++transform.changeCount;
 	}
-	void SetAxes(const Vec3_00585520 &right, const Vec3_00585520 &up, const Vec3_00585520 &forward)
-	{
-		rotation.SetColumns(right, up, forward);
-		flags |= 4;
-		++serial;
-	}
-	void SetTranslation(const Vec3_00585520 &position)
-	{
-		translation = position;
-		flags |= 1;
-		++serial;
-	}
-};
+}
+inline void SetAxes(cS3DTransform &transform, const cS3DVector3 &right, const cS3DVector3 &up, const cS3DVector3 &forward)
+{
+	SetColumns(transform.rotation, right, up, forward);
+	transform.changeFlags |= 4;
+	++transform.changeCount;
+}
 
 struct cISTETerrain_00585520
 {
@@ -109,7 +71,7 @@ struct cISTETerrain_00585520
 	virtual void vfn_0x38_00585520(); virtual void vfn_0x3c_00585520(); virtual void vfn_0x40_00585520(); virtual void vfn_0x44_00585520(); virtual void vfn_0x48_00585520();
 	virtual void vfn_0x4c_00585520(); virtual void vfn_0x50_00585520(); virtual void vfn_0x54_00585520(); virtual void vfn_0x58_00585520(); virtual void vfn_0x5c_00585520();
 	virtual void vfn_0x60_00585520(); virtual void vfn_0x64_00585520(); virtual void vfn_0x68_00585520();
-	virtual void GetLerpedNormal(float x, float z, Vec3_00585520 &normal);      // +0x6c
+	virtual void GetLerpedNormal(float x, float z, cS3DVector3 &normal);      // +0x6c
 };
 extern cISTETerrain_00585520 *gTerrain_00585520;       // 0x00B43CF8
 
@@ -142,7 +104,7 @@ struct cParticle_00585520
 	int radius;
 	int cellX, cellZ;
 	int field_0x14;
-	cS3DTransform_00585520 transform;                 // +0x18
+	cS3DTransform transform;                 // +0x18
 	cParticle_00585520(const cParticle_00585520 &);
 	~cParticle_00585520();
 };
@@ -198,20 +160,20 @@ void cSC4DynamicParticleSystem_00585520::Simulate(uint32_t microseconds)
 				particle.body = 0;
 				continue;
 			}
-			Vec3_00585520 normal;
+			cS3DVector3 normal(gDefaultCoordinate_00585520);
 			terrain->GetLerpedNormal(position.x, position.z, normal);
 			float ground = terrain->GetAltitude(position.x, position.z) + body->halfHeight;
 			if (ground > body->height)
 				body->height = ground;
 			body->verticalVelocity -= step * 9.8f;
 			const Vec2_00585520 &flatVelocity = body->velocity;
-			Vec3_00585520 velocity(flatVelocity.x, body->verticalVelocity, flatVelocity.z);
+			cS3DVector3 velocity(flatVelocity.x, body->verticalVelocity, flatVelocity.z);
 			body->onSlope = false;
 			if (fabs(body->height - ground) < 0.1f)
 			{
 				if (Dot_00585520(velocity, normal) < 0.0f)
 				{
-					Vec3_00585520 push = Dot_00585520(velocity, normal) * -normal;
+					cS3DVector3 push = Dot_00585520(velocity, normal) * -normal;
 					body->slopeVelocity = Vec2_00585520(push.x, push.z);
 					body->onSlope = true;
 					body->verticalVelocity += push.y;
@@ -236,17 +198,17 @@ void cSC4DynamicParticleSystem_00585520::Simulate(uint32_t microseconds)
 		if (!particle.body)
 			continue;
 		const Vec2_00585520 &position = particle.body->position;
-		Vec3_00585520 normal;
+		cS3DVector3 normal(gDefaultCoordinate_00585520);
 		terrain->GetLerpedNormal(position.x, position.z, normal);
-		particle.transform.Reset();
+		Reset(particle.transform);
 		const Vec2_00585520 &direction = particle.body->heading;
-		Vec3_00585520 heading(-direction.z, 0.0f, direction.x);
-		Vec3_00585520 right = Cross_00585520(normal, heading);
+		cS3DVector3 heading(-direction.z, 0.0f, direction.x);
+		cS3DVector3 right = Cross_00585520(normal, heading);
 		right = right / Length(right);
-		Vec3_00585520 forward = Cross_00585520(right, normal);
+		cS3DVector3 forward = Cross_00585520(right, normal);
 		forward = forward / Length(forward);
-		particle.transform.SetAxes(right, normal, forward);
-		particle.transform.SetTranslation(Vec3_00585520(position.x, particle.body->height - particle.body->halfHeight, position.z));
+		SetAxes(particle.transform, right, normal, forward);
+		particle.transform.SetPosition(cS3DVector3(position.x, particle.body->height - particle.body->halfHeight, position.z));
 	}
 }
 #pragma code_seg()

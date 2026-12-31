@@ -1,8 +1,7 @@
 // Creates a generic lot configuration for a building: a lot of the size the building needs, with the building as its
 // only object in the middle. Class, member and method names are inferred.
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4BuildingDevelopmentSimulator.h"
 
 struct LotRect_0048BCF0
 {
@@ -80,16 +79,6 @@ public:
 };
 cIGZUniqueIDGenerator_0048BCF0 *__cdecl GetUniqueIDGenerator_0048BCF0();
 
-class cISC4BuildingDevelopmentSimulator_0048BCF0
-{
-public:
-	virtual void vfn_0x00_0048BCF0(); virtual void vfn_0x04_0048BCF0(); virtual void vfn_0x08_0048BCF0(); virtual void vfn_0x0c_0048BCF0();
-	virtual void vfn_0x10_0048BCF0(); virtual void vfn_0x14_0048BCF0(); virtual void vfn_0x18_0048BCF0(); virtual void vfn_0x1c_0048BCF0();
-	virtual void vfn_0x20_0048BCF0(); virtual void vfn_0x24_0048BCF0(); virtual void vfn_0x28_0048BCF0(); virtual void vfn_0x2c_0048BCF0();
-	virtual void vfn_0x30_0048BCF0(); virtual void vfn_0x34_0048BCF0(); virtual void vfn_0x38_0048BCF0(); virtual void vfn_0x3c_0048BCF0();
-	virtual bool IsBuildingFamilyTypeValid(uint32_t id);          // +0x40
-};
-
 class cSC4LotConfigurationManager_0048BCF0
 {
 public:
@@ -103,7 +92,7 @@ public:
 	bool CreateGenericLotConfiguration(cSC4LotConfiguration_0048BCF0 **out, uint32_t buildingID);
 
 	char pad_0x04[0x10];
-	cISC4BuildingDevelopmentSimulator_0048BCF0 *mBuildingSimulator;   // +0x14
+	cISC4BuildingDevelopmentSimulator *mBuildingSimulator;   // +0x14
 };
 
 #pragma code_seg(".text$0048BCF0")

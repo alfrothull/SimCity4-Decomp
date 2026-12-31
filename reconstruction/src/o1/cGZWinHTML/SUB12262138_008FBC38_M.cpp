@@ -2,7 +2,7 @@
 // cGZWinHTML (vtables 0xACD0D8, +0xD8 0xACD050, +0xDC 0xACD040): the constructor and LoadDocument.
 #include <algorithm>
 #include "models/GZWinCore.h"
-#include "models/RZCriticalSection.h"
+#include "cRZCriticalSection.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
 

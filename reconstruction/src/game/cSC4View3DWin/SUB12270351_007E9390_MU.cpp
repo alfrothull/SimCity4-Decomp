@@ -3,6 +3,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZCursor.h"
+#include "cISC4ViewInputControl.h"
 
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007E9390(n) SLOT_(n)
@@ -10,29 +12,11 @@
 
 class cIGZCursor;
 
-class cISC4ViewInputControl_007E9390 : public cIGZUnknown
-{
-public:
-	SLOT_007E9390(0x0c)
-	virtual void vfn_0x10();
-	SLOT_007E9390(0x14) SLOT_007E9390(0x18)
-	virtual cIGZCursor *GetCursor();                                // +0x1c, the name is a guess
-	SLOT4_007E9390(0x2) SLOT4_007E9390(0x3) SLOT4_007E9390(0x4) SLOT4_007E9390(0x5)
-	virtual void vfn_0x60();
-};
-
-class cIGZCursorManager
-{
-public:
-	SLOT4_007E9390(0x0) SLOT4_007E9390(0x1) SLOT_007E9390(0x20)
-	virtual cIGZCursor *GetCursor(uint32_t id);                     // +0x24, the name is a guess
-};
-
 class cISC4View3DWin_007E9390
 {
 public:
 	SLOT4_007E9390(0x0) SLOT4_007E9390(0x1) SLOT4_007E9390(0x2) SLOT4_007E9390(0x3) SLOT4_007E9390(0x4) SLOT4_007E9390(0x5)
-	virtual cISC4ViewInputControl_007E9390 *GetCurrentViewInputControl_007E9390();    // +0x60
+	virtual cISC4ViewInputControl *GetCurrentViewInputControl_007E9390();    // +0x60
 	uint32_t pad_0x04[2];
 };
 
@@ -54,24 +38,24 @@ class cSC4View3DWin_007E9390 : public cISC4View3DWin_007E9390, public cGZWin
 public:
 	virtual bool RemoveCurrentViewInputControl(bool keepCursor);
 private:
-	void SendViewInputControlChanged_007E9390(cISC4ViewInputControl_007E9390 *oldControl, cISC4ViewInputControl_007E9390 *newControl);   // 0x007E8090, the name is a guess
-	std::vector<cISC4ViewInputControl_007E9390 *> inputControls;             // +0x134
+	void SendViewInputControlChanged_007E9390(cISC4ViewInputControl *oldControl, cISC4ViewInputControl *newControl);   // 0x007E8090, the name is a guess
+	std::vector<cISC4ViewInputControl *> inputControls;             // +0x134
 };
 
 #pragma code_seg(".text$007E9390")
 bool cSC4View3DWin_007E9390::RemoveCurrentViewInputControl(bool keepCursor)
 {
-	cRZAutoRefCount<cISC4ViewInputControl_007E9390> control(GetCurrentViewInputControl_007E9390());
+	cRZAutoRefCount<cISC4ViewInputControl> control(GetCurrentViewInputControl_007E9390());
 	if (control)
 	{
 		WinMgrCall30();
 		inputControls.pop_back();
-		control->vfn_0x60();
-		control->vfn_0x10();
+		control->Deactivate();
+		control->Shutdown();
 		control->Release();
 		if (!keepCursor)
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007E9390> next(GetCurrentViewInputControl_007E9390());
+			cRZAutoRefCount<cISC4ViewInputControl> next(GetCurrentViewInputControl_007E9390());
 			if (next)
 			{
 				cIGZCursor *cursor = next->GetCursor();

@@ -1,11 +1,5 @@
 #include <vector>
-
-struct sVector3_008014D0
-{
-	float x, y, z;
-
-	void Set(float a, float b, float c) { x = a; y = b; z = c; }
-};
+#include "cS3DVector3.h"
 
 struct sPrimitive_008014D0
 {
@@ -28,18 +22,18 @@ class cMeshBuilder_008014D0
 {
 public:
 	void Begin(int primitiveType);                         // 0x00801200
-	cMeshBuilder_008014D0 &AddVertex(const sVector3_008014D0 &corner);   // 0x00801380
+	cMeshBuilder_008014D0 &AddVertex(const cS3DVector3 &corner);   // 0x00801380
 
 	sVertexBuffer_008014D0 *vertices;
 	int field_0x04;
 	sIndexBuffer_008014D0 *indices;
 	int fields_0x0c[3];
-	sVector3_008014D0 normal;   // +0x18
+	cS3DVector3 normal;   // +0x18
 };
 
 #pragma code_seg(".text$008014D0")
 // Adds the six sides of a box given by its eight corners.
-void AddBox_008014D0(cMeshBuilder_008014D0 &builder, const sVector3_008014D0 *corners)
+void AddBox_008014D0(cMeshBuilder_008014D0 &builder, const cS3DVector3 *corners)
 {
 	builder.Begin(6);
 	builder.normal.Set(0, 0, -1.0f);

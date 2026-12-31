@@ -2175,3 +2175,15 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-29	009DAA1C	cWinMgr120::Init9DAA1C	cWinMgr120::Init	cGZWinMgrW32::Init	both Mac pairings and header	certain		1.f1a7.3
 2026-12-29	00576F60	G56C_00576F60::GetLocation	G56C_00576F60::F00576F60	cSC4DisasterInstanceEarthquake::GetLocation	archive pair, corrected since	none		2.f1a7.3
 2026-12-30	00747DA0	FUN_00747da0	sBrushComponent::~sBrushComponent		nothing	none		3.cf51.3
+2026-12-31	0088FEF8	cSpinTimer::GetMode	cRZTimer::GetUnits	cRZTimer::GetUnits	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	0088FEFB	cSpinTimer::IsRunning	cRZTimer::IsTimerRunning	cRZTimer::IsTimerRunning	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	0089058F	cSpinTimer::Start	cRZTimer::Restart	cRZTimer::Restart	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	008905C4	cRZTimer::Restart	cRZTimer::Start	cRZTimer::Start	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	0096F3ED	cGZDBSegmentPackedFile::DoCloseRecord	cGZDBSegmentPackedFile::DoAbortRecord	cGZDBSegmentPackedFile::DoAbortRecord	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C3D3B	cGZWinScrollbar_009C3D3B::DoCursorPositionHitTest	cGZWinScrollbar::DoCursorPositionHitTest	cGZWinSlider::GetImage	archive pair, corrected since	none		3.cf51.3
+2026-12-31	009C3FC6	cGZWinScrollbar::SetImageX	cGZWinScrollbar::ImageSetup		nothing	none		3.cf51.3
+2026-12-31	009C3FD9	cGZWinScrollbar::GetImageX	cGZWinScrollbar::GetImage		nothing	none		3.cf51.3
+2026-12-31	009C4342	cGZWinScrollbar_009C4342::PaintFlatSB	cGZWinScrollbar::PaintFlatSB		nothing	none		3.cf51.3
+2026-12-31	009C9155	cGZWinListBox::Ext12	cGZWinListBox::RemoveScrollBar	cGZWinListBox::RemoveScrollBar	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009D4720	cGZWinItems::DrawFrame	cGZWinItems::DrawLabelFrame	cGZWinPieMenu::DrawLabelFrame	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009D4899	cGZWinItems::DrawItem	cGZWinItems::DrawFramedLabel	cGZWinPieMenu::DrawFramedLabel	archive pair, other name proposed	open	0.825	3.cf51.3

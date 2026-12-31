@@ -7,6 +7,7 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
 
 class cRZCriticalSection
 {
@@ -57,7 +58,7 @@ typedef std::list<cHtmlCell *> L2;
 struct cObjB { char pad_0xad[0xe8]; cObjB(); void F81cc10(int a); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); void F817a40(int a); };   // 0x00817A40
 
 // ---- f56 additions: the service object itself (this = the +0 subobject) ----
-class cIGZMessage2Std
+class cIGZMessage2
 {
 public:
 	virtual void v0(); virtual uint32_t AddRef(); virtual uint32_t Release();
@@ -71,18 +72,12 @@ public:
 	virtual void SetVoid3(void *p);          // 22 (+0x58)
 	virtual void v23(); virtual void v24(); virtual void v25();
 };
-class cRZMessage2Standard : public cIGZMessage2Std
+class cRZMessage2Standard : public cIGZMessage2
 {
 public:
 	static void *operator new(size_t size);   // 0x009133DA
 	cRZMessage2Standard();                    // 0x009134D6
 	uint8_t data[0x2C - 4];
-};
-class cIGZMessageServer2
-{
-public:
-	virtual void v0(); virtual void v1(); virtual void v2();
-	virtual bool MessageSend(cIGZMessage2Std *m);   // 3
 };
 template <class T> class cRefB
 {
@@ -109,10 +104,10 @@ struct cEPrimary
 	virtual bool QueryInterface(uint32_t iid, void **out);   // 0x008F687D
 	virtual uint32_t AddRef();                               // 0x008F68C6
 	virtual uint32_t Release();
-	virtual bool DoMessage(cIGZMessage2Std *msg);            // 0x008F698B
+	virtual bool DoMessage(cIGZMessage2 *msg);            // 0x008F698B
 	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual bool v9(cObjP *o, int *out);
 	virtual bool v10(cObjQ *o);
-	virtual bool v11(cIGZMessage2Std *m); virtual bool v12(cIGZMessage2Std *m); virtual bool v13(cIGZMessage2Std *m); virtual bool v14(cIGZMessage2Std *m);
+	virtual bool v11(cIGZMessage2 *m); virtual bool v12(cIGZMessage2 *m); virtual bool v13(cIGZMessage2 *m); virtual bool v14(cIGZMessage2 *m);
 	virtual void v15(cIGZMessageServer2 *srv, sElem *e);     // 0x008F6A9A
 	virtual void v16(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
 };
@@ -124,11 +119,11 @@ class cE : public cEPrimary, public cEIf4, public cEIf8
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
-	virtual bool DoMessage(cIGZMessage2Std *msg);
+	virtual bool DoMessage(cIGZMessage2 *msg);
 	virtual void v15(cIGZMessageServer2 *srv, sElem *e);
 	virtual void v16(cIGZMessageServer2 *srv, void *a, void *b);
-	virtual bool v11(cIGZMessage2Std *m);
-	virtual bool v13(cIGZMessage2Std *m);
+	virtual bool v11(cIGZMessage2 *m);
+	virtual bool v13(cIGZMessage2 *m);
 	virtual bool v10(cObjQ *o);
 	virtual bool v9(cObjP *o, int *out);
 	char pad_0xc[0x30 - 0xc];
@@ -152,9 +147,9 @@ public:
 #pragma code_seg(".text$008F6A9A")
 void cE::v15(cIGZMessageServer2 *srv, sElem *e)
 {
-	cRefB<cIGZMessage2Std> ref(new cRZMessage2Standard);
-	cIGZMessage2Std *msg;
-	msg = *(cIGZMessage2Std * volatile *)&ref.p;
+	cRefB<cIGZMessage2> ref(new cRZMessage2Standard);
+	cIGZMessage2 *msg;
+	msg = *(cIGZMessage2 * volatile *)&ref.p;
 	msg->SetType(0x75758483);
 	msg->SetVoid1((cEIf4 *)this);
 	msg->SetData2(e->i1c != 0);
@@ -166,9 +161,9 @@ void cE::v15(cIGZMessageServer2 *srv, sElem *e)
 #pragma code_seg(".text$008F6B15")
 void cE::v16(cIGZMessageServer2 *srv, void *a, void *b)
 {
-	cRefB<cIGZMessage2Std> ref(new cRZMessage2Standard);
-	cIGZMessage2Std *msg;
-	msg = *(cIGZMessage2Std * volatile *)&ref.p;
+	cRefB<cIGZMessage2> ref(new cRZMessage2Standard);
+	cIGZMessage2 *msg;
+	msg = *(cIGZMessage2 * volatile *)&ref.p;
 	msg->SetType(0x75758484);
 	msg->SetVoid1((cEIf4 *)this);
 	msg->SetVoid2(b);

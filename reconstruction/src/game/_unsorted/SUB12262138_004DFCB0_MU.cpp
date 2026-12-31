@@ -4,14 +4,7 @@
 #include <string>
 #include <list>
 #include "gzcom.h"
-#include "cRZString.h"
-
-class cRZFile
-{
-public:
-	static bool FileExists(const cIGZString &path);         // 0x00919E96
-	static bool DeleteFileByName(const cIGZString &path);   // 0x0091A1A6
-};
+#include "cRZFile.h"
 
 // One entry of the list at +0x40.
 struct cFileRecord_004DFCB0
@@ -49,7 +42,7 @@ bool cFileRecordOwner_004DFCB0::Add(const cRZString *name, const cRZString *path
 		if (cRZFile::FileExists(*path))
 		{
 			if (cRZFile::FileExists(newPath))
-				cRZFile::DeleteFileByName(newPath);
+				cRZFile::Remove(newPath);
 		}
 		else
 		{

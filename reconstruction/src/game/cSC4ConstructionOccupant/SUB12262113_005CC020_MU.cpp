@@ -3,8 +3,9 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-struct cS3DVector3_005CC020 { float x, y, z; };
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
 
 // TODO(layout): the two vertex formats the scaffold models use
 struct cScaffoldVertex_005CC020 { float x, y, z, u, v; };      // 20 bytes
@@ -15,7 +16,7 @@ struct cS3DTransform_005CC020
 	unsigned char version;   // +0x00
 	unsigned char flags;     // +0x01
 	float rot[9];            // +0x04
-	cS3DVector3_005CC020 trans;       // +0x28
+	cS3DVector3 trans;       // +0x28
 	float scale;             // +0x34
 
 	cS3DTransform_005CC020()
@@ -40,37 +41,14 @@ public:
 	virtual void SetTransform(const cS3DTransform_005CC020 *t);   // +0x28
 };
 
-class cISC4Occupant_005CC020
-{
-public:
-	virtual void vfn_0x00_005CC020(); virtual void vfn_0x04_005CC020(); virtual void vfn_0x08_005CC020(); virtual void vfn_0x0c_005CC020();
-	virtual void vfn_0x10_005CC020(); virtual void vfn_0x14_005CC020(); virtual void vfn_0x18_005CC020(); virtual void vfn_0x1c_005CC020();
-	virtual void GetPosition(cS3DVector3_005CC020 *out);         // +0x20
-	virtual void SetPosition(const cS3DVector3_005CC020 *pos);   // +0x24
-	virtual void vfn_0x28_005CC020(); virtual void vfn_0x2c_005CC020(); virtual void vfn_0x30_005CC020(); virtual void vfn_0x34_005CC020();
-	virtual void vfn_0x38_005CC020();
-	virtual void PostOccupantMessage(uint32_t id, int value);   // +0x3c
-};
-
 class cSC4PropModel_005CC020
 {
 public:
 	virtual void vfn_0x00_005CC020(); virtual void vfn_0x04_005CC020(); virtual void vfn_0x08_005CC020();
-	virtual cISC4Occupant_005CC020 *AsOccupant();   // +0x0c
+	virtual cISC4Occupant *AsOccupant();   // +0x0c
 };
 
-class cISC4OccupantManager_005CC020
-{
-public:
-	virtual void vfn_0x00_005CC020(); virtual void vfn_0x04_005CC020(); virtual void vfn_0x08_005CC020(); virtual void vfn_0x0c_005CC020();
-	virtual void vfn_0x10_005CC020(); virtual void vfn_0x14_005CC020(); virtual void vfn_0x18_005CC020(); virtual void vfn_0x1c_005CC020();
-	virtual void vfn_0x20_005CC020(); virtual void vfn_0x24_005CC020(); virtual void vfn_0x28_005CC020(); virtual void vfn_0x2c_005CC020();
-	virtual void vfn_0x30_005CC020(); virtual void vfn_0x34_005CC020(); virtual void vfn_0x38_005CC020(); virtual void vfn_0x3c_005CC020();
-	virtual void vfn_0x40_005CC020(); virtual void vfn_0x44_005CC020(); virtual void vfn_0x48_005CC020(); virtual void vfn_0x4c_005CC020();
-	virtual void vfn_0x50_005CC020(); virtual void vfn_0x54_005CC020(); virtual void vfn_0x58_005CC020(); virtual void vfn_0x5c_005CC020();
-	virtual void MoveOccupant(cISC4Occupant_005CC020 *occupant, int flags);   // +0x60
-};
-extern cISC4OccupantManager_005CC020 *DAT_00b43d0c_005CC020;
+extern cISC4OccupantManager *DAT_00b43d0c_005CC020;
 extern float DAT_00b0a7cc_005CC020;   // 1.0f: plank offset above the scaffold height
 extern float DAT_00b0a7e8_005CC020;   // 1.0f: crane offset above the scaffold height
 
@@ -82,8 +60,8 @@ public:
 	virtual uint32_t Release();                                 // +0x08
 	 virtual void vfn_0x0c_005CC020();
 	virtual void vfn_0x10_005CC020(); virtual void vfn_0x14_005CC020(); virtual void vfn_0x18_005CC020();
-	virtual void GetPosition(cS3DVector3_005CC020 *out);         // +0x1c
-	virtual void SetPosition(const cS3DVector3_005CC020 *pos);   // +0x20
+	virtual void GetPosition(cS3DVector3 *out);         // +0x1c
+	virtual void SetPosition(const cS3DVector3 *pos);   // +0x20
 };
 
 struct ScaffoldEffect_005CC020
@@ -107,7 +85,7 @@ public:
 	cScaffoldVertex16_005CC020 *planks;          // +0xF4 (4 rows of 20)
 	char pad_0xf8[0x104 - 0xf8];
 	cS3DTransformable_005CC020 *crane;           // +0x104
-	cS3DVector3_005CC020 cranePos;               // +0x108
+	cS3DVector3 cranePos;               // +0x108
 	cScaffoldVertex16_005CC020 *craneVerts;      // +0x114 (one row of 16)
 	char pad_0x118[0x12c - 0x118];
 	std::list<cSC4PropModel_005CC020 *> occupants;   // +0x12C
@@ -185,11 +163,11 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 			v += 2;
 		}
 	}
-	cISC4OccupantManager_005CC020 *manager = DAT_00b43d0c_005CC020;
+	cISC4OccupantManager *manager = DAT_00b43d0c_005CC020;
 	for (std::list<cSC4PropModel_005CC020 *>::iterator it = occupants.begin(); it != occupants.end(); ++it)
 	{
 		cSC4PropModel_005CC020 *model = *it;
-		cS3DVector3_005CC020 pos;
+		cS3DVector3 pos;
 		model->AsOccupant()->GetPosition(&pos);
 		pos.y = height;
 		model->AsOccupant()->SetPosition(&pos);
@@ -200,7 +178,7 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 	{
 		if (it->attached)
 		{
-			cS3DVector3_005CC020 pos;
+			cS3DVector3 pos;
 			it->effect->GetPosition(&pos);
 			pos.y = height;
 			it->effect->SetPosition(&pos);

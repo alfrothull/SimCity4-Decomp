@@ -5,20 +5,15 @@
 #include <list>
 #include <vector>
 #pragma intrinsic(fabs)
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "gzcom.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_004930F0(); virtual void vfn_0x04_004930F0(); virtual void vfn_0x08_004930F0(); virtual void vfn_0x0c_004930F0(); virtual void vfn_0x10_004930F0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004930F0 {
-	virtual void vfn_0x00_004930F0(); virtual void vfn_0x04_004930F0(); virtual void vfn_0x08_004930F0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004930F0 { cIGZAllocatorService_004930F0 *p; ~AllocHold_004930F0(); };   // 0x411870
-extern cIGZAllocatorService_004930F0 *DAT_00b207e4_004930F0;   // 0xB207E4
+struct AllocHold_004930F0 { cIGZAllocatorService *p; ~AllocHold_004930F0(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_004930F0;   // 0xB207E4
 
 template <class T> class ListAlloc_004930F0
 {
@@ -32,7 +27,7 @@ public:
 	template <class U> ListAlloc_004930F0(const ListAlloc_004930F0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004930F0 *Service_004930F0()
+	static cIGZAllocatorService *Service_004930F0()
 	{
 		if (DAT_00b207e4_004930F0 == 0)
 		{
@@ -54,42 +49,18 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_004930F0<T> &, const ListAlloc_004930F0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_004930F0<T> &, const ListAlloc_004930F0<U> &) { return false; }
 
-
 #define VFN4_004930F0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
 extern float DAT_00b216f8_004930F0;   // 0xB216F8, unset component, not in the image: set at start-up
-struct cS3DVector3_004930F0
-{
-	float x, y, z;
-	cS3DVector3_004930F0() : x(DAT_00b216f8_004930F0), y(DAT_00b216f8_004930F0), z(DAT_00b216f8_004930F0) {}
-	cS3DVector3_004930F0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_004930F0(const cS3DVector3_004930F0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_004930F0 &operator=(const cS3DVector3_004930F0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 class cISC4Camera_004930F0
 {
 public:
 	VFN4_004930F0(0x0) VFN4_004930F0(0x1)
 	virtual void vfn_0x20_004930F0(); virtual void vfn_0x24_004930F0();
-	virtual void GetPosition(cS3DVector3_004930F0 &position);      // +0x28
+	virtual void GetPosition(cS3DVector3 &position);      // +0x28
 };
 extern cISC4Camera_004930F0 *DAT_00b43ddc_004930F0;
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *object) : p(object) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-private:
-	T *p;
-};
 class cISC4Occupant_004930F0 : public cIGZUnknown
 {
 public:
@@ -151,14 +122,14 @@ private:
 	char pad_0x00[0x54];
 	cISC4OccupantManager_004930F0 *occupantManager;                // +0x54
 	char pad_0x58[0xc4 - 0x58];
-	cS3DVector3_004930F0 cameraPosition;                           // +0xc4
+	cS3DVector3 cameraPosition;                           // +0xc4
 };
 
 #pragma code_seg(".text$004930F0")
 void cSC4ModelMaker_004930F0::CameraMoved()
 {
 	cISC4Camera_004930F0 *camera = DAT_00b43ddc_004930F0;
-	cS3DVector3_004930F0 position;
+	cS3DVector3 position(DAT_00b216f8_004930F0);
 	camera->GetPosition(position);
 	if (fabs(position.x - cameraPosition.x) < 0.0001f && fabs(position.y - cameraPosition.y) < 0.0001f && fabs(position.z - cameraPosition.z) < 0.0001f)
 		return;

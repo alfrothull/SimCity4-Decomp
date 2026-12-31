@@ -2,6 +2,7 @@
 // name lookup to stop, wakes them and deletes those that have ended, until none is left or the time is up.
 // Returns how many were deleted. A timeout of -1 waits for ever.
 #include <string.h>
+#include "cRZCriticalSection.h"
 #pragma intrinsic(memset)
 
 class cRZThread_0081D7F0   // only the slots used here
@@ -13,12 +14,6 @@ public:
 	virtual int IsRunning();    // +0x2c
 	virtual void vfn_0x30();
 	virtual ~cRZThread_0081D7F0();       // +0x34
-};
-class cRZCriticalSection
-{
-public:
-	void Lock();     // 0x00930B35
-	void Unlock();   // 0x00930B6D
 };
 extern cRZThread_0081D7F0 *DAT_00b4fda0_0081D7F0[3];       // the worker threads
 extern bool DAT_00b4fdac_0081D7F0[3];             // thread sleeps and has to be woken

@@ -1,38 +1,12 @@
-struct cS3DVector3_00801DC0
-{
-	float x, y, z;
-	cS3DVector3_00801DC0() {}
-	cS3DVector3_00801DC0(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	void Set(float newX, float newY, float newZ)
-	{
-		x = newX;
-		y = newY;
-		z = newZ;
-	}
-};
-struct cS3DMatrix3_00801DC0
-{
-	float m[3][3];
-	void SetColumn_00801DC0(int column, const cS3DVector3_00801DC0 &v)
-	{
-		m[0][column] = v.x;
-		m[1][column] = v.y;
-		m[2][column] = v.z;
-	}
-	void SetIdentity()
-	{
-		SetColumn_00801DC0(0, cS3DVector3_00801DC0(1.0f, 0.0f, 0.0f));
-		SetColumn_00801DC0(1, cS3DVector3_00801DC0(0.0f, 1.0f, 0.0f));
-		SetColumn_00801DC0(2, cS3DVector3_00801DC0(0.0f, 0.0f, 1.0f));
-	}
-};
+#include "cS3DMatrix3.h"
+
 // The transform of 005080C0 (integrated): a change counter and flags, rotation, position, scale.
 struct cS3DTransform_00801DC0
 {
 	unsigned char changeCount;   // +0x00
 	unsigned char changeFlags;   // +0x01
-	cS3DMatrix3_00801DC0 rotation;   // +0x04
-	cS3DVector3_00801DC0 position;   // +0x28
+	cS3DMatrix3 rotation;   // +0x04
+	cS3DVector3 position;   // +0x28
 	float scale;   // +0x34
 	void SetIdentity()
 	{

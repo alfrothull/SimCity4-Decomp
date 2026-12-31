@@ -2,27 +2,12 @@
 #include <list>
 #include <algorithm>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cISC4Lot.h"
 
-template <class T> struct cRZAutoRefCount {
-	T *object;
-	cRZAutoRefCount(T *p) : object(p) { if (object) object->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	operator T *() const { return object; }
-	bool operator==(const cRZAutoRefCount &other) const { return object == other.object; }
-};
-struct cISC4Lot_0072E2B0 {
-	virtual void vfn_0x00_0072E2B0();
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-	virtual void vfn_0x0c_0072E2B0(); virtual void vfn_0x10_0072E2B0(); virtual void vfn_0x14_0072E2B0(); virtual void vfn_0x18_0072E2B0(); virtual void vfn_0x1c_0072E2B0(); virtual void vfn_0x20_0072E2B0();
-	virtual void vfn_0x24_0072E2B0(); virtual void vfn_0x28_0072E2B0(); virtual void vfn_0x2c_0072E2B0(); virtual void vfn_0x30_0072E2B0(); virtual void vfn_0x34_0072E2B0();
-	virtual void GetBoundingRect(cRZRect *bounds);            // +0x38
-};
 // codegen-only: std::list with a forceinline push_back; the original has push_back and its node creation inlined, which the
 // plain member does not reproduce here
-struct tLotList_0072E2B0 : std::list<cRZAutoRefCount<cISC4Lot_0072E2B0> > {
+struct tLotList_0072E2B0 : std::list<cRZAutoRefCount<cISC4Lot> > {
 	__forceinline void push_back(const value_type &value)
 	{
 		std::_List_node_base *next = end()._M_node;
@@ -84,7 +69,7 @@ inline __declspec(noinline) bool cBorderCellIterator_0072E2B0::GetNext(int *cell
 	*cellZ = z;
 	return true;
 }
-struct tLotColumn_0072E2B0 { cISC4Lot_0072E2B0 **first, **last, **end; };
+struct tLotColumn_0072E2B0 { cISC4Lot **first, **last, **end; };
 enum { kNorth = 1, kEast = 2, kSouth = 4, kWest = 8, kAllSides = 15 };
 
 struct cSC4LotManager_0072E2B0 {
@@ -130,20 +115,20 @@ int cSC4LotManager_0072E2B0::GetLotsSurroundingRect(const cRZRect *rect, tLotLis
 	{
 		if (x >= clipped.left && z >= clipped.top && x <= clipped.right && z <= clipped.bottom)
 		{
-			cISC4Lot_0072E2B0 *lot = lotGrid[x].first[z];
+			cISC4Lot *lot = lotGrid[x].first[z];
 			if (lot)
 			{
 				cRZRect lotArea;
-				lot->GetBoundingRect(&lotArea);
+				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(lotArea));
 				if (lotArea.right < rect->left || lotArea.left > rect->right || lotArea.bottom < rect->top || lotArea.top > rect->bottom)
 				{
 					if (sides == kAllSides
 						|| ((z != border.top || (sides & kNorth)) && (x != border.right || (sides & kEast))
 							&& (z != border.bottom || (sides & kSouth)) && (x != border.left || (sides & kWest))))
 					{
-						if (std::find(lots->begin(), lots->end(), cRZAutoRefCount<cISC4Lot_0072E2B0>(lot)) == lots->end())
+						if (std::find(lots->begin(), lots->end(), cRZAutoRefCount<cISC4Lot>(lot)) == lots->end())
 						{
-							lots->push_back(cRZAutoRefCount<cISC4Lot_0072E2B0>(lot));
+							lots->push_back(cRZAutoRefCount<cISC4Lot>(lot));
 							++count;
 						}
 					}

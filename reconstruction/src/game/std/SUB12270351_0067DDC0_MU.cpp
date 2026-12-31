@@ -1,8 +1,9 @@
 // cSCResExemplar_0067DDC0: rebuilds the merged property list from the parent's properties and the exemplar's own (0x0067DDC0).
 #include <vector>
 #include <algorithm>
-
-typedef unsigned int uint32_t;
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplarCohort.h"
 
 // Smart pointer that keeps a reference while it holds an object.
 template <class T> class cRZAutoRefCount
@@ -47,14 +48,6 @@ private:
 	T *mObject;
 };
 
-class cISCProperty_0067DDC0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetPropertyID();                               // +0x0C
-};
 class cIGZQueue_0067DDC0
 {
 public:
@@ -66,25 +59,12 @@ public:
 	virtual void vfn_0x24_0067DDC0(); virtual void vfn_0x28_0067DDC0(); virtual void vfn_0x2c_0067DDC0();
 	virtual void Pop(uint32_t iid, void **out);                     // +0x30
 };
-class cISCPropertyHolder_0067DDC0
-{
-public:
-	virtual void vfn_0x00_0067DDC0(); virtual void vfn_0x04_0067DDC0(); virtual void vfn_0x08_0067DDC0(); virtual void vfn_0x0c_0067DDC0();
-	virtual bool GetPropertyList(cIGZQueue_0067DDC0 **properties);             // +0x10
-};
-class cISCResExemplarCohort_0067DDC0
-{
-public:
-	virtual void vfn_0x00_0067DDC0(); virtual void vfn_0x04_0067DDC0(); virtual void vfn_0x08_0067DDC0(); virtual void vfn_0x0c_0067DDC0(); virtual void vfn_0x10_0067DDC0();
-	virtual void vfn_0x14_0067DDC0(); virtual void vfn_0x18_0067DDC0(); virtual void vfn_0x1c_0067DDC0(); virtual void vfn_0x20_0067DDC0();
-	virtual cISCPropertyHolder_0067DDC0 *AsISCPropertyHolder();                 // +0x24
-};
 
 struct cPropertyEntry_0067DDC0
 {
 	cPropertyEntry_0067DDC0() {}
 	uint32_t mID;
-	cRZAutoRefCount<cISCProperty_0067DDC0> mProperty;
+	cRZAutoRefCount<cISCProperty> mProperty;
 };
 struct cPropertyEntryLess_0067DDC0
 {
@@ -99,7 +79,7 @@ public:
 
 	int pad_0x00[9];
 	cPropertyList_0067DDC0 mProperties;         // +0x24
-	cISCResExemplarCohort_0067DDC0 *mParent;          // +0x30
+	cISCResExemplarCohort *mParent;          // +0x30
 	cPropertyList_0067DDC0 mMergedProperties;   // +0x34
 };
 
@@ -115,11 +95,11 @@ void cSCResExemplar_0067DDC0::MergeProperties(cPropertyList_0067DDC0 *merged)
 	if (mParent)
 	{
 		cIGZQueue_0067DDC0 *properties = 0;
-		if (mParent->AsISCPropertyHolder()->GetPropertyList(&properties))
+		if (mParent->AsISCPropertyHolder()->GetPropertyList(reinterpret_cast<cIGZUnknownList **>(&properties)))
 		{
 			while (properties->Count() > 0)
 			{
-				cISCProperty_0067DDC0 *property;
+				cISCProperty *property;
 				properties->Pop(0x452160ec, reinterpret_cast<void **>(&property));
 				uint32_t id = property->GetPropertyID();
 				cPropertyEntry_0067DDC0 entry;

@@ -7,6 +7,7 @@
 // pointer). The Direct3D device is called through a declared vtable.
 #include "GLDriver.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZFramework.h"
 
 namespace nSGLDX7
 {
@@ -284,14 +285,7 @@ struct sStage
 inline uint32_t MapHR(long hr) { if (hr == (long)0x887601C2 || hr == 0) return 0; return 1; }
 
 // the GZCOM pieces used to post a notification
-class cIGZFramework;
 cIGZFramework *RZGetFramework();   // 0x008793EC
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out);   // +0x14
-};
 class cRZMessage2Standard : public cIGZUnknown   // a 0x2C-byte message, constructor at 0x009134D6
 {
 public:

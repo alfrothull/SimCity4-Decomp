@@ -1,5 +1,6 @@
 #include <vector>
 #include <algorithm>
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 
@@ -88,15 +89,6 @@ public:
 // copies the elements of one kind out of a vertex buffer, 0x008D0520
 void __cdecl ExtractElements_005AA700(uint32_t count, const char *vertices, cS3DVector3_005AA700 *dst, int vertexFormat, uint32_t element, uint32_t index);
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
 class cSC4GeometrySourcedParticlesEffect_005AA700
 {
 public:

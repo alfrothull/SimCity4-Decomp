@@ -1,12 +1,12 @@
 //@@block 005CDDA0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 extern "C" double __cdecl asin(double);
 #pragma intrinsic(asin)
-struct G4i_V3_005CDDA0 { float x, y, z; };
-struct G4i_Box_005CDDA0 { V4 V4 V1 V1 virtual void GetBounds(G4i_V3_005CDDA0* mn, G4i_V3_005CDDA0* mx); };
+struct G4i_Box_005CDDA0 { V4 V4 V1 V1 virtual void GetBounds(cS3DVector3* mn, cS3DVector3* mx); };
 struct G4i_Occ_005CDDA0 { V1 V1 V1 virtual G4i_Box_005CDDA0* Get3(); };
 struct G4i_Rng_005CDDA0 { unsigned int RandomUint32Uniform(); };
 extern G4i_Rng_005CDDA0 g4i_rng_005CDDA0;
@@ -21,7 +21,7 @@ struct G4i_CO_005CDDA0 {
 #pragma code_seg(".text$005CDDA0")
 bool G4i_CO_005CDDA0::AttemptAddInnerCrane()
 {
-    G4i_V3_005CDDA0 mn, mx;
+    cS3DVector3 mn, mx;
     occ->Get3()->GetBounds((&mn), &mx);
     float w = mx.x - mn.x;
     float d = mx.z - mn.z;

@@ -1,4 +1,5 @@
 //@@block 006F2480
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -28,7 +29,6 @@ struct App_006F2480 { V64 V16 V4 V4 V1 V1 V1 virtual float W(); virtual float H(
 extern App_006F2480 *DAT_00b43cec_006F2480;
 struct Grid_006F2480 { V16 V16 V4 V1 virtual char At(int x, int z); };
 struct Store { V16 V4 V4 V4 V1 V1 virtual char GetAll(OList_006F2480 *l, int *r); };
-struct Vec3_006F2480 { float x, y, z; __forceinline Vec3_006F2480(float a, float b, float c) : x(a), y(b), z(c) {} };
 __forceinline Alloc *GetAlloc_006F2480() {
   if (!DAT_00b207e4_006F2480) {
     ARef_006F2480 r;
@@ -70,7 +70,7 @@ void Dev_006F2480::FUN_006f2480(int *rect)
             Cp_006F2480 *cp;
             if (FUN_005fd3c0_006F2480(o->Props(), 0x49c9c93c, &fl) && fl == 1 && o->QI(0xe9793a65, &cp))
             {
-                Vec3_006F2480 v(DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480);
+                cS3DVector3 v(DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480);
                 o->GetPos(&v.x);
                 if (!grid->At((int)(v.x / (float)w), (int)(v.z / (float)h)))
                 {
@@ -97,7 +97,7 @@ void Dev_006F2480::FUN_006f2480(int *rect)
         Obj_006F2480 *o = node->data;
         if (o)
         {
-            Vec3_006F2480 v(DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480);
+            cS3DVector3 v(DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480, DAT_00b4a5b8_006F2480);
             o->Occ()->GetPos(&v.x);
             int x = (int)(v.x * 0.0625f);
             int z = (int)(v.z * 0.0625f);

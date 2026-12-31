@@ -4,22 +4,14 @@
 #include <deque>
 #include <vector>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 
 extern const float DAT_00b0a07c_00554AB0;    // 1.0f
 extern float DAT_00b2293c_00554AB0;          // fill value of an unset vector component
 
-struct cS3DVector3_00554AB0
-{
-	float x, y, z;
-	cS3DVector3_00554AB0() : x(DAT_00b2293c_00554AB0), y(DAT_00b2293c_00554AB0), z(DAT_00b2293c_00554AB0) {}
-	cS3DVector3_00554AB0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00554AB0(const cS3DVector3_00554AB0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00554AB0 &operator=(const cS3DVector3_00554AB0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00554AB0 operator-(const cS3DVector3_00554AB0 &o) const { return cS3DVector3_00554AB0(x - o.x, y - o.y, z - o.z); }
-	float LengthSquared_00554AB0() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_00554AB0()); }
-};
-typedef std::vector<cS3DVector3_00554AB0> cPathPoints_00554AB0;
+typedef std::vector<cS3DVector3> cPathPoints_00554AB0;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -39,33 +31,21 @@ public:
 	virtual const cPathPoints_00554AB0 *GetRandomPathWildcard(int travelType, int fromEdge, unsigned char toEdge, cRZRandomMT_00554AB0 &random,
 		unsigned int &pathKey, int arg);                                        // +0x24
 	V4 V4 V4
-	virtual void GetPathMidpoint(const cPathPoints_00554AB0 *path, cS3DVector3_00554AB0 &position);   // +0x58
-};
-class cISC4NetworkOccupant_00554AB0
-{
-public:
-	V16 V16 V16 V1
-	virtual cISC4PathInfo_00554AB0 *GetPathInfo();                                       // +0xc4
+	virtual void GetPathMidpoint(const cPathPoints_00554AB0 *path, cS3DVector3 &position);   // +0x58
 };
 struct cTrafficCell_00554AB0
 {
-	cISC4NetworkOccupant_00554AB0 *occupant;
+	cISC4NetworkOccupant *occupant;
 	char pad_0x04[0x54 - 0x04];
 	cTrafficCell_00554AB0 *next;                                                         // +0x54
 };
-class cISC4TrafficNetwork_00554AB0
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1
 	virtual cTrafficCell_00554AB0 *SafeGetTileInfoAtCell(int cellX, int cellZ);                 // +0x38
 };
-class cISC4City_00554AB0
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_00554AB0 *GetTrafficNetwork();                         // +0xa0
-};
-extern cISC4City_00554AB0 *DAT_00b43cec_00554AB0;
+extern cISC4City *DAT_00b43cec_00554AB0;
 class cISC4TrafficManager_00554AB0
 {
 public:
@@ -84,13 +64,13 @@ class cSC4TrafficAutomaton_00554AB0
 {
 public:
 	V16
-	virtual void MoveTo(const cS3DVector3_00554AB0 &position, const cS3DVector3_00554AB0 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V4 V4 V4 V1
 	virtual void SetAutomataFlag_00554AB0(int flag, bool on);                                    // +0x78
 	V1 V16 V16 V16 V4 V4 V1 V1
 	virtual void vfn_0x168_00554AB0(int);
 	V16 V16 V4 V4 V1
-	virtual void SetPath(cISC4NetworkOccupant_00554AB0 *occupant, unsigned int pathKey, const cPathPoints_00554AB0 *path, bool keepPosition);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cPathPoints_00554AB0 *path, bool keepPosition);   // +0x210
 	V16 V16 V4 V4 V1
 	virtual cISC4TrafficManager_00554AB0 *GetTrafficAutomataManager_00554AB0();                           // +0x2b8
 
@@ -116,7 +96,7 @@ inline unsigned char GetEdge_00554AB0(int cellX, int cellZ, const tRouteStep_005
 }
 bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 {
-	cISC4TrafficNetwork_00554AB0 *automataManager = DAT_00b43cec_00554AB0->GetTrafficNetwork();
+	cISC4TrafficNetwork *automataManager = DAT_00b43cec_00554AB0->GetTrafficNetwork();
 	cISC4TrafficManager_00554AB0 *trafficManager = GetTrafficAutomataManager_00554AB0();
 	if (!trafficManager)
 		return false;
@@ -126,8 +106,8 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 	if (resume)
 		return true;
 	unsigned int pathKey;
-	cS3DVector3_00554AB0 position;
-	cS3DVector3_00554AB0 direction;
+	cS3DVector3 position(DAT_00b2293c_00554AB0);
+	cS3DVector3 direction(DAT_00b2293c_00554AB0);
 	unsigned char exitEdge = 0xff;
 	tRouteStep_00554AB0 step = route.front();
 	int cellX = step.x;
@@ -143,17 +123,17 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 	{
 		if (!cell)
 			return false;
-		cISC4NetworkOccupant_00554AB0 *occupant = cell->occupant;
+		cISC4NetworkOccupant *occupant = cell->occupant;
 		if (occupant)
 		{
-			cISC4PathInfo_00554AB0 *pathInfo = occupant->GetPathInfo();
+			cISC4PathInfo_00554AB0 *pathInfo = reinterpret_cast<cISC4PathInfo_00554AB0 *>(occupant->GetPathInfo());
 			if (pathInfo)
 			{
 				const cPathPoints_00554AB0 *path = pathInfo->GetRandomPathWildcard(trafficManager->GetTravelType(this), 0xff, exitEdge, DAT_00b21d78_00554AB0, pathKey, 0);
 				if (path)
 				{
 					SetPath(occupant, pathKey, path, true);
-					cS3DVector3_00554AB0 delta = path->back() - path->front();
+					cS3DVector3 delta = path->back() - path->front();
 					float length = delta.Length();
 					if (length > 1e-05f)
 					{
@@ -163,7 +143,7 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 						direction.z = delta.z * scale;
 					}
 					else
-						direction = cS3DVector3_00554AB0(0.0f, 0.0f, 1.0f);
+						direction = cS3DVector3(0.0f, 0.0f, 1.0f);
 					if (route.empty())
 					{
 						pathInfo->GetPathMidpoint(path, position);

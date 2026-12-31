@@ -1,20 +1,20 @@
-struct Surf_00863990 { int p; int pitch; unsigned w, h; int e, f; };
-struct UV_00863990 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
+
 #pragma code_seg(".text$00863990")
-void FUN_00863990_00863990(unsigned *r, int n, Surf_00863990 ds, Surf_00863990 ss, UV_00863990 t)
+void FUN_00863990_00863990(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo t)
 {
     do {
         unsigned a = r[0];
         unsigned b = r[1];
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned *s = (unsigned *)(((t.dv * y + t.v0) >> 16) * ss.pitch + ss.p);
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned *s = (unsigned *)(((t.dv * y + t.v) >> 16) * ss.stride + ss.bits);
         r += 2;
-        unsigned u = t.du * x + t.u0;
+        unsigned u = t.du * x + t.u;
         int c = b - a;
         if (c) for (int i = c; i; --i) {
-            if ((s[u >> 16] & 0xffffff) != t.key) *d = 0xff;
+            if ((s[u >> 16] & 0xffffff) != t.colorKey) *d = 0xff;
             ++d;
             u += t.du;
         }

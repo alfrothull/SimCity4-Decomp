@@ -1,5 +1,6 @@
 #include <algorithm>
 #include "gzcom.h"
+#include "cRZRandom.h"
 
 // a side of a cell, 0 to 3; passed by value as a class
 struct tCellSide_004AFE50
@@ -7,11 +8,6 @@ struct tCellSide_004AFE50
 	uint8_t value;
 };
 class cSC4NetworkTract_004AFE50;
-class cRZRandomMT_004AFE50
-{
-public:
-	double Rand(double low, double high);   // 0x00913A46
-};
 // the traffic that leaves a tract; the first 0x34 bytes as in 0x004AFCE0
 struct tRoadNeighborInfo_004AFE50
 {
@@ -42,7 +38,7 @@ public:
 	void UpdateNetworkOccupancyInfo(cSC4NetworkTract_004AFE50 *tract, tRoadNeighborInfo_004AFE50 *info);
 
 	char pad_0x04[0x7c - 0x04];
-	cRZRandomMT_004AFE50 random;               // 0x7c
+	cRZRandomSuper random;               // 0x7c
 };
 #pragma code_seg(".text$004AFE50")
 // collects the traffic of the four sides and shares it out over the turns
@@ -71,7 +67,7 @@ void cSC4TrafficNetworkMap_004AFE50::UpdateNetworkOccupancyInfo(cSC4NetworkTract
 				if (to != from)
 				{
 					float share = (float)(info->traffic[from] * info->traffic[to] / total);
-					info->turns[from][to] = (uint16_t)std::min<uint32_t>(RoundToInt_004AFE50(random.Rand(DAT_00b21c90_004AFE50, DAT_00b21c94_004AFE50) * share), 0xffff);
+					info->turns[from][to] = (uint16_t)std::min<uint32_t>(RoundToInt_004AFE50(random.RandomDoubleRangeUniform(DAT_00b21c90_004AFE50, DAT_00b21c94_004AFE50) * share), 0xffff);
 				}
 			}
 		}

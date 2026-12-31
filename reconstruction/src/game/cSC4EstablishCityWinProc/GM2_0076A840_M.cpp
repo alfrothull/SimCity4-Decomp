@@ -1,4 +1,4 @@
-struct cIGZWinGen { virtual void s0(); virtual int AddRef(); };
+#include "cIGZWinGen.h"
 struct cEstablishCityWinProc
 {
 	virtual void v0();

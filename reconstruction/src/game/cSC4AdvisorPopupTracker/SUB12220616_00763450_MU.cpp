@@ -1,22 +1,11 @@
 #include <list>
+#include "cRZAutoRefCount.h"
 class cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(unsigned int iid, void **object);
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }                               // 0x4F20C0
-	cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }    // 0x4E4BB0
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T *operator->() const { return object; }
-	operator T *() const { return object; }
-	void **AsPPVoid();                                   // 0x4F20A0
-	T *object;
 };
 struct cGZPersistResourceKey
 {
@@ -161,7 +150,7 @@ bool cSC4AdvisorPopupTracker_00763450::DoMessage(cIGZMessage2_00763450 *message)
 			if (source)
 			{
 				cRZAutoRefCount<cISC4Advice_00763450> advice_00763450;
-				if (source->QueryInterface(0x8a09f5f5, (void **)&advice_00763450.object) && !advice_00763450->CheckFlags(0x6000))
+				if (source->QueryInterface(0x8a09f5f5, (void **)&advice_00763450.p) && !advice_00763450->CheckFlags(0x6000))
 				{
 					pending.push_back(advice_00763450);
 					advice_00763450->SetFlags(0x4000, true);

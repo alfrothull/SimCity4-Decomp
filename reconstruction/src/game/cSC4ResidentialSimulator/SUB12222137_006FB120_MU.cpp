@@ -4,16 +4,12 @@
 #include <list>
 #include <vector>
 #include <algorithm>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef __int64 int64_t;
+#include "cISC4Occupant.h"
+#include "cIGZFramework.h"
+#include "cISC4BudgetSimulator.h"
 #define SLOT_006FB120(n) virtual void vfn_0x##n();
 #define SLOT4_006FB120(n) SLOT_006FB120(n##0) SLOT_006FB120(n##4) SLOT_006FB120(n##8) SLOT_006FB120(n##c)
 
-struct cIGZFramework {
-	virtual void vfn_0x00_006FB120(); virtual void vfn_0x04_006FB120(); virtual void vfn_0x08_006FB120(); virtual void vfn_0x0c_006FB120(); virtual void vfn_0x10_006FB120();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006FB120 {
 	virtual void vfn_0x00_006FB120(); virtual void vfn_0x04_006FB120(); virtual void vfn_0x08_006FB120();
@@ -57,16 +53,16 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006FB120<T> &, const ListAlloc_006FB120<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006FB120<T> &, const ListAlloc_006FB120<U> &) { return false; }
 
-class cISCPropertyHolder_006FB120
+class cISCPropertyHolder
 {
 public:
 	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT_006FB120(20) SLOT_006FB120(24)
 	virtual bool AddProperty(uint32_t id, uint32_t type, uint32_t count, bool notify);   // +0x28 (argument names inferred)
 };
-bool GetPropertyValue_006FB120(cISCPropertyHolder_006FB120 *holder, uint32_t id, float &value);      // 0x005FD4F0
-bool GetPropertyValue_006FB120(cISCPropertyHolder_006FB120 *holder, uint32_t id, uint32_t &value);   // 0x005FD480
-void SetPropertyValue_006FB120(cISCPropertyHolder_006FB120 *holder, uint32_t id, float value);       // 0x005FE4F0
-void SetPropertyValue_006FB120(cISCPropertyHolder_006FB120 *holder, uint32_t id, uint32_t value);    // 0x005FE3C0
+bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float &value);      // 0x005FD4F0
+bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
+void SetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float value);       // 0x005FE4F0
+void SetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t value);    // 0x005FE3C0
 
 class cISC4Occupant_006FB120
 {
@@ -75,7 +71,7 @@ public:
 	virtual uint32_t AddRef();                          // +0x04
 	virtual uint32_t Release();                         // +0x08
 	SLOT_006FB120(0c) SLOT_006FB120(10) SLOT_006FB120(14)
-	virtual cISCPropertyHolder_006FB120 *AsPropertyHolder();     // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();     // +0x18
 	SLOT_006FB120(1c) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT4_006FB120(4) SLOT_006FB120(50) SLOT_006FB120(54)
 	virtual bool IsOccupantGroup(uint32_t group);       // +0x58
 };
@@ -107,7 +103,7 @@ public:
 	virtual void SetDisplayFlag(uint32_t flag, bool value);    // +0x48
 };
 
-class cISC4DepartmentBudget_006FB120
+class cISC4DepartmentBudget
 {
 public:
 	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT_006FB120(40) SLOT_006FB120(44)
@@ -115,28 +111,18 @@ public:
 	virtual void RemoveLineItem(uint32_t id);                                  // +0x4c
 	virtual cISC4LineItem_006FB120 *GetLineItem(uint32_t id);                           // +0x50
 	SLOT_006FB120(54)
-	virtual void AddLocallyFundedObject(cISCPropertyHolder_006FB120 *building, uint32_t purpose);      // +0x58
-	virtual void RemoveLocallyFundedObject(cISCPropertyHolder_006FB120 *building, uint32_t purpose);   // +0x5c
+	virtual void AddLocallyFundedObject(cISCPropertyHolder *building, uint32_t purpose);      // +0x58
+	virtual void RemoveLocallyFundedObject(cISCPropertyHolder *building, uint32_t purpose);   // +0x5c
 };
 
-struct tBuildingBudget_006FB120
+struct BudgetItem
 {
 	uint32_t department;
 	uint32_t lineItem;
 	int field_0x08[4];
 	uint32_t purpose;
 	float fundingRatio_006FB120;                                 // +0x1c
-	tBuildingBudget_006FB120() : fundingRatio_006FB120(0.0f) {}
-};
-
-class cISC4BudgetSimulator_006FB120
-{
-public:
-	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT4_006FB120(4) SLOT4_006FB120(5) SLOT4_006FB120(6)
-	virtual cISC4DepartmentBudget_006FB120 *GetDepartmentBudget(uint32_t department);   // +0x70
-	SLOT_006FB120(74) SLOT_006FB120(78) SLOT_006FB120(7c) SLOT4_006FB120(8) SLOT4_006FB120(9) SLOT4_006FB120(a) SLOT4_006FB120(b) SLOT_006FB120(c0) SLOT_006FB120(c4) SLOT_006FB120(c8)
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006FB120 *building, uint32_t purpose, tBuildingBudget_006FB120 *budget);   // +0xcc
-	virtual void ChangeBudgetItemLine(cISCPropertyHolder_006FB120 *building, uint32_t purpose, uint32_t lineItem);       // +0xd0
+	BudgetItem() : fundingRatio_006FB120(0.0f) {}
 };
 
 typedef std::list<cISC4Occupant_006FB120 *, ListAlloc_006FB120<cISC4Occupant_006FB120 *> > tOccupantList_006FB120;
@@ -149,7 +135,7 @@ public:
 	char pad_0x000[0xa0];
 	bool mBuildingsChanged;                             // +0x0a0
 	char pad_0x0a1[0xd0 - 0xa1];
-	cISC4BudgetSimulator_006FB120 *mBudgetSimulator;             // +0x0d0
+	cISC4BudgetSimulator *mBudgetSimulator;             // +0x0d0
 	char pad_0x0d4[0x19c - 0xd4];
 	tOccupantList_006FB120 mNewSchools;                          // +0x19c
 	tOccupantList_006FB120 mNewHospitals;                        // +0x1a0
@@ -162,18 +148,18 @@ public:
 #pragma code_seg(".text$006FB120")
 void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_006FB120 *building, bool added)
 {
-	cISCPropertyHolder_006FB120 *holder = building->AsOccupant()->AsPropertyHolder();
+	cISCPropertyHolder *holder = building->AsOccupant()->AsPropertyHolder();
 
 	bool isHospital;
-	tBuildingBudget_006FB120 hospitalBudget;
-	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, &hospitalBudget))
+	BudgetItem hospitalBudget;
+	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(hospitalBudget)))
 	{
 		if (hospitalBudget.lineItem == 0)
 		{
 			hospitalBudget.lineItem = building->GetBuildingType();
 			mBudgetSimulator->ChangeBudgetItemLine(holder, hospitalBudget.purpose, hospitalBudget.lineItem);
 		}
-		cISC4DepartmentBudget_006FB120 *department = mBudgetSimulator->GetDepartmentBudget(hospitalBudget.department);
+		cISC4DepartmentBudget *department = mBudgetSimulator->GetDepartmentBudget(hospitalBudget.department);
 		if (!department)
 			return;
 		if (added && !department->GetLineItem(hospitalBudget.lineItem))
@@ -187,10 +173,10 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(hospitalBudget.lineItem);
 
-		tBuildingBudget_006FB120 staffBudget;
-		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, &staffBudget))
+		BudgetItem staffBudget;
+		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(staffBudget)))
 		{
-			cISC4DepartmentBudget_006FB120 *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
+			cISC4DepartmentBudget *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
 			if (!staffDepartment)
 				return;
 			if (!added)
@@ -249,15 +235,15 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 	}
 
 	bool isSchool;
-	tBuildingBudget_006FB120 schoolBudget;
-	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, &schoolBudget))
+	BudgetItem schoolBudget;
+	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(schoolBudget)))
 	{
 		if (schoolBudget.lineItem == 0)
 		{
 			schoolBudget.lineItem = building->GetBuildingType();
 			mBudgetSimulator->ChangeBudgetItemLine(holder, schoolBudget.purpose, schoolBudget.lineItem);
 		}
-		cISC4DepartmentBudget_006FB120 *department = mBudgetSimulator->GetDepartmentBudget(schoolBudget.department);
+		cISC4DepartmentBudget *department = mBudgetSimulator->GetDepartmentBudget(schoolBudget.department);
 		if (!department)
 			return;
 		if (added && !department->GetLineItem(schoolBudget.lineItem))
@@ -271,10 +257,10 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(schoolBudget.lineItem);
 
-		tBuildingBudget_006FB120 staffBudget;
-		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, &staffBudget))
+		BudgetItem staffBudget;
+		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(staffBudget)))
 		{
-			cISC4DepartmentBudget_006FB120 *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
+			cISC4DepartmentBudget *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
 			if (!staffDepartment)
 				return;
 			if (!added)

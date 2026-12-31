@@ -1,33 +1,10 @@
 // cSC4Pedestrian_00545280::DoIgniteTick (00545280)
 #include <vector>
+#include "cRZAutoRefCount.h"
+#include "gzcom.h"
 
 // As in cRZAutoRefCount.h, plus the copy constructor that returning one by value needs
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : p(0) {}
-    cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    T *operator->() const { return p; }
-    void **AsPPVoid()
-    {
-        if (p)
-        {
-            T *old = p;
-            p = 0;
-            old->Release();
-        }
-        return (void **)&p;
-    }
 
-    T *p;
-};
-
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned int iid, void **ppv);
-    virtual unsigned int AddRef();
-    virtual unsigned int Release();
-};
 // Returned by value: the binary holds a second reference (AddRef, then the release of the first one)
 template <class T> inline cRZAutoRefCount<T> QueryAs_00545280(cIGZUnknown *object, unsigned int iid)
 {

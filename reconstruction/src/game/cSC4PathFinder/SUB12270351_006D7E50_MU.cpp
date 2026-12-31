@@ -1,5 +1,7 @@
 #include <vector>
 #include "gzcom.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
 struct cRect_006D7E50
 {
@@ -27,22 +29,7 @@ struct cCell_006D7E50
 	int16_t x, z;
 };
 
-class cISC4Lot_006D7E50 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D7E50(); virtual void vfn_0x10_006D7E50(); virtual void vfn_0x14_006D7E50(); virtual void vfn_0x18_006D7E50();
-	virtual void vfn_0x1C_006D7E50(); virtual void vfn_0x20_006D7E50(); virtual void vfn_0x24_006D7E50(); virtual void vfn_0x28_006D7E50();
-	virtual void vfn_0x2C_006D7E50(); virtual void vfn_0x30_006D7E50(); virtual void vfn_0x34_006D7E50();
-	virtual void GetBoundingRect(cRect_006D7E50 *cells);   // +0x38
-};
-
-class cISC4LotManager_006D7E50 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D7E50(); virtual void vfn_0x10_006D7E50(); virtual void vfn_0x14_006D7E50();
-	virtual cISC4Lot_006D7E50 *GetLot(int32_t x, int32_t z, int32_t layer);   // +0x18
-};
-extern cISC4LotManager_006D7E50 *gLotManager_006D7E50;   // 0x00B43D08
+extern cISC4LotManager *gLotManager_006D7E50;   // 0x00B43D08
 
 class cPathNodeMap_006D7E50
 {
@@ -79,8 +66,6 @@ private:
 	uint32_t mCityWidth;          // +0xB8
 	uint32_t mCityHeight;         // +0xBC
 };
-
-
 
 #pragma code_seg(".text$006D7E50")
 bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
@@ -200,9 +185,9 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 
 	if (IsInCity_006D7E50(best.x, best.z))
 	{
-		cISC4Lot_006D7E50 *lot = gLotManager_006D7E50->GetLot(best.x, best.z, 0);
+		cISC4Lot *lot = gLotManager_006D7E50->GetLot(best.x, best.z, 0);
 		if (lot)
-			lot->GetBoundingRect(&mTarget);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(mTarget));
 		else
 			return false;
 	}

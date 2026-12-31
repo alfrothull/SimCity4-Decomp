@@ -10,76 +10,12 @@
 #include <algorithm>
 #include <string.h>
 #include "cRZString.h"
+#include "cIGZDBSegmentPackedFile.h"
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistDBSerialRecord.h"
 
 typedef void *HANDLE;
 struct cGZPersistResourceKey;
-
-class cIGZPersistDBRecord_0096EF83 : public cIGZUnknown
-{
-public:
-	virtual void GetKey_0096EF83(cGZPersistResourceKey &key) = 0;
-	virtual uint32_t GetAccessFlags_0096EF83() = 0;
-	virtual bool Close() = 0;
-};
-
-class cIGZPersistDBSerialRecord_0096EF83 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_0096EF83 *AsIGZPersistDBRecord_0096EF83() = 0;
-	virtual void GetFields04_0096EF83() = 0;
-	virtual void GetFields05_0096EF83() = 0;
-	virtual void GetFields06_0096EF83() = 0;
-	virtual void GetFields07_0096EF83() = 0;
-	virtual void GetFields08_0096EF83() = 0;
-	virtual void GetFields09_0096EF83() = 0;
-	virtual void GetFields10_0096EF83() = 0;
-	virtual void GetFields11_0096EF83() = 0;
-	virtual void GetFields12_0096EF83() = 0;
-	virtual void GetFields13_0096EF83() = 0;
-	virtual void GetFields14_0096EF83() = 0;
-	virtual void GetFields15_0096EF83() = 0;
-	virtual void GetFields16_0096EF83() = 0;
-	virtual void GetFields17_0096EF83() = 0;
-	virtual void GetFields18_0096EF83() = 0;
-	virtual void GetFields19_0096EF83() = 0;
-	virtual void GetFields20_0096EF83() = 0;
-	virtual void GetFields21_0096EF83() = 0;
-	virtual void GetFields22_0096EF83() = 0;
-	virtual void GetFields23_0096EF83() = 0;
-	virtual void GetFieldString_0096EF83() = 0;
-	virtual void GetFieldResKey_0096EF83() = 0;
-	virtual void GetFieldVariant_0096EF83() = 0;
-	virtual bool GetFieldVoid_0096EF83(void *data, uint32_t length) = 0;
-	virtual void SetFields28_0096EF83() = 0;
-	virtual void SetFields29_0096EF83() = 0;
-	virtual void SetFields30_0096EF83() = 0;
-	virtual void SetFields31_0096EF83() = 0;
-	virtual void SetFields32_0096EF83() = 0;
-	virtual void SetFields33_0096EF83() = 0;
-	virtual void SetFields34_0096EF83() = 0;
-	virtual void SetFields35_0096EF83() = 0;
-	virtual void SetFields36_0096EF83() = 0;
-	virtual void SetFields37_0096EF83() = 0;
-	virtual void SetFields38_0096EF83() = 0;
-	virtual void SetFields39_0096EF83() = 0;
-	virtual void SetFields40_0096EF83() = 0;
-	virtual void SetFields41_0096EF83() = 0;
-	virtual void SetFields42_0096EF83() = 0;
-	virtual void SetFields43_0096EF83() = 0;
-	virtual void SetFields44_0096EF83() = 0;
-	virtual void SetFields45_0096EF83() = 0;
-	virtual void SetFields46_0096EF83() = 0;
-	virtual void SetFields47_0096EF83() = 0;
-	virtual void SetFieldString_0096EF83() = 0;
-	virtual void SetFieldResKey_0096EF83() = 0;
-	virtual void SetFieldVariant_0096EF83() = 0;
-	virtual bool SetFieldVoid_0096EF83(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize_0096EF83() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0096EF83() = 0;
-	virtual bool SeekAbsolute_0096EF83(uint32_t position) = 0;
-	virtual bool SeekRelative_0096EF83(int32_t offset) = 0;
-};
 
 class cIGZFile : public cIGZUnknown
 {
@@ -200,7 +136,6 @@ protected:
 	int32_t writeBytesBuffered;         // +0x7C
 };
 
-
 class cIGZCriticalSection
 {
 public:
@@ -262,12 +197,12 @@ public:
 	virtual uint32_t GetResourceKeyList_0096EF83(cIGZPersistResourceKeyList_0096EF83 &list) = 0;
 	virtual bool TestForRecord_0096EF83(cGZPersistResourceKey const &key) = 0;
 	virtual int32_t GetRecordSize_0096EF83(cGZPersistResourceKey const &key) = 0;
-	virtual bool OpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **out, uint32_t flags) = 0;
-	virtual bool CreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **out) = 0;
-	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record) = 0;
-	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord_0096EF83 **record) = 0;
-	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record) = 0;
-	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord_0096EF83 **record) = 0;
+	virtual bool OpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out, uint32_t flags) = 0;
+	virtual bool CreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out) = 0;
+	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord *record) = 0;
+	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord **record) = 0;
+	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord *record) = 0;
+	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord **record) = 0;
 	virtual bool DeleteRecord_0096EF83(cGZPersistResourceKey const &key) = 0;
 	virtual uint32_t ReadRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
@@ -292,12 +227,12 @@ public:
 
 	virtual bool TestForRecord_0096EF83(cGZPersistResourceKey const &key);
 	virtual int32_t GetRecordSize_0096EF83(cGZPersistResourceKey const &key);
-	virtual bool OpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **out, uint32_t flags);
-	virtual bool CreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **out);
-	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record);
-	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord_0096EF83 **recordPtr);
-	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record);
-	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord_0096EF83 **recordPtr);
+	virtual bool OpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out, uint32_t flags);
+	virtual bool CreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out);
+	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord *record);
+	virtual bool CloseRecord_0096EF83(cIGZPersistDBRecord **recordPtr);
+	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord *record);
+	virtual bool AbortRecord_0096EF83(cIGZPersistDBRecord **recordPtr);
 	virtual bool DeleteRecord_0096EF83(cGZPersistResourceKey const &key);
 	virtual uint32_t ReadRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t &length);
 	virtual bool WriteRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t length);
@@ -306,10 +241,10 @@ public:
 
 	virtual bool DoTestForRecord_0096EF83(cGZPersistResourceKey const &key) = 0;
 	virtual int32_t DoGetRecordSize_0096EF83(cGZPersistResourceKey const &key) = 0;
-	virtual bool DoOpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **outPtr, uint32_t flags) = 0;
-	virtual bool DoCreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **outPtr) = 0;
-	virtual bool DoCloseRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record) = 0;
-	virtual bool DoAbortRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record) = 0;
+	virtual bool DoOpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t flags) = 0;
+	virtual bool DoCreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr) = 0;
+	virtual bool DoCloseRecord_0096EF83(cIGZPersistDBRecord *record) = 0;
+	virtual bool DoAbortRecord_0096EF83(cIGZPersistDBRecord *record) = 0;
 	virtual bool DoDeleteRecord_0096EF83(cGZPersistResourceKey const &key) = 0;
 	virtual uint32_t DoReadRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool DoWriteRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
@@ -357,7 +292,7 @@ struct tRecordDataInfo_0096EF83
 };
 
 // the record's entry in the table of open records (cGZDBSerialRecord based)
-class tOpenRec_0096EF83 : public cIGZPersistDBSerialRecord_0096EF83, public cIGZPersistDBRecord_0096EF83
+class tOpenRec_0096EF83 : public cIGZPersistDBSerialRecord, public cIGZPersistDBRecord
 {
 public:
 	uint8_t unknown08[0x38];
@@ -499,50 +434,6 @@ struct tHoleSetD_0096EF83
 	uint32_t storage[3];
 };
 
-class cIGZPersistResourceKeyFilter_0096EF83;
-
-// the primary interface, slot for slot as the vtable (0x00AD87D0) has it
-class cIGZDBSegmentPackedFile_0096EF83 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBSegment_0096EF83 *AsIGZPersistDBSegment_0096EF83() = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual uint32_t GetFileStartingOffset_0096EF83() const = 0;
-	virtual bool SetFileStartingOffset_0096EF83(uint32_t offset) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual bool SetPath(cIGZString const &path) = 0;
-	virtual void GetCurrentUserVersion_0096EF83(uint32_t &major, uint32_t &minor) = 0;
-	virtual void GetNextUserVersion_0096EF83(uint32_t &major, uint32_t &minor) = 0;
-	virtual void SetNextUserVersion_0096EF83(uint32_t major, uint32_t minor) = 0;
-	virtual bool SetFileBuffering_0096EF83(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-	virtual bool SetHoleUseFlags_0096EF83(int32_t flags) = 0;
-	virtual void SetHoleCompactionMinimumRatio_0096EF83(float ratio) = 0;
-	virtual bool IsRecordOpen_0096EF83(const cGZPersistResourceKey &key) = 0;
-	virtual bool GetRecordAsIGZFile_0096EF83(cIGZPersistDBRecord_0096EF83 *record, cIGZFile **fileOut) = 0;
-	virtual uint32_t GetRecordSizeRaw_0096EF83(const cGZPersistResourceKey &key) = 0;
-	virtual uint32_t ReadRecordRaw_0096EF83(const cGZPersistResourceKey &key, void *data, uint32_t &bytesRead) = 0;
-	virtual uint32_t WriteRecordRaw_0096EF83(const cGZPersistResourceKey &key, void *data, uint32_t size) = 0;
-	virtual uint32_t GetRecordPosition_0096EF83(const cGZPersistResourceKey &key) = 0;
-	virtual uint32_t GetUsedTypeCount_0096EF83() = 0;
-	virtual uint32_t GetUsedGroupCount_0096EF83() = 0;
-	virtual void EnableUsedTypeAndGroupCounting_0096EF83(bool enabled) = 0;
-	virtual uint32_t CopyDatabaseRecords_0096EF83(cIGZPersistDBSegment_0096EF83 *segment, cIGZPersistResourceKeyFilter_0096EF83 *filter, bool copyFromSegmentToSelf, bool skipDeletingSourceRecord) = 0;
-	virtual uint32_t CopyDatabaseRecords_0096EF83(cIGZString const &path, cIGZPersistResourceKeyFilter_0096EF83 *filter, bool copyFromSegmentToSelf, bool skipDeletingSourceRecord) = 0;
-	virtual bool CompactDatabase_0096EF83() = 0;
-	virtual bool VerifyDatabase_0096EF83() = 0;
-	virtual bool EnableCompressionForAllRecords_0096EF83(bool flag) = 0;
-	virtual bool EnableCompressionByType_0096EF83(uint32_t type, bool flag) = 0;
-	virtual bool EnableCompressionByGroup_0096EF83(uint32_t group, bool flag) = 0;
-	virtual bool GetRecordCompressed_0096EF83(const cGZPersistResourceKey &key) = 0;
-	virtual void SetRecordCompressed_0096EF83(const cGZPersistResourceKey &key, bool flag, uint32_t size) = 0;
-	virtual uint32_t GetCompressedRecordLength_0096EF83(const cGZPersistResourceKey &key) = 0;
-	virtual bool AllocateSpace_0096EF83(uint32_t &offset, uint32_t size) = 0;
-	virtual bool FreeSpace_0096EF83(uint32_t holeStart, uint32_t holeSize) = 0;
-	virtual bool ReallocateSpace_0096EF83(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
-	virtual bool GetFreeSpaceMetrics_0096EF83(uint32_t &holeCount, uint32_t &totalHoleSize) = 0;
-};
-
 struct tDBPFHeader_0096EF83
 {
 	tDBPFHeader_0096EF83();   // 0x0096D8BC
@@ -554,7 +445,7 @@ struct tDBPFHeader_0096EF83
 	char reserved1[28];
 };
 
-class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_0096EF83, public cGZPersistDBSegment_0096EF83
+class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment_0096EF83
 {
 public:
 	cGZDBSegmentPackedFile();   // 0x0097212D
@@ -565,42 +456,42 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cIGZPersistDBSegment_0096EF83 *AsIGZPersistDBSegment_0096EF83();
+	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual uint32_t GetFileStartingOffset_0096EF83() const;
-	virtual bool SetFileStartingOffset_0096EF83(uint32_t offset);
-	virtual void GetPath(cIGZString &path) const;
+	virtual uint32_t GetFileStartingOffset();
+	virtual bool SetFileStartingOffset(uint32_t offset);
+	virtual void GetPath(cIGZString &path);
 	virtual bool SetPath(cIGZString const &path);
-	virtual void GetCurrentUserVersion_0096EF83(uint32_t &major, uint32_t &minor);
-	virtual void GetNextUserVersion_0096EF83(uint32_t &major, uint32_t &minor);
-	virtual void SetNextUserVersion_0096EF83(uint32_t major, uint32_t minor);
-	virtual bool SetFileBuffering_0096EF83(uint32_t readBufferSize, uint32_t writeBufferSize);
-	virtual bool SetHoleUseFlags_0096EF83(int32_t flags);
-	virtual void SetHoleCompactionMinimumRatio_0096EF83(float ratio);
-	virtual bool IsRecordOpen_0096EF83(const cGZPersistResourceKey &key);
-	virtual bool GetRecordAsIGZFile_0096EF83(cIGZPersistDBRecord_0096EF83 *record, cIGZFile **fileOut);
-	virtual uint32_t GetRecordSizeRaw_0096EF83(const cGZPersistResourceKey &key);
-	virtual uint32_t ReadRecordRaw_0096EF83(const cGZPersistResourceKey &key, void *data, uint32_t &bytesRead);
-	virtual uint32_t WriteRecordRaw_0096EF83(const cGZPersistResourceKey &key, void *data, uint32_t size);
-	virtual uint32_t GetRecordPosition_0096EF83(const cGZPersistResourceKey &key);
-	virtual uint32_t GetUsedTypeCount_0096EF83();
-	virtual uint32_t GetUsedGroupCount_0096EF83();
-	virtual void EnableUsedTypeAndGroupCounting_0096EF83(bool enabled);
-	virtual uint32_t CopyDatabaseRecords_0096EF83(cIGZPersistDBSegment_0096EF83 *segment, cIGZPersistResourceKeyFilter_0096EF83 *filter, bool copyFromSegmentToSelf, bool skipDeletingSourceRecord);
-	virtual uint32_t CopyDatabaseRecords_0096EF83(cIGZString const &path, cIGZPersistResourceKeyFilter_0096EF83 *filter, bool copyFromSegmentToSelf, bool skipDeletingSourceRecord);
-	virtual bool CompactDatabase_0096EF83();
-	virtual bool VerifyDatabase_0096EF83();
-	virtual bool EnableCompressionForAllRecords_0096EF83(bool flag);
-	virtual bool EnableCompressionByType_0096EF83(uint32_t type, bool flag);
-	virtual bool EnableCompressionByGroup_0096EF83(uint32_t group, bool flag);
-	virtual bool GetRecordCompressed_0096EF83(const cGZPersistResourceKey &key);
-	virtual void SetRecordCompressed_0096EF83(const cGZPersistResourceKey &key, bool flag, uint32_t size);
-	virtual uint32_t GetCompressedRecordLength_0096EF83(const cGZPersistResourceKey &key);
-	virtual bool AllocateSpace_0096EF83(uint32_t &offset, uint32_t size);
-	virtual bool FreeSpace_0096EF83(uint32_t holeStart, uint32_t holeSize);
-	virtual bool ReallocateSpace_0096EF83(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size);
-	virtual bool GetFreeSpaceMetrics_0096EF83(uint32_t &holeCount, uint32_t &totalHoleSize);
+	virtual void GetCurrentUserVersion(uint32_t &majorVersion, uint32_t &minorVersion);
+	virtual void GetNextUserVersion(uint32_t &majorVersion, uint32_t &minorVersion);
+	virtual void SetNextUserVersion(uint32_t majorVersion, uint32_t minorVersion);
+	virtual bool SetFileBuffering(uint32_t readBufferSize, uint32_t writeBufferSize);
+	virtual bool SetHoleUseFlags(int32_t flags);
+	virtual void SetHoleCompactionMinimumRatio(float minRatio);
+	virtual bool IsRecordOpen(const cGZPersistResourceKey &key);
+	virtual bool GetRecordAsIGZFile(cIGZPersistDBRecord *record, cIGZFile **outFile);
+	virtual uint32_t GetRecordSizeRaw(const cGZPersistResourceKey &key);
+	virtual uint32_t ReadRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t &recordSize);
+	virtual bool WriteRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t recordSize);
+	virtual uint32_t GetRecordPosition(const cGZPersistResourceKey &key);
+	virtual uint32_t GetUsedTypeCount();
+	virtual uint32_t GetUsedGroupCount();
+	virtual void EnableUsedTypeAndGroupCounting(bool enabled);
+	virtual uint32_t CopyDatabaseRecords(cIGZPersistDBSegment *targetSegment, cIGZPersistResourceKeyFilter *filter, bool unknown3, bool keepOriginalRecords);
+	virtual uint32_t CopyDatabaseRecords(const cIGZString &targetPath, cIGZPersistResourceKeyFilter *filter, bool unknown3, bool keepOriginalRecords);
+	virtual bool CompactDatabase();
+	virtual bool VerifyDatabase();
+	virtual bool EnableCompressionForAllRecords(bool value);
+	virtual bool EnableCompressionByType(uint32_t type, bool value);
+	virtual bool EnableCompressionByGroup(uint32_t group, bool value);
+	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key);
+	virtual void SetRecordCompressed(const cGZPersistResourceKey &key, bool compress, uint32_t uncompresedSize);
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key);
+	virtual bool AllocateSpace(uint32_t &unknown1, uint32_t unknown2);
+	virtual bool FreeSpace(uint32_t unknown1, uint32_t unknown2);
+	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &unknown2, uint32_t unknown3);
+	virtual bool GetFreeSpaceMetrics(uint32_t &unknown1, uint32_t &unknown2);
 
 	// the cGZPersistDBSegment_0096EF83 base's methods that are overridden
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen);
@@ -615,16 +506,16 @@ public:
 	virtual void FinalRelease_0096EF83();
 	virtual bool DoTestForRecord_0096EF83(cGZPersistResourceKey const &key);
 	virtual int32_t DoGetRecordSize_0096EF83(cGZPersistResourceKey const &key);
-	virtual bool DoOpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **outPtr, uint32_t flags);
-	virtual bool DoCreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **outPtr);
-	virtual bool DoCloseRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record);
-	virtual bool DoAbortRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *record);
+	virtual bool DoOpenRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t flags);
+	virtual bool DoCreateNewRecord_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
+	virtual bool DoCloseRecord_0096EF83(cIGZPersistDBRecord *record);
+	virtual bool DoAbortRecord_0096EF83(cIGZPersistDBRecord *record);
 	virtual bool DoDeleteRecord_0096EF83(cGZPersistResourceKey const &key);
 	virtual uint32_t DoReadRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t &length);
 	virtual bool DoWriteRecord_0096EF83(cGZPersistResourceKey const &key, void *data, uint32_t length);
 
 	// the packed file's own additions
-	virtual bool DoOpenRecordForWrite_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0096EF83 **outPtr);
+	virtual bool DoOpenRecordForWrite_0096EF83(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
 	virtual bool DoReadRecordFile_0096EF83(cGZPersistResourceKey const &key, cIGZString const &filename);
 	virtual bool DoWriteRecordFile_0096EF83(cGZPersistResourceKey const &key, cIGZString const &filename);
 	virtual bool GetModificationTime_0096EF83(uint32_t &creationTime, uint32_t &modificationTime);
@@ -645,7 +536,7 @@ public:
 	void AdjustUsedCounts_0096EF83(uint32_t type, uint32_t group, bool add);   // 0x0097139C
 	uint32_t GetCompressedValue_0096EF83(const cGZPersistResourceKey &key);    // 0x00970030
 	bool WriteOpenRecord_0096EF83(tOpenRec_0096EF83 *rec, const cGZPersistResourceKey &key);   // 0x00971617
-	void ReleaseOpenRecord_0096EF83(cIGZPersistDBRecord_0096EF83 *rec);                        // 0x0096E363
+	void ReleaseOpenRecord_0096EF83(cIGZPersistDBRecord *rec);                        // 0x0096E363
 	bool VerifyHeaderRecordIntegrity_0096EF83();
 	bool DecompressRecord_0096EF83(const cGZPersistResourceKey &key, uint8_t *&data, uint32_t &decompressedSize);   // 0x0096FF7E
 	bool DecompressRecord_0096EF83(uint32_t offset, uint32_t size, uint8_t *&data, uint32_t &decompressedSize);   // 0x0096E6F4
@@ -721,11 +612,11 @@ bool cGZDBSegmentPackedFile::WriteHoleRecord()
 	{
 		if (holes.storage[1] != header.holeEntryCount)
 		{
-			result = FreeSpace_0096EF83(header.holeRecordOffset, header.holeRecordSize);
+			result = FreeSpace(header.holeRecordOffset, header.holeRecordSize);
 			if (result && holes.storage[1] != 0)
 			{
 				header.holeRecordSize = holes.storage[1] * 8;
-				result = AllocateSpace_0096EF83(header.holeRecordOffset, header.holeRecordSize);
+				result = AllocateSpace(header.holeRecordOffset, header.holeRecordSize);
 			}
 		}
 		if (result)

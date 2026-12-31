@@ -1,5 +1,6 @@
 //@@block 00420C20
-struct V3_420C20_00420C20 { float x, y, z; V3_420C20_00420C20(float a, float b, float c) : x(a), y(b), z(c) {} };
+#include "cS3DVector3.h"
+
 struct Xf_420C20_00420C20 {
     unsigned char count;
     unsigned char flags;
@@ -23,7 +24,7 @@ struct B_420C20_00420C20 {
 };
 struct D_420C20_00420C20 : virtual B_420C20_00420C20 {
     virtual void d0_00420C20();
-    virtual void SetPosition(const V3_420C20_00420C20 &);
+    virtual void SetPosition(const cS3DVector3 &);
 };
 struct Own_420C20_00420C20 {
     void Place(float x, float y, float z, float alpha);
@@ -35,7 +36,7 @@ void Own_420C20_00420C20::Place(float x, float y, float z, float alpha)
 {
     D_420C20_00420C20 *o = obj;
     if (o) {
-        o->SetPosition(V3_420C20_00420C20(x, y, z));
+        o->SetPosition(cS3DVector3(x, y, z));
         Xf_420C20_00420C20 xf;
         obj->GetTransform(&xf);
         xf.alpha = alpha;

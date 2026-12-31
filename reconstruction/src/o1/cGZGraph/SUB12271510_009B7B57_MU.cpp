@@ -6,29 +6,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZRect.h"
-
-class cIGZFont_009B7B57 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_009B7B57() = 0; virtual void vfn_0x10_009B7B57() = 0; virtual void vfn_0x14_009B7B57() = 0;
-	virtual void vfn_0x18_009B7B57() = 0; virtual void vfn_0x1C_009B7B57() = 0; virtual void vfn_0x20_009B7B57() = 0;
-	virtual void vfn_0x24_009B7B57() = 0; virtual void vfn_0x28_009B7B57() = 0; virtual void vfn_0x2C_009B7B57() = 0;
-	virtual void vfn_0x30_009B7B57() = 0; virtual void vfn_0x34_009B7B57() = 0; virtual void vfn_0x38_009B7B57() = 0;
-	virtual void vfn_0x3C_009B7B57() = 0; virtual void vfn_0x40_009B7B57() = 0; virtual void vfn_0x44_009B7B57() = 0;
-	virtual void vfn_0x48_009B7B57() = 0; virtual void vfn_0x4C_009B7B57() = 0; virtual void vfn_0x50_009B7B57() = 0;
-	virtual void vfn_0x54_009B7B57() = 0; virtual void vfn_0x58_009B7B57() = 0; virtual void vfn_0x5C_009B7B57() = 0;
-	virtual void vfn_0x60_009B7B57() = 0; virtual void vfn_0x64_009B7B57() = 0; virtual void vfn_0x68_009B7B57() = 0;
-	virtual void vfn_0x6C_009B7B57() = 0; virtual void vfn_0x70_009B7B57() = 0; virtual void vfn_0x74_009B7B57() = 0;
-	virtual void vfn_0x78_009B7B57() = 0; virtual void vfn_0x7C_009B7B57() = 0; virtual void vfn_0x80_009B7B57() = 0;
-	virtual void vfn_0x84_009B7B57() = 0; virtual void vfn_0x88_009B7B57() = 0; virtual void vfn_0x8C_009B7B57() = 0;
-	virtual void vfn_0x90_009B7B57() = 0;
-	virtual int32_t CharHeight(int32_t a, int32_t b) = 0;                    // +0x94
-	virtual void vfn_0x98_009B7B57() = 0; virtual void vfn_0x9C_009B7B57() = 0; virtual void vfn_0xA0_009B7B57() = 0;
-	virtual void vfn_0xA4_009B7B57() = 0; virtual void vfn_0xA8_009B7B57() = 0; virtual void vfn_0xAC_009B7B57() = 0;
-	virtual void vfn_0xB0_009B7B57() = 0; virtual void vfn_0xB4_009B7B57() = 0; virtual void vfn_0xB8_009B7B57() = 0;
-	virtual void vfn_0xBC_009B7B57() = 0;
-	virtual int32_t GetStringWidth(const char *text, uint32_t length) = 0;        // +0xC0
-};
+#include "cIGZFont.h"
 
 class cGZGraph_009B7B57
 {
@@ -53,9 +31,9 @@ private:
 	uint8_t pad_0x188[0x1a4 - 0x188];
 	cRZString axisLabel[2];                         // +0x1a4
 	uint8_t pad_0x1cc[0x1f4 - 0x1cc];
-	cIGZFont_009B7B57 *labelFont[2];         // +0x1f4
+	cIGZFont *labelFont[2];         // +0x1f4
 	uint8_t pad_0x1fc[0x204 - 0x1fc];
-	cIGZFont_009B7B57 *numberFont[2];        // +0x204
+	cIGZFont *numberFont[2];        // +0x204
 	uint8_t pad_0x20c[0x218 - 0x20c];
 	int32_t labelOrientation;                       // +0x218
 };
@@ -82,7 +60,7 @@ void cGZGraph_009B7B57::GetAutomaticAxisLabelRect(Axis_009B7B57 axis, cRZRect &r
 				cRZString text;
 				format[2] = decimalPlaces[axis] + '0';
 				text.Sprintf(format, highestValue[axis]);
-				numberSize = numberFont[axis]->GetStringWidth(text.c_str(), text.size());
+				numberSize = numberFont[axis]->GetStringWidth(const_cast<char *>(text.c_str()), text.size());
 			}
 		}
 		else
@@ -96,7 +74,7 @@ void cGZGraph_009B7B57::GetAutomaticAxisLabelRect(Axis_009B7B57 axis, cRZRect &r
 		if (labelFont[axis])
 		{
 			labelHeight = labelFont[axis]->CharHeight(0, 0);
-			labelWidth = labelFont[axis]->GetStringWidth(axisLabel[axis].c_str(), axisLabel[axis].size());
+			labelWidth = labelFont[axis]->GetStringWidth(const_cast<char *>(axisLabel[axis].c_str()), axisLabel[axis].size());
 		}
 		else
 		{

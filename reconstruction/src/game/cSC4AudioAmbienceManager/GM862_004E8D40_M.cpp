@@ -1,11 +1,11 @@
 //@@block 004E8D40
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-struct Vec3_4E8D40 { float x, y, z; };
 struct PH_4E8D40 { V1 V1 V1 virtual bool HasProp(unsigned id); };
-struct Occ_4E8D40 { V4 V1 V1 virtual PH_4E8D40 *GetPH(); V1 virtual void GetPos(Vec3_4E8D40 *p); };
+struct Occ_4E8D40 { V4 V1 V1 virtual PH_4E8D40 *GetPH(); V1 virtual void GetPos(cS3DVector3 *p); };
 struct Snd_4E8D40 { V4 V4 V1 V1 V1 virtual void Post(unsigned id, Occ_4E8D40 *o, long x, long y, long z); };
 bool __cdecl GetPropertyValue_005fd390(PH_4E8D40 *h, unsigned id, bool *v);
 bool __cdecl GetPropertyValue_005fd480(PH_4E8D40 *h, unsigned id, int *v);
@@ -26,7 +26,7 @@ void Amb_4E8D40::HandleMoveOccupant(Occ_4E8D40 *o)
         return;
     if (h->HasProp(0x6a36afac) && snd)
     {
-        Vec3_4E8D40 p;
+        cS3DVector3 p;
         o->GetPos(&p);
         snd->Post(0xca45190f, o, (long)p.x, (long)p.y, (long)p.z);
     }

@@ -1,4 +1,5 @@
 #include <set>
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 class cIGZUnknown
 {
@@ -6,16 +7,6 @@ public:
 	virtual bool QueryInterface(uint32_t id, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	void **AsPPVoid();                               // 0x4F20A0
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	T *p;
 };
 class cIGZString : public cIGZUnknown
 {

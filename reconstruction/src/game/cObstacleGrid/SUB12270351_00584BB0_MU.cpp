@@ -5,20 +5,14 @@
 #include <list>
 #include <vector>
 #include <hash_map>
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00584BB0(); virtual void vfn_0x04_00584BB0(); virtual void vfn_0x08_00584BB0(); virtual void vfn_0x0c_00584BB0(); virtual void vfn_0x10_00584BB0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00584BB0 {
-	virtual void vfn_0x00_00584BB0(); virtual void vfn_0x04_00584BB0(); virtual void vfn_0x08_00584BB0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00584BB0 { cIGZAllocatorService_00584BB0 *p; ~AllocHold_00584BB0(); };   // 0x411870
-extern cIGZAllocatorService_00584BB0 *DAT_00b207e4_00584BB0;   // 0xB207E4
+struct AllocHold_00584BB0 { cIGZAllocatorService *p; ~AllocHold_00584BB0(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_00584BB0;   // 0xB207E4
 
 template <class T> class ListAlloc_00584BB0
 {
@@ -32,7 +26,7 @@ public:
 	template <class U> ListAlloc_00584BB0(const ListAlloc_00584BB0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00584BB0 *Service_00584BB0()
+	static cIGZAllocatorService *Service_00584BB0()
 	{
 		if (DAT_00b207e4_00584BB0 == 0)
 		{
@@ -62,30 +56,19 @@ struct Vec2_00584BB0
 	Vec2_00584BB0(float x_, float z_) : x(x_), z(z_) {}
 	Vec2_00584BB0 &operator=(const Vec2_00584BB0 &other) { x = other.x; z = other.z; return *this; }
 };
-struct Vec3_00584BB0
-{
-	float x, y, z;
-	Vec3_00584BB0() : x(gDefaultCoordinate_00584BB0), y(gDefaultCoordinate_00584BB0), z(gDefaultCoordinate_00584BB0) {}
-	Vec3_00584BB0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
-struct cISC4Occupant_00584BB0
-{
-	virtual void vfn_0x00_00584BB0(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c_00584BB0(); virtual void vfn_0x10_00584BB0(); virtual void vfn_0x14_00584BB0(); virtual void vfn_0x18_00584BB0(); virtual void vfn_0x1c_00584BB0(); virtual void vfn_0x20_00584BB0(); virtual void vfn_0x24_00584BB0();
-	virtual void GetBoundingBox(Vec3_00584BB0 *low, Vec3_00584BB0 *high);   // +0x28
-};
-typedef std::list<cISC4Occupant_00584BB0 *, ListAlloc_00584BB0<cISC4Occupant_00584BB0 *> > OccupantList_00584BB0;
+typedef std::list<cISC4Occupant *, ListAlloc_00584BB0<cISC4Occupant *> > OccupantList_00584BB0;
 struct cISC4OccupantManager_00584BB0
 {
 	virtual void vfn_0x00_00584BB0(); virtual void vfn_0x04_00584BB0(); virtual void vfn_0x08_00584BB0(); virtual void vfn_0x0c_00584BB0(); virtual void vfn_0x10_00584BB0(); virtual void vfn_0x14_00584BB0(); virtual void vfn_0x18_00584BB0(); virtual void vfn_0x1c_00584BB0(); virtual void vfn_0x20_00584BB0(); virtual void vfn_0x24_00584BB0(); virtual void vfn_0x28_00584BB0(); virtual void vfn_0x2c_00584BB0(); virtual void vfn_0x30_00584BB0(); virtual void vfn_0x34_00584BB0(); virtual void vfn_0x38_00584BB0(); virtual void vfn_0x3c_00584BB0(); virtual void vfn_0x40_00584BB0(); virtual void vfn_0x44_00584BB0(); virtual void vfn_0x48_00584BB0(); virtual void vfn_0x4c_00584BB0(); virtual void vfn_0x50_00584BB0(); virtual void vfn_0x54_00584BB0(); virtual void vfn_0x58_00584BB0(); virtual void vfn_0x5c_00584BB0(); virtual void vfn_0x60_00584BB0(); virtual void vfn_0x64_00584BB0(); virtual void vfn_0x68_00584BB0(); virtual void vfn_0x6c_00584BB0(); virtual void vfn_0x70_00584BB0(); virtual void vfn_0x74_00584BB0(); virtual void vfn_0x78_00584BB0(); virtual void vfn_0x7c_00584BB0(); virtual void vfn_0x80_00584BB0(); virtual void vfn_0x84_00584BB0(); virtual void vfn_0x88_00584BB0(); virtual void vfn_0x8c_00584BB0(); virtual void vfn_0x90_00584BB0();
-	virtual bool GetOccupants(OccupantList_00584BB0 &occupants, const Vec3_00584BB0 &low, const Vec3_00584BB0 &high, uint32_t type, int filter);   // +0x94
+	virtual bool GetOccupants(OccupantList_00584BB0 &occupants, const cS3DVector3 &low, const cS3DVector3 &high, uint32_t type, int filter);   // +0x94
 };
 extern cISC4OccupantManager_00584BB0 *gOccupantManager_00584BB0;   // 0xB43D0C
-bool IsObstacle_00584BB0(cISC4Occupant_00584BB0 *occupant);        // 0x583B10
+bool IsObstacle_00584BB0(cISC4Occupant *occupant);        // 0x583B10
 
 // Description of one body of the 2D simulation.
 struct sBodyDescription_00584BB0
 {
+	sBodyDescription_00584BB0() : field_0x48(gDefaultCoordinate_00584BB0) { }
 	Vec2_00584BB0 position;
 	Vec2_00584BB0 velocity;
 	float height;           // +0x10
@@ -99,7 +82,7 @@ struct sBodyDescription_00584BB0
 	int field_0x38;
 	bool isMoving;          // +0x3c
 	Vec2_00584BB0 field_0x40;
-	Vec3_00584BB0 field_0x48;
+	cS3DVector3 field_0x48;
 	Vec2_00584BB0 field_0x54;
 	int field_0x5c;
 };
@@ -140,19 +123,19 @@ void cObstacleGrid_00584BB0::AddCells(int centerX, int centerZ, int radius)
 			{
 				cell.useCount = 0;
 				cISC4OccupantManager_00584BB0 *occupantManager = gOccupantManager_00584BB0;
-				Vec3_00584BB0 low((float)x * cellSize, -FLT_MAX / 2, (float)z * cellSize);
-				Vec3_00584BB0 high((float)(x + 1) * cellSize, FLT_MAX / 2, (float)(z + 1) * cellSize);
+				cS3DVector3 low((float)x * cellSize, -FLT_MAX / 2, (float)z * cellSize);
+				cS3DVector3 high((float)(x + 1) * cellSize, FLT_MAX / 2, (float)(z + 1) * cellSize);
 				OccupantList_00584BB0 occupants;
 				if (occupantManager->GetOccupants(occupants, low, high, 0, -1))
 				{
 					for (OccupantList_00584BB0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
 					{
-						cISC4Occupant_00584BB0 *occupant = *it;
+						cISC4Occupant *occupant = *it;
 						if (IsObstacle_00584BB0(occupant))
 						{
 							sBodyDescription_00584BB0 body;
-							Vec3_00584BB0 boundsLow;
-							Vec3_00584BB0 boundsHigh;
+							cS3DVector3 boundsLow(gDefaultCoordinate_00584BB0);
+							cS3DVector3 boundsHigh(gDefaultCoordinate_00584BB0);
 							occupant->GetBoundingBox(&boundsLow, &boundsHigh);
 							body.position = Vec2_00584BB0((boundsLow.x + boundsHigh.x) * 0.5f, (boundsLow.z + boundsHigh.z) * 0.5f);
 							body.velocity = Vec2_00584BB0(0.0f, 0.0f);

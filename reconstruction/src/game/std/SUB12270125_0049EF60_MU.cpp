@@ -1,44 +1,8 @@
 #include <algorithm>
 #include <list>
 #include <vector>
-
-class cISC4Occupant_0049EF60
-{
-public:
-	virtual void vfn_0x00_0049EF60();
-	virtual void AddRef();                                         // +0x04
-	virtual void Release();                                        // +0x08
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10_0049EF60();
-	virtual void vfn_0x14_0049EF60();
-	virtual int vfn_0x18();
-	virtual void vfn_0x1c_0049EF60();
-	virtual void vfn_0x20_0049EF60();
-	virtual void vfn_0x24_0049EF60();
-	virtual void GetBoundingBox(float *low, float *high);               // +0x28
-	virtual void vfn_0x2c_0049EF60();
-	virtual void vfn_0x30_0049EF60();
-	virtual void vfn_0x34_0049EF60();
-	virtual void vfn_0x38_0049EF60();
-	virtual void PostOccupantMessage(unsigned int message, unsigned int data);   // +0x3c
-	virtual void vfn_0x40_0049EF60();
-	virtual void vfn_0x44_0049EF60();
-	virtual void vfn_0x48_0049EF60();
-	virtual void vfn_0x4c_0049EF60();
-	virtual void vfn_0x50_0049EF60();
-	virtual void vfn_0x54_0049EF60();
-	virtual void vfn_0x58_0049EF60();
-	virtual void vfn_0x5c_0049EF60();
-	virtual void vfn_0x60_0049EF60();
-	virtual void vfn_0x64_0049EF60();
-	virtual void SetOccupantManagerBBox(unsigned char *cells);                // +0x68: x0, z0, x1, z1; may change them
-	virtual void vfn_0x6c_0049EF60();
-	virtual void vfn_0x70_0049EF60();
-	virtual void SetFlag(int flag);                                // +0x74
-	virtual void vfn_0x78_0049EF60();
-	virtual void vfn_0x7c_0049EF60();
-	virtual bool IsFlagSet(int flag);                                // +0x80
-};
+#include "cRZCriticalSection.h"
+#include "cISC4Occupant.h"
 
 // An entry is the occupant_0049EF60's address; bit 0 is set when the occupant_0049EF60 covers a single cell.
 typedef std::list<unsigned int> CellOccupantList_0049EF60;
@@ -48,13 +12,6 @@ struct IsOccupant_0049EF60
 	unsigned int occupant_0049EF60;
 	IsOccupant_0049EF60(unsigned int o) : occupant_0049EF60(o) {}
 	bool operator()(unsigned int entry) const { return occupant_0049EF60 == (entry & ~1u); }
-};
-
-struct cRZCriticalSection
-{
-	virtual void vfn_0x00_0049EF60();
-	virtual void Lock();     // +0x04
-	virtual void Unlock();   // +0x08
 };
 
 class cOccupantGrid_0049EF60
@@ -78,31 +35,31 @@ public:
 	virtual void PositionToCell_0049EF60(float x, float z, int *cellX, int *cellZ);   // +0x3c
 
 	void PositionToCell8_0049EF60(float x, float z, unsigned char *cellX, unsigned char *cellZ);   // 0x49DAC0
-	bool AddOccupant(cISC4Occupant_0049EF60 *occupant_0049EF60, unsigned int messageData);
+	bool AddOccupant(cISC4Occupant *occupant_0049EF60, unsigned int messageData);
 
 private:
 	char pad_0x04[0x10];
 	cRZCriticalSection criticalSection;                      // +0x14
-	char pad_0x18[0x20];
+	char pad_0x1c[0x1c];
 	std::vector<std::vector<CellOccupantList_0049EF60 *> > cells;     // +0x38
 };
 
 #pragma code_seg(".text$0049EF60")
-bool cOccupantGrid_0049EF60::AddOccupant(cISC4Occupant_0049EF60 *occupant_0049EF60, unsigned int messageData)
+bool cOccupantGrid_0049EF60::AddOccupant(cISC4Occupant *occupant_0049EF60, unsigned int messageData)
 {
 	bool added = false;
 	if (occupant_0049EF60 && !occupant_0049EF60->IsFlagSet(1))
 	{
 		criticalSection.Lock();
 		occupant_0049EF60->AddRef();
-		occupant_0049EF60->vfn_0x0c();
-		if (occupant_0049EF60->vfn_0x18())
+		occupant_0049EF60->Init();
+		if (occupant_0049EF60->AsPropertyHolder())
 		{
 			bool firstCell = true;
 			unsigned char rect[4];
 			{
 				float low[3], high[3];
-				occupant_0049EF60->GetBoundingBox(low, high);
+				occupant_0049EF60->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(low), reinterpret_cast<cS3DVector3 *>(high));
 				if (high[0] - low[0] > 1.0f)
 				{
 					low[0] += 0.1f;

@@ -1,12 +1,5 @@
-typedef unsigned int uint32_t;
-#define VFN4_004BC870(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
+#include "cISC4View3DWin.h"
 class cISTETerrain_004BC870;
-class cISC4View3DWin_004BC870
-{
-public:
-	VFN4_004BC870(0x0) VFN4_004BC870(0x1) VFN4_004BC870(0x2) VFN4_004BC870(0x3) VFN4_004BC870(0x4) VFN4_004BC870(0x5) VFN4_004BC870(0x6) VFN4_004BC870(0x7) VFN4_004BC870(0x8)
-	virtual bool PickTerrain(int x, int y, float *position, bool snap);   // +0x90
-};
 
 class cSC4GameOfLifeSimulator_004BC870
 {
@@ -37,7 +30,7 @@ public:
 protected:
 	bool mInitialized;                                    // +0x04
 	char pad_0x05[0x17];
-	cISC4View3DWin_004BC870 *mView3D;                              // +0x1c
+	cISC4View3DWin *mView3D;                              // +0x1c
 	char pad_0x20[8];
 };
 class cSC4ViewInputControlGameOfLife_004BC870 : public cSC4ViewInputControl_004BC870

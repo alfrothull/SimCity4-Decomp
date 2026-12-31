@@ -1,7 +1,7 @@
 // flags:
 #include <list>
-typedef unsigned int uint32_t;
-typedef __int64 int64_t;
+#include "cISC4Lot.h"
+#include "cISC4TrafficSource.h"
 
 struct cSC4LimitTimer_0071E1B0 { int64_t deadline; };
 int64_t ReadTimeStamp_0071E1B0();
@@ -63,15 +63,6 @@ struct cTimeBudget_0071E1B0
 	}
 };
 
-class cISC4TrafficSource_0071E1B0
-{
-public:
-	virtual bool QueryInterface(uint32_t id, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0071E1B0();
-	virtual void vfn_0x10();
-};
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -94,41 +85,30 @@ private:
 };
 // The two lists that the queue walks hold different object types; only the used slots are known.
 #define SLOT_0071E1B0(n) virtual void vfn_0x##n();
-#define SLOT4_0071E1B0(n) SLOT_0071E1B0(n##0) SLOT_0071E1B0(n##4) SLOT_0071E1B0(n##8) SLOT_0071E1B0(n##c)
-class cISC4Lot_0071E1B0
-{
-public:
-	SLOT_0071E1B0(00)
-	virtual uint32_t AddRef();
-	SLOT_0071E1B0(08) SLOT_0071E1B0(0c)
-	virtual cISC4TrafficSource_0071E1B0 *AsTrafficSource();                // +0x10
-	SLOT_0071E1B0(14) SLOT_0071E1B0(18) SLOT_0071E1B0(1c) SLOT4_0071E1B0(2) SLOT4_0071E1B0(3) SLOT4_0071E1B0(4) SLOT_0071E1B0(50)
-	virtual void GetLocation(int &x, int &z);               // +0x54
-};
 class cISC4TransitObject_0071E1B0
 {
 public:
 	SLOT_0071E1B0(00)
 	virtual uint32_t AddRef();
 	SLOT_0071E1B0(08) SLOT_0071E1B0(0c)
-	virtual cISC4TrafficSource_0071E1B0 *vfn_0x10();                // +0x10
+	virtual cISC4TrafficSource *vfn_0x10();                // +0x10
 	SLOT_0071E1B0(14)
 	virtual void GetCell(int &x, int &z);               // +0x18
 };
-struct cLotRange_0071E1B0 { std::list<cISC4Lot_0071E1B0 *>::iterator current; std::list<cISC4Lot_0071E1B0 *> *lots; };
+struct cLotRange_0071E1B0 { std::list<cISC4Lot *>::iterator current; std::list<cISC4Lot *> *lots; };
 class cOccupantQueue_0071E1B0
 {
 public:
 	// In-class copy of 0x007107F0 (integrated, not byte-verified here): the occupant pointer stays in a register over
 	// unrelated calls in the binary although its address is passed, so the body was visible.
-	bool GetNext(cISC4TrafficSource_0071E1B0 **occupant, short &x, short &z)
+	bool GetNext(cISC4TrafficSource **occupant, short &x, short &z)
 	{
 		int cellX, cellZ;
 		if (!mLotsDone)
 		{
 			if (mLots->lots && mLots->current != mLots->lots->end())
 			{
-				cISC4Lot_0071E1B0 *lot = *mLots->current++;
+				cISC4Lot *lot = *mLots->current++;
 				lot->GetLocation(cellX, cellZ);
 				x = cellX;
 				z = cellZ;
@@ -163,7 +143,7 @@ class cSC4TrafficSimulator_0071E1B0
 public:
 	bool WorkOnConfirmTrips(const cSC4LimitTimer_0071E1B0 &timer);
 private:
-	void ConfirmTrips_0071E1B0(cISC4TrafficSource_0071E1B0 *occupant);         // 0x0071D920
+	void ConfirmTrips_0071E1B0(cISC4TrafficSource *occupant);         // 0x0071D920
 	char pad_0x000[0x83c];
 	int mConfirmX;                                      // +0x83c
 	int mConfirmZ;                                      // +0x840
@@ -177,7 +157,7 @@ bool cSC4TrafficSimulator_0071E1B0::WorkOnConfirmTrips(const cSC4LimitTimer_0071
 {
 	static cTimeSlice_0071E1B0 slice;
 	cTimeBudget_0071E1B0 budget_0071E1B0(timer, &slice);
-	cRZAutoRefCount<cISC4TrafficSource_0071E1B0> occupant;
+	cRZAutoRefCount<cISC4TrafficSource> occupant;
 
 	while (!budget_0071E1B0.IsExpired())
 	{
@@ -186,7 +166,7 @@ bool cSC4TrafficSimulator_0071E1B0::WorkOnConfirmTrips(const cSC4LimitTimer_0071
 			return true;
 		mCellX = mConfirmX = x;
 		mCellZ = mConfirmZ = z;
-		occupant->vfn_0x10();
+		occupant->UpdateTrafficVolume();
 		ConfirmTrips_0071E1B0(occupant);
 	}
 	return false;

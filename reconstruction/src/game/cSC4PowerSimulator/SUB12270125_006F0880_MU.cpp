@@ -2,27 +2,11 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
+#include "cIGZIStream.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
 
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef int int32_t;
-typedef __int64 int64_t;
-
-class cIGZIStream_006F0880 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006F0880();
-	virtual bool GetSint8_006F0880(char &value);         // +0x10
-	virtual bool GetUint8(uint8_t &value);      // +0x14
-	virtual bool GetSint16(short &value);       // +0x18
-	virtual bool GetUint16(uint16_t &value);    // +0x1c
-	virtual bool GetSint32(int32_t &value);     // +0x20
-	virtual bool GetUint32(uint32_t &value);    // +0x24
-	virtual bool GetSint64(int64_t &value);     // +0x28
-	virtual bool GetUint64_006F0880(unsigned __int64 &value);   // +0x2c
-	virtual bool GetFloat32(float &value);      // +0x30
-};
-class cIGZOStream_006F0880;
+class cIGZOStream;
 class cISC4DepartmentBudget_006F0880;
 class cISC4SimGrid_006F0880;
 class cISC4PowerPlant_006F0880;
@@ -33,20 +17,9 @@ class cISC4PowerSimulator_006F0880 : public cIGZUnknown
 public:
 	virtual bool Init();
 };
-class cIGZMessage2_006F0880;
-class cIGZMessageTarget2_006F0880 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_006F0880 *message);   // +0x0c
-};
-class cIGZSerializable_006F0880 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_006F0880 &stream);
-	virtual bool Read(cIGZIStream_006F0880 &stream);   // +0x10
-};
+class cIGZMessage2;
 
-bool ReadGZSerializable_006F0880(cIGZIStream_006F0880 &stream, uint32_t iid, void **object, int flags);   // 0x005D9730
+bool ReadGZSerializable_006F0880(cIGZIStream &stream, uint32_t iid, void **object, int flags);   // 0x005D9730
 
 // a map of rows; the game's resize takes the new row by reference. Its body is visible (from the asm at
 // 0x004623F0, not byte-verified): the original does not destroy the empty row after the call.
@@ -77,16 +50,16 @@ struct SC4Percentage_006F0880
 	SC4Percentage_006F0880 &operator=(float v) { value = v; return *this; }
 };
 
-class cSC4PowerSimulator_006F0880 : public cISC4PowerSimulator_006F0880, public cIGZMessageTarget2_006F0880, public cIGZSerializable_006F0880
+class cSC4PowerSimulator_006F0880 : public cISC4PowerSimulator_006F0880, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Init();
-	virtual bool DoMessage(cIGZMessage2_006F0880 *message);
-	virtual bool Write(cIGZOStream_006F0880 &stream);
-	virtual bool Read(cIGZIStream_006F0880 &stream);
+	virtual bool DoMessage(cIGZMessage2 *message);
+	virtual bool Write(cIGZOStream &stream);
+	virtual bool Read(cIGZIStream &stream);
 
 private:
 	bool isActive;                       // +0x0c
@@ -128,7 +101,7 @@ private:
 };
 
 #pragma code_seg(".text$006F0880")
-bool cSC4PowerSimulator_006F0880::Read(cIGZIStream_006F0880 &stream)
+bool cSC4PowerSimulator_006F0880::Read(cIGZIStream &stream)
 {
 	isInitialized = true;
 	uint16_t version;

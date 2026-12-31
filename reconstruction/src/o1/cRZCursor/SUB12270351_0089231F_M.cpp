@@ -7,6 +7,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZGraphicSystem.h"
 
 struct cGZPixelFormat   // 8 bytes, passed by value
 {
@@ -39,14 +40,6 @@ public:
 	virtual int GetPitch();                                            // +0x8c
 };
 
-class cIGZGraphicSystem
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool CreateBuffer(cIGZImage **out);   // +0x0c
-};
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 bool RZStringToEncoding(const cIGZString *src, cIGZString *dest, int encoding);   // 0x0091152F
@@ -124,7 +117,7 @@ bool cCursorObj::LoadCursor(const cIGZString &path)
 					header.biYPelsPerMeter = 0;
 					header.biClrUsed = 0;
 					header.biClrImportant = 0;
-					if (RZGetGraphicSystem()->CreateBuffer(&image))
+					if (RZGetGraphicSystem()->CreateBuffer(reinterpret_cast<cIGZBuffer **>(&image)))
 					{
 						int width = header.biWidth;
 						int height = header.biHeight;

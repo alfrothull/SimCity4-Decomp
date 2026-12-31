@@ -4,6 +4,9 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZWin.h"
+#include "cIGZWinGen.h"
 
 struct cGZBufferColorType_007E8510_007E8510
 {
@@ -54,11 +57,6 @@ public:
 	virtual void vfn_0x6c_007E8510();
 	virtual void vfn_0x70_007E8510();
 	virtual void Blt(cISGLBuffer_007E8510_007E8510 *source, const cRZRect *from, const cRZRect *to, int unknown);   // 0x74
-};
-class cIGZGraphicSystem_007E8510_007E8510 : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(cIGZBuffer_007E8510_007E8510 **buffer);   // 0x0c
 };
 class cISC4MayorRating_007E8510_007E8510 : public cIGZUnknown
 {
@@ -123,113 +121,14 @@ public:
 	virtual void vfn_0xc8_007E8510();
 	virtual cISC4MayorRating_007E8510_007E8510 *GetAuraSimulator();   // 0xcc
 };
-class cIGZWin_007E8510_007E8510 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007E8510();
-	virtual void vfn_0x10_007E8510();
-	virtual void vfn_0x14_007E8510();
-	virtual void vfn_0x18_007E8510();
-	virtual void vfn_0x1c_007E8510();
-	virtual void vfn_0x20_007E8510();
-	virtual void vfn_0x24_007E8510();
-	virtual void vfn_0x28_007E8510();
-	virtual void vfn_0x2c_007E8510();
-	virtual void vfn_0x30_007E8510();
-	virtual void vfn_0x34_007E8510();
-	virtual void vfn_0x38_007E8510();
-	virtual void vfn_0x3c_007E8510();
-	virtual void vfn_0x40_007E8510();
-	virtual void vfn_0x44_007E8510();
-	virtual void vfn_0x48_007E8510();
-	virtual void vfn_0x4c_007E8510();
-	virtual void vfn_0x50_007E8510();
-	virtual void vfn_0x54_007E8510();
-	virtual void vfn_0x58_007E8510();
-	virtual void vfn_0x5c_007E8510();
-	virtual void vfn_0x60_007E8510();
-	virtual void vfn_0x64_007E8510();
-	virtual void vfn_0x68_007E8510();
-	virtual void vfn_0x6c_007E8510();
-	virtual void vfn_0x70_007E8510();
-	virtual void vfn_0x74_007E8510();
-	virtual void vfn_0x78_007E8510();
-	virtual void vfn_0x7c_007E8510();
-	virtual void vfn_0x80_007E8510();
-	virtual void vfn_0x84_007E8510();
-	virtual void vfn_0x88_007E8510();
-	virtual void vfn_0x8c_007E8510();
-	virtual void vfn_0x90_007E8510();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **child);   // 0x94
-	virtual void vfn_0x98_007E8510();
-	virtual void vfn_0x9c_007E8510();
-	virtual void vfn_0xa0_007E8510();
-	virtual void vfn_0xa4_007E8510();
-	virtual void vfn_0xa8_007E8510();
-	virtual void vfn_0xac_007E8510();
-	virtual void vfn_0xb0_007E8510();
-	virtual void vfn_0xb4_007E8510();
-	virtual void vfn_0xb8_007E8510();
-	virtual void vfn_0xbc_007E8510();
-	virtual void vfn_0xc0_007E8510();
-	virtual void vfn_0xc4_007E8510();
-	virtual void vfn_0xc8_007E8510();
-	virtual void SetW(int width);   // 0xcc
-	virtual void vfn_0xd0_007E8510();
-	virtual void vfn_0xd4_007E8510();
-	virtual void vfn_0xd8_007E8510();
-	virtual void vfn_0xdc_007E8510();
-	virtual void GZWinMoveTo(int x, int y);   // 0xe0
-	virtual void vfn_0xe4_007E8510();
-	virtual void vfn_0xe8_007E8510();
-	virtual void vfn_0xec_007E8510();
-	virtual void vfn_0xf0_007E8510();
-	virtual void vfn_0xf4_007E8510();
-	virtual void vfn_0xf8_007E8510();
-	virtual void vfn_0xfc_007E8510();
-	virtual void vfn_0x100_007E8510();
-	virtual void vfn_0x104_007E8510();
-	virtual void vfn_0x108_007E8510();
-	virtual void vfn_0x10c_007E8510();
-	virtual void vfn_0x110_007E8510();
-	virtual void ShowWindow();   // 0x114
-	virtual void HideWindow();   // 0x118
-	virtual void vfn_0x11c_007E8510();
-	virtual void vfn_0x120_007E8510();
-	virtual void vfn_0x124_007E8510();
-	virtual void vfn_0x128_007E8510();
-	virtual void vfn_0x12c_007E8510();
-	virtual void vfn_0x130_007E8510();
-	virtual void vfn_0x134_007E8510();
-	virtual void vfn_0x138_007E8510();
-	virtual void vfn_0x13c_007E8510();
-	virtual void vfn_0x140_007E8510();
-	virtual void vfn_0x144_007E8510();
-	virtual void vfn_0x148_007E8510();
-	virtual void vfn_0x14c_007E8510();
-	virtual void vfn_0x150_007E8510();
-	virtual void vfn_0x154_007E8510();
-	virtual void vfn_0x158_007E8510();
-	virtual void vfn_0x15c_007E8510();
-	virtual void vfn_0x160_007E8510();
-	virtual void vfn_0x164_007E8510();
-	virtual void vfn_0x168_007E8510();
-	virtual void vfn_0x16c_007E8510();
-	virtual void InvalidateSelfAndParents();   // 0x170
-};
 // the toolbar window (0x5386d516) and a picture on it (0xc12cea13)
-class cIGZWinGen_007E8510_007E8510 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin_007E8510_007E8510 *AsIGZWin();   // 0x0c
-};
 class cIGZWinBMP_007E8510_007E8510 : public cIGZUnknown
 {
 public:
-	virtual cIGZWin_007E8510_007E8510 *AsGZWin();   // 0x0c
+	virtual cIGZWin *AsGZWin();   // 0x0c
 	virtual void SetImage(cIGZBuffer_007E8510_007E8510 *image);   // 0x10
 };
-extern cIGZGraphicSystem_007E8510_007E8510 *DAT_00b43c9c_007E8510;
+extern cIGZGraphicSystem *DAT_00b43c9c_007E8510;
 extern cISC4City_007E8510_007E8510 *DAT_00b43cec_007E8510;
 
 // a picture loaded from the resource files (layout from its constructor 0x00602B70
@@ -248,7 +147,7 @@ class cIWinPart_0x00_007E8510_007E8510 { public: virtual void vfn_0x00_007E8510(
 class cIWinPart_0x04_007E8510_007E8510 { public: virtual void vfn_0x00_p04_007E8510(); };
 class cIWinPart_0x08_007E8510_007E8510 { public: virtual void vfn_0x00_p08_007E8510(); };
 class cSC4View3DWin_007E8510_007E8510 : public cIWinPart_0x00_007E8510_007E8510, public cIWinPart_0x04_007E8510_007E8510,
-	public cIWinPart_0x08_007E8510_007E8510, public cIGZWin_007E8510_007E8510
+	public cIWinPart_0x08_007E8510_007E8510, public cIGZWin
 {
 public:
 	void UpdateMayorRatingBar();
@@ -265,7 +164,7 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 {
 	cSLBuffer_007E8510_007E8510 bar(0, 0x46a006b0, 0x14015549, 1, 0);
 	cRZAutoRefCount<cIGZBuffer_007E8510_007E8510> image;
-	if (DAT_00b43c9c_007E8510->CreateBuffer(&image.p)
+	if (DAT_00b43c9c_007E8510->CreateBuffer(reinterpret_cast<cIGZBuffer **>(&image.p))
 		&& image->Init(bar.buffer->Width(), bar.buffer->Height(), cGZBufferColorType_007E8510_007E8510(1, 0)))
 	{
 		__int64 rating = (__int64)DAT_00b43cec_007E8510->GetAuraSimulator()->GetRating() + 100;
@@ -290,7 +189,7 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 		}
 
 		cRZAutoRefCount<cIGZWinBMP_007E8510_007E8510> picture;
-		cRZAutoRefCount<cIGZWinGen_007E8510_007E8510> toolbar;
+		cRZAutoRefCount<cIGZWinGen> toolbar;
 		if (GetChildAsRecursive(0xe9889775, 0x5386d516, toolbar.AsPPVoid())
 			&& toolbar->AsIGZWin()->GetChildAsRecursive(0x8a517556, 0xc12cea13, picture.AsPPVoid()))
 			picture->SetImage(image);

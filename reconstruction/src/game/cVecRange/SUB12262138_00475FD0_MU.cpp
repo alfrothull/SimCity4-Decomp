@@ -1,28 +1,18 @@
 #include <list>
 #include "gzcom.h"
+#include "cRZDate.h"
 
-class cRZDate_00475FD0
-{
-public:
-	cRZDate_00475FD0();                                                   // 0x0091307C
-	virtual void vfn_0x00_00475FD0();
-	uint32_t Month() const;                                      // 0x0091286F
-	uint32_t Year() const;                                       // 0x009128A3
-	void Set(uint32_t month, uint32_t day, uint32_t year);       // 0x00913113
-
-	uint32_t dateNumber;
-};
 struct HistSample_00475FD0
 {
 	int value;
-	cRZDate_00475FD0 date;
+	cRZDate date;
 };
 typedef std::list<HistSample_00475FD0> HistSampleList_00475FD0;
 // a range of samples in a history list
 class cSC4HistoryRange_00475FD0
 {
 public:
-	bool Coalesce(uint32_t id, const cRZDate_00475FD0 &from, const cRZDate_00475FD0 &to, int period);
+	bool Coalesce(uint32_t id, const cRZDate &from, const cRZDate &to, int period);
 
 	HistSampleList_00475FD0::iterator mBegin;
 	HistSampleList_00475FD0::iterator mEnd;
@@ -31,7 +21,7 @@ public:
 
 private:
 	// keeps one sample of [first, last), dated `date`
-	void CoalesceSamples_00475FD0(HistSampleList_00475FD0::iterator first, HistSampleList_00475FD0::iterator last, const cRZDate_00475FD0 &date)
+	void CoalesceSamples_00475FD0(HistSampleList_00475FD0::iterator first, HistSampleList_00475FD0::iterator last, const cRZDate &date)
 	{
 		first->date = date;
 		if (first != mList->end())
@@ -42,11 +32,11 @@ private:
 };
 #pragma code_seg(".text$00475FD0")
 // leaves one sample per month (0), half year (1), year (2) or five years (3)
-bool cSC4HistoryRange_00475FD0::Coalesce(uint32_t id, const cRZDate_00475FD0 &from, const cRZDate_00475FD0 &to, int period)
+bool cSC4HistoryRange_00475FD0::Coalesce(uint32_t id, const cRZDate &from, const cRZDate &to, int period)
 {
 	HistSampleList_00475FD0::iterator first = mEnd;
 	uint32_t current = (uint32_t)-1000;
-	cRZDate_00475FD0 date;
+	cRZDate date;
 	for (HistSampleList_00475FD0::iterator it = mBegin; it != mEnd; ++it)
 	{
 		uint32_t key = (uint32_t)-1000;
@@ -64,7 +54,7 @@ bool cSC4HistoryRange_00475FD0::Coalesce(uint32_t id, const cRZDate_00475FD0 &fr
 			break;
 		case 1:
 		{
-			const cRZDate_00475FD0 &sampleDate = it->date;
+			const cRZDate &sampleDate = it->date;
 			key = (sampleDate.Month() - 1) / 6 + sampleDate.Year() * 2;
 		}
 			if (first == mEnd)

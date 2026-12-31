@@ -1,7 +1,6 @@
 //@@block 0072B480
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4City.h"
 
 struct sFloatRect_0072B480
 {
@@ -32,24 +31,6 @@ struct cISC4LotConfiguration_0072B480
 	virtual void vfn_0x20(); virtual void vfn_0x24_0072B480(); virtual void vfn_0x28_0072B480(); virtual void vfn_0x2c_0072B480(); virtual void vfn_0x30_0072B480(); virtual void vfn_0x34_0072B480(); virtual void vfn_0x38_0072B480(); virtual void vfn_0x3c_0072B480();
 	virtual void vfn_0x40_0072B480(); virtual void vfn_0x44_0072B480(); virtual void vfn_0x48_0072B480(); virtual void vfn_0x4c_0072B480(); virtual void vfn_0x50_0072B480(); virtual void vfn_0x54_0072B480(); virtual void vfn_0x58_0072B480();
 	virtual const std::vector<sLotObject_0072B480> *GetLotConfigurationObjectArray();   // +0x5c
-};
-struct cISC4City_0072B480
-{
-	virtual void vfn_0x00_0072B480(); virtual void vfn_0x04_0072B480(); virtual void vfn_0x08_0072B480(); virtual void vfn_0x0c_0072B480(); virtual void vfn_0x10_0072B480(); virtual void vfn_0x14_0072B480(); virtual void vfn_0x18_0072B480(); virtual void vfn_0x1c_0072B480();
-	virtual void vfn_0x20(); virtual void vfn_0x24_0072B480(); virtual void vfn_0x28_0072B480(); virtual void vfn_0x2c_0072B480(); virtual void vfn_0x30_0072B480(); virtual void vfn_0x34_0072B480(); virtual void vfn_0x38_0072B480(); virtual void vfn_0x3c_0072B480();
-	virtual void vfn_0x40_0072B480(); virtual void vfn_0x44_0072B480(); virtual void vfn_0x48_0072B480(); virtual void vfn_0x4c_0072B480(); virtual void vfn_0x50_0072B480(); virtual void vfn_0x54_0072B480(); virtual void vfn_0x58_0072B480(); virtual void vfn_0x5c_0072B480();
-	virtual void vfn_0x60_0072B480(); virtual void vfn_0x64_0072B480(); virtual void vfn_0x68_0072B480(); virtual void vfn_0x6c_0072B480(); virtual void vfn_0x70_0072B480(); virtual void vfn_0x74_0072B480(); virtual void vfn_0x78_0072B480(); virtual void vfn_0x7c_0072B480();
-	virtual void vfn_0x80_0072B480(); virtual void vfn_0x84_0072B480(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90_0072B480(); virtual void vfn_0x94_0072B480(); virtual void vfn_0x98_0072B480(); virtual void vfn_0x9c_0072B480();
-	virtual void vfn_0xa0_0072B480(); virtual void vfn_0xa4_0072B480(); virtual void vfn_0xa8_0072B480(); virtual void vfn_0xac_0072B480(); virtual void vfn_0xb0_0072B480(); virtual void vfn_0xb4_0072B480(); virtual void vfn_0xb8_0072B480(); virtual void vfn_0xbc_0072B480();
-	virtual void vfn_0xc0_0072B480(); virtual void vfn_0xc4_0072B480(); virtual void vfn_0xc8_0072B480(); virtual void vfn_0xcc_0072B480(); virtual void vfn_0xd0_0072B480(); virtual void vfn_0xd4_0072B480(); virtual void vfn_0xd8_0072B480(); virtual void vfn_0xdc_0072B480();
-	virtual void vfn_0xe0_0072B480(); virtual void vfn_0xe4_0072B480(); virtual void vfn_0xe8_0072B480(); virtual void vfn_0xec_0072B480(); virtual void vfn_0xf0_0072B480(); virtual void vfn_0xf4_0072B480(); virtual void vfn_0xf8_0072B480(); virtual void vfn_0xfc_0072B480();
-	virtual void vfn_0x100_0072B480(); virtual void vfn_0x104_0072B480(); virtual void vfn_0x108_0072B480(); virtual void vfn_0x10c_0072B480(); virtual void vfn_0x110_0072B480(); virtual void vfn_0x114_0072B480(); virtual void vfn_0x118_0072B480(); virtual void vfn_0x11c_0072B480();
-	virtual void vfn_0x120_0072B480(); virtual void vfn_0x124_0072B480(); virtual void vfn_0x128_0072B480(); virtual void vfn_0x12c_0072B480(); virtual void vfn_0x130_0072B480(); virtual void vfn_0x134_0072B480(); virtual void vfn_0x138_0072B480(); virtual void vfn_0x13c_0072B480();
-	virtual void vfn_0x140_0072B480(); virtual void vfn_0x144_0072B480(); virtual void vfn_0x148_0072B480(); virtual void vfn_0x14c_0072B480(); virtual void vfn_0x150_0072B480(); virtual void vfn_0x154_0072B480(); virtual void vfn_0x158_0072B480(); virtual void vfn_0x15c_0072B480();
-	virtual void vfn_0x160_0072B480(); virtual void vfn_0x164_0072B480(); virtual void vfn_0x168_0072B480(); virtual void vfn_0x16c_0072B480(); virtual void vfn_0x170_0072B480(); virtual void vfn_0x174_0072B480(); virtual void vfn_0x178_0072B480();
-	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
-	virtual void vfn_0x180_0072B480(); virtual void vfn_0x184_0072B480(); virtual void vfn_0x188_0072B480();
-	virtual bool CellIsInBounds(int x, int z);        // +0x18c
 };
 struct cISC4OccupantManager_0072B480
 {
@@ -107,7 +88,7 @@ public:
 	virtual void vfn_0x20();
 	virtual bool IsOccupied_0072B480(int x, int z);            // +0x24
 	char pad_0x04[0x20];
-	cISC4City_0072B480 *city;                                  // +0x24
+	cISC4City *city;                                  // +0x24
 	char pad_0x28[0xc];
 	cISC4OccupantManager_0072B480 *occupantManager;            // +0x34
 	int CheckPlacement(sCellRect_0072B480 lotCells, int rotation, cISC4LotConfiguration_0072B480 *lot);

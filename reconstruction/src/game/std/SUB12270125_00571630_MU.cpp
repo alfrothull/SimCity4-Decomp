@@ -1,5 +1,6 @@
 // cSC4Watercraft helper: list the cells along one edge of the visible cell rectangle (side taken modulo 4). Names inferred from the callees.
 #include <vector>
+#include "cS3DVector3.h"
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot, __COUNTER__)();
@@ -13,11 +14,6 @@ struct cSC4City_00571630 { V64 V16 V16 V1 virtual void CellCenterToPosition(int 
 extern cSC4TrafficNetworkMap_00571630 *g_b43d54_00571630;
 extern cSTETerrain_00571630 *g_b43cf4_00571630;
 extern cSC4City_00571630 *g_b43cec_00571630;
-struct cS3DVector3_00571630
-{
-	float x, y, z;
-	cS3DVector3_00571630(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 struct SC4Point_00571630
 {
 	int x, z;
@@ -30,7 +26,7 @@ void __stdcall Fn571630_00571630(int &side, std::vector<SC4Point_00571630> &out)
 {
 	side %= 4;
 	cRect_00571630 cells = g_b43d54_00571630->GetVisibleCellRect();
-	cS3DVector3_00571630 position(0.0f, g_b43cf4_00571630->GetSeaLevel(), 0.0f);   // filled by the call below, not used afterwards
+	cS3DVector3 position(0.0f, g_b43cf4_00571630->GetSeaLevel(), 0.0f);   // filled by the call below, not used afterwards
 	float top = (float)cells.top;
 	float left = (float)cells.left;
 	cSC4City_00571630 *city = g_b43cec_00571630;

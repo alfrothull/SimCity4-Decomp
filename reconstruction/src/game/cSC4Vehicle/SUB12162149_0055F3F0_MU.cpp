@@ -1,4 +1,6 @@
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+#include "cS3DVector3.h"
+
 template <class T> struct W_prmw_0055F3F0 { T v; W_prmw_0055F3F0() {} W_prmw_0055F3F0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0055F3F0 &operator=(T x) { v = x; return *this; } };
 // ---- end generated types ----
 //@@block 0055F3F0
@@ -15,9 +17,8 @@ struct Audio_0055F3F0 { V4 V1 V1 V1 virtual void Get(const char*, Sound_0055F3F0
 struct CityMgr_0055F3F0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void Cell(float, float, int*, int*); };
 struct TM_0055F3F0 { int CreateAccident(void* who, int kind, int ms); };
 struct Xf_0055F3F0 { char a, b; short s; float m[9]; float pos[3]; float scale; };
-struct V3f_0055F3F0 { float x, y, z; V3f_0055F3F0() {} V3f_0055F3F0(float v) : x(v), y(v), z(v) {} };
 // 3x3 matrix whose rows are all (v, v, v)
-struct Mat3_0055F3F0 { V3f_0055F3F0 r0_0055F3F0, r1_0055F3F0, r2_0055F3F0; Mat3_0055F3F0(float v) : r0_0055F3F0(v), r1_0055F3F0(v), r2_0055F3F0(v) {} };
+struct Mat3_0055F3F0 { cS3DVector3 r0_0055F3F0, r1_0055F3F0, r2_0055F3F0; Mat3_0055F3F0(float v) : r0_0055F3F0(v), r1_0055F3F0(v), r2_0055F3F0(v) {} };
 extern float DAT_00b22978_0055F3F0;   // fill value for the alignment matrix
 
 extern Audio_0055F3F0* DAT_00b43d1c_0055F3F0;

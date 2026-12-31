@@ -6,12 +6,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include "gzcom.h"
-
-class cIGZExceptionNotification : public cIGZUnknown
-{
-public:
-	virtual bool Notify(char const *exceptionText, int address) = 0;
-};
+#include "cIGZExceptionNotification.h"
 
 class cRZExceptionNotification : public cIGZExceptionNotification
 {

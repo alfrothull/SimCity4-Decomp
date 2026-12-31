@@ -23,4 +23,5 @@ R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ID@Z
 R ?resize@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXID@Z
 R ??_C@_03NFKEKGGK@all?$AA@
+R ??0cRZString@@QAE@XZ
 N ??0cRZString@@QAE@XZ ??0cRZString@@QAE@XZ$D

@@ -1,4 +1,6 @@
 // cSTEVolcanoLava_0075D050: draws the visible lava rows through the vertex buffer. Members as in the constructor 0075E820.
+#include "SC4DrawContext.h"
+
 struct tSurfacePoint_0075D050                 // 0x20 bytes
 {
 	float x, y, z;
@@ -10,8 +12,6 @@ struct cCellRect_0075D050
 {
 	int left, top, right, bottom;
 };
-
-class SC4DrawContext_0075D050;
 
 class cSTEVertBufExtn_0075D050
 {
@@ -28,7 +28,7 @@ extern unsigned short DAT_00b4c8d0_0075D050[];  // indices of one row
 class cSTEVolcanoLava_0075D050
 {
 public:
-	void DrawSurface(SC4DrawContext_0075D050 *context, cSTEVertBufExtn_0075D050 *vertexBuffer);
+	void DrawSurface(SC4DrawContext *context, cSTEVertBufExtn_0075D050 *vertexBuffer);
 
 private:
 	// Inline test of a vertex and the one in the next row. Written directly into the loop's `if`, the same condition puts the
@@ -49,7 +49,7 @@ private:
 };
 
 #pragma code_seg(".text$0075D050")
-void cSTEVolcanoLava_0075D050::DrawSurface(SC4DrawContext_0075D050 *context, cSTEVertBufExtn_0075D050 *vertexBuffer)
+void cSTEVolcanoLava_0075D050::DrawSurface(SC4DrawContext *context, cSTEVertBufExtn_0075D050 *vertexBuffer)
 {
 	DAT_00b4c8b4_0075D050 = mSurfacePoints;
 	vertexBuffer->SetIndices(DAT_00b4c8d0_0075D050, false);

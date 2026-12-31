@@ -1,13 +1,5 @@
-class cSpinTimer
-{
-public:
-	cSpinTimer(int mode);
-	int mode;
-	int pad;
-	unsigned __int64 start;
-	unsigned __int64 total;
-};
-struct Vec3_004D9430 { float x, y, z; Vec3_004D9430(const float &v) : x(v), y(v), z(v) {} };
+#include "cS3DVector3.h"
+#include "cRZTimer.h"
 extern float g_zeroVec_004D9430;   // 0x00B21928
 extern float g_zero_004D9430;
 void *operator_new_004D9430(unsigned n);
@@ -47,16 +39,16 @@ struct G224J_P_004D9430 : cBase5FB_004D9430, Msgr_004D9430 {
     char pad_0xad[0xb4 - 0xad];
     bool fb4_004D9430;
     char pad_0xb5[0xc0-0xb5];
-    cSpinTimer t1;
+    cRZTimer t1;
     bool fd8_004D9430;
     float fdc_004D9430, fe0_004D9430, fe4_004D9430;
     int fe8_004D9430;
     int fec_004D9430;
-    Vec3_004D9430 pos;
+    cS3DVector3 pos;
     int ffc_004D9430;
     int f100_004D9430;
     int pad9;
-    cSpinTimer t2;
+    cRZTimer t2;
     int f120_004D9430;
     int pad10;
     List_004D9430 lst;

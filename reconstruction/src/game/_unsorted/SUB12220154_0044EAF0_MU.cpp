@@ -7,6 +7,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
 
 class cRZIniFile_0044EAF0                                                 // 0x3C bytes
 {
@@ -15,12 +16,6 @@ public:
 	~cRZIniFile_0044EAF0();                                               // 0x91CDE3
 	bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // 0x91CBB3
 	char pad_0x00[0x3c];
-};
-class cIGZCOM
-{
-public:
-	virtual void vfn_0x00_0044EAF0(); virtual void vfn_0x04_0044EAF0(); virtual void vfn_0x08_0044EAF0(); virtual void vfn_0x0c_0044EAF0(); virtual void vfn_0x10_0044EAF0();
-	virtual bool AddLibrary(const cIGZString &path);             // +0x14
 };
 cIGZCOM *RZGetFrameworkCOM_0044EAF0();                                    // 0x90DDF1
 bool FileExists(const cIGZString &path);                         // 0x919E96

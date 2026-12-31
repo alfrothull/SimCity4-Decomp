@@ -1,31 +1,7 @@
 // flags: game
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-class cISC4BudgetSimulator_007641F0 : public cIGZUnknown
-{
-public:
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool SetTotalFunds_007641F0(__int64 funds);
-	virtual __int64 GetTotalFunds();                       // +0x18
-	virtual bool DepositFunds_007641F0(__int64 funds);
-	virtual bool WithdrawFunds_007641F0(__int64 funds);
-	virtual __int64 GetMinAllowableFunds_007641F0();
-	virtual __int64 GetYTDIncome_007641F0();
-	virtual __int64 GetEstIncome_007641F0();
-	virtual __int64 GetYTDExpenses_007641F0();
-	virtual __int64 GetEstExpenses_007641F0();
-	virtual __int64 GetTotalMonthlyExpense();              // +0x38
-	virtual __int64 GetTotalYearlyExpense();               // +0x3c
-	virtual __int64 GetTotalMonthlyIncome();               // +0x40
-	virtual __int64 GetTotalYearlyIncome();                // +0x44
-	virtual __int64 GetTaxIncome_007641F0(int zone) const;
-	virtual __int64 GetTaxIncome_007641F0() const;
-	virtual void SetTotalMonthlyExpense_007641F0(__int64 funds);
-	virtual void SetTotalYearlyExpense_007641F0(__int64 funds);
-	virtual void SetTotalMonthlyIncome(__int64 funds);     // +0x58
-	virtual void SetTotalYearlyIncome(__int64 funds);      // +0x5c
-};
+#include "cISC4BudgetSimulator.h"
 class cSC4BudgetUIIncomeWinProc_007641F0
 {
 public:
@@ -33,7 +9,7 @@ public:
 	void UpdateTotals();
 private:
 	char pad_0x00[0x18];
-	cRZAutoRefCount<cISC4BudgetSimulator_007641F0> mpBudget;        // +0x18
+	cRZAutoRefCount<cISC4BudgetSimulator> mpBudget;        // +0x18
 	char pad_0x1c[4];
 	// four sources of income, each per month and per year
 	__int64 mMonthly0x20, mYearly0x28;

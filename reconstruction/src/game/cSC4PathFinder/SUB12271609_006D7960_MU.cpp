@@ -4,20 +4,14 @@
 #include <vector>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_006D7960(); virtual void vfn_0x04_006D7960(); virtual void vfn_0x08_006D7960(); virtual void vfn_0x0c_006D7960(); virtual void vfn_0x10_006D7960();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006D7960
-{
-	virtual void vfn_0x00_006D7960(); virtual void vfn_0x04_006D7960(); virtual void vfn_0x08_006D7960();
-	virtual void *Allocate(uint32_t size);
-	virtual void Deallocate(void *block);
-};
-struct cAllocatorHolder_006D7960 { cIGZAllocatorService_006D7960 *p; ~cAllocatorHolder_006D7960(); };   // 0x411870
-extern cIGZAllocatorService_006D7960 *gOccupantListAllocService_006D7960;                        // 0xB207E4
+struct cAllocatorHolder_006D7960 { cIGZAllocatorService *p; ~cAllocatorHolder_006D7960(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_006D7960;                        // 0xB207E4
 
 template <class T> class ListAlloc_006D7960
 {
@@ -31,7 +25,7 @@ public:
 	template <class U> ListAlloc_006D7960(const ListAlloc_006D7960<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006D7960 *Service_006D7960()
+	static cIGZAllocatorService *Service_006D7960()
 	{
 		if (gOccupantListAllocService_006D7960 == 0)
 		{
@@ -97,25 +91,9 @@ struct cCellRect_006D7960
 	int32_t left, top, right, bottom;
 };
 
-class cISCPropertyHolder_006D7960;
+class cISCPropertyHolder;
 
-class cISC4Lot_006D7960 : public cIGZUnknown
-{
-public:
-	virtual cISCPropertyHolder_006D7960 *AsPropertyHolder();   // +0x0C
-	virtual void vfn_0x10_006D7960(); virtual void vfn_0x14_006D7960(); virtual void vfn_0x18_006D7960(); virtual void vfn_0x1C_006D7960();
-	virtual void vfn_0x20_006D7960(); virtual void vfn_0x24_006D7960(); virtual void vfn_0x28_006D7960(); virtual void vfn_0x2C_006D7960();
-	virtual void vfn_0x30_006D7960(); virtual void vfn_0x34_006D7960();
-	virtual void GetBoundingRect(cCellRect_006D7960 &cells) const;   // +0x38
-};
-
-class cISC4LotManager_006D7960 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D7960(); virtual void vfn_0x10_006D7960(); virtual void vfn_0x14_006D7960();
-	virtual cISC4Lot_006D7960 *GetLot(int32_t x, int32_t z, int32_t layer);   // +0x18
-};
-extern cISC4LotManager_006D7960 *gLotManager_006D7960;   // 0x00B43D08
+extern cISC4LotManager *gLotManager_006D7960;   // 0x00B43D08
 
 extern const int32_t gNeighborX_006D7960[4];   // 0x00AB20D8
 extern const int32_t gNeighborZ_006D7960[4];   // 0x00AB20E8
@@ -123,7 +101,7 @@ extern const int32_t gNeighborZ_006D7960[4];   // 0x00AB20E8
 class cSC4TrafficSimulator_006D7960
 {
 public:
-	cISCPropertyHolder_006D7960 *GetNeighborPoolPropertyHolder(int32_t travelType, int32_t x, int32_t z);   // 0x007114E0
+	cISCPropertyHolder *GetNeighborPoolPropertyHolder(int32_t travelType, int32_t x, int32_t z);   // 0x007114E0
 	uint8_t pad_0x0[0x4c];
 	std::vector<std::vector<uint8_t> > modes;   // +0x4C, travel modes per cell, with a border of one cell
 	uint8_t pad_0x58[0x1b0 - 0x58];
@@ -139,7 +117,7 @@ private:
 	{
 		return (uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight;
 	}
-	bool CheckDestinationCapacity_006D7960(cISCPropertyHolder_006D7960 *holder, uint8_t mode);   // 0x006D5D80
+	bool CheckDestinationCapacity_006D7960(cISCPropertyHolder *holder, uint8_t mode);   // 0x006D5D80
 
 	uint8_t pad_0x0[0x0c];
 	cSC4TrafficSimulator_006D7960 *mTrafficSimulator;   // +0x0C
@@ -172,7 +150,7 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 		if (!IsInCity_006D7960(x, z) && !mSource.Contains(x, z) && !mExcluded.Contains(x, z))
 		{
 			uint8_t &cell = mTrafficSimulator->modes[x + 1][z + 1];
-			cISCPropertyHolder_006D7960 *connection = mTrafficSimulator->GetNeighborPoolPropertyHolder(travelType, x, z);
+			cISCPropertyHolder *connection = mTrafficSimulator->GetNeighborPoolPropertyHolder(travelType, x, z);
 			if (connection)
 			{
 				for (int32_t mode = 0; mode < 4; mode++)
@@ -204,10 +182,10 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 				uint8_t cellModes = mTrafficSimulator->modes[nextX + 1][nextZ + 1];
 				if (cellModes & mTravelModes)
 				{
-					cISC4Lot_006D7960 *lot = gLotManager_006D7960->GetLot(nextX, nextZ, 0);
+					cISC4Lot *lot = gLotManager_006D7960->GetLot(nextX, nextZ, 0);
 					if (lot)
 					{
-						cISCPropertyHolder_006D7960 *holder = lot->AsPropertyHolder();
+						cISCPropertyHolder *holder = lot->AsPropertyHolder();
 						for (int32_t mode = 0; mode < 4; mode++)
 						{
 							uint8_t modeBit = 1 << mode;
@@ -220,7 +198,7 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 									return true;
 								}
 								cCellRect_006D7960 cells;
-								lot->GetBoundingRect(cells);
+								lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 								for (int32_t cellX = cells.left; cellX <= cells.right; cellX++)
 									for (int32_t cellZ = cells.top; cellZ <= cells.bottom; cellZ++)
 										mTrafficSimulator->modes[cellX + 1][cellZ + 1] &= ~modeBit;

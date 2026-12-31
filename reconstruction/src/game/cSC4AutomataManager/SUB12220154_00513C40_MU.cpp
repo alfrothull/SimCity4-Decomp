@@ -1,20 +1,10 @@
 #include <hash_map>
 #include <hash_set>
 #include <list>
-struct cISC4AutomatonGroups_00513C40
-{
-	virtual void vfn_0x00_00513C40(); virtual void vfn_0x04_00513C40(); virtual void vfn_0x08_00513C40(); virtual void vfn_0x0c_00513C40(); virtual void vfn_0x10_00513C40(); virtual void vfn_0x14_00513C40(); virtual void vfn_0x18_00513C40(); virtual void vfn_0x1c_00513C40(); virtual void vfn_0x20_00513C40(); virtual void vfn_0x24_00513C40(); virtual void vfn_0x28_00513C40(); virtual void vfn_0x2c_00513C40(); virtual void vfn_0x30_00513C40(); virtual void vfn_0x34_00513C40(); virtual void vfn_0x38_00513C40(); virtual void vfn_0x3c_00513C40(); virtual void vfn_0x40_00513C40(); virtual void vfn_0x44_00513C40(); virtual void vfn_0x48_00513C40(); virtual void vfn_0x4c_00513C40(); virtual void vfn_0x50_00513C40(); virtual void vfn_0x54_00513C40();
-	virtual bool IsInGroup(unsigned long group);   // +0x58
-};
-struct cISC4Automaton_00513C40
-{
-	virtual void vfn_0x00_00513C40();
-	virtual unsigned long AddRef();                // +0x04
-	virtual void vfn_0x08_00513C40(); virtual void vfn_0x0c_00513C40(); virtual void vfn_0x10_00513C40();
-	virtual cISC4AutomatonGroups_00513C40 *AsOccupant();     // +0x14
-};
-struct AutomatonHash_00513C40 { size_t operator()(cISC4Automaton_00513C40 *automaton) const { return reinterpret_cast<size_t>(automaton); } };
-typedef std::hash_set<cISC4Automaton_00513C40 *, AutomatonHash_00513C40> AutomatonSet_00513C40;
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
+struct AutomatonHash_00513C40 { size_t operator()(cISC4Automaton *automaton) const { return reinterpret_cast<size_t>(automaton); } };
+typedef std::hash_set<cISC4Automaton *, AutomatonHash_00513C40> AutomatonSet_00513C40;
 typedef std::hash_map<unsigned long, AutomatonSet_00513C40> AutomatonGroupMap_00513C40;
 struct cSC4AutomataManager_00513C40
 {
@@ -23,7 +13,7 @@ struct cSC4AutomataManager_00513C40
 	virtual void vfn_0x7c_00513C40(); virtual void vfn_0x80_00513C40();
 	virtual void ReleaseInstances_00513C40(AutomatonSet_00513C40 &instances);   // +0x84
 	char pad_0x4[0x40];
-	std::list<cISC4Automaton_00513C40 *> automata;                // +0x44
+	std::list<cISC4Automaton *> automata;                // +0x44
 	char pad_0x48[0xa50 - 0x48];
 	AutomatonGroupMap_00513C40 trackedGroups;                     // +0xa50
 	bool TrackAutomataGroupInstances(unsigned long group, bool track);
@@ -45,10 +35,10 @@ bool cSC4AutomataManager_00513C40::TrackAutomataGroupInstances(unsigned long gro
 				{
 				found = inserted.first;
 				AutomatonSet_00513C40 &instances = found->second;
-				for (std::list<cISC4Automaton_00513C40 *>::iterator it = automata.begin(); it != automata.end(); ++it)
+				for (std::list<cISC4Automaton *>::iterator it = automata.begin(); it != automata.end(); ++it)
 				{
-					cISC4Automaton_00513C40 *automaton = *it;
-					if (automaton->AsOccupant()->IsInGroup(group))
+					cISC4Automaton *automaton = *it;
+					if (automaton->AsOccupant()->IsOccupantGroup(group))
 					{
 						instances.insert(automaton);
 						automaton->AddRef();

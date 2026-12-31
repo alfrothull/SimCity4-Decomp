@@ -1,5 +1,6 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cISC4NeighborsSimulator.h"
 struct cWaterVertex_0073D850
 {
 	float depth;
@@ -20,17 +21,7 @@ public:
 	char pad_0x30[8];
 	unsigned verticesX;                              // +0x38
 };
-class cISC4NeighborsSimulator_0073D850                         // 0xB43D8C, names are guesses from use
-{
-public:
-	virtual void vfn_0x00_0073D850(); virtual void vfn_0x04_0073D850(); virtual void vfn_0x08_0073D850(); virtual void vfn_0x0c_0073D850(); virtual void vfn_0x10_0073D850();
-	virtual void vfn_0x14_0073D850();
-	virtual bool CreateConnection(int network, int x, int z, int);     // +0x18
-	virtual bool DeleteConnection(int network, int x, int z);       // +0x1C
-	virtual void vfn_0x20_0073D850(); virtual void vfn_0x24_0073D850();
-	virtual bool HasConnection(int network, int x, int z);          // +0x28
-};
-extern cISC4NeighborsSimulator_0073D850 *gNeighborsSimulator_0073D850;              // 0xB43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator_0073D850;              // 0xB43D8C
 class cSTESurfaceWater_0073D850
 {
 public:
@@ -49,7 +40,7 @@ public:
 #pragma code_seg(".text$0073D850")
 void cSTESurfaceWater_0073D850::UpdateEdgeConnections()
 {
-	cISC4NeighborsSimulator_0073D850 *connections = gNeighborsSimulator_0073D850;
+	cISC4NeighborsSimulator *connections = gNeighborsSimulator_0073D850;
 	int startX[4];
 	startX[1] = terrain->CellCountX() - 1;
 	startX[0] = 0;

@@ -1,18 +1,19 @@
 //@@block 005EDC60
-struct V5EDC_005EDC60 { float x, y, z; V5EDC_005EDC60& operator=(const V5EDC_005EDC60& o) { x = o.x; y = o.y; z = o.z; return *this; } void operator*=(float f) { x *= f; y *= f; z *= f; } };
+#include "cS3DVector3.h"
+
 struct Pt5EDC_005EDC60 { float x, y, z, a, b; };
 extern "C" void* FUN_005e55e0_005EDC60(unsigned);
 extern float DAT_00b0a8d8_005EDC60;
 struct Burnt5EDC_005EDC60 {
     char pad_0xad0[0x3c];
-    V5EDC_005EDC60 p;
+    cS3DVector3 p;
     float x2;
     float pad4c;
     float z2;
     char pad_0x54[0xb8 - 0x54];
     Pt5EDC_005EDC60* quad;
     char pad_0xbc[0xc4 - 0xbc];
-    V5EDC_005EDC60 s;
+    cS3DVector3 s;
     void Rebuild();
 };
 #pragma code_seg(".text$005EDC60")

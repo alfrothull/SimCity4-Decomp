@@ -1,12 +1,12 @@
+#include "cS3DVector3.h"
 #define D1_0061D660(a) virtual void a();
 #define D4_0061D660(a) D1_0061D660(a##0) D1_0061D660(a##1) D1_0061D660(a##2) D1_0061D660(a##3)
 #define D16_0061D660(a) D4_0061D660(a##A) D4_0061D660(a##B) D4_0061D660(a##C) D4_0061D660(a##D)
-struct cS3DVector3_D660_0061D660 { float x, y, z; };
 struct cSC4NetworkOccupantWithPreBuiltModel_D660_0061D660 {
     D4_0061D660(a) D4_0061D660(b) virtual bool HasFlag_0061D660(unsigned f); D1_0061D660(c0) D1_0061D660(c1) D1_0061D660(c2) D4_0061D660(d) D4_0061D660(e) D1_0061D660(f0) D1_0061D660(f1) D1_0061D660(f2) D1_0061D660(f3)
     virtual unsigned char GetRotation_0061D660(); virtual bool GetFlipped_0061D660();
     D16_0061D660(g) D16_0061D660(h) D4_0061D660(i) D1_0061D660(j0) D1_0061D660(j1) D1_0061D660(j2)
-    virtual void TransformNode(cS3DVector3_D660_0061D660 &v);
+    virtual void TransformNode(cS3DVector3 &v);
     char pad_0x4[0x164 - 4];
     int hasOffset;
     float offX, offZ;
@@ -15,7 +15,7 @@ struct cSC4NetworkOccupantWithPreBuiltModel_D660_0061D660 {
     float kb0, kb1, kb2;
 };
 #pragma code_seg(".text$0061D660")
-void cSC4NetworkOccupantWithPreBuiltModel_D660_0061D660::TransformNode(cS3DVector3_D660_0061D660 &v)
+void cSC4NetworkOccupantWithPreBuiltModel_D660_0061D660::TransformNode(cS3DVector3 &v)
 {
     unsigned char rot = GetRotation_0061D660();
     bool flip = GetFlipped_0061D660();

@@ -1,4 +1,5 @@
-struct Vec3_4FD_004FD640 { float x, y, z; Vec3_4FD_004FD640 &operator=(const Vec3_4FD_004FD640 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+#include "cS3DVector3.h"
+
 struct I4FD_004FD640 { virtual void v0_004FD640(); virtual void v1_004FD640(); virtual void v2_004FD640(); virtual void v3(); virtual void v4(); virtual void Set(int); };
 I4FD_004FD640 *FUN_00602640_004FD640(); // 0x602640
 extern float g_a94498_4FD, g_a94494_4FD_004FD640;
@@ -10,13 +11,13 @@ struct O4FD_004FD640 {
     float f1ac;
 };
 struct cSC4Airplane_004FD640 {
-    char pad_u1[0x4c]; Vec3_4FD_004FD640 pos; char pad_0x58[0x1ec - 0x58];
+    char pad_u1[0x4c]; cS3DVector3 pos; char pad_0x58[0x1ec - 0x58];
     int f1ec; char pad_0x1f0[0x228 - 0x1f0];
     bool f228; char pad_0x229[0x2a8 - 0x229];
     int f2a8, f2ac; char pad_0x2b0[0x2ec - 0x2b0];
     int f2ec; char pad_0x2f0[0x2fc - 0x2f0];
     int f2fc; char pad_0x300[0x338 - 0x300];
-    Vec3_4FD_004FD640 v338;
+    cS3DVector3 v338;
     char Enter_4fa7d0_004FD640(O4FD_004FD640 *); // 0x4fa7d0
     void Load_4fcca0_004FD640(); // 0x4fcca0
     char HandleEnterState(O4FD_004FD640 *o);

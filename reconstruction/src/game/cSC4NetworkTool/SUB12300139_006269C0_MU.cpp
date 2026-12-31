@@ -2,8 +2,13 @@
 // Class layout as in the integrated 0x0062F760 and 0x006278A0.
 #include <math.h>
 #include <vector>
+#include "cISC4LotManager.h"
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 #pragma intrinsic(tan)
 
 struct tBridgeType_006269C0                               // 0x178 bytes
@@ -68,14 +73,80 @@ public:
 	virtual bool Init();                         // +0x0c
 	virtual bool Shutdown();                     // +0x10
 };
-class cISC4NetworkOccupant
-{
-public:
-	virtual void vfn_0x00();
-};
 class cSC4NetworkOccupant : public cISC4NetworkOccupant, public cISC4Occupant
 {
 public:
+	virtual bool Init(float const unknownArray[3]);
+	virtual bool Shutdown();
+	virtual bool IsManagedGlobally() const;
+	virtual bool CheckForRetrofit();
+	virtual void SetRetrofitFlag(bool value);
+	virtual bool HasNetworkFlag(uint32_t flag) const;
+	virtual bool HasAnyNetworkFlag(uint32_t flag) const;
+	virtual void SetNetworkFlag(uint32_t flag);
+	virtual void ClearNetworkFlag(uint32_t flag);
+	virtual uint32_t GetNetworkFlag();
+	virtual bool GetConnectionNodeEdgeTypes(uint32_t &unknown1, uint32_t &unknown2);
+	virtual void SetConnectionNodeEdgeTypes(uint32_t unknown1, uint32_t unknown2);
+	virtual uint32_t GetConnectionPathIDOverride();
+	virtual void SetConnectionPathIDOverride(uint32_t unknown1);
+	virtual bool IsImmovable() const;
+	virtual void SetImmovable(bool value);
+	virtual bool IsUsable() const;
+	virtual void SetUsable(bool value);
+	virtual bool IsPlaced();
+	virtual bool IsOfType(int32_t type) const;
+	virtual uint32_t PieceId() const;
+	virtual uint8_t GetRotation() const;
+	virtual uint8_t GetFlip() const;
+	virtual uint8_t GetRotationAndFlip() const;
+	virtual void SetVariation(uint8_t value);
+	virtual uint8_t GetVariation();
+	virtual void SetUnderTexture(uint32_t value);
+	virtual void SetQuadDraw(uint32_t unknown1, uint8_t unknown2);
+	virtual void AddPart(float const unknown1[3], float const unknown2[2], const uint32_t *unknown3, uint32_t unknown4);
+	virtual bool HasViewDependentModel();
+	virtual void GetModelInstances(int32_t unknown1, int32_t unknown2, cIS3DModelInstance **unknown3, int32_t unknown4, int32_t *unknown5);
+	virtual void GetVertexHeights(float unknown1[4]) const;
+	virtual float GetVertexHeight(int32_t unknown1) const;
+	virtual void SetVertexHeights(float const unknown1[4]);
+	virtual void SetEdgeTypesFlag(int32_t type, uint32_t unknown2);
+	virtual uint32_t GetEdgeTypesFlag(int32_t type);
+	virtual void SetEdgeType(int32_t type, int32_t unknown2, uint8_t unknown3);
+	virtual uint32_t GetActiveEdges();
+	virtual uint32_t GetActiveEdgesForType(int32_t type);
+	virtual uint32_t GetActiveEdgesForTypeNoGroup(int32_t type);
+	virtual uint32_t GetGroupedEdges();
+	virtual void SetEdgeStore(const cSC4EdgeConnectionStore &unknown1);
+	virtual cSC4EdgeConnectionStore *GetEdgeStore() const;
+	virtual void MarkLightingUpdateNeeded();
+	virtual bool ConnectsToNeighbor(int32_t unknown1, int32_t type);
+	virtual cISC4Occupant *AsOccupant();
+	virtual void *GetPathInfo();
+	virtual void ReleasePathInfo();
+	virtual void SetPathIDOverride(uint32_t unknown1);
+	virtual uint32_t GetPathIDOverride();
+	virtual bool PathConnectionExists(uint32_t pathType, uint8_t unknown2, uint8_t unknown3);
+	virtual void AddPathConnection(uint32_t pathType, uint8_t unknown2, uint8_t unknown3);
+	virtual bool IsIntersection() const;
+	virtual float GetAltitude(float unknown1, float unknown2) const;
+	virtual cS3DVector3 GetNormal(float unknown1, float unknown2) const;
+	virtual void SetTranslucency(bool unknown1, uint8_t unknown2);
+	virtual void GetOccupiedCell(uint32_t &unknown1, uint32_t &unknown2);
+	virtual bool IsLit() const;
+	virtual void SetLit(bool unknown1);
+	virtual bool CanBeLit() const;
+	virtual int64_t GetCostOfDemolition();
+	virtual void SetCostOfDemolition(int64_t value);
+	virtual void TransformNode(cS3DVector3 &vector);
+	virtual bool IsPartOfTheSameStructure(class cISC4NetworkOccupant *unknown1);
+	virtual bool GetPassageCeiling(float &unknown1);
+	virtual void SetPassageCeiling(float unknown1);
+	virtual uint8_t GetOneWayDirections();
+	virtual void SetOneWayDirections(uint8_t unknown1);
+	virtual bool GetComplexPieceOrigin(int32_t &unknown1, int32_t &unknown2);
+	virtual void SetComplexPieceOrigin(int32_t unknown1, int32_t unknown2);
+	virtual bool IsSupportPylonPresent() const;
 	cSC4NetworkOccupant(int constructVirtualBases);   // 0x0061BDD0; the argument is the compiler's own
 	static void *operator new(size_t size);           // 0x00619E90
 	virtual bool QueryInterface(uint32_t iid, void **object);
@@ -109,30 +180,11 @@ public:
 	SLOT(0x2c) SLOTS4(0x3) SLOTS4(0x4) SLOTS4(0x5) SLOTS4(0x6) SLOTS4(0x7)
 	virtual void vfn_0x80(cSC4NetworkPreview *preview, int, int);
 };
-class cISC4City
-{
-public:
-	SLOTS32(0x0, 0x1, 0x2, 0x3) SLOTS32(0x4, 0x5, 0x6, 0x7) SLOT(0x80)
-	virtual cIGZUnknown *vfn_0x84();
-	SLOT(0x88) SLOT(0x8c) SLOTS4(0x9) SLOTS4(0xa) SLOTS4(0xb) SLOTS32(0xc, 0xd, 0xe, 0xf)
-	SLOTS32(0x10, 0x11, 0x12, 0x13) SLOTS4(0x14) SLOTS4(0x15) SLOTS4(0x16) SLOT(0x170)
-	virtual int CellCountX();                    // +0x174
-	virtual int CellCountZ();                    // +0x178
-};
 class cISTETerrain : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
 	virtual float CellSize();                    // +0x18
-};
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-};
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	SLOT(0x0c) SLOT(0x10)
-	virtual void AddNotification(cIGZMessageTarget2 *target, uint32_t type);   // +0x14
 };
 extern cIGZApp *gApp_006269C0;                            // 0x00B43C94
 extern cISC4Renderer *gRenderer_006269C0;                 // 0x00B43DD0
@@ -251,7 +303,7 @@ bool cSC4NetworkTool::Init()
 		mOccupantManager = gOccupantManager_006269C0;
 		if (mOccupantManager)
 			mOccupantManager->AddRef();
-		field_0x04c = city->vfn_0x84();
+		field_0x04c = city->GetLotManager();
 		if (field_0x04c)
 			field_0x04c->AddRef();
 		mMaxStepHeight = tan(mPlacement.maxSlopeAngle) * mCellSize;

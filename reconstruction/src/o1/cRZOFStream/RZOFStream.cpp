@@ -5,30 +5,9 @@
 #include <string.h>
 #include <ostream>   // (not <fstream>: its per-file _LocInit static has no counterpart here)
 #include "gzcom.h"
+#include "cIGZOStream.h"
 
-class cIGZString;
-class cIGZSerializable;
 class cIGZVariant;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-};
 
 class cRZOStream : public cIGZOStream
 {

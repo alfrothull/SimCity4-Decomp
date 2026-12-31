@@ -1,26 +1,26 @@
-// @place 00854E60 ?Fill_00854E60@@YGXPAIHPAUSurf_00854E60@@PAUGrad_00854E60@@@Z
-struct Surf_00854E60 { char* base; int pitch; };
-struct Grad_00854E60 { int r, g, b, a; int dxr, dxg, dxb, dxa; int dyr, dyg, dyb, dya; };
-void __stdcall Fill_00854E60(unsigned* spans, int n, Surf_00854E60* dst, Grad_00854E60* g)
+// @place 00854E60 ?Fill_00854E60@@YGXPAIHPAUcGZBufferSurfaceDesc@@PAUcGradientInfo@nGZDrawSoftRender@@@Z
+#include "GZDrawSoftRender.h"
+
+void __stdcall Fill_00854E60(unsigned* spans, int n, cGZBufferSurfaceDesc* dst, nGZDrawSoftRender::cGradientInfo* g)
 {
-    int ir = g->dxr;
-    int ig = g->dxg;
-    int ib = g->dxb;
+    int ib = g->bluePerX;
+    int ig = g->greenPerX;
+    int ir = g->redPerX;
     do {
         unsigned s = spans[0];
         unsigned e = spans[1];
         spans += 2;
         unsigned x = s & 0xffff;
         unsigned y = s >> 16;
-        unsigned* d = (unsigned*)(dst->base + y * dst->pitch) + x;
-        unsigned r = g->dyr * y + g->dxr * x + g->r;
-        unsigned gg = g->dyg * y + g->dxg * x + g->g;
-        unsigned b = (g->dyb * y + g->dxb * x + g->b) | 0xff000000;
+        unsigned* d = (unsigned*)(dst->bits + y * dst->stride) + x;
+        unsigned b = g->bluePerY * y + g->bluePerX * x + g->blue;
+        unsigned gg = g->greenPerY * y + g->greenPerX * x + g->green;
+        unsigned r = (g->redPerY * y + g->redPerX * x + g->red) | 0xff000000;
         for (unsigned len = e - s; len; --len) {
-            *d++ = ((r >> 16) & 0xff) + ((gg >> 8) & 0xff00) + (b & 0xffff0000);
-            r += ir;
-            gg += ig;
+            *d++ = ((b >> 16) & 0xff) + ((gg >> 8) & 0xff00) + (r & 0xffff0000);
             b += ib;
+            gg += ig;
+            r += ir;
         }
     } while (--n);
 }

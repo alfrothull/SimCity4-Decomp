@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 0057DFE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -44,7 +45,6 @@ extern unsigned DAT_00b0a1ec_0057DFE0;
 extern const char* DAT_00b22b9c_0057DFE0;
 extern float DAT_00b22b7c_0057DFE0;
 struct Curve9_0057DFE0 { float FUN_005f4250(float); };
-struct Tm9_0057DFE0 { unsigned FUN_00890198(); };
 struct N9_0057DFE0 { N9_0057DFE0* next; N9_0057DFE0* prev; Obj9_0057DFE0* obj; int t; int phase; int maxp; Ref9_0057DFE0* cur; };
 struct S3 { char* b; char* e; char* c; };
 struct RZ9_0057DFE0 { int vt; S3 s; int x; };
@@ -90,7 +90,7 @@ void Riot9_0057DFE0::Update()
     int cx, cz;
     int lvl, add;
     unsigned ph;
-    now = ((Tm9_0057DFE0*)tm)->FUN_00890198();
+    now = ((cRZTimer*)tm)->GetElapsedTime();
     if (now < nextT)
     {
         return;

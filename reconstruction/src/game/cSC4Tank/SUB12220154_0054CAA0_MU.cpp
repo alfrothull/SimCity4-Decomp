@@ -1,19 +1,19 @@
 #include <string>
 #include "cRZString.h"
+#include "cS3DVector3.h"
 class cITurretInput_0054CAA0
 {
 public:
 	virtual void v0_0054CAA0(); virtual void v1_0054CAA0(); virtual void v2_0054CAA0(); virtual void v3(); virtual void v4();
 	virtual bool IsFiring();                     // +0x14
 };
-struct cS3DVector3_0054CAA0 { float x, y, z; };
 class cSC4Tank_0054CAA0
 {
 public:
 	cRZString &GetDebugExtraText();
 	virtual void v0_0054CAA0();
 	char pad_0x4[0x54];
-	cS3DVector3_0054CAA0 orientation;                     // +0x58
+	cS3DVector3 orientation;                     // +0x58
 	char pad_0x64[0x344 - 0x64];
 	float mouseX;                                // +0x344
 	float mouseY;

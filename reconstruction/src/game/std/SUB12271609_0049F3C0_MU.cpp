@@ -1,44 +1,8 @@
 #include <algorithm>
 #include <list>
 #include <vector>
-
-class cISC4Occupant_0049F3C0
-{
-public:
-	virtual void vfn_0x00_0049F3C0();
-	virtual void AddRef();                                         // +0x04
-	virtual void Release();                                        // +0x08
-	virtual void vfn_0x0c_0049F3C0();
-	virtual void vfn_0x10_0049F3C0();
-	virtual void vfn_0x14_0049F3C0();
-	virtual void *AsPropertyHolder();                              // +0x18
-	virtual void vfn_0x1c_0049F3C0();
-	virtual void vfn_0x20_0049F3C0();
-	virtual void vfn_0x24_0049F3C0();
-	virtual void GetBoundingBox(float *low, float *high);          // +0x28
-	virtual void vfn_0x2c_0049F3C0();
-	virtual void vfn_0x30_0049F3C0();
-	virtual void vfn_0x34_0049F3C0();
-	virtual void vfn_0x38_0049F3C0();
-	virtual void PostOccupantMessage(unsigned int message, unsigned int data);   // +0x3c
-	virtual void vfn_0x40_0049F3C0();
-	virtual void vfn_0x44_0049F3C0();
-	virtual void vfn_0x48_0049F3C0();
-	virtual void vfn_0x4c_0049F3C0();
-	virtual void vfn_0x50_0049F3C0();
-	virtual void vfn_0x54_0049F3C0();
-	virtual void vfn_0x58_0049F3C0();
-	virtual void vfn_0x5c_0049F3C0();
-	virtual void vfn_0x60_0049F3C0();
-	virtual bool GetOccupantManagerBBox(unsigned char *cells) const;   // +0x64
-	virtual void SetOccupantManagerBBox(const unsigned char *cells);   // +0x68: x0, z0, x1, z1
-	virtual void vfn_0x6c_0049F3C0();
-	virtual void vfn_0x70_0049F3C0();
-	virtual void vfn_0x74_0049F3C0();
-	virtual void vfn_0x78_0049F3C0();
-	virtual void vfn_0x7c_0049F3C0();
-	virtual bool IsFlagSet(unsigned int flag);                     // +0x80
-};
+#include "cRZCriticalSection.h"
+#include "cISC4Occupant.h"
 
 // An entry is the occupant_0049F3C0's address; bit 0 is set when the occupant_0049F3C0 covers a single cell.
 typedef std::list<unsigned int> CellOccupantList_0049F3C0;
@@ -48,13 +12,6 @@ struct IsOccupant_0049F3C0
 	unsigned int occupant_0049F3C0;
 	IsOccupant_0049F3C0(unsigned int o) : occupant_0049F3C0(o) {}
 	bool operator()(unsigned int entry) const { return occupant_0049F3C0 == (entry & ~1u); }
-};
-
-struct cRZCriticalSection
-{
-	virtual void vfn_0x00_0049F3C0();
-	virtual void Lock();     // +0x04
-	virtual void Unlock();   // +0x08
 };
 
 class cSC4OccupantManager_0049F3C0                                    // vtable 0x00A8F7F0
@@ -84,7 +41,7 @@ public:
 	virtual void vfn_0x54_0049F3C0();
 	virtual void vfn_0x58_0049F3C0();
 	virtual void vfn_0x5c_0049F3C0();
-	virtual bool MoveOccupant(cISC4Occupant_0049F3C0 *occupant_0049F3C0, bool sendMessage);   // +0x60, name after what it does
+	virtual bool MoveOccupant(cISC4Occupant *occupant_0049F3C0, bool sendMessage);   // +0x60, name after what it does
 
 	void PositionToCell8_0049F3C0(float x, float z, unsigned char *cellX, unsigned char *cellZ);   // 0x49DAC0
 	CellOccupantList_0049F3C0 *GetCell_0049F3C0(int x, int z, bool create);                                 // 0x49EE80
@@ -92,12 +49,12 @@ public:
 private:
 	char pad_0x04[0x10];
 	cRZCriticalSection criticalSection;                      // +0x14
-	char pad_0x18[0x20];
+	char pad_0x1c[0x1c];
 	std::vector<std::vector<CellOccupantList_0049F3C0 *> > cells;     // +0x38
 };
 
 #pragma code_seg(".text$0049F3C0")
-bool cSC4OccupantManager_0049F3C0::MoveOccupant(cISC4Occupant_0049F3C0 *occupant_0049F3C0, bool sendMessage)
+bool cSC4OccupantManager_0049F3C0::MoveOccupant(cISC4Occupant *occupant_0049F3C0, bool sendMessage)
 {
 	bool updated = false;
 	if (occupant_0049F3C0 && occupant_0049F3C0->IsFlagSet(1))
@@ -108,7 +65,7 @@ bool cSC4OccupantManager_0049F3C0::MoveOccupant(cISC4Occupant_0049F3C0 *occupant
 		{
 			unsigned char newRect[4];
 			float low[3], high[3];
-			occupant_0049F3C0->GetBoundingBox(low, high);
+			occupant_0049F3C0->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(low), reinterpret_cast<cS3DVector3 *>(high));
 			if (high[0] - low[0] > 1.0f)
 			{
 				low[0] += 0.1f;

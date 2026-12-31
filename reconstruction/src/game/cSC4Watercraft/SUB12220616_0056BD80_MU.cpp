@@ -1,5 +1,6 @@
 // cSC4Watercraft_0056BD80: move a docked craft away from its dock (class shape inferred; offsets from the asm).
 #include <math.h>
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -30,10 +31,9 @@ struct cDockOccupant_0056BD80 { V4 V4 virtual void GetPosition(cS3DVector3_0056B
 struct cWaterRouter_0056BD80 { V4 V1 virtual int GetRegion(cS3DVector3_0056BD80 *position); };                  // +0x14
 struct cCityServices_0056BD80 { V16 V16 V1 virtual cWaterRouter_0056BD80 *GetWaterRouter(); };                  // +0x84
 struct cISC4WaterMap_0056BD80 { V4 V1 V1 V1 virtual bool CanMoveTo(cS3DVector3_0056BD80 position, int mode, int region); };   // +0x1c
-struct cISTETerrain_0056BD80 { V16 V4 V4 V4 V1 virtual float GetSeaLevel(); };                         // +0x74
 extern cCityServices_0056BD80 *g_b43cec_0056BD80;
 extern cISC4WaterMap_0056BD80 *g_b43cf0_0056BD80;
-extern cISTETerrain_0056BD80 *g_b43cf4_0056BD80;
+extern cISTETerrain *g_b43cf4_0056BD80;
 inline cISC4WaterMap_0056BD80 *WaterMap_0056BD80() { return g_b43cf0_0056BD80; }
 struct cSC4Watercraft_0056BD80
 {

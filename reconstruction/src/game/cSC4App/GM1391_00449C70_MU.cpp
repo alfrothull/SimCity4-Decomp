@@ -9,12 +9,15 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
 
-class cIGZMessage2_00449C70;
-class cRZMessage2Standard_00449C70 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_00449C70();                    // 0x009134D6
+	cIGZMessage2();                    // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad_0x4[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -23,8 +26,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType_00449C70() const;
 	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq_00449C70(const cRZMessage2Standard_00449C70 &other) const;
-	virtual bool OpLess_00449C70(const cRZMessage2Standard_00449C70 &other) const;
+	virtual bool OpEq_00449C70(const cIGZMessage2 &other) const;
+	virtual bool OpLess_00449C70(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1_00449C70() const;
 	virtual uint32_t GetData1_00449C70() const;
 	virtual void *GetVoid1_00449C70() const;
@@ -52,16 +55,7 @@ public:
 	virtual cIGZUnknown *GetIGZUnknown_00449C70();
 	virtual void SetIGZUnknown_00449C70(cIGZUnknown *unknown);    // +0x84
 };
-class cIGZMessageServer2_00449C70 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend_00449C70(cRZMessage2Standard_00449C70 *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard_00449C70 *msg, bool pushFront) = 0;
-	virtual bool AddNotification_00449C70(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification_00449C70(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget_00449C70(cRZMessage2Standard_00449C70 *msg, cIGZUnknown *target) = 0;
-};
-extern cIGZMessageServer2_00449C70 *gMessageServer_00449C70;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_00449C70;   // 0x00B43CCC
 
 class cRZTimer_00449C70
 {
@@ -75,13 +69,6 @@ public:
 	void Reset();   // 0x0088FF0A
 private:
 	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer_00449C70
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
 };
 class cRZThread_00449C70 { public: static void SleepCurrentThread(uint32_t microseconds); };
 
@@ -167,8 +154,6 @@ public:
 	virtual bool UnregisterShutdownCallbackFunction_00449C70(bool (*pfCallback)(void *), void *pUnknown) = 0;
 };
 
-class cIGZMessageTarget_00449C70 : public cIGZUnknown { public: virtual bool DoMessage(cGZMessage &msg) = 0; };
-class cIGZMessageTarget2_00449C70 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2_00449C70 *msg) = 0; };
 class cIGZWinMessageTarget_00449C70 : public cIGZUnknown { public: virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0; };
 class cGZAppBase_00449C70 { public: virtual ~cGZAppBase_00449C70(); char pad_0xad[0x1c + 0x14 - 4]; };
 
@@ -192,9 +177,9 @@ class cGZAppBase_00449C70 { public: virtual ~cGZAppBase_00449C70(); char pad_0xa
 #define mExceptionDir AT(cRZString, 0x198)
 #define mTestScriptDir AT(cRZString, 0x1AC)
 
-// cSC4App_00449C70: bases cIGZMessageTarget_00449C70 (+0, vtable 0xA86C2C), cIGZMessageTarget2_00449C70 (+4), cIGZWinMessageTarget_00449C70 (+8),
+// cSC4App_00449C70: bases cIGZMessageTarget (+0, vtable 0xA86C2C), cIGZMessageTarget2 (+4), cIGZWinMessageTarget_00449C70 (+8),
 // cISC4App_00449C70 (+0xC, 0xA86AF0), cGZApp (+0x10).
-class cSC4App_00449C70 : public cIGZMessageTarget_00449C70, public cIGZMessageTarget2_00449C70, public cIGZWinMessageTarget_00449C70, public cISC4App_00449C70, public cGZAppBase_00449C70
+class cSC4App_00449C70 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget_00449C70, public cISC4App_00449C70, public cGZAppBase_00449C70
 {
 public:
 	char data[0x700];
@@ -260,29 +245,29 @@ public:
 #pragma code_seg(".text$00449C70")
 bool cSC4App_00449C70::OnIdle(uint32_t)
 {
-	if (AT(cSpinTimer, 0x354).GetElapsedTime() > 1000)
+	if (AT(cRZTimer, 0x354).GetElapsedTime() > 1000)
 	{
-		AT(cSpinTimer, 0x354).Start();
+		AT(cRZTimer, 0x354).Restart();
 		uint32_t value;
-		cSpinTimer *t384 = &AT(cSpinTimer, 0x384);
+		cRZTimer *t384 = &AT(cRZTimer, 0x384);
 		if (t384->GetElapsedTime() >= 300)
 		{
 			value = 60;
-			AT(cSpinTimer, 0x36C).Start();
+			AT(cRZTimer, 0x36C).Restart();
 		}
 		else
 		{
-			value = AT(cSpinTimer, 0x36C).GetElapsedTime();
+			value = AT(cRZTimer, 0x36C).GetElapsedTime();
 			uint32_t limit = AT(uint32_t, 0x39C);
 			if (value <= limit)
 				goto skip;
 
-			AT(cSpinTimer, 0x36C).Sub(limit - AT(uint32_t, 0x3A0));
+			AT(cRZTimer, 0x36C).SetElapsedTime((unsigned __int64)(limit - AT(uint32_t, 0x3A0)));
 		}
-		t384->Start();
-		if (cIGZMessageServer2_00449C70 *server = gMessageServer_00449C70)
+		t384->Restart();
+		if (cIGZMessageServer2 *server = gMessageServer_00449C70)
 		{
-			cRZMessage2Standard_00449C70 *msg = new cRZMessage2Standard_00449C70;
+			cIGZMessage2 *msg = new cIGZMessage2;
 			if (msg)
 				msg->AddRef();
 			msg->SetType(0xBA44EB51);
@@ -291,14 +276,14 @@ bool cSC4App_00449C70::OnIdle(uint32_t)
 			msg->Release();
 		}
 	skip:
-		if (AT(cSpinTimer, 0x314).GetElapsedTime() > AT(uint32_t, 0x32C))
+		if (AT(cRZTimer, 0x314).GetElapsedTime() > AT(uint32_t, 0x32C))
 		{
-			AT(cSpinTimer, 0x314).Start();
+			AT(cRZTimer, 0x314).Restart();
 			this->SavePreferences();
 		}
-		if (AT(cSpinTimer, 0x334).GetElapsedTime() > AT(uint32_t, 0x34C))
+		if (AT(cRZTimer, 0x334).GetElapsedTime() > AT(uint32_t, 0x34C))
 		{
-			AT(cSpinTimer, 0x334).Start();
+			AT(cRZTimer, 0x334).Restart();
 			if (cGlobalCA8_00449C70 *x = gGlobalCA8_00449C70)
 				x->Slot43();
 		}

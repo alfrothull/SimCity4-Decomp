@@ -1,20 +1,6 @@
-typedef unsigned long uint32_t;
-typedef long int32_t;
+#include "cIGZBuffer.h"
 
 #include "cRZRect.h"
-
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x0_0066B1D0(); virtual void vfn_0x4_0066B1D0(); virtual void vfn_0x8_0066B1D0(); virtual void vfn_0xc_0066B1D0();
-	virtual void vfn_0x10_0066B1D0(); virtual void vfn_0x14_0066B1D0();
-	virtual bool Lock(uint32_t flags);      // +0x18
-	virtual void Unlock(uint32_t flags);    // +0x1c
-	virtual void vfn_0x20_0066B1D0(); virtual void vfn_0x24_0066B1D0(); virtual void vfn_0x28_0066B1D0(); virtual void vfn_0x2c_0066B1D0();
-	virtual void vfn_0x30_0066B1D0(); virtual void vfn_0x34_0066B1D0(); virtual void vfn_0x38_0066B1D0(); virtual void vfn_0x3c_0066B1D0();
-	virtual void vfn_0x40_0066B1D0(); virtual void vfn_0x44_0066B1D0(); virtual void vfn_0x48_0066B1D0(); virtual void vfn_0x4c_0066B1D0();
-	virtual void Fill(uint32_t color, const cRZRect *rect, int32_t unknown);   // +0x50
-};
 
 class cGZWin
 {
@@ -66,7 +52,7 @@ bool cSCGeneralResponseCurveEntryView_0066B1D0::GZPaint()
 {
 	if (buffer->Lock(0x8001))
 	{
-		buffer->Fill(GetFillColor(), &rect24, 0);
+		buffer->Fill(GetFillColor(), rect24, 0);
 		buffer->Unlock(0x8001);
 	}
 	return cGZWin::GZPaint();

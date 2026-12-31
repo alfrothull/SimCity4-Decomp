@@ -1,12 +1,9 @@
 #include <algorithm>
 #include <vector>
 #include "gzcom.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZCOM.h"
+#include "cIGZPersistResourceKeyList.h"
 
 class cIGZPersistResourceKeyFilter_0047FC50 : public cIGZUnknown
 {
@@ -40,21 +37,6 @@ protected:
 	uint32_t type, group;   // 0x08, 0x0c
 };
 
-class cIGZPersistResourceKeyList_0047FC50
-{
-public:
-	virtual void vfn_0x00_0047FC50();
-	virtual void vfn_0x04_0047FC50();
-	virtual void vfn_0x08_0047FC50();
-	virtual void vfn_0x0c_0047FC50();
-	virtual void vfn_0x10_0047FC50();
-	virtual void vfn_0x14_0047FC50();
-	virtual void vfn_0x18_0047FC50();
-	virtual void vfn_0x1c_0047FC50();
-	virtual void vfn_0x20_0047FC50();
-	virtual int Size();   // 0x24
-	virtual const cGZPersistResourceKey &GetKey(int index);   // 0x28
-};
 class cIGZPersistResourceManager_0047FC50
 {
 public:
@@ -75,7 +57,7 @@ public:
 	virtual void vfn_0x38_0047FC50();
 	virtual void vfn_0x3c_0047FC50();
 	virtual void vfn_0x40_0047FC50();
-	virtual uint32_t GetAvailableResourceList(cIGZPersistResourceKeyList_0047FC50 **list, cIGZPersistResourceKeyFilter_0047FC50 *filter);   // 0x44
+	virtual uint32_t GetAvailableResourceList(cIGZPersistResourceKeyList **list, cIGZPersistResourceKeyFilter_0047FC50 *filter);   // 0x44
 };
 extern cIGZPersistResourceManager_0047FC50 *gResourceManager_0047FC50;   // 0x00B43CA8
 
@@ -120,14 +102,6 @@ public:
 	virtual void vfn_0x74_0047FC50();
 	virtual uint32_t ConvertRGBValueToNative(int red, int green, int blue);   // 0x78
 };
-class cIGZCOM
-{
-public:
-	virtual void vfn_0x00_0047FC50();
-	virtual void vfn_0x04_0047FC50();
-	virtual void vfn_0x08_0047FC50();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // 0x0c
-};
 cIGZCOM *RZGetFrameworkCOM_0047FC50();   // 0x0090DDF1
 bool TextureResourceToGZBuffer_0047FC50(const cGZPersistResourceKey &key, cIGZBuffer *&buffer);   // 0x00604920
 
@@ -151,7 +125,7 @@ void cSC4WinLotConfigurationEditor_0047FC50::GetAllLotBaseTextureTypes(std::vect
 		{
 			cGZPersistResourceKeyFilterByTypeAndGroup_0047FC50 *filter = new cGZPersistResourceKeyFilterByTypeAndGroup_0047FC50(0x7ab50e44, 0x0986135e);
 			filter->AddRef();
-			cIGZPersistResourceKeyList_0047FC50 *keys;
+			cIGZPersistResourceKeyList *keys;
 			resourceManager->GetAvailableResourceList(&keys, filter);
 			filter->Release();
 			for (int i = 0, count = keys->Size(); i < count; i++)

@@ -2,6 +2,7 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 #include <list>
 #include <vector>
@@ -88,13 +89,6 @@ struct BehaviorTemplate_00522860
 {
     char pad_0x00[0x38];
     std::vector<BehaviorState_00522860> states;    // +0x38
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-    operator T *() const { return pointer; }
-    T *operator->() const { return pointer; }
-    T *pointer;
 };
 class cSC4AutomataScriptSystem_00522860
 {

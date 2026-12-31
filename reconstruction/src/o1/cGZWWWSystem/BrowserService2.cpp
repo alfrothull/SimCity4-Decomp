@@ -7,26 +7,8 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessageServer2.h"
 
 struct cBrowserString
 {
@@ -170,12 +152,6 @@ public:
 	virtual void v18(); virtual void v19(); virtual void *GetVoid3(); virtual void v21();
 	virtual void SetVoid3(void *p);          // 22 (+0x58)
 	virtual void v23(); virtual void v24(); virtual void v25();
-};
-class cIGZMessageServer2
-{
-public:
-	virtual void v0(); virtual void v1(); virtual void v2();
-	virtual bool MessageSend(cIGZMessage2Std *m);   // 3
 };
 
 struct cObjQ { char pad_0xad[0x1c]; int f1c; bool F819170(int id, std::string *s, unsigned idx); };   // 0x00819170

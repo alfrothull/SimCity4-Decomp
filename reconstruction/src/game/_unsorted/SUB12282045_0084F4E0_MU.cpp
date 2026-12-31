@@ -1,7 +1,6 @@
 // Copies the pixel spans of a tiled RGB565 image into an ARGB4444 surface, blended with a constant alpha; pixels of the key colour are skipped.
-struct Span_0084F4E0 { unsigned start, end; };
-struct Surface_0084F4E0 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_0084F4E0 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
+
 struct Channels_0084F4E0 { unsigned r, g, b, a; };
 struct Masks_0084F4E0 { unsigned r, g, b, a; };
 
@@ -38,21 +37,22 @@ inline unsigned Convert565To4444_0084F4E0(unsigned c)
 }
 
 #pragma code_seg(".text$0084F4E0")
-void __cdecl FUN_0084F4E0(Span_0084F4E0 *spans, int count, Surface_0084F4E0 dst, Surface_0084F4E0 src, BlitParams_0084F4E0 p)
+void __cdecl FUN_0084F4E0(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     unsigned alpha = p.color >> 28;
     do {
-        Span_0084F4E0 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned sx = (x + p.x) % src.width;
-        unsigned short *row = (unsigned short *)(src.base + (y + p.y) % src.height * src.pitch);
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned sx = (x + p.u) % src.width;
+        unsigned short *row = (unsigned short *)(src.bits + (y + p.v) % src.height * src.stride);
         unsigned short *sp = row + sx;
-        for (unsigned length = span.end - span.start; length; --length) {
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *sp;
-            if ((v & 0xffff) != p.key) {
+            if ((v & 0xffff) != p.colorKey) {
                 unsigned dv = *d;
                 *d = (unsigned short)Blend4444_0084F4E0(dv, Convert565To4444_0084F4E0(v), alpha);
             }

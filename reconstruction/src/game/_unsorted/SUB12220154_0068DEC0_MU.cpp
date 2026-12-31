@@ -1,5 +1,8 @@
 #include <map>
 #include <vector>
+#include "cIGZMessageServer.h"
+#include "cIGZMessageTarget.h"
+#include "cISC4AuraSimulator.h"
 class cIGZCOM {
 public:
     virtual void vfn_0x00_0068DEC0(); virtual void vfn_0x04_0068DEC0(); virtual void vfn_0x08_0068DEC0(); virtual void vfn_0x0C_0068DEC0(); virtual void vfn_0x10_0068DEC0();
@@ -14,14 +17,6 @@ struct DataRegistryPtr_0068DEC0 {
 };
 class cSC4AuraSimulator_0068DEC0;
 bool __cdecl RemoveFromDataRegistry_0068DEC0(cSC4AuraSimulator_0068DEC0 *simulator, cISC4GameDataRegistry_0068DEC0 *registry);   // 0058DF10
-class cIGZMessageTarget_0068DEC0;
-class cIGZMessageServer_0068DEC0 {
-public:
-    virtual void vfn_0x00_0068DEC0(); virtual void vfn_0x04_0068DEC0();
-    virtual void Release();                                                               // +0x08
-    virtual void vfn_0x0C_0068DEC0(); virtual void vfn_0x10_0068DEC0(); virtual void vfn_0x14_0068DEC0();
-    virtual void RemoveNotification(cIGZMessageTarget_0068DEC0 *target, unsigned int message);     // +0x18
-};
 class TargetRegistry_0068DEC0 {
 public:
     virtual void vfn_0x00_0068DEC0(); virtual void vfn_0x04_0068DEC0(); virtual void vfn_0x08_0068DEC0(); virtual void vfn_0x0C_0068DEC0();
@@ -29,7 +24,7 @@ public:
     virtual void vfn_0x20_0068DEC0(); virtual void vfn_0x24_0068DEC0(); virtual void vfn_0x28_0068DEC0(); virtual void vfn_0x2C_0068DEC0();
     virtual void vfn_0x30_0068DEC0(); virtual void vfn_0x34_0068DEC0(); virtual void vfn_0x38_0068DEC0(); virtual void vfn_0x3C_0068DEC0();
     virtual void vfn_0x40_0068DEC0(); virtual void vfn_0x44_0068DEC0(); virtual void vfn_0x48_0068DEC0(); virtual void vfn_0x4C_0068DEC0();
-    virtual void vfn_0x50(cIGZMessageTarget_0068DEC0 *target);   // +0x50
+    virtual void vfn_0x50(cIGZMessageTarget *target);   // +0x50
 };
 class cISC4App_0068DEC0 {
 public:
@@ -65,19 +60,17 @@ struct EffectHandle_0068DEC0 {
     EffectOwner_0068DEC0 *owner;
     ~EffectHandle_0068DEC0() { if (owner) owner->handles.Remove(this); }
 };
-class cIGZMessageTarget_0068DEC0 { public: virtual void vfn_0x00_0068DEC0(); };
-class cISC4AuraSimulator_0068DEC0 { public: virtual void vfn_0x00_0068DEC0(); };
 // The byte and word grids are heap vectors; their element types are not visible here.
 typedef std::vector<int> Grid_0068DEC0;
-class cSC4AuraSimulator_0068DEC0 : public cISC4AuraSimulator_0068DEC0, public cIGZMessageTarget_0068DEC0 {   // TODO(layout): only the members used here are known
+class cSC4AuraSimulator_0068DEC0 : public cISC4AuraSimulator, public cIGZMessageTarget {   // TODO(layout): only the members used here are known
 public:
     bool Shutdown();
     int field_0x08;
     bool initialized;                    // +0x0c
     char pad_0x10[0x30 - 0x10];
-    cIGZMessageServer_0068DEC0 *service_0x30;
-    cIGZMessageServer_0068DEC0 *messageServer;    // +0x34
-    cIGZMessageServer_0068DEC0 *service_0x38;
+    cIGZMessageServer *service_0x30;
+    cIGZMessageServer *messageServer;    // +0x34
+    cIGZMessageServer *service_0x38;
     int field_0x3C;
     AuraMap_0068DEC0 *map_0x40, *map_0x44, *map_0x48, *map_0x4C, *map_0x50, *map_0x54, *map_0x58;
     std::map<int, AuraMap_0068DEC0 *> mapsByKey;  // +0x5c

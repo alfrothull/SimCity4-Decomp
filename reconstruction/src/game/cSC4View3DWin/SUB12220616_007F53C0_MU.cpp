@@ -1,21 +1,8 @@
 // cSC4View3DWin_007F53C0::DoMessage (007F53C0)
 #include <list>
+#include "cRZAutoRefCount.h"
+#include "gzcom.h"
 
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned iid, void **object);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-template <class T> class cRZAutoRefCount {
-public:
-    cRZAutoRefCount() : object(0) {}
-    cRZAutoRefCount(T *source);                         // 0x4F20C0
-    ~cRZAutoRefCount() { if (object) object->Release(); }
-    void **AsPPVoid();                                  // 0x4F20A0
-    T *operator->() const { return object; }
-    operator T *() const { return object; }
-    T *object;
-};
 struct cIGZMessage2_007F53C0 : cIGZUnknown {
     virtual void vfn_0x0c_007F53C0();
     virtual unsigned GetType();                         // +0x10
@@ -236,7 +223,7 @@ bool cSC4View3DWin_007F53C0::DoMessage(cIGZMessage2_007F53C0 *message)
 {
     unsigned type = message->GetType();
     cRZAutoRefCount<cIGZUnknown> command;
-    if (message->QueryInterface(0x4b99446a, (void **)&command.object))
+    if (message->QueryInterface(0x4b99446a, (void **)&command.p))
     {
         void *data1 = message->GetVoid1();
         int data2 = message->GetInt2();
@@ -295,7 +282,7 @@ bool cSC4View3DWin_007F53C0::DoMessage(cIGZMessage2_007F53C0 *message)
         case 0x4a44667f:
         {
             cRZAutoRefCount<cIGZUnknown> text;
-            if (message->GetInterface(0x089b7dc8, (void **)&text.object))
+            if (message->GetInterface(0x089b7dc8, (void **)&text.p))
             {
                 cIGZUnknown *caption = text;
                 int id = message->GetData1();

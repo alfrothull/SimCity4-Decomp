@@ -1,31 +1,19 @@
 //@@block 004BBAF0
+#include "cISC4Occupant.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4FloraSimulator.h"
 #define V4_004BBAF0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-typedef unsigned int uint32_t;
-struct cS3DVector3_004BBAF0 { float x, y, z; };
 
 class cISC43DRender_004BBAF0
 {
 public:
     V4_004BBAF0(0) V4_004BBAF0(1) V4_004BBAF0(2) V4_004BBAF0(3) V4_004BBAF0(4) V4_004BBAF0(5) V4_004BBAF0(6) V4_004BBAF0(7) V4_004BBAF0(8)
-    virtual bool PickTerrain(int x, int y, cS3DVector3_004BBAF0 *position, int flags);
+    virtual bool PickTerrain(int x, int y, cS3DVector3 *position, int flags);
     virtual void vfn_0x94_004BBAF0(); virtual void vfn_0x98_004BBAF0(); virtual void vfn_0x9c_004BBAF0();
     virtual void vfn_0xa0_004BBAF0(); virtual void vfn_0xa4_004BBAF0();
     virtual void ShowCost(int total, int cost);
-};
-class cISC4FloraSimulator_004BBAF0
-{
-public:
-    V4_004BBAF0(0) V4_004BBAF0(1) V4_004BBAF0(2) V4_004BBAF0(3) virtual void vfn_0x40_004BBAF0();
-    virtual int PlantFlora(int floraType, const cS3DVector3_004BBAF0 *position, int flags);
-};
-class cISC4BudgetSimulator_004BBAF0
-{
-public:
-    V4_004BBAF0(0) virtual void vfn_0x10_004BBAF0(); virtual void vfn_0x14_004BBAF0();
-    virtual __int64 GetTotalFunds();
-    virtual void vfn_0x1c_004BBAF0();
-    virtual bool WithdrawFunds(__int64 amount);
 };
 class cIGZAudioSystem_004BBAF0
 {
@@ -43,7 +31,7 @@ public:
     V4_004BBAF0(0) virtual void vfn_0x10_004BBAF0(); virtual void vfn_0x14_004BBAF0();
     virtual void AddDirt(float x, float z, int amount);
 };
-extern cISC4BudgetSimulator_004BBAF0 *gBudgetSim_004BBAF0;      // 0x00B43D64
+extern cISC4BudgetSimulator *gBudgetSim_004BBAF0;      // 0x00B43D64
 extern cIGZAudioSystem_004BBAF0 *gAudioSystem_004BBAF0;         // 0x00B43CB8
 extern cISC4EffectsManager_004BBAF0 *gEffectsManager_004BBAF0;  // 0x00B43D60
 void *GetAudioSoundManager_004BBAF0();                 // 0x004BB9E0
@@ -61,7 +49,7 @@ private:
     cISC43DRender_004BBAF0 *mRenderer;              // +0x1c
     char pad_0x20[8];
     int mFloraType;                        // +0x28
-    cISC4FloraSimulator_004BBAF0 *mFloraSim;        // +0x2c
+    cISC4FloraSimulator *mFloraSim;        // +0x2c
     char pad_0x30;
     bool mMouseDown;                       // +0x31
     char pad_0x32[6];
@@ -73,13 +61,13 @@ private:
 #pragma code_seg(".text$004BBAF0")
 bool cSC4ViewInputControlFlora_004BBAF0::OnMouseDownL(int x, int y, uint32_t modifiers)
 {
-    cS3DVector3_004BBAF0 position;
+    cS3DVector3 position;
     if (mRenderer && mRenderer->PickTerrain(x, y, &position, 0))
     {
-        cISC4BudgetSimulator_004BBAF0 *budget = gBudgetSim_004BBAF0;
+        cISC4BudgetSimulator *budget = gBudgetSim_004BBAF0;
         if (gBudgetSim_004BBAF0->GetTotalFunds() >= mCost)
         {
-            if (mFloraSim->PlantFlora(mFloraType, &position, 0))
+            if (mFloraSim->AddNewFloraOccupant(mFloraType, reinterpret_cast<float *>(&position), 0))
             {
                 cRZAutoRefCount<cIGZAudioSystem_004BBAF0> audio_004BBAF0(gAudioSystem_004BBAF0);
                 if (audio_004BBAF0)

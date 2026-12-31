@@ -1,4 +1,5 @@
 //@@block 0054EF00
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +8,6 @@
 #define V64 V16 V16 V16 V16
 struct TRect_0054EF00 { int x0; int z0; int x1; int z1; };
 struct TVec_0054EF00 { unsigned a; long b; int c; };
-struct TPos_0054EF00 { float x, y, z; };
 struct TLink_0054EF00 { TLink_0054EF00* next; int pad; struct TOcc_0054EF00* data; };
 struct TOcc_0054EF00 { V64 V64 V4 V4 V4 V1 virtual char Blocks(); };
 struct TCell_0054EF00 { char pad[0x1c]; TLink_0054EF00* head; char pad_0x20[0x54 - 0x20]; TCell_0054EF00* next; };
@@ -52,7 +52,7 @@ struct TMgr_0054EF00 {
   V4 V4
   virtual void Destroy(TAuto_0054EF00* a, int z);
   V4 V1 V1
-  virtual TAuto_0054EF00* Create(int t, TPos_0054EF00* a, int two, TVec_0054EF00* b, int c, int d, int e);
+  virtual TAuto_0054EF00* Create(int t, cS3DVector3* a, int two, TVec_0054EF00* b, int c, int d, int e);
   V4 V4 V1 virtual TNet_0054EF00* Net_0054EF00(int t, int a, int x, int z);
   V16 V16 V4 V4 V4 V1 V1 V1
   virtual int TypeA_0054EF00(int a);
@@ -130,7 +130,7 @@ char TMgr_0054EF00::Spawn(TLayerOwner_0054EF00* o, int a2, int a3, float a4, uns
             }
         }
     }
-    TPos_0054EF00 A;
+    cS3DVector3 A;
     A.x = 0.0f;
     A.y = 0.0f;
     A.z = 0.0f;
@@ -139,7 +139,7 @@ char TMgr_0054EF00::Spawn(TLayerOwner_0054EF00* o, int a2, int a3, float a4, uns
     {
         void** pa = paths->Lookup(key, 0);
         if (pa)
-            A = *(TPos_0054EF00*)*pa;
+            A = *(cS3DVector3*)*pa;
     }
     TVec_0054EF00 B;
     B.a = 0;

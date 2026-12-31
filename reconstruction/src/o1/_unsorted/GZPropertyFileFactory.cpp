@@ -8,36 +8,14 @@
 // overloaded virtuals in reverse order of declaration.)
 #include <stddef.h>
 #include "gzcom.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-};
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void SetKey(const cGZPersistResourceKey &key) = 0;
-};
+#include "cIGZCOM.h"
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceFactory.h"
 
 class cIGZPersistDBSerialRecord;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
 
 class cRZCriticalSection
 {
@@ -61,22 +39,13 @@ private:
 	cRZCriticalSection &criticalSection;
 };
 
-class cIGZPersistResourceFactory : public cIGZUnknown
-{
-public:
-	virtual bool CreateInstance(uint32_t type, uint32_t iid, void **outPtr, uint32_t n3, cIGZUnknown *ptr2) = 0;
-	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t iid, void **outPtr, int32_t n2, cIGZUnknown *ptr2) = 0;
-	virtual bool Read(cIGZPersistResource &resource, cIGZPersistDBRecord &record) = 0;
-	virtual bool Write(const cIGZPersistResource &resource, cIGZPersistDBRecord &record) = 0;
-};
-
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {
 public:
 	cGZPersistResourceFactory();
 	virtual ~cGZPersistResourceFactory();
 
-	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t iid, void **outPtr, int32_t n2, cIGZUnknown *ptr2);
+	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t riid, void **ppvObj, uint32_t unknown1, cIGZUnknown *unknown2);
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -93,7 +62,6 @@ protected:
 	uint32_t refCount;                     // +0x04
 	cRZCriticalSection criticalSection;    // +0x08
 };
-
 
 // (stand-ins: the property-file object and the resource interface 0xA2ACE668)
 class cGZPropertyFile

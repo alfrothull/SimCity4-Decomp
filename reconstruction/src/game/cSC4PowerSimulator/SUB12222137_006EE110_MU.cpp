@@ -4,20 +4,16 @@
 #include <stddef.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4PowerSimulator.h"
 
-typedef unsigned int uint32_t;
-struct cIGZFramework {
-	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110(); virtual void vfn_0x0c_006EE110(); virtual void vfn_0x10_006EE110();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006EE110 {
-	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_006EE110 { cIGZAllocatorService_006EE110 *p; ~AllocHold_006EE110(); };   // 0x411870
-extern cIGZAllocatorService_006EE110 *gPowerListAllocService_006EE110;   // 0xB20D58
+struct AllocHold_006EE110 { cIGZAllocatorService *p; ~AllocHold_006EE110(); };   // 0x411870
+extern cIGZAllocatorService *gPowerListAllocService_006EE110;   // 0xB20D58
 
 template <class T> class PowerListAlloc_006EE110
 {
@@ -31,7 +27,7 @@ public:
 	template <class U> PowerListAlloc_006EE110(const PowerListAlloc_006EE110<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006EE110 *Service_006EE110()
+	static cIGZAllocatorService *Service_006EE110()
 	{
 		if (gPowerListAllocService_006EE110 == 0)
 		{
@@ -53,19 +49,6 @@ public:
 template <class T, class U> inline bool operator==(const PowerListAlloc_006EE110<T> &, const PowerListAlloc_006EE110<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const PowerListAlloc_006EE110<T> &, const PowerListAlloc_006EE110<U> &) { return false; }
 
-
-struct cVector3_006EE110 { float x, y, z; };
-
-class cISC4Occupant_006EE110
-{
-public:
-	virtual void vfn_0x00_006EE110();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_006EE110(); virtual void vfn_0x10_006EE110(); virtual void vfn_0x14_006EE110(); virtual void vfn_0x18_006EE110();
-	virtual void vfn_0x1C_006EE110(); virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
-	virtual void GetBoundingBox(cVector3_006EE110 *minimum, cVector3_006EE110 *maximum);   // +0x28
-};
 class cISC4PowerConsumer_006EE110
 {
 public:
@@ -89,7 +72,7 @@ public:
 };
 typedef std::list<cRZAutoRefCount<cISC4PowerConsumer_006EE110>, PowerListAlloc_006EE110<cRZAutoRefCount<cISC4PowerConsumer_006EE110> > > ConsumerList_006EE110;
 
-class cISC4OccupantManager_006EE110
+class cISC4OccupantManager
 {
 public:
 	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110(); virtual void vfn_0x0C_006EE110();
@@ -105,36 +88,6 @@ public:
 	virtual void vfn_0x58_006EE110(); virtual void vfn_0x5C_006EE110(); virtual void vfn_0x60_006EE110(); virtual void vfn_0x64_006EE110();
 	virtual void vfn_0x68_006EE110(); virtual void vfn_0x6C_006EE110(); virtual void vfn_0x70_006EE110(); virtual void vfn_0x74_006EE110();
 	virtual void GetConsumers(uint32_t type, ConsumerList_006EE110 *consumers);   // +0x78
-};
-class cISC4City_006EE110
-{
-public:
-	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110(); virtual void vfn_0x0C_006EE110();
-	virtual void vfn_0x10_006EE110(); virtual void vfn_0x14_006EE110(); virtual void vfn_0x18_006EE110(); virtual void vfn_0x1C_006EE110();
-	virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110(); virtual void vfn_0x28_006EE110(); virtual void vfn_0x2C_006EE110();
-	virtual void vfn_0x30_006EE110(); virtual void vfn_0x34_006EE110(); virtual void vfn_0x38_006EE110(); virtual void vfn_0x3C_006EE110();
-	virtual void vfn_0x40_006EE110(); virtual void vfn_0x44_006EE110(); virtual void vfn_0x48_006EE110(); virtual void vfn_0x4C_006EE110();
-	virtual void vfn_0x50_006EE110(); virtual void vfn_0x54_006EE110(); virtual void vfn_0x58_006EE110(); virtual void vfn_0x5C_006EE110();
-	virtual void vfn_0x60_006EE110(); virtual void vfn_0x64_006EE110(); virtual void vfn_0x68_006EE110(); virtual void vfn_0x6C_006EE110();
-	virtual void vfn_0x70_006EE110(); virtual void vfn_0x74_006EE110(); virtual void vfn_0x78_006EE110(); virtual void vfn_0x7C_006EE110();
-	virtual void vfn_0x80_006EE110(); virtual void vfn_0x84_006EE110(); virtual void vfn_0x88_006EE110(); virtual void vfn_0x8C_006EE110();
-	virtual void vfn_0x90_006EE110(); virtual void vfn_0x94_006EE110(); virtual void vfn_0x98_006EE110(); virtual void vfn_0x9C_006EE110();
-	virtual void vfn_0xA0_006EE110(); virtual void vfn_0xA4_006EE110(); virtual void vfn_0xA8_006EE110(); virtual void vfn_0xAC_006EE110();
-	virtual void vfn_0xB0_006EE110(); virtual void vfn_0xB4_006EE110(); virtual void vfn_0xB8_006EE110(); virtual void vfn_0xBC_006EE110();
-	virtual void vfn_0xC0_006EE110(); virtual void vfn_0xC4_006EE110(); virtual void vfn_0xC8_006EE110(); virtual void vfn_0xCC_006EE110();
-	virtual void vfn_0xD0_006EE110(); virtual void vfn_0xD4_006EE110(); virtual void vfn_0xD8_006EE110(); virtual void vfn_0xDC_006EE110();
-	virtual void vfn_0xE0_006EE110(); virtual void vfn_0xE4_006EE110(); virtual void vfn_0xE8_006EE110(); virtual void vfn_0xEC_006EE110();
-	virtual void vfn_0xF0_006EE110(); virtual void vfn_0xF4_006EE110(); virtual void vfn_0xF8_006EE110(); virtual void vfn_0xFC_006EE110();
-	virtual void vfn_0x100_006EE110(); virtual void vfn_0x104_006EE110(); virtual void vfn_0x108_006EE110(); virtual void vfn_0x10C_006EE110();
-	virtual void vfn_0x110_006EE110(); virtual void vfn_0x114_006EE110(); virtual void vfn_0x118_006EE110(); virtual void vfn_0x11C_006EE110();
-	virtual void vfn_0x120_006EE110(); virtual void vfn_0x124_006EE110(); virtual void vfn_0x128_006EE110(); virtual void vfn_0x12C_006EE110();
-	virtual void vfn_0x130_006EE110(); virtual void vfn_0x134_006EE110(); virtual void vfn_0x138_006EE110(); virtual void vfn_0x13C_006EE110();
-	virtual void vfn_0x140_006EE110(); virtual void vfn_0x144_006EE110(); virtual void vfn_0x148_006EE110(); virtual void vfn_0x14C_006EE110();
-	virtual void vfn_0x150_006EE110(); virtual void vfn_0x154_006EE110(); virtual void vfn_0x158_006EE110(); virtual void vfn_0x15C_006EE110();
-	virtual void vfn_0x160_006EE110(); virtual void vfn_0x164_006EE110(); virtual void vfn_0x168_006EE110(); virtual void vfn_0x16C_006EE110();
-	virtual void vfn_0x170_006EE110();
-	virtual int CellCountX();   // +0x174
-	virtual int CellCountZ();   // +0x178
 };
 
 struct cCellRect_006EE110
@@ -220,35 +173,18 @@ private:
 	int mStep_006EE110;                      // +0x2C
 };
 
-struct cPowerPlantEntry_006EE110 { int state; cISC4Occupant_006EE110 *plant; };
+struct cPowerPlantEntry_006EE110 { int state; cISC4Occupant *plant; };
 struct cPowerPeriod_006EE110 { int field_0x00, field_0x04, field_0x08, field_0x0C, field_0x10, field_0x14, field_0x18, field_0x1C, field_0x20, field_0x24; };
 
 enum { kPeriods = 12 };
 
-class cISC4PowerSimulator_006EE110
-{
-public:
-	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110(); virtual void vfn_0x0C_006EE110();
-	virtual void vfn_0x10_006EE110();
-	virtual void PositionToCell_006EE110(float x, float z, int &cellX, int &cellZ);   // +0x14
-	virtual void vfn_0x18_006EE110(); virtual void vfn_0x1C_006EE110(); virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
-	virtual void vfn_0x28_006EE110(); virtual void vfn_0x2C_006EE110(); virtual void vfn_0x30_006EE110(); virtual void vfn_0x34_006EE110();
-	virtual void vfn_0x38_006EE110(); virtual void vfn_0x3C_006EE110(); virtual void vfn_0x40_006EE110(); virtual void vfn_0x44_006EE110();
-	virtual void vfn_0x48_006EE110(); virtual void vfn_0x4C_006EE110(); virtual void vfn_0x50_006EE110(); virtual void vfn_0x54_006EE110();
-	virtual void vfn_0x58_006EE110(); virtual void vfn_0x5C_006EE110(); virtual void vfn_0x60_006EE110(); virtual void vfn_0x64_006EE110();
-	virtual void vfn_0x68_006EE110(); virtual void vfn_0x6C_006EE110(); virtual void vfn_0x70_006EE110(); virtual void vfn_0x74_006EE110();
-	virtual void vfn_0x78_006EE110(); virtual void vfn_0x7C_006EE110(); virtual void vfn_0x80_006EE110(); virtual void vfn_0x84_006EE110();
-	virtual void vfn_0x88_006EE110(); virtual void vfn_0x8C_006EE110(); virtual void vfn_0x90_006EE110();
-	virtual int HasPower_006EE110(int x, int z);   // +0x94
-};
-
-class cSC4PowerSimulator_006EE110 : public cISC4PowerSimulator_006EE110
+class cSC4PowerSimulator_006EE110 : public cISC4PowerSimulator
 {
 public:
 	void UpdatePowerGrid(uint32_t x, int z);
 
 private:
-	uint32_t GetCurrentPowerProduced_006EE110(cISC4Occupant_006EE110 *plant);                     // 0x006EB1C0
+	uint32_t GetCurrentPowerProduced_006EE110(cISC4Occupant *plant);                     // 0x006EB1C0
 	bool IsNeighborConnectedToCurrentGrid_006EE110(int type, bool notify, bool mark);    // 0x006EDB40
 	void SetPlantUsage_006EE110(uint32_t used, uint32_t capacity);                       // 0x006EBC10
 
@@ -261,9 +197,9 @@ private:
 
 	char pad_0x04[0x10];
 	bool mbInitialized;                      // +0x14
-	cISC4City_006EE110 *mCity;                        // +0x18
+	cISC4City *mCity;                        // +0x18
 	char pad_0x1C[0x14];
-	cISC4OccupantManager_006EE110 *mOccupantManager;  // +0x30
+	cISC4OccupantManager *mOccupantManager;  // +0x30
 	char pad_0x34[4];
 	int mPeriod;                             // +0x38
 	int mProduced;                           // +0x3C
@@ -308,12 +244,12 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	{
 		if ((*it).state == 0)
 		{
-			cISC4Occupant_006EE110 *plant = (*it).plant;
-			cVector3_006EE110 minimum, maximum;
+			cISC4Occupant *plant = (*it).plant;
+			cS3DVector3 minimum, maximum;
 			plant->GetBoundingBox(&minimum, &maximum);
 			int left, top, right, bottom;
-			PositionToCell_006EE110(minimum.x, minimum.z, left, top);
-			PositionToCell_006EE110(maximum.x, maximum.z, right, bottom);
+			PositionToCell(minimum.x, minimum.z, left, top);
+			PositionToCell(maximum.x, maximum.z, right, bottom);
 			cCellRect_006EE110 rect(left, top, right, bottom);
 			if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &rect))
 			{

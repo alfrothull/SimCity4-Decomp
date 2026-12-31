@@ -3,9 +3,8 @@
 #include <math.h>
 #include <hash_map>
 #include <vector>
+#include "cISC4Occupant.h"
 #pragma intrinsic(sin, cos, sqrt, fabs)
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
 extern float DAT_00b228c4_00540AC0;   // (initial value of a point's coordinates)
 struct cS3DVector3_00540AC0
@@ -59,15 +58,6 @@ struct cS3DMatrix3_00540AC0
 	}
 };
 
-
-class cISC4Occupant_00540AC0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void GetPosition(float *position);   // +0x20
-};
-
 class cISC4NetworkOccupant_00540AC0
 {
 public:
@@ -86,7 +76,7 @@ public:
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
 	virtual void vfn_0xB8(); virtual void vfn_0xBC();
-	virtual cISC4Occupant_00540AC0 *AsOccupant();   // +0xC0
+	virtual cISC4Occupant *AsOccupant();   // +0xC0
 	virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
 	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
 	virtual float GetAltitude(float x, float z);   // +0xE0
@@ -221,7 +211,7 @@ cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4Networ
 		matrix.MirrorX();
 
 	float occupantPosition[3];
-	occupant->AsOccupant()->GetPosition(occupantPosition);
+	occupant->AsOccupant()->GetPosition(reinterpret_cast<cS3DVector3 *>(occupantPosition));
 	cS3DVector3_00540AC0 offset(occupantPosition[0], occupantPosition[1], occupantPosition[2]);
 
 	bool driveOnRight = true;

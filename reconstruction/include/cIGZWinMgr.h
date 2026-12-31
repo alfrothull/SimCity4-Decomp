@@ -44,9 +44,9 @@ public:
 	virtual bool GZReleaseCapture(cIGZWin *win) = 0;   // slot 30
 	virtual bool GZShowCursor(bool show) = 0;
 	virtual cIGZCursorManager *GetCursorManager() = 0;
-	virtual bool GetCursorScreenPosition(int32_t &x, int32_t &y) = 0;
+	virtual void GetCursorScreenPosition(int32_t &x, int32_t &y) = 0;   // 0x009DB006 sets no result; gzcom-dll has bool
 	virtual bool GetCursorRelativePosition(cIGZWin *win, int32_t &x, int32_t &y) = 0;
-	virtual bool SetCursorPosition(int32_t x, int32_t y) = 0;   // slot 35
+	virtual void SetCursorPosition(int32_t x, int32_t y) = 0;   // slot 35; 0x0096E960 sets no result; gzcom-dll has bool
 	virtual cIGZWin *GZGetFocus() = 0;
 	virtual bool GZSetFocus(cIGZWin *win) = 0;
 	virtual cIGZKeyboard *GetKeyboard() = 0;

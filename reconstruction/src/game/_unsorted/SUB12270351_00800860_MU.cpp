@@ -1,5 +1,6 @@
 #include <algorithm>
 #include "gzcom.h"
+#include "cIGZPersistResource.h"
 
 class cIGZPersistDBSerialRecord_00800860;
 
@@ -54,14 +55,7 @@ struct tTextureDescription_00800860
 };
 bool GetTextureFormat_00800860(const tFSHFrameInfo_00800860 *frame, const tFSHPaletteInfo_00800860 *palette, tTextureDescription_00800860 *description);   // 0x00800670
 
-class cIGZPersistResource_00800860 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00800860() = 0;
-	virtual void vfn_0x10_00800860() = 0;
-	virtual uint32_t GetType() = 0;                  // +0x14
-};
-class cS3DFSHTexture_00800860 : public cIGZPersistResource_00800860
+class cS3DFSHTexture_00800860 : public cIGZPersistResource
 {
 public:
 	char pad_0x04[0x18 - 4];
@@ -73,7 +67,7 @@ public:
 class cS3DFSHTextureFactory_00800860
 {
 public:
-	virtual bool SerialRead(cIGZPersistResource_00800860 &resource, cIGZPersistDBSerialRecord_00800860 &record);
+	virtual bool SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord_00800860 &record);
 };
 
 inline bool IsPowerOfTwo_00800860(int value)
@@ -82,7 +76,7 @@ inline bool IsPowerOfTwo_00800860(int value)
 }
 
 #pragma code_seg(".text$00800860")
-bool cS3DFSHTextureFactory_00800860::SerialRead(cIGZPersistResource_00800860 &resource, cIGZPersistDBSerialRecord_00800860 &record)
+bool cS3DFSHTextureFactory_00800860::SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord_00800860 &record)
 {
 	if (resource.GetType() != 0x7ab50e44 && resource.GetType() != 0x7ab50e45)
 		return false;

@@ -16,75 +16,12 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (constructor 0x0048C9F0)
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-class cRZTimer
-{
-public:
-	cRZTimer(int units);
-	~cRZTimer();
-	void Start();                  // 0x0089058F
-	void MarkF179();               // 0x008905C4
-	void Stop();                   // 0x008905F0
-	uint32_t GetElapsedTime();     // 0x00890198
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t typeIID, void **out) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message) = 0;
-};
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSystemService.h"
 
 // the interface of a sound's parameter block (obtained from cISnd5B523BA4)
 class cISndParams : public cIGZUnknown
@@ -256,17 +193,6 @@ public:
 	virtual const char *GetName() = 0;   // +0x1C
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cISndFaderThread
 {
@@ -605,8 +531,8 @@ bool cSndSystem::Init()
 		GZCOMXF179()->GetClassObject(0x9D4C6B95, 0x5D4C6B90, objectD8.AsPPVoid());
 		GZCOMXF179()->GetClassObject(0xBDF613B4, 0x3DF613A1, objectDC.AsPPVoid());
 		unk58 = new cRZTimer(4);
-		unk58->MarkF179();
-		timer.MarkF179();
+		unk58->Start();
+		timer.Start();
 		fader = new cFaderF179;
 		fader->SetRate(0x14);
 		fader->SetCallback((void *)SndTickUpdate, this);

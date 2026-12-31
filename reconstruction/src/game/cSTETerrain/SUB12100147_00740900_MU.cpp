@@ -1,28 +1,17 @@
 #include <algorithm>
 #include <vector>
 #include "cRZRect.h"
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
 
 extern float DAT_00b0d684;   // 1.0f
 extern float DAT_00b0d620;   // 0.3f, smallest y of a face normal that is not a cliff
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() {}
-	cS3DVector3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3 &operator=(const cS3DVector3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
-	cS3DVector3 &operator+=(const cS3DVector3 &v) { x += v.x; y += v.y; z += v.z; return *this; }
-	cS3DVector3 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
-	cS3DVector3 Cross(const cS3DVector3 &v) const { return cS3DVector3(y * v[2] - z * v[1], z * v[0] - x * v[2], x * v[1] - y * v[0]); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize() { *this *= DAT_00b0d684 / Length(); }
-};
+inline void Normalize(cS3DVector3 &v) { v *= DAT_00b0d684 / v.Length(); }
 
 struct cSTETerrainVertex                                  // 0x24 bytes
 {
@@ -197,11 +186,11 @@ void cSTETerrain::CalculateNormalsAndAssignCliffTextures(const cRZRect &region)
 			cS3DVector3 right(16.0f, here[1].altitude - here[0].altitude, 0.0f);
 
 			current[face] = down.Cross(diagonal);
-			current[face].Normalize();
+			Normalize(current[face]);
 			bool evenCliff = (float)fabs(current[face].y) < DAT_00b0d620;
 			++face;
 			current[face] = diagonal.Cross(right);
-			current[face].Normalize();
+			Normalize(current[face]);
 			bool oddCliff = (float)fabs(current[face].y) < DAT_00b0d620;
 			if (evenCliff || oddCliff)
 				MarkCliff(index, evenCliff, oddCliff);

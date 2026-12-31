@@ -1,17 +1,9 @@
 // Event posting members of cGZCanvasW32 (names inferred): each builds a one-value event (class
 // 0xDA1062FA) from the canvas's event factory and posts it to the queue at +0xA0.
 #include <windows.h>
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	T *p;
-};
 
 struct cEventVar1
 {

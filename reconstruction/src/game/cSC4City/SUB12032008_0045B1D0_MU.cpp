@@ -1,14 +1,11 @@
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "gzcom.h"
 //@@block 0045B1D0
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned, void**);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
 struct cISC4Simulator_0045B1D0 : cIGZUnknown {
     virtual bool Init();
     virtual bool Shutdown();
 };
-struct cIGZMessageTarget2_0045B1D0 : cIGZUnknown {};
 struct cIGZProgress_0045B1D0 : cIGZUnknown {
     virtual void S3();
     virtual void S4();
@@ -20,13 +17,7 @@ struct cIGZFrameWork_0045B1D0 : cIGZUnknown {
     virtual void S5_0045B1D0();
     virtual void S6_0045B1D0();
     virtual void S7_0045B1D0();
-    virtual bool RemoveSystemService(cIGZMessageTarget2_0045B1D0*, int);
-};
-struct cIGZMessageServer2_0045B1D0 : cIGZUnknown {
-    virtual void S3();
-    virtual void S4();
-    virtual void S5_0045B1D0();
-    virtual bool RemoveNotification(cIGZMessageTarget2_0045B1D0*, unsigned);
+    virtual bool RemoveSystemService(cIGZMessageTarget2*, int);
 };
 struct cIGZCheatCodeManager_0045B1D0 : cIGZUnknown {
     virtual void S3();
@@ -39,11 +30,11 @@ struct cIGZCheatCodeManager_0045B1D0 : cIGZUnknown {
 };
 extern cIGZProgress_0045B1D0* g_progress0045B1D0_0045B1D0;
 extern cIGZFrameWork_0045B1D0* g_framework0045B1D0_0045B1D0;
-extern cIGZMessageServer2_0045B1D0* g_msgServer0045B1D0_0045B1D0;
+extern cIGZMessageServer2* g_msgServer0045B1D0_0045B1D0;
 extern cIGZCheatCodeManager_0045B1D0* g_cheatMgr0045B1D0_0045B1D0;
 void ClearSimGlobals0045B1D0_0045B1D0();
 struct cSC4CityBase0045B1D0_0045B1D0 { virtual void V0_0045B1D0(); };
-struct cSC4City0045B1D0_0045B1D0 : cSC4CityBase0045B1D0_0045B1D0, cIGZMessageTarget2_0045B1D0 {
+struct cSC4City0045B1D0_0045B1D0 : cSC4CityBase0045B1D0_0045B1D0, cIGZMessageTarget2 {
     char pad_0xad8[0x1c];
     bool mbInitialized;
     char pad_0x25[0x120 - 0x25];
@@ -193,7 +184,7 @@ bool cSC4City0045B1D0_0045B1D0::Shutdown()
             fw->RemoveHook(0xea73fcc2);
             fw->RemoveHook(0xea73fcd8);
         }
-        cIGZMessageServer2_0045B1D0* ms = g_msgServer0045B1D0_0045B1D0;
+        cIGZMessageServer2* ms = g_msgServer0045B1D0_0045B1D0;
         if (ms)
         {
             ms->RemoveNotification(this, 0x26c63343);

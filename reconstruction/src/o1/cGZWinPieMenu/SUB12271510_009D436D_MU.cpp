@@ -7,177 +7,11 @@
 #include <map>
 #include <algorithm>
 #include <vector>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
+#include "cGZWinItems.h"
 #include "cIGZWinMgr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
-
-class cIGZIcon : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *GetWin() = 0;   // slot 3
-};
-
-class cIVoiceI : public cIGZUnknown
-{
-};
-
-// (a service with a lookup in slot 5 and a voice factory in slot 7)
-class cIGZService22C2EB1F : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void *GetObj(uint32_t id) = 0;   // slot 5
-	virtual void Unused06() = 0;
-	virtual cIVoiceI *GetVoice(uint32_t id) = 0;   // slot 7
-};
-typedef cRZSysServPtrGame<cIGZService22C2EB1F, 0x22C2EB1F, 0xC2C2EB0F> cSvc22C2Ptr;   // 0x007B2480
-
-// (an auto-reference whose assignment is out of line: 0x005447B0)
-class cAutoRefV
-{
-public:
-	cAutoRefV() : p(0) {}
-	cAutoRefV &operator=(cIVoiceI *q);
-	~cAutoRefV()
-	{
-		if (p)
-			p->Release();
-	}
-	cIVoiceI *p;
-};
-
-// ---- cGZWinPieMenu_009D436D (class name from the class tables): a cGZWin (+0,
-// vtable 0xAE3508) plus an interface at +0xD8 (vtable 0xAE3420, 57 slots), with
-// a vector of 0x30-byte items at +0x18C. Offsets are absolute.
-class cIGZItemsI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0;
-	virtual void ClearItems() = 0;
-	virtual bool AddItem(const cIGZString &text, cIGZIcon *icon) = 0;
-	virtual bool SetSel(int32_t idx, bool notify) = 0;
-	virtual void S08() = 0;
-	virtual bool Layout() = 0;
-	virtual bool Relayout() = 0;
-	virtual int32_t GetCount() = 0;
-	virtual int32_t HitTest(int32_t x, int32_t z) = 0;
-	virtual void SetItemEnabled(int32_t idx, bool value) = 0;
-	virtual float GetF160() = 0;
-	virtual float GetF164() = 0;
-	virtual void S16() = 0;
-	virtual void SetI15C(int32_t v) = 0;
-	virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual void S20() = 0;
-	virtual void S21() = 0;
-	virtual void S22() = 0;
-	virtual void S23() = 0;
-	virtual void S24() = 0;
-	virtual void S25() = 0;
-	virtual void S26() = 0;
-	virtual void S27() = 0;
-	virtual void S28() = 0;
-	virtual void S29() = 0;
-	virtual int32_t GetCenterX() = 0;
-	virtual int32_t GetCenterY() = 0;
-	virtual void S32() = 0;
-	virtual void S33() = 0;
-	virtual void S34() = 0;
-	virtual void S35(void *p) = 0;
-	virtual void S36() = 0;
-	virtual void SetColE0(uint8_t r, uint8_t g, uint8_t b) = 0;
-	virtual void S38() = 0;
-	virtual void SetColE4(uint8_t r, uint8_t g, uint8_t b) = 0;
-	virtual void S40() = 0;
-	virtual void SetColE8(uint8_t r, uint8_t g, uint8_t b) = 0;
-	virtual void S42() = 0;
-	virtual void SetI158(int32_t v) = 0;
-	virtual void SetI168(int32_t v) = 0;
-	virtual void SetI16C(int32_t v) = 0;
-	virtual void SetArea(int32_t l, int32_t t, int32_t r, int32_t b) = 0;
-	virtual int32_t S47(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
-	virtual void S48(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
-	virtual int32_t S49() = 0;
-	virtual void S50() = 0;
-	virtual void S51(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
-	virtual void S52() = 0;
-	virtual void SetSizes(int32_t a, int32_t b) = 0;
-	virtual void SendNotify(int32_t arg) = 0;
-	virtual void SendNotifyCur() = 0;
-	virtual bool SetObj188(cIGZUnknown *o) = 0;
-};
-
-// (an auto-reference with out-of-line members, as in the original)
-class cAutoRefI
-{
-public:
-	cAutoRefI() : p(0) {}
-	cAutoRefI(cIGZIcon *q);   // 0x004F20C0
-	cAutoRefI(const cAutoRefI &o);   // 0x004E4BB0
-	cAutoRefI &operator=(const cAutoRefI &o);   // 0x00997392
-	~cAutoRefI()
-	{
-		if (p)
-			p->Release();
-	}
-	cIGZIcon *p;
-};
-
-struct cItemI
-{
-	cItemI(const cIGZString &t, cIGZIcon *i);   // 0x009D57DF
-	cItemI(const cItemI &o);   // 0x009D582B
-	cItemI &operator=(const cItemI &o);   // 0x009D58C5
-	~cItemI();   // 0x009D5814
-	cRZString text;       // +0
-	cAutoRefI icon;       // +0x14
-	bool enabled;         // +0x18
-	float f1C;
-	int32_t f20, f24, f28, f2C;
-};
-
+// (class name from the class tables): a cGZWin (+0, vtable 0xAE3508) plus an interface at +0xD8 (vtable 0xAE3420,
+// 57 slots), with a vector of 0x30-byte items at +0x18C. Offsets are absolute.
 class cGZWinPieMenu_009D436D : public cGZWin, public cIGZItemsI
 {
 public:
@@ -196,10 +30,10 @@ public:
 	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual void DrawFrame(int32_t l, int32_t t, int32_t r, int32_t b);   // slot 151, 0x009D4720
-	virtual void Slot152();   // 0x009D4899
+	virtual void DrawLabelFrame(uint32_t color, int32_t x, int32_t y, int32_t w, int32_t h);   // slot 151, 0x009D4720
+	virtual void DrawFramedLabel(const char *text, int32_t item, int32_t length, cIGZFont *font, uint32_t textColor, uint32_t frameColor, int32_t x, int32_t y, int32_t w, int32_t h);   // 0x009D4899
 	virtual void S03();
-	virtual void S04();
+	virtual float S04();
 	virtual void ClearItems();
 	virtual bool AddItem(const cIGZString &text, cIGZIcon *icon);
 	virtual bool SetSel(int32_t idx, bool notify);
@@ -214,21 +48,21 @@ public:
 	virtual void S16();
 	virtual void SetI15C(int32_t v);
 	virtual void S18();
-	virtual void S19();
-	virtual void S20();
+	virtual int32_t S19();
+	virtual void S20(int32_t v);
 	virtual void S21();
 	virtual void S22();
-	virtual void S23();
-	virtual void S24();
-	virtual void S25();
+	virtual bool S23();
+	virtual int32_t S24();
+	virtual int32_t S25();
 	virtual void S26();
-	virtual void S27();
+	virtual int32_t S27();
 	virtual void S28();
 	virtual void S29();
 	virtual int32_t GetCenterX();
 	virtual int32_t GetCenterY();
-	virtual void S32();
-	virtual void S33();
+	virtual uint32_t S32();
+	virtual bool S33(void *p);
 	virtual void S34();
 	virtual void S35(void *p);
 	virtual void S36();

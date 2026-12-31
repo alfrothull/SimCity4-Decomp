@@ -1,47 +1,10 @@
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	cRZAutoRefCount(T *object) : pointer(object) { if (pointer) pointer->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : pointer(other.pointer) { if (pointer) pointer->AddRef(); }
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	void **AsPPVoid()
-	{
-		if (pointer)
-		{
-			T *old = pointer;
-			pointer = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&pointer);
-	}
-	cRZAutoRefCount &operator=(T *object)
-	{
-		if (object != pointer)
-		{
-			T *old = pointer;
-			if (object)
-				object->AddRef();
-			pointer = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other) 
-	{
-		if (this != &other)
-			*this = other.pointer;
-		return *this;
-	}
-	operator T *() const { return pointer; }
-	T *operator->() const { return pointer; }
-	T *pointer;
-};
-struct cS3DVector3 { float x, y, z; };
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
+
 struct cCellRect
 {
 	int left, top, right, bottom;
@@ -61,35 +24,6 @@ struct tLotConstraint
 };
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISC4VisualEffect
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int mode);                              // +0x0c
-	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsStarted();                                  // +0x14
-	SLOT(0x18) SLOT(0x1c) SLOT4(0x2)
-	virtual void SetFloatParams(int id, const float *values, int count);  // +0x30
-};
-class cISC4EffectsManager
-{
-public:
-	SLOT4(0x0) SLOT(0x10) SLOT(0x14) SLOT(0x18)
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
-};
-class cISC4City
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	SLOT(0xc) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
-	SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
-	SLOT4(0x10) SLOT4(0x11) SLOT4(0x12) SLOT4(0x13) SLOT4(0x14) SLOT4(0x15) SLOT4(0x16) SLOT(0x170) SLOT(0x174) SLOT(0x178)
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);  // +0x17c
-};
 class cLotConfiguration
 {
 public:
@@ -218,8 +152,8 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 				{
 					tFloatRect area = (*constraints)[i].area;
 					cCellRect cells;
-					city->PositionToCell(area.minX + 8.0f, area.minZ + 8.0f, &cells.left, &cells.top);
-					city->PositionToCell(area.maxX + 8.0f, area.maxZ + 8.0f, &cells.right, &cells.bottom);
+					city->PositionToCell(area.minX + 8.0f, area.minZ + 8.0f, cells.left, cells.top);
+					city->PositionToCell(area.maxX + 8.0f, area.maxZ + 8.0f, cells.right, cells.bottom);
 					--cells.right;
 					--cells.bottom;
 					cCellRect rotated;
@@ -232,7 +166,7 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 					while (blueCount >= buildingEffects.size())
 					{
 						buildingEffects.resize(buildingEffects.size() + 1);
-						GetEffectsManager()->CreateVisualEffect("selection_blue", buildingEffects.back().AsPPVoid());
+						GetEffectsManager()->CreateVisualEffect("selection_blue", reinterpret_cast<cISC4VisualEffect **>(buildingEffects.back().AsPPVoid()));
 					}
 					if (buildingEffects[blueCount])
 					{
@@ -245,8 +179,8 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 				{
 					tFloatRect area = (*constraints)[i].area;
 					cCellRect cells;
-					city->PositionToCell(area.minX + 8.0f, area.minZ + 8.0f, &cells.left, &cells.top);
-					city->PositionToCell(area.maxX + 8.0f, area.maxZ + 8.0f, &cells.right, &cells.bottom);
+					city->PositionToCell(area.minX + 8.0f, area.minZ + 8.0f, cells.left, cells.top);
+					city->PositionToCell(area.maxX + 8.0f, area.maxZ + 8.0f, cells.right, cells.bottom);
 					--cells.right;
 					--cells.bottom;
 					cCellRect rotated;
@@ -259,7 +193,7 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 					while (redCount >= coverageEffects.size())
 					{
 						coverageEffects.resize(coverageEffects.size() + 1);
-						GetEffectsManager()->CreateVisualEffect("selection_red", coverageEffects.back().AsPPVoid());
+						GetEffectsManager()->CreateVisualEffect("selection_red", reinterpret_cast<cISC4VisualEffect **>(coverageEffects.back().AsPPVoid()));
 					}
 					if (coverageEffects[redCount])
 					{

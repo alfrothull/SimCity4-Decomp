@@ -9,7 +9,7 @@ R __real@3f800000
 R __real@3f000000
 R __real@3fe0000000000000
 R __real@4f800000
-R ?ComputeParticleTransform@cSC4ModelBasedParticlesEffect_005AE6E0@@QAEXPAUtModelParticle_005AE6E0@@MMPAUcS3DVector3_005AE6E0@@AAUcS3DTransform_005AE6E0@@@Z
+R ?ComputeParticleTransform@cSC4ModelBasedParticlesEffect_005AE6E0@@QAEXPAUtModelParticle_005AE6E0@@MMPAUcS3DVector3_005AE6E0@@AAUcS3DTransform@@@Z
 R __real@40c90fdb
 R __real@3d888889
 R __real@3f947ae147ae147b

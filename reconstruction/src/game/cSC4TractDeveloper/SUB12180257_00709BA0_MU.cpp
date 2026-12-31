@@ -3,6 +3,9 @@
 #include <map>
 #include <vector>
 #include <hash_set>
+#include "cRZRandom.h"
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4LotConfiguration.h"
 template <class T> struct Al_448_00448E30_00709BA0 : std::allocator<T> {
     template <class U> struct rebind { typedef Al_448_00448E30_00709BA0<U> other; };
     Al_448_00448E30_00709BA0() {}
@@ -11,79 +14,22 @@ template <class T> struct Al_448_00448E30_00709BA0 : std::allocator<T> {
 // the game's own copies of the bucket-vector reserve/_M_fill_insert (0x0045D4F0, 0x004FBA20) are bound to this allocator
 typedef std::hash_set<unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, Al_448_00448E30_00709BA0<unsigned long> > IdSet_00709BA0;
 
-struct cRZRandom_00709BA0
-{
-    unsigned long RandomUint32Uniform(unsigned long range);
-};
-extern cRZRandom_00709BA0 g_tractRandom_00709BA0;
+extern cRZRandom g_tractRandom_00709BA0;
 
 struct cISC4BuildingOccupant_00709BA0;
 
-struct cISC4LotConfiguration_00709BA0
-{
-    virtual void vfn_0x00_00709BA0();
-    virtual void vfn_0x04_00709BA0();
-    virtual void vfn_0x08_00709BA0();
-    virtual void vfn_0x0c_00709BA0();
-    virtual void vfn_0x10_00709BA0();
-    virtual void vfn_0x14_00709BA0();
-    virtual void vfn_0x18_00709BA0();
-    virtual void vfn_0x1c_00709BA0();
-    virtual void vfn_0x20_00709BA0();
-    virtual void vfn_0x24_00709BA0();
-    virtual void vfn_0x28_00709BA0();
-    virtual void vfn_0x2c_00709BA0();
-    virtual void vfn_0x30_00709BA0();
-    virtual void vfn_0x34_00709BA0();
-    virtual void vfn_0x38_00709BA0();
-    virtual void vfn_0x3c_00709BA0();
-    virtual void vfn_0x40_00709BA0();
-    virtual void vfn_0x44_00709BA0();
-    virtual bool IsCompatibleWith(unsigned long group);
-    virtual void vfn_0x4c_00709BA0();
-    virtual void vfn_0x50_00709BA0();
-    virtual void vfn_0x54_00709BA0();
-    virtual void vfn_0x58_00709BA0();
-    virtual void vfn_0x5c_00709BA0();
-    virtual struct LotConfigInfo_00709BA0 *GetPrimaryBuildingConfigurationObject();
-};
-
-struct LotConfigInfo_00709BA0
+struct cSC4LotConfigurationObject
 {
     char pad_0x00[0x28];
     std::vector<unsigned long> families;
 };
 
-struct OccupantGroups_00709BA0
+struct cGZPersistResourceKey
 {
     unsigned long a, b, c;
 };
 
-bool IsInOccupantGroup_00709BA0(OccupantGroups_00709BA0 *groups, unsigned long group);
-
-struct cISC4BuildingDevelopmentSimulator_00709BA0
-{
-    virtual void vfn_0x00_00709BA0();
-    virtual void vfn_0x04_00709BA0();
-    virtual void vfn_0x08_00709BA0();
-    virtual void vfn_0x0c_00709BA0();
-    virtual void vfn_0x10_00709BA0();
-    virtual void vfn_0x14_00709BA0();
-    virtual void vfn_0x18_00709BA0();
-    virtual void vfn_0x1c_00709BA0();
-    virtual void vfn_0x20_00709BA0();
-    virtual void vfn_0x24_00709BA0();
-    virtual void vfn_0x28_00709BA0();
-    virtual void vfn_0x2c_00709BA0();
-    virtual void vfn_0x30_00709BA0();
-    virtual void vfn_0x34_00709BA0();
-    virtual void GetBuildingKeyFromType(unsigned long id, OccupantGroups_00709BA0 *groups);
-    virtual void vfn_0x3c_00709BA0();
-    virtual void vfn_0x40_00709BA0();
-    virtual void vfn_0x44_00709BA0();
-    virtual void vfn_0x48_00709BA0();
-    virtual void GetBuildingTypesByFamily(IdSet_00709BA0 *out, unsigned long family);
-};
+bool IsInOccupantGroup_00709BA0(cGZPersistResourceKey *groups, unsigned long group);
 
 struct cISC4ZoneDeveloper_00709BA0
 {
@@ -226,16 +172,16 @@ class cSC4TractDeveloper_00709BA0
 {
 public:
     char pad_0x00[0x1c];
-    cISC4BuildingDevelopmentSimulator_00709BA0 *buildingSim;
+    cISC4BuildingDevelopmentSimulator *buildingSim;
     char pad_0x20[0x60];
     cISC4ZoneDeveloper_00709BA0 *zoneDev;
     char pad_0x84[0x38];
     int maxSize;
     int minSize;
     char pad_0xc4[0x14];
-    std::set<cISC4LotConfiguration_00709BA0 *> lotConfigs;
+    std::set<cISC4LotConfiguration *> lotConfigs;
     char pad_0xe4[0xc];
-    cISC4LotConfiguration_00709BA0 *chosenLotConfig;
+    cISC4LotConfiguration *chosenLotConfig;
     unsigned long chosenBuilding;
     char pad_0xf8[4];
     int lowSize;
@@ -244,7 +190,7 @@ public:
     DevStatsHolder_00709BA0 *statsHolder;
 
     void FindExistingCapacity_00709BA0(DevelopRequest_00709BA0 *req);
-    int IsLotConfigurationCompatible_00709BA0(cISC4LotConfiguration_00709BA0 *lc, DevelopRequest_00709BA0 *req, unsigned char flag);
+    int IsLotConfigurationCompatible_00709BA0(cISC4LotConfiguration *lc, DevelopRequest_00709BA0 *req, unsigned char flag);
     int IsBuildingCompatible_00709BA0(unsigned long building, DevelopRequest_00709BA0 *req);
     int ChooseLotAndBuilding(DevelopRequest_00709BA0 *req);
 };
@@ -285,11 +231,11 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
         }
     }
 
-    std::set<cISC4LotConfiguration_00709BA0 *> candidates;
-    for (std::set<cISC4LotConfiguration_00709BA0 *>::iterator lit = lotConfigs.begin(); lit != lotConfigs.end(); ++lit)
+    std::set<cISC4LotConfiguration *> candidates;
+    for (std::set<cISC4LotConfiguration *>::iterator lit = lotConfigs.begin(); lit != lotConfigs.end(); ++lit)
     {
-        cISC4LotConfiguration_00709BA0 *lc = *lit;
-        if (group != 0 && !lc->IsCompatibleWith(group))
+        cISC4LotConfiguration *lc = *lit;
+        if (group != 0 && !lc->IsCompatibleWithStyleType(group))
         {
             statsHolder->stats->rejectedByGroup++;
         }
@@ -305,7 +251,7 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
     {
         unsigned long r = g_tractRandom_00709BA0.RandomUint32Uniform(candidates.size());
         chosenLotConfig = 0;
-        for (std::set<cISC4LotConfiguration_00709BA0 *>::iterator cit = candidates.begin(); cit != candidates.end(); ++cit)
+        for (std::set<cISC4LotConfiguration *>::iterator cit = candidates.begin(); cit != candidates.end(); ++cit)
         {
             if (r == 0)
             {
@@ -327,7 +273,7 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
     highSize = high;
     lowSize = low;
 
-    LotConfigInfo_00709BA0 *info = chosenLotConfig->GetPrimaryBuildingConfigurationObject();
+    cSC4LotConfigurationObject *info = chosenLotConfig->GetPrimaryBuildingConfigurationObject();
     IdSet_00709BA0 good;
     IdSet_00709BA0::iterator hit;
     IdSet_00709BA0 fallback;
@@ -335,17 +281,17 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
     {
         unsigned long family = *fit;
         IdSet_00709BA0 buildings;
-        buildingSim->GetBuildingTypesByFamily(&buildings, family);
+        buildingSim->GetBuildingTypesByFamily(reinterpret_cast<std::hash_set<uint32_t> &>(buildings), family);
         for (hit = buildings.begin(); hit != buildings.end(); ++hit)
         {
             unsigned long building = *hit;
             if (group != 0)
             {
-                OccupantGroups_00709BA0 groups;
+                cGZPersistResourceKey groups;
                 groups.a = 0;
                 groups.b = 0;
                 groups.c = 0;
-                buildingSim->GetBuildingKeyFromType(building, &groups);
+                buildingSim->GetBuildingKeyFromType(building, groups);
                 if (!IsInOccupantGroup_00709BA0(&groups, group))
                 {
                     statsHolder->stats->rejectedByGroup++;

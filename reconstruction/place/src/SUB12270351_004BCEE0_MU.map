@@ -1,3 +1,3 @@
 # COMDATs of src/game/cSC4ViewInputControlLabelTool/SUB12270351_004BCEE0_MU.cpp placed at their original addresses (tools/check.py)
-S ?edgeOffsets@?CD@??FUN_004bcee0_004BCEE0@@YGXPAUcS3DVector3_004BCEE0@@PAH@Z@4PAUcPoint2_004BCEE0@@A .bss$00B2180C
-S ?$S1@?CD@??FUN_004bcee0_004BCEE0@@YGXPAUcS3DVector3_004BCEE0@@PAH@Z@4IA .bss$00B2182C
+S ?edgeOffsets@?CD@??FUN_004bcee0_004BCEE0@@YGXPAUcS3DVector3@@PAH@Z@4PAUcPoint2_004BCEE0@@A .bss$00B2180C
+S ?$S1@?CD@??FUN_004bcee0_004BCEE0@@YGXPAUcS3DVector3@@PAH@Z@4IA .bss$00B2182C

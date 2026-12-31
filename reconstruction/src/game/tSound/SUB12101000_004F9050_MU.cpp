@@ -1,4 +1,5 @@
 //@@block 004F9050
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,9 +8,8 @@
 #define V64 V16 V16 V16 V16
 struct O9050_004F9050 { V1 V1 V1 virtual void Set(int, long, int); virtual int Get(int); };
 struct L9050_004F9050 { L9050_004F9050* next; };
-struct V9050_004F9050 { float x, y, z; V9050_004F9050() {} V9050_004F9050& operator=(const V9050_004F9050& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct C9050_004F9050 {
-    char pad_0xad[0x10]; O9050_004F9050* m10; char pad_0x14[0xc]; V9050_004F9050 a; char pad_0x2c[0x20]; L9050_004F9050* m4c; char pad_0x50[4]; V9050_004F9050 b;
+    char pad_0xad[0x10]; O9050_004F9050* m10; char pad_0x14[0xc]; cS3DVector3 a; char pad_0x2c[0x20]; L9050_004F9050* m4c; char pad_0x50[4]; cS3DVector3 b;
     void UpdatePosition(); void Effects_004F9050(); void Pan3D_004F9050();
 };
 #pragma code_seg(".text$004F9050")
@@ -27,7 +27,7 @@ void C9050_004F9050::UpdatePosition()
             break;
         }
     }
-    V9050_004F9050 p;
+    cS3DVector3 p;
     if (m4c->next == m4c)
         p = a;
     else

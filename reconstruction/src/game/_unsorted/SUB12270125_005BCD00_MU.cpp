@@ -1,11 +1,5 @@
 #include "cRZAutoRefCount.h"
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long riid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
+#include "gzcom.h"
 struct cDrawArea_005BCD00 { int left, top, right, bottom; };
 class cISC4EffectMaps_005BCD00 : public cIGZUnknown
 {

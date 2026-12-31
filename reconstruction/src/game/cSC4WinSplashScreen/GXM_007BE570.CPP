@@ -16,6 +16,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "models/RZSysServPtr.h"
 
 
 // cIGZString_007BE570: the GZCOM string interface (method order as in Scion; MSVC lays
@@ -330,18 +331,6 @@ public:
 
 cIGZGraphicSystem_007BE570 *RZGetGraphicSystem();   // 0x00913C1A
 
-// (cRZSysServPtr, under a name of_007BE570 its own as elsewhere: these calls go to the
-// game-code copies of_007BE570 its constructors and of_007BE570 its destructor, 0x004495C0)
-template <class T_007BE570, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame_007BE570
-{
-public:
-	cRZSysServPtrGame_007BE570();
-	~cRZSysServPtrGame_007BE570();
-	operator T_007BE570*() const { return srv; }
-protected:
-	T_007BE570 *srv;
-};
 
 class cIGZWinSurfaceFactory_007BE570 : public cIGZUnknown
 {
@@ -350,8 +339,8 @@ public:
 	virtual bool CreateSurface(cIGZWinSurface_007BE570 **surface, int32_t width, int32_t height, uint32_t flags) = 0;   // slot 5
 };
 
-typedef cRZSysServPtrGame_007BE570<cIGZGraphicSystem_007BE570, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame_007BE570<cIGZWinSurfaceFactory_007BE570, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
+typedef cRZSysServPtrGame<cIGZGraphicSystem_007BE570, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
+typedef cRZSysServPtrGame<cIGZWinSurfaceFactory_007BE570, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 // (a drawing context: the slots used here)
 class cIGZWinDraw_007BE570 : public cIGZUnknown

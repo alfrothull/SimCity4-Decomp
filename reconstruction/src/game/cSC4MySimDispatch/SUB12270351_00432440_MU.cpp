@@ -1,40 +1,20 @@
 #include <deque>
 #include <map>
 #include "gzcom.h"
-
-class cIGZOStream_00432440 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_00432440(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;            // +0x14
-	virtual bool SetSint16_00432440(int16_t value) = 0;
-	virtual bool SetUint16_00432440(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;           // +0x20
-	virtual bool SetUint32_00432440(uint32_t value) = 0;
-	virtual bool SetSint64_00432440(int64_t value) = 0;
-	virtual bool SetUint64_00432440(uint64_t value) = 0;
-	virtual bool SetFloat32_00432440(float value) = 0;
-	virtual bool SetFloat64_00432440(double value) = 0;
-	virtual bool SetRZCharStr_00432440(const char *str) = 0;
-	virtual bool SetGZStr(const void *str) = 0;          // +0x3c
-	virtual bool SetGZSerializable_00432440(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid_00432440(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;                         // +0x48
-};
+#include "cIGZOStream.h"
 
 struct tCellPosition_00432440
 {
 	uint32_t x, y, z;
 };
 
-cIGZOStream_00432440 *WriteBool_00432440(cIGZOStream_00432440 *stream, bool value);                        // 0x005D9FD0
-cIGZOStream_00432440 *WriteObjectRef_00432440(cIGZOStream_00432440 *stream, const void *object);           // 0x005D99A0
-cIGZOStream_00432440 *WritePosition_00432440(cIGZOStream_00432440 *stream, const tCellPosition_00432440 *position); // 0x005DA0A0
+cIGZOStream *WriteBool_00432440(cIGZOStream *stream, bool value);                        // 0x005D9FD0
+cIGZOStream *WriteObjectRef_00432440(cIGZOStream *stream, const void *object);           // 0x005D99A0
+cIGZOStream *WritePosition_00432440(cIGZOStream *stream, const tCellPosition_00432440 *position); // 0x005DA0A0
 
 struct tSwitchPathSegment_00432440                            // 0x28 bytes
 {
-	bool Write(cIGZOStream_00432440 *stream);                 // 0x004314F0
+	bool Write(cIGZOStream *stream);                 // 0x004314F0
 
 	uint32_t fields_0x00[7];
 	uint8_t field_0x1c, field_0x1d;
@@ -68,7 +48,7 @@ class cSC4MySimDispatch_00432440
 {
 public:
 	virtual void vfn_0x00_00432440() = 0;
-	bool Write(cIGZOStream_00432440 *stream);
+	bool Write(cIGZOStream *stream);
 
 	bool active;                                     // +0x04
 	int fields_0x08[18];                             // +0x08
@@ -87,7 +67,7 @@ public:
 };
 
 #pragma code_seg(".text$00432440")
-bool cSC4MySimDispatch_00432440::Write(cIGZOStream_00432440 *stream)
+bool cSC4MySimDispatch_00432440::Write(cIGZOStream *stream)
 {
 	stream->SetSint32(1);                            // version
 	WriteBool_00432440(stream, active);
@@ -115,7 +95,7 @@ bool cSC4MySimDispatch_00432440::Write(cIGZOStream_00432440 *stream)
 	segments[3].Write(stream);
 	WriteObjectRef_00432440(stream, object_0xf0);
 	stream->SetSint32(field_0xf4);
-	stream->SetGZStr(name);
+	stream->SetGZStr(reinterpret_cast<const cIGZString &>(*name));
 	WriteObjectRef_00432440(stream, object_0x10c);
 	WriteObjectRef_00432440(stream, static_cast<tSerializablePart_00432440 *>(occupant));
 	WriteObjectRef_00432440(stream, object_0x114);

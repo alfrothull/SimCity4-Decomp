@@ -2,10 +2,9 @@
 #include <vector>
 #include <map>
 #include <set>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef signed char int8_t;
+#include "cISC4GrowthDeveloper.h"
+#include "cISC4LandValueSimulator.h"
+#include "cISC4Lot.h"
 
 struct SC4Rect_00708C00
 {
@@ -22,7 +21,7 @@ struct ConstructionProfile_00708C00
 	char pad_0x12[0x24 - 0x12];
 };
 struct BuildingClass_00708C00 { int purpose; int wealth; };
-class cISC4LotConfiguration_00708C00
+class cISC4LotConfiguration
 {
 public:
 	virtual void vfn_0x00_00708C00(); virtual void vfn_0x04_00708C00(); virtual void vfn_0x08_00708C00(); virtual void vfn_0x0c_00708C00(); virtual void vfn_0x10_00708C00();
@@ -32,35 +31,6 @@ public:
 	virtual float GetMinimumSlope();   // +0x24
 	virtual void vfn_0x28_00708C00();
 	virtual uint8_t GetGrowthStage();   // +0x2c
-};
-class cISC4Lot_00708C00
-{
-public:
-	virtual void vfn_0x00_00708C00(); virtual void vfn_0x04_00708C00(); virtual void vfn_0x08_00708C00(); virtual void vfn_0x0c_00708C00(); virtual void vfn_0x10_00708C00();
-	virtual void vfn_0x14_00708C00(); virtual void vfn_0x18_00708C00(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708C00();
-	virtual cISC4LotConfiguration_00708C00 *GetLotConfiguration();   // +0x24
-	virtual void vfn_0x28_00708C00(); virtual void vfn_0x2c_00708C00(); virtual void vfn_0x30_00708C00(); virtual void vfn_0x34();
-	virtual bool GetBoundingRect(SC4Rect_00708C00 &rect);   // +0x38
-	virtual void vfn_0x3c_00708C00(); virtual void vfn_0x40_00708C00(); virtual void vfn_0x44_00708C00();
-	virtual float GetSlope();   // +0x48
-	virtual void vfn_0x4c_00708C00(); virtual void vfn_0x50();
-	virtual bool GetLocation(int &x, int &z);   // +0x54
-	virtual bool GetSize(uint8_t &width, uint8_t &depth);   // +0x58
-	virtual int GetFacing();   // +0x5c
-	virtual void vfn_0x60_00708C00(); virtual void vfn_0x64_00708C00(); virtual void vfn_0x68_00708C00(); virtual void vfn_0x6c_00708C00();
-	virtual bool HasRoadAccess();   // +0x70
-	virtual bool HasOrganicRoadAccess(int purpose);   // +0x74
-	virtual void vfn_0x78_00708C00(); virtual void vfn_0x7c_00708C00(); virtual void vfn_0x80_00708C00();
-	virtual int GetState();   // +0x84
-	virtual void vfn_0x88_00708C00(); virtual void vfn_0x8c_00708C00(); virtual void vfn_0x90_00708C00();
-	virtual bool IsInLivableState();   // +0x94
-	virtual bool HasCapacity();   // +0x98
-	virtual void vfn_0x9c();
-	virtual uint32_t GetDaysSinceLastStateChange();   // +0xa0
-	virtual void vfn_0xa4_00708C00(); virtual void vfn_0xa8_00708C00();
-	virtual bool IsHistorical();   // +0xac
-	virtual void vfn_0xb0_00708C00(); virtual void vfn_0xb4_00708C00();
-	virtual uint32_t GetBuildingType(bool flag);   // +0xb8
 };
 class cISC4BuildingDevelopmentSimulator_00708C00
 {
@@ -74,13 +44,6 @@ public:
 	virtual void vfn_0x78_00708C00(); virtual void vfn_0x7c_00708C00(); virtual void vfn_0x80_00708C00(); virtual void vfn_0x84_00708C00(); virtual void vfn_0x88_00708C00();
 	virtual void vfn_0x8c_00708C00(); virtual void vfn_0x90_00708C00(); virtual void vfn_0x94_00708C00(); virtual void vfn_0x98_00708C00();
 	virtual const BuildingClass_00708C00 *vfn_0x9c(uint32_t buildingType);   // +0x9c
-};
-class cISC4LandValueSimulator_00708C00
-{
-public:
-	virtual void vfn_0x00_00708C00(); virtual void vfn_0x04_00708C00(); virtual void vfn_0x08_00708C00(); virtual void vfn_0x0c_00708C00(); virtual void vfn_0x10_00708C00();
-	virtual void vfn_0x14_00708C00();
-	virtual uint8_t GetLandValue(int x, int z);   // +0x18
 };
 class cISC4LotManager_00708C00
 {
@@ -115,19 +78,10 @@ public:
 	virtual void vfn_0x28_00708C00(); virtual void vfn_0x2c_00708C00(); virtual void vfn_0x30_00708C00();
 	virtual cTrafficCellMap_00708C00 *vfn_0x34();   // +0x34
 };
-class cISC4GrowthDeveloper_00708C00
-{
-public:
-	virtual void vfn_0x00_00708C00(); virtual void vfn_0x04_00708C00(); virtual void vfn_0x08_00708C00(); virtual void vfn_0x0c_00708C00(); virtual void vfn_0x10_00708C00();
-	virtual void vfn_0x14_00708C00(); virtual void vfn_0x18_00708C00();
-	virtual int GetPurpose();   // +0x1c
-	virtual void vfn_0x20_00708C00();
-	virtual void GetConstructionInfo(ConstructionProfile_00708C00 &profile);   // +0x24
-};
 struct tProposal_00708C00
 {
 	int kind;
-	cISC4Lot_00708C00 *lot;                                    // +0x04
+	cISC4Lot *lot;                                    // +0x04
 	int x, z;                                         // +0x08
 	int facing;                                       // +0x10
 	uint8_t width, depth;                             // +0x14
@@ -160,13 +114,13 @@ class cSC4TractDeveloper_00708C00
 {
 public:
 	int ProposeForSubdividedLots();
-	int IsLotSuitable(cISC4Lot_00708C00 *lot, bool useCache);  // 0x00707A60
+	int IsLotSuitable(cISC4Lot *lot, bool useCache);  // 0x00707A60
 	void FindNetworks_00708C00(tProposal_00708C00 *proposal);           // 0x00705040
-	int EvaluateProposal_00708C00(cISC4LotConfiguration_00708C00 *configuration, tProposal_00708C00 *proposal, int mode);   // 0x00706500
+	int EvaluateProposal_00708C00(cISC4LotConfiguration *configuration, tProposal_00708C00 *proposal, int mode);   // 0x00706500
 
 	char pad_0x00[0x1c];
 	cISC4BuildingDevelopmentSimulator_00708C00 *buildingDevelopmentSim;   // +0x1c
-	cISC4LandValueSimulator_00708C00 *landValueSim;            // +0x20
+	cISC4LandValueSimulator *landValueSim;            // +0x20
 	char pad_0x24[8];
 	cISC4LotManager_00708C00 *lotManager;                      // +0x2c
 	char pad_0x30[8];
@@ -175,30 +129,30 @@ public:
 	char pad_0x40[0x6c - 0x40];
 	bool anyWealth;                                   // +0x6c
 	char pad_0x6d[0x80 - 0x6d];
-	cISC4GrowthDeveloper_00708C00 *growthDeveloper;            // +0x80
+	cISC4GrowthDeveloper *growthDeveloper;            // +0x80
 	char pad_0x84[8];
 	int stage;                                        // +0x8c
 	char pad_0x90[8];
 	int wealth;                                       // +0x98
 	int purpose;                                      // +0x9c
 	char pad_0xa0[0xcc - 0xa0];
-	std::set<cISC4Lot_00708C00 *> lots;                        // +0xcc
-	std::set<cISC4LotConfiguration_00708C00 *> configurations; // +0xd8
+	std::set<cISC4Lot *> lots;                        // +0xcc
+	std::set<cISC4LotConfiguration *> configurations; // +0xd8
 	std::vector<tProposal_00708C00 *> proposals;               // +0xe4
 	char pad_0xf0[8];
 	int rejectedLandValue;                            // +0xf8
 	char pad_0xfc[0x10c - 0xfc];
-	std::map<cISC4Lot_00708C00 *, int> lotResults;             // +0x10c
+	std::map<cISC4Lot *, int> lotResults;             // +0x10c
 	char pad_0x118[0x170 - 0x118];
 	cDeveloperStatistics_00708C00 *statistics;                 // +0x170
 };
 // body of 0x00707A60, matched out of line with the same statements; GetZoneType returns an int here (0x00708C00 passes it on
 // unextended), so the sign extension of its low byte shows the int8_t local
-inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot_00708C00 *lot, bool useCache)
+inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot *lot, bool useCache)
 {
 	if (useCache)
 	{
-		std::map<cISC4Lot_00708C00 *, int>::iterator cached = lotResults.find(lot);
+		std::map<cISC4Lot *, int>::iterator cached = lotResults.find(lot);
 		if (cached != lotResults.end())
 			return (*cached).second;
 	}
@@ -206,7 +160,7 @@ inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot_00708C00 *lot, bo
 	ConstructionProfile_00708C00 profile;
 	int result = 0x1b;
 	lot->GetLocation(x, z);
-	growthDeveloper->GetConstructionInfo(profile);
+	growthDeveloper->GetConstructionInfo(reinterpret_cast<cISC4BuildingDevelopmentSimulator::ConstructionProfile &>(profile));
 	int8_t zone = zoneManager->GetZoneType(x, z);
 	if (!PurposeMatchesZone_00708C00(profile.purpose, zone))
 		result = 6;
@@ -236,7 +190,7 @@ inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot_00708C00 *lot, bo
 	if (result == 0x1b)
 	{
 		SC4Rect_00708C00 bounds;
-		lot->GetBoundingRect(bounds);
+		lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 		int test = lotManager->vfn_0x50(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
 		if (test != 8 && test != 7)
 		{
@@ -277,7 +231,7 @@ inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot_00708C00 *lot, bo
 				}
 				if (result == 0x1b)
 				{
-					cISC4LotConfiguration_00708C00 *configuration = lot->GetLotConfiguration();
+					cISC4LotConfiguration *configuration = lot->GetLotConfiguration();
 					if (configuration)
 					{
 						uint8_t oldStage = configuration->GetGrowthStage();
@@ -316,9 +270,9 @@ inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot_00708C00 *lot, bo
 int cSC4TractDeveloper_00708C00::ProposeForSubdividedLots()
 {
 	int best = 0;
-	for (std::set<cISC4Lot_00708C00 *>::iterator it = lots.begin(); it != lots.end(); ++it)
+	for (std::set<cISC4Lot *>::iterator it = lots.begin(); it != lots.end(); ++it)
 	{
-		cISC4Lot_00708C00 *lot = *it;
+		cISC4Lot *lot = *it;
 		uint8_t lotWidth, lotDepth;
 		lot->GetSize(lotWidth, lotDepth);
 		int x, z;
@@ -332,9 +286,9 @@ int cSC4TractDeveloper_00708C00::ProposeForSubdividedLots()
 		}
 		else
 		{
-			for (std::set<cISC4LotConfiguration_00708C00 *>::iterator current = configurations.begin(); current != configurations.end(); ++current)
+			for (std::set<cISC4LotConfiguration *>::iterator current = configurations.begin(); current != configurations.end(); ++current)
 			{
-				cISC4LotConfiguration_00708C00 *configuration = *current;
+				cISC4LotConfiguration *configuration = *current;
 				uint32_t width, depth;
 				configuration->GetSize(width, depth);
 				if (lotWidth >= width && lotDepth >= depth && (lotWidth != width || lotDepth != depth))

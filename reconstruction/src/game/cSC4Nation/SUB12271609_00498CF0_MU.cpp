@@ -2,7 +2,12 @@
 #include <string>
 #include <algorithm>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cIGZWin.h"
+#include "cISC4App.h"
+#include "cISC4FeatureManager.h"
+#include "cISC4Region.h"
+#include "cISC4RegionalCity.h"
 // The game's STLport copies char * ranges with a byte loop, not memmove (as in 00498270).
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // reconstruction/include/cIGZString.h and cRZString.h, with the constructors that this function expands defined inline.
@@ -102,30 +107,8 @@ public:
 };
 void GetApplicationDirectory_00498CF0(cRZString &directory);                                        // 0x602230
 
-struct cISC4RegionalCity_00498CF0
-{
-	virtual void vfn_0x00_00498CF0(); virtual void vfn_0x04_00498CF0();
-	virtual uint32_t Release();                                        // +0x08
-	virtual void vfn_0x0c_00498CF0();
-	virtual bool Shutdown();                                          // +0x10
-	virtual bool GetPosition(long &cellX, long &cellZ) const;              // +0x14
-	virtual void vfn_0x18_00498CF0(); virtual void vfn_0x1c_00498CF0(); virtual void vfn_0x20_00498CF0(); virtual void vfn_0x24_00498CF0(); virtual void vfn_0x28_00498CF0(); virtual void vfn_0x2c_00498CF0(); virtual void vfn_0x30_00498CF0(); virtual void vfn_0x34_00498CF0(); virtual void vfn_0x38_00498CF0(); virtual void vfn_0x3c_00498CF0(); virtual void vfn_0x40_00498CF0(); virtual void vfn_0x44_00498CF0(); virtual void vfn_0x48_00498CF0(); virtual void vfn_0x4c_00498CF0(); virtual void vfn_0x50_00498CF0(); virtual void vfn_0x54_00498CF0(); virtual void vfn_0x58_00498CF0(); virtual void vfn_0x5c_00498CF0(); virtual void vfn_0x60_00498CF0(); virtual void vfn_0x64_00498CF0(); virtual void vfn_0x68_00498CF0(); virtual void vfn_0x6c_00498CF0(); virtual void vfn_0x70_00498CF0(); virtual void vfn_0x74_00498CF0(); virtual void vfn_0x78_00498CF0(); virtual void vfn_0x7c_00498CF0();
-	virtual void SetCitySaveFilePath(const cIGZString &path);                       // +0x80
-};
-struct cISC4Region_00498CF0
-{
-	virtual void vfn_0x00_00498CF0(); virtual void vfn_0x04_00498CF0(); virtual void vfn_0x08_00498CF0(); virtual void vfn_0x0c_00498CF0(); virtual void vfn_0x10_00498CF0();
-	virtual const cIGZString *GetDirectoryName();                      // +0x14
-	virtual void vfn_0x18_00498CF0(); virtual void vfn_0x1c_00498CF0(); virtual void vfn_0x20_00498CF0(); virtual void vfn_0x24_00498CF0(); virtual void vfn_0x28_00498CF0(); virtual void vfn_0x2c_00498CF0(); virtual void vfn_0x30_00498CF0(); virtual void vfn_0x34_00498CF0(); virtual void vfn_0x38_00498CF0(); virtual void vfn_0x3c_00498CF0();
-	virtual bool MoveCity(cISC4Region_00498CF0 *region, cISC4RegionalCity_00498CF0 *city, long cellX, long cellZ);   // +0x40
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 int SC4ReadBinaryRecord_00498CF0(const cGZPersistResourceKey &key, const cRZString &path);    // 0x5DBDC0
-bool SC4LoadRegionalCity_00498CF0(const cIGZString &path, cISC4RegionalCity_00498CF0 **city);              // 0x5DC220
+bool SC4LoadRegionalCity_00498CF0(const cIGZString &path, cISC4RegionalCity **city);              // 0x5DC220
 
 struct tTutorialCity_00498CF0               // list element of 0x4B6B10
 {
@@ -139,10 +122,9 @@ class cSC4TutorialRegistry_00498CF0
 public:
 	void GetRegionDirNames(std::list<cRZString> *names);                              // 0x4B66C0
 	cRZString GetTutorialRegionDefaultDirName(long key);                                             // 0x4B6F60
-	bool GetCities(std::list<tTutorialCity_00498CF0> *cities, cISC4Region_00498CF0 *region);         // 0x4B6B10
+	bool GetCities(std::list<tTutorialCity_00498CF0> *cities, cISC4Region *region);         // 0x4B6B10
 	void SetActive(uint32_t id, bool installed);                            // 0x4B5D80
 };
-struct cIGZWin { virtual void vfn_0x00_00498CF0(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_00498CF0(); virtual void vfn_0x10_00498CF0(); virtual void vfn_0x14_00498CF0(); virtual void vfn_0x18_00498CF0(); virtual void vfn_0x1c_00498CF0(); virtual void vfn_0x20_00498CF0(); virtual void vfn_0x24_00498CF0(); virtual void vfn_0x28_00498CF0(); virtual void vfn_0x2c_00498CF0(); virtual void vfn_0x30_00498CF0(); virtual void vfn_0x34_00498CF0(); virtual void vfn_0x38_00498CF0(); virtual void vfn_0x3c_00498CF0(); virtual void vfn_0x40_00498CF0(); virtual void vfn_0x44_00498CF0(); virtual void vfn_0x48_00498CF0(); virtual void vfn_0x4c_00498CF0(); virtual void vfn_0x50_00498CF0(); virtual void vfn_0x54_00498CF0(); virtual void vfn_0x58_00498CF0(); virtual void vfn_0x5c_00498CF0(); virtual void vfn_0x60_00498CF0(); virtual void vfn_0x64_00498CF0(); virtual void vfn_0x68_00498CF0(); virtual void vfn_0x6c_00498CF0(); virtual void vfn_0x70_00498CF0(); virtual void vfn_0x74_00498CF0(); virtual void vfn_0x78_00498CF0(); virtual void vfn_0x7c_00498CF0(); virtual void vfn_0x80_00498CF0(); virtual void vfn_0x84_00498CF0(); virtual void vfn_0x88_00498CF0(); virtual void vfn_0x8c_00498CF0(); virtual void vfn_0x90_00498CF0(); virtual void vfn_0x94_00498CF0(); virtual void vfn_0x98_00498CF0(); virtual void vfn_0x9c_00498CF0(); virtual void vfn_0xa0_00498CF0(); virtual void vfn_0xa4_00498CF0(); virtual void vfn_0xa8_00498CF0(); virtual void vfn_0xac_00498CF0(); virtual void vfn_0xb0_00498CF0(); virtual void vfn_0xb4_00498CF0(); virtual void vfn_0xb8_00498CF0(); virtual void vfn_0xbc_00498CF0(); virtual void vfn_0xc0_00498CF0(); virtual void vfn_0xc4_00498CF0(); virtual void vfn_0xc8_00498CF0(); virtual void vfn_0xcc_00498CF0(); virtual void vfn_0xd0_00498CF0(); virtual void vfn_0xd4_00498CF0(); virtual void vfn_0xd8_00498CF0(); virtual void vfn_0xdc_00498CF0(); virtual void vfn_0xe0_00498CF0(); virtual void vfn_0xe4_00498CF0(); virtual void vfn_0xe8_00498CF0(); virtual void vfn_0xec_00498CF0(); virtual void vfn_0xf0_00498CF0(); virtual void vfn_0xf4_00498CF0(); virtual void vfn_0xf8_00498CF0(); virtual uint32_t GetID(); };   // +0xfc
 struct cWinSC4App_00498CF0
 {
 	void DestroyCurrentScreen();         // 0x4E0E70
@@ -150,28 +132,19 @@ struct cWinSC4App_00498CF0
 	char pad_0x00[0xec];
 	cRZAutoRefCount<cIGZWin> currentScreen;   // +0xec
 };
-struct cISC4FeatureManager_00498CF0 { virtual void vfn_0x00_00498CF0(); virtual void vfn_0x04_00498CF0(); virtual void vfn_0x08_00498CF0(); virtual void vfn_0x0c_00498CF0(); virtual void vfn_0x10_00498CF0(); virtual void vfn_0x14_00498CF0(); virtual void vfn_0x18_00498CF0(); virtual long GetCurrentExpansionPack() const; };   // +0x1c
-class cISC4App_00498CF0
-{
-public:
-	virtual void vfn_0x00_00498CF0(); virtual void vfn_0x04_00498CF0(); virtual void vfn_0x08_00498CF0(); virtual void vfn_0x0c_00498CF0(); virtual void vfn_0x10_00498CF0(); virtual void vfn_0x14_00498CF0(); virtual void vfn_0x18_00498CF0(); virtual void vfn_0x1c_00498CF0(); virtual void vfn_0x20_00498CF0(); virtual void vfn_0x24_00498CF0(); virtual void vfn_0x28_00498CF0(); virtual void vfn_0x2c_00498CF0(); virtual void vfn_0x30_00498CF0(); virtual void vfn_0x34_00498CF0(); virtual void vfn_0x38_00498CF0(); virtual void vfn_0x3c_00498CF0(); virtual void vfn_0x40_00498CF0(); virtual void vfn_0x44_00498CF0(); virtual void vfn_0x48_00498CF0(); virtual void vfn_0x4c_00498CF0(); virtual void vfn_0x50_00498CF0(); virtual void vfn_0x54_00498CF0(); virtual void vfn_0x58_00498CF0(); virtual void vfn_0x5c_00498CF0(); virtual void vfn_0x60_00498CF0(); virtual void vfn_0x64_00498CF0(); virtual void vfn_0x68_00498CF0(); virtual void vfn_0x6c_00498CF0(); virtual void vfn_0x70_00498CF0(); virtual void vfn_0x74_00498CF0(); virtual void vfn_0x78_00498CF0(); virtual void vfn_0x7c_00498CF0();
-	virtual cISC4FeatureManager_00498CF0 *GetFeatureManager() const;       // +0x80
-	virtual void vfn_0x84_00498CF0(); virtual void vfn_0x88_00498CF0(); virtual void vfn_0x8c_00498CF0(); virtual void vfn_0x90_00498CF0(); virtual void vfn_0x94_00498CF0(); virtual void vfn_0x98_00498CF0(); virtual void vfn_0x9c_00498CF0(); virtual void vfn_0xa0_00498CF0(); virtual void vfn_0xa4_00498CF0(); virtual void vfn_0xa8_00498CF0(); virtual void vfn_0xac_00498CF0(); virtual void vfn_0xb0_00498CF0(); virtual void vfn_0xb4_00498CF0(); virtual void vfn_0xb8_00498CF0(); virtual void vfn_0xbc_00498CF0(); virtual void vfn_0xc0_00498CF0();
-	virtual cSC4TutorialRegistry_00498CF0 *GetTutorialRegistry();   // +0xc4
-};
-// The global points to the cISC4App_00498CF0 part of the application (base at +0x0c, constructor 0x0044ACD0), as in the matched 004555F0.
+// The global points to the cISC4App part of the application (base at +0x0c, constructor 0x0044ACD0), as in the matched 004555F0.
 class cSC4AppBase0_00498CF0 { public: virtual void vfn_0x00_00498CF0(); };
 class cSC4AppBase1_00498CF0 { public: virtual void vfn_0x00_00498CF0(); };
 class cSC4AppBase2_00498CF0 { public: virtual void vfn_0x00_00498CF0(); };
 class cSC4AppBase4_00498CF0 { public: virtual void vfn_0x00_00498CF0(); };
 class cSC4AppBase5_00498CF0 { public: virtual void vfn_0x00_00498CF0(); };
-class cSC4App_00498CF0 : public cSC4AppBase0_00498CF0, public cSC4AppBase1_00498CF0, public cSC4AppBase2_00498CF0, public cISC4App_00498CF0, public cSC4AppBase4_00498CF0, public cSC4AppBase5_00498CF0
+class cSC4App_00498CF0 : public cSC4AppBase0_00498CF0, public cSC4AppBase1_00498CF0, public cSC4AppBase2_00498CF0, public cISC4App, public cSC4AppBase4_00498CF0, public cSC4AppBase5_00498CF0
 {
 public:
 	char pad_0x18[0x38];
 	cWinSC4App_00498CF0 *window;                                // +0x50
 };
-extern cISC4App_00498CF0 *DAT_00b43c94_00498CF0;
+extern cISC4App *DAT_00b43c94_00498CF0;
 class cISC4City_00498CF0;
 extern cISC4City_00498CF0 *DAT_00b43cec_00498CF0;
 class cSC4Nation_00498CF0
@@ -183,7 +156,7 @@ public:
 	virtual void vfn_0x1c_00498CF0(); virtual void vfn_0x20_00498CF0();
 	virtual bool SetActiveRegion_00498CF0(uint32_t index);                     // +0x24
 	virtual void vfn_0x28_00498CF0();
-	virtual cISC4Region_00498CF0 *GetRegion_00498CF0(uint32_t index);         // +0x2c
+	virtual cISC4Region *GetRegion_00498CF0(uint32_t index);         // +0x2c
 	virtual bool DeleteRegion_00498CF0(uint32_t index);                   // +0x30
 	virtual int AddNewRegion_00498CF0(const cIGZString &name);           // +0x34
 	virtual void ResetTutorialCities();                     // +0x38
@@ -198,7 +171,7 @@ void cSC4Nation_00498CF0::ResetTutorialCities()
 		return;
 	cSC4App_00498CF0 *app = static_cast<cSC4App_00498CF0 *>(DAT_00b43c94_00498CF0);
 	cWinSC4App_00498CF0 *window = app->window;
-	cSC4TutorialRegistry_00498CF0 *registry = app->GetTutorialRegistry();
+	cSC4TutorialRegistry_00498CF0 *registry = reinterpret_cast<cSC4TutorialRegistry_00498CF0 *>(app->GetTutorialRegistry());
 	bool regionScreenOpen = false;
 	// 0xea659793 is the window ID that cSC4WinRegionScreen gives itself (0x007B1900)
 	if (window->currentScreen && window->currentScreen->GetID() == 0xea659793)
@@ -219,11 +192,11 @@ void cSC4Nation_00498CF0::ResetTutorialCities()
 	{
 		cRZString name(names.front());
 		names.pop_front();
-		cISC4Region_00498CF0 *region = 0;
+		cISC4Region *region = 0;
 		int index = -1;
 		for (uint32_t i = 0; i < GetRegionCount_00498CF0(); i++)
 		{
-			cISC4Region_00498CF0 *candidate = GetRegion_00498CF0(i);
+			cISC4Region *candidate = GetRegion_00498CF0(i);
 			if (candidate)
 			{
 				const cIGZString *directoryName = candidate->GetDirectoryName();
@@ -308,12 +281,12 @@ void cSC4Nation_00498CF0::ResetTutorialCities()
 				cRZString unused;   // allocated and freed in the original, never used
 				file.Sprintf("%s-%08x.sc4", cityPath_00498CF0.ToChar(), id);
 				int copied = SC4ReadBinaryRecord_00498CF0(key, file);
-				cISC4RegionalCity_00498CF0 *city = 0;
+				cISC4RegionalCity *city = 0;
 				if (copied != -1 && SC4LoadRegionalCity_00498CF0(file, &city))
 				{
 					city->SetCitySaveFilePath(file);
 					long cellX, cellZ;
-					city->GetPosition(cellX, cellZ);
+					city->GetPosition(reinterpret_cast<int &>(cellX), reinterpret_cast<int &>(cellZ));
 					region->MoveCity(region, city, cellX, cellZ);
 					city->Shutdown();
 					city->Release();

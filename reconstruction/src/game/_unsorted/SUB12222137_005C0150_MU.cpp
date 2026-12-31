@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "gzcom.h"
 
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B22E74_005C0150;
@@ -46,17 +48,9 @@ struct cS3DTransform_005C0150
 	}
 };
 
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
 // A child of the effect, held by pointer. A class of its own: vector_0x12c is cleared
 // element by element, not with memmove (0x005BFF80).
 struct cEffectChild_005C0150 { void *object; };
-
-struct Extent3_005C0150 { float x, y, z; Extent3_005C0150 &operator=(const Extent3_005C0150 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 
 struct cEffectStart_005C0150;
 
@@ -93,7 +87,7 @@ public:
 	cS3DTransform_005C0150 transform_0xa4;
 	cS3DTransform_005C0150 transform_0xdc;
 	std::vector<int> vector_0x114;
-	Extent3_005C0150 position;               // +0x120
+	cS3DVector3 position;               // +0x120
 	std::vector<cEffectChild_005C0150> vector_0x12c;
 	std::vector<int> vector_0x138;
 	int state;                      // +0x144

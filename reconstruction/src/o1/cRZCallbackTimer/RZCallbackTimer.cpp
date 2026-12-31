@@ -6,23 +6,8 @@
 // there before using it.
 #include <set>
 #include "gzcom.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZFramework.h"
 
 typedef void (__cdecl *TimerFunc)(void *arg);
 
@@ -47,13 +32,6 @@ public:
 	virtual cIGZScheduler *GetScheduler() = 0;
 };
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool Unused3() = 0;
-	virtual bool Unused4() = 0;
-	virtual bool GetSystemService(uint32_t serviceId, uint32_t iid, void **outPtr) = 0;
-};
 cIGZFramework *RZGetFramework();  // 0x008793EC
 
 extern cRZCriticalSection gTimerLock;       // 0x00B62AA8

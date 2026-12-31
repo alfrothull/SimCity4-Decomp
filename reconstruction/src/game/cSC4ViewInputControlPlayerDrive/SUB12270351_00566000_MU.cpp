@@ -4,57 +4,21 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "cIGZWinText.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -67,23 +31,9 @@ struct SC4Percentage_00566000
 };
 extern float kUnsetCoordinate_00566000;
 extern const float kNoSpeedLimit_00566000;
-struct cS3DVector3_00566000
-{
-	float x, y, z;
-	cS3DVector3_00566000() : x(kUnsetCoordinate_00566000), y(kUnsetCoordinate_00566000), z(kUnsetCoordinate_00566000) {}
-};
 extern "C" void __stdcall FormatString_00566000(void* s, const char* fmt, ...);
 extern "C" void __cdecl FormatMoney_00566000(__int64 v, void* s);
 
-struct cIGZWin {
-    V1 virtual void AddRef(); virtual void Release(); V1 V4 V4 V4 V16 V4
-    virtual char GetChildAs(unsigned id, unsigned iid, void** out);
-    virtual char GetChildAsRecursive(unsigned id, unsigned iid, void** out);
-};
-struct cIGZWinTextWindow_00566000 {
-    V64 V4 V4 V1 V1
-    virtual void setCaption(void* s);
-};
 struct cIGZWinKnob_00566000 {
     V1 V1
     virtual void Release();
@@ -94,11 +44,6 @@ struct cIGZWinKnob_00566000 {
     V1
     virtual void SetValue(float v);
 };
-struct cIGZWinText_00566000 {
-    V1 V1
-    virtual void Release();
-    virtual cIGZWinTextWindow_00566000* AsIGZWin();
-};
 struct cIndicatorControl_00566000 {
     V1 V1
     virtual void Release();
@@ -106,10 +51,6 @@ struct cIndicatorControl_00566000 {
     virtual void f5(int a, unsigned char b);
     V1 V1 V1
     virtual void f9(unsigned char a);
-};
-struct cISC4Occupant_00566000 {
-    V16 V4 V1 V1
-    virtual char f22(unsigned f);
 };
 struct cVehicle_00566000 {
     char pad_0[0x2c];
@@ -129,35 +70,17 @@ struct cVehicle_00566000 {
 };
 struct cVehicleController_00566000 {
     V4 V1
-    virtual cISC4Occupant_00566000* f5();
+    virtual cISC4Occupant* f5();
     V1
     virtual void getPos(float* v);
     V1 V1 V1
-    virtual void getRot(cS3DVector3_00566000* v);
+    virtual void getRot(cS3DVector3* v);
     V16 V1 V1 V1
     virtual char f31(unsigned f);
     V1 V1
     virtual float speed();
     V16 V4 V1 V1
     virtual cVehicle_00566000* occ(int n);
-};
-struct cISTETerrain_00566000 {
-    V4 V4 V1 V1 V1
-    virtual char LocationIsInBounds(float x, float z);
-    V1
-    virtual float GetAltitude(float x, float z);
-    V4 V4 V4 V1 V1 V1
-    virtual float sea();
-};
-struct cISC4BudgetSimulator_00566000 {
-    V4 V1 V1
-    virtual __int64 GetTotalFunds();
-};
-struct cISC4City_00566000 {
-    V16 V16 V16 V4
-    virtual cISC4BudgetSimulator_00566000* GetBudgetSimulator();
-    V16 V16 V4 V4 V1 V1
-    virtual void PositionToCell(float x, float z, int* a, int* b);
 };
 struct cISC4WaterGrid_00566000 {
     V16 V1 V1
@@ -169,8 +92,8 @@ struct cSoundControl_00566000 {
     virtual void f8(SC4Percentage_00566000 v);
 };
 extern "C" cSoundControl_00566000* __cdecl GetSoundControl_00566000();
-extern cISTETerrain_00566000* gTerrain_00566000;
-extern cISC4City_00566000* gCity_00566000;
+extern cISTETerrain* gTerrain_00566000;
+extern cISC4City* gCity_00566000;
 extern cISC4WaterGrid_00566000* gWaterGrid_00566000;
 struct cRZTimer_00566000 {
     unsigned char running();
@@ -208,7 +131,7 @@ void cVehicleDashboard_00566000::Update()
     if (IsActive_00566000())
     {
         cRZString text;
-        cS3DVector3_00566000 pos0, rot;
+        cS3DVector3 pos0(kUnsetCoordinate_00566000), rot(kUnsetCoordinate_00566000);
         mController->getPos(&pos0.x);
         mController->getRot(&rot);
         cVehicle_00566000* vehicle = mController->occ(0x10);
@@ -230,7 +153,7 @@ void cVehicleDashboard_00566000::Update()
         {
             cRZAutoRefCount<cIGZWinKnob_00566000> gauge;
             cRZAutoRefCount<cIndicatorControl_00566000> indicator;
-            cRZAutoRefCount<cIGZWinText_00566000> caption;
+            cRZAutoRefCount<cIGZWinText> caption;
             if (vehicle)
             {
                 if (mWindow->GetChildAs(0xebcb9403, 0xbcbf1df, gauge.AsPPVoid()))
@@ -270,7 +193,7 @@ void cVehicleDashboard_00566000::Update()
                 {
                     float pos[3];
                     mController->getPos(pos);
-                    cISTETerrain_00566000* t = gTerrain_00566000;
+                    cISTETerrain* t = gTerrain_00566000;
                     char in = t->LocationIsInBounds(pos[0], pos[2]);
                     if (in)
                     {
@@ -278,10 +201,10 @@ void cVehicleDashboard_00566000::Update()
                     }
                     else
                     {
-                        t->sea();
+                        t->GetSeaLevel();
                     }
                     float h;
-                    if (mController->f5()->f22(0x4004))
+                    if (mController->f5()->IsOccupantGroup(0x4004))
                     {
                         if (in)
                         {
@@ -289,20 +212,20 @@ void cVehicleDashboard_00566000::Update()
                         }
                         else
                         {
-                            h = t->sea();
+                            h = t->GetSeaLevel();
                         }
                     }
                     else
                     {
                         int cx, cz;
-                        gCity_00566000->PositionToCell(pos[0], pos[2], &cx, &cz);
+                        gCity_00566000->PositionToCell(pos[0], pos[2], cx, cz);
                         if (in)
                         {
                             h = gWaterGrid_00566000->alt(cx, cz);
                         }
                         else
                         {
-                            h = t->sea();
+                            h = t->GetSeaLevel();
                         }
                     }
                     float a = pos[1] - h;
@@ -310,7 +233,7 @@ void cVehicleDashboard_00566000::Update()
                     {
                         cRZString s;
                         FormatString_00566000(&s, "%.0f", (double)a);
-                        caption->AsIGZWin()->setCaption(&s);
+                        caption->AsIGZWin()->SetCaption(reinterpret_cast<const cIGZString &>(s));
                     }
                     gauge->SetMinValue(0.0f);
                     gauge->SetMaxValue(100.0f);
@@ -359,13 +282,13 @@ void cVehicleDashboard_00566000::Update()
                     cRZString s;
                     __int64 funds = gCity_00566000->GetBudgetSimulator()->GetTotalFunds();
                     FormatMoney_00566000(funds, &s);
-                    caption->AsIGZWin()->setCaption(&s);
+                    caption->AsIGZWin()->SetCaption(reinterpret_cast<const cIGZString &>(s));
                 }
                 if (mWindow->GetChildAsRecursive(0x8c3923ae, 0x212cdc1f, caption.AsPPVoid()))
                 {
                     cRZString s;
                     FormatString_00566000(&s, "%d", vehicle->field_0x144 - vehicle->field_0x178);
-                    caption->AsIGZWin()->setCaption(&s);
+                    caption->AsIGZWin()->SetCaption(reinterpret_cast<const cIGZString &>(s));
                     if (mWindow->GetChildAsRecursive(0x6c3a0a6f, 0x8810, indicator.AsPPVoid()))
                     {
                         indicator->f9(vehicle->field_0x1ff);

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <string>
 #include "cIGZString.h"
+#include "cIGZFramework.h"
 
 // Not cRZString.h: with one more function in the class cl exchanges the two variables of the second loop of init_balloons
 // (0x0042C0E0, +0x1FB). 16 forms of the loop and of the header did not change that.
@@ -109,12 +110,6 @@ public:
 	T *p;
 };
 
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_0042C0E0(); virtual void vfn_0x04_0042C0E0(); virtual void vfn_0x08_0042C0E0(); virtual void vfn_0x0c_0042C0E0(); virtual void vfn_0x10_0042C0E0();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 class cIGZLua5Thread_0042C0E0;

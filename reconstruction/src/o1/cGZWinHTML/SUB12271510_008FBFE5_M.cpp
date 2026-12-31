@@ -2,6 +2,7 @@
 // cGZWinHTML's answer to a finished document request (names of the answer's slots are inferred).
 // The method overrides the message target base at +0xDC, so `this` arrives adjusted.
 #include "models/GZWinCore.h"
+#include "cIGZMessageTarget2.h"
 
 // TODO(layout): the slots of the HTML window interface are not needed here.
 class cIGZWinHTML : public cIGZUnknown
@@ -16,7 +17,7 @@ struct cDocumentData
 	std::string text;                          // +0x30
 };
 
-class cIGZDocumentAnswer : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -29,12 +30,6 @@ public:
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c();
 	virtual cDocumentData *GetData();          // +0x50
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZDocumentAnswer *message);
 };
 
 struct cURL
@@ -50,7 +45,7 @@ class cGZWinHTML : public cGZWin, public cIGZWinHTML, public cIGZMessageTarget2
 {
 public:
 	bool LoadDocument(const std::string &text, const cRZString &baseURL);   // 0x008FBDE4
-	virtual bool DoMessage(cIGZDocumentAnswer *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 	char pad_0xe0[0x148 - 0xe0];
 	cHtmlParserView *view;                     // +0x148
@@ -67,7 +62,7 @@ enum { kGZMSG_HTMLDocumentStateChanged = 0xE4A85D8F };
 enum { kMSG_DocumentAnswer = 0x75758483 };
 
 #pragma code_seg(".text$008FBFE5")
-bool cGZWinHTML::DoMessage(cIGZDocumentAnswer *message)
+bool cGZWinHTML::DoMessage(cIGZMessage2 *message)
 {
 	if (message->GetType() == kMSG_DocumentAnswer)
 	{

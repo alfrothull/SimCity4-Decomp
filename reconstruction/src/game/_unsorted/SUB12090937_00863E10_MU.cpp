@@ -1,6 +1,7 @@
-struct Surf_00863E10 { int p; int pitch; unsigned w, h; int e, f; };
+#include "GZDrawSoftRender.h"
+
 #pragma code_seg(".text$00863E10")
-void FUN_00863e10_00863E10(unsigned *r, int n, Surf_00863E10 ds, Surf_00863E10 ss)
+void FUN_00863e10_00863E10(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss)
 {
     do {
         unsigned a = r[0];
@@ -8,10 +9,10 @@ void FUN_00863e10_00863E10(unsigned *r, int n, Surf_00863E10 ds, Surf_00863E10 s
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
         r += 2;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
         int c = b - a;
         if (c) {
-            unsigned char *s = (unsigned char *)(ss.pitch * y + ss.p) + x;
+            unsigned char *s = (unsigned char *)(ss.stride * y + ss.bits) + x;
             do {
                 *d++ = *s++;
             } while (--c);

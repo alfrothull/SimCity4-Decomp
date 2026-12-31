@@ -1,24 +1,8 @@
+#include "cFPUGuard.h"
+
 struct lua_State_008B6C80;
 
-int FPUGetPrecision_008B6C80();       // 0x00892A0A
-void FPUSetPrecision_008B6C80(int p); // 0x008929E0
-
 // scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard_008B6C80
-{
-	cFPUGuard_008B6C80() : prev(FPUGetPrecision_008B6C80()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision_008B6C80(1);
-	}
-	~cFPUGuard_008B6C80()
-	{
-		if (changed)
-			FPUSetPrecision_008B6C80(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 class cSCLua_008B6C80
 {
@@ -57,7 +41,7 @@ __forceinline cSCLua_008B6C80 *LuaHostOf_008B6C80(lua_State_008B6C80 *L) { retur
 #pragma code_seg(".text$008B6C80")
 bool cGZLua5Thread_008B6C80::IsValid()
 {
-    cFPUGuard_008B6C80 guard;
+    cFPUGuard guard;
     bool r;
     if (L && LuaHostOf_008B6C80(L) == this && tag != -1)
         r = true;

@@ -1,4 +1,6 @@
 //@@block 007CD810
+#include "cS3DVector3.h"
+
 struct cRZMessage2Standard_007CD810 {
     virtual void v0_007CD810(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4();
     virtual void SetType(unsigned t);
@@ -24,18 +26,12 @@ inline bool IsNaN_007CD810(float f)
     unsigned u = *(unsigned *)&f;
     return (u & 0x7f800000) == 0x7f800000 && (u & 0x7fffff) != 0;
 }
-struct cS3DVector3_007CD810 {
-    float x, y, z;
-    cS3DVector3_007CD810() {}
-    cS3DVector3_007CD810(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-    cS3DVector3_007CD810 &operator=(const cS3DVector3_007CD810 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
 struct C {
     char p0[0xc];
     void *p0c;
     char p2[0x44 - 0x10];
-    cS3DVector3_007CD810 viewTargetPosition;
-    cS3DVector3_007CD810 field_0x50;
+    cS3DVector3 viewTargetPosition;
+    cS3DVector3 field_0x50;
     char p3[0x100 - 0x5c];
     int f100;
     char p4[0x110 - 0x104];
@@ -44,10 +40,10 @@ struct C {
     int f14c, f150;
     void M_007CC290_007CD810();
     void M_007CCC60_007CD810();
-    bool Set(const cS3DVector3_007CD810 &position);
+    bool Set(const cS3DVector3 &position);
 };
 #pragma code_seg(".text$007CD810")
-bool C::Set(const cS3DVector3_007CD810 &position)
+bool C::Set(const cS3DVector3 &position)
 {
     if (IsNaN_007CD810(position.x))
     {
@@ -80,7 +76,7 @@ bool C::Set(const cS3DVector3_007CD810 &position)
                     return false;
                 }
                 viewTargetPosition = position;
-                field_0x50 = cS3DVector3_007CD810(0, 0, 0);
+                field_0x50 = cS3DVector3(0, 0, 0);
                 if (p0c)
                 {
                     M_007CC290_007CD810();

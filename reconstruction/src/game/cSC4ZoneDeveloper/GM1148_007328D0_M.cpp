@@ -1,14 +1,14 @@
 //@@block 007328D0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Vec3 { float x, y, z; };
 struct IRect { int x0, y0, x1, y1; };
 struct P { V1 V1 virtual void Release(); V4 V1 V1 virtual bool Is(unsigned id); };
-struct Src { virtual bool Query(unsigned id, P **out); V4 V1 V1 V1 virtual void GetPos(Vec3 *v); };
+struct Src { virtual bool Query(unsigned id, P **out); V4 V1 V1 V1 virtual void GetPos(cS3DVector3 *v); };
 struct Msg {
   V4 virtual unsigned Type();
   V4 virtual unsigned Sub();
@@ -120,7 +120,7 @@ bool Zd::DoMessage(Msg *msg)
       p->Release();
       if (!go) break;
     }
-    Vec3 v;
+    cS3DVector3 v;
     s->GetPos(&v);
     Cell *c;
     {

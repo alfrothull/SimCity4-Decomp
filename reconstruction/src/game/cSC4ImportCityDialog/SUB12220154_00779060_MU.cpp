@@ -5,22 +5,17 @@
 #include <string>
 #include <list>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZWin.h"
+#include "cISC4App.h"
 
 #include <new>
 #include "cRZRect.h"
-struct cIGZFramework {
-	virtual void vfn_0x00_00779060(); virtual void vfn_0x04_00779060(); virtual void vfn_0x08_00779060(); virtual void vfn_0x0c_00779060(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00779060 {
-	virtual void vfn_0x00_00779060(); virtual void vfn_0x04_00779060(); virtual void vfn_0x08_00779060();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00779060 { cIGZAllocatorService_00779060 *p; ~AllocHold_00779060(); };   // 0x411870
-extern cIGZAllocatorService_00779060 *gListAllocService_00779060;   // 0xB207E0
+struct AllocHold_00779060 { cIGZAllocatorService *p; ~AllocHold_00779060(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00779060;   // 0xB207E0
 
 template <class T> class ListAlloc_00779060
 {
@@ -34,7 +29,7 @@ public:
 	template <class U> ListAlloc_00779060(const ListAlloc_00779060<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00779060 *Service_00779060()
+	static cIGZAllocatorService *Service_00779060()
 	{
 		if (gListAllocService_00779060 == 0)
 		{
@@ -55,18 +50,6 @@ public:
 };
 template <class T, class U> inline bool operator==(const ListAlloc_00779060<T> &, const ListAlloc_00779060<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_00779060<T> &, const ListAlloc_00779060<U> &) { return false; }
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -93,13 +76,6 @@ struct cIGZWinTreeView_00779060 {
 	V16 V1
 	virtual int AddImage(const char *name, const cRZRect &source);   // +0x50
 };
-struct cIGZWin {
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	V16 V16 V1 V1
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);     // +0x8c
-	V16 V16
-	virtual void vfn_0x110(bool, bool);
-};
 struct cISC4Region_00779060 {
 	V1 V1 V1
 	virtual const cIGZString &GetName();                             // +0xc
@@ -109,7 +85,7 @@ struct cISC4Region_00779060 {
 	V4 V1 V1 V1
 	virtual void GetAllCities(CityList_00779060 &cities);                        // +0x44
 };
-struct cISC4RegionManager_00779060 {
+struct cISC4Nation {
 	V4 V1 V1
 	virtual uint32_t GetRegionCount();                               // +0x18
 	V1
@@ -119,8 +95,7 @@ struct cISC4RegionManager_00779060 {
 	V1 V1 V1
 	virtual const cIGZString &GetDownloadsDirectory();               // +0x3c
 };
-struct cISC4App_00779060 { V16 V16 V1 V1 virtual cISC4RegionManager_00779060 *GetNation(); };
-extern cISC4App_00779060 *gSC4App_00779060;                                              // 0xB43C94
+extern cISC4App *gSC4App_00779060;                                              // 0xB43C94
 
 struct LocaleFilter_00779060;
 bool GetLocalizedString_00779060(cRZString &text, uint32_t group, uint32_t instance, LocaleFilter_00779060 *filter);   // 0x603040
@@ -149,14 +124,14 @@ private:
 void cSC4ImportCityDialog_00779060::GZOnAttach()
 {
 	cIGZWinTreeView_00779060 *tree = QueryAs_00779060<cIGZWinTreeView_00779060>(window->GetChildWindowFromIDRecursive(0x1000), 0x3ae8bad2);
-	cISC4RegionManager_00779060 *regionManager = gSC4App_00779060->GetNation();
+	cISC4Nation *regionManager = gSC4App_00779060->GetNation();
 	cISC4Region_00779060 *currentRegion = regionManager->GetCurrentRegion();
 	uint32_t regionCount = regionManager->GetRegionCount();
 	switch (mode)
 	{
-		case 1: window->GetChildWindowFromIDRecursive(0x2000)->vfn_0x110(true, true); break;
-		case 2: window->GetChildWindowFromIDRecursive(0x2001)->vfn_0x110(true, true); break;
-		case 4: window->GetChildWindowFromIDRecursive(0x2002)->vfn_0x110(true, true); break;
+		case 1: window->GetChildWindowFromIDRecursive(0x2000)->SetFlag(true, true); break;
+		case 2: window->GetChildWindowFromIDRecursive(0x2001)->SetFlag(true, true); break;
+		case 4: window->GetChildWindowFromIDRecursive(0x2002)->SetFlag(true, true); break;
 	}
 	if (images[0] == -1)
 	{

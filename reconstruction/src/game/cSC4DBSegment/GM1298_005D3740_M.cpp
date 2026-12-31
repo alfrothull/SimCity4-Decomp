@@ -1,24 +1,7 @@
 //@@block 005D3740
 #include <new>
+#include "cRZAutoRefCount.h"
 struct cIGZUnknown_3740 { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
-template <class T> struct cRZAutoRefCount_3740
-{
-    T *p;
-    cRZAutoRefCount_3740() : p(0) {}
-    cRZAutoRefCount_3740 &operator=(T *q)
-    {
-        T *old = p;
-        if (q != old)
-        {
-            if (q)
-                q->AddRef();
-            p = q;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-};
 struct I0_3740 { virtual void a0(); };
 struct I1_3740 { virtual void b0(); };
 struct I2_3740 { virtual void c0(); };
@@ -45,8 +28,8 @@ public:
     virtual void a0();
     virtual void b0();
     virtual void c0();
-    cRZAutoRefCount_3740<cIGZUnknown_3740> mSerializer;
-    cRZAutoRefCount_3740<cIGZUnknown_3740> mOther;
+    cRZAutoRefCount<cIGZUnknown_3740> mSerializer;
+    cRZAutoRefCount<cIGZUnknown_3740> mOther;
     int m1d4;
     int m1d8;
 };

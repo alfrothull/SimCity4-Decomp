@@ -3,43 +3,27 @@
 #include <math.h>
 #include "cRZRect.h"
 #pragma intrinsic(sin, cos)
+#include "cS3DMatrix3.h"
+#include "cIGZWinMgr.h"
 
-typedef unsigned int uint32_t;
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004202F0(n) virtual void vfn_0x##n();
 #define SLOT4_004202F0(n) SLOT_004202F0(n##0) SLOT_004202F0(n##4) SLOT_004202F0(n##8) SLOT_004202F0(n##c)
 
-struct cS3DVector3_004202F0
-{
-	float x, y, z;
-	cS3DVector3_004202F0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_004202F0(const cS3DVector3_004202F0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_004202F0 &operator=(const cS3DVector3_004202F0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_004202F0 operator-(const cS3DVector3_004202F0 &o) const { return cS3DVector3_004202F0(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_004202F0 operator+(const cS3DVector3_004202F0 &o) const { return cS3DVector3_004202F0(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_004202F0 operator*(float s) const { return cS3DVector3_004202F0(x * s, y * s, z * s); }
-};
-struct Matrix3_004202F0
-{
-	float m[3][3];
-	cS3DVector3_004202F0 Column(int i) const { return cS3DVector3_004202F0(m[0][i], m[1][i], m[2][i]); }
-	void SetColumn(int i, cS3DVector3_004202F0 v) { m[0][i] = v.x; m[1][i] = v.y; m[2][i] = v.z; }
-};
-struct PlainVector3_004202F0 { float x, y, z; };
 struct cS3DTransform_004202F0
 {
 	unsigned char serial;     // +0x0, change counter
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3_004202F0 rotation;         // +0x4
-	PlainVector3_004202F0 position;    // +0x28
+	cS3DMatrix3 rotation;         // +0x4
+	cS3DVector3 position;    // +0x28
 	float scale;              // +0x34
 	// codegen-only: forced (tested: as a plain inline function cl calls it)
 	__forceinline void RotateY(float angle)
 	{
 		float c = (float)cos(angle);
 		float s = (float)sin(angle);
-		cS3DVector3_004202F0 side = rotation.Column(0);
-		cS3DVector3_004202F0 front = rotation.Column(2);
+		cS3DVector3 side = rotation.GetColumn(0);
+		cS3DVector3 front = rotation.GetColumn(2);
 		rotation.SetColumn(0, side * c - front * s);
 		rotation.SetColumn(2, side * s + front * c);
 		flags |= 4;
@@ -61,12 +45,6 @@ public:
 	char pad_0x04[0x1a4];
 };
 class cIGZWin;
-class cIGZWinMgr
-{
-public:
-	SLOT_004202F0(0) SLOT_004202F0(4) SLOT_004202F0(8)
-	virtual cIGZWin *GetMainWindow();                   // +0x0c
-};
 cIGZWinMgr *RZGetWinMgr();                        // 0x913C46
 class cIGZWin
 {

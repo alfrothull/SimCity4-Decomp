@@ -3,21 +3,25 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt)
+#include "cRZRandom.h"
+#include "cISC4Automaton.h"
+#include "cISC4City.h"
+#include "gzcom.h"
 
 extern const float DAT_00b0a00c_00546530;   // 1.0f
 extern float DAT_00b228dc_00546530;         // fill value of an unset vector component
 
-struct cS3DVector3_00546530
+struct cS3DVector3
 {
 	float x, y, z;
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3_00546530() : x(DAT_00b228dc_00546530), y(DAT_00b228dc_00546530), z(DAT_00b228dc_00546530) {}
-	cS3DVector3_00546530(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00546530(const cS3DVector3_00546530 &o) : x(o[0]), y(o[1]), z(o[2]) {}
-	cS3DVector3_00546530 &operator+=(const cS3DVector3_00546530 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
-	cS3DVector3_00546530 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
-	cS3DVector3_00546530 &operator/=(float f) { return *this *= DAT_00b0a00c_00546530 / f; }
+	cS3DVector3() : x(DAT_00b228dc_00546530), y(DAT_00b228dc_00546530), z(DAT_00b228dc_00546530) {}
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
+	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
+	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
+	cS3DVector3 &operator/=(float f) { return *this *= DAT_00b0a00c_00546530 / f; }
 	float LengthSquared_00546530() const { return x * x + y * y + z * z; }
 	float Length() const { return (float)sqrt((double)LengthSquared_00546530()); }
 	// codegen-only: __forceinline here and below, cl calls the plain members in this function
@@ -29,22 +33,6 @@ struct cS3DVector3_00546530
 	}
 };
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **result);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
-class cISC4Automaton_00546530 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00546530();
-	virtual void vfn_0x10_00546530();
-	virtual void vfn_0x14_00546530();
-	virtual void vfn_0x18_00546530();
-	virtual void GetPosition(cS3DVector3_00546530 &position);   // +0x1c
-};
 class cAutomatonHolder_00546530 : public cIGZUnknown
 {
 public:
@@ -65,7 +53,7 @@ struct cGroupMember_00546530
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cISC4TrafficNetwork_00546530
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1
@@ -79,20 +67,9 @@ public:
 		return cell && *cell;
 	}
 };
-class cISC4City_00546530
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_00546530 *GetTrafficNetwork();                    // +0xa0
-};
-extern cISC4City_00546530 *DAT_00b43cec_00546530;
+extern cISC4City *DAT_00b43cec_00546530;
 
-class cRZRandomMT_00546530
-{
-public:
-	double Rand(double low, double high);
-};
-extern cRZRandomMT_00546530 DAT_00b21d78_00546530;
+extern cRZRandomSuper DAT_00b21d78_00546530;
 
 // A value that moves from start to target over the duration. The binary compares the target as an integer here
 // (0x005467E3), so the float is declared by its bits.
@@ -124,15 +101,15 @@ public:
 	V16 V16 V16 V16 V16 V4 V4 V1 V1 V1
 	virtual void vfn_0x1a4_00546530();                          // +0x1a4
 
-	bool MoveForwardWithCollision_00546530(const cS3DVector3_00546530 &direction, float dt);   // 0x00545D60
+	bool MoveForwardWithCollision_00546530(const cS3DVector3 &direction, float dt);   // 0x00545D60
 	bool DoRiotFollowerTick(float dt);
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_00546530 position;                              // +0x40
+	cS3DVector3 position;                              // +0x40
 	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3_00546530 direction;                             // +0x58
+	cS3DVector3 direction;                             // +0x58
 	char pad_0x064[0xb0 - 0x64];
-	cRZAutoRefCount<cISC4Automaton_00546530> leader;            // +0xb0
+	cRZAutoRefCount<cISC4Automaton> leader;            // +0xb0
 	std::vector<cGroupMember_00546530 *> group;                 // +0xb4
 	char pad_0x0c0[0x1a0 - 0xc0];
 	cTimedValue currentSpeed;                          // +0x1a0
@@ -173,20 +150,20 @@ bool cSC4Pedestrian_00546530::DoRiotFollowerTick(float dt)
 		return false;
 	}
 
-	cS3DVector3_00546530 heading = direction;
+	cS3DVector3 heading = direction;
 	if (wanders)
 	{
 		heading[1] = 0.0f;
-		heading[0] = (float)DAT_00b21d78_00546530.Rand(-1.0, 1.0);
-		heading[2] = (float)DAT_00b21d78_00546530.Rand(-1.0, 1.0);
+		heading[0] = (float)DAT_00b21d78_00546530.RandomDoubleRangeUniform(-1.0, 1.0);
+		heading[2] = (float)DAT_00b21d78_00546530.RandomDoubleRangeUniform(-1.0, 1.0);
 	}
 	else
 	{
-		cS3DVector3_00546530 side(-direction[2], 0.0f, direction[0]);
-		side.SetLength((float)DAT_00b21d78_00546530.Rand(-0.6, 0.6));
+		cS3DVector3 side(-direction[2], 0.0f, direction[0]);
+		side.SetLength((float)DAT_00b21d78_00546530.RandomDoubleRangeUniform(-0.6, 0.6));
 		heading += side;
 	}
-	cS3DVector3_00546530 toLeader;
+	cS3DVector3 toLeader;
 	leader->GetPosition(toLeader);
 	toLeader[0] -= position[0];
 	toLeader[2] -= position[2];

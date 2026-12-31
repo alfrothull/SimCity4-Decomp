@@ -1,13 +1,8 @@
 // Moves a helicopter by one frame: the share of the start phase that is left, the change of its state,
 // then engine power, rotation and position.
+#include "cS3DVector3.h"
+
 template <class T> inline const T &Min_005397C0(const T &a, const T &b) { return a < b ? a : b; }
-struct cS3DVector3_005397C0
-{
-	float x, y, z;
-	cS3DVector3_005397C0() {}
-	cS3DVector3_005397C0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005397C0 &operator=(const cS3DVector3_005397C0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct cPlanePoint_005397C0
 {
 	float x, z;
@@ -28,7 +23,7 @@ struct HELI_TUNING_005397C0                       // name is a guess
 struct HELI_NODE_005397C0                         // name is a guess
 {
 	char pad_0x00[0x18];
-	cS3DVector3_005397C0 offset;                  // +0x18
+	cS3DVector3 offset;                  // +0x18
 };
 struct HELI_DATA_005397C0
 {
@@ -59,14 +54,14 @@ class cSC4Helicopter_005397C0
 {
 public:
 	void NextFrame(HELI_DATA_005397C0 *data, float seconds);
-	float GetAltitude(const cS3DVector3_005397C0 *position);                 // 0x004FB0B0
+	float GetAltitude(const cS3DVector3 *position);                 // 0x004FB0B0
 	void CalculateEnginePower(HELI_DATA_005397C0 *data, float seconds);      // 0x005346D0
 	void YawPitchRollSlideReal(HELI_DATA_005397C0 *data, float seconds);     // 0x00538860
 	void MoveXZReal(HELI_DATA_005397C0 *data, float seconds);                // 0x00539000
 	void MoveYReal(HELI_DATA_005397C0 *data, float seconds);                 // 0x005348C0
 private:
 	char pad_0x00[0x40];
-	cS3DVector3_005397C0 position;                // +0x40
+	cS3DVector3 position;                // +0x40
 };
 #pragma code_seg(".text$005397C0")
 void cSC4Helicopter_005397C0::NextFrame(HELI_DATA_005397C0 *data, float seconds)
@@ -82,8 +77,8 @@ void cSC4Helicopter_005397C0::NextFrame(HELI_DATA_005397C0 *data, float seconds)
 	data->field_0x1b8 = 0;
 	if (data->flags & 1)
 	{
-		cS3DVector3_005397C0 &offset = data->node->offset;
-		position = cS3DVector3_005397C0(offset.x * 0.3f, offset.y * 0.3f, offset.z * 0.3f);
+		cS3DVector3 &offset = data->node->offset;
+		position = cS3DVector3(offset.x * 0.3f, offset.y * 0.3f, offset.z * 0.3f);
 		float altitude = GetAltitude(&position);
 		if (data->mode == 5)
 		{

@@ -5,6 +5,7 @@
 #include <map>
 #include <set>
 #include <vector>
+#include "cISC4GrowthDeveloper.h"
 #define SLOT_00709650(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_00709650(n) SLOT_00709650(n##0) SLOT_00709650(n##4) SLOT_00709650(n##8) SLOT_00709650(n##c)
 
@@ -20,14 +21,6 @@ struct SC4LotConfigurationHash_00709650
 };
 typedef std::hash_set<cISC4LotConfiguration_00709650 *, SC4LotConfigurationHash_00709650> tConfigurationTable_00709650;
 
-class cISC4GrowthDeveloper_00709650
-{
-public:
-	SLOT4_00709650(0) SLOT_00709650(10) SLOT_00709650(14) SLOT_00709650(18)
-	virtual int GetPurpose();                             // +0x1c
-	virtual int GetWealth();                              // +0x20
-};
-
 class cISC4LotConfigurationFilter_00709650
 {
 public:
@@ -37,7 +30,7 @@ public:
 class cDeveloperFilter_00709650 : public cISC4LotConfigurationFilter_00709650   // vtable 0x00AB30DC
 {
 public:
-	cDeveloperFilter_00709650(cISC4GrowthDeveloper_00709650 *developer) : wealth(developer->GetWealth()), purpose(developer->GetPurpose()) {}
+	cDeveloperFilter_00709650(cISC4GrowthDeveloper *developer) : wealth(developer->GetWealth()), purpose(developer->GetPurpose()) {}
 	SLOT_00709650(0) SLOT_00709650(4) SLOT_00709650(8)
 	virtual int IsLotConfigurationIncluded_00709650(cISC4LotConfiguration_00709650 *configuration);   // 0x00704950
 	int wealth, purpose;
@@ -76,7 +69,7 @@ private:
 	char pad_0x00[0x24];
 	cISC4LotConfigurationManager_00709650 *configurationManager;   // +0x24
 	char pad_0x28[0x80 - 0x28];
-	cISC4GrowthDeveloper_00709650 *growthDeveloper;                // +0x80
+	cISC4GrowthDeveloper *growthDeveloper;                // +0x80
 	char pad_0x84[0xd8 - 0x84];
 	std::set<cISC4LotConfiguration_00709650 *> configurations;     // +0xd8
 	char pad_0xe4[0x130 - 0xe4];

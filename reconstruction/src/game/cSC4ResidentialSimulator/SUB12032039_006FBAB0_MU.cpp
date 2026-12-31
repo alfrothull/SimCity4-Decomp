@@ -1,16 +1,13 @@
 #include <vector>
+#include "cGZPersistResourceKey.h"
+#include "SC4Point.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceManager.h"
+
 //@@block 006FBAB0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
-struct Q267_007C61A0_006FBAB0 { float x, y; Q267_007C61A0_006FBAB0() {} Q267_007C61A0_006FBAB0(float a, float b) : x(a), y(b) {} Q267_007C61A0_006FBAB0(const Q267_007C61A0_006FBAB0& o) : x(o.x), y(o.y) {} };
-typedef std::vector<Q267_007C61A0_006FBAB0> PtVec_006FBAB0;
-struct cGZPersistResourceKey { uint type, group, inst; };
+typedef std::vector<SC4Point<float> > PtVec_006FBAB0;
 struct cISCPropertyHolder_006FBAB0;
-struct cIGZPersistResource_006FBAB0 { V1 V1 virtual uint Release(); V4 virtual cISCPropertyHolder_006FBAB0* AsPropertyHolder(); };
-struct cIGZPersistResourceManager_006FBAB0 { V1 V1 V1 virtual bool GetResource(const cGZPersistResourceKey&, uint, cIGZPersistResource_006FBAB0**, int, int); };
 struct cSC4ResponseCurve_006FBAB0
 {
     int a[4];
@@ -23,7 +20,7 @@ bool GetPropertyInt_006FBAB0(cISCPropertyHolder_006FBAB0*, uint, int&);
 bool GetPropertyFloatDef_006FBAB0(cISCPropertyHolder_006FBAB0*, uint, float&);
 bool GetPropertyIntDef_006FBAB0(cISCPropertyHolder_006FBAB0*, uint, int&);
 bool GetPropertyPoints_006FBAB0(cISCPropertyHolder_006FBAB0*, uint, void*);
-extern cIGZPersistResourceManager_006FBAB0* gResMgr006FBAB0_006FBAB0;
+extern cIGZPersistResourceManager* gResMgr006FBAB0_006FBAB0;
 struct cSC4ResSim_006FBAB0
 {
     char pad_u1[0xd4];
@@ -47,18 +44,18 @@ struct cSC4ResSim_006FBAB0
 #pragma code_seg(".text$006FBAB0")
 void cSC4ResSim_006FBAB0::ReadTunables()
 {
-    cIGZPersistResourceManager_006FBAB0* mgr = gResMgr006FBAB0_006FBAB0;
+    cIGZPersistResourceManager* mgr = gResMgr006FBAB0_006FBAB0;
     cGZPersistResourceKey key;
     key.type = 0x6534284a;
     key.group = 0xe7e2c2db;
-    key.inst = 0x69189c84;
+    key.instance = 0x69189c84;
     PtVec_006FBAB0 v1;
-    v1.push_back(Q267_007C61A0_006FBAB0(0.0f, 0.0f));
-    v1.push_back(Q267_007C61A0_006FBAB0(100.0f, 100.0f));
-    v1.push_back(Q267_007C61A0_006FBAB0(120.0f, 110.0f));
+    v1.push_back(SC4Point<float>(0.0f, 0.0f));
+    v1.push_back(SC4Point<float>(100.0f, 100.0f));
+    v1.push_back(SC4Point<float>(120.0f, 110.0f));
     PtVec_006FBAB0 v2;
-    v2.push_back(Q267_007C61A0_006FBAB0(0.0f, 20.0f));
-    v2.push_back(Q267_007C61A0_006FBAB0(100.0f, 100.0f));
+    v2.push_back(SC4Point<float>(0.0f, 20.0f));
+    v2.push_back(SC4Point<float>(100.0f, 100.0f));
     mCurveE8.SetResponseCurveData(v1);
     mCurveF8.SetResponseCurveData(v2);
     mCurve108.SetResponseCurveData(v2);
@@ -87,10 +84,10 @@ void cSC4ResSim_006FBAB0::ReadTunables()
     m18c = 100.0f;
     for (int i = 0; i < 9; i++)
         mCurves264[i].SetResponseCurveData(v1);
-    cIGZPersistResource_006FBAB0* res;
-    if (mgr->GetResource(key, 0xa52160f5, &res, 0, 0))
+    cIGZPersistResource* res;
+    if (mgr->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&res), 0, 0))
     {
-        cISCPropertyHolder_006FBAB0* props = res->AsPropertyHolder();
+        cISCPropertyHolder_006FBAB0* props = reinterpret_cast<cISCPropertyHolder_006FBAB0 *>(res->GetInstance());
         float f;
         if (GetPropertyFloat_006FBAB0(props, 0xe918946f, f))
             md4 = f * 0.01f;

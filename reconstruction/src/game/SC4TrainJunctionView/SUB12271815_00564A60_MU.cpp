@@ -4,22 +4,13 @@
 // which fills the direction table: 0x005633C0 keeps its bytes with this class when its four edge points are set by constructor.
 #include <math.h>
 #include <vector>
+#include "cS3DVector3.h"
 
 extern const float DAT_00b0a13c_00564A60;            // 1.0f, a constant of this file
-struct cS3DVector3_00564A60
-{
-	float x, y, z;
-	cS3DVector3_00564A60() {}
-	cS3DVector3_00564A60(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00564A60(const cS3DVector3_00564A60 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00564A60 &operator=(const cS3DVector3_00564A60 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00564A60 operator-(const cS3DVector3_00564A60 &o) const { return cS3DVector3_00564A60(x - o.x, y - o.y, z - o.z); }
-	float Length() const { return sqrt(x * x + y * y + z * z); }
-	cS3DVector3_00564A60 &Normalize() { float inv = DAT_00b0a13c_00564A60 / Length(); x *= inv; y *= inv; z *= inv; return *this; }
-};
-typedef std::vector<cS3DVector3_00564A60> PathPoints_00564A60;
+inline cS3DVector3 & Normalize(cS3DVector3 &v) { float inv = DAT_00b0a13c_00564A60 / v.Length(); v.x *= inv; v.y *= inv; v.z *= inv; return v; }
+typedef std::vector<cS3DVector3> PathPoints_00564A60;
 
-extern cS3DVector3_00564A60 gEdgeDirections[4][4];   // 0x00B229B8, [i][j] = unit vector from edge i to edge j, filled by 0x005633C0
+extern cS3DVector3 gEdgeDirections[4][4];   // 0x00B229B8, [i][j] = unit vector from edge i to edge j, filled by 0x005633C0
 class cS3DTexture_00564A60;   // the caller 0x00564BE0 draws with it, 0x005633C0 loads the six from the texture manager
 struct SC4TrainJunctionView_00564A60
 {
@@ -37,18 +28,18 @@ cS3DTexture_00564A60 *SC4TrainJunctionView_00564A60::GetPathBitmap(unsigned char
 	else
 		index = 0;
 	// horizontal direction over the last points of the path (the heights are made equal)
-	cS3DVector3_00564A60 last = path->back();
-	cS3DVector3_00564A60 previous = (*path)[index];
+	cS3DVector3 last = path->back();
+	cS3DVector3 previous = (*path)[index];
 	previous.y = last.y;
-	cS3DVector3_00564A60 delta = last - previous;
+	cS3DVector3 delta = last - previous;
 	if (delta.Length() < 0.25f)
 	{
 		previous = (*path)[0];
 		previous.y = last.y;
 		delta = last - previous;
 	}
-	cS3DVector3_00564A60 direction = delta.Normalize();   // the returned value is copied, as in 0x005633C0
-	const cS3DVector3_00564A60 &straight = gEdgeDirections[fromEdge][toEdge];
+	cS3DVector3 direction = Normalize(delta);   // the returned value is copied, as in 0x005633C0
+	const cS3DVector3 &straight = gEdgeDirections[fromEdge][toEdge];
 	float turn = direction.x * straight.z - direction.z * straight.x;
 	if (turn < -0.25f)
 		return highlighted ? bitmaps[3] : bitmaps[2];

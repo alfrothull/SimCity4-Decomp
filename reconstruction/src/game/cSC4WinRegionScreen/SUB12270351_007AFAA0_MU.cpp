@@ -2,53 +2,15 @@
 #include <stddef.h>
 #include <string>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWinBtn.h"
+#include "cISC4App.h"
+#include "cISC4Nation.h"
+#include "cISC4Region.h"
+#include "cISC4RegionalCity.h"
 
 // As cRZAutoRefCount.h, except that the assignment tests the member itself and copies the old pointer
 // afterwards (the original does this when it clears the imported city).
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *object) : p(object)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *object)
-	{
-		if (p != object)
-		{
-			T *old = p;
-			p = object;
-			if (object)
-				object->AddRef();
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&p);
-	}
-
-private:
-	T *p;
-};
 
 #define SLOT_007AFAA0(n) virtual void vfn_0x##n();
 #define SLOT4_007AFAA0(n) SLOT_007AFAA0(n##0) SLOT_007AFAA0(n##4) SLOT_007AFAA0(n##8) SLOT_007AFAA0(n##c)
@@ -70,62 +32,14 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-class cIGZWinBtn_007AFAA0 : public cGZObject_007AFAA0
-{
-public:
-	SLOT_007AFAA0(0c) SLOT4_007AFAA0(1) SLOT_007AFAA0(20)
-	virtual void SetChecked(bool checked);              // +0x24
-	virtual bool IsChecked();                           // +0x28
-};
-class cISC4RegionalCity_007AFAA0 : public cGZObject_007AFAA0
-{
-public:
-	SLOT_007AFAA0(0c)
-	virtual bool Shutdown();                            // +0x10
-	SLOT_007AFAA0(14) SLOT_007AFAA0(18) SLOT_007AFAA0(1c) SLOT4_007AFAA0(2) SLOT4_007AFAA0(3) SLOT4_007AFAA0(4) SLOT4_007AFAA0(5) SLOT4_007AFAA0(6) SLOT4_007AFAA0(7)
-	virtual void SetCitySaveFilePath(const cRZString &path);  // +0x80
-};
-class cISC4Region_007AFAA0 : public cGZObject_007AFAA0
-{
-public:
-	SLOT_007AFAA0(0c) SLOT4_007AFAA0(1)
-	virtual void Init();                                // +0x20
-	SLOT_007AFAA0(24) SLOT_007AFAA0(28)
-	virtual cISC4RegionalCity_007AFAA0 **GetCity(int x, int z);  // +0x2c
-	SLOT_007AFAA0(30) SLOT_007AFAA0(34)
-	virtual void DeleteCity(cISC4RegionalCity_007AFAA0 **city);  // +0x38
-	SLOT_007AFAA0(3c)
-	virtual bool MoveCity(cISC4Region_007AFAA0 *source, cISC4RegionalCity_007AFAA0 *city, int x, int z);   // +0x40
-};
-class cISC4Nation_007AFAA0 : public cGZObject_007AFAA0
-{
-public:
-	SLOT_007AFAA0(0c) SLOT4_007AFAA0(1)
-	virtual cISC4Region_007AFAA0 *GetActiveRegion();            // +0x20
-	virtual void SetActiveRegion(int id);              // +0x24
-	SLOT_007AFAA0(28)
-	virtual cISC4Region_007AFAA0 *GetRegion(int id);             // +0x2c
-	virtual void DeleteRegion(int id);                  // +0x30
-};
-struct cSC4Preferences_007AFAA0
+struct SC4Preferences
 {
 	char pad_0x000[0xf04];
 	bool showRegionGrid;                                // +0xf04
 	uint8_t showRegionNames;                            // +0xf05
 	uint8_t regionMapMode;                              // +0xf06
 };
-class cISC4App_007AFAA0 : public cGZObject_007AFAA0
-{
-public:
-	SLOT_007AFAA0(0c) SLOT4_007AFAA0(1) SLOT_007AFAA0(20) SLOT_007AFAA0(24) SLOT_007AFAA0(28)
-	virtual void RequestQuitFromRegion(int state);                       // +0x2c
-	virtual void RequestGoToRegionView(int state);               // +0x30
-	SLOT_007AFAA0(34) SLOT_007AFAA0(38) SLOT_007AFAA0(3c) SLOT4_007AFAA0(4) SLOT4_007AFAA0(5) SLOT4_007AFAA0(6) SLOT4_007AFAA0(7) SLOT_007AFAA0(80) SLOT_007AFAA0(84)
-	virtual cISC4Nation_007AFAA0 *GetNation();     // +0x88
-	SLOT_007AFAA0(8c) SLOT_007AFAA0(90) SLOT_007AFAA0(94)
-	virtual cSC4Preferences_007AFAA0 *GetPreferences();          // +0x98
-};
-extern cISC4App_007AFAA0 *DAT_00b43c94_007AFAA0;
+extern cISC4App *DAT_00b43c94_007AFAA0;
 
 struct sRegionCityInfo_007AFAA0
 {
@@ -208,8 +122,8 @@ public:
 	void ShowPreferencesPanel_007AFAA0(int panel);               // 0x007ABDF0
 	void SetPrefsRegion_007AFAA0();                              // 0x007AC270
 	void SetPrefsPosition_007AFAA0();                            // 0x007AC2D0
-	cISC4RegionalCity_007AFAA0 *GetOrCreateRegionalCity_007AFAA0(sRegionCityInfo_007AFAA0 *info, bool create);   // 0x007AEA00
-	bool LaunchCity_007AFAA0(cISC4RegionalCity_007AFAA0 *city);           // 0x007ADC20
+	cISC4RegionalCity *GetOrCreateRegionalCity_007AFAA0(sRegionCityInfo_007AFAA0 *info, bool create);   // 0x007AEA00
+	bool LaunchCity_007AFAA0(cISC4RegionalCity *city);           // 0x007ADC20
 	void RestoreSignposts_007AFAA0();                            // 0x007AC110
 	void SetDefaultSnapshots_007AFAA0(sRegionCityInfo_007AFAA0 *info);    // 0x007ABB80
 	void RecalculateImages_007AFAA0(sRegionCityInfo_007AFAA0 *info);      // 0x007AE510
@@ -234,7 +148,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 	{
 		if (data == 0xEA5A96E6)
 		{
-			cRZAutoRefCount<cIGZWinBtn_007AFAA0> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (GetChildAsRecursive(0xEA5A96E6, 0x8810, button.AsPPVoid()))
 			{
 				bool checked = button->IsChecked();
@@ -268,7 +182,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			SetPrefsRegion_007AFAA0();
 			SetPrefsPosition_007AFAA0();
 			DAT_00b43c94_007AFAA0->RequestQuitFromRegion(1);
-			cRZAutoRefCount<cIGZWinBtn_007AFAA0> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (GetChildAsRecursive(0x26C10A3E, 0x8810, button.AsPPVoid()))
 				button->SetChecked(false);
 			return true;
@@ -285,7 +199,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			int region = RunNewRegionDialog_007AFAA0(this);
 			if (region >= 0)
 			{
-				cISC4App_007AFAA0 *app = DAT_00b43c94_007AFAA0;
+				cISC4App *app = DAT_00b43c94_007AFAA0;
 				app->GetNation()->SetActiveRegion(region);
 				SetPrefsRegion_007AFAA0();
 				app->RequestGoToRegionView(0);
@@ -295,7 +209,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 		case 0x2A5B0002:
 			if (RunDeleteRegionDialog_007AFAA0(this))
 			{
-				cISC4App_007AFAA0 *app = DAT_00b43c94_007AFAA0;
+				cISC4App *app = DAT_00b43c94_007AFAA0;
 				app->GetNation()->DeleteRegion(mRegionID);
 				SetPrefsRegion_007AFAA0();
 				app->RequestGoToRegionView(0);
@@ -306,7 +220,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			int region = RunLoadRegionDialog_007AFAA0(this);
 			if (region >= 0)
 			{
-				cISC4App_007AFAA0 *app = DAT_00b43c94_007AFAA0;
+				cISC4App *app = DAT_00b43c94_007AFAA0;
 				app->GetNation()->SetActiveRegion(region);
 				SetPrefsRegion_007AFAA0();
 				app->RequestGoToRegionView(0);
@@ -318,7 +232,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			sRegionCityInfo_007AFAA0 *info = mView->GetSelectedCity();
 			DAT_00b43c94_007AFAA0->GetNation()->GetRegion(mRegionID);
 			AddRef();
-			cISC4RegionalCity_007AFAA0 *city = GetOrCreateRegionalCity_007AFAA0(info, true);
+			cISC4RegionalCity *city = GetOrCreateRegionalCity_007AFAA0(info, true);
 			if (city && !LaunchCity_007AFAA0(city))
 				RestoreSignposts_007AFAA0();
 			Release();
@@ -336,18 +250,18 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 				if (!AskYesNo_007AFAA0(text, title_007AFAA0, yes, 0))
 					return true;
 			}
-			cISC4Nation_007AFAA0 *manager = DAT_00b43c94_007AFAA0->GetNation();
-			cISC4Region_007AFAA0 *current = manager->GetActiveRegion();
+			cISC4Nation *manager = DAT_00b43c94_007AFAA0->GetNation();
+			cISC4Region *current = manager->GetActiveRegion();
 			int size = 1 << info->size;
 			int regionID, cityX, cityZ;
 			if (RunImportCityDialog_007AFAA0(this, size, size, &regionID, &cityX, &cityZ, &path))
 			{
 				if (path.empty())
 				{
-					cISC4Region_007AFAA0 *source = manager->GetRegion(regionID);
+					cISC4Region *source = manager->GetRegion(regionID);
 					if (source != current)
 						source->Init();
-					cISC4RegionalCity_007AFAA0 **city = source->GetCity(cityX, cityZ);
+					cISC4RegionalCity **city = reinterpret_cast<cISC4RegionalCity **>(source->GetCity(cityX, cityZ));
 					if (current->MoveCity(source, *city, info->cellX, info->cellZ))
 					{
 						SetPrefsPosition_007AFAA0();
@@ -356,7 +270,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 				}
 				else
 				{
-					cRZAutoRefCount<cISC4RegionalCity_007AFAA0> city;
+					cRZAutoRefCount<cISC4RegionalCity> city;
 					if (LoadRegionalCity_007AFAA0(path, city.AsPPVoid()))
 					{
 						city->SetCitySaveFilePath(path);
@@ -380,9 +294,9 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			if (RunDeleteCityDialog_007AFAA0(this))
 			{
 				sRegionCityInfo_007AFAA0 *info = mView->GetSelectedCity();
-				cISC4Region_007AFAA0 *region = DAT_00b43c94_007AFAA0->GetNation()->GetRegion(mRegionID);
-				cISC4RegionalCity_007AFAA0 *city = GetOrCreateRegionalCity_007AFAA0(info, true);
-				region->DeleteCity(&city);
+				cISC4Region *region = DAT_00b43c94_007AFAA0->GetNation()->GetRegion(mRegionID);
+				cISC4RegionalCity *city = GetOrCreateRegionalCity_007AFAA0(info, true);
+				region->DeleteCity(reinterpret_cast<cRZAutoRefCount<cISC4RegionalCity> *&>(city));
 				SetDefaultSnapshots_007AFAA0(info);
 				RecalculateImages_007AFAA0(info);
 				mView->UpdateCity(info);
@@ -434,7 +348,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 		}
 		case 0xCA5CFEE2:
 		{
-			cRZAutoRefCount<cIGZWinBtn_007AFAA0> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (GetChildAsRecursive(0xCA5CFEE2, 0x8810, button.AsPPVoid()))
 			{
 				mShowNames = button->IsChecked();
@@ -447,7 +361,7 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 		case 0xABA290F6:
 		case 0xCBA290EC:
 		{
-			cRZAutoRefCount<cIGZWinBtn_007AFAA0> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			for (uint32_t i = 0; i < 3; ++i)
 			{
 				bool selected = data == kMapModeButtons_00AB8B70_007AFAA0[i];

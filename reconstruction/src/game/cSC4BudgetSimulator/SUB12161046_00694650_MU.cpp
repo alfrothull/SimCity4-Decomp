@@ -1,21 +1,16 @@
 #include <map>
 #include <list>
 #include <vector>
+#include "SC4Point.h"
 
 //@@block 00694650
-struct Pt_00694650
-{
-    float x, y;
-    Pt_00694650(float ax, float ay) : x(ax), y(ay) {}
-    Pt_00694650(const Pt_00694650& o) : x(o.x), y(o.y) {}
-};
 struct Entry3C_00694650 { char data[0x3c]; };
 struct Item38_00694650 { char data[0x38]; };
 struct Curve_00694650
 {
     int pad_0x0[4];
     Curve_00694650();                                   // 0x7D0410
-    void Set(const std::vector<Pt_00694650>& points);   // 0x5F4480
+    void Set(const std::vector<SC4Point<float> >& points);   // 0x5F4480
 };
 struct __declspec(novtable) cISC4BudgetSimulator_00694650
 {
@@ -94,7 +89,7 @@ struct cSC4BudgetSimulator_00694650 : cISC4BudgetSimulator_00694650, cRZBase4_00
     int m7c0_00694650;
     int m7c4_00694650;
     float m7c8[12];
-    std::vector<Pt_00694650> m7f8;
+    std::vector<SC4Point<float> > m7f8;
     Curve_00694650 m804;
     std::vector<int> m814;
     std::vector<int> m820;
@@ -177,9 +172,9 @@ cSC4BudgetSimulator_00694650::cSC4BudgetSimulator_00694650()
 {
     for (int i = 0; i < 12; i++)
         m7c8[i] = 1.0f;
-    std::vector<Pt_00694650> points;
-    points.push_back(Pt_00694650(0.0f, 0.0f));
-    points.push_back(Pt_00694650(255.0f, 10.0f));
+    std::vector<SC4Point<float> > points;
+    points.push_back(SC4Point<float>(0.0f, 0.0f));
+    points.push_back(SC4Point<float>(255.0f, 10.0f));
     m804.Set(points);
 }
 #pragma code_seg()

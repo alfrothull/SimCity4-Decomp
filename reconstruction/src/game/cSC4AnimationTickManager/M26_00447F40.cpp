@@ -1,7 +1,7 @@
+#include "cIGZApp.h"
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
-typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_00447e60(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall PauseAnimationSystem_00447EE0(int arg1, int _edx, char arg2);
@@ -185,7 +185,7 @@ bool __fastcall FUN_00449550(int arg1)
   return *(int *)(arg1 + 8) != 0;
 }
 
-class SystemServiceBase_0044B490
+class cIGZSystemService
 {
 public:
   virtual int vfn_0x00();
@@ -193,23 +193,15 @@ public:
   char unknown_0x04[0x18];
 };
 
-class cIGZApp_0044B490
-{
-public:
-  virtual int vfn_0x00();
-  virtual int vfn_0x04();
-  virtual int vfn_0x08();
-  virtual SystemServiceBase_0044B490 *AsIGZSystemService();
-};
 
-class cGZApp_0044B490 : public SystemServiceBase_0044B490, public cIGZApp_0044B490
+class cGZApp_0044B490 : public cIGZSystemService, public cIGZApp
 {
 public:
-  virtual SystemServiceBase_0044B490 *AsIGZSystemService();
+  virtual cIGZSystemService *AsIGZSystemService();
 };
 
 #pragma code_seg(".text$0044B490")
-SystemServiceBase_0044B490 *cGZApp_0044B490::AsIGZSystemService()
+cIGZSystemService *cGZApp_0044B490::AsIGZSystemService()
 {
   return this;
 }

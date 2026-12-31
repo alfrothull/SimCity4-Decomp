@@ -3,14 +3,9 @@
 #include <map>
 #include <set>
 #include <vector>
-
-typedef unsigned int uint32_t;
-
-class cRZRandom_0069B0B0
-{
-public:
-	uint32_t RandomUint32Uniform(uint32_t range);
-};
+#include "cRZRandom.h"
+#include "cIGZDate.h"
+#include "cISC4Simulator.h"
 
 __int64 ReadTimeStamp_0069B0B0();
 extern float DAT_00b0a83c_0069B0B0;	// processor ticks per millisecond
@@ -59,47 +54,6 @@ struct cSC4BuildingDemand_0069B0B0
 	virtual void vfn_0x2c_0069B0B0();
 	virtual float GetValue();
 };
-struct cIGZDate_0069B0B0
-{
-	virtual void vfn_0x00_0069B0B0();
-	virtual void vfn_0x04_0069B0B0();
-	virtual void vfn_0x08_0069B0B0();
-	virtual void vfn_0x0c_0069B0B0();
-	virtual void vfn_0x10_0069B0B0();
-	virtual void vfn_0x14_0069B0B0();
-	virtual void vfn_0x18_0069B0B0();
-	virtual void vfn_0x1c_0069B0B0();
-	virtual void vfn_0x20_0069B0B0();
-	virtual void vfn_0x24_0069B0B0();
-	virtual void vfn_0x28_0069B0B0();
-	virtual void vfn_0x2c_0069B0B0();
-	virtual void vfn_0x30_0069B0B0();
-	virtual void vfn_0x34_0069B0B0();
-	virtual void vfn_0x38_0069B0B0();
-	virtual void vfn_0x3c_0069B0B0();
-	virtual void vfn_0x40_0069B0B0();
-	virtual void vfn_0x44_0069B0B0();
-	virtual void vfn_0x48_0069B0B0();
-	virtual void vfn_0x4c_0069B0B0();
-	virtual void vfn_0x50_0069B0B0();
-	virtual void vfn_0x54_0069B0B0();
-	virtual void vfn_0x58_0069B0B0();
-	virtual void vfn_0x5c_0069B0B0();
-	virtual void vfn_0x60_0069B0B0();
-	virtual void vfn_0x64_0069B0B0();
-	virtual long DayNumber();
-};
-struct cISC4Simulator_0069B0B0
-{
-	virtual void vfn_0x00_0069B0B0();
-	virtual void vfn_0x04_0069B0B0();
-	virtual void vfn_0x08_0069B0B0();
-	virtual void vfn_0x0c_0069B0B0();
-	virtual void vfn_0x10_0069B0B0();
-	virtual void vfn_0x14_0069B0B0();
-	virtual void vfn_0x18_0069B0B0();
-	virtual cIGZDate_0069B0B0 *GetSimDate();
-};
 struct cSC4DevelopItem_0069B0B0
 {
 	virtual void vfn_0x00_0069B0B0();
@@ -134,9 +88,9 @@ struct cSC4LotDeveloper_0069B0B0
 };
 
 extern long DAT_00b48544_0069B0B0;	// item id that 0x69B070 tests
-extern cRZRandom_0069B0B0 DAT_00b485f0_0069B0B0;
+extern cRZRandom DAT_00b485f0_0069B0B0;
 extern std::map<uint32_t, std::set<cCell_0069B0B0> > DAT_00b485e0_0069B0B0;	// cells already used, by item id
-extern cISC4Simulator_0069B0B0 *DAT_00b43d5c_0069B0B0;
+extern cISC4Simulator *DAT_00b43d5c_0069B0B0;
 
 bool FUN_0069b070_0069B0B0(const cDevelopSite_0069B0B0 &site);
 

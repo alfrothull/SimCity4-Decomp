@@ -1,30 +1,12 @@
 #include <list>
 #include "cRZUnknown.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4DisasterManager.h"
 
 void *__cdecl operator new(unsigned int size);   // 0x005E55E0
 
-class cIGZMessage2_0057BA70;
+class cIGZMessage2;
 class cISC4Occupant_0057BA70;
-class cIGZMessageTarget2_0057BA70 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_0057BA70 *message);
-};
-
-// +0x08 of every disaster manager (vtable 0x00A9E2F4)
-class cISC4DisasterManager_0057BA70 : public cIGZUnknown
-{
-public:
-	virtual bool Init();
-	virtual void vfn_0x10_0057BA70();
-	virtual void vfn_0x14_0057BA70();
-	virtual bool AttemptDisasterStart_0057BA70(int x, int z);
-	virtual void vfn_0x1c_0057BA70();
-	virtual void vfn_0x20_0057BA70();
-	virtual void vfn_0x24_0057BA70();
-	virtual void vfn_0x28_0057BA70();
-	virtual void vfn_0x2c_0057BA70();
-};
 
 // The instance of a running fire (vtable 0x00A9E5B0, +0x08 of the instance object)
 class cISC4DisasterInstanceFire_0057BA70 : public cIGZUnknown
@@ -61,7 +43,7 @@ private:
 	unsigned char pad_0x0c[0x100 - 0x0c];
 };
 
-class cSC4DisasterManager_0057BA70 : public cRZUnknown, public cISC4DisasterManager_0057BA70, public cIGZMessageTarget2_0057BA70
+class cSC4DisasterManager_0057BA70 : public cRZUnknown, public cISC4DisasterManager, public cIGZMessageTarget2
 {
 public:
 	cSC4DisasterManager_0057BA70();   // 0x00578160
@@ -77,7 +59,7 @@ public:
 	virtual void vfn_0x24_0057BA70();
 	virtual void vfn_0x28_0057BA70();
 	virtual void vfn_0x2c_0057BA70();
-	virtual bool DoMessage(cIGZMessage2_0057BA70 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 protected:
 	bool field_0x10;
@@ -87,11 +69,10 @@ protected:
 	void *list_0x20;
 };
 
-
 class cISC4DisasterManagerFire_0057BA70 : public cIGZUnknown
 {
 public:
-	virtual cISC4DisasterManager_0057BA70 *AsISC4DisasterManager_0057BA70() = 0;
+	virtual cISC4DisasterManager *AsISC4DisasterManager_0057BA70() = 0;
 	virtual bool IgniteOccupant_0057BA70(cISC4Occupant_0057BA70 *occupant) = 0;
 	virtual bool IgniteCell_0057BA70(unsigned long x, unsigned long z, bool, bool, unsigned long) = 0;
 	virtual bool ExtinguishCell_0057BA70(unsigned long x, unsigned long z, int) = 0;
@@ -116,7 +97,7 @@ public:
 	virtual void vfn_0x14_0057BA70();
 	virtual bool AttemptDisasterStart_0057BA70(int x, int z);
 	virtual void vfn_0x1c_0057BA70();
-	virtual cISC4DisasterManager_0057BA70 *AsISC4DisasterManager_0057BA70();
+	virtual cISC4DisasterManager *AsISC4DisasterManager_0057BA70();
 	virtual bool IgniteOccupant_0057BA70(cISC4Occupant_0057BA70 *occupant);
 	virtual bool IgniteCell_0057BA70(unsigned long x, unsigned long z, bool, bool, unsigned long);
 	virtual bool ExtinguishCell_0057BA70(unsigned long x, unsigned long z, int);

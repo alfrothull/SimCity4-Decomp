@@ -3,12 +3,7 @@
 // range copy and fill functions 0x00756650 and 0x00756690.
 // Both texture coordinate pairs need a copy constructor of their own: as plain floats, as plain structs or as an array the loop differs.
 #include <new>
-
-struct cS3DVector3_007565F0
-{
-	float x, y, z;
-	cS3DVector3_007565F0(const cS3DVector3_007565F0 &other) : x(other.x), y(other.y), z(other.z) {}
-};
+#include "cS3DVector3.h"
 
 struct cTexCoord_007565F0
 {
@@ -18,7 +13,7 @@ struct cTexCoord_007565F0
 
 struct cTerrainVertex_007565F0                 // 0x20 bytes
 {
-	cS3DVector3_007565F0 mPosition;
+	cS3DVector3 mPosition;
 	unsigned int mColor;              // +0x0c
 	cTexCoord_007565F0 mTexCoord1;             // +0x10
 	cTexCoord_007565F0 mTexCoord2;             // +0x18

@@ -3,7 +3,8 @@
 #include <vector>
 #include "cIGZLua5Thread.h"
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cIGZCommandParameterSet.h"
+#include "cIGZCommandServer.h"
 
 class cIGZString : public cIGZUnknown
 {
@@ -75,7 +76,6 @@ protected:
 	uint32_t refCount;
 };
 
-
 struct cIGZVariant : cIGZUnknown
 {
 	virtual int GetType() const;               // +0x0c
@@ -98,22 +98,6 @@ private:
 	char pad_0x04[0x10];
 };
 // The argument and result lists handed to the bound command.
-struct cIGZCommandParameters_008B5B70
-{
-	virtual void vfn_0x00_008B5B70(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_008B5B70();
-	virtual void Clear(int value);             // +0x10
-	virtual void vfn_0x14_008B5B70();
-	virtual cIGZVariant *GetValue(int key);    // +0x18
-	virtual void SetValue(int key, const cRZVariant &value);   // +0x1c
-	virtual void vfn_0x20_008B5B70(); virtual void vfn_0x24_008B5B70(); virtual void vfn_0x28_008B5B70(); virtual void vfn_0x2c_008B5B70(); virtual void vfn_0x30_008B5B70();
-	virtual int GetFirstKey();                 // +0x34
-	virtual int GetNextKey(int key);           // +0x38
-};
-struct cIGZCommandServer_008B5B70
-{
-	virtual void vfn_0x00_008B5B70(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_008B5B70(); virtual void vfn_0x10_008B5B70(); virtual void vfn_0x14_008B5B70(); virtual void vfn_0x18_008B5B70(); virtual void vfn_0x1c_008B5B70(); virtual void vfn_0x20_008B5B70(); virtual void vfn_0x24_008B5B70(); virtual void vfn_0x28_008B5B70(); virtual void vfn_0x2c_008B5B70(); virtual void vfn_0x30_008B5B70(); virtual void vfn_0x34_008B5B70(); virtual void vfn_0x38_008B5B70(); virtual void vfn_0x3c_008B5B70(); virtual void vfn_0x40_008B5B70(); virtual void vfn_0x44_008B5B70(); virtual void vfn_0x48_008B5B70(); virtual void vfn_0x4c_008B5B70();
-	virtual int ExecuteCommand(int commandId, cIGZCommandParameters_008B5B70 *arguments, cIGZCommandParameters_008B5B70 *results);   // +0x50
-};
 struct sCommandEntry_008B5B70 { int commandId; cRZString name; char pad_0x18[0x14]; };
 struct cGZLua5CommandGenerator_008B5B70
 {
@@ -121,9 +105,9 @@ struct cGZLua5CommandGenerator_008B5B70
 	cIGZLua5Thread *script;                            // +0x10
 	std::vector<sCommandEntry_008B5B70> commands;       // +0x14
 	char pad_0x20[0x18];
-	cRZAutoRefCount<cIGZCommandParameters_008B5B70> arguments;   // +0x38
-	cRZAutoRefCount<cIGZCommandParameters_008B5B70> results;     // +0x3c
-	cRZAutoRefCount<cIGZCommandServer_008B5B70> server;          // +0x40
+	cRZAutoRefCount<cIGZCommandParameterSet> arguments;   // +0x38
+	cRZAutoRefCount<cIGZCommandParameterSet> results;     // +0x3c
+	cRZAutoRefCount<cIGZCommandServer> server;          // +0x40
 };
 // Registered by 008B6A00, which passes the command index, this object and its script object as the three bound values.
 // The script object is stored in the word in front of the interpreter state.
@@ -142,8 +126,8 @@ int CallBoundCommand_008B5B70(lua_State *state)
 		if (index < (int)generator->commands.size() && index >= 0)
 		{
 			sCommandEntry_008B5B70 &command = generator->commands[index];
-			generator->arguments->Clear(0);
-			generator->results->Clear(0);
+			generator->arguments->SetParameterCount(0);
+			generator->results->SetParameterCount(0);
 			int argumentCount = lua->GetTop();
 			for (int i = 1; i <= argumentCount; ++i)
 			{
@@ -163,18 +147,18 @@ int CallBoundCommand_008B5B70(lua_State *state)
 					value.SetValFloat64(0.0);
 					break;
 				}
-				generator->arguments->SetValue(i - 1, value);
+				generator->arguments->SetParameter(i - 1, reinterpret_cast<const cIGZVariant &>(value));
 			}
 			int commandResult = generator->server->ExecuteCommand(command.commandId, generator->arguments, generator->results);
 			lua->PushNumber(commandResult);
 			resultCount = 1;
 			cRZString text;
-			int key = generator->results->GetFirstKey();
+			int key = generator->results->GetFirstParameterID();
 			while (key != -1)
 			{
 				if (key != 0x2b999d2b)
 				{
-					cIGZVariant *result = generator->results->GetValue(key);
+					cIGZVariant *result = generator->results->GetParameter(key);
 					if (result)
 					{
 						switch (result->GetType())
@@ -201,7 +185,7 @@ int CallBoundCommand_008B5B70(lua_State *state)
 						++resultCount;
 					}
 				}
-				key = generator->results->GetNextKey(key);
+				key = generator->results->GetNextParameterID(key);
 			}
 		}
 	}

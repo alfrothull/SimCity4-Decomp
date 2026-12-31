@@ -1,16 +1,10 @@
 #include <vector>
+#include "cGZPersistResourceKey.h"
+#include "cISC4Occupant.h"
 #define S1_0050E4D0(p) virtual void p();
 #define S4(p) S1_0050E4D0(p##0) S1_0050E4D0(p##1) S1_0050E4D0(p##2) S1_0050E4D0(p##3)
 #define S16(p) S4(p##a) S4(p##b) S4(p##c) S4(p##d)
 #define S64_0050E4D0(p) S16(p##A) S16(p##B) S16(p##C) S16(p##D)
-
-struct cGZPersistResourceKey
-{
-    cGZPersistResourceKey() {}
-    cGZPersistResourceKey(const cGZPersistResourceKey &other) : type(other.type), group(other.group), instance(other.instance) {}
-    cGZPersistResourceKey &operator=(const cGZPersistResourceKey &other) { type = other.type; group = other.group; instance = other.instance; return *this; }
-    unsigned long type, group, instance;
-};
 
 class cIS3DModelInstance_0050E4D0 {
 public:
@@ -22,7 +16,7 @@ class cIS3DModelInstanceAnimated_0050E4D0;
 class cIS3DModel_0050E4D0 {
 public:
     S4(a)
-    virtual void SetOwner(class cISC4Occupant_0050E4D0 *owner);   // +0x10
+    virtual void SetOwner(class cISC4Occupant *owner);   // +0x10
     S4(b) S4(c) S1_0050E4D0(d0)
     virtual void SetVisible(bool v);      // +0x38
 };
@@ -44,7 +38,6 @@ extern SC4ViewUtilities_0050E4D0 *gViewUtilities_0050E4D0;
 
 template <> void std::vector<cGZPersistResourceKey>::push_back(const cGZPersistResourceKey &key);   // 0x0050DA30
 
-class cISC4Occupant_0050E4D0 { public: virtual void vfn_0x00_0050E4D0(); };
 class cAutomatonBase_0050E4D0 { public:
     S64_0050E4D0(a) S4(b) S1_0050E4D0(c0) S1_0050E4D0(c1) S1_0050E4D0(c2)
     virtual void SetHidden_0050E4D0(bool b);            // +0x11c
@@ -52,12 +45,12 @@ class cAutomatonBase_0050E4D0 { public:
     virtual void UpdateModels_0050E4D0();               // +0x1a8
 
 };
-class cSC4Automaton_0050E4D0 : public cAutomatonBase_0050E4D0, public cISC4Occupant_0050E4D0 {
+class cSC4Automaton_0050E4D0 : public cAutomatonBase_0050E4D0, public cISC4Occupant {
 public:
     cIS3DModelInstanceAnimated_0050E4D0 *AddModelInstance(const cGZPersistResourceKey &key);
     void PositionModelInstance_0050E4D0(cIS3DModelInstance_0050E4D0 *inst);
 
-    cISC4Occupant_0050E4D0 *AsOccupant_0050E4D0() { return this; }
+    cISC4Occupant *AsOccupant_0050E4D0() { return this; }
     bool IsHidden_0050E4D0() const { return mHidden; }
     char pad08[0x2b];
     unsigned char mFlag0 : 1;
@@ -91,7 +84,7 @@ cIS3DModelInstanceAnimated_0050E4D0 *cSC4Automaton_0050E4D0::AddModelInstance(co
         {
             cIS3DModel_0050E4D0 *m = model->GetModel();
             // codegen-only: named owner pointer, as in the integrated 0050E8B0 before the same calls; m->SetOwner(this) gives rel 0.360
-            cISC4Occupant_0050E4D0 *owner = this;
+            cISC4Occupant *owner = this;
             m->SetOwner(owner);
             m->SetVisible(true);
             int zoom, rot;

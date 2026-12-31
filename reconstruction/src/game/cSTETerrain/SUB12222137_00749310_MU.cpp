@@ -1,37 +1,29 @@
 #include <map>
+#include "cRZRandom.h"
+#include "cS3DMatrix3.h"
 #define SLOT_00749310(n) virtual void vfn_0x##n();
 #define SLOT4_00749310(n) SLOT_00749310(n##0) SLOT_00749310(n##4) SLOT_00749310(n##8) SLOT_00749310(n##c)
 
-struct cS3DVector3_00749310
-{
-	float x, y, z;
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	float &operator[](int axis) { return (&x)[axis]; }
-};
-struct cS3DMatrix3_00749310
-{
-	cS3DVector3_00749310 rows[3];
-	void SetColumn(int i, float x, float y, float z) { rows[0][i] = x; rows[1][i] = y; rows[2][i] = z; }
-};
+inline void SetColumn(cS3DMatrix3 &matrix, int i, float x, float y, float z) { matrix.rows[0][i] = x; matrix.rows[1][i] = y; matrix.rows[2][i] = z; }
 struct cS3DTransform_00749310
 {
 	unsigned char changeCount;
 	unsigned char changeFlags;
-	cS3DMatrix3_00749310 rotation;                               // +0x04
-	cS3DVector3_00749310 position;                               // +0x28
+	cS3DMatrix3 rotation;                               // +0x04
+	cS3DVector3 position;                               // +0x28
 	float scale;                                        // +0x34
 	// codegen-only: __forceinline as in the integrated transform classes, plain form tested (stays a call, 0.216)
 	__forceinline cS3DTransform_00749310()
 	{
-		rotation.SetColumn(0, 1.0f, 0.0f, 0.0f);
-		rotation.SetColumn(1, 0.0f, 1.0f, 0.0f);
-		rotation.SetColumn(2, 0.0f, 0.0f, 1.0f);
+		SetColumn(rotation, 0, 1.0f, 0.0f, 0.0f);
+		SetColumn(rotation, 1, 0.0f, 1.0f, 0.0f);
+		SetColumn(rotation, 2, 0.0f, 0.0f, 1.0f);
 		scale = 1.0f;
 		position.Set(0.0f, 0.0f, 0.0f);
 		changeFlags = 0;
 		changeCount = 0;
 	}
-	void SetPosition(const cS3DVector3_00749310 &newPosition) { position.Set(newPosition.x, newPosition.y, newPosition.z); changeFlags |= 1; ++changeCount; }
+	void SetPosition(const cS3DVector3 &newPosition) { position.Set(newPosition.x, newPosition.y, newPosition.z); changeFlags |= 1; ++changeCount; }
 };
 class cISTEProp_00749310
 {
@@ -64,8 +56,7 @@ struct cFloraState_00749310
 	char pad_0x15[0xb];
 	cFloraType_00749310 *type;                                   // +0x20
 };
-class cRZRandom_00749310 { public: double RandomDoubleRangeUniform(double low, double high); };   // 0x913761
-extern cRZRandom_00749310 gFloraRandom_00749310;                          // 0xB4BC78
+extern cRZRandom gFloraRandom_00749310;                          // 0xB4BC78
 typedef std::map<unsigned int, unsigned int> tCellCountMap_00749310;
 
 class cSTETerrain_00749310
@@ -116,7 +107,7 @@ bool cSTETerrain_00749310::AddFloraToCell(unsigned int cellIndex, cFloraState_00
 				maxX = sizeX;
 			if (maxZ > sizeZ)
 				maxZ = sizeZ;
-			cS3DVector3_00749310 position;
+			cS3DVector3 position;
 			position.x = static_cast<float>(gFloraRandom_00749310.RandomDoubleRangeUniform(minX, maxX));
 			position.z = static_cast<float>(gFloraRandom_00749310.RandomDoubleRangeUniform(minZ, maxZ));
 			position.y = GetAltitude_00749310(position.x, position.z);

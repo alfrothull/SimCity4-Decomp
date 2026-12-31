@@ -1,4 +1,5 @@
 #include <vector>
+#include "cRZRandom.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,8 +10,7 @@ struct G1_006A00D0 { V4 V1 V1 virtual uint vf6(uint, uint, int); };
 struct G2_006A00D0 { V4 V4 V4 V1 virtual Info* vf13(uint); };
 extern G1_006A00D0* DAT_00b43d08_006A00D0;
 extern G2_006A00D0* DAT_00b43d10_006A00D0;
-struct cRZRandom_006A00D0 { uint Rand(uint n); };
-extern cRZRandom_006A00D0 DAT_00b48630_006A00D0;
+extern cRZRandomSuper DAT_00b48630_006A00D0;
 struct Pair { uint a; int b; };
 typedef std::vector<uint> UV_006A00D0;
 typedef uint E;
@@ -54,9 +54,9 @@ uint Cls_006A00D0::Pick(std::vector<uint>* list, uint a, uint b)
         }
     }
     if (c2)
-        return (uint)v2[DAT_00b48630_006A00D0.Rand(c2)];
+        return (uint)v2[DAT_00b48630_006A00D0.RandomUint32Uniform(c2)];
     if (c1)
-        return (uint)v1[DAT_00b48630_006A00D0.Rand(c1)];
+        return (uint)v1[DAT_00b48630_006A00D0.RandomUint32Uniform(c1)];
     return 0;
 }
 #pragma code_seg()

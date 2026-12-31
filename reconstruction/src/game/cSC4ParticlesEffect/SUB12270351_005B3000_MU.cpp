@@ -1,6 +1,8 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt)
+#include "cRZRandom.h"
+#include "cISC4VisualEffect.h"
 extern float DAT_00b0a664_005B3000;   // 1.0f
 struct Vec3_005B3000
 {
@@ -41,12 +43,7 @@ struct cS3DTransform_005B3000
 	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
 	__forceinline void InverseTransformVector(Vec3_005B3000 &v) const { v = v * rotation; v /= scale; }
 };
-class cRZRandom_005B3000
-{
-public:
-	double RandomDoubleRangeUniform(double low, double high);   // 0x913761
-};
-extern cRZRandom_005B3000 gRandom_005B3000;                // 0xB22DF8
+extern cRZRandom gRandom_005B3000;                // 0xB22DF8
 inline float RandomInRange_005B3000(double low, double high) { return (float)gRandom_005B3000.RandomDoubleRangeUniform(low, high); }
 struct FloatRange_005B3000
 {
@@ -106,18 +103,13 @@ public:
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
 };
 extern cISC4City_005B3000 *gCity_005B3000;                 // 0xB43CEC
-class cISC4VisualEffect_005B3000
-{
-public:
-	virtual void Start(int transition);
-};
 class cEffectState_005B3000                       // second base (+0x04)
 {
 public:
 	virtual void vfn_0x00_005B3000();
 	bool Start_005B9CF0_005B3000();
 };
-class cSC4ParticlesEffect_005B3000 : public cISC4VisualEffect_005B3000, public cEffectState_005B3000
+class cSC4ParticlesEffect_005B3000 : public cISC4VisualEffect, public cEffectState_005B3000
 {
 public:
 	virtual void Start(int transition);

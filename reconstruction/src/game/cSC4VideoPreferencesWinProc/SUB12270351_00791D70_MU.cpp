@@ -3,16 +3,8 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
+#include "cIGZWinBtn.h"
 
-class cIGZWinBtn_00791D70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00791D70();
-	virtual void vfn_0x10_00791D70();
-	virtual void vfn_0x14_00791D70();
-	virtual void ToggleOn();   // 0x18
-	virtual void ToggleOff();   // 0x1c
-};
 class cISC4Dialog_00791D70 : public cIGZUnknown
 {
 public:
@@ -99,7 +91,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		break;
 	case 0x6a57da49:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da49, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4a, 0x8810, button.AsPPVoid()))
@@ -110,7 +102,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da4a:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da49, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4a, 0x8810, button.AsPPVoid()))
@@ -121,7 +113,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da4b:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da49, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4a, 0x8810, button.AsPPVoid()))
@@ -132,7 +124,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da4c:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4c, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4d, 0x8810, button.AsPPVoid()))
@@ -143,7 +135,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da4d:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4d, 0x8810, button.AsPPVoid()))
@@ -154,7 +146,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da4e:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4d, 0x8810, button.AsPPVoid()))
@@ -165,7 +157,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da4f:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4f, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da50, 0x8810, button.AsPPVoid()))
@@ -176,7 +168,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da50:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4f, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da50, 0x8810, button.AsPPVoid()))
@@ -187,7 +179,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da51:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4f, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da50, 0x8810, button.AsPPVoid()))
@@ -198,7 +190,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da57:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da57, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da58, 0x8810, button.AsPPVoid()))
@@ -207,7 +199,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da58:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da57, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da58, 0x8810, button.AsPPVoid()))
@@ -216,7 +208,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da5a:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
@@ -229,7 +221,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da5b:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
@@ -242,7 +234,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da5c:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
@@ -255,7 +247,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x6a57da5d:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
@@ -312,7 +304,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x2ab6c373:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c373, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c374, 0x8810, button.AsPPVoid()))
@@ -323,7 +315,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x2ab6c374:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c373, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c374, 0x8810, button.AsPPVoid()))
@@ -334,7 +326,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x2ab6c375:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c373, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c374, 0x8810, button.AsPPVoid()))
@@ -345,7 +337,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x2ab6c376:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c376, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c377, 0x8810, button.AsPPVoid()))
@@ -354,7 +346,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 		}
 	case 0x2ab6c377:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c376, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c377, 0x8810, button.AsPPVoid()))
@@ -365,7 +357,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 	case 0x2b85cf9f:
 	case 0x2b85cfaa:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x0b85cf92, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0x0b85cf92)
@@ -393,7 +385,7 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 	case 0xab81ded6:
 	case 0xab81ded7:
 		{
-			cRZAutoRefCount<cIGZWinBtn_00791D70> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0xab81ded5, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0xab81ded5)

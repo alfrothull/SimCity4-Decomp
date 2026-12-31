@@ -1,13 +1,7 @@
 // cSC4NetworkTool::ComputeReferencePlaneForVertexMovement: the plane through the end corners of two
 // runs of network cells. A height of zero or less is replaced by the terrain height at that end.
 #include <vector>
-
-struct cS3DVector3
-{
-    float x, y, z;
-
-    cS3DVector3() {}
-};
+#include "cS3DVector3.h"
 
 struct cS3DPlane { float a, b, c, d; };
 

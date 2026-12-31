@@ -2,6 +2,7 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
+#include "cISC43DRender.h"
 
 #define VFN4_0048DAE0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
@@ -78,16 +79,9 @@ public:
 	virtual void vfn_0x10_0048DAE0(); virtual void vfn_0x14(); virtual void vfn_0x18_0048DAE0();
 	virtual int GetOption(int option);                    // +0x1c
 };
-class cISC43DRender_0048DAE0
-{
-public:
-	VFN4_0048DAE0(0x0) VFN4_0048DAE0(0x1)
-	virtual void vfn_0x20_0048DAE0(); virtual void vfn_0x24_0048DAE0(); virtual void vfn_0x28_0048DAE0();
-	virtual void GetViewportSize(uint32_t &width, uint32_t &height);   // +0x2c
-};
 extern cISC4VehicleManager_0048DAE0 *DAT_00b43d44_0048DAE0;
 extern cISC4Preferences_0048DAE0 *DAT_00b43cc4_0048DAE0;
-extern cISC43DRender_0048DAE0 *DAT_00b43dd0_0048DAE0;
+extern cISC43DRender *DAT_00b43dd0_0048DAE0;
 extern void *DAT_00b43dd8_0048DAE0;
 
 class cSC4ZoomRotationModelChangeOccupantFilter_0048DAE0

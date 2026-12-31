@@ -1,5 +1,6 @@
 // cSC4DisasterInstanceEarthquake_00575DE0: moves the quake along the fault line and deforms the terrain behind it.
 #include <vector>
+#include "cISTETerrain.h"
 #define SLOT_00575DE0(n) virtual void vfn_##n();
 #define SLOT4_00575DE0(n) SLOT_00575DE0(n##0) SLOT_00575DE0(n##4) SLOT_00575DE0(n##8) SLOT_00575DE0(n##c)
 class cSC4ResponseCurve_00575DE0
@@ -11,6 +12,7 @@ private:
 };
 extern cSC4ResponseCurve_00575DE0 DAT_00b22b20_00575DE0;
 extern cSC4ResponseCurve_00575DE0 DAT_00b22b30_00575DE0;
+// x and z on the ground, zero from the start. With the class of cS3DVector2.h, which has a copy constructor of its own, 00575DE0 is 4 bytes longer.
 struct cS3DVector2_00575DE0
 {
 	cS3DVector2_00575DE0() : x(0), z(0) {}
@@ -64,19 +66,6 @@ class cISTEEffect_00575DE0
 public:
 	SLOT4_00575DE0(0x0) SLOT4_00575DE0(0x1)
 	virtual void SetTransform(const cS3DTransform_00575DE0 &transform);        // +0x20
-};
-class cISTETerrain_00575DE0
-{
-public:
-	SLOT4_00575DE0(0x0) SLOT4_00575DE0(0x1) SLOT4_00575DE0(0x2) SLOT_00575DE0(0x30)
-	virtual float GetAltitude(float x, float z);                      // +0x34
-	SLOT_00575DE0(0x38) SLOT_00575DE0(0x3c) SLOT4_00575DE0(0x4) SLOT4_00575DE0(0x5) SLOT4_00575DE0(0x6) SLOT4_00575DE0(0x7)
-	SLOT4_00575DE0(0x8) SLOT4_00575DE0(0x9) SLOT4_00575DE0(0xa) SLOT4_00575DE0(0xb) SLOT4_00575DE0(0xc) SLOT4_00575DE0(0xd) SLOT_00575DE0(0xe0)
-	virtual void vfn_0xe4(char brush, const cS3DVector2_00575DE0 *position);   // +0xe4
-	SLOT_00575DE0(0xe8) SLOT_00575DE0(0xec) SLOT4_00575DE0(0xf) SLOT4_00575DE0(0x10)
-	virtual void vfn_0x110(int, int, const cCellRect_00575DE0 *cells, int);    // +0x110
-	SLOT_00575DE0(0x114) SLOT_00575DE0(0x118) SLOT_00575DE0(0x11c) SLOT4_00575DE0(0x12) SLOT_00575DE0(0x130) SLOT_00575DE0(0x134)
-	virtual void vfn_0x138();                             // +0x138
 };
 #undef SLOT4
 #undef SLOT
@@ -148,7 +137,7 @@ public:
 	}
 	bool IsInsideCity_00575DE0(float x, float z);                                           // 0x005755B0
 	char pad_0x00[0x1c];
-	cISTETerrain_00575DE0 *terrain;                                // +0x1c
+	cISTETerrain *terrain;                                // +0x1c
 	char pad_0x20[0x48 - 0x20];
 	std::vector<cS3DVector2_00575DE0> faultLine1;                  // +0x48
 	std::vector<cS3DVector2_00575DE0> faultLine2;                  // +0x54
@@ -201,7 +190,7 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 			}
 			else
 				deformation1.from = deformation1.to;
-			terrain->vfn_0xe4(0x11, &deformation1.from);
+			terrain->ApplyBrush(0x11, reinterpret_cast<cISTETerrain::tBrushParameters &>(deformation1.from));
 			cells1.SetUnion(&cells1, &deformation1.cells);
 			if (effectDistance1 >= 40.0f)
 			{
@@ -221,7 +210,7 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 			}
 			else
 				deformation2.from = deformation2.to;
-			terrain->vfn_0xe4(0x12, &deformation2.from);
+			terrain->ApplyBrush(0x12, reinterpret_cast<cISTETerrain::tBrushParameters &>(deformation2.from));
 			cells2.SetUnion(&cells2, &deformation2.cells);
 			if (effectDistance2 >= 40.0f)
 			{
@@ -236,11 +225,11 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 		previous1 = point1;
 		previous2 = point2;
 	}
-	terrain->vfn_0x138();
+	terrain->StartAccumulatingTextureUpdates();
 	if (cells1.IsValid())
-		terrain->vfn_0x110(1, 1, &cells1, 3);
+		terrain->RedisplayTerrain(1, 1, reinterpret_cast<const SC4Rect<int32_t> &>(cells1), 3);
 	if (cells2.IsValid())
-		terrain->vfn_0x110(1, 1, &cells2, 3);
+		terrain->RedisplayTerrain(1, 1, reinterpret_cast<const SC4Rect<int32_t> &>(cells2), 3);
 	return false;
 }
 #pragma code_seg()

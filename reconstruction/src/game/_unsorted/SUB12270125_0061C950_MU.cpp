@@ -1,10 +1,6 @@
 //@@block 0061C950
 #include <hash_map>
-struct cGZPersistResourceKey_0061C950_0061C950
-{
-	unsigned long type, group, instance;
-	cGZPersistResourceKey_0061C950_0061C950(unsigned long t, unsigned long g, unsigned long i) : type(t), group(g), instance(i) {}
-};
+#include "cGZPersistResourceKey.h"
 struct cResourceSource_0061C950_0061C950
 {
 	virtual void vfn_0x00_0061C950();
@@ -13,7 +9,7 @@ struct cResourceSource_0061C950_0061C950
 	virtual void vfn_0x0c_0061C950();
 	virtual void vfn_0x10_0061C950();
 	virtual void vfn_0x14_0061C950();
-	virtual bool vfn_0x18(const cGZPersistResourceKey_0061C950_0061C950 &key, void **resource);   // +0x18
+	virtual bool vfn_0x18(const cGZPersistResourceKey &key, void **resource);   // +0x18
 };
 struct IdHash_0061C950_0061C950 { size_t operator()(unsigned long id) const { return id; } };
 typedef std::hash_map<unsigned long, void *, IdHash_0061C950_0061C950> cResourceCache_0061C950_0061C950;
@@ -33,7 +29,7 @@ void *__stdcall GetCachedResource_0061C950_0061C950(unsigned long id, unsigned l
 	it = gResourceCache_0061C950_0061C950.find(instance);
 	if (it == gResourceCache_0061C950_0061C950.end())
 	{
-		cGZPersistResourceKey_0061C950_0061C950 key(0x7ab50e44, 0x1abe787d, instance);
+		cGZPersistResourceKey key(0x7ab50e44, 0x1abe787d, instance);
 		std::pair<cResourceCache_0061C950_0061C950::iterator, bool> inserted = gResourceCache_0061C950_0061C950.insert(cResourceCache_0061C950_0061C950::value_type(instance, 0));
 		it = inserted.first;
 		found = gResourceSource_0061C950_0061C950->vfn_0x18(key, &(*inserted.first).second);
@@ -48,7 +44,7 @@ void *__stdcall GetCachedResource_0061C950_0061C950(unsigned long id, unsigned l
 		it = gResourceCache_0061C950_0061C950.find(id);
 		if (it == gResourceCache_0061C950_0061C950.end())
 		{
-			cGZPersistResourceKey_0061C950_0061C950 key(0x7ab50e44, 0x1abe787d, id);
+			cGZPersistResourceKey key(0x7ab50e44, 0x1abe787d, id);
 			std::pair<cResourceCache_0061C950_0061C950::iterator, bool> inserted = gResourceCache_0061C950_0061C950.insert(cResourceCache_0061C950_0061C950::value_type(id, 0));
 			it = inserted.first;
 			gResourceSource_0061C950_0061C950->vfn_0x18(key, &(*inserted.first).second);

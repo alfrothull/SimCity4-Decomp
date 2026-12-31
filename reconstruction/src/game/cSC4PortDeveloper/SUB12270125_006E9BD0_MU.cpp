@@ -1,5 +1,5 @@
 #include <list>
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
 #define VFN4_006E9BD0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 struct sPortStage_006E9BD0                                         // 32 bytes
 {
@@ -18,7 +18,6 @@ struct sPortStageTable_006E9BD0
 	sPortStage_006E9BD0 *stages;                                   // +0x14
 };
 class cSC4PortDeveloper_006E9BD0;
-class cISC4Lot_006E9BD0 { public: VFN4_006E9BD0(0x0) VFN4_006E9BD0(0x1) VFN4_006E9BD0(0x2) VFN4_006E9BD0(0x3) VFN4_006E9BD0(0x4) VFN4_006E9BD0(0x5) VFN4_006E9BD0(0x6) VFN4_006E9BD0(0x7) virtual void vfn_0x80_006E9BD0(); virtual int GetState_006E9BD0(); };
 class cPortLot_006E9BD0
 {
 public:
@@ -28,7 +27,7 @@ public:
 		if (mStage + 1 < mStageTable->stageCount)
 			mStage++;
 	}
-	cISC4Lot_006E9BD0 *GetLot_006E9BD0();                                   // 0x006E91C0
+	cISC4Lot *GetLot_006E9BD0();                                   // 0x006E91C0
 	int field_0x00;
 	uint32_t mStage;                                      // +0x04
 	sPortStageTable_006E9BD0 *mStageTable;                         // +0x08
@@ -55,7 +54,6 @@ private:
 	char pad_0x30[0x14];
 	std::list<cPortLot_006E9BD0 *> mPorts;                         // +0x44
 };
-
 
 #pragma code_seg(".text$006E9BD0")
 bool cSC4PortDeveloper_006E9BD0::GrowPorts()

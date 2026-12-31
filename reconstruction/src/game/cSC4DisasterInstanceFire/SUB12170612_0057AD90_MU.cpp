@@ -1,11 +1,11 @@
 #include <list>
 #include <set>
+#include "cRZRandom.h"
+#include "cRZTimer.h"
 struct cRZUnknown { cRZUnknown(); virtual ~cRZUnknown(); virtual void u1_0057AD90(); int rc; };
 struct FireI0_0057AD90 { virtual void a0_0057AD90(); };
 struct FireI1_0057AD90 { virtual void b0_0057AD90(); };
 struct FireI2_0057AD90 { virtual void c0_0057AD90(); };
-struct cRZRandom_0057AD90 { cRZRandom_0057AD90(unsigned seed); char d[0x18]; };
-struct cRZTimer_0057AD90 { cRZTimer_0057AD90(int units); char d[0x18]; };
 struct cSC4ResponseCurve_0057AD90 { cSC4ResponseCurve_0057AD90(); char d[0x10]; };
 template <class T> struct AlC_0057AD90_0057AD90 : std::allocator<T> {
     template <class U> struct rebind { typedef AlC_0057AD90_0057AD90<U> other; };
@@ -15,8 +15,8 @@ template <class T> struct AlC_0057AD90_0057AD90 : std::allocator<T> {
 };
 struct cSC4DisasterInstanceFire_0057AD90 : cRZUnknown, FireI0_0057AD90, FireI1_0057AD90, FireI2_0057AD90 {
     int f14;
-    cRZRandom_0057AD90 rng_0057AD90;
-    cRZTimer_0057AD90 timer;
+    cRZRandom rng_0057AD90;
+    cRZTimer timer;
     int f48_0057AD90, f4c_0057AD90, f50;
     bool f54;
     int f58, f5c_0057AD90, f60_0057AD90, f64_0057AD90, f68_0057AD90, f6c_0057AD90, f70_0057AD90, f74_0057AD90, f78_0057AD90;

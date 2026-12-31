@@ -4,14 +4,9 @@
 // its QueryInterface and Release. (IsKeyIncluded is the shared "return true"
 // at 0x0091559A and is not defined here.)
 #include "gzcom.h"
+#include "cIGZPersistResourceKeyFilter.h"
 
 struct cGZPersistResourceKey;
-
-class cIGZPersistResourceKeyFilter : public cIGZUnknown
-{
-public:
-	virtual bool IsKeyIncluded(const cGZPersistResourceKey &key) = 0;
-};
 
 class cGZPersistResourceKeyFilter : public cIGZPersistResourceKeyFilter
 {

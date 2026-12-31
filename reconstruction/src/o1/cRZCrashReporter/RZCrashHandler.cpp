@@ -12,82 +12,9 @@
 
 #include "cRZUnknown.h"
 #include "cRZString.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(cRZAutoRefCount const &other)
-	{
-		p = other.p;
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	// (the original calls a second copy of operator=(T *), at 0x005447B0,
-	// from these methods; Assign() is that copy, bound by address)
-	cRZAutoRefCount &Assign(T *q);
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(cRZAutoRefCount const &other)
-	{
-		if (&other != this)
-		{
-			T *q = other.p;
-			T *old = p;
-			if (q != old)
-			{
-				if (q)
-					q->AddRef();
-				p = q;
-				if (old)
-					old->Release();
-			}
-		}
-		return *this;
-	}
-	bool operator==(T *q) const { return p == q; }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *msg) = 0;
-};
+#include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageTarget2.h"
 
 class cRZMessage2Standard : public cIGZMessage2
 {

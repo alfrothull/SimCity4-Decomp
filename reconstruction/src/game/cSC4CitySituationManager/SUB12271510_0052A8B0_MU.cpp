@@ -1,15 +1,13 @@
 #include <vector>
 #include <hash_set>
+#include "cISC4Occupant.h"
+#include "cISC4Advice.h"
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
+#include "cISC4AutomataManager.h"
+#include "gzcom.h"
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 class cISC4Occupant_0052A8B0;
 class cISC4CitySituationAdvice_0052A8B0 : public cIGZUnknown
 {
@@ -27,37 +25,12 @@ public:
 	virtual void vfn_0x30_0052A8B0();
 	virtual void Remove(bool unknown);                   // +0x34
 };
-class cISC4Advisor_0052A8B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052A8B0(); virtual void vfn_0x10_0052A8B0(); virtual void vfn_0x14_0052A8B0(); virtual void vfn_0x18_0052A8B0(); virtual void vfn_0x1c_0052A8B0();
-	virtual void vfn_0x20_0052A8B0(); virtual void vfn_0x24_0052A8B0(); virtual void vfn_0x28_0052A8B0(); virtual void vfn_0x2c_0052A8B0();
-	virtual cIGZUnknown *GetAdviceByGUID(uint32_t guid);   // +0x30
-};
-class cISC4AdvisorSystem_0052A8B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052A8B0(); virtual void vfn_0x10_0052A8B0(); virtual void vfn_0x14_0052A8B0(); virtual void vfn_0x18_0052A8B0();
-	virtual cISC4Advisor_0052A8B0 *GetAdvisor(int id);            // +0x1c
-};
-extern cISC4AdvisorSystem_0052A8B0 *gAdvisorSystem_0052A8B0;              // 0x00B43D34
+extern cISC4AdvisorSystem *gAdvisorSystem_0052A8B0;              // 0x00B43D34
 
 struct AutomatonHash_0052A8B0 { size_t operator()(const cISC4Automaton_0052A8B0 *automaton_0052A8B0) const { return (size_t)automaton_0052A8B0; } };
 typedef std::hash_set<cISC4Automaton_0052A8B0 *, AutomatonHash_0052A8B0> AutomatonSet_0052A8B0;
 
 // Base of the vehicle, pedestrian and other automata_0052A8B0 managers.
-class cISC4AutomataManager_0052A8B0
-{
-public:
-	virtual void vfn_0x00_0052A8B0(); virtual void vfn_0x04_0052A8B0(); virtual void vfn_0x08_0052A8B0(); virtual void vfn_0x0c_0052A8B0(); virtual void vfn_0x10_0052A8B0(); virtual void vfn_0x14_0052A8B0();
-	virtual void vfn_0x18_0052A8B0(); virtual void vfn_0x1c_0052A8B0(); virtual void vfn_0x20_0052A8B0(); virtual void vfn_0x24_0052A8B0(); virtual void vfn_0x28_0052A8B0(); virtual void vfn_0x2c_0052A8B0();
-	virtual void vfn_0x30_0052A8B0(); virtual void vfn_0x34_0052A8B0(); virtual void vfn_0x38_0052A8B0(); virtual void vfn_0x3c_0052A8B0(); virtual void vfn_0x40_0052A8B0(); virtual void vfn_0x44_0052A8B0();
-	virtual void vfn_0x48_0052A8B0(); virtual void vfn_0x4c_0052A8B0(); virtual void vfn_0x50_0052A8B0(); virtual void vfn_0x54_0052A8B0(); virtual void vfn_0x58_0052A8B0(); virtual void vfn_0x5c_0052A8B0();
-	virtual void vfn_0x60_0052A8B0(); virtual void vfn_0x64_0052A8B0(); virtual void vfn_0x68_0052A8B0(); virtual void vfn_0x6c_0052A8B0(); virtual void vfn_0x70_0052A8B0(); virtual void vfn_0x74_0052A8B0();
-	virtual void vfn_0x78_0052A8B0(); virtual void vfn_0x7c_0052A8B0(); virtual void vfn_0x80_0052A8B0();
-	virtual void ReleaseAutomatonSet(AutomatonSet_0052A8B0 &automata_0052A8B0);   // +0x84
-};
-
 class cSC4CitySituationManager_0052A8B0
 {
 public:
@@ -79,7 +52,7 @@ private:
 	cISC4Automaton_0052A8B0 *CreateAutomatonForPlayerDrive_0052A8B0(std::vector<uint32_t> &groups);       // 0x005292F0
 
 	char pad_0x04[0x9f8 - 4];
-	std::vector<cISC4AutomataManager_0052A8B0 *> mAutomataManagers;     // +0x9F8
+	std::vector<cISC4AutomataManager *> mAutomataManagers;     // +0x9F8
 };
 
 #pragma code_seg(".text$0052A8B0")
@@ -87,7 +60,7 @@ bool cSC4CitySituationManager_0052A8B0::InitiateSituationByGuid(uint32_t guid, b
 {
 	cRZAutoRefCount<cISC4CitySituationAdvice_0052A8B0> situation;
 	bool result = false;
-	cISC4Advisor_0052A8B0 *advisor = gAdvisorSystem_0052A8B0->GetAdvisor(0x1d);
+	cISC4Advisor *advisor = gAdvisorSystem_0052A8B0->GetAdvisor(0x1d);
 	if (advisor)
 	{
 		cIGZUnknown *advice = advisor->GetAdviceByGUID(guid);
@@ -123,7 +96,7 @@ bool cSC4CitySituationManager_0052A8B0::InitiateSituationByGuid(uint32_t guid, b
 						}
 					}
 				}
-				mAutomataManagers[0]->ReleaseAutomatonSet(automata_0052A8B0);
+				mAutomataManagers[0]->ReleaseAutomatonSet(reinterpret_cast<void *>(&automata_0052A8B0));
 			}
 			if (!result)
 			{

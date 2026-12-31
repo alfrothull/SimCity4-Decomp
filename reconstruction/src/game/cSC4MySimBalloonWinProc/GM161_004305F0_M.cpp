@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 struct G161W_004305F0 {
 	virtual void v0();
 	virtual void v1();
@@ -101,15 +102,14 @@ struct G161Y_004305F0 {
 	virtual void v19();
 	virtual char Is();
 };
-struct G161Z_004305F0 { void F0089058f(); void F008905f0(); };
 struct G161_004305F0 {
 	char pad_0xad0[0x10];
 	int state; int pad14;
 	G161Y_004305F0 *y;
 	G161X_004305F0 *x;
 	char pad_0xad20[0x10];
-	G161Z_004305F0 z;
-	char pad_0xad31[0x23];
+	cRZTimer z;
+	char pad_0xad31[0x23 - 0x17];
 	char enabled;
 	bool check_enabled();
 };
@@ -121,13 +121,13 @@ bool G161_004305F0::check_enabled()
 		if (y->Is()) {
 			if (state == 5) {
 				state = 4;
-				z.F0089058f();
+				z.Restart();
 			}
 		} else if (state != 5) {
 			if (x->Get()->B())
 				x->Get()->A();
 			state = 5;
-			z.F008905f0();
+			z.Stop();
 		}
 	}
 	return state != 5;

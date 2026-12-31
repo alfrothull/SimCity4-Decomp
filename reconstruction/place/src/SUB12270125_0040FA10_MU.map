@@ -10,7 +10,7 @@ R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
-R ??0cTablePropertyReader_0040FA10@@QAE@PAVcISCLua_0040FA10@@PBDH@Z
+R ??0cTablePropertyReader_0040FA10@@QAE@PAVcISCLua@@PBDH@Z
 R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
 R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
 R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z

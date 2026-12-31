@@ -1,28 +1,15 @@
 // flags: o1
 // Creation of a child window object from a class id and attachment to its parent (names inferred).
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
 
 template <int N> struct Idx_009999BA {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009999BA<N>) = 0; };
 template <> struct Fill<0> {};
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
-template <class T, unsigned iid, unsigned srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-protected:
-	T *srv;
-};
 class cISvcB_009999BA : public Fill<0x80 / 4> { public: virtual unsigned m80(unsigned id) = 0; };
 
 struct RectP_009999BA { unsigned a, b, c, d; };

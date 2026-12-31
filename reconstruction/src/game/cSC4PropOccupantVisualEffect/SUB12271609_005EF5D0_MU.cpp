@@ -6,43 +6,23 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+#include "cISC4PropOccupant.h"
+#include "cISC4PropOccupantVisualEffect.h"
+#include "cISCPropertyHolder.h"
 
-class cISCPropertyHolder_005EF5D0 : public cIGZUnknown
-{
-public:
-	virtual bool HasProperty(uint32_t id) const;           // +0x0c
-};
-
-struct cS3DVector3_005EF5D0
-{
-	float x, y, z;
-	cS3DVector3_005EF5D0() {}
-	cS3DVector3_005EF5D0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005EF5D0 &operator=(const cS3DVector3_005EF5D0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
 extern float DAT_00b231a0_005EF5D0;                                 // fill value of an unset vector component
 
-bool GetPropertyValue_005EF5D0(cISCPropertyHolder_005EF5D0 *properties, uint32_t id, std::vector<float> &values);   // 0x005FFCC0
-bool GetPropertyValue_005EF5D0(cISCPropertyHolder_005EF5D0 *properties, uint32_t id, cRZString &value);             // 0x005FD570
-bool GetPropertyValue_005EF5D0(cISCPropertyHolder_005EF5D0 *properties, uint32_t id, uint32_t &value);              // 0x005FD480
-
-class cISC4Occupant_005EF5D0 : public cIGZUnknown
-{
-public:
-	virtual bool Init();                                   // +0x0c
-	virtual bool Shutdown();
-	virtual bool IsInitialized() const;                    // +0x14
-	virtual cISCPropertyHolder_005EF5D0 *AsPropertyHolder_005EF5D0();        // +0x18
-	virtual uint32_t GetType_005EF5D0() const;
-	virtual bool GetPosition_005EF5D0(float *position);             // +0x20
-	virtual bool SetPosition_005EF5D0(const float *position);       // +0x24
-};
+bool GetPropertyValue_005EF5D0(cISCPropertyHolder *properties, uint32_t id, std::vector<float> &values);   // 0x005FFCC0
+bool GetPropertyValue_005EF5D0(cISCPropertyHolder *properties, uint32_t id, cRZString &value);             // 0x005FD570
+bool GetPropertyValue_005EF5D0(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);              // 0x005FD480
 
 class cIOccupantPart0_005EF5D0 { public: virtual void vfn_part0_005EF5D0(); };
 class cIOccupantPart1_005EF5D0 { public: virtual void vfn_part1_005EF5D0(); };
 class cIOccupantPart2_005EF5D0 { public: virtual void vfn_part2_005EF5D0(); };
 
-class cSC4Occupant_005EF5D0 : public cISC4Occupant_005EF5D0, public cIOccupantPart0_005EF5D0, public cIOccupantPart1_005EF5D0, public cIOccupantPart2_005EF5D0
+class cSC4Occupant_005EF5D0 : public cISC4Occupant, public cIOccupantPart0_005EF5D0, public cIOccupantPart1_005EF5D0, public cIOccupantPart2_005EF5D0
 {
 public:
 	virtual bool Init();                                   // 0x005E8C90
@@ -52,45 +32,29 @@ protected:
 	int pad_0x30;
 };
 
-class cISC4PropOccupant_005EF5D0 : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant_005EF5D0 *AsOccupant_005EF5D0();
-};
 class cIPropOccupantPart_005EF5D0 { public: virtual void vfn_part_005EF5D0(); };
 
-class cSC4PropOccupant_005EF5D0 : public cISC4PropOccupant_005EF5D0, public cIPropOccupantPart_005EF5D0, public cSC4Occupant_005EF5D0
+class cSC4PropOccupant_005EF5D0 : public cISC4PropOccupant, public cIPropOccupantPart_005EF5D0, public cSC4Occupant_005EF5D0
 {
 public:
-	void SetSize(const cS3DVector3_005EF5D0 &size)                  // 0x005ED220
+	void SetSize(const cS3DVector3 &size)                  // 0x005ED220
 	{
-		cS3DVector3_005EF5D0 position(DAT_00b231a0_005EF5D0, DAT_00b231a0_005EF5D0, DAT_00b231a0_005EF5D0);
-		GetPosition_005EF5D0(&position.x);
+		cS3DVector3 position(DAT_00b231a0_005EF5D0, DAT_00b231a0_005EF5D0, DAT_00b231a0_005EF5D0);
+		GetPosition(reinterpret_cast<cS3DVector3 *>(&position.x));
 		mBoundsMin.x = 0.0f;
 		mBoundsMin.y = 0.0f;
 		mBoundsMin.z = 0.0f;
 		mSize = size;
-		SetPosition_005EF5D0(&position.x);
+		SetPosition(reinterpret_cast<const cS3DVector3 *>(&position.x));
 	}
 protected:
-	cS3DVector3_005EF5D0 mBoundsMin;                                // +0x3c
-	cS3DVector3_005EF5D0 mSize;                                     // +0x48
+	cS3DVector3 mBoundsMin;                                // +0x3c
+	cS3DVector3 mSize;                                     // +0x48
 	int pad_0x54[5];
 };
 
-class cISC4PropOccupantVisualEffect_005EF5D0 : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant_005EF5D0 *AsOccupant_005EF5D0();
-	virtual cISC4PropOccupant_005EF5D0 *AsPropOccupant_005EF5D0();
-	// cl lays out overloads in reverse order: the type version is +0x14 (0x005EF7D0), the name version +0x18 (0x005F0780)
-	virtual bool SetEffectType_005EF5D0(const char *name);
-	virtual bool SetEffectType_005EF5D0(uint32_t type);
-	virtual bool StartEffect_005EF5D0(bool active);
-	virtual bool StopEffect_005EF5D0(bool immediately);
-};
-
-class cSC4PropOccupantVisualEffect_005EF5D0 : public cISC4PropOccupantVisualEffect_005EF5D0, public cSC4PropOccupant_005EF5D0
+// SetEffectType: the type version is +0x14 (0x005EF7D0), the name version +0x18 (0x005F0780)
+class cSC4PropOccupantVisualEffect_005EF5D0 : public cISC4PropOccupantVisualEffect, public cSC4PropOccupant_005EF5D0
 {
 public:
 	virtual bool Init();
@@ -109,9 +73,9 @@ bool cSC4PropOccupantVisualEffect_005EF5D0::Init()
 {
 	if (!IsInitialized())
 	{
-		cISCPropertyHolder_005EF5D0 *properties = AsPropertyHolder_005EF5D0();
+		cISCPropertyHolder *properties = AsPropertyHolder();
 		std::vector<float> values;
-		cS3DVector3_005EF5D0 size(16.0f, 16.0f, 16.0f);
+		cS3DVector3 size(16.0f, 16.0f, 16.0f);
 		if (GetPropertyValue_005EF5D0(properties, 0x27812810, values) && values.size() == 3)
 		{
 			size.x = values[0];

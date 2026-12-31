@@ -1,22 +1,11 @@
 // The bodies of 0x00643830, 0x006439C0 and 0x00643E10 have to be visible: the compiler then knows that they do not keep the address of the wall.
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+#include "cISTETerrain.h"
+
 #define SLOT(n) virtual void vfn_##n();
 
-struct cS3DVector2
-{
-	float x, y;
-	cS3DVector2() {}
-	cS3DVector2 &operator=(const cS3DVector2 &other) { x = other.x; y = other.y; return *this; }
-};
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
 struct cTriangleIndices { long a, b, c; };
 class cSC4TileEdges                                              // one byte per side: low 3 bits = kind of edge
 {
@@ -53,13 +42,6 @@ public:
 	SLOT(0xa0) SLOT(0xa4) SLOT(0xa8) SLOT(0xac) SLOT(0xb0) SLOT(0xb4) SLOT(0xb8) SLOT(0xbc)
 	SLOT(0xc0) SLOT(0xc4) SLOT(0xc8) SLOT(0xcc) SLOT(0xd0) SLOT(0xd4) SLOT(0xd8) SLOT(0xdc)
 	virtual float GetAltitude(float x, float z);                 // +0xe0
-};
-class cISTETerrain
-{
-public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
-	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c)
-	virtual float GetAltitude(uint32_t vertex);            // +0x30
 };
 // where a network piece needs supports
 struct tSupportStructure

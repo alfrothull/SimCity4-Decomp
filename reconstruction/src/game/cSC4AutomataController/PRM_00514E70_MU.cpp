@@ -1,23 +1,23 @@
 //@@block 00514E70
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V3_4E70_00514E70 { float x, y, z; };
-struct V2_4E70_00514E70 { float x, y; };
-char FUN_005d74d0_00514E70(const V2_4E70_00514E70&, const V2_4E70_00514E70&, const V2_4E70_00514E70&, const V2_4E70_00514E70&, V2_4E70_00514E70*);
-struct AC4E70_00514E70 { V16 V4 virtual void GetBBox_00514E70(V3_4E70_00514E70*, V3_4E70_00514E70*);
-    char GetBoundingBoxIntersection(const V2_4E70_00514E70& p1, const V2_4E70_00514E70& p2, V2_4E70_00514E70* out); };
+char FUN_005d74d0_00514E70(const cS3DVector2&, const cS3DVector2&, const cS3DVector2&, const cS3DVector2&, cS3DVector2*);
+struct AC4E70_00514E70 { V16 V4 virtual void GetBBox_00514E70(cS3DVector3*, cS3DVector3*);
+    char GetBoundingBoxIntersection(const cS3DVector2& p1, const cS3DVector2& p2, cS3DVector2* out); };
 template <class T> inline T *W_addr_00514E70(T &r) { return &r; }
 #pragma code_seg(".text$00514E70")
-char AC4E70_00514E70::GetBoundingBoxIntersection(const V2_4E70_00514E70& p1, const V2_4E70_00514E70& p2, V2_4E70_00514E70* out)
+char AC4E70_00514E70::GetBoundingBoxIntersection(const cS3DVector2& p1, const cS3DVector2& p2, cS3DVector2* out)
 {
-    V2_4E70_00514E70 *c_2;
-    V3_4E70_00514E70 mn, mx;
+    cS3DVector2 *c_2;
+    cS3DVector3 mn, mx;
     GetBBox_00514E70(&mn, &mx);
-    V2_4E70_00514E70 a, b;
+    cS3DVector2 a, b;
     a.x = mn.x;
     a.y = mn.z;
     b.x = mx.x;

@@ -3,19 +3,11 @@
 #include "gzcom.h"
 #include <new>
 #include <string.h>
+#include "cRZCriticalSection.h"
+#include "cIGZSystemService.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 struct cBrowserString { uint8_t data[0x14]; void Construct(); };
 struct cSpinRaw { void Ctor(int n); };   // 0x0088FEDF
 struct cCSRaw { void Ctor(); };           // 0x00930B91
@@ -26,21 +18,6 @@ extern "C" void *__cdecl memset(void *, int, size_t);
 // final vptr), +4 cIGZSystemService (vtable 0x00A93658) and +8 an 8-slot interface (vtable
 // 0x00AC28A0, the same one 0x00875F76's class has at +8, so the same name is used here).
 struct __declspec(novtable) cIGZSndDriver0 : cIGZUnknown { };
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
 
 struct __declspec(novtable) IU_00875F76 { virtual bool QueryInterface(uint32_t iid, void **out) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 struct B8_00875F76 : IU_00875F76 { B8_00875F76() {} virtual void b8_3_00875F76() = 0; virtual void b8_4_00875F76() = 0; virtual void b8_5_00875F76() = 0; virtual void b8_6_00875F76() = 0; virtual void b8_7_00875F76() = 0; };

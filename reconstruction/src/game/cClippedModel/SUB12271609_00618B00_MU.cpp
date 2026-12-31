@@ -3,6 +3,8 @@
 #include <stddef.h>
 #include <algorithm>
 #include <vector>
+#include "cS3DVector3.h"
+
 // allocator of the mesh vectors: pool functions of the game
 template <class T> class MeshAlloc_00618B00
 {
@@ -22,18 +24,9 @@ void *__cdecl AllocateMeshObject_00618B00(size_t size);           // 0x800E80
 void __cdecl FreeMeshObject_00618B00(void *p, size_t size);       // 0x800EC0
 void __cdecl FreeClipper_00618B00(void *p);                       // 0x5E5620
 
-struct Vec3_00618B00
-{
-	float x, y, z;
-	Vec3_00618B00() {}
-	Vec3_00618B00(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	Vec3_00618B00 &operator=(const Vec3_00618B00 &v) { x = v.x; y = v.y; z = v.z; return *this; }
-	float operator[](int i) const { return (&x)[i]; }
-	float &operator[](int i) { return (&x)[i]; }
-};
 struct cS3DBox_00618B00
 {
-	Vec3_00618B00 low, high;
+	cS3DVector3 low, high;
 	cS3DBox_00618B00() : low(1.0f, 1.0f, 1.0f), high(0.0f, 0.0f, 0.0f) {}
 };
 struct PrimitiveRange_00618B00
@@ -75,7 +68,7 @@ struct VertexBuffer_00618B00
 	unsigned short stride;               // +0x04
 	unsigned short count;                // +0x06
 	ByteVector_00618B00 vertices;                 // +0x08
-	Vec3_00618B00 low, high;                      // +0x14
+	cS3DVector3 low, high;                      // +0x14
 	unsigned short references;           // +0x2C
 	VertexBuffer_00618B00(int format);   // 0x6156B0
 	static void *operator new(size_t size) { return AllocateMeshObject_00618B00(size); }
@@ -210,13 +203,13 @@ public:
 class cClippedModel_00618B00 : public cPrimitiveModel_00618B00, public virtual cBoundedModel_00618B00
 {
 public:
-	void Clip(const Vec3_00618B00 *low, const Vec3_00618B00 *high, bool heightOnly);
+	void Clip(const cS3DVector3 *low, const cS3DVector3 *high, bool heightOnly);
 	char pad_0x24[0x40];
-	Vec3_00618B00 clipLow;                        // +0x64
-	Vec3_00618B00 clipHigh;                       // +0x70
+	cS3DVector3 clipLow;                        // +0x64
+	cS3DVector3 clipHigh;                       // +0x70
 };
 #pragma code_seg(".text$00618B00")
-void cClippedModel_00618B00::Clip(const Vec3_00618B00 *low, const Vec3_00618B00 *high, bool heightOnly)
+void cClippedModel_00618B00::Clip(const cS3DVector3 *low, const cS3DVector3 *high, bool heightOnly)
 {
 	if (!low)
 		return;

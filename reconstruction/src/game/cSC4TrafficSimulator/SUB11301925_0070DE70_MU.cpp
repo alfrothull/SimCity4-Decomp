@@ -1,28 +1,35 @@
 #include <string.h>
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Demand.h"
+#include "cISC4DemandSimulator.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISC4NeighborConnection.h"
+#include "cISC4NeighborsSimulator.h"
+#include "cISCPropertyHolder.h"
 typedef unsigned int u32_0070DE70;
 #define V4_0070DE70(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16_0070DE70(n) V4_0070DE70(n##a) V4_0070DE70(n##b) V4_0070DE70(n##c) V4_0070DE70(n##d)
 struct SubF_0070DE70 { virtual void p0_0070DE70(); virtual void p1(); virtual void p2_0070DE70(); virtual int Kind();
   V16_0070DE70(a) V16_0070DE70(b) V16_0070DE70(c) V16_0070DE70(d) V16_0070DE70(e) V4_0070DE70(g) V4_0070DE70(h) virtual void p92_0070DE70(); virtual void p93_0070DE70(); virtual void p94_0070DE70(); virtual void p95_0070DE70(); virtual void p96_0070DE70(); virtual void p97_0070DE70();
   virtual void Set188(unsigned short *v, int n); virtual unsigned short *A18c(); virtual void p100_0070DE70(); virtual void p101_0070DE70(); virtual void Set198(u32_0070DE70 *v, int n); virtual u32_0070DE70 *A19c(); };
-struct Item_0070DE70 { virtual void p0_0070DE70(); virtual void AddRef(); virtual void Release(); virtual void p3_0070DE70(); virtual void SetID(u32_0070DE70); virtual SubF_0070DE70 *Sub(); Item_0070DE70 *Init(int); };
-struct Holder_0070DE70 { virtual void p0_0070DE70(); virtual void p1(); virtual void p2_0070DE70(); virtual void p3_0070DE70(); virtual void p4_0070DE70(); virtual void p5_0070DE70(); virtual void p6_0070DE70(); virtual void p7_0070DE70(); virtual void p8_0070DE70(); virtual Item_0070DE70 *Get(u32_0070DE70 id);
-  virtual void p10_0070DE70(); virtual void p11_0070DE70(); virtual void p12_0070DE70(); virtual void p13_0070DE70(); virtual void p14_0070DE70(); virtual void Add(Item_0070DE70 *, int); };
+struct cISCProperty { virtual void p0_0070DE70(); virtual void AddRef(); virtual void Release(); virtual void p3_0070DE70(); virtual void SetID(u32_0070DE70); virtual SubF_0070DE70 *Sub(); cISCProperty *Init(int); };
 void *__cdecl Alloc_005fd840_0070DE70(unsigned);
 #pragma code_seg(".text$0070DE70")
-static void __declspec(noinline) SetVal(Holder_0070DE70 *h, int idx, u32_0070DE70 val)
+static void __declspec(noinline) SetVal(cISCPropertyHolder *h, int idx, u32_0070DE70 val)
 {
-    Item_0070DE70 *it = h->Get(0x8a0b4100);
+    cISCProperty *it = h->GetProperty(0x8a0b4100);
     if (it == 0) {
         void *mem = Alloc_005fd840_0070DE70(0x1c);
-        if (mem) it = ((Item_0070DE70 *)mem)->Init(0); else it = 0;
+        if (mem) it = ((cISCProperty *)mem)->Init(0); else it = 0;
         it->AddRef();
         SubF_0070DE70 *s0 = it->Sub();
         unsigned short init[12];
         memset(init, 0, sizeof(init));
         s0->Set188(init, 12);
         it->SetID(0x8a0b4100);
-        h->Add(it, 0);
+        h->AddProperty(it, 0);
         it->Release();
     }
     SubF_0070DE70 *s = it->Sub();
@@ -37,7 +44,7 @@ static void __declspec(noinline) SetVal(Holder_0070DE70 *h, int idx, u32_0070DE7
 }
 #pragma code_seg()
 #pragma code_seg(".text$0070DF70")
-void __stdcall SetMaxTripCapacity_0070DF70(Holder_0070DE70 *h, int idx, u32_0070DE70 val)
+void __stdcall SetMaxTripCapacity_0070DF70(cISCPropertyHolder *h, int idx, u32_0070DE70 val)
 {
     SetVal(h, idx, val);
 }
@@ -74,20 +81,10 @@ struct TOcc_00714E60 {
 };
 struct TLNode_00714E60 { TLNode_00714E60 *next, *prev; TOcc_00714E60 *obj; };
 struct TList_00714E60 { TLNode_00714E60 *h; void Clear(); };
-struct cISC4Demand_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual float Get(); };
-struct cISC4DemandSimulator_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void s5(); virtual cISC4Demand_00714E60 *GetDemand(unsigned id, unsigned flags); };
-struct cISC4NeighborsSimulator_00714E60 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
-    virtual void GetConnectedCities(TList_00714E60 *l, int filter);
-};
-extern cISC4DemandSimulator_00714E60 *g_B43D74_00714E60;
-extern cISC4NeighborsSimulator_00714E60 *g_B43D8C_00714E60;
-char __cdecl GetPropU32_00714E60(Holder_0070DE70 *h, unsigned id, int *out);
-struct TNode_00714E60 { int color; TNode_00714E60 *parent; TNode_00714E60 *left; TNode_00714E60 *right; unsigned short key; Holder_0070DE70 *val; };
+extern cISC4DemandSimulator *g_B43D74_00714E60;
+extern cISC4NeighborsSimulator *g_B43D8C_00714E60;
+char __cdecl GetPropU32_00714E60(cISCPropertyHolder *h, unsigned id, int *out);
+struct TNode_00714E60 { int color; TNode_00714E60 *parent; TNode_00714E60 *left; TNode_00714E60 *right; unsigned short key; cISCPropertyHolder *val; };
 __forceinline void incp_00714E60(TNode_00714E60 *&p) {
     TNode_00714E60 *n = p;
     if (n->right != 0) {
@@ -125,15 +122,15 @@ struct Traffic_00714E60 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18();
-    virtual void SetCapacity(Holder_0070DE70 *o, int type, int v);
-    virtual int HasType(Holder_0070DE70 *o, int type);
+    virtual void SetCapacity(cISCPropertyHolder *o, int type, int v);
+    virtual int HasType(cISCPropertyHolder *o, int type);
     char pad_u1[0x48];
     TRow_00714E60 *cells;
     char pad_0x50[0x38];
     TSide_00714E60 sides[4];
     TMap_00714E60 map;
     int pbc, pc0;
-    Holder_0070DE70 *defObj;
+    cISCPropertyHolder *defObj;
     char pad_0xc8[0xcc];
     int w;
     int h;
@@ -163,14 +160,14 @@ void Traffic_00714E60::Run()
     head->next = head;
     head->prev = head;
     l.h = head;
-    cISC4DemandSimulator_00714E60 *cm = g_B43D74_00714E60;
+    cISC4DemandSimulator *cm = g_B43D74_00714E60;
     unsigned cap[3];
-    cap[0] = (int)cm->GetDemand(0x2010, 0x10000)->Get();
-    cap[1] = (int)cm->GetDemand(0x2020, 0x10000)->Get();
-    cap[2] = (int)cm->GetDemand(0x2030, 0x10000)->Get();
+    cap[0] = (int)cm->GetDemand(0x2010, 0x10000)->QueryDemandValue();
+    cap[1] = (int)cm->GetDemand(0x2020, 0x10000)->QueryDemandValue();
+    cap[2] = (int)cm->GetDemand(0x2030, 0x10000)->QueryDemandValue();
     unsigned tot[3];
     tot[0] = 0; tot[1] = 0; tot[2] = 0;
-    g_B43D8C_00714E60->GetConnectedCities(&l, 0);
+    g_B43D8C_00714E60->GetConnectedCities(reinterpret_cast<std::list<cRZAutoRefCount<cISC4RegionalCity> > &>(l), 0);
     TLNode_00714E60 *end = l.h;
     TLNode_00714E60 *n;
     for (n = end->next; n != end; n = n->next) {
@@ -186,7 +183,7 @@ void Traffic_00714E60::Run()
         TIter_00714E60 mend = map.end();
         TIter_00714E60 it;
         for (it = map.begin(); it._M_node != mend._M_node; it.incr()) {
-            Holder_0070DE70 *cand = it._M_node->val;
+            cISCPropertyHolder *cand = it._M_node->val;
             int px, pz;
             if (GetPropU32_00714E60(cand, 0x4a23576b, &px) && GetPropU32_00714E60(cand, 0x4a23576c, &pz) && px == ox && pz == oz) {
                 if (cand) {
@@ -224,7 +221,7 @@ void Traffic_00714E60::Run()
             }
             if (!HasMapExit(x, y))
                 continue;
-            Holder_0070DE70 *tgt;
+            cISCPropertyHolder *tgt;
             if (en->b != 0) {
                 TIter_00714E60 f = map.find(en->b);
                 if (f._M_node != map.end()._M_node)
@@ -255,7 +252,6 @@ void Traffic_00714E60::Run()
 // merge-into: src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 // merge-vas: 00714E60
 
-typedef unsigned int uint32_t;
 __int64 ReadTimeStamp();
 // The limit timer of 0x0068BF50 (cDeadlineTimer/SUB12281412_0068BF50_MU.cpp). IsExpired (0x0068BF80) is visible here as in the
 // header it came from: the loop of 0x0070E4F0 keeps its count in a register across the call although the timer's address is
@@ -350,9 +346,9 @@ struct tCellIterator
 
 // Counterpart of SetVal, one value of the traffic property 0x8a0b4100; the member at 0x0070DF90 has the same body. Both
 // callers that expand it, 0x00714BE0 and 0x0070E4F0, need the array pointers as locals, like the one in SetVal.
-inline uint32_t GetVal(Holder_0070DE70 *holder, int index)
+inline uint32_t GetVal(cISCPropertyHolder *holder, int index)
 {
-	Item_0070DE70 *property = holder->Get(0x8a0b4100);
+	cISCProperty *property = holder->GetProperty(0x8a0b4100);
 	if (!property)
 		return 0;
 	SubF_0070DE70 *value = property->Sub();
@@ -370,16 +366,7 @@ inline uint32_t GetVal(Holder_0070DE70 *holder, int index)
 #include <new>
 #include <list>
 #include <vector>
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *DAT_00b207dc;   // 0xB207DC
 
@@ -418,25 +405,10 @@ template <class T, class U> inline bool operator==(const ListAlloc<T> &, const L
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
 typedef std::vector<unsigned long> tValueArray;
-bool GetPropertyValues(Holder_0070DE70 *holder, uint32_t id, tValueArray &values);         // 0x005FF510
-void SetPropertyValues(Holder_0070DE70 *holder, uint32_t id, const tValueArray &values);   // 0x005FE6B0
+bool GetPropertyValues(cISCPropertyHolder *holder, uint32_t id, tValueArray &values);         // 0x005FF510
+void SetPropertyValues(cISCPropertyHolder *holder, uint32_t id, const tValueArray &values);   // 0x005FE6B0
 
-class cISC4NeighborConnection
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual Holder_0070DE70 *AsISCPropertyHolder();    // +0x0c
-};
 typedef std::list<cISC4NeighborConnection *, ListAlloc<cISC4NeighborConnection *> > tConnectionList;
-class cISC4NeighborsSimulator
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void GetAllConnections(tConnectionList &connections);   // +0x40
-};
 extern cISC4NeighborsSimulator *DAT_00b43d8c;
 
 
@@ -454,10 +426,10 @@ bool cSC4TrafficSimulator::WorkOnUpdateNeighborConnections(const cSC4LimitTimer 
 	volumes.resize(9);
 	zeros.resize(9);
 	tConnectionList connections;
-	DAT_00b43d8c->GetAllConnections(connections);
+	DAT_00b43d8c->GetAllConnections(reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborConnection> > &>(connections));
 	for (tConnectionList::iterator it = connections.begin(), end = connections.end(); it != end; ++it)
 	{
-		Holder_0070DE70 *holder = (*it)->AsISCPropertyHolder();
+		cISCPropertyHolder *holder = (*it)->AsISCPropertyHolder();
 		// Move this period's volumes of the three properties to the last period's and clear them.
 		for (int i = 0; i < 3; i++)
 		{
@@ -487,16 +459,10 @@ public:
 			insert(end(), count - size(), value);
 	}
 };
-bool __cdecl GetPropertyValues_00714740(Holder_0070DE70 *holder, unsigned int id, cGameVector_00714740<unsigned int> &out);
-void __cdecl SetPropertyValues_00714740(Holder_0070DE70 *holder, unsigned int id, const cGameVector_00714740<unsigned int> &in);
+bool __cdecl GetPropertyValues_00714740(cISCPropertyHolder *holder, unsigned int id, cGameVector_00714740<unsigned int> &out);
+void __cdecl SetPropertyValues_00714740(cISCPropertyHolder *holder, unsigned int id, const cGameVector_00714740<unsigned int> &in);
 struct SC4RectI { int x0, z0, x1, z1; };
-struct cISC4Lot_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual Holder_0070DE70 *AsPropertyHolder();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void GetBoundingRect(SC4RectI &r); };
-struct cISC4LotManager_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual cISC4Lot_00714740 *GetLot_00714740(int x, int z, bool b); };
-extern cISC4LotManager_00714740 *gLotManager_00714740;
-struct cISC4NeighborConnection_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual Holder_0070DE70 *AsISCPropertyHolder(); };
+extern cISC4LotManager *gLotManager_00714740;
 // row of the flag grid (one border cell), as in the integrated 0x00713AB0
 struct TripFlagRow { unsigned char *row; unsigned char *end; unsigned char *cap; };
 class cSC4TrafficSimulator_00714740 {
@@ -505,7 +471,7 @@ public:
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19();
-    virtual unsigned int GetMaxTripCapacity(Holder_0070DE70 *holder, unsigned int type);
+    virtual unsigned int GetMaxTripCapacity(cISCPropertyHolder *holder, unsigned int type);
     char pad4[0x4c - 4];
     TripFlagRow *mTripFlags;
     char pad50[0x18c - 0x50];
@@ -516,9 +482,9 @@ public:
     int mTotals[3];
     char pad1cc[0x818 - 0x1cc];
     tCellIterator *mCellIterator;
-    Holder_0070DE70 *GetNeighborPoolPropertyHolder(int type, int x, int z);
-    cISC4NeighborConnection_00714740 *GetNeighborConnection(int type, int x, int z);
-    unsigned int GetUsedTripCapacity(Holder_0070DE70 *holder, unsigned int type);
+    cISCPropertyHolder *GetNeighborPoolPropertyHolder(int type, int x, int z);
+    cISC4NeighborConnection *GetNeighborConnection(int type, int x, int z);
+    unsigned int GetUsedTripCapacity(cISCPropertyHolder *holder, unsigned int type);
     bool WorkOnLots(const cSC4LimitTimer &limit);
     void ApplyTrafficToDestination(unsigned int count, short x, short z, unsigned char network, unsigned char tripType);
 };
@@ -527,7 +493,7 @@ bool cSC4TrafficSimulator_00714740::WorkOnLots(const cSC4LimitTimer &limit)
 {
 	static cAdaptiveStep sAdaptiveStep;
 	cTimedWork work(limit, sAdaptiveStep);
-	cISC4LotManager_00714740 *lotManager = gLotManager_00714740;
+	cISC4LotManager *lotManager = gLotManager_00714740;
 	while (!work.IsExpired())
 	{
 		tCellIterator *cell = mCellIterator;
@@ -538,10 +504,10 @@ bool cSC4TrafficSimulator_00714740::WorkOnLots(const cSC4LimitTimer &limit)
 		}
 		int x = cell->x;                            // x, then z, are read before the call is set up (0x70E5CC)
 		int z = cell->z;
-		cISC4Lot_00714740 *lot = lotManager->GetLot_00714740(x, z, true);
+		cISC4Lot *lot = lotManager->GetLot(x, z, true);
 		if (lot)
 		{
-			Holder_0070DE70 *holder = lot->AsPropertyHolder();
+			cISCPropertyHolder *holder = lot->AsPropertyHolder();
 			if (holder)
 			{
 				for (int side = 0; side < 4; side++)
@@ -561,14 +527,14 @@ bool cSC4TrafficSimulator_00714740::WorkOnLots(const cSC4LimitTimer &limit)
 #pragma code_seg(".text$00714740")
 void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count, short x, short z, unsigned char network, unsigned char tripType)
 {
-    Holder_0070DE70 *dest;
-    Holder_0070DE70 *conn = 0;
+    cISCPropertyHolder *dest;
+    cISCPropertyHolder *conn = 0;
     SC4RectI r;
     int ix = x;
     int iz = z;
     if (ix < mCityRect.x0 || iz < mCityRect.z0 || ix > mCityRect.x1 || iz > mCityRect.z1) {
         dest = GetNeighborPoolPropertyHolder(network, ix, iz);
-        cISC4NeighborConnection_00714740 *nc = GetNeighborConnection(network, ix, z);
+        cISC4NeighborConnection *nc = GetNeighborConnection(network, ix, z);
         if (nc) {
             conn = nc->AsISCPropertyHolder();
             if (tripType < 3) {
@@ -585,11 +551,11 @@ void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count
         r.x1 = ix;
         r.z1 = z;
     } else {
-        cISC4Lot_00714740 *lot = gLotManager_00714740->GetLot_00714740(ix, iz, false);
+        cISC4Lot *lot = gLotManager_00714740->GetLot(ix, iz, false);
         if (!lot)
             return;
         dest = lot->AsPropertyHolder();
-        lot->GetBoundingRect(r);
+        lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(r));
     }
     if (!dest)
         return;

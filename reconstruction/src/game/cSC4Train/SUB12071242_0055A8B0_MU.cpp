@@ -1,31 +1,23 @@
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct G1002j_V3_0055A8B0 { float x, y, z;
-  G1002j_V3_0055A8B0() {}
-  G1002j_V3_0055A8B0(const G1002j_V3_0055A8B0& o) : x(o.x), y(o.y), z(o.z) {}
-  G1002j_V3_0055A8B0(float a, float b, float c) : x(a), y(b), z(c) {}
-  G1002j_V3_0055A8B0 operator-(const G1002j_V3_0055A8B0& o) const { G1002j_V3_0055A8B0 r(*this); r.x -= o.x; r.y -= o.y; r.z -= o.z; return r; }
-  float Len() const { return (float)sqrt(z * z + y * y + x * x); }
-  float Len2_0055A8B0() const { return (float)sqrt(x * x + y * y + z * z); }
-};
 struct IV3_0055A8B0 { int x, y, z; };
 struct G1002j_Car_0055A8B0;
-struct G1002j_Fac_0055A8B0 { V4 V4 V4 V1 V1 V1 virtual G1002j_Car_0055A8B0* Create(int, G1002j_V3_0055A8B0*, int, struct IV3_0055A8B0*, int, unsigned char, int); };
+struct G1002j_Fac_0055A8B0 { V4 V4 V4 V1 V1 V1 virtual G1002j_Car_0055A8B0* Create(int, cS3DVector3*, int, struct IV3_0055A8B0*, int, unsigned char, int); };
 struct G1002j_Vec_0055A8B0 { G1002j_Car_0055A8B0** b; G1002j_Car_0055A8B0** e; G1002j_Car_0055A8B0** c; bool empty() const { return b == e; } unsigned size() const { return e - b; } G1002j_Car_0055A8B0*& back() { return *(e - 1); } void push_back(G1002j_Car_0055A8B0* const&); };
 struct G1002j_Car_0055A8B0 {
     virtual bool QI(unsigned, void**); virtual void AddRef(); virtual void Release();
-    V4 V4 V4 V1 virtual void SetPos(G1002j_V3_0055A8B0*, G1002j_V3_0055A8B0*); virtual float GetLength();
+    V4 V4 V4 V1 virtual void SetPos(cS3DVector3*, cS3DVector3*); virtual float GetLength();
     V4 V4 V4 virtual void SetFlags(int, int); V16 V1 V1 virtual void SetLeader(G1002j_Car_0055A8B0*);
     V1 V1 virtual void S52(int, int, float, int, int, int, int); V4 V1 V1 virtual int S59_0055A8B0();
     V64 V4 V4 virtual void Set210(int, int, int, int); V16 V16 V1 V1 V1 V4 V1 V1 virtual G1002j_Fac_0055A8B0* GetFactory_0055A8B0();
-    char pad_u1[0x54]; G1002j_V3_0055A8B0 f58; char pad_0x64[0x84 - 0x64]; int f84; char pad_u2[8]; unsigned char f90;
-    char pad_0x91[0x2bc - 0x91]; G1002j_V3_0055A8B0 pos; int f2c8; int type; G1002j_Vec_0055A8B0 cars; G1002j_V3_0055A8B0 hitch; int f2e8; int f2ec;
+    char pad_u1[0x54]; cS3DVector3 f58; char pad_0x64[0x84 - 0x64]; int f84; char pad_u2[8]; unsigned char f90;
+    char pad_0x91[0x2bc - 0x91]; cS3DVector3 pos; int f2c8; int type; G1002j_Vec_0055A8B0 cars; cS3DVector3 hitch; int f2e8; int f2ec;
     bool AddCarAtEnd();
 };
 struct G1002j_Ref_0055A8B0 {
@@ -46,8 +38,8 @@ bool G1002j_Car_0055A8B0::AddCarAtEnd()
     else
         last = cars.back();
     float len = last->GetLength();
-    G1002j_V3_0055A8B0 p(last->pos);
-    float d = (p - hitch).Len() - len * 0.5f;
+    cS3DVector3 p(last->pos);
+    float d = (p - hitch).Length() - len * 0.5f;
     if (d >= len + len)
     {
         G1002j_Fac_0055A8B0* f = GetFactory_0055A8B0();

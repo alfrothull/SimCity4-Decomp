@@ -1,15 +1,8 @@
 #include <vector>
 #include <string.h>
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
+#include "cS3DVector2.h"
+#include "gzcom.h"
+
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -141,26 +134,16 @@ public:
 	cS3DBox_008038D0 box;                                                 // +0x14
 	uint16_t refCount;                                           // +0x2C
 };
-struct cS3DVector2_008038D0
-{
-	float x, y;
-	cS3DVector2_008038D0 &operator=(const cS3DVector2_008038D0 &other)
-	{
-		x = other.x;
-		y = other.y;
-		return *this;
-	}
-};
 struct sTexturedVertex_008038D0
 {
 	cS3DVector3_008038D0 position;
-	cS3DVector2_008038D0 textureCoordinate;
+	cS3DVector2 textureCoordinate;
 };
 struct sColoredVertex_008038D0
 {
 	cS3DVector3_008038D0 position;
 	uint32_t color;
-	cS3DVector2_008038D0 textureCoordinate;
+	cS3DVector2 textureCoordinate;
 };
 class cIS3DVertexBufferSet_008038D0 : public cIGZUnknown                  // iid 0x26A68448
 {

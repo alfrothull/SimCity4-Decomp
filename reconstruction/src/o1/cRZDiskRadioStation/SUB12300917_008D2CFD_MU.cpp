@@ -5,54 +5,10 @@
 #include <vector>
 #include <stdlib.h>
 #include "gzcom.h"
+#include "cRZTimer.h"
+#include "cIGZRadio.h"
 
 class cIGZString;
-
-// the radio as the station sees it (placeholder slots are named after their offset)
-class cIGZRadio : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual void vfn_0x24() = 0;
-	virtual void vfn_0x28() = 0;
-	virtual void vfn_0x2c() = 0;
-	virtual void vfn_0x30() = 0;
-	virtual void vfn_0x34() = 0;
-	virtual void vfn_0x38() = 0;
-	virtual int GetVolume() = 0;   // +0x3C
-	virtual void vfn_0x40() = 0;
-	virtual void vfn_0x44() = 0;
-	virtual void vfn_0x48() = 0;
-	virtual void vfn_0x4c() = 0;
-	virtual void vfn_0x50() = 0;
-	virtual void vfn_0x54() = 0;
-	virtual void vfn_0x58() = 0;
-	virtual void vfn_0x5c() = 0;
-	virtual void vfn_0x60() = 0;
-	virtual void vfn_0x64() = 0;
-	virtual void vfn_0x68() = 0;
-	virtual void vfn_0x6c() = 0;
-	virtual void vfn_0x70() = 0;
-	virtual void vfn_0x74() = 0;
-	virtual void vfn_0x78() = 0;
-	virtual void vfn_0x7c() = 0;
-	virtual void vfn_0x80() = 0;
-	virtual void vfn_0x84() = 0;
-	virtual bool IsPlaying() = 0;   // +0x88
-};
-
-struct cSpinTimer
-{
-	uint32_t GetElapsed();   // 0x00890198
-	void ResetTimer();       // 0x0088FF0A
-	void RestartTimer();     // 0x008905C4
-	uint32_t body[6];
-};
 
 class cRZDiskRadioStation : public cIGZUnknown
 {
@@ -90,7 +46,7 @@ protected:
 	uint32_t cycleIndex;           // +0x1C
 	uint32_t repeatCount;          // +0x20
 	bool waiting;                  // +0x24
-	cSpinTimer timer;              // +0x28
+	cRZTimer timer;              // +0x28
 	cIGZRadio *radio;              // +0x40
 };
 
@@ -107,7 +63,7 @@ bool cRZDiskRadioStation::OnIdle()
 
 	if (waiting)
 	{
-		if (timer.GetElapsed() < 4000)
+		if (timer.GetElapsedTime() < 4000)
 			return true;
 
 		// three times out of four an entry of kind 0 is played once more
@@ -163,8 +119,8 @@ bool cRZDiskRadioStation::OnIdle()
 	if (!radio->IsPlaying())
 	{
 		waiting = true;
-		timer.ResetTimer();
-		timer.RestartTimer();
+		timer.Reset();
+		timer.Start();
 	}
 	return true;
 }

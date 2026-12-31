@@ -121,6 +121,13 @@ def old_texts(ref, paths):
     return out
 
 
+def old_tables(ref):
+    """{file below reconstruction/: its text at `ref`} for the name files and placement maps that differ now: the old objects go with those"""
+    top = 'reconstruction/'
+    fs = git('diff', '--no-renames', '--name-only', ref, '--', *[top + f for f in objeq.INPUTS + ['place/src']]).decode().splitlines()
+    return {p[len(top):]: (t or b'').decode('latin-1') for p, t in old_texts(ref, fs).items()}
+
+
 def new_text(path):
     try:
         with open(os.path.join(ROOT, path), 'rb') as f:
@@ -293,6 +300,8 @@ def fingerprint(ref, files=None):
     fs += ['tools/' + f for f in ('coff.py', 'layout.py', 'flagcheck.py', 'cbox.sh', 'cjob.py', 'cserve.ps1', 'structnotes/cxx.py', 'structwork/objeq.py', 'structwork/trees.py')]
     for f in fs:
         add(f, new_text(f))
+    for f, t in sorted(old_tables(ref).items()):
+        add('before ' + f, t.encode('latin-1'))
     todo = [os.path.join(d, f) for top in (os.path.join(ROOT, INC), os.path.join(layout.BUILDROOT, 'ThirdParty')) for d, _, l in os.walk(top) for f in l]
     with ThreadPoolExecutor(4) as ex:
         for p, x in sorted(zip(todo, ex.map(new_text, todo))):
@@ -361,10 +370,12 @@ def compare(ref, files, jobs, keep, say, only=None):
                 work.append((p, os.path.join(top, 'a', o), os.path.join(top, 'b', o),
                              p[len(SRC):].split('/')[0] in layout.GAMECODE_SETS))
         say('comparing')
+        tables = old_tables(ref)
         if len(work) > 60 and jobs > 1:
-            with ProcessPoolExecutor(jobs) as ex:
+            with ProcessPoolExecutor(jobs, initializer=objeq.start, initargs=(tables,)) as ex:
                 res += list(ex.map(objeq.job, work, chunksize=20))
         else:
+            objeq.start(tables)
             res += [objeq.job(w) for w in work]
         for r in res:                                        # a "new" name that the file already had for something else
             words = heads = None

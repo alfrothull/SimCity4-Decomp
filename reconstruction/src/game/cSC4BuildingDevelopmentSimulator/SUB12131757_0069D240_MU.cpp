@@ -1,5 +1,6 @@
 #include <string>
 #include "cRZString.h"
+#include "cISC4Demand.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -39,13 +40,6 @@ struct BldGrid_0069D240 : GridA_0069D240, GridB_0069D240 {
     }
     void* operator new(unsigned n) { return GZNewArray_0069D240(n); }
 };
-struct cISC4Demand_0069D240 {
-    V1 virtual void AddRef(); virtual void Release();
-    virtual void Init();
-    V4 V4 V4 V1 V1
-    virtual void SetSupplyValue(float f);
-    virtual void SetValue(int v);
-};
 struct cSC4Demand_0069D240 {
     cSC4Demand_0069D240();
     char pad_0xad[0x54];
@@ -62,12 +56,12 @@ struct IMsgServer_0069D240 { V1 virtual void AddRef(); V1 V1 V1 virtual void Add
 struct ICheats_0069D240 { V4 V1 V1 virtual void Register(unsigned long id, const char* name, int f); };
 struct IStrings_0069D240 { V1 V1 V1 virtual void SetString(unsigned long id, cRZString& s); V1 V1 V1 virtual void Bind(void* t, unsigned long id); };
 struct IExemplarCB_0069D240 { V1 V1 virtual void Release(); V4 virtual void Add(void* fn, void* self); };
-struct cISC4City_0069D240 {
+struct cISC4City {
     V1 virtual void AddRef(); V16
     virtual int Query(void** out, unsigned long id);
 };
 struct IZoneMgr_0069D240 { V1 virtual void AddRef(); V16 V16 virtual IRef_0069D240* Get88(); };
-extern cISC4City_0069D240* gCity_0069D240;          // b43ca8
+extern cISC4City* gCity_0069D240;          // b43ca8
 extern IZoneMgr_0069D240* gZ1_0069D240;              // b43cec
 extern IRef_0069D240* gB43d14_0069D240; extern IRef_0069D240* gB43d08_0069D240; extern IRef_0069D240* gB43d88_0069D240; extern IRef_0069D240* gB43da0_0069D240;
 extern IResMgr_0069D240* gB43cf4_0069D240; extern IRef_0069D240* gB43d20_0069D240; extern IRef_0069D240* gB43d24_0069D240;
@@ -116,7 +110,7 @@ struct cSC4BuildingDevelopmentSimulator_0069D240 {
     IMsgServer_0069D240* m18;
     IZoneMgr_0069D240* m1c;
     IRef_0069D240* m20;
-    cISC4City_0069D240* m24;
+    cISC4City* m24;
     IRef_0069D240* m28; IRef_0069D240* m2c; IRef_0069D240* m30; IRef_0069D240* m34;
     IResMgr_0069D240* m38;
     int m3c, m40, m44;
@@ -126,7 +120,7 @@ struct cSC4BuildingDevelopmentSimulator_0069D240 {
     DevMap_0069D240 m5c;
     IRef_0069D240* m68;
     IRef_0069D240* m6c;
-    cISC4Demand_0069D240* m70;
+    cISC4Demand* m70;
     static void StaticInit_0069D240(cSC4BuildingDevelopmentSimulator_0069D240* s);
     static void InitDynamicDataFromExemplar_0069D240();
     void LoadX_0069D240();
@@ -139,7 +133,7 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
     {
         mInit = true;
         StaticInit_0069D240(this);
-        cISC4City_0069D240* c = gCity_0069D240;
+        cISC4City* c = gCity_0069D240;
         if (c)
         {
             IExemplarCB_0069D240* p = 0;
@@ -179,11 +173,11 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
         }
         if (!m70)
         {
-            m70 = (cISC4Demand_0069D240*)new cSC4Demand_0069D240;
+            m70 = (cISC4Demand*)new cSC4Demand_0069D240;
             m70->AddRef();
             m70->Init();
             m70->SetSupplyValue(100.0f);
-            m70->SetValue(0);
+            m70->SetDemandValue(0);
         }
         else
             m70->Init();

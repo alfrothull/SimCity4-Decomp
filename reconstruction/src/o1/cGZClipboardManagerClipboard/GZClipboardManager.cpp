@@ -5,32 +5,9 @@
 // pointers are stored as raw addresses; slot numbers follow the original.
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cRZCriticalSection.h"
 
 inline const uint32_t &MinU78(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
-
-class cIGZCriticalSection78
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-};
-
-class cRZCriticalSection78 : public cIGZCriticalSection78
-{
-public:
-	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection78 &ref);   // 0x0048C9F0
-	~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection78 &criticalSection;
-};
 
 struct sNode78
 {
@@ -212,7 +189,7 @@ public:
 	void *win;              // +0x18
 	sMapA78 data;           // +0x1C (type -> data)
 	uint8_t csbuf[0x8];        // +0x28 (cRZCriticalSection)
-	cRZCriticalSection78 &CS() { return *(cRZCriticalSection78 *)csbuf; }
+	cRZCriticalSection &CS() { return *(cRZCriticalSection *)csbuf; }
 	void PostChange(bool b);        // 0x0092268E
 	void PostChange2(uint32_t t);   // 0x009226C9
 	bool FreeWin();                 // 0x009227D7
@@ -314,7 +291,7 @@ public:
 	uint32_t refCount;      // +0x24
 	sMapB78 clips;          // +0x28
 	uint8_t csbuf[8];       // +0x34
-	cRZCriticalSection78 &CS() { return *(cRZCriticalSection78 *)csbuf; }
+	cRZCriticalSection &CS() { return *(cRZCriticalSection *)csbuf; }
 	cMgr78 *Ctor();         // 0x00923272
 	void Dtor();            // 0x00923035
 	cMgr78 *SDel(unsigned flags);   // 0x009232C0
@@ -432,7 +409,7 @@ bool cClip78::FreeWin()
 #pragma code_seg(".text$009228BD")
 bool cClip78::Shutdown()
 {
-	cIGZCriticalSection78 *c = &CS();
+	cIGZCriticalSection *c = &CS();
 	c->Lock();
 	if (inited)
 	{
@@ -1011,7 +988,7 @@ void cClip78::SetID(int32_t newId)
 #pragma code_seg(".text$00923D16")
 bool cClip78::Init()
 {
-	cIGZCriticalSection78 *c = &CS();
+	cIGZCriticalSection *c = &CS();
 	c->Lock();
 	if (!inited)
 	{

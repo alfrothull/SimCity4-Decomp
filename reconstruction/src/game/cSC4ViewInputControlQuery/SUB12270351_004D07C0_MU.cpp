@@ -1,6 +1,9 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
+#include "cIGZWin.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
@@ -14,33 +17,8 @@ public:
 	int32_t keyA, keyB, keyC;
 };
 
-class cIGZWin : public cIGZUnknown {};
 // 0x009AFEBC
 extern "C" bool nsGZWinUtils_GetButtonToggleState_004D07C0(cIGZWin *window, uint32_t id);
-
-class cISC4NetworkOccupant_004D07C0_004D07C0
-{
-public:
-	virtual void vfn_0x0_004D07C0(); virtual void vfn_0x4_004D07C0();
-	virtual void Release();   // +0x8
-	virtual void vfn_0xc_004D07C0();
-	virtual void vfn_0x10_004D07C0(); virtual void vfn_0x14_004D07C0(); virtual void vfn_0x18_004D07C0(); virtual void vfn_0x1c_004D07C0();
-	virtual void vfn_0x20_004D07C0(); virtual void vfn_0x24_004D07C0(); virtual void vfn_0x28_004D07C0(); virtual void vfn_0x2c_004D07C0();
-	virtual void vfn_0x30_004D07C0(); virtual void vfn_0x34_004D07C0(); virtual void vfn_0x38_004D07C0(); virtual void vfn_0x3c_004D07C0();
-	virtual void vfn_0x40_004D07C0(); virtual void vfn_0x44_004D07C0(); virtual void vfn_0x48_004D07C0(); virtual void vfn_0x4c_004D07C0();
-	virtual void vfn_0x50_004D07C0(); virtual void vfn_0x54_004D07C0();
-	virtual bool IsOfType(int type);   // +0x58
-};
-
-class cISC4Occupant_004D07C0_004D07C0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x0
-	virtual void vfn_0x4_004D07C0(); virtual void vfn_0x8_004D07C0(); virtual void vfn_0xc_004D07C0();
-	virtual void vfn_0x10_004D07C0(); virtual void vfn_0x14_004D07C0(); virtual void vfn_0x18_004D07C0(); virtual void vfn_0x1c_004D07C0();
-	virtual void vfn_0x20_004D07C0(); virtual void vfn_0x24_004D07C0(); virtual void vfn_0x28_004D07C0();
-	virtual void GetBoundingCityCells(int *cell);   // +0x2c
-};
 
 struct cTrafficInfo_004D07C0_004D07C0
 {
@@ -68,7 +46,7 @@ class cSC4ViewInputControlQuery_004D07C0
 {
 public:
 	char pad_0x0[0x2c];
-	cISC4Occupant_004D07C0_004D07C0 *highlighted;   // +0x2c
+	cISC4Occupant *highlighted;   // +0x2c
 	char pad_0x30[0x18];
 	cRZAutoRefCount<cIGZWin> window;       // +0x48 (released by the destructor at 0x004C5776)
 	void GetNetworkOccupantTrafficInfo(cRZString &name, cRZString &out);
@@ -77,7 +55,7 @@ public:
 #pragma code_seg(".text$004D07C0")
 void cSC4ViewInputControlQuery_004D07C0::GetNetworkOccupantTrafficInfo(cRZString &name, cRZString &out)
 {
-	cISC4NetworkOccupant_004D07C0_004D07C0 *occ;
+	cISC4NetworkOccupant *occ;
 	if (highlighted->QueryInterface(0xa821ef94, (void **)&occ))
 	{
 		cISC4TrafficSimulator_004D07C0_004D07C0 *sim = DAT_00b43da8_004D07C0;
@@ -99,7 +77,7 @@ void cSC4ViewInputControlQuery_004D07C0::GetNetworkOccupantTrafficInfo(cRZString
 		lines[10].mode = 5; lines[10].textId = 0xcb8c5c08;
 		lines[11].mode = 9; lines[11].textId = 0;
 		int cell[4];
-		highlighted->GetBoundingCityCells(cell);
+		highlighted->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(*cell));
 		sTrafficLine_004D07C0_004D07C0 *line;
 		if (occ->IsOfType(0))
 		{

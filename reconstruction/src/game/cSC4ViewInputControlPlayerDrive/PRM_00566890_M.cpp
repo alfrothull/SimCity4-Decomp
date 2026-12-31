@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00566890
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -13,15 +14,14 @@ struct IAems { V4 V1 V1 virtual void Stop(int); };
 IAems* FUN_00602640();
 char FUN_009afd73(IWin* w, unsigned id, int en);
 struct Obj5658 { char FUN_005658d0(int a, int b); };
-struct Timer { int SetUnits(int u); unsigned Restart(); };
 struct Drive { void Update(); void AutomatonRemoved(IAuto* a); };
 struct DriveMsg {
   char _p0[0xc];
   Obj5658* m0c;
   int m10;
   char _p14[0xc];
-  Timer m20;
-  char _p21[0x5b];
+  cRZTimer m20;
+  char _p21[0x5b - 0x17];
   IWin* m7c;
   IWin* m80;
   char DoMessage(IMsg* msg);

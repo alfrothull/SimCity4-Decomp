@@ -3,8 +3,7 @@
 #include <set>
 #include <new>
 #include <stdlib.h>
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
+#include "cISC4LotManager.h"
 
 struct cCellRect_00707FB0
 {
@@ -57,13 +56,7 @@ public:
 	virtual void vfn_0x0_00707FB0(); virtual void vfn_0x4_00707FB0(); virtual void vfn_0x8_00707FB0(); virtual void vfn_0xc_00707FB0(); virtual void vfn_0x10_00707FB0(); virtual void vfn_0x14_00707FB0(); virtual void vfn_0x18_00707FB0(); virtual void vfn_0x1c_00707FB0(); virtual void vfn_0x20_00707FB0(); virtual void vfn_0x24_00707FB0(); virtual void vfn_0x28_00707FB0(); virtual void vfn_0x2c_00707FB0(); virtual void vfn_0x30_00707FB0();
 	virtual cSimGrid_00707FB0 *GetGrid();   // +0x34
 };
-class cISC4Lot_00707FB0;
-class cISC4LotManager_00707FB0
-{
-public:
-	virtual void vfn_0x0_00707FB0(); virtual void vfn_0x4_00707FB0(); virtual void vfn_0x8_00707FB0(); virtual void vfn_0xc_00707FB0(); virtual void vfn_0x10_00707FB0(); virtual void vfn_0x14_00707FB0();
-	virtual cISC4Lot_00707FB0 *GetLot(int x, int z, bool unknown);   // +0x18
-};
+class cISC4Lot;
 
 class cLotCollector_00707FB0
 {
@@ -72,12 +65,12 @@ public:
 
 private:
 	char pad_0x00[0x2c];
-	cISC4LotManager_00707FB0 *lotManager;    // +0x2c
+	cISC4LotManager *lotManager;    // +0x2c
 	char pad_0x30[0x80 - 0x30];
 	cGridOwner_00707FB0 *gridOwner;          // +0x80
 	int cellX, cellZ;               // +0x84
 	char pad_0x8c[0xcc - 0x8c];
-	std::set<cISC4Lot_00707FB0 *> lots;      // +0xcc
+	std::set<cISC4Lot *> lots;      // +0xcc
 };
 
 // The original has a function-local `static cRandomCellIterator_00707FB0 iterator;`. It is spelled out here (guard,
@@ -103,7 +96,7 @@ void cLotCollector_00707FB0::CollectLots()
 	int x, z;
 	while (iterator.GetNextCell(x, z))
 	{
-		cISC4Lot_00707FB0 *lot = lotManager->GetLot(x, z, false);
+		cISC4Lot *lot = lotManager->GetLot(x, z, false);
 		if (lot)
 			lots.insert(lot);
 	}

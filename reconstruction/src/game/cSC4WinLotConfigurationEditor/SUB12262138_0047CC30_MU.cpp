@@ -2,24 +2,11 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cGZPersistResourceKey.h"
+#include "cIGZWinProc.h"
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 struct cGridCell_0047CC30 { int column, row; };
 
-class cIGZWinProc_0047CC30
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoWinProcMessage_0047CC30(class cIGZWin* window, void* message);
-};
 class cIGZWinGrid_0047CC30
 {
 public:
@@ -275,8 +262,8 @@ public:
 	virtual void vfn_0x1c4_0047CC30();
 	virtual void vfn_0x1c8_0047CC30();
 	virtual void vfn_0x1cc_0047CC30();
-	virtual bool AddMessageFilter(cIGZWinProc_0047CC30* proc);   // 0x1d0
-	virtual bool RemoveMessageFilter(cIGZWinProc_0047CC30* proc);   // 0x1d4
+	virtual bool AddMessageFilter(cIGZWinProc* proc);   // 0x1d0
+	virtual bool RemoveMessageFilter(cIGZWinProc* proc);   // 0x1d4
 };
 class cIGZWinMgr
 {
@@ -352,7 +339,7 @@ public:
 	cIGZWinMgr* mWindowManager;        // 0x04
 	char pad_0x08[0x120];
 };
-class cSC4WinLotConfigurationEditor_0047CC30 : public cGZWin, public cIGZWinProc_0047CC30   // the second base is at 0x128
+class cSC4WinLotConfigurationEditor_0047CC30 : public cGZWin, public cIGZWinProc   // the second base is at 0x128
 {
 public:
 	bool DoSelectTexturesUI(std::vector<unsigned long>* chosenTextures, const std::vector<unsigned long>* currentTextures, int gridOption);

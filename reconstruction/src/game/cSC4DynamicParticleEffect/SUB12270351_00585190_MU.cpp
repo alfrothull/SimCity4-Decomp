@@ -1,7 +1,11 @@
 #include <string>
+#include "cS3DVector3.h"
+#include "cISC4EffectsManager.h"
+#include "gzcom.h"
+
 extern "C" double atan2(double, double);
 #pragma intrinsic(atan2)
-extern float DAT_00b22c34_00585190;   // default value of a Vec3_00585190 component
+extern float DAT_00b22c34_00585190;   // default value of a cS3DVector3 component
 struct Vec2_00585190
 {
     float x, z;
@@ -10,30 +14,23 @@ struct Vec2_00585190
     Vec2_00585190 &operator=(const Vec2_00585190 &o) { x = o.x; z = o.z; return *this; }
     void Set(float px, float pz) { x = px; z = pz; }
 };
-struct Vec3_00585190
-{
-    float x, y, z;
-    Vec3_00585190() : x(DAT_00b22c34_00585190), y(DAT_00b22c34_00585190), z(DAT_00b22c34_00585190) {}
-    Vec3_00585190(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    Vec3_00585190(const Vec3_00585190 &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec3_00585190 &operator=(const Vec3_00585190 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-inline Vec3_00585190 operator-(const Vec3_00585190 &a, const Vec3_00585190 &b) { return Vec3_00585190(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct Box_00585190
 {
-    Vec3_00585190 low, high;
+    cS3DVector3 low, high;
     Box_00585190() : low(1.0f, 1.0f, 1.0f), high(0.0f, 0.0f, 0.0f) {}
 };
 struct cS3DTransform_00585190
 {
+	cS3DTransform_00585190() : position(DAT_00b22c34_00585190) { }
     unsigned char serial;
     bool valid;
     float rotation[3][3];
-    Vec3_00585190 position;
+    cS3DVector3 position;
     float scale;
 };
 struct BodyDesc_00585190
 {
+	BodyDesc_00585190() : field_0x48(DAT_00b22c34_00585190) { }
     Vec2_00585190 position;           // +0x0
     Vec2_00585190 velocity;           // +0x8
     float height;            // +0x10
@@ -47,16 +44,9 @@ struct BodyDesc_00585190
     float field_0x38;
     bool hasParams;          // +0x3c
     Vec2_00585190 field_0x40;
-    Vec3_00585190 field_0x48;
+    cS3DVector3 field_0x48;
     Vec2_00585190 field_0x54;
     int field_0x5c;
-};
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned long iid, void **object);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
 };
 class cModel_00585190 : public cIGZUnknown   // TODO(layout): slot names
 {
@@ -77,18 +67,9 @@ public:
     virtual void vfn_0x1c_00585190();
     virtual void SetTransform(const cS3DTransform_00585190 &world);    // +0x20
 };
-class cISC4EffectsManager_00585190 : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c_00585190();
-    virtual void vfn_0x10_00585190();
-    virtual void vfn_0x14_00585190();
-    virtual void vfn_0x18_00585190();
-    virtual bool CreateVisualEffect(const char *name, cSlaveEffect_00585190 **effect);   // +0x1c
-};
-extern cISC4EffectsManager_00585190 *DAT_00b43d1c_00585190;
+extern cISC4EffectsManager *DAT_00b43d1c_00585190;
 // inline getter: the original loads the global before slave.AsOutPtr() releases the old object
-inline cISC4EffectsManager_00585190 *EffectSource_00585190() { return DAT_00b43d1c_00585190; }
+inline cISC4EffectsManager *EffectSource_00585190() { return DAT_00b43d1c_00585190; }
 template <class T> struct EffectPtr_00585190
 {
     T *object;
@@ -127,12 +108,13 @@ public:
 extern cSC4DynamicParticleSystem_00585190 *DAT_00b22c30_00585190;
 class cSC4DynamicParticleEffect_00585190
 {
+	cSC4DynamicParticleEffect_00585190() : velocity(DAT_00b22c34_00585190) { }
 public:
     virtual void Start(int transition);
     char pad_0x4[8];
     cS3DTransform_00585190 local;       // +0xc
     cS3DTransform_00585190 parent;      // +0x44
-    Vec3_00585190 velocity;             // +0x7c
+    cS3DVector3 velocity;             // +0x7c
     char pad_0x88[4];
     EffectPtr_00585190<cModel_00585190> model;    // +0x8c
     Particle_00585190 *particle;        // +0x90
@@ -156,10 +138,10 @@ void cSC4DynamicParticleEffect_00585190::Start(int transition)
     cSC4DynamicParticleSystem_00585190::Get();
     Box_00585190 box;
     model->GetBoundingBox(&box);
-    Vec3_00585190 size = box.high - box.low - Vec3_00585190(0.5f, 0.0f, 0.5f);
+    cS3DVector3 size = box.high - box.low - cS3DVector3(0.5f, 0.0f, 0.5f);
     {
         BodyDesc_00585190 desc;
-        Vec3_00585190 position = local.position;
+        cS3DVector3 position = local.position;
         desc.position = Vec2_00585190(position.x, position.z);
         desc.verticalVelocity = velocity.y;
         desc.angle = -(float)atan2(local.rotation[0][0], local.rotation[0][2]);
@@ -183,7 +165,7 @@ void cSC4DynamicParticleEffect_00585190::Start(int transition)
         desc.field_0x5c = 0;
         particle = DAT_00b22c30_00585190->AddParticle(desc, model);
     }
-    if (!description->name.empty() && EffectSource_00585190()->CreateVisualEffect((description->name + "_slave").c_str(), slave.AsOutPtr()))
+    if (!description->name.empty() && EffectSource_00585190()->CreateVisualEffect((description->name + "_slave").c_str(), reinterpret_cast<cISC4VisualEffect **>(slave.AsOutPtr())))
     {
         slave->Start(transition);
         if (slave && slave->IsStarted())

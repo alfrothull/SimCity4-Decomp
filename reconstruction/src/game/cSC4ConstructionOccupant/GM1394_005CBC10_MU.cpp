@@ -1,12 +1,12 @@
 //@@block 005CBC10
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Vec3_005CBC10 { float x, y, z; };
-struct cPosObj_005CBC10 { V4 V4 virtual void GetPos(Vec3_005CBC10 *); virtual void SetPos(Vec3_005CBC10 *); };
-struct cOccPart_005CBC10 { V1 V1 V1 virtual void Init(); V4 V1 virtual void SetPos(Vec3_005CBC10 *); };
+struct cPosObj_005CBC10 { V4 V4 virtual void GetPos(cS3DVector3 *); virtual void SetPos(cS3DVector3 *); };
+struct cOccPart_005CBC10 { V1 V1 V1 virtual void Init(); V4 V1 virtual void SetPos(cS3DVector3 *); };
 struct cOwner_005CBC10 { V1 V1 V1 virtual cPosObj_005CBC10 *GetPos(); };
 struct cSC4PropOccupantVisualEffect_005CBC10 {
     V1 virtual void AddRef(); V1 virtual int GetOcc(); V1 V1 virtual void SetName(const char *); virtual void Start(int);
@@ -30,7 +30,7 @@ void cSC4ConstructionOccupant_005CBC10::CreateDustClouds()
     {
         cOccPart_005CBC10 *op = &e->occ;
         op->Init();
-        Vec3_005CBC10 pos;
+        cS3DVector3 pos;
         owner->GetPos()->GetPos(&pos);
         op->SetPos(&pos);
     }

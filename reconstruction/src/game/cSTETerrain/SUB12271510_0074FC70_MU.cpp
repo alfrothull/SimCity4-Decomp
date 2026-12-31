@@ -1,22 +1,10 @@
 #include <map>
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-struct cISCPropertyHolder_0074FC70;
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
+struct cISCPropertyHolder;
 struct cGZPersistResourceKey { uint32_t type, group; unsigned long instance; };
-struct cISCResExemplar_0074FC70
-{
-	virtual void vfn_0x00_0074FC70(); virtual void vfn_0x04_0074FC70();
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0c_0074FC70(); virtual void vfn_0x10_0074FC70(); virtual void vfn_0x14_0074FC70(); virtual void vfn_0x18_0074FC70();
-	virtual cISCPropertyHolder_0074FC70 *AsISCPropertyHolder();   // +0x1c
-};
-struct cIGZPersistResourceManager_0074FC70
-{
-	virtual void vfn_0x00_0074FC70(); virtual void vfn_0x04_0074FC70(); virtual void vfn_0x08_0074FC70();
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t flags, void *factory);   // +0x0c
-};
-extern cIGZPersistResourceManager_0074FC70 *gResourceManager_0074FC70;            // 0xB4BC40
+extern cIGZPersistResourceManager *gResourceManager_0074FC70;            // 0xB4BC40
 // The game's own STLport takes the fill value by reference; the 4.6.0 headers of this build pass it by value.
 template <class T> class cGameVector_0074FC70 : public std::vector<T>
 {
@@ -59,21 +47,21 @@ struct sBrushDescription_0074FC70
 };                                                              // 0x70 bytes
 typedef std::map<unsigned long, sBrushDescription_0074FC70> BrushMap_0074FC70;
 extern BrushMap_0074FC70 gBrushes_0074FC70;                                       // 0xB4BD58
-bool ReadBrushWholeProperties_0074FC70(cISCPropertyHolder_0074FC70 *properties, sBrushDescription_0074FC70 *brush);      // 0x747EC0
-bool ReadBrushComponentProperties_0074FC70(cISCPropertyHolder_0074FC70 *properties, sBrushDescription_0074FC70 *brush);  // 0x74F4A0
-bool ReadBrushUIProperties_0074FC70(cISCPropertyHolder_0074FC70 *properties, sBrushDescription_0074FC70 *brush);         // 0x747DE0
+bool ReadBrushWholeProperties_0074FC70(cISCPropertyHolder *properties, sBrushDescription_0074FC70 *brush);      // 0x747EC0
+bool ReadBrushComponentProperties_0074FC70(cISCPropertyHolder *properties, sBrushDescription_0074FC70 *brush);  // 0x74F4A0
+bool ReadBrushUIProperties_0074FC70(cISCPropertyHolder *properties, sBrushDescription_0074FC70 *brush);         // 0x747DE0
 #pragma code_seg(".text$0074FC70")
 void ReadBrushDescription_0074FC70(const cGZPersistResourceKey &key)
 {
 	const unsigned long &id = key.instance;
 	if (gBrushes_0074FC70.find(id) != gBrushes_0074FC70.end())
 		return;
-	cISCResExemplar_0074FC70 *resource;
+	cISCResExemplar *resource;
 	if (!gResourceManager_0074FC70->GetResource(key, 0xa52160f5, (void **)&resource, 0, 0))
 		return;
 	std::pair<BrushMap_0074FC70::iterator, bool> result = gBrushes_0074FC70.insert(BrushMap_0074FC70::value_type(id, sBrushDescription_0074FC70()));
 	sBrushDescription_0074FC70 &brush = result.first->second;
-	cISCPropertyHolder_0074FC70 *properties = resource->AsISCPropertyHolder();
+	cISCPropertyHolder *properties = resource->AsISCPropertyHolder();
 	brush.values.resize(5);
 	brush.values[0] = 0.0f;
 	brush.values[1] = 0.0f;

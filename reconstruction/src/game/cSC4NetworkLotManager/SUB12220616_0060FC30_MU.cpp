@@ -1,19 +1,17 @@
 #include <hash_set>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cIGZMessage2Standard.h"
+#include "cISC4City.h"
+#include "cISC4Lot.h"
+#include "cISC4NetworkLotManager.h"
+#include "gzcom.h"
+
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_0060FC30(n) virtual void vfn_0x##n();
 #define SLOT4_0060FC30(n) SLOT_0060FC30(n##0) SLOT_0060FC30(n##4) SLOT_0060FC30(n##8) SLOT_0060FC30(n##c)
 
-struct cS3DVector3_0060FC30 { float x, y, z; };
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cS3DOccupantModel_0060FC30 { public: SLOT4_0060FC30(0) SLOT4_0060FC30(1) virtual void GetPosition(cS3DVector3_0060FC30 &position); };   // +0x20
+class cS3DOccupantModel_0060FC30 { public: SLOT4_0060FC30(0) SLOT4_0060FC30(1) virtual void GetPosition(cS3DVector3 &position); };   // +0x20
 class cISC4Occupant_0060FC30 : public cIGZUnknown             // iid 0xA821EF94
 {
 public:
@@ -23,38 +21,7 @@ public:
 	SLOT_0060FC30(28) SLOT_0060FC30(2c) SLOT4_0060FC30(3) SLOT4_0060FC30(4) SLOT4_0060FC30(5) SLOT4_0060FC30(6) SLOT4_0060FC30(7) SLOT4_0060FC30(8) SLOT4_0060FC30(9) SLOT4_0060FC30(a) SLOT4_0060FC30(b)
 	virtual cS3DOccupantModel_0060FC30 *GetModel();            // +0xc0
 };
-class cISC4Lot_0060FC30 : public cIGZUnknown                  // iid 0xE818FCED
-{
-public:
-	SLOT_0060FC30(c) SLOT4_0060FC30(1) SLOT4_0060FC30(2) SLOT_0060FC30(30) SLOT_0060FC30(34)
-	virtual void GetBoundingRect(cRZRect &area);              // +0x38
-};
-class cIGZMessage2Standard_0060FC30 : public cIGZUnknown
-{
-public:
-	SLOT_0060FC30(c)
-	virtual uint32_t GetType();                       // +0x10
-	SLOT_0060FC30(14) SLOT_0060FC30(18) SLOT_0060FC30(1c) SLOT_0060FC30(20)
-	virtual int GetData1();                           // +0x24
-	virtual void *GetVoid1();                         // +0x28
-	SLOT_0060FC30(2c) SLOT_0060FC30(30) SLOT_0060FC30(34)
-	virtual void *GetVoid2();                         // +0x38
-	SLOT_0060FC30(3c) SLOT_0060FC30(40) SLOT_0060FC30(44) SLOT_0060FC30(48)
-	virtual int GetData3();                           // +0x4c
-	SLOT4_0060FC30(5) SLOT4_0060FC30(6) SLOT4_0060FC30(7)
-	virtual cIGZUnknown *GetIGZUnknown();             // +0x80
-};
-class cISC4City_0060FC30
-{
-public:
-	SLOT4_0060FC30(0) SLOT4_0060FC30(1) SLOT4_0060FC30(2) SLOT4_0060FC30(3) SLOT4_0060FC30(4) SLOT4_0060FC30(5) SLOT4_0060FC30(6) SLOT4_0060FC30(7) SLOT4_0060FC30(8) SLOT4_0060FC30(9) SLOT4_0060FC30(a) SLOT4_0060FC30(b)
-	SLOT4_0060FC30(c) SLOT4_0060FC30(d) SLOT4_0060FC30(e) SLOT4_0060FC30(f) SLOT4_0060FC30(10) SLOT4_0060FC30(11) SLOT4_0060FC30(12) SLOT4_0060FC30(13) SLOT4_0060FC30(14) SLOT4_0060FC30(15) SLOT4_0060FC30(16)
-	SLOT_0060FC30(170)
-	virtual int CellCountX();                      // +0x174
-	virtual int CellCountZ();                      // +0x178
-	virtual bool PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
-};
-extern cISC4City_0060FC30 *gCity_0060FC30;                             // 0xB43CEC
+extern cISC4City *gCity_0060FC30;                             // 0xB43CEC
 
 // walks the cells of an area row by row
 class cScanningIterator_0060FC30
@@ -127,13 +94,11 @@ public:
 typedef std::hash_set<uint32_t> cCellSet_0060FC30;
 inline uint32_t PackCell_0060FC30(int x, int z) { return ((x & 0xff) << 8) | z; }
 
-class cISC4NetworkLotManager_0060FC30 { public: virtual void vfn_0x00_0060FC30(); };
-class cIGZMessage2Standard_0060FC30;
-class cIGZMessageTarget2_0060FC30 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2Standard_0060FC30 *message); };
-class cSC4NetworkLotManager_0060FC30 : public cISC4NetworkLotManager_0060FC30, public cIGZMessageTarget2_0060FC30
+class cIGZMessageTarget2_0060FC30 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2Standard *message); };
+class cSC4NetworkLotManager_0060FC30 : public cISC4NetworkLotManager, public cIGZMessageTarget2_0060FC30
 {
 public:
-	virtual bool DoMessage(cIGZMessage2Standard_0060FC30 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 	void UpdateRoadsInCell_0060FC30(int x, int z);                                 // 0x60F980
 	void DoRoadDamageChange_0060FC30(int kind, const cRZRect *area, bool added);  // 0x60DF50
 	void ProcessUpdateList_0060FC30();                                             // 0x60FA10
@@ -143,7 +108,7 @@ public:
 	cCellSet_0060FC30 updateList;                                                  // +0x74
 };
 #pragma code_seg(".text$0060FC30")
-bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *message)
+bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 {
 	switch (message->GetType())
 	{
@@ -156,7 +121,7 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 				{
 					if (message->GetData1())
 					{
-						cS3DVector3_0060FC30 position;
+						cS3DVector3 position;
 						int cellX, cellZ;
 						occupant->GetModel()->GetPosition(position);
 						gCity_0060FC30->PositionToCell(position.x, position.z, cellX, cellZ);
@@ -170,11 +135,11 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 			break;
 		}
 	case 0x69247DC8:
-		DoRoadDamageChange_0060FC30(message->GetData1(), static_cast<const cRZRect *>(message->GetVoid2()), message->GetData3() != 0);
+		DoRoadDamageChange_0060FC30(reinterpret_cast<int>(message->GetData1()), static_cast<const cRZRect *>(message->GetData2()), message->GetData3() != 0);
 		break;
 	case 0x07699455:
 		{
-			const cRZRect *changed = static_cast<const cRZRect *>(message->GetVoid2());
+			const cRZRect *changed = static_cast<const cRZRect *>(message->GetData2());
 			cScanningIterator_0060FC30 iterator;
 			cRZRect area = *changed;
 			--area.left;
@@ -183,7 +148,7 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 			++area.bottom;
 			iterator.SetArea(area.left, area.top, area.right, area.bottom);
 			iterator.Start(area.left, area.top);
-			cISC4City_0060FC30 *city = gCity_0060FC30;
+			cISC4City *city = gCity_0060FC30;
 			int cellCountX = city->CellCountX();
 			int cellCountZ = city->CellCountZ();
 			int x, z;
@@ -208,18 +173,18 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 		}
 	case 0xE8BDA2E7:
 		{
-			cISC4Lot_0060FC30 *lot;
+			cISC4Lot *lot;
 			if (message->GetIGZUnknown()->QueryInterface(0xE818FCED, (void **)&lot))
 			{
 				cRZRect area;
-				lot->GetBoundingRect(area);
+				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(area));
 				--area.left;
 				--area.top;
 				++area.right;
 				++area.bottom;
 				cBoundaryIterator_0060FC30 iterator;
 				iterator.SetArea(area.left, area.top, area.right, area.bottom);
-				cISC4City_0060FC30 *city = gCity_0060FC30;
+				cISC4City *city = gCity_0060FC30;
 				int cellCountX = city->CellCountX();
 				int cellCountZ = city->CellCountZ();
 				int x, z;

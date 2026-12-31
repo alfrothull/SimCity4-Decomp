@@ -1,6 +1,7 @@
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cIGZLanguageManager.h"
+#include "cIGZLanguageUtility.h"
+#include "cISC4NeighborsSimulator.h"
 
 struct cSC4Point_00628BD0
 {
@@ -36,24 +37,15 @@ struct sNeighborConnection_00628BD0
 	int connectionType;
 	bool isSecondary;
 };
-class cISC4NeighborsSimulator_00628BD0
-{
-public:
-	virtual void vfn_0x00_00628BD0(); virtual void vfn_0x04_00628BD0(); virtual void vfn_0x08_00628BD0(); virtual void vfn_0x0c_00628BD0(); virtual void vfn_0x10_00628BD0(); virtual void vfn_0x14_00628BD0(); virtual void vfn_0x18_00628BD0(); virtual void vfn_0x1c_00628BD0(); virtual void vfn_0x20_00628BD0(); virtual void vfn_0x24_00628BD0(); virtual void vfn_0x28_00628BD0();
-	virtual int FindConnection(int connectionType, int x, int z);   // +0x2c
-	virtual int FindCityOnOtherSideOfConnection(int x, int z);                 // +0x30
-};
-class cIGZLanguageUtility_00628BD0 { public: virtual void vfn_0x00_00628BD0(); virtual void vfn_0x04_00628BD0(); virtual void vfn_0x08_00628BD0(); virtual void vfn_0x0c_00628BD0(); virtual void vfn_0x10_00628BD0(); virtual void vfn_0x14_00628BD0(); virtual void vfn_0x18_00628BD0(); virtual void vfn_0x1c_00628BD0(); virtual void vfn_0x20_00628BD0(); virtual void vfn_0x24_00628BD0(); virtual void vfn_0x28_00628BD0(); virtual void vfn_0x2c_00628BD0(); virtual void vfn_0x30_00628BD0(); virtual void vfn_0x34_00628BD0(); virtual void vfn_0x38_00628BD0(); virtual void vfn_0x3c_00628BD0(); virtual void vfn_0x40_00628BD0(); virtual void vfn_0x44_00628BD0(); virtual void vfn_0x48_00628BD0(); virtual void vfn_0x4c_00628BD0(); virtual void vfn_0x50_00628BD0(); virtual void vfn_0x54_00628BD0(); virtual void vfn_0x58_00628BD0(); virtual void vfn_0x5c_00628BD0(); virtual void vfn_0x60_00628BD0(); virtual bool GetLanguageRoadDrivingSide(); };   // +0x64
-class cIGZLanguageManager_00628BD0 { public: virtual void vfn_0x00_00628BD0(); virtual void vfn_0x04_00628BD0(); virtual void vfn_0x08_00628BD0(); virtual void vfn_0x0c_00628BD0(); virtual void vfn_0x10_00628BD0(); virtual void vfn_0x14_00628BD0(); virtual void vfn_0x18_00628BD0(); virtual void vfn_0x1c_00628BD0(); virtual void vfn_0x20_00628BD0(); virtual void vfn_0x24_00628BD0(); virtual void vfn_0x28_00628BD0(); virtual void vfn_0x2c_00628BD0(); virtual void vfn_0x30_00628BD0(); virtual void vfn_0x34_00628BD0(); virtual void vfn_0x38_00628BD0(); virtual void vfn_0x3c_00628BD0(); virtual void vfn_0x40_00628BD0(); virtual void vfn_0x44_00628BD0(); virtual void vfn_0x48_00628BD0(); virtual void vfn_0x4c_00628BD0(); virtual void vfn_0x50_00628BD0(); virtual void vfn_0x54_00628BD0(); virtual void vfn_0x58_00628BD0(); virtual void vfn_0x5c_00628BD0(); virtual void vfn_0x60_00628BD0(); virtual void vfn_0x64_00628BD0(); virtual void vfn_0x68_00628BD0(); virtual void vfn_0x6c_00628BD0(); virtual void vfn_0x70_00628BD0(); virtual void vfn_0x74_00628BD0(); virtual void vfn_0x78_00628BD0(); virtual void vfn_0x7c_00628BD0(); virtual void vfn_0x80_00628BD0(); virtual void vfn_0x84_00628BD0(); virtual void vfn_0x88_00628BD0(); virtual void vfn_0x8c_00628BD0(); virtual void vfn_0x90_00628BD0(); virtual void vfn_0x94_00628BD0(); virtual cIGZLanguageUtility_00628BD0 *GetLanguageUtility(int); };   // +0x98
 class cLanguageManagerPtr_00628BD0                                                  // lock holder
 {
 public:
 	cLanguageManagerPtr_00628BD0();                                             // 0x00610800
 	~cLanguageManagerPtr_00628BD0();                                            // 0x00610830
-	operator cIGZLanguageManager_00628BD0 *() const { return object; }
-	cIGZLanguageManager_00628BD0 *object;
+	operator cIGZLanguageManager *() const { return object; }
+	cIGZLanguageManager *object;
 };
-extern cISC4NeighborsSimulator_00628BD0 *gNeighborsSimulator_00628BD0;                           // 0xB43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator_00628BD0;                           // 0xB43D8C
 extern sNetworkTypeInfo_00628BD0 gNetworkTypes_00628BD0[];                           // 0xB452C8
 extern const int kSideOffsetX_00628BD0[4];                                  // 0xAA8390
 extern const int kSideOffsetZ_00628BD0[4];                                  // 0xAA83A0
@@ -87,7 +79,7 @@ public:
 #pragma code_seg(".text$00628BD0")
 bool cSC4NetworkTool_00628BD0::AttemptNeighborConnections(int flags, int type)
 {
-	cISC4NeighborsSimulator_00628BD0 *region = gNeighborsSimulator_00628BD0;
+	cISC4NeighborsSimulator *region = gNeighborsSimulator_00628BD0;
 	const sNetworkTypeInfo_00628BD0 &info = gNetworkTypes_00628BD0[type];
 	int width = info.width;
 	int length = info.length;
@@ -162,7 +154,7 @@ bool cSC4NetworkTool_00628BD0::AttemptNeighborConnections(int flags, int type)
 				bool isSecondary = false;
 				if (connectionType == 3 || connectionType == 12 || connectionType == 8)
 				{
-					cIGZLanguageManager_00628BD0 *languageManager = cLanguageManagerPtr_00628BD0();
+					cIGZLanguageManager *languageManager = cLanguageManagerPtr_00628BD0();
 					isSecondary = x == cityWidth || z == -1;
 					if (!languageManager->GetLanguageUtility(0)->GetLanguageRoadDrivingSide())
 						isSecondary = !isSecondary;

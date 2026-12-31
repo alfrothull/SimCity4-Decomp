@@ -1,5 +1,8 @@
 #include <vector>
 #include <string>
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+
 // codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; as in 0x005A05F0
 namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 #include "cRZString.h"
@@ -13,32 +16,21 @@ extern std::vector<unsigned long> gArgumentIndices_005A16B0;   // 0x00B22D2C
 int FindNonSwitchIndices_005A16B0(std::vector<unsigned long> *indices, ArgumentList_005A16B0 &args, int count);   // 0x0067A660
 float ParseFloat_005A16B0(const cRZString &text);   // 0x0067BBA0
 
-struct cS3DVector3_005A16B0 {
-    float x, y, z;
-    explicit cS3DVector3_005A16B0(const float &v) : x(v), y(v), z(v) {}
-    cS3DVector3_005A16B0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    cS3DVector3_005A16B0(const cS3DVector3_005A16B0 &other) : x(other.x), y(other.y), z(other.z) {}
-    cS3DVector3_005A16B0 operator-() const { return cS3DVector3_005A16B0(-x, -y, -z); }
-};
-struct cS3DVector2_005A16B0 {
-    float x, y;
-    cS3DVector2_005A16B0(float ax, float ay) : x(ax), y(ay) {}
-};
 struct cS3DBox3_005A16B0 {
-    cS3DVector3_005A16B0 min;
-    cS3DVector3_005A16B0 max;
-    cS3DBox3_005A16B0(const cS3DVector3_005A16B0 &lo, const cS3DVector3_005A16B0 &hi) : min(lo), max(hi) {}
+    cS3DVector3 min;
+    cS3DVector3 max;
+    cS3DBox3_005A16B0(const cS3DVector3 &lo, const cS3DVector3 &hi) : min(lo), max(hi) {}
 };
 
 // Elements of the vectors at 0x108 and 0x1b8, from their read functions 0x005B0930 and 0x005B09D0.
 struct sEntry_005B0930_005A16B0 {
     float field_0x00;
-    cS3DVector3_005A16B0 vector_0x04;
-    cS3DVector3_005A16B0 vector_0x10;
+    cS3DVector3 vector_0x04;
+    cS3DVector3 vector_0x10;
 };
 struct sEntry_005B09D0_005A16B0 {
-    cS3DVector3_005A16B0 vector_0x00;
-    cS3DVector3_005A16B0 vector_0x0c;
+    cS3DVector3 vector_0x00;
+    cS3DVector3 vector_0x0c;
     float field_0x18;
     float field_0x1c;
 };
@@ -59,24 +51,24 @@ public:
     uint32_t field_0x00;
     uint32_t field_0x04;
     uint32_t field_0x08;
-    cS3DVector2_005A16B0 range_0x0c;
+    cS3DVector2 range_0x0c;
     float field_0x14;
     uint32_t field_0x18;
     float field_0x1c;
-    cS3DVector2_005A16B0 range_0x20;
-    cS3DVector2_005A16B0 range_0x28;
+    cS3DVector2 range_0x20;
+    cS3DVector2 range_0x28;
     cS3DBox3_005A16B0 box_0x30;
-    cS3DVector2_005A16B0 range_0x48;
+    cS3DVector2 range_0x48;
     cS3DBox3_005A16B0 bounds;                       // +0x50
     float field_0x68;
     float field_0x6c;
     float field_0x70;
     float field_0x74;
     float field_0x78;
-    cS3DVector3_005A16B0 vector_0x7c;
+    cS3DVector3 vector_0x7c;
     // the vectors are the members that the destructor 0x0059ECB0 frees
     std::vector<float> values_0x88;
-    std::vector<cS3DVector3_005A16B0> values_0x94;
+    std::vector<cS3DVector3> values_0x94;
     std::vector<float> values_0xa0;
     std::vector<float> values_0xac;
     std::vector<float> values_0xb8;
@@ -86,16 +78,16 @@ public:
     bool field_0xd5;
     float field_0xd8;
     float field_0xdc;
-    cS3DVector3_005A16B0 vector_0xe0;
+    cS3DVector3 vector_0xe0;
     float field_0xec;
     float field_0xf0;
-    cS3DVector3_005A16B0 vector_0xf4;
+    cS3DVector3 vector_0xf4;
     float field_0x100;
     float field_0x104;
     std::vector<sEntry_005B0930_005A16B0> values_0x108;
     float field_0x114;
-    cS3DVector2_005A16B0 range_0x118;
-    cS3DVector3_005A16B0 vector_0x120;
+    cS3DVector2 range_0x118;
+    cS3DVector3 vector_0x120;
     std::vector<float> values_0x12c;
     float field_0x138;
     float field_0x13c;
@@ -105,16 +97,16 @@ public:
     float field_0x14c;
     float field_0x150;
     float field_0x154;
-    cS3DVector2_005A16B0 range_0x158;
+    cS3DVector2 range_0x158;
     std::string name;                      // +0x160
     uint16_t field_0x16c;
     uint16_t field_0x16e;
     float field_0x170;
-    cS3DVector2_005A16B0 range_0x174;
-    cS3DVector2_005A16B0 range_0x17c;
+    cS3DVector2 range_0x174;
+    cS3DVector2 range_0x17c;
     float field_0x184;
     float field_0x188;
-    cS3DVector3_005A16B0 vector_0x18c;
+    cS3DVector3 vector_0x18c;
     float field_0x198;
     float field_0x19c;
     float field_0x1a0;

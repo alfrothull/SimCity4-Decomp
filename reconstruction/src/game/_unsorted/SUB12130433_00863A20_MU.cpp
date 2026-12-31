@@ -1,12 +1,10 @@
 #include "sc4_mmx.h"
-struct Surf_00863A20_00863A20 { int p; int pitch; unsigned w, h; int e, f; };
-struct Fl_00863A20_00863A20 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 // 8888 component struct: the alpha-only destination unpacks the coloured texel and keeps its a
-struct ARGB8888_00863A20_00863A20 { unsigned a, r, g, b; };
-__forceinline void Unpack8888_00863A20_00863A20(ARGB8888_00863A20_00863A20 &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }
+__forceinline void Unpack8888_00863A20_00863A20(cPixelChannels &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }
 
 #pragma code_seg(".text$00863A20")
-void FUN_00863A20_00863A20(unsigned *r, int n, Surf_00863A20_00863A20 ds, Surf_00863A20_00863A20 ss, Fl_00863A20_00863A20 fl)
+void FUN_00863A20_00863A20(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, cSpanImageInfo fl)
 {
     do {
         unsigned a = r[0];
@@ -14,14 +12,14 @@ void FUN_00863A20_00863A20(unsigned *r, int n, Surf_00863A20_00863A20 ds, Surf_0
         r += 2;
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned *row = (unsigned *)(((fl.dv * y + fl.v0) >> 16) * ss.pitch + ss.p);
-        unsigned u = fl.du * x + fl.u0;
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned *row = (unsigned *)(((fl.dv * y + fl.v) >> 16) * ss.stride + ss.bits);
+        unsigned u = fl.du * x + fl.u;
         for (int k = b - a; k; --k) {
             unsigned w = row[u >> 16] & 0xffffff;
-            if (w != fl.key) {
-                ARGB8888_00863A20_00863A20 p;
-            Unpack8888_00863A20_00863A20(p, MulColor(w + 0xff000000, fl.col));
+            if (w != fl.colorKey) {
+                cPixelChannels p;
+            Unpack8888_00863A20_00863A20(p, MulColor(w + 0xff000000, fl.color));
             *d = (unsigned char)p.a;
             }
             ++d;

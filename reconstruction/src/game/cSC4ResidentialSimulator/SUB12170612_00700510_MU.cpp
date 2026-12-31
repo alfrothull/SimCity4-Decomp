@@ -1,6 +1,6 @@
 #include <list>
 #include <vector>
-struct cRZRandom_00700510 { cRZRandom_00700510(unsigned seed); char d[0x18]; };
+#include "cRZRandom.h"
 struct cSC4ResponseCurve_00700510 { cSC4ResponseCurve_00700510(); char d[0x10]; };
 struct P267_004FBA20_00700510;
 template <class T> struct AlC_00700510_00700510 : std::allocator<T> {
@@ -64,7 +64,7 @@ struct cSC4ResidentialSimulator_00700510 : cISC4ResidentialSimulator_00700510, c
     bool ba0_00700510;
     int ma4_00700510, ma8_00700510, mac_00700510, mb0_00700510;
     int pad_0xb4;
-    cRZRandom_00700510 rng_00700510;
+    cRZRandom rng_00700510;
     int md0_00700510, md4_00700510, md8_00700510, mdc_00700510;
     int pad_0xe0;
     CurveN_00700510 ce4;

@@ -1,20 +1,7 @@
 #include <map>
-struct cGZPersistResourceKey {
-    cGZPersistResourceKey(unsigned int type_, unsigned int group_, unsigned int instance_) : type(type_), group(group_), instance(instance_) {}
-    unsigned int type;
-    unsigned int group;
-    unsigned int instance;
-};
-struct cS3DPoint_0075EDC0_0075EDC0 { float x, y, z; };
-class cISC4PropOccupantTerrainDecal_0075EDC0_0075EDC0 {
-public:
-    virtual void vfn_0x00_0075EDC0_0075EDC0();
-    virtual unsigned int AddRef();                                   // +0x04
-    virtual void vfn_0x08_0075EDC0_0075EDC0();
-    virtual void SetDecalTexture(const cGZPersistResourceKey &key, float size);   // +0x0c
-    virtual void vfn_0x10_0075EDC0_0075EDC0();
-    virtual void SetOpacityFade(float opacity, float red, float green, float blue);   // +0x14
-};
+#include "cGZPersistResourceKey.h"
+#include "cS3DVector3.h"
+#include "cISC4PropOccupantTerrainDecal.h"
 class cSC4OccupantBase_0075EDC0_0075EDC0 {
 public:
     virtual void vfn_0x00b_0075EDC0_0075EDC0();
@@ -26,10 +13,17 @@ public:
     virtual void vfn_0x00c_0075EDC0_0075EDC0(); virtual void vfn_0x04c_0075EDC0_0075EDC0(); virtual void vfn_0x08c_0075EDC0_0075EDC0();
     virtual bool Init();                                             // +0x0c
     virtual void vfn_0x10_0075EDC0_0075EDC0(); virtual void vfn_0x14_0075EDC0_0075EDC0(); virtual void vfn_0x18_0075EDC0_0075EDC0(); virtual void vfn_0x1C_0075EDC0_0075EDC0(); virtual void vfn_0x20_0075EDC0_0075EDC0();
-    virtual void SetPosition(const cS3DPoint_0075EDC0_0075EDC0 *position);    // +0x24
+    virtual void SetPosition(const cS3DVector3 *position);    // +0x24
 };
-class cSC4PropOccupantTerrainDecal_0075EDC0 : public cISC4PropOccupantTerrainDecal_0075EDC0_0075EDC0, public cSC4OccupantBase_0075EDC0_0075EDC0, public cISC4Occupant_0075EDC0_0075EDC0 {
+class cSC4PropOccupantTerrainDecal_0075EDC0 : public cISC4PropOccupantTerrainDecal, public cSC4OccupantBase_0075EDC0_0075EDC0, public cISC4Occupant_0075EDC0_0075EDC0 {
 public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void SetDecalTexture(const cGZPersistResourceKey &textureKey, float scale);
+	virtual void SetOpacity(float opacity);
+	virtual void SetOpacityFade(float time, int32_t action, float minOpacity, float maxOpacity);
+	virtual void SetDecalSize(float scale);
     cSC4PropOccupantTerrainDecal_0075EDC0();                                  // 005EE360
     static void *operator new(unsigned int size);                    // 005ED6E0
     char pad_0x10[0xa0 - 0x10];
@@ -83,7 +77,7 @@ void cSTEVolcanoLava_0075EDC0::AddDecal(int x, int z)
         decal.occupant->Init();
         decal.occupant->SetDecalTexture(textureKey_0075EDC0, DAT_00b0d774_0075EDC0);
         decal.occupant->SetOpacityFade(DAT_00b0d790_0075EDC0, 0.0f, 0.0f, 1.0f);
-        cS3DPoint_0075EDC0_0075EDC0 position;
+        cS3DVector3 position;
         int vertexIndex = vertexCountX * z + x;
         position.x = x * cellSize;
         position.y = DAT_00b4d4f4_0075EDC0;

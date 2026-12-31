@@ -1,7 +1,7 @@
 // flags: o1
-// cGZFileSystem_00890D3A (the Mac symbols name it; cIGZFileSystem_00890D3A, service 0x2073215D,
+// cGZFileSystem_00890D3A (the Mac symbols name it; cIGZFileSystem, service 0x2073215D,
 // vtables 0x00AC5190 / 0x00AC5178 / 0x00AC5120). A system service that also
-// implements cIGZFileSystem_00890D3A at +0x1C. The cIGZFileSystem_00890D3A methods are compiled
+// implements cIGZFileSystem at +0x1C. The cIGZFileSystem methods are compiled
 // with `this` = that +0x1C sub-object (no adjustor thunks), so they are
 // members of a view class (cFSView) that holds the interface data; the
 // service's own methods are in cGZFileSystem_00890D3A.
@@ -11,21 +11,8 @@
 #include "gzcom.h"
 #include "cRZUnknown.h"
 #include "cRZString.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_00890D3A() = 0;
-	virtual void SetServiceID_00890D3A(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_00890D3A() = 0;
-	virtual bool IsServiceRunning_00890D3A() = 0;
-	virtual void SetServiceRunning_00890D3A(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_00890D3A(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_00890D3A(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_00890D3A() = 0;
-};
+#include "cIGZFileSystem.h"
+#include "cIGZSystemService.h"
 
 class cRZSystemService_00890D3A : public cIGZSystemService, public cRZUnknown
 {
@@ -37,16 +24,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual uint32_t GetServiceID_00890D3A();
-	virtual void SetServiceID_00890D3A(uint32_t id);
-	virtual int32_t GetServicePriority_00890D3A();
-	virtual bool IsServiceRunning_00890D3A();
-	virtual void SetServiceRunning_00890D3A(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_00890D3A(int32_t totalTickFrames);
-	virtual bool OnIdle_00890D3A(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_00890D3A();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 
 protected:
 	uint32_t serviceId;        // +0x0C
@@ -55,37 +42,13 @@ protected:
 	bool running;              // +0x18
 };
 
-class cIGZFileSystem_00890D3A : public cIGZUnknown
-{
-public:
-	virtual const char *AppDrive_00890D3A() = 0;
-	virtual const char *AppDirectory_00890D3A() = 0;
-	virtual const char *AppName_00890D3A() = 0;
-	virtual const char *AppExtension_00890D3A() = 0;
-	virtual const char *DataDirectory_00890D3A() = 0;
-	virtual const char *PlugInDirectory_00890D3A() = 0;
-	virtual const char *CDAppDrive_00890D3A() = 0;
-	virtual const char *CDAppDirectory_00890D3A() = 0;
-	virtual const char *CDDataDirectory_00890D3A() = 0;
-	virtual const char *CDPlugInDirectory_00890D3A() = 0;
-	virtual bool FindCDDrive_00890D3A() = 0;
-	virtual void UseCDIniFile_00890D3A(bool) = 0;
-	virtual void AllowRecursiveCDSearch_00890D3A(bool) = 0;
-	virtual void SetExpectedCDName_00890D3A(const cIGZString &) = 0;
-	virtual void SetExpectedCDAppPath_00890D3A(const cIGZString &) = 0;
-	virtual bool SetDataDirectory_00890D3A(const cIGZString &) = 0;
-	virtual bool SetPluginDirectory_00890D3A(const cIGZString &) = 0;
-	virtual void GetPluginDirectoryName_00890D3A(cIGZString &) = 0;
-	virtual void SetPluginDirectoryName_00890D3A(const cIGZString &) = 0;
-};
-
 class cGZFileSystem_00890D3A;
 
 void RZGetAppPath_00890D3A(char *buf, uint32_t size);   // 0x00912513
 void RZSplitFileName_00890D3A(const char *path, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
 bool RZIsPathSeparator_00890D3A(char c);   // 0x005F8FE0
 
-class cGZFileSystem_00890D3A : public cRZSystemService_00890D3A, public cIGZFileSystem_00890D3A
+class cGZFileSystem_00890D3A : public cRZSystemService_00890D3A, public cIGZFileSystem
 {
 public:
 	cGZFileSystem_00890D3A();

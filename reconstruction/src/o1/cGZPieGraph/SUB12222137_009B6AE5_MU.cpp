@@ -5,22 +5,8 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
 #include "cIGZFont.h"
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_009B6AE5(); virtual void vfn_0x10_009B6AE5(); virtual void vfn_0x14_009B6AE5();
-	virtual bool Lock(uint32_t flags);   // +0x18
-	virtual bool Unlock(uint32_t flags);   // +0x1C
-	virtual void vfn_0x20_009B6AE5(); virtual void vfn_0x24_009B6AE5(); virtual void vfn_0x28_009B6AE5(); virtual void vfn_0x2C_009B6AE5();
-	virtual const cRZRect *GetBufferArea();   // +0x30
-	virtual void vfn_0x34_009B6AE5(); virtual void vfn_0x38_009B6AE5(); virtual void vfn_0x3C_009B6AE5(); virtual void vfn_0x40_009B6AE5();
-	virtual void vfn_0x44_009B6AE5(); virtual void vfn_0x48_009B6AE5(); virtual void vfn_0x4C_009B6AE5(); virtual void vfn_0x50_009B6AE5();
-	virtual void vfn_0x54_009B6AE5(); virtual void vfn_0x58_009B6AE5(); virtual void vfn_0x5C_009B6AE5(); virtual void vfn_0x60_009B6AE5();
-	virtual void vfn_0x64_009B6AE5(); virtual void vfn_0x68_009B6AE5(); virtual void vfn_0x6C_009B6AE5();
-	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t width);   // +0x70
-};
 
 bool __cdecl DrawFilledEllipse_009B6AE5(cIGZBuffer *canvas, int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t color);   // 0x00932670
 void __cdecl FloodFill_009B6AE5(cIGZBuffer *canvas, int32_t x, int32_t y, uint32_t color);                                       // 0x008DA370
@@ -231,14 +217,14 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 				GetSliceCenter_009B6AE5(angle, angle + sizes[i], &middle);
 				format[2] = labelDecimals + '0';
 				label.Sprintf(format, sizes[i] * 100.0f);
-				uint32_t characterCount;
+				int32_t characterCount;
 				int32_t height = labelFont->CharHeight(0, 0);
-				int32_t width = labelFont->GetStringVisibleWidth(label.data(), label.size(), characterCount);
+				int32_t width = labelFont->GetStringVisibleWidth(const_cast<char *>(label.data()), label.size(), reinterpret_cast<uint32_t &>(characterCount));
 				uint32_t labelColor = slices[i].labelColor;
 				if (labelColor == 0x80000000)
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, 0x8000000, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, 0x8000000, 0x8000000, 0, 0);
 				else
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, labelColor, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, labelColor, 0x8000000, 0, 0);
 			}
 			angle += sizes[i];
 		}
@@ -300,14 +286,14 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 				char format[] = "%._f%%";
 				format[2] = labelDecimals + '0';
 				label.Sprintf(format, sizes[i] * 100.0f);
-				uint32_t characterCount;
+				int32_t characterCount;
 				int32_t height = labelFont->CharHeight(0, 0);
-				int32_t width = labelFont->GetStringVisibleWidth(label.data(), label.size(), characterCount);
+				int32_t width = labelFont->GetStringVisibleWidth(const_cast<char *>(label.data()), label.size(), reinterpret_cast<uint32_t &>(characterCount));
 				uint32_t labelColor = slices[i].labelColor;
 				if (labelColor == 0x80000000)
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, 0x8000000, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, 0x8000000, 0x8000000, 0, 0);
 				else
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, labelColor, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, labelColor, 0x8000000, 0, 0);
 			}
 			angle += sizes[i];
 		}

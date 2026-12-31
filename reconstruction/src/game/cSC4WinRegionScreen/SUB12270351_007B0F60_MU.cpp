@@ -1,5 +1,7 @@
 // flags: /nologo /c /O2 /MT /TP /GR /GX
 #include <vector>
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageTarget2.h"
 struct IUnk760_007B0F60 {
 	virtual bool QueryInterface(unsigned, void**);
 	virtual unsigned AddRef();
@@ -40,18 +42,10 @@ struct Msg760_007B0F60 : IMsg760_007B0F60 {
 extern IMsgServ760_007B0F60* g760MsgServ_007B0F60;  // 0xb43cb0
 extern IMgr760_007B0F60* g760Mgr_007B0F60;          // 0xb43ca8
 extern IMsgPost760_007B0F60* g760Post_007B0F60;     // 0xb43ccc
-class cIGZMessageTarget2_007B0F60
-{
-public:
-	virtual bool QueryInterface(unsigned riid, void **ppvObj);
-	virtual unsigned AddRef();
-	virtual unsigned Release();
-	virtual bool DoMessage(IMsg760_007B0F60 *message);
-};
 class cRZAutoMsg2Notification_007B0F60
 {
 public:
-	void RemoveNotifications(cIGZMessageTarget2_007B0F60 *target, IMsgServ760_007B0F60 *server);   // 0x91359f
+	void RemoveNotifications(cIGZMessageTarget2 *target, IMsgServ760_007B0F60 *server);   // 0x91359f
 private:
 	std::vector<unsigned> types;
 };
@@ -70,31 +64,7 @@ public:
 private:
 	char pad_0x04[0xdc - 4];
 };
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	cRZAutoRefCount(T *q) : pointer(q) { if (pointer) pointer->AddRef(); }
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	cRZAutoRefCount &operator=(T *source)
-	{
-		if (source != pointer)
-		{
-			T *old = pointer;
-			if (source)
-				source->AddRef();
-			pointer = source;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return pointer; }
-	operator T *() const { return pointer; }
-private:
-	T *pointer;
-};
-class cSC4WinRegionScreen_007B0F60 : public cGZWin, public cIGZMessageTarget2_007B0F60
+class cSC4WinRegionScreen_007B0F60 : public cGZWin, public cIGZMessageTarget2
 {
 public:
 	bool Shutdown();

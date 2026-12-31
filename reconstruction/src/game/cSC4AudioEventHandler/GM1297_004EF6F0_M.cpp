@@ -1,13 +1,13 @@
 //@@block 004EF6F0
 #include <vector>
 #include <list>
+#include "cRZTimer.h"
 struct FW_4EFr { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual bool GetSystemService(unsigned, unsigned, void**); };
 FW_4EFr* FUN_008793ec();
 template <unsigned A, unsigned B> struct SSP_4EFr {
     void* p;
     __forceinline SSP_4EFr() : p(0) { FW_4EFr* f = FUN_008793ec(); if (f) f->GetSystemService(A, B, &p); }
 };
-struct Timer_4EFr { int d[6]; Timer_4EFr(int); };
 struct __declspec(novtable) I0_4EFr { virtual void i0() = 0; };
 struct B1_4EFr { virtual void b1(); };
 struct B2_4EFr { virtual void b2(); };
@@ -19,7 +19,7 @@ struct C_4EFr : I0_4EFr, B1_4EFr, B2_4EFr, B3_4EFr {
     bool m1c;
     std::vector<int> m20;
     std::list<int> m2c;
-    Timer_4EFr m30;
+    cRZTimer m30;
     int m48;
     C_4EFr();
     virtual void i0(); virtual void b1(); virtual void b2(); virtual void b3();

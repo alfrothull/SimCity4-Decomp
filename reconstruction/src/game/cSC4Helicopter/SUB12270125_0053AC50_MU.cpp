@@ -5,21 +5,14 @@
 #include <math.h>
 #include <stddef.h>
 #pragma intrinsic(sqrt, fabs)
-typedef int int32_t;
-typedef unsigned int uint32_t;
+#include "cRZRandom.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4City.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0053AC50 {
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_0053AC50 { cIGZAllocatorService_0053AC50 *p; ~AllocHold_0053AC50(); };   // 0x411870
-extern cIGZAllocatorService_0053AC50 *DAT_00b207e4_0053AC50;
+struct AllocHold_0053AC50 { cIGZAllocatorService *p; ~AllocHold_0053AC50(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_0053AC50;
 
 template <class T> class ListAlloc_0053AC50
 {
@@ -33,7 +26,7 @@ public:
 	template <class U> ListAlloc_0053AC50(const ListAlloc_0053AC50<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0053AC50 *Service_0053AC50()
+	static cIGZAllocatorService *Service_0053AC50()
 	{
 		if (DAT_00b207e4_0053AC50 == 0)
 		{
@@ -110,20 +103,7 @@ public:
 	virtual void vfn_0x18_0053AC50(); virtual void vfn_0x1c_0053AC50(); virtual void vfn_0x20_0053AC50(); virtual void vfn_0x24_0053AC50(); virtual void vfn_0x28_0053AC50();
 	virtual bool LocationIsInBounds(float x, float z);                                     // +0x2c
 };
-struct cCityObject_0053AC50 { char pad_0x000[0xa98]; int32_t occupantType; };
-class cISC4City_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50(); virtual void vfn_0x14_0053AC50();
-	virtual void vfn_0x18_0053AC50(); virtual void vfn_0x1c_0053AC50(); virtual void vfn_0x20_0053AC50(); virtual void vfn_0x24_0053AC50(); virtual void vfn_0x28_0053AC50(); virtual void vfn_0x2c_0053AC50();
-	virtual void vfn_0x30_0053AC50(); virtual void vfn_0x34_0053AC50(); virtual void vfn_0x38_0053AC50(); virtual void vfn_0x3c_0053AC50(); virtual void vfn_0x40_0053AC50(); virtual void vfn_0x44_0053AC50();
-	virtual void vfn_0x48_0053AC50(); virtual void vfn_0x4c_0053AC50(); virtual void vfn_0x50_0053AC50(); virtual void vfn_0x54_0053AC50(); virtual void vfn_0x58_0053AC50(); virtual void vfn_0x5c_0053AC50();
-	virtual void vfn_0x60_0053AC50(); virtual void vfn_0x64_0053AC50(); virtual void vfn_0x68_0053AC50(); virtual void vfn_0x6c_0053AC50(); virtual void vfn_0x70_0053AC50(); virtual void vfn_0x74_0053AC50();
-	virtual void vfn_0x78_0053AC50(); virtual void vfn_0x7c_0053AC50(); virtual void vfn_0x80_0053AC50(); virtual void vfn_0x84_0053AC50(); virtual void vfn_0x88_0053AC50(); virtual void vfn_0x8c_0053AC50();
-	virtual void vfn_0x90_0053AC50(); virtual void vfn_0x94_0053AC50(); virtual void vfn_0x98_0053AC50(); virtual void vfn_0x9c_0053AC50(); virtual void vfn_0xa0_0053AC50(); virtual void vfn_0xa4_0053AC50();
-	virtual void vfn_0xa8_0053AC50(); virtual void vfn_0xac_0053AC50(); virtual void vfn_0xb0_0053AC50();
-	virtual cCityObject_0053AC50 *vfn_0xb4();
-};
+struct cISC4AutomataManager { char pad_0x000[0xa98]; int32_t occupantType; };
 class cISC4AudioSystem_0053AC50
 {
 public:
@@ -137,18 +117,13 @@ public:
 	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50();
 	virtual int32_t GetRegion(const cS3DVector3_0053AC50 &position);                              // +0x14
 };
-class cRZRandom_0053AC50
-{
-public:
-	double Rand(double low, double high);   // 0x00913A46
-};
 cISC4AudioSystem_0053AC50 *GetAudioSystem_0053AC50();         // 0x00602640
 
 extern cISTETerrain_0053AC50 *gTerrain_0053AC50;              // 0xB43CF4
 extern cISC4OccupantManager_0053AC50 *gOccupantManager_0053AC50;   // 0xB43D0C
-extern cISC4City_0053AC50 *gCity_0053AC50;                    // 0xB43CEC
+extern cISC4City *gCity_0053AC50;                    // 0xB43CEC
 extern cISC4LotManager_0053AC50 *gLotManager_0053AC50;      // 0xB43D08
-extern cRZRandom_0053AC50 gRandom_0053AC50;                   // 0xB21D78
+extern cRZRandomSuper gRandom_0053AC50;                   // 0xB21D78
 
 struct cHelicopterModel_0053AC50
 {
@@ -225,7 +200,7 @@ void cSC4Helicopter_0053AC50::DetectCollisions()
 		gOccupantManager_0053AC50->GetOccupantsOfGroup(occupants, minimum, maximum, 0x278128a0, -1);
 		if (occupants.empty())
 		{
-			int32_t occupantType = gCity_0053AC50->vfn_0xb4()->occupantType;
+			int32_t occupantType = gCity_0053AC50->GetAircraftManager()->occupantType;
 			gOccupantManager_0053AC50->GetOccupantsOfType(occupants, minimum, maximum, occupantType, -1);
 			if (occupants.empty())
 				gOccupantManager_0053AC50->GetOccupantsOfGroup(occupants, minimum, maximum, 0xc772bf98, -1);
@@ -323,15 +298,15 @@ void cSC4Helicopter_0053AC50::DetectCollisions()
 				const cS3DVector3_0053AC50 &velocity = mFlight->velocity;
 				if (!(normal.x * velocity.z - normal.z * velocity.x > 0.0f))
 					fromLeft = false;
-				float spin = (float)(gRandom_0053AC50.Rand(0.0, impact) * 3.0);
+				float spin = (float)(gRandom_0053AC50.RandomDoubleRangeUniform(0.0, impact) * 3.0);
 				if (!(mFlight->yawRate > 0.0f))
 					spin = -spin;
 				mFlight->yawRate += spin;
-				spin = (float)(gRandom_0053AC50.Rand(0.0, impact) * 3.0);
+				spin = (float)(gRandom_0053AC50.RandomDoubleRangeUniform(0.0, impact) * 3.0);
 				if (!fromLeft)
 					spin = -spin;
 				mFlight->pitchRate += spin;
-				spin = (float)(gRandom_0053AC50.Rand(0.0, impact) * 3.0);
+				spin = (float)(gRandom_0053AC50.RandomDoubleRangeUniform(0.0, impact) * 3.0);
 				if (fromLeft)
 					spin = -spin;
 				mFlight->rollRate += spin;

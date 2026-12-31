@@ -1,7 +1,7 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cRZVariant.h"
-struct cGZMessage { unsigned type, data1, data2, data3; };
+#include "cGZMessage.h"
 struct sKeyOrButtonEvent_007F3E50 { int field_0x00; int x, y; };           // data3 of message 0x1B
 class cRZCmdLine_007F3E50                                                 // TODO(layout): 0x3C bytes, opaque here
 {

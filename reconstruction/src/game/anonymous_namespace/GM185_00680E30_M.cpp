@@ -4,7 +4,7 @@
 #define GZ_UNKNOWN_NOVTABLE   // the root interface has no vtable stores in this object (see gzcom.h)
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
-// cIGZFile and cRZFile: copy of models/RZFile.h, which cannot be combined with models/RZString.h
+// cIGZFile and cRZFile: copy of cRZFile.h, which cannot be combined with models/RZString.h
 
 class cIGZFile : public cIGZUnknown
 {
@@ -12,14 +12,14 @@ public:
 	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags) = 0;
 	virtual bool IsOpen() const = 0;
 	virtual bool Close() = 0;
-	virtual int32_t Position() = 0;
-	virtual int32_t Length() = 0;
+	virtual uint32_t Position() = 0;
+	virtual uint32_t Length() = 0;
 	virtual bool SetLength(uint32_t length) = 0;
-	virtual int32_t SeekToBegin() = 0;
-	virtual int32_t SeekToEnd() = 0;
-	virtual int32_t SeekToRelativePosition(int32_t offset) = 0;
-	virtual int32_t SeekToPosition(int32_t position) = 0;
-	virtual int32_t Seek(int32_t offset, int32_t mode) = 0;
+	virtual uint32_t SeekToBegin() = 0;
+	virtual uint32_t SeekToEnd() = 0;
+	virtual uint32_t SeekToRelativePosition(int32_t offset) = 0;
+	virtual uint32_t SeekToPosition(int32_t position) = 0;
+	virtual uint32_t Seek(int32_t offset, int32_t mode) = 0;
 	virtual bool Read(void *data, uint32_t byteCount) = 0;
 	virtual bool ReadWithCount(void *data, uint32_t &byteCount) = 0;
 	virtual bool Write(const void *data, uint32_t byteCount) = 0;
@@ -61,14 +61,14 @@ public:
 	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
 	virtual bool IsOpen() const;
 	virtual bool Close();
-	virtual int32_t Position();
-	virtual int32_t Length();
+	virtual uint32_t Position();
+	virtual uint32_t Length();
 	virtual bool SetLength(uint32_t length);
-	virtual int32_t SeekToBegin();
-	virtual int32_t SeekToEnd();
-	virtual int32_t SeekToRelativePosition(int32_t offset);
-	virtual int32_t SeekToPosition(int32_t position);
-	virtual int32_t Seek(int32_t offset, int32_t mode);
+	virtual uint32_t SeekToBegin();
+	virtual uint32_t SeekToEnd();
+	virtual uint32_t SeekToRelativePosition(int32_t offset);
+	virtual uint32_t SeekToPosition(int32_t position);
+	virtual uint32_t Seek(int32_t offset, int32_t mode);
 	virtual bool Read(void *data, uint32_t byteCount);
 	virtual bool ReadWithCount(void *data, uint32_t &byteCount);
 	virtual bool Write(const void *data, uint32_t byteCount);

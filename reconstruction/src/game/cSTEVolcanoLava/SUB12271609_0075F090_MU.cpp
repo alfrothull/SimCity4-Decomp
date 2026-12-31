@@ -1,7 +1,6 @@
+#include "cIGZBuffer.h"
 // cSTEVolcanoLava_0075F090::PrepareForDisplay (0075F090): sets height, colour and opacity of the lava surface from the lava depth of
 // every vertex, starts steam where lava meets water and sets the lava rectangle to the vertices that have lava.
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 
 struct tVertexRect_0075F090 { int left, top, right, bottom; };
 struct tTerrainVertex_0075F090
@@ -30,17 +29,6 @@ public:
 
 	bool IsWaterVertex(int vertex);                          // 0x00745950
 	void PadRectangle(tVertexRect_0075F090 *rect, int margin);            // 0x00741E30, stays inside the map
-};
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_0075F090(); virtual void vfn_0x04_0075F090(); virtual void vfn_0x08_0075F090(); virtual void vfn_0x0c_0075F090();
-	virtual void vfn_0x10_0075F090(); virtual void vfn_0x14_0075F090(); virtual void vfn_0x18_0075F090(); virtual void vfn_0x1c_0075F090();
-	virtual void vfn_0x20_0075F090(); virtual void vfn_0x24_0075F090(); virtual void vfn_0x28_0075F090(); virtual void vfn_0x2c_0075F090();
-	virtual void vfn_0x30_0075F090(); virtual void vfn_0x34_0075F090(); virtual void vfn_0x38_0075F090(); virtual void vfn_0x3c_0075F090();
-	virtual void vfn_0x40_0075F090(); virtual void vfn_0x44_0075F090(); virtual void vfn_0x48_0075F090(); virtual void vfn_0x4c_0075F090();
-	virtual void vfn_0x50_0075F090();
-	virtual uint32_t GetPixel(int x, int y);                 // +0x54
 };
 // The image and its last row are set in 0x0075DF70, the other values are read in 0x0075DCE0.
 extern cIGZBuffer *DAT_00b4d4f0_0075F090;                             // lava colours, one row per step of depth

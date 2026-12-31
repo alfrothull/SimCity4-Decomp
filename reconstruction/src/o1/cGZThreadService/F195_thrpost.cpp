@@ -9,34 +9,10 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
+#include "cRZCriticalSection.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageServer2.h"
 
 class cRZThreadObj
 {
@@ -63,29 +39,6 @@ private:
 	void *data;
 };
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q);   // out of line
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);   // 0x00949ADE (out of line)
-	T *p;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
 class cIGZMessage2Standard : public cIGZMessage2
 {
 public:
@@ -158,15 +111,6 @@ public:
 	T *p;
 };
 class cIGZMessageTarget2;
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cIGZMessage2 *msg) = 0;
-	virtual bool MessagePost(cIGZMessage2 *msg, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget(cIGZMessage2 *msg, cIGZMessageTarget2 *target) = 0;
-};
 cIGZMessageServer2 *GetMessageServer2();   // 0x00913BC3
 
 class cThreadServiceState

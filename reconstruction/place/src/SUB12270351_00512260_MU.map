@@ -4,4 +4,4 @@ R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocato
 R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
 R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
-R ?_M_insert_overflow@?$vector@UcPoint2_00512260@@V?$allocator@UcPoint2_00512260@@@_STL@@@_STL@@IAEXPAUcPoint2_00512260@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@U?$SC4Point@M@@V?$allocator@U?$SC4Point@M@@@_STL@@@_STL@@IAEXPAU?$SC4Point@M@@ABU3@ABU__false_type@2@I_N@Z

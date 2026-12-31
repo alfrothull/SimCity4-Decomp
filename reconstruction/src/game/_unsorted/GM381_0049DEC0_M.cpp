@@ -3,18 +3,13 @@
 #include <vector>
 #include <deque>
 #include <new>
-typedef unsigned int uint32_t;
+#include "cRZCriticalSection.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
 struct cAllocatorHolder { cIGZAllocatorService *p; ~cAllocatorHolder(); };   // 0x411870
 extern cIGZAllocatorService *DAT_00b207e4;   // 0xB207E4
 
@@ -53,27 +48,6 @@ template <class T, class U> inline bool operator==(const ListAlloc<T> &, const L
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
 struct cTilePoint { int x, z; };
-class cISC4Occupant
-{
-public:
-	virtual void QueryInterface();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-};
-class cISC4OccupantFilter
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);   // +0x0c
-};
-class cRZCriticalSection
-{
-public:
-	virtual void vfn_0x00();
-	virtual void Lock();
-	virtual void Unlock();
-};
 // scoped lock on a critical section
 class cRZCriticalSectionLock
 {
@@ -128,7 +102,6 @@ private:
 	bool mInitialized;                                    // +0x0c
 	char pad_0x0d[7];
 	cRZCriticalSection mLock;                             // +0x14
-	char pad_0x18[4];
 	float mCityWidth, mCityDepth;                         // +0x1c
 	int mTileCountX, mTileCountZ;                         // +0x24
 	char pad_0x2c[0xc];

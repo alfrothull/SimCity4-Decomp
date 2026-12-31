@@ -1,6 +1,5 @@
 #include "sc4_mmx.h"
-
-struct SpanSurface_0084DD50 { int bits; int stride; unsigned w, h; int f4, f5; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -11,7 +10,6 @@ inline unsigned G8_0084DD50(unsigned g) { return (g + (g >> 6)) & 0xff00; }
 #define RGB565X(v) (G8_0084DD50(((v) & 0x7e0) << 5) + (((((v) & 0xf800) + 0xff0000) << 5) + ((v) & 0x1f)) * 8)
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
-struct ARGB_0084DD50 { unsigned a, r, g, b; };
 __forceinline unsigned To565_0084DD50(unsigned m)
 {
     return ((m & 0xfc00) * 8 + (m & 0xf800f8) * 0x21) >> 8;
@@ -38,11 +36,11 @@ __forceinline unsigned Blend4444_0084DD50(unsigned d, unsigned s, int a)
     unsigned rb = ((s & 0xf0f) - (d & 0xf0f)) * a + ((d & 0xffffff0f) << 4) + 0x808;
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
-__forceinline void Unpack4444_0084DD50(ARGB_0084DD50 &p, unsigned c) { p.a = (c >> 16) & 0xf000; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; }
-__forceinline unsigned Pack4444_0084DD50(ARGB_0084DD50 &p) { p.r &= 0xf00; p.r += p.a & 0xfffff000; p.r += p.b & 0xf; p.r += p.g & 0xf0; return p.r | 0xffff0000; }
-#define BODY unsigned v = *s; unsigned t = RGB565X(v); unsigned m = MulColor(EXPAND6(t), color); ARGB_0084DD50 p; Unpack4444_0084DD50(p, m); *d = (unsigned short)Blend4444_0084DD50(*d, Pack4444_0084DD50(p), m >> 28);
+__forceinline void Unpack4444_0084DD50(cPixelChannels &p, unsigned c) { p.a = (c >> 16) & 0xf000; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; }
+__forceinline unsigned Pack4444_0084DD50(cPixelChannels &p) { p.r &= 0xf00; p.r += p.a & 0xfffff000; p.r += p.b & 0xf; p.r += p.g & 0xf0; return p.r | 0xffff0000; }
+#define BODY unsigned v = *s; unsigned t = RGB565X(v); unsigned m = MulColor(EXPAND6(t), color); cPixelChannels p; Unpack4444_0084DD50(p, m); *d = (unsigned short)Blend4444_0084DD50(*d, Pack4444_0084DD50(p), m >> 28);
 #pragma code_seg(".text$0084DD50")
-extern "C" void __cdecl FUN_0084DD50_0084DD50(unsigned *spans, int count, SpanSurface_0084DD50 dst, SpanSurface_0084DD50 src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color)
+extern "C" void __cdecl FUN_0084DD50_0084DD50(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color)
 {
     do {
         unsigned a = spans[0];

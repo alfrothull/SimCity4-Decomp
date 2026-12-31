@@ -1,4 +1,6 @@
 #include <vector>
+#include "SC4Point.h"
+
 //@@block 0057E3D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,13 +13,11 @@ int __cdecl FUN_005fd480_0057E3D0(void*, u32_0057E3D0, void*);
 char __cdecl FUN_005ff510_0057E3D0(void*, u32_0057E3D0, void*);
 char __cdecl FUN_005fd3c0_0057E3D0(void*, u32_0057E3D0, void*);
 
-struct Pt_0057E3D0 { float x, y; Pt_0057E3D0() {} Pt_0057E3D0(float a, float b) : x(a), y(b) {} Pt_0057E3D0(const Pt_0057E3D0& o) : x(o.x), y(o.y) {} };
-
 struct E20_0057E3D0 { int a[5]; };
 struct Curve_0057E3D0 {
     E20_0057E3D0* b; E20_0057E3D0* e; E20_0057E3D0* c;
     char Load(const void* key, u32_0057E3D0 id);
-    long Set(std::vector<Pt_0057E3D0>* v);
+    long Set(std::vector<SC4Point<float> >* v);
     __forceinline int size() { return e - b; }
 };
 struct IRes_0057E3D0 { V1 V1 virtual void Release(); V4 virtual void* Holder(); };
@@ -67,11 +67,11 @@ void cSC4DisasterInstanceRiot_0057E3D0::ReadTuningParameters()
             (&m64)->Load(&key, 0xea400624);
             if ((&m64)->size() == 0)
             {
-                std::vector<Pt_0057E3D0> pts;
-                pts.push_back(Pt_0057E3D0(0.0f, 0.0f));
-                pts.push_back(Pt_0057E3D0(64.0f, 0.0f));
-                pts.push_back(Pt_0057E3D0(65.0f, 1.0f));
-                pts.push_back(Pt_0057E3D0(255.0f, 3.0f));
+                std::vector<SC4Point<float> > pts;
+                pts.push_back(SC4Point<float>(0.0f, 0.0f));
+                pts.push_back(SC4Point<float>(64.0f, 0.0f));
+                pts.push_back(SC4Point<float>(65.0f, 1.0f));
+                pts.push_back(SC4Point<float>(255.0f, 3.0f));
                 (&m64)->Set(&pts);
             }
             res->Release();

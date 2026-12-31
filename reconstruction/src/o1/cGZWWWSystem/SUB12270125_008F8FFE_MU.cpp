@@ -7,16 +7,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
 
 // a job record (lists at +0x40/+0x44; names inferred)
 struct sElem_008F8FFE

@@ -4,9 +4,9 @@
 #include <list>
 #include <map>
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4BudgetSimulator.h"
+#include "cISC4Lot.h"
+#include "cISC4Occupant.h"
 
 void *RZSTLAlloc_0071E2F0(unsigned size);                    // 0x0090CF54
 void RZSTLFree_0071E2F0(void *p);                            // 0x0090CF63
@@ -80,26 +80,13 @@ struct cRoute_0071E2F0                                       // 0x20 bytes, same
 typedef std::list<cRoute_0071E2F0> RouteList_0071E2F0;
 typedef std::hash_map<uint16_t, RouteList_0071E2F0::iterator> RouteCellMap_0071E2F0;
 
-
 struct cCellRect_0071E2F0
 {
 	int left, top, right, bottom;
 	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
 };
-class cISCPropertyHolder_0071E2F0;
-bool GetPropertyValue_0071E2F0(cISCPropertyHolder_0071E2F0 *holder, uint32_t id, uint32_t &value);   // 0x005FD480
-class cISC4Lot_0071E2F0
-{
-public:
-	virtual void vfn_0x00_0071E2F0(); virtual void vfn_0x04_0071E2F0(); virtual void vfn_0x08_0071E2F0();
-	virtual cISCPropertyHolder_0071E2F0 *AsPropertyHolder();                // +0x0c
-	virtual void vfn_0x10_0071E2F0(); virtual void vfn_0x14_0071E2F0(); virtual void vfn_0x18_0071E2F0(); virtual void vfn_0x1c_0071E2F0(); virtual void vfn_0x20_0071E2F0();
-	virtual void vfn_0x24_0071E2F0(); virtual void vfn_0x28_0071E2F0(); virtual void vfn_0x2c_0071E2F0(); virtual void vfn_0x30_0071E2F0(); virtual void vfn_0x34_0071E2F0();
-	virtual void GetBoundingRect(cCellRect_0071E2F0 &cells);               // +0x38
-	virtual void vfn_0x3c_0071E2F0(); virtual void vfn_0x40_0071E2F0(); virtual void vfn_0x44_0071E2F0(); virtual void vfn_0x48_0071E2F0(); virtual void vfn_0x4c_0071E2F0();
-	virtual void vfn_0x50_0071E2F0();
-	virtual void GetLocation(int &x, int &z);                          // +0x54
-};
+class cISCPropertyHolder;
+bool GetPropertyValue_0071E2F0(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
 template <class T> class cSimGrid_0071E2F0
 {
 public:
@@ -110,45 +97,20 @@ public:
 	virtual void vfn_0x50_0071E2F0(); virtual void vfn_0x54_0071E2F0(); virtual void vfn_0x58_0071E2F0(); virtual void vfn_0x5c_0071E2F0();
 	virtual std::vector<std::vector<T> > &GetData();               // +0x60
 };
-struct tBudgetItem_0071E2F0                                                     // 0x20 bytes
+struct BudgetItem                                                     // 0x20 bytes
 {
-	tBudgetItem_0071E2F0() : field_0x1c_0071E2F0(0) {}
+	BudgetItem() : field_0x1c_0071E2F0(0) {}
 	int field_0x00, field_0x04, field_0x08, field_0x0c;
 	__int64 amount;                                                // +0x10
 	uint32_t id;                                                   // +0x18
 	int field_0x1c_0071E2F0;
 };
-class cISC4BudgetSimulator_0071E2F0                                                 // the global at 0xB43D64
-{
-public:
-	virtual void vfn_0x00_0071E2F0(); virtual void vfn_0x04_0071E2F0(); virtual void vfn_0x08_0071E2F0(); virtual void vfn_0x0c_0071E2F0(); virtual void vfn_0x10_0071E2F0();
-	virtual void vfn_0x14_0071E2F0(); virtual void vfn_0x18_0071E2F0(); virtual void vfn_0x1c_0071E2F0(); virtual void vfn_0x20_0071E2F0(); virtual void vfn_0x24_0071E2F0();
-	virtual void vfn_0x28_0071E2F0(); virtual void vfn_0x2c_0071E2F0(); virtual void vfn_0x30_0071E2F0(); virtual void vfn_0x34_0071E2F0(); virtual void vfn_0x38_0071E2F0();
-	virtual void vfn_0x3c_0071E2F0(); virtual void vfn_0x40_0071E2F0(); virtual void vfn_0x44_0071E2F0(); virtual void vfn_0x48_0071E2F0(); virtual void vfn_0x4c_0071E2F0();
-	virtual void vfn_0x50_0071E2F0(); virtual void vfn_0x54_0071E2F0(); virtual void vfn_0x58_0071E2F0(); virtual void vfn_0x5c_0071E2F0(); virtual void vfn_0x60_0071E2F0();
-	virtual void vfn_0x64_0071E2F0(); virtual void vfn_0x68_0071E2F0(); virtual void vfn_0x6c_0071E2F0(); virtual void vfn_0x70_0071E2F0(); virtual void vfn_0x74_0071E2F0();
-	virtual void vfn_0x78_0071E2F0(); virtual void vfn_0x7c_0071E2F0(); virtual void vfn_0x80_0071E2F0(); virtual void vfn_0x84_0071E2F0(); virtual void vfn_0x88_0071E2F0();
-	virtual void vfn_0x8c_0071E2F0(); virtual void vfn_0x90_0071E2F0(); virtual void vfn_0x94_0071E2F0(); virtual void vfn_0x98_0071E2F0(); virtual void vfn_0x9c_0071E2F0();
-	virtual void vfn_0xa0_0071E2F0(); virtual void vfn_0xa4_0071E2F0(); virtual void vfn_0xa8_0071E2F0(); virtual void vfn_0xac_0071E2F0(); virtual void vfn_0xb0_0071E2F0();
-	virtual void vfn_0xb4_0071E2F0(); virtual void vfn_0xb8_0071E2F0(); virtual void vfn_0xbc_0071E2F0(); virtual void vfn_0xc0_0071E2F0(); virtual void vfn_0xc4_0071E2F0();
-	virtual void vfn_0xc8_0071E2F0();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_0071E2F0 *holder, uint32_t type, tBudgetItem_0071E2F0 &item);   // +0xcc
-	virtual void vfn_0xd0_0071E2F0(); virtual void vfn_0xd4_0071E2F0(); virtual void vfn_0xd8_0071E2F0(); virtual void vfn_0xdc_0071E2F0();
-	virtual void RemoveBudgetItemFromBudget(cISCPropertyHolder_0071E2F0 *holder, uint32_t id);                     // +0xe0
-};
-extern cISC4BudgetSimulator_0071E2F0 *DAT_00b43d64_0071E2F0;
+extern cISC4BudgetSimulator *DAT_00b43d64_0071E2F0;
 
-class cISC4Occupant_0071E2F0
-{
-public:
-	virtual void vfn_0x00_0071E2F0();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();                                    // +0x08
-};
 struct tSwitchRule_0071E2F0 { uint8_t kind; uint8_t edges[5]; uint16_t from, to; };
 struct tTransitSwitch_0071E2F0                                                  // 0x34 bytes, value of the map of 0x007188A0, as in 0x00723AF0
 {
-	cISC4Occupant_0071E2F0 *building;
+	cISC4Occupant *building;
 	char pad_0x04[0x1c - 4];
 	std::vector<tSwitchRule_0071E2F0> rules;                                // +0x1c
 	char pad_0x28[0x34 - 0x28];
@@ -163,7 +125,7 @@ typedef std::multimap<uint32_t, tCellPosition_0071E2F0> LotCellMap_0071E2F0;
 class cSC4TrafficSimulator_0071E2F0
 {
 public:
-	void DoLotDeactivated(cISC4Lot_0071E2F0 *lot);
+	void DoLotDeactivated(cISC4Lot *lot);
 	void DoConnectionsChanged_0071E2F0(int left, int top, int right, int bottom);   // 0x0071A860
 private:
 	char pad_0x000[0x4c];
@@ -193,7 +155,7 @@ private:
 };
 
 #pragma code_seg(".text$0071E2F0")
-void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot_0071E2F0 *lot)
+void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot *lot)
 {
 	if (!lot)
 		return;
@@ -212,7 +174,7 @@ void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot_0071E2F0 *lot)
 		}
 	}
 	cCellRect_0071E2F0 cells;
-	lot->GetBoundingRect(cells);
+	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 	std::vector<std::vector<uint32_t> > &junctionIds = switchIds->GetData();
 	uint32_t junctionId = junctionIds[cells.left][cells.top];   // read once, before the table (0x0071E3CF)
 	JunctionMap_0071E2F0::iterator junction = switches.find(junctionId);
@@ -231,14 +193,14 @@ void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot_0071E2F0 *lot)
 		}
 		DoConnectionsChanged_0071E2F0(cells.left - 1, cells.top - 1, cells.right + 1, cells.bottom + 1);
 	}
-	cISC4BudgetSimulator_0071E2F0 *budget = DAT_00b43d64_0071E2F0;
-	tBudgetItem_0071E2F0 item;
-	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0xca550301, item))
+	cISC4BudgetSimulator *budget = DAT_00b43d64_0071E2F0;
+	BudgetItem item;
+	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0xca550301, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
 	{
 		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.id);
 		mMonthlyCost -= item.amount;
 	}
-	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0x0c3bf549, item))
+	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0x0c3bf549, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
 		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.id);
 	if (mState != 10)
 	{

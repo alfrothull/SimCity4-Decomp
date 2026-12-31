@@ -1,9 +1,8 @@
-// @place 00832870 ?Blit_00832870@@YAXPAIHUSurf_00832870@@1UPar_00832870@@@Z
-struct Surf_00832870 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_00832870 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
+// @place 00832870 ?Blit_00832870@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
+#include "GZDrawSoftRender.h"
 
 inline unsigned Conv_00832870(unsigned c) { unsigned t = ((c & 0xf00) << 3) + ((c & 0xf0) << 2) + ((c & 0xf) << 1) + (c & 0x8000); return t + ((t >> 4) & 0x421); }
-void __cdecl Blit_00832870(unsigned* spans, int n, Surf_00832870 dst, Surf_00832870 src, Par_00832870 p)
+void __cdecl Blit_00832870(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
         unsigned s = spans[0];
@@ -11,15 +10,15 @@ void __cdecl Blit_00832870(unsigned* spans, int n, Surf_00832870 dst, Surf_00832
         spans += 2;
         unsigned x = s & 0xffff;
         unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned short* row = (unsigned short*)(src.base + ((y * p.a3 + p.y) >> 16) * src.pitch);
-        unsigned sx = x * p.a2 + p.x;
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned short* row = (unsigned short*)(src.bits + ((y * p.dv + p.v) >> 16) * src.stride);
+        unsigned sx = x * p.du + p.u;
         for (unsigned len = e - s; len; --len) {
             unsigned v = row[sx >> 16];
-            if ((v & 0xfff) != p.c)
+            if ((v & 0xfff) != p.colorKey)
             *d = (unsigned short)Conv_00832870(v);
             d++;
-            sx += p.a2;
+            sx += p.du;
         }
     } while (--n);
 }

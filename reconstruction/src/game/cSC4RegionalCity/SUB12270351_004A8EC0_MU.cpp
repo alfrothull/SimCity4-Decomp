@@ -2,36 +2,13 @@
 #include <new>
 #include <list>
 #include <vector>
+#include "cRZAutoRefCount.h"
+#include "cISC4App.h"
+#include "cISC4NeighborDeal.h"
+#include "cISC4Region.h"
+#include "gzcom.h"
 
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned int iid, void **out);
-    virtual unsigned int AddRef();
-    virtual unsigned int Release();
-};
-class cISC4NeighborDeal_004A8EC0 : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c_004A8EC0();
-    virtual void GetRegionCellOnCitySideOfConnection(int *x, int *z);          // +0x10
-    virtual void vfn_0x14_004A8EC0();
-    virtual void GetRegionCellOnOtherSideOfConnection(int *x, int *z);         // +0x18
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount(T *object) : p(object) { p->AddRef(); }
-    cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { p->AddRef(); }
-    ~cRZAutoRefCount() { p->Release(); }
-    operator T *() const { return p; }
-
-private:
-    T *p;
-};
-
-typedef cRZAutoRefCount<cISC4NeighborDeal_004A8EC0> DealRef_004A8EC0;
+typedef cRZAutoRefCount<cISC4NeighborDeal> DealRef_004A8EC0;
 
 // codegen-only: the two PushBack members below are push_back of the STL containers with __forceinline. The binary expands every
 // call; the plain push_back of std::list and std::vector stays a call here (137 lines off, as plain inline members also 137).
@@ -65,32 +42,9 @@ struct DealIteratorVector_004A8EC0 : std::vector<DealList_004A8EC0::iterator>
     }
 };
 
-class cSC4RegionCityGrid_004A8EC0
-{
-public:
-    virtual void vfn_0x00_004A8EC0(); virtual void vfn_0x04_004A8EC0(); virtual void vfn_0x08_004A8EC0(); virtual void vfn_0x0c_004A8EC0();
-    virtual void vfn_0x10_004A8EC0(); virtual void vfn_0x14_004A8EC0(); virtual void vfn_0x18_004A8EC0(); virtual void vfn_0x1c_004A8EC0();
-    virtual void vfn_0x20_004A8EC0(); virtual void vfn_0x24_004A8EC0(); virtual void vfn_0x28_004A8EC0();
-    virtual void **Lookup(int x, int z);                // +0x2c, cell of the grid: the city that covers it
-};
-class cISC4App_004A8EC0
-{
-public:
-    virtual void vfn_0x00_004A8EC0(); virtual void vfn_0x04_004A8EC0(); virtual void vfn_0x08_004A8EC0(); virtual void vfn_0x0c_004A8EC0();
-    virtual void vfn_0x10_004A8EC0(); virtual void vfn_0x14_004A8EC0(); virtual void vfn_0x18_004A8EC0(); virtual void vfn_0x1c_004A8EC0();
-    virtual void vfn_0x20_004A8EC0(); virtual void vfn_0x24_004A8EC0(); virtual void vfn_0x28_004A8EC0(); virtual void vfn_0x2c_004A8EC0();
-    virtual void vfn_0x30_004A8EC0(); virtual void vfn_0x34_004A8EC0(); virtual void vfn_0x38_004A8EC0(); virtual void vfn_0x3c_004A8EC0();
-    virtual void vfn_0x40_004A8EC0(); virtual void vfn_0x44_004A8EC0(); virtual void vfn_0x48_004A8EC0(); virtual void vfn_0x4c_004A8EC0();
-    virtual void vfn_0x50_004A8EC0(); virtual void vfn_0x54_004A8EC0(); virtual void vfn_0x58_004A8EC0(); virtual void vfn_0x5c_004A8EC0();
-    virtual void vfn_0x60_004A8EC0(); virtual void vfn_0x64_004A8EC0(); virtual void vfn_0x68_004A8EC0(); virtual void vfn_0x6c_004A8EC0();
-    virtual void vfn_0x70_004A8EC0(); virtual void vfn_0x74_004A8EC0(); virtual void vfn_0x78_004A8EC0(); virtual void vfn_0x7c_004A8EC0();
-    virtual void vfn_0x80_004A8EC0(); virtual void vfn_0x84_004A8EC0(); virtual void vfn_0x88_004A8EC0();
-    virtual cSC4RegionCityGrid_004A8EC0 *GetRegion();          // +0x8c
-    virtual void *GetRegionalCity();                     // +0x90
-};
 extern void *DAT_00b43cec_004A8EC0;
 extern void *DAT_00b43d8c_004A8EC0;
-extern cISC4App_004A8EC0 *DAT_00b43c94_004A8EC0;
+extern cISC4App *DAT_00b43c94_004A8EC0;
 
 class cSC4RegionalCity_004A8EC0
 {
@@ -103,18 +57,18 @@ void cSC4RegionalCity_004A8EC0::ExtractLocalDeals(DealList_004A8EC0 *deals, Deal
 {
     if (DAT_00b43cec_004A8EC0 && DAT_00b43d8c_004A8EC0)
     {
-        cSC4RegionCityGrid_004A8EC0 *grid = DAT_00b43c94_004A8EC0->GetRegion();
+        cISC4Region *grid = DAT_00b43c94_004A8EC0->GetRegion();
         void *currentCity = DAT_00b43c94_004A8EC0->GetRegionalCity();
         DealList_004A8EC0::iterator it = deals->begin();
         DealIteratorVector_004A8EC0 toErase;
         for (; it != deals->end(); ++it)
         {
-            cISC4NeighborDeal_004A8EC0 *deal = *it;
+            cISC4NeighborDeal *deal = *it;
             int x, z;
-            deal->GetRegionCellOnCitySideOfConnection(&x, &z);
-            void **first = grid->Lookup(x, z);
-            deal->GetRegionCellOnOtherSideOfConnection(&x, &z);
-            void **second = grid->Lookup(x, z);
+            deal->GetRegionCellOnCitySideOfConnection(x, z);
+            void **first = reinterpret_cast<void **>(grid->GetCity(x, z));
+            deal->GetRegionCellOnOtherSideOfConnection(x, z);
+            void **second = reinterpret_cast<void **>(grid->GetCity(x, z));
             if (first && second)
             {
                 if ((this != currentCity && ((*first == currentCity && *second == this) || (*first == this && *second == currentCity)))

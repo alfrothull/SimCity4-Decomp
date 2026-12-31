@@ -1,6 +1,10 @@
 typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
+
+
+
+
 #include "cRZAutoRefCount.h"
 
 struct cI12c

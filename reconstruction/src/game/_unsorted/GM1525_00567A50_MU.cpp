@@ -1,5 +1,6 @@
 // cSC4Watercraft::DoFollowingTick: a boat that is towed turns towards the stern of its leader and is pulled along behind it.
 #include <math.h>
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt, sin, cos, acos)
 
 // codegen-only: __forceinline on three members of cS3DMatrix3, as in 0055E550, where the plain forms were
@@ -81,12 +82,6 @@ inline float Clamp(float value, float low, float high)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cISTETerrain
-{
-public:
-	V16 V4 V4 V4 V1
-	virtual float GetSeaLevel();                                                           // +0x74
-};
 extern cISTETerrain *DAT_00b43cf4;
 
 class cSC4Watercraft

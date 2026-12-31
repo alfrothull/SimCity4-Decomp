@@ -2,62 +2,17 @@
 // (intersections or not) the under texture and the variation for their most common zone type and wealth.
 #include <hash_set>
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
 
-class cISC4NetworkOccupant_0060EF40
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual bool IsUsable();                              // +0x4c
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void SetVariation(int variation);              // +0x6c
-	virtual void vfn_0x70();
-	virtual void SetUnderTexture(int texture);                 // +0x74
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual uint32_t GetEdgeTypesFlag(int networkType);  // +0x98, one byte per side
-	virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
-	virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8();
-	virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
-	virtual bool IsIntersection();                           // +0xdc
-};
-class cISC4TrafficNetwork_0060EF40
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4NetworkOccupant_0060EF40 *FindNetworkTile(int x, int z, int flags, bool unknown);   // +0x20
+	virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, int flags, bool unknown);   // +0x20
 };
-class cISC4City_0060EF40
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual cISC4TrafficNetwork_0060EF40 *GetTrafficNetwork();            // +0xa0
-	virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8();
-	virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0();
-	virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8();
-	virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100();
-	virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118();
-	virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130();
-	virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148();
-	virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160();
-	virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int CellCountX();                         // +0x174
-	virtual int CellCountZ();                         // +0x178
-};
-extern cISC4City_0060EF40 *DAT_00b43cec_0060EF40;
+extern cISC4City *DAT_00b43cec_0060EF40;
 extern const int kSideStepX_00AA7858_0060EF40[4];
 extern const int kSideStepZ_00AA7878_0060EF40[4];
 extern const int kUnderTextures_00AA7758[16][4];
@@ -86,7 +41,7 @@ public:
 	void UpdateGroup(int x, int z);
 
 private:
-	void UpdateLot(cISC4NetworkOccupant_0060EF40 *tile, int x, int z, int zoneType, int wealth);   // 0x0060E2D0
+	void UpdateLot(cISC4NetworkOccupant *tile, int x, int z, int zoneType, int wealth);   // 0x0060E2D0
 
 	char pad_0x04[0x74 - 4];
 	tCellSet_0060EF40 mPendingCells;                              // +0x74
@@ -95,14 +50,14 @@ private:
 #pragma code_seg(".text$0060EF40")
 void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 {
-	cISC4TrafficNetwork_0060EF40 *network = DAT_00b43cec_0060EF40->GetTrafficNetwork();
+	cISC4TrafficNetwork *network = DAT_00b43cec_0060EF40->GetTrafficNetwork();
 	tCellSet_0060EF40 todo;
 	tCellSet_0060EF40 same;
 	tCellSet_0060EF40 other;
 	std::vector<int> zoneTypeCounts(16);
 	std::vector<int> wealthCounts(4);
 	cSC4CellRect_0060EF40 city(0, 0, DAT_00b43cec_0060EF40->CellCountX(), DAT_00b43cec_0060EF40->CellCountZ());
-	cISC4NetworkOccupant_0060EF40 *firstTile = network->FindNetworkTile(x, z, 0x40, true);
+	cISC4NetworkOccupant *firstTile = network->FindNetworkTile(x, z, 0x40, true);
 	if (!firstTile)
 		return;
 	bool isIntersection = firstTile->IsIntersection();
@@ -114,7 +69,7 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 		todo.erase(todo.begin());
 		int cellX = key >> 8;
 		int cellZ = key & 0xff;
-		cISC4NetworkOccupant_0060EF40 *tile = network->FindNetworkTile(cellX, cellZ, 0x40, true);
+		cISC4NetworkOccupant *tile = network->FindNetworkTile(cellX, cellZ, 0x40, true);
 		if (tile)
 		{
 			if (tile->IsIntersection() == isIntersection)
@@ -173,7 +128,7 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 		uint16_t cellKey = *it;
 		int cellX = cellKey >> 8;
 		int cellZ = cellKey & 0xff;
-		cISC4NetworkOccupant_0060EF40 *tile = network->FindNetworkTile(cellX, cellZ, 0x40, true);
+		cISC4NetworkOccupant *tile = network->FindNetworkTile(cellX, cellZ, 0x40, true);
 		if (tile && tile->IsUsable())
 		{
 			tile->SetUnderTexture(underTexture);

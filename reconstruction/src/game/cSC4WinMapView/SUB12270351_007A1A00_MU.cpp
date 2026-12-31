@@ -5,77 +5,17 @@
 #include <stddef.h>
 #include <new>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4EffectsManager.h"
 
 // the shared header version plus the copy assignment, which this function calls out of line
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)   // 0x54DB10
-	{
-		if (this != &other)
-			*this = other.p;
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()   // 0x4F20A0
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-struct cIGZFramework {
-	virtual void vfn_0x00_007A1A00(); virtual void vfn_0x04_007A1A00(); virtual void vfn_0x08_007A1A00(); virtual void vfn_0x0c_007A1A00(); virtual void vfn_0x10_007A1A00();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_007A1A00 {
-	virtual void vfn_0x00_007A1A00(); virtual void vfn_0x04_007A1A00(); virtual void vfn_0x08_007A1A00();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_007A1A00 { cIGZAllocatorService_007A1A00 *p; ~AllocHold_007A1A00(); };   // 0x411870
-extern cIGZAllocatorService_007A1A00 *DAT_00b207e4_007A1A00;   // 0xB207E4
+struct AllocHold_007A1A00 { cIGZAllocatorService *p; ~AllocHold_007A1A00(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_007A1A00;   // 0xB207E4
 
 template <class T> class ListAlloc_007A1A00
 {
@@ -89,7 +29,7 @@ public:
 	template <class U> ListAlloc_007A1A00(const ListAlloc_007A1A00<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_007A1A00 *Service_007A1A00()
+	static cIGZAllocatorService *Service_007A1A00()
 	{
 		if (DAT_00b207e4_007A1A00 == 0)
 		{
@@ -204,7 +144,6 @@ struct cISC4PollutionSimulator_007A1A00 { V16 V16 V4 V4 V4 V1 V1 virtual void Ge
 struct cSim_B43DA0_007A1A00 { V16 V4 V4 V1 virtual void GetOccupants(OccupantList_007A1A00 &); };
 struct cSim_B43D94_007A1A00 { V16 V4 V4 V4 virtual void GetOccupants(OccupantList_007A1A00 &); };
 struct cISTETerrain_007A1A00 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };
-struct cISC4EffectsManager_007A1A00 { V4 V1 V1 V1 virtual bool CreateVisualEffect(const char *name, void **effect); };
 
 struct cISC4OccupantFilter_007A1A00 : cIGZUnknown
 {
@@ -249,7 +188,7 @@ struct cISC4ZoneManager_007A1A00 { V4 V1 virtual cISC4SimGrid_007A1A00 *GetZoneG
 extern cISC4FireProtectionSimulator_007A1A00 *gB43D78_007A1A00; extern cSim_B43D98_007A1A00 *gB43D98_007A1A00; extern cSim_B43DA4_007A1A00 *gB43DA4_007A1A00; extern cSim_B43D70_007A1A00 *gB43D70_007A1A00;
 extern cISC4PollutionSimulator_007A1A00 *gB43D9C_007A1A00; extern cSim_B43DA0_007A1A00 *gB43DA0_007A1A00; extern cSim_B43D94_007A1A00 *gB43D94_007A1A00; extern cSim_B43D94_007A1A00 *gB43DA8_007A1A00;
 extern cISTETerrain_007A1A00 *gTerrain_007A1A00;                    // 0xB43CF4
-extern cISC4EffectsManager_007A1A00 *gEffectsManager_007A1A00;      // 0xB43D1C
+extern cISC4EffectsManager *gEffectsManager_007A1A00;      // 0xB43D1C
 extern cISC4OccupantManager_007A1A00 *gOccupantManager_007A1A00;    // 0xB43D0C
 extern cISC4ZoneManager_007A1A00 *DAT_00b43d14_007A1A00;
 
@@ -343,9 +282,9 @@ bool cSC4WinMapView_007A1A00::UpdateHighlights()
 				highlight.pos.y = gTerrain_007A1A00->GetAltitude(highlight.pos.x, highlight.pos.z);
 				if (!effectName.empty())
 				{
-					cISC4EffectsManager_007A1A00 *effectsManager = gEffectsManager_007A1A00;
+					cISC4EffectsManager *effectsManager = gEffectsManager_007A1A00;
 					const char *name = effectName.c_str();
-					if (effectsManager->CreateVisualEffect(name, effect.AsPPVoid()))
+					if (effectsManager->CreateVisualEffect(name, reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid())))
 					{
 						cS3DTransform_007A1A00 transform;
 						transform.SetPosition(highlight.pos);

@@ -5,7 +5,9 @@
 #include <set>
 #include <vector>
 #include <math.h>
-struct cISCPropertyHolder_006ABB50_006ABB50;
+#include "cISC4BudgetSimulator.h"
+#include "cISC4LineItem.h"
+struct cISCPropertyHolder;
 // record filled by the budget simulator, one per department an object belongs to
 struct ObjectBudgetInfo_006ABB50_006ABB50 {
     unsigned long budgetGroup;
@@ -16,42 +18,15 @@ struct ObjectBudgetInfo_006ABB50_006ABB50 {
     int field_0x18;
     float fundingPercentage;
 };
-struct cISC4LineItem_006ABB50_006ABB50 {
-    virtual void vfn_0x00_006ABB50(); virtual void vfn_0x04_006ABB50(); virtual void vfn_0x08_006ABB50(); virtual void vfn_0x0c_006ABB50();
-    virtual int GetType();                      // +0x10
-    virtual void vfn_0x14_006ABB50(); virtual void vfn_0x18_006ABB50(); virtual void vfn_0x1c_006ABB50();
-    virtual void vfn_0x20_006ABB50(); virtual void vfn_0x24_006ABB50();
-    virtual __int64 GetFullExpenses();           // +0x28
-    virtual __int64 GetCurrentExpenses();        // +0x2c
-    virtual void vfn_0x30_006ABB50(); virtual void vfn_0x34_006ABB50(); virtual void vfn_0x38_006ABB50(); virtual void vfn_0x3c_006ABB50();
-    virtual void vfn_0x40_006ABB50(); virtual void vfn_0x44_006ABB50(); virtual void vfn_0x48_006ABB50();
-    virtual bool IsLocalFundingItem();                    // +0x4c
-};
-struct cSC4LineItem_006ABB50_006ABB50 : cISC4LineItem_006ABB50_006ABB50 {
+struct cSC4LineItem_006ABB50_006ABB50 : cISC4LineItem {
     char pad_0x04[0x3c];
     __int64 currentExpense;                     // +0x40
 };
-struct cISC4BudgetSimulator_006ABB50_006ABB50 {
-    virtual void vfn_0x00_006ABB50(); virtual void vfn_0x04_006ABB50(); virtual void vfn_0x08_006ABB50(); virtual void vfn_0x0c_006ABB50();
-    virtual void vfn_0x10_006ABB50(); virtual void vfn_0x14_006ABB50(); virtual void vfn_0x18_006ABB50(); virtual void vfn_0x1c_006ABB50();
-    virtual void vfn_0x20_006ABB50(); virtual void vfn_0x24_006ABB50(); virtual void vfn_0x28_006ABB50(); virtual void vfn_0x2c_006ABB50();
-    virtual void vfn_0x30_006ABB50(); virtual void vfn_0x34_006ABB50(); virtual void vfn_0x38_006ABB50(); virtual void vfn_0x3c_006ABB50();
-    virtual void vfn_0x40_006ABB50(); virtual void vfn_0x44_006ABB50(); virtual void vfn_0x48_006ABB50(); virtual void vfn_0x4c_006ABB50();
-    virtual void vfn_0x50_006ABB50(); virtual void vfn_0x54_006ABB50(); virtual void vfn_0x58_006ABB50(); virtual void vfn_0x5c_006ABB50();
-    virtual void vfn_0x60_006ABB50(); virtual void vfn_0x64_006ABB50(); virtual void vfn_0x68_006ABB50(); virtual void vfn_0x6c_006ABB50();
-    virtual void vfn_0x70_006ABB50(); virtual void vfn_0x74_006ABB50(); virtual void vfn_0x78_006ABB50(); virtual void vfn_0x7c_006ABB50();
-    virtual void vfn_0x80_006ABB50(); virtual void vfn_0x84_006ABB50(); virtual void vfn_0x88_006ABB50(); virtual void vfn_0x8c_006ABB50();
-    virtual void vfn_0x90_006ABB50(); virtual void vfn_0x94_006ABB50(); virtual void vfn_0x98_006ABB50(); virtual void vfn_0x9c_006ABB50();
-    virtual void vfn_0xa0_006ABB50(); virtual void vfn_0xa4_006ABB50(); virtual void vfn_0xa8_006ABB50(); virtual void vfn_0xac_006ABB50();
-    virtual void vfn_0xb0_006ABB50(); virtual void vfn_0xb4_006ABB50(); virtual void vfn_0xb8_006ABB50(); virtual void vfn_0xbc_006ABB50();
-    virtual void vfn_0xc0_006ABB50(); virtual void vfn_0xc4_006ABB50();
-    virtual void GetBudgetItemInfo(cISCPropertyHolder_006ABB50_006ABB50 *object, std::vector<ObjectBudgetInfo_006ABB50_006ABB50> &info);   // +0xc8
-};
-extern cISC4BudgetSimulator_006ABB50_006ABB50 *DAT_00b43d64_006ABB50;
+extern cISC4BudgetSimulator *DAT_00b43d64_006ABB50;
 
 typedef std::map<unsigned long, cSC4LineItem_006ABB50_006ABB50 *> LineItemMap_006ABB50_006ABB50;
 typedef std::map<unsigned long, __int64> ExpenseMap_006ABB50_006ABB50;
-typedef std::set<std::pair<cISCPropertyHolder_006ABB50_006ABB50 *, unsigned long> > FundedObjectSet_006ABB50_006ABB50;
+typedef std::set<std::pair<cISCPropertyHolder *, unsigned long> > FundedObjectSet_006ABB50_006ABB50;
 
 struct cSC4DepartmentBudget_006ABB50_006ABB50 {
     virtual void vfn_0x00_006ABB50(); virtual void vfn_0x04_006ABB50(); virtual void vfn_0x08_006ABB50(); virtual void vfn_0x0c_006ABB50();
@@ -87,7 +62,7 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
     for (FundedObjectSet_006ABB50_006ABB50::iterator object = fundedObjects.begin(), last = fundedObjects.end(); object != last; ++object)
     {
         std::vector<ObjectBudgetInfo_006ABB50_006ABB50> infos;
-        DAT_00b43d64_006ABB50->GetBudgetItemInfo(object->first, infos);
+        DAT_00b43d64_006ABB50->GetBudgetItemInfo(object->first, reinterpret_cast<std::vector<cISC4BudgetSimulator::BudgetItem> &>(infos));
         for (std::vector<ObjectBudgetInfo_006ABB50_006ABB50>::iterator info = infos.begin(), lastInfo = infos.end(); info != lastInfo; ++info)
         {
             if (info->budgetGroup == budgetGroup)

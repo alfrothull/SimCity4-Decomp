@@ -7,17 +7,8 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cIGZServiceC1085722;   // service 0x64063387
 class cIGZService652294C7;   // service 0x04FA845B

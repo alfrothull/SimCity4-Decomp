@@ -4,6 +4,9 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
 #include "cRZString.h"   // its constructor from cIGZString is 0x0040AE00, its destructor 0x00414250
+#include "cIGZWinGen.h"
+#include "cISC4App.h"
+#include "cISC4View3DWin.h"
 
 class cSC4TutorialTask_00443BD0 : public cIGZUnknown
 {
@@ -33,31 +36,8 @@ public:
 extern cSC4TutorialProgress_00443BD0 *gTutorialProgress_00443BD0;   // 0x00B20E88
 struct cTutorialEntry_00443BD0 { int pad_0x00; int pad_0x04; int firstTask; int taskCount; };
 class cSC4TutorialRegistry_00443BD0 { public: cTutorialEntry_00443BD0 *GetTutorial(int id); };
-class cISC4App_00443BD0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00443BD0(); virtual void vfn_0x10_00443BD0(); virtual void vfn_0x14_00443BD0(); virtual void vfn_0x18_00443BD0(); virtual void vfn_0x1c_00443BD0(); virtual void vfn_0x20(); virtual void vfn_0x24_00443BD0(); virtual void vfn_0x28_00443BD0(); virtual void vfn_0x2c_00443BD0();
-	virtual void vfn_0x30_00443BD0(); virtual void vfn_0x34_00443BD0(); virtual void vfn_0x38_00443BD0(); virtual void vfn_0x3c_00443BD0(); virtual void vfn_0x40_00443BD0(); virtual void vfn_0x44_00443BD0(); virtual void vfn_0x48_00443BD0(); virtual void vfn_0x4c_00443BD0(); virtual void vfn_0x50_00443BD0(); virtual void vfn_0x54_00443BD0(); virtual void vfn_0x58_00443BD0(); virtual void vfn_0x5c_00443BD0();
-	virtual void vfn_0x60_00443BD0(); virtual void vfn_0x64_00443BD0(); virtual void vfn_0x68(); virtual void vfn_0x6c_00443BD0(); virtual void vfn_0x70_00443BD0(); virtual void vfn_0x74_00443BD0(); virtual void vfn_0x78_00443BD0(); virtual void vfn_0x7c_00443BD0(); virtual void vfn_0x80_00443BD0(); virtual void vfn_0x84_00443BD0(); virtual void vfn_0x88_00443BD0(); virtual void vfn_0x8c_00443BD0();
-	virtual void vfn_0x90_00443BD0(); virtual void vfn_0x94_00443BD0(); virtual void vfn_0x98_00443BD0(); virtual void vfn_0x9c_00443BD0(); virtual void vfn_0xa0_00443BD0(); virtual void vfn_0xa4_00443BD0(); virtual void vfn_0xa8_00443BD0(); virtual void vfn_0xac_00443BD0(); virtual void vfn_0xb0_00443BD0(); virtual void vfn_0xb4_00443BD0(); virtual void vfn_0xb8_00443BD0(); virtual void vfn_0xbc_00443BD0();
-	virtual void vfn_0xc0_00443BD0();
-	virtual cSC4TutorialRegistry_00443BD0 *GetTutorialRegistry();   // +0xc4
-};
-extern cISC4App_00443BD0 *gSC4App_00443BD0;   // 0x00B43C94
-class cISC4View3DWin_00443BD0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00443BD0(); virtual void vfn_0x10_00443BD0(); virtual void vfn_0x14_00443BD0(); virtual void vfn_0x18_00443BD0(); virtual void vfn_0x1c_00443BD0();
-	virtual void vfn_0x20(uint32_t id);   // +0x20
-	virtual void vfn_0x24_00443BD0(); virtual void vfn_0x28_00443BD0(); virtual void vfn_0x2c_00443BD0(); virtual void vfn_0x30_00443BD0(); virtual void vfn_0x34_00443BD0(); virtual void vfn_0x38_00443BD0(); virtual void vfn_0x3c_00443BD0(); virtual void vfn_0x40_00443BD0(); virtual void vfn_0x44_00443BD0(); virtual void vfn_0x48_00443BD0(); virtual void vfn_0x4c_00443BD0(); virtual void vfn_0x50_00443BD0(); virtual void vfn_0x54_00443BD0(); virtual void vfn_0x58_00443BD0(); virtual void vfn_0x5c_00443BD0(); virtual void vfn_0x60_00443BD0(); virtual void vfn_0x64_00443BD0();
-	virtual void vfn_0x68(uint32_t id);   // +0x68
-};
-extern cISC4View3DWin_00443BD0 *gView3DWin_00443BD0;   // 0x00B43DC4
-class cIGZWinGen_00443BD0 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // +0x0c
-};
+extern cISC4App *gSC4App_00443BD0;   // 0x00B43C94
+extern cISC4View3DWin *gView3DWin_00443BD0;   // 0x00B43DC4
 class cISC4Sound_00443BD0 : public cIGZUnknown
 {
 public:
@@ -76,7 +56,7 @@ private:
 	void SetTutorialText_00443BD0(const cRZString &text);  // 0x00443930
 	void ShowImage_00443BD0(int type, int a, int b, int c, int d);   // 0x00442200
 	char pad_0x04[0x10 - 4];
-	cRZAutoRefCount<cIGZWinGen_00443BD0> mpWindow;      // +0x10
+	cRZAutoRefCount<cIGZWinGen> mpWindow;      // +0x10
 	cRZAutoRefCount<cIGZWin> mpTextWindow;  // +0x14
 	cRZAutoRefCount<cIGZWin> mpNextButton;  // +0x18
 	char pad_0x1c[0x2c - 0x1c];
@@ -100,7 +80,7 @@ void cSC4TutorialUIWinProc_00443BD0::MoveToNextTask()
 		if (progress)
 		{
 			int tutorialID = progress->GetTutorialID();
-			cSC4TutorialRegistry_00443BD0 *registry = gSC4App_00443BD0->GetTutorialRegistry();
+			cSC4TutorialRegistry_00443BD0 *registry = reinterpret_cast<cSC4TutorialRegistry_00443BD0 *>(gSC4App_00443BD0->GetTutorialRegistry());
 			cTutorialEntry_00443BD0 *entry = registry->GetTutorial(tutorialID);
 			int last = entry->taskCount + entry->firstTask - 1;
 			int first = entry->firstTask - 1;
@@ -109,7 +89,7 @@ void cSC4TutorialUIWinProc_00443BD0::MoveToNextTask()
 			if (next < count && next > 0 && next < last)
 			{
 				if (task_00443BD0->GetType() != 8)
-					gView3DWin_00443BD0->vfn_0x68(0);
+					gView3DWin_00443BD0->RemoveCurrentViewInputControl(0);
 				if (mpSound)
 				{
 					mpSound->Stop(-1, 0, 0);
@@ -127,8 +107,8 @@ void cSC4TutorialUIWinProc_00443BD0::MoveToNextTask()
 						cRZString text(*task_00443BD0->GetText());
 						SetTutorialText_00443BD0(text);
 					}
-					cISC4View3DWin_00443BD0 *view = gView3DWin_00443BD0;
-					view->vfn_0x20(task_00443BD0->GetPictureID());
+					cISC4View3DWin *view = gView3DWin_00443BD0;
+					view->SetZoom(task_00443BD0->GetPictureID());
 					task_00443BD0->Reset();
 				}
 				int x = task_00443BD0->GetX() + mPosition.x;

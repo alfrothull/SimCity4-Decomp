@@ -1,14 +1,15 @@
 //@@block 007DCC10
+#include "cS3DVector2.h"
+
 struct G1281A_CC10 { virtual void a0(); G1281A_CC10() {} };
 struct G1281R_CC10 { virtual void r0(); int m; G1281R_CC10(); };
 #include <vector>
 struct G1281C_CC10 { unsigned v; G1281C_CC10(unsigned a) : v(a) {} };
-struct G1281V_CC10 { float x, y; G1281V_CC10(float a, float b) : x(a), y(b) {} };
 struct G1281W_CC10 { float x, y; unsigned col; G1281W_CC10() { col = 0x80c000c0; x = 0.0625f; y = 0.0625f; } };
 struct G1281D_CC10 : G1281A_CC10, G1281R_CC10 {
     char c, d, e, f;
     std::vector<int> v10;
-    G1281V_CC10 s1c;
+    cS3DVector2 s1c;
     G1281W_CC10 s24;
     int m30, m34, m38, m3c, m40;
     char b44;

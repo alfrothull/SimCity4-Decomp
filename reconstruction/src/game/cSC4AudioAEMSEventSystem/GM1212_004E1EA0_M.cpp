@@ -1,5 +1,7 @@
 //@@block 004E1EA0
 #include <vector>
+#include "cS3DVector2.h"
+
 struct Obj { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); };
 struct Key { unsigned a, b, c; };
 struct Res : Obj { virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual Obj* Props(); };
@@ -15,8 +17,7 @@ void FUN_005fd480(Obj*, unsigned, void*);
 void FUN_005ffcc0(Obj*, unsigned, void*);
 void* FUN_009eeb70(void*, const void*, int);
 struct Str { void* vt; char* b; char* e; char* c; long r; };
-struct Pt { float x, y; };
-struct PtVec { Pt* b; Pt* e; Pt* c; void FUN_007c61a0(Pt*, Pt*, char*, int, int); };
+struct PtVec { cS3DVector2* b; cS3DVector2* e; cS3DVector2* c; void FUN_007c61a0(cS3DVector2*, cS3DVector2*, char*, int, int); };
 struct IVec { int* b; int* e; int* c; void FUN_00676cc0(int*, const int*, char*, int, int); };
 struct Curve { void FUN_005f4480(PtVec*); char FUN_005f4700(Key*, unsigned); };
 __forceinline int* copy_(int* first, int* last, int* dest)
@@ -80,7 +81,7 @@ bool Sys::ReadTuningValues()
     FUN_005fd4f0(props, 0xcbfb03ff, &b);
     FUN_005fd480(props, 0xebfb0404, &c);
     PtVec pts;
-    Pt pt;
+    cS3DVector2 pt;
     pts.b = 0;
     pts.e = 0;
     pts.c = 0;
@@ -89,7 +90,7 @@ bool Sys::ReadTuningValues()
     pts.FUN_007c61a0(0, &pt, &dummy, 1, 1);
     pt.x = 1.0f;
     pt.y = 1.0f;
-    Pt* e = pts.e;
+    cS3DVector2* e = pts.e;
     if (e != pts.c)
     {
         if (e)

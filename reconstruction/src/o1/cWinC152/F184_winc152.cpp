@@ -373,6 +373,7 @@ public:
 	cRZSysServPtrGame();
 	~cRZSysServPtrGame();
 	operator T*() const { return srv; }
+	T *operator->() const { return srv; }
 protected:
 	T *srv;
 };

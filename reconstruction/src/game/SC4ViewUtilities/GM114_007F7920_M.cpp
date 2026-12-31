@@ -1,6 +1,7 @@
-struct G272V3 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G272Cam { char p0[0x3c]; float tx, ty, tz; char p48[0x108-0x48]; float ox; char p1[0x114-0x10c]; float oy, oz; char p2[0x448-0x11c]; float m448, m44c, m450, m454; char p3[0x464-0x458]; float sx, sy, sz;
-  void Next_007F7920(float *p); void Other_007F6710(G272V3 *v); void M(G272V3 *v); };
+  void Next_007F7920(float *p); void Other_007F6710(cS3DVector3 *v); void M(cS3DVector3 *v); };
 #pragma code_seg(".text$007F7920")
 void G272Cam::Next_007F7920(float *p)
 {
@@ -17,7 +18,7 @@ void G272Cam::Next_007F7920(float *p)
 	p[2] += tz;
 }
 #pragma code_seg(".text$007F8390")
-void G272Cam::M(G272V3 *v) {
+void G272Cam::M(cS3DVector3 *v) {
   v->z *= sz; v->z -= oz;
   v->y *= sy; v->y = oy - v->y;
   v->x *= sx; v->x += ox;

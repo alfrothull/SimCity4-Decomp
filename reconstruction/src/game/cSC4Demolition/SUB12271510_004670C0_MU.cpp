@@ -1,7 +1,7 @@
 // Cell region and cell map types as in 0x0072E6A0; other names inferred from use.
 #include <list>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
 class cRZCellMapBool_004670C0
 {
 public:
@@ -42,24 +42,7 @@ public:
 	cRZRect mBounds_004670C0;
 	cRZCellMapBool_004670C0 mCells_004670C0;                                // +0x10
 };
-class cISC4Lot_004670C0
-{
-public:
-	virtual void vfn_0x00_004670C0(); virtual void vfn_0x04_004670C0(); virtual void vfn_0x08_004670C0(); virtual void vfn_0x0c_004670C0();
-	virtual void vfn_0x10_004670C0(); virtual void vfn_0x14_004670C0(); virtual void vfn_0x18_004670C0(); virtual void vfn_0x1c_004670C0();
-	virtual void vfn_0x20_004670C0(); virtual void vfn_0x24_004670C0(); virtual void vfn_0x28_004670C0(); virtual void vfn_0x2c_004670C0();
-	virtual void vfn_0x30_004670C0(); virtual void vfn_0x34_004670C0();
-	virtual void GetBoundingRect(cRZRect &rect);          // +0x38
-	virtual void vfn_0x3c_004670C0();
-	virtual void vfn_0x40_004670C0(); virtual void vfn_0x44_004670C0(); virtual void vfn_0x48_004670C0(); virtual void vfn_0x4c_004670C0();
-	virtual void vfn_0x50_004670C0(); virtual void vfn_0x54_004670C0(); virtual void vfn_0x58_004670C0(); virtual void vfn_0x5c_004670C0();
-	virtual void vfn_0x60_004670C0(); virtual void vfn_0x64_004670C0(); virtual void vfn_0x68_004670C0(); virtual void vfn_0x6c_004670C0();
-	virtual void vfn_0x70_004670C0(); virtual void vfn_0x74_004670C0(); virtual void vfn_0x78_004670C0(); virtual void vfn_0x7c_004670C0();
-	virtual void vfn_0x80_004670C0(); virtual void vfn_0x84_004670C0(); virtual void vfn_0x88_004670C0(); virtual void vfn_0x8c_004670C0();
-	virtual void vfn_0x90_004670C0(); virtual void vfn_0x94_004670C0(); virtual void vfn_0x98_004670C0();
-	virtual bool IsInDemolishableState();                        // +0x9c, name from use
-};
-typedef std::list<cISC4Lot_004670C0 *> cLotList_004670C0;
+typedef std::list<cISC4Lot *> cLotList_004670C0;
 class cISC4OccupantFilter_004670C0;
 class cOccupantSet_004670C0;
 class cSC4Demolition_004670C0
@@ -68,7 +51,7 @@ public:
 	virtual void vfn_0x00_004670C0(); virtual void vfn_0x04_004670C0(); virtual void vfn_0x08_004670C0(); virtual void vfn_0x0c_004670C0();
 	virtual void vfn_0x10_004670C0(); virtual void vfn_0x14_004670C0();
 	virtual bool DemolishRegion_004670C0(bool apply, cSC4CellRegion_004670C0 *region, int mode, uint32_t flags, bool forceCells,
-		cISC4OccupantFilter_004670C0 *extraFilter, __int64 *cost, cOccupantSet_004670C0 *occupants, cISC4Lot_004670C0 *focus, int, int);
+		cISC4OccupantFilter_004670C0 *extraFilter, __int64 *cost, cOccupantSet_004670C0 *occupants, cISC4Lot *focus, int, int);
 	virtual bool DemolishLots(bool apply, cLotList_004670C0 *lots, int mode, uint32_t flags, bool forceCells,
 		cISC4OccupantFilter_004670C0 *extraFilter, __int64 *cost, cOccupantSet_004670C0 *occupants);
 };
@@ -81,11 +64,11 @@ bool cSC4Demolition_004670C0::DemolishLots(bool apply, cLotList_004670C0 *lots, 
 		return true;
 	cRZRect bounds;
 	flags |= 0x2000;
-	(*it)->GetBoundingRect(bounds);
+	(*it)->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 	for (it = lots->begin(); it != lots->end(); ++it)
 	{
 		cRZRect rect;
-		(*it)->GetBoundingRect(rect);
+		(*it)->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(rect));
 		if (bounds.left >= rect.left) bounds.left = rect.left;
 		if (bounds.top >= rect.top) bounds.top = rect.top;
 		if (bounds.right <= rect.right) bounds.right = rect.right;
@@ -94,11 +77,11 @@ bool cSC4Demolition_004670C0::DemolishLots(bool apply, cLotList_004670C0 *lots, 
 	cSC4CellRegion_004670C0 region(bounds, false);
 	for (it = lots->begin(); it != lots->end(); ++it)
 	{
-		cISC4Lot_004670C0 *lot = *it;
+		cISC4Lot *lot = *it;
 		if (lot->IsInDemolishableState())
 		{
 			cRZRect rect;
-			lot->GetBoundingRect(rect);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(rect));
 			for (int x = rect.left; x <= rect.right; ++x)
 				for (int z = rect.top; z <= rect.bottom; ++z)
 					region.SetCell(x, z, true);

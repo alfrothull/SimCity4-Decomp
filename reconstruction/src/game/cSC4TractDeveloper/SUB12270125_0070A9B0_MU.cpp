@@ -1,28 +1,19 @@
 //@@block 0070A9B0
 #include <list>
 #include <map>
+#include "cRZAutoRefCount.h"
+#include "cISC4Demolition.h"
+#include "cISC4Lot.h"
+#include "cISC4LotDeveloper.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-    cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-
-    T *p;
-};
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cISC4Lot_0070A9B0_0070A9B0 {
-    V1 virtual void AddRef(); virtual void Release();
-    V16 V1 V1 V1 virtual void GetSize(unsigned char &, unsigned char &);
-};
 struct DevelopmentPlot_0070A9B0_0070A9B0 {
     int field_0x00;
-    cISC4Lot_0070A9B0_0070A9B0 *lot;
+    cISC4Lot *lot;
     int x, z;
     int facing;
     unsigned char sizeX, sizeZ;
@@ -31,31 +22,29 @@ struct DevelopmentPlot_0070A9B0_0070A9B0 {
     char pad_0x28[0x6c - 0x28];
     unsigned char count;
 };
-typedef std::list<cRZAutoRefCount<cISC4Lot_0070A9B0_0070A9B0> > LotRefList_0070A9B0_0070A9B0;
-struct cISC4Demolition_0070A9B0_0070A9B0 { V4 V1 V1 V1 virtual void DemolishLots(int, LotRefList_0070A9B0_0070A9B0 *, int, int, int, int, int, int); };
-extern cISC4Demolition_0070A9B0_0070A9B0 *gDemolition_0070A9B0_0070A9B0;
+typedef std::list<cRZAutoRefCount<cISC4Lot> > LotRefList_0070A9B0_0070A9B0;
+extern cISC4Demolition *gDemolition_0070A9B0_0070A9B0;
 struct cISC4LotManager_0070A9B0_0070A9B0 {
-    V16 V4 V1 V1 virtual bool PlaceLot(int x, int z, int width, int depth, int facing, cISC4Lot_0070A9B0_0070A9B0 **out, int, int, int);
-    V1 virtual void RemoveLot(cISC4Lot_0070A9B0_0070A9B0 *);
+    V16 V4 V1 V1 virtual bool PlaceLot(int x, int z, int width, int depth, int facing, cISC4Lot **out, int, int, int);
+    V1 virtual void RemoveLot(cISC4Lot *);
 };
 struct cBuildingClass_0070A9B0_0070A9B0 { char pad_0x00[8]; unsigned short capacity; };
 struct cISC4BuildingDevelopmentSimulator_0070A9B0_0070A9B0 {
     V16 V16 V4 V1 V1 V1 virtual cBuildingClass_0070A9B0_0070A9B0 *GetBuildingProfile(int);
     V4 V4 V1 V1 virtual bool ClaimConstructionResources(int);
 };
-struct cISC4LotDeveloper_0070A9B0_0070A9B0 { V4 V1 V1 virtual void StartConstruction(cISC4Lot_0070A9B0_0070A9B0 *, int, int, int); };
 struct cSC4TractDeveloper_0070A9B0_0070A9B0 {
     char pad_0x00[0x1c];
     cISC4BuildingDevelopmentSimulator_0070A9B0_0070A9B0 *simulator;
     char pad_0x20[8];
-    cISC4LotDeveloper_0070A9B0_0070A9B0 *lotDeveloper;
+    cISC4LotDeveloper *lotDeveloper;
     cISC4LotManager_0070A9B0_0070A9B0 *lotManager;
     char pad_0x30[0xbc - 0x30];
     int demand, built, lastBuilt;
     char pad_0xc8[0xf0 - 0xc8];
     int configurationID, buildingID;
     char pad_0xf8[0x10c - 0xf8];
-    std::map<cISC4Lot_0070A9B0_0070A9B0 *, int> lotResults;
+    std::map<cISC4Lot *, int> lotResults;
     int ChooseBuilding_0070A9B0(DevelopmentPlot_0070A9B0_0070A9B0 *);
     void Build(DevelopmentPlot_0070A9B0_0070A9B0 *plot);
 };
@@ -96,14 +85,14 @@ void cSC4TractDeveloper_0070A9B0_0070A9B0::Build(DevelopmentPlot_0070A9B0_0070A9
         depth = plot->sizeX;
         break;
     }
-    std::map<cISC4Lot_0070A9B0_0070A9B0 *, int>::iterator it = lotResults.find(plot->lot);
+    std::map<cISC4Lot *, int>::iterator it = lotResults.find(plot->lot);
     if (it != lotResults.end())
     {
         lotResults.erase(it);
     }
     LotRefList_0070A9B0_0070A9B0 lots;
     lots.push_back(plot->lot);
-    gDemolition_0070A9B0_0070A9B0->DemolishLots(1, &lots, 0, 0x800, 0, 0, 0, 0);
+    gDemolition_0070A9B0_0070A9B0->DemolishLots(1, reinterpret_cast<const std::list<cISC4Lot *> &>(lots), 0, 0x800, 0, 0, 0, 0);
     built -= plot->capacity;
     lotManager->RemoveLot(plot->lot);
     int limit = demand - built + plot->capacity;
@@ -114,7 +103,7 @@ void cSC4TractDeveloper_0070A9B0_0070A9B0::Build(DevelopmentPlot_0070A9B0_0070A9
     lastBuilt = 0;
     for (int i = 0; i < plot->count; i++)
     {
-        cISC4Lot_0070A9B0_0070A9B0 *placed = 0;
+        cISC4Lot *placed = 0;
         lotManager->PlaceLot(x, z, width, depth, plot->facing, &placed, 0, 0, 0);
         if (placed)
         {
@@ -128,7 +117,7 @@ void cSC4TractDeveloper_0070A9B0_0070A9B0::Build(DevelopmentPlot_0070A9B0_0070A9
                 int c = simulator->GetBuildingProfile(buildingID)->capacity;
                 if (ok && simulator->ClaimConstructionResources(c))
                 {
-                    lotDeveloper->StartConstruction(placed, configurationID, buildingID, 1);
+                    lotDeveloper->StartConstruction(placed, reinterpret_cast<cISC4LotConfiguration *>(configurationID), buildingID, 1);
                     built += c;
                     lastBuilt += c;
                 }

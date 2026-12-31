@@ -8,6 +8,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "cISC4VisualEffect.h"
 
 extern float DAT_00b22c5c_0058F720;          // fill value of an unset vector component
 
@@ -34,14 +35,14 @@ struct cS3DMatrix3_0058F720
 	}
 	void SetColumn_0058F720(int i, const cS3DVector3_0058F720 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 };
-struct cS3DTransform_0058F720
+struct cS3DTransform
 {
 	unsigned char changeCount_0058F720;
 	unsigned char changeFlags_0058F720;      // 1: moved, 2: scaled, 4: rotated
 	cS3DMatrix3_0058F720 rotation;           // +0x04
 	cS3DVector3_0058F720 position;           // +0x28
 	float scale;                    // +0x34
-	__forceinline cS3DTransform_0058F720() : changeCount_0058F720(0), changeFlags_0058F720(0) { SetIdentity(); }
+	__forceinline cS3DTransform() : changeCount_0058F720(0), changeFlags_0058F720(0) { SetIdentity(); }
 	void SetIdentity()
 	{
 		rotation.SetIdentity();
@@ -64,16 +65,6 @@ struct cS3DTransform_0058F720
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4VisualEffect_0058F720
-{
-public:
-	V1
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int arg);                                            // +0x0c
-	V4
-	virtual void SetSourceTransform(const cS3DTransform_0058F720 &transform);              // +0x20
-};
 class cISC4VisualEffectCreator_0058F720
 {
 public:
@@ -102,7 +93,7 @@ bool sCreateEffect_0058F720(void *state, cIGZScriptValues_0058F720 *arguments, c
 {
 	cISC4VisualEffectCreator_0058F720 *effects = context->GetOwner(context->GetFunction(state));
 	bool created = false;
-	cRZAutoRefCount<cISC4VisualEffect_0058F720> effect;
+	cRZAutoRefCount<cISC4VisualEffect> effect;
 	if (effects)
 	{
 		cRZString name;
@@ -114,7 +105,7 @@ bool sCreateEffect_0058F720(void *state, cIGZScriptValues_0058F720 *arguments, c
 		if (effects->CreateVisualEffect(name.ToChar(), effect.AsPPVoid()))
 		{
 			created = true;
-			cS3DTransform_0058F720 transform;
+			cS3DTransform transform;
 			transform.SetPosition(position);
 			effect->SetSourceTransform(transform);
 			effect->Start(0);

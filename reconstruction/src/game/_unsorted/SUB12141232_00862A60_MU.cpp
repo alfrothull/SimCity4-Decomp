@@ -1,8 +1,8 @@
-struct Surf_00862A60 { int p; int pitch; unsigned w, h; int e, f; };
-struct ARGB_00862A60 { unsigned a, r, g, b; };
-__forceinline void Unpack_00862A60(ARGB_00862A60 &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }
+#include "GZDrawSoftRender.h"
+
+__forceinline void Unpack_00862A60(cPixelChannels &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }
 #pragma code_seg(".text$00862A60")
-void FUN_00862A60_00862A60(unsigned *r, int n, Surf_00862A60 ds, Surf_00862A60 ss, unsigned uo, unsigned vo)
+void FUN_00862A60_00862A60(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss, unsigned uo, unsigned vo)
 {
     do {
         unsigned a = r[0];
@@ -10,15 +10,15 @@ void FUN_00862A60_00862A60(unsigned *r, int n, Surf_00862A60 ds, Surf_00862A60 s
         r += 2;
         unsigned y = a >> 16;
         unsigned x = a & 0xffff;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned u = (x + uo) % ss.w;
-        unsigned v = (y + vo) % ss.h;
-        unsigned *row = (unsigned *)(v * ss.pitch + ss.p);
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned u = (x + uo) % ss.width;
+        unsigned v = (y + vo) % ss.height;
+        unsigned *row = (unsigned *)(v * ss.stride + ss.bits);
         unsigned *s = row + u;
         for (int c = b - a; c; --c) {
-            ARGB_00862A60 p; Unpack_00862A60(p, *s); *d = (unsigned char)p.a;
+            cPixelChannels p; Unpack_00862A60(p, *s); *d = (unsigned char)p.a;
             ++d; ++s;
-            if (++u >= ss.w) { u = 0; s = row; }
+            if (++u >= ss.width) { u = 0; s = row; }
         }
     } while (--n);
 }

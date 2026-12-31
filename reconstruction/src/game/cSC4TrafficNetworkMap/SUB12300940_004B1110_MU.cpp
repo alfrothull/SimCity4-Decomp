@@ -2,27 +2,14 @@
 #include <hash_map>
 #include <set>
 #include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficSimulator.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
 
-class cISC4NetworkOccupant_004B1110
-{
-public:
-	SLOTS16(slotA) SLOTS4(slotB) virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool IsOfType(int networkType);   // +0x58
-	SLOTS16(slotC) SLOTS16(slotD) SLOTS4(slotE)
-	virtual void GetOccupiedCell(int &x, int &z);           // +0xEC
-};
-typedef std::set<cISC4NetworkOccupant_004B1110 *> tNetworkOccupantSet_004B1110;
+typedef std::set<cISC4NetworkOccupant *> tNetworkOccupantSet_004B1110;
 
-class cISC4TrafficSimulator_004B1110
-{
-public:
-	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC)
-	virtual const unsigned short *GetTrafficEdgeDensity(int x, int z, int travelType, bool returnTrip);   // +0x30
-};
-extern cISC4TrafficSimulator_004B1110 *gpTrafficSimulator_004B1110;   // 0x00B43DA8
+extern cISC4TrafficSimulator *gpTrafficSimulator_004B1110;   // 0x00B43DA8
 
 // one of the four edges of an intersection cell; 0x004AFB80 counts the time down and switches the signal
 struct tIntersectionEdge_004B1110
@@ -39,8 +26,8 @@ struct tIntersectionInfo_004B1110
 	tIntersectionEdge_004B1110 edges[4];
 	char pad_0x50[0x68 - 0x50];
 };
-struct NetworkOccupantHash_004B1110 { size_t operator()(cISC4NetworkOccupant_004B1110 *occupant) const { return reinterpret_cast<size_t>(occupant); } };
-typedef std::hash_map<cISC4NetworkOccupant_004B1110 *, tIntersectionInfo_004B1110, NetworkOccupantHash_004B1110> tIntersectionMap_004B1110;
+struct NetworkOccupantHash_004B1110 { size_t operator()(cISC4NetworkOccupant *occupant) const { return reinterpret_cast<size_t>(occupant); } };
+typedef std::hash_map<cISC4NetworkOccupant *, tIntersectionInfo_004B1110, NetworkOccupantHash_004B1110> tIntersectionMap_004B1110;
 
 extern float gSignalPhaseTime_004B1110;         // 0x00B21C78
 extern float gRoadSignalPhaseTime_004B1110;     // 0x00B21C7C
@@ -52,12 +39,12 @@ class cSC4TrafficNetworkMap_004B1110
 {
 public:
 	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant_004B1110 **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant_004B1110 *occupant, unsigned char edge, bool, int pathType);   // +0x3C
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, bool, int pathType);   // +0x3C
 
-	void SynchronizeSignals(cISC4NetworkOccupant_004B1110 *occupant, tIntersectionInfo_004B1110 *info);
+	void SynchronizeSignals(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 *info);
 
 private:
-	void UpdateIntersection(cISC4NetworkOccupant_004B1110 *occupant, tIntersectionInfo_004B1110 &info, bool);   // 0x004AE850
+	void UpdateIntersection(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 &info, bool);   // 0x004AE850
 
 	char pad_0x04[0x24];
 	tIntersectionMap_004B1110 mIntersections;   // +0x28
@@ -66,7 +53,7 @@ private:
 #pragma code_seg(".text$004B1110")
 // Gives all signals that are connected to this intersection the same phase, with green times by traffic density.
 // The second argument, the entry of this intersection, is not used.
-void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant_004B1110 *occupant, tIntersectionInfo_004B1110 *)
+void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 *)
 {
 	tNetworkOccupantSet_004B1110 pending;
 	tNetworkOccupantSet_004B1110 connected;
@@ -76,7 +63,7 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant_004
 	tNetworkOccupantSet_004B1110::iterator next = pending.begin();
 	while (next != pending.end())
 	{
-		cISC4NetworkOccupant_004B1110 *current = *next;
+		cISC4NetworkOccupant *current = *next;
 		bool hasSignal = false;
 		tIntersectionMap_004B1110::iterator found = mIntersections.find(current);
 		if (found != mIntersections.end())
@@ -97,10 +84,10 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant_004
 			connected.insert(current);
 			for (int edge = 0; edge < 4; edge++)
 			{
-				cISC4NetworkOccupant_004B1110 **link = GetTileInfoAtNeighborEdge(current, edge, true, 1);
+				cISC4NetworkOccupant **link = GetTileInfoAtNeighborEdge(current, edge, true, 1);
 				if (link)
 				{
-					cISC4NetworkOccupant_004B1110 *neighbor = *link;
+					cISC4NetworkOccupant *neighbor = *link;
 					if (mIntersections.count(neighbor) && connected.find(neighbor) == connected.end() && rejected.find(neighbor) == rejected.end())
 						pending.insert(neighbor);
 				}
@@ -117,10 +104,10 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant_004
 	tNetworkOccupantSet_004B1110::iterator last = connected.end();   // codegen-only: read once for both loops; known only from the bytes
 	for (tNetworkOccupantSet_004B1110::iterator it = connected.begin(); it != last; ++it)
 	{
-		cISC4TrafficSimulator_004B1110 *simulator = gpTrafficSimulator_004B1110;   // codegen-only: read before the cell; known only from the bytes
+		cISC4TrafficSimulator *simulator = gpTrafficSimulator_004B1110;   // codegen-only: read before the cell; known only from the bytes
 		int x, z;
-		(*it)->GetOccupiedCell(x, z);
-		const unsigned short *traffic = simulator->GetTrafficEdgeDensity(x, z, 1, false);
+		(*it)->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
+		const unsigned short *traffic = reinterpret_cast<const unsigned short *>(simulator->GetTrafficEdgeDensity(x, z, 1, false));
 		alongTraffic += traffic[0] + traffic[1] + traffic[2] + traffic[3] + traffic[8] + traffic[9] + traffic[10] + traffic[11];
 		acrossTraffic += traffic[4] + traffic[5] + traffic[6] + traffic[7] + traffic[12] + traffic[13] + traffic[14] + traffic[15];
 	}
@@ -154,7 +141,7 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant_004
 	float timeLeft;
 	for (tNetworkOccupantSet_004B1110::iterator it = connected.begin(); it != last; ++it)
 	{
-		cISC4NetworkOccupant_004B1110 *current = *it;
+		cISC4NetworkOccupant *current = *it;
 		tIntersectionMap_004B1110::iterator found = mIntersections.find(current);
 		if (found != mIntersections.end())
 		{

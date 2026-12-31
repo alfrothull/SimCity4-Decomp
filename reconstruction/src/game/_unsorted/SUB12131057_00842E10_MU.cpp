@@ -1,6 +1,5 @@
 #include "sc4_mmx.h"
-
-struct SpanSurface_00842E10 { int bits; int stride; unsigned w, h; int f4, f5; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -39,7 +38,7 @@ __forceinline unsigned Blend4444_00842E10(unsigned d, unsigned s, int a)
 }
 #define BODY unsigned v = *s; unsigned t = RGB565X(v); unsigned m = MulColor(EXPAND6(t), color); *d = (unsigned short)To565_00842E10(m);
 #pragma code_seg(".text$00842E10")
-extern "C" void __cdecl FUN_00842E10_00842E10(unsigned *spans, int count, SpanSurface_00842E10 dst, SpanSurface_00842E10 src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color)
+extern "C" void __cdecl FUN_00842E10_00842E10(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, unsigned x0, unsigned y0, int dx, int dy, int, unsigned color)
 {
     do {
         unsigned a = spans[0];
@@ -47,10 +46,10 @@ extern "C" void __cdecl FUN_00842E10_00842E10(unsigned *spans, int count, SpanSu
         spans += 2;
         unsigned x = a & 0xffff, y = a >> 16;
         unsigned short *d = (unsigned short *)(dst.bits + dst.stride * y) + x;
-        unsigned sx = (x + x0) % src.w; unsigned short *row = (unsigned short *)(src.bits + (y + y0) % src.h * src.stride); unsigned short *s = row + sx;
+        unsigned sx = (x + x0) % src.width; unsigned short *row = (unsigned short *)(src.bits + (y + y0) % src.height * src.stride); unsigned short *s = row + sx;
         for (int n = b - a; n != 0; --n) {
             BODY
-            ++d; ++s; if (++sx >= src.w) { sx = 0; s = row; }
+            ++d; ++s; if (++sx >= src.width) { sx = 0; s = row; }
         }
     } while (--count);
     SC4_EMMS();

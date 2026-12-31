@@ -1,13 +1,13 @@
 //@@block 004C3FD0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct V4C { float x, y, z; };
 struct Info4C { unsigned num; unsigned u; unsigned c; unsigned den; unsigned e; };
-struct Occ4C { V4 V4 virtual void GetPos(V4C* p); };
+struct Occ4C { V4 V4 virtual void GetPos(cS3DVector3* p); };
 struct Cec4C { V64 V16 V4 V4 V4 V1 V1 V1 virtual void W2C(float x, float z, int* cx, int* cz); };
 struct Da84C { V16 V16 V1 V1 V1 virtual bool Get(int cx, int cz, Info4C* out); };
 extern Cec4C* g_b43cec;
@@ -18,7 +18,7 @@ char __cdecl F4C3FD0(int a1, int a2, char flag, Occ4C* o)
 {
     if (flag != 0)
     {
-        V4C pos;
+        cS3DVector3 pos;
         Info4C info;
         info.c = 0;
         o->GetPos(&pos);

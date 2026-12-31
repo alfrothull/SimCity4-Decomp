@@ -8,6 +8,10 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZUnknown.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZRadioStation.h"
 
 struct sStr78;
 
@@ -27,21 +31,6 @@ template <> struct Fill<0> { };
 
 // a radio station (cRZDiskRadioStation): slots 0-2 cIGZUnknown, then
 class cIGZRadio;
-class cIGZRadioStation : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnIdle() = 0;
-	virtual bool SetRadio(cIGZRadio *radio) = 0;
-	virtual bool SetStation() = 0;
-	virtual void UnsetStation() = 0;
-	virtual void GetStationCallSign(char *out) = 0;
-	virtual void GetStationDescription(cIGZString *out) = 0;
-	virtual bool IsOnTheAir() = 0;
-	virtual void SetPlaylistMode(u32 mode) = 0;
-	virtual void SetShuffleStrategy(u32 strategy) = 0;
-};
 
 // the radio sound object (+0x6C) and the interface 0x09D002D2 of it
 template <class B, int N> struct IdxB {};
@@ -132,20 +121,6 @@ public:
 	virtual int32_t GetServiceTickPriority() = 0;
 };
 
-class cRZUnknown : public cIGZUnknown
-{
-public:
-	cRZUnknown();             // 0x0090DA1E
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual ~cRZUnknown();    // 0x0090D990
-	virtual uint32_t RemoveRef();
-	virtual uint32_t RefCount() const;
-protected:
-	uint32_t refCount;
-};
-
 class cRZSystemService : public cIGZSystemService, public cRZUnknown
 {
 public:
@@ -224,47 +199,6 @@ bool RZDirectoryExists(const cRZString &path);   // 0x0091B312 (cdecl)
 extern const char *gRadioDirName;     // 0x00B16064
 
 // message data (slots 9, 14, 28, 29 used) and the message itself
-class cMD0 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5() = 0;
-	virtual void S6() = 0;
-	virtual void S7() = 0;
-	virtual void S8() = 0;
-	virtual u32 Get9() = 0;
-};
-class cMD1 : public FillOn<cMD0, 4>
-{
-public:
-	virtual u32 Get14(u32 a) = 0;
-};
-class cMD2 : public FillOn<cMD1, 13>
-{
-public:
-	virtual bool Is28() = 0;
-};
-class cMsgData : public cMD2
-{
-public:
-	virtual void Get29(u32 iid, void **out) = 0;
-	bool IsBusy() { return (bool)Get9(); }
-};
-class cGZMessage : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual u32 GetType() = 0;
-	virtual void S5() = 0;
-	virtual cMsgData *GetData() = 0;
-};
-
-class cIGZMessageTarget : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage &message) = 0;
-};
 
 class cIGZService0054B7D5;
 

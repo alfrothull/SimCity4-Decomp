@@ -4,6 +4,7 @@
 // ReadObj reads the type tag of a stream, goes back to its start and loads the matching object.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZPersistDBSerialRecord.h"
 
 class __declspec(novtable) cIF101A_009408A5
 {
@@ -60,63 +61,6 @@ public:
 	virtual void vfn_0x20_009408A5() = 0;
 	virtual bool ReadU32(uint32_t *v) = 0;   // +0x24
 };
-class cIGZPersistDBSerialRecord_009408A5 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_009408A5() = 0;
-	virtual void vfn_0x10_009408A5() = 0;
-	virtual void vfn_0x14_009408A5() = 0;
-	virtual void vfn_0x18_009408A5() = 0;
-	virtual void vfn_0x1c_009408A5() = 0;
-	virtual void vfn_0x20_009408A5() = 0;
-	virtual void vfn_0x24_009408A5() = 0;
-	virtual void vfn_0x28_009408A5() = 0;
-	virtual void vfn_0x2c_009408A5() = 0;
-	virtual void vfn_0x30_009408A5() = 0;
-	virtual void vfn_0x34_009408A5() = 0;
-	virtual void vfn_0x38_009408A5() = 0;
-	virtual void vfn_0x3c_009408A5() = 0;
-	virtual void vfn_0x40_009408A5() = 0;
-	virtual void vfn_0x44_009408A5() = 0;
-	virtual void vfn_0x48_009408A5() = 0;
-	virtual void vfn_0x4c_009408A5() = 0;
-	virtual void vfn_0x50_009408A5() = 0;
-	virtual void vfn_0x54_009408A5() = 0;
-	virtual void vfn_0x58_009408A5() = 0;
-	virtual void vfn_0x5c_009408A5() = 0;
-	virtual void vfn_0x60_009408A5() = 0;
-	virtual void vfn_0x64_009408A5() = 0;
-	virtual void vfn_0x68_009408A5() = 0;
-	virtual void vfn_0x6c_009408A5() = 0;
-	virtual void vfn_0x70_009408A5() = 0;
-	virtual void vfn_0x74_009408A5() = 0;
-	virtual void vfn_0x78_009408A5() = 0;
-	virtual void vfn_0x7c_009408A5() = 0;
-	virtual void vfn_0x80_009408A5() = 0;
-	virtual void vfn_0x84_009408A5() = 0;
-	virtual void vfn_0x88_009408A5() = 0;
-	virtual void vfn_0x8c_009408A5() = 0;
-	virtual void vfn_0x90_009408A5() = 0;
-	virtual void vfn_0x94_009408A5() = 0;
-	virtual void vfn_0x98_009408A5() = 0;
-	virtual void vfn_0x9c_009408A5() = 0;
-	virtual void vfn_0xa0_009408A5() = 0;
-	virtual void vfn_0xa4_009408A5() = 0;
-	virtual void vfn_0xa8_009408A5() = 0;
-	virtual void vfn_0xac_009408A5() = 0;
-	virtual void vfn_0xb0_009408A5() = 0;
-	virtual void vfn_0xb4_009408A5() = 0;
-	virtual void vfn_0xb8_009408A5() = 0;
-	virtual void vfn_0xbc_009408A5() = 0;
-	virtual void vfn_0xc0_009408A5() = 0;
-	virtual void vfn_0xc4_009408A5() = 0;
-	virtual void vfn_0xc8_009408A5() = 0;
-	virtual void vfn_0xcc_009408A5() = 0;
-	virtual void vfn_0xd0_009408A5() = 0;
-	virtual void vfn_0xd4_009408A5() = 0;
-	virtual void vfn_0xd8_009408A5() = 0;
-	virtual bool SeekAbsolute(uint32_t pos) = 0;   // +0xDC
-};
 
 struct cHelperF101_009408A5
 {
@@ -127,7 +71,7 @@ struct cHelperF101_009408A5
 #pragma code_seg(".text$009408A5")
 bool cHelperF101_009408A5::ReadObj(cIGZUnknown *stream, uint32_t arg)
 {
-	cRZAutoRefCount<cIGZPersistDBSerialRecord_009408A5> sized;
+	cRZAutoRefCount<cIGZPersistDBSerialRecord> sized;
 	uint32_t type;
 	if (!stream->QueryInterface(0xC56B8F08, sized.AsPPVoid()))
 		return false;

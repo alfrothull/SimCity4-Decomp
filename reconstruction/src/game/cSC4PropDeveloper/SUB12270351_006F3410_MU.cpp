@@ -2,15 +2,9 @@
 #include <list>
 #include <hash_map>
 #include "gzcom.h"
-
-class cRZRandomMT_006F3410
-{
-public:
-	cRZRandomMT_006F3410(uint32_t oneSeed);
-	uint32_t state[624];
-	uint32_t *pNext;
-	int left;
-};
+#include "cRZRandom.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
 
 struct cRZTime_006F3410 { int v; cRZTime_006F3410(); };   // 0x470B50
 
@@ -44,9 +38,9 @@ struct sAreaUpdate_006F3410
 	bool dirty;
 	sAreaIterator_006F3410 area;
 };
-class cIGZIStream_006F3410;
-class cIGZOStream_006F3410;
-class cIGZMessage2_006F3410;
+class cIGZIStream;
+class cIGZOStream;
+class cIGZMessage2;
 class cISC4PropRequester_006F3410;
 class cISC4PropDeveloper_006F3410 : public cIGZUnknown
 {
@@ -61,15 +55,7 @@ public:
 	virtual bool AreSignsAndLabelsVisible_006F3410() = 0;
 	virtual void vfn_0x2c_006F3410(int) = 0;
 };
-class cIGZMessageTarget2_006F3410 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2_006F3410 *msg) = 0; };
-class cIGZSerializable_006F3410 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_006F3410 &out) = 0;
-	virtual bool Read(cIGZIStream_006F3410 &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-class cSC4PropDeveloper_006F3410 : public cISC4PropDeveloper_006F3410, public cIGZMessageTarget2_006F3410, public cIGZSerializable_006F3410
+class cSC4PropDeveloper_006F3410 : public cISC4PropDeveloper_006F3410, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	cSC4PropDeveloper_006F3410();
@@ -85,15 +71,15 @@ public:
 	virtual void ToggleSignsAndLabels_006F3410();
 	virtual bool AreSignsAndLabelsVisible_006F3410();
 	virtual void vfn_0x2c_006F3410(int);
-	virtual bool DoMessage(cIGZMessage2_006F3410 *msg);
-	virtual bool Write(cIGZOStream_006F3410 &out);
-	virtual bool Read(cIGZIStream_006F3410 &in);
+	virtual bool DoMessage(cIGZMessage2 *msg);
+	virtual bool Write(cIGZOStream &out);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
 	bool m0c_006F3410;
 	int m10_006F3410;
 	sAreaUpdate_006F3410 m14_006F3410;                        // +0x14
-	cRZRandomMT_006F3410 mRandom_006F3410;                    // +0x38
+	cRZRandomSuper mRandom_006F3410;                    // +0x38
 	bool ma00_006F3410;
 	std::vector<int> ma04;
 	long ma10_006F3410, ma14_006F3410, ma18_006F3410, ma1c_006F3410;

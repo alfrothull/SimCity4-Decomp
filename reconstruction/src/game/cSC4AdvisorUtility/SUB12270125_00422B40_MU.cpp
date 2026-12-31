@@ -6,17 +6,13 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZSerializable.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4NeighborDeal.h"
 
-class cIGZIStream_00422B40;
-class cIGZOStream_00422B40;
-
-class cIGZSerializable_00422B40 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_00422B40 &out) = 0;
-	virtual bool Read(cIGZIStream_00422B40 &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
+class cIGZIStream;
+class cIGZOStream;
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)
@@ -44,16 +40,6 @@ public:
 };
 
 // what an advice event is about
-class cISC4AdviceSubject_00422B40 : public cIGZUnknown
-{
-public:
-	virtual void SetLocation_00422B40(float x, float z) = 0;
-	virtual float GetLocationX_00422B40() = 0;
-	virtual float GetLocationZ_00422B40() = 0;
-	virtual bool HasLocation_00422B40() = 0;
-	virtual bool SetObject_00422B40(cIGZUnknown *object) = 0;
-	virtual cIGZUnknown *GetObject() = 0;                 // +0x20
-};
 // interface cISC4Advice_00422B40 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
 class cISC4Advice_00422B40 : public cIGZUnknown
 {
@@ -79,8 +65,8 @@ public:
 	virtual int32_t GetTextMessageGUID_00422B40() = 0;
 	virtual bool DoLink_00422B40(const cIGZString &name) = 0;
 	virtual void NotifyGlobalEffectTriggerChanged_00422B40() = 0;
-	virtual bool SetEventSubject(cISC4AdviceSubject_00422B40 *subject) = 0;
-	virtual cISC4AdviceSubject_00422B40 *GetEventSubject() = 0;
+	virtual bool SetEventSubject(cISC4AdviceSubject *subject) = 0;
+	virtual cISC4AdviceSubject *GetEventSubject() = 0;
 	virtual int32_t GetEventID() = 0;
 	virtual int32_t GetCommandID_00422B40() = 0;
 	virtual bool UpdateText_00422B40() = 0;
@@ -94,22 +80,11 @@ public:
 	virtual void vfn_0x78_00422B40() = 0;
 	virtual int32_t GetNDType() = 0;                      // +0x7C
 };
-// interface 0x0773FEF1
-class cISC4NeighborDeal_00422B40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00422B40() = 0;
-	virtual void vfn_0x10_00422B40() = 0;
-	virtual void vfn_0x14_00422B40() = 0;
-	virtual void vfn_0x18_00422B40() = 0;
-	virtual void vfn_0x1c_00422B40() = 0;
-	virtual int32_t GetType() = 0;                    // +0x20
-};
 
 // ---- cSC4Advisor_00422B40 (Mac: cSC4Advisor_00422B40, 0x40D380-0x411000) and its derived class
 // cSC4AdvisorBase_00422B40 (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_00422B40 (0xA811B0), +0xC cIGZSerializable_00422B40
-// (0xA81194), +0x10 cIGZMessageTarget_00422B40 (0xA81184), members from +0x14.
+// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_00422B40 (0xA811B0), +0xC cIGZSerializable
+// (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
 #include <map>
 #include <set>
 #include <list>
@@ -167,12 +142,7 @@ public:
 	T *p;
 };
 
-class cIGZMessage2_00422B40;
-class cIGZMessageTarget_00422B40 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_00422B40 *msg) = 0;
-};
+class cGZMessage;
 
 class cISC4AdvisorSubjectI_00422B40;
 class cISC4Advisor_00422B40 : public cIGZUnknown
@@ -215,7 +185,7 @@ struct cAdviceLess_00422B40
 	bool operator()(const cAdvRef_00422B40<cISC4Advice_00422B40> &a, const cAdvRef_00422B40<cISC4Advice_00422B40> &b) const;   // 0x0040D990
 };
 
-class cSC4Advisor_00422B40 : public cRZUnknown, public cISC4Advisor_00422B40, public cIGZSerializable_00422B40, public cIGZMessageTarget_00422B40
+class cSC4Advisor_00422B40 : public cRZUnknown, public cISC4Advisor_00422B40, public cIGZSerializable, public cIGZMessageTarget
 {
 public:
 	cSC4Advisor_00422B40();                           // 0x0040FEA0
@@ -244,11 +214,11 @@ public:
 	virtual bool CommandWouldTrigger_00422B40(uint32_t commandID);
 	virtual bool RetireAdvice_00422B40(cISC4Advice_00422B40 *advice);
 
-	virtual bool Write(cIGZOStream_00422B40 &out);
-	virtual bool Read(cIGZIStream_00422B40 &in);
+	virtual bool Write(cIGZOStream &out);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
-	virtual bool DoMessage(cIGZMessage2_00422B40 *msg);
+	virtual bool DoMessage(cGZMessage *msg);
 
 	virtual void simulate_day_00422B40();             // Mac names
 	virtual void simulate_day_events();
@@ -284,7 +254,7 @@ public:
 
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
-	virtual bool DoMessage(cIGZMessage2_00422B40 *msg);
+	virtual bool DoMessage(cGZMessage *msg);
 	virtual void simulate_day_00422B40();
 	virtual void simulate_month_00422B40();
 	virtual void update_variables_00422B40();
@@ -304,7 +274,7 @@ public:
 	virtual bool Init(int32_t id);             // 0x004229C0
 	virtual bool Shutdown();                   // 0x00422AA0
 	virtual uint32_t GetGZCLSID();             // 0x00420D30
-	virtual bool DoMessage(cIGZMessage2_00422B40 *msg); // 0x00422770
+	virtual bool DoMessage(cGZMessage *msg); // 0x00422770
 	virtual void simulate_day_events();        // 0x00422B40
 	virtual void update_variables_00422B40();           // 0x004220A0
 
@@ -325,7 +295,7 @@ void cSC4AdvisorUtility_00422B40::simulate_day_events()
 		bool isDealEvent = event.first == 0x4a383049 || event.first == 0xaa383052 || event.first == 0x3a383059 || event.first == 0x0a383053;
 		it = m6c.lower_bound(event.first);
 		end = m6c.upper_bound(event.first);
-		cISC4AdviceSubject_00422B40 *subject = (cISC4AdviceSubject_00422B40 *)(cIGZUnknown *)event.second;
+		cISC4AdviceSubject *subject = (cISC4AdviceSubject *)(cIGZUnknown *)event.second;
 		cAdvRef_00422B40<cISC4Advice_00422B40> usedAdvice;   // the last advice of this deal type that already shows another deal
 		while (it != end)
 		{
@@ -345,7 +315,7 @@ void cSC4AdvisorUtility_00422B40::simulate_day_events()
 				}
 				else
 				{
-					cAdvRef_00422B40<cISC4AdviceSubject_00422B40> oldSubject_00422B40(entry->advice->GetEventSubject());
+					cAdvRef_00422B40<cISC4AdviceSubject> oldSubject_00422B40(entry->advice->GetEventSubject());
 					entry->advice->SetFlags(0x10, true);
 					entry->advice->SetEventSubject(subject);
 					if (!entry->advice->GetTrigger())
@@ -354,11 +324,11 @@ void cSC4AdvisorUtility_00422B40::simulate_day_events()
 			}
 			else if (!handled)
 			{
-				cAdvRef_00422B40<cISC4NeighborDeal_00422B40> deal;
+				cAdvRef_00422B40<cISC4NeighborDeal> deal;
 				cAdvRef_00422B40<cISC4AdviceNeighborDeal_00422B40> dealAdvice;
 				entry->advice->QueryInterface(0xea3848ba, dealAdvice.AsPPVoid());
 				dealAdvice->GetNDType();   // the original calls this here and drops the result
-				if (subject && subject->GetObject() && subject->GetObject()->QueryInterface(0x0773fef1, deal.AsPPVoid())
+				if (subject && subject->GetObjectA() && subject->GetObjectA()->QueryInterface(0x0773fef1, deal.AsPPVoid())
 					&& deal->GetType() == dealAdvice->GetNDType())
 				{
 					if (!entry->advice->CheckFlags(2))
@@ -375,8 +345,8 @@ void cSC4AdvisorUtility_00422B40::simulate_day_events()
 					}
 					else
 					{
-						cISC4AdviceSubject_00422B40 *oldSubject_00422B40 = entry->advice->GetEventSubject();
-						if (oldSubject_00422B40 && subject->GetObject() == oldSubject_00422B40->GetObject())
+						cISC4AdviceSubject *oldSubject_00422B40 = entry->advice->GetEventSubject();
+						if (oldSubject_00422B40 && subject->GetObjectA() == oldSubject_00422B40->GetObjectA())
 						{
 							entry->advice->SetFlags(0x10, true);
 							entry->advice->SetEventSubject(subject);

@@ -1,4 +1,7 @@
 #include <algorithm>
+#include "cISC43DRender.h"
+#include "cISC4City.h"
+#include "cISTETerrain.h"
 
 #define SLOT_005DCCF0(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_005DCCF0(n) SLOT_005DCCF0(n##0) SLOT_005DCCF0(n##4) SLOT_005DCCF0(n##8) SLOT_005DCCF0(n##c)
@@ -66,39 +69,9 @@ public:
 	char pad_0x00[0x30];
 	cIGZGDriver *mDriver;                  // +0x30
 };
-class cISC43DRender_005DCCF0
-{
-public:
-	SLOT4_005DCCF0(0) SLOT4_005DCCF0(1) SLOT_005DCCF0(20) SLOT_005DCCF0(24)
-	virtual SC4DrawContext_005DCCF0 *GetDrawContext();                              // +0x28
-	SLOT_005DCCF0(2c) SLOT4_005DCCF0(3) SLOT4_005DCCF0(4) SLOT4_005DCCF0(5)
-	virtual void vfn_0x60();                                               // +0x60
-	SLOT_005DCCF0(64)
-	virtual void vfn_0x68();                                               // +0x68
-};
-class cISC4City_005DCCF0
-{
-public:
-	SLOT4_005DCCF0(0) SLOT4_005DCCF0(1) SLOT4_005DCCF0(2) SLOT4_005DCCF0(3) SLOT4_005DCCF0(4) SLOT4_005DCCF0(5) SLOT4_005DCCF0(6) SLOT4_005DCCF0(7) SLOT4_005DCCF0(8) SLOT4_005DCCF0(9) SLOT4_005DCCF0(a) SLOT4_005DCCF0(b) SLOT4_005DCCF0(c) SLOT4_005DCCF0(d) SLOT4_005DCCF0(e) SLOT4_005DCCF0(f)
-	SLOT4_005DCCF0(10) SLOT4_005DCCF0(11) SLOT4_005DCCF0(12) SLOT4_005DCCF0(13) SLOT4_005DCCF0(14) SLOT4_005DCCF0(15) SLOT_005DCCF0(160) SLOT_005DCCF0(164) SLOT_005DCCF0(168)
-	virtual float CellWidthX();                                            // +0x16c
-	virtual float CellWidthZ();                                            // +0x170
-	virtual int CellCountX();                                              // +0x174
-	virtual int CellCountZ();                                              // +0x178
-};
-class cISTETerrain_005DCCF0
-{
-public:
-	SLOT4_005DCCF0(0) SLOT4_005DCCF0(1) SLOT4_005DCCF0(2) SLOT_005DCCF0(30) SLOT_005DCCF0(34)
-	virtual float GetAltitudeAtVertex(int x, int z);                         // +0x38
-	SLOT_005DCCF0(3c) SLOT4_005DCCF0(4) SLOT4_005DCCF0(5) SLOT4_005DCCF0(6) SLOT_005DCCF0(70)
-	virtual float GetSeaLevel();                                           // +0x74
-	SLOT_005DCCF0(78) SLOT_005DCCF0(7c) SLOT4_005DCCF0(8) SLOT4_005DCCF0(9) SLOT4_005DCCF0(a) SLOT4_005DCCF0(b) SLOT4_005DCCF0(c) SLOT4_005DCCF0(d) SLOT4_005DCCF0(e) SLOT4_005DCCF0(f) SLOT4_005DCCF0(10) SLOT_005DCCF0(110) SLOT_005DCCF0(114)
-	virtual bool IsTriangulationFlipped(int x, int z);                              // +0x118
-};
-extern cISC43DRender_005DCCF0 *DAT_00b43dd0_005DCCF0;
-extern cISC4City_005DCCF0 *DAT_00b43cec_005DCCF0;
-extern cISTETerrain_005DCCF0 *DAT_00b43cf4_005DCCF0;
+extern cISC43DRender *DAT_00b43dd0_005DCCF0;
+extern cISC4City *DAT_00b43cec_005DCCF0;
+extern cISTETerrain *DAT_00b43cf4_005DCCF0;
 extern const unsigned int gBorderColors_005DCCF0[];                 // 0xAA2B84, by distance to the city border
 extern const unsigned short gFlippedCellIndices_005DCCF0[];         // 0xAA2B78
 extern const unsigned short gCellIndices_005DCCF0[];                // 0xAA2B6C
@@ -107,9 +80,9 @@ extern const unsigned short gCellIndices_005DCCF0[];                // 0xAA2B6C
 // Draws the two outermost rings of cells with the border colors. Member names are inferred from the calls.
 void SC4RenderRegionBorderMasks_005DCCF0()
 {
-	SC4DrawContext_005DCCF0 *context = DAT_00b43dd0_005DCCF0->GetDrawContext();
-	cISC4City_005DCCF0 *city = DAT_00b43cec_005DCCF0;
-	cISTETerrain_005DCCF0 *terrain = DAT_00b43cf4_005DCCF0;
+	SC4DrawContext_005DCCF0 *context = reinterpret_cast<SC4DrawContext_005DCCF0 *>(DAT_00b43dd0_005DCCF0->GetDrawContext());
+	cISC4City *city = DAT_00b43cec_005DCCF0;
+	cISTETerrain *terrain = DAT_00b43cf4_005DCCF0;
 	int lastX = city->CellCountX() - 1;
 	int lastZ = city->CellCountZ() - 1;
 	float cellWidthX = city->CellWidthX();
@@ -148,7 +121,7 @@ void SC4RenderRegionBorderMasks_005DCCF0()
 	vertices[3].y = 1.0f;
 	vertices[3].z = 0.97759944f;
 	context->DrawPrimsArrays(1, 0, 4);
-	DAT_00b43dd0_005DCCF0->vfn_0x60();
+	DAT_00b43dd0_005DCCF0->Set3DCameraView();
 
 	context->SetDefaultRenderState();
 	context->ResetModelViewTransform();
@@ -178,7 +151,7 @@ void SC4RenderRegionBorderMasks_005DCCF0()
 			}
 		}
 	}
-	DAT_00b43dd0_005DCCF0->vfn_0x68();
+	DAT_00b43dd0_005DCCF0->SetUICameraView();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

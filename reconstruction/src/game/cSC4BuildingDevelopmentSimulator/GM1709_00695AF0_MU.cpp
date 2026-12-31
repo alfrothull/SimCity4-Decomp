@@ -1,4 +1,5 @@
 // 00695AF0: clean rewrite; r/sz in separate {} blocks (share slot), hw/hd computed at first use, named max(hh, 0.5f) before the sz stores
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,11 +8,10 @@
 #define V64 V16 V16 V16 V16
 struct FORect_00695AF0 { float x0, z0, x1, z1; };
 struct FOut_00695AF0 { int a[4]; };
-struct FV3_00695AF0 { float x, y, z; };
-struct FOSub_00695AF0 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(FV3_00695AF0 *p); };
+struct FOSub_00695AF0 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(cS3DVector3 *p); };
 struct FOcc_00695AF0 {
     V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void Set5(int);
-    V1 V1 virtual void SetSize(FV3_00695AF0 *); V1 virtual void Set10(int); V1 virtual void Set12(int);
+    V1 V1 virtual void SetSize(cS3DVector3 *); V1 virtual void Set10(int); V1 virtual void Set12(int);
     FOSub_00695AF0 sub;
     FOcc_00695AF0 *Init();
 };
@@ -23,10 +23,10 @@ struct FObj_00695AF0 {
     char pad_0xad[0x68];
     FHeight_00695AF0 *m6c;
     void Calc_00695AF0(FORect_00695AF0 *r, FOut_00695AF0 *o);
-    unsigned char Place(int a1, int a2, FV3_00695AF0 *pos, float w, float d, int a6, float h7);
+    unsigned char Place(int a1, int a2, cS3DVector3 *pos, float w, float d, int a6, float h7);
 };
 #pragma code_seg(".text$00695AF0")
-unsigned char FObj_00695AF0::Place(int a1, int a2, FV3_00695AF0 *pos, float w, float d, int a6, float h7)
+unsigned char FObj_00695AF0::Place(int a1, int a2, cS3DVector3 *pos, float w, float d, int a6, float h7)
 {
     unsigned char res = 0;
     void *mem = FNew5d6220_00695AF0(0x5c);
@@ -56,7 +56,7 @@ unsigned char FObj_00695AF0::Place(int a1, int a2, FV3_00695AF0 *pos, float w, f
         float hh = pos->y - h;
         {
         float mx = FMax_00695AF0(hh, 0.5f);
-        FV3_00695AF0 sz;
+        cS3DVector3 sz;
         sz.x = w;
         sz.y = mx;
         sz.z = d;

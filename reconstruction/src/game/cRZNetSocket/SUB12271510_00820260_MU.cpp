@@ -1,5 +1,6 @@
 // cRZNetSocket_00820260::Notification: turns a socket event into a message for the socket's own handler and its target.
 #include "gzcom.h"
+#include "cIGZMessageTarget2.h"
 
 int TranslateSocketError_00820260(int error);   // 0x0081FED0
 
@@ -11,10 +12,10 @@ struct cRZSocketError_00820260
 	void Set(int error) { code = TranslateSocketError_00820260(error); native = error; }
 };
 
-class cRZMessage2Standard_00820260 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_00820260();                         // 0x009134D6
+	cIGZMessage2();                         // 0x009134D6
 	static void *operator new(unsigned int size);  // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
@@ -30,12 +31,6 @@ public:
 	char pad_0x04[0x2c - 4];
 };
 
-class cIGZMessageTarget2_00820260 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cRZMessage2Standard_00820260 *message) = 0;   // +0x0c
-};
-
 #define SLOT4_00820260(a, b, c, d) virtual void vfn_##a(); virtual void vfn_##b(); virtual void vfn_##c(); virtual void vfn_##d();
 class cRZNetSocket_00820260
 {
@@ -45,14 +40,14 @@ public:
 	SLOT4_00820260(0x80, 0x84, 0x88, 0x8c) SLOT4_00820260(0x90, 0x94, 0x98, 0x9c) SLOT4_00820260(0xa0, 0xa4, 0xa8, 0xac) SLOT4_00820260(0xb0, 0xb4, 0xb8, 0xbc)
 	SLOT4_00820260(0xc0, 0xc4, 0xc8, 0xcc) virtual void vfn_0xd0_00820260();
 	virtual bool Notification(uint32_t socket, long event, long error);   // +0xd4
-	virtual bool DoMessage(cRZMessage2Standard_00820260 *message);                 // +0xd8
+	virtual bool DoMessage(cIGZMessage2 *message);                 // +0xd8
 
 	char pad_0x04[4];
 	uint32_t socketHandle;           // +0x08
 	char pad_0x0c[0x44 - 0x0c];
 	cRZSocketError_00820260 lastError;        // +0x44
 	char pad_0x4c[4];
-	cIGZMessageTarget2_00820260 *target;      // +0x50
+	cIGZMessageTarget2 *target;      // +0x50
 };
 #undef SLOT4
 
@@ -61,7 +56,7 @@ bool cRZNetSocket_00820260::Notification(uint32_t socket, long event, long error
 {
 	if (error)
 		lastError.Set(error);
-	cRZMessage2Standard_00820260 *message = new cRZMessage2Standard_00820260;
+	cIGZMessage2 *message = new cIGZMessage2;
 	if (message)
 		message->AddRef();
 	message->SetVoid1(this);

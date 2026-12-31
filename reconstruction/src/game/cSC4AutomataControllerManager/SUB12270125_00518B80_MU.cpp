@@ -2,6 +2,8 @@
 // Class and member names are inferred; tControllerTime_00518B80 is the class of the integrated 0x00514FC0 and 0x00515100.
 #include <list>
 #include <hash_map>
+#include "cISC4AutomataManager.h"
+#include "cISC4City.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -44,10 +46,8 @@ struct cGZMessage {
     static void* operator new(unsigned);
 };
 struct cMessageServer_00518B80 { V1 V1 V1 virtual void Post(cGZMessage*); };
-struct cViewTool_00518B80 { V4 V1 V1 virtual char On(); };
-struct cISC4City_00518B80 { V16 V16 V4 V4 V1 V1 V1 virtual cViewTool_00518B80* A(); virtual cViewTool_00518B80* B(); };
 struct cSimClock_00518B80 { V4 V4 V1 V1 virtual unsigned Secs(); V1 V1 virtual unsigned Ticks(); };
-extern cISC4City_00518B80* DAT_00b43cec_00518B80;
+extern cISC4City* DAT_00b43cec_00518B80;
 extern cMessageServer_00518B80* DAT_00b43ccc_00518B80;
 struct cAnimControllerManager_00518B80 {
     char pad0[0x18]; cSimClock_00518B80* mClock; cControllerSet_00518B80 mControllers; char pad1[0x34 - 0x1d]; tControllerTime_00518B80 mNow; tControllerTime_00518B80 mLast;
@@ -61,11 +61,11 @@ void cAnimControllerManager_00518B80::DoAnimationTick(int a1, int a2)
     mNow.Set(mClock->Secs(), mClock->Ticks());
     tControllerTime_00518B80 dt = mNow - mLast;
     mNow.Normalize();
-    cViewTool_00518B80* tool = DAT_00b43cec_00518B80->A();
-    cViewTool_00518B80* subTool = DAT_00b43cec_00518B80->B();
+    cISC4AutomataManager* tool = DAT_00b43cec_00518B80->GetVehicleManager();
+    cISC4AutomataManager* subTool = DAT_00b43cec_00518B80->GetPedestrianManager();
     if (mRunning != 0)
     {
-        if (((tool && tool->On()) || (subTool && subTool->On())))
+        if (((tool && tool->IsActive()) || (subTool && subTool->IsActive())))
         {
             UpdateControllers_00518B80();
             for (tControllerMap_00518B80::const_iterator it = mControllersByType.begin(); it != mControllersByType.end(); ++it)

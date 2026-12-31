@@ -1,14 +1,11 @@
 #include <map>
+#include "cIGZCOM.h"
+#include "gzcom.h"
 //@@block 005D2DD0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct cIGZUnknown_005D2DD0_005D2DD0 { V1 virtual void AddRef(); };
-struct cIGZCOM_005D2DD0_005D2DD0 { V1 V1 V1 virtual bool GetClassObject(unsigned clsid, unsigned iid, void **out); };
-cIGZCOM_005D2DD0_005D2DD0 *__fastcall GZCOM_005D2DD0_005D2DD0();
+cIGZCOM *__fastcall GZCOM_005D2DD0_005D2DD0();
 struct RefC_005D2DD0_005D2DD0 {
-    cIGZUnknown_005D2DD0_005D2DD0 *p;
-    RefC_005D2DD0_005D2DD0 &operator=(cIGZUnknown_005D2DD0_005D2DD0 *q);
+    cIGZUnknown *p;
+    RefC_005D2DD0_005D2DD0 &operator=(cIGZUnknown *q);
 };
 typedef std::map<unsigned, RefC_005D2DD0_005D2DD0> InstanceMap_005D2DD0_005D2DD0;
 struct ClassEntry_005D2DD0_005D2DD0 { int x; int count; InstanceMap_005D2DD0_005D2DD0 instances; };
@@ -18,10 +15,10 @@ struct C8_005D2DD0 {
     ClassMap_005D2DD0_005D2DD0 classes;
     int p28;
     int cnt;
-    bool F(cIGZUnknown_005D2DD0_005D2DD0 **out, unsigned id, unsigned clsid);
+    bool F(cIGZUnknown **out, unsigned id, unsigned clsid);
 };
 #pragma code_seg(".text$005D2DD0")
-bool C8_005D2DD0::F(cIGZUnknown_005D2DD0_005D2DD0 **out, unsigned id, unsigned clsid)
+bool C8_005D2DD0::F(cIGZUnknown **out, unsigned id, unsigned clsid)
 {
     *out = 0;
     ClassMap_005D2DD0_005D2DD0::iterator ci = classes.find(clsid);

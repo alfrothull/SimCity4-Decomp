@@ -1,5 +1,8 @@
 // cSC4ConstructionOccupant_005CF380::CreateLotTexture (005CF380)
 #include <vector>
+#include "cRZRandom.h"
+#include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_,__COUNTER__)();
@@ -13,17 +16,6 @@ struct cSC4LotTextureCell_005CF380 {
     unsigned char pad_0xe[2];
 };
 struct cSC4CellRect_005CF380 { int minX, minZ, maxX, maxZ; };
-struct cISTETerrain_005CF380 {
-    V4 V1 V1 V1
-    virtual unsigned CellCountX();     // +0x1c
-    virtual unsigned CellCountZ();     // +0x20
-    V16 V4 V4 V1
-    virtual bool CellHasWater(int x, int z);   // +0x88
-};
-struct cISC4Occupant_005CF380 {
-    V4 V4 V4 V1 V1
-    virtual void GetBoundingRect(cSC4CellRect_005CF380 *rect); // +0x38
-};
 struct cISC4TextureImage_005CF380 {
     V16 V16
     virtual bool Test(int flags);             // +0x80
@@ -37,7 +29,7 @@ struct cISC4LotTexture_005CF380 {
 };
 struct cISC4LotTextureManager_005CF380 {
     V16 V16 V4 V4 V1
-    virtual bool CreateTexture(cISC4Occupant_005CF380 *occupant, cISC4LotTexture_005CF380 **texture, int flags); // +0xa4
+    virtual bool CreateTexture(cISC4Occupant *occupant, cISC4LotTexture_005CF380 **texture, int flags); // +0xa4
 };
 struct cISC4LotManager_005CF380 {
     V16 V16 V4
@@ -49,14 +41,13 @@ struct cISC4Renderer_005CF380 {
     V1 V1 V1
     virtual void AddA(cISC4TextureImage_005CF380 *image, int flags); // +0x60
 };
-struct cRZRandom_005CF380 { unsigned RandomUint32Uniform(unsigned range); };
-extern cISTETerrain_005CF380 *g_terrain_005CF380;
+extern cISTETerrain *g_terrain_005CF380;
 extern cISC4LotManager_005CF380 *g_lotManager_005CF380;
 extern cISC4Renderer_005CF380 *g_renderer_005CF380;
-extern cRZRandom_005CF380 g_random_005CF380;
+extern cRZRandom g_random_005CF380;
 struct cSC4ConstructionOccupant_005CF380 {
     char pad_0x0[0x68];
-    cISC4Occupant_005CF380 *occupant;
+    cISC4Occupant *occupant;
     void CreateLotTexture();
 };
 #pragma code_seg(".text$005CF380")
@@ -66,9 +57,9 @@ void cSC4ConstructionOccupant_005CF380::CreateLotTexture()
     unsigned sizeZ = g_terrain_005CF380->CellCountZ();
     std::vector<cSC4LotTextureCell_005CF380> cells;
     cSC4CellRect_005CF380 rect;
-    occupant->GetBoundingRect(&rect);
+    occupant->CanRemove(reinterpret_cast<uint32_t>(&rect));
     cells.reserve((rect.maxX - rect.minX) * (rect.maxZ - rect.minZ));
-    cISTETerrain_005CF380 *terrain = g_terrain_005CF380;
+    cISTETerrain *terrain = g_terrain_005CF380;
     for (int x = rect.minX; x <= rect.maxX; x++)
     {
         for (int z = rect.minZ; z <= rect.maxZ; z++)
@@ -94,7 +85,7 @@ void cSC4ConstructionOccupant_005CF380::CreateLotTexture()
     }
     cISC4LotTexture_005CF380 *texture;
     cISC4LotTextureManager_005CF380 *mgr = g_lotManager_005CF380->GetTextureManager();
-    cISC4Occupant_005CF380 *occ = occupant;
+    cISC4Occupant *occ = occupant;
     if (mgr->CreateTexture(occ, &texture, 1))
     {
         texture->SetCells(cells.begin(), cells.size(), 0);

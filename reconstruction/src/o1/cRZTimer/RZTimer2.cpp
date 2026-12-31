@@ -7,7 +7,7 @@ class cRZTimer
 public:
 	cRZTimer(int m) { mode = m; start = 0; elapsed = 0; }
 	uint32_t GetElapsedTime();
-	void Restart();
+	void Start();
 	void Delay(uint32_t ms);
 	int mode;
 	int pad;
@@ -19,7 +19,7 @@ public:
 void cRZTimer::Delay(uint32_t ms)
 {
 	cRZTimer t(mode);
-	t.Restart();
+	t.Start();
 	while (t.GetElapsedTime() < ms)
 		Sleep(0);
 }

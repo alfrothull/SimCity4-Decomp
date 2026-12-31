@@ -1,3 +1,5 @@
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
 struct cIGZUnknown2_0042EC30 {
     virtual bool QueryInterface(unsigned long iid, void** out);
     virtual unsigned long AddRef();
@@ -66,23 +68,9 @@ __forceinline MapNode_0042EC30* NextNode_0042EC30(MapNode_0042EC30* n)
     }
     return n;
 }
-struct cISC4MySimPool_0042EC30 : cIGZUnknown2_0042EC30 {
+struct cISC4AdvisorSystem : cIGZUnknown2_0042EC30 {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30(); virtual void v14_0042EC30(); virtual void v18_0042EC30(); virtual void v1c_0042EC30();
     virtual OccMap_0042EC30* GetMySims();
-};
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct cISC4City_0042EC30 : cIGZUnknown2_0042EC30 {
-    V64 V4 V4 V4 V1 V1
-    virtual cISC4MySimPool_0042EC30* GetAdvisorSystem();
-};
-struct cIGZMessageServer2_0042EC30 : cIGZUnknown2_0042EC30 {
-    virtual void v0c_0042EC30(); virtual void v10_0042EC30();
-    virtual void AddNotification(void* target, unsigned long msgType);
 };
 struct cIGZFramework2_0042EC30 {
     virtual void v00_0042EC30(); virtual void v04_0042EC30(); virtual void v08_0042EC30(); virtual void v0c_0042EC30(); virtual void v10_0042EC30();
@@ -96,15 +84,15 @@ struct ServiceRef_0042EC30 {
 long RegisterFunc_0042EC30(void* fn, const char* name, void* fn2, void* self, int a, void* self2, void* svc);
 void GetSimFunc_0042EC30();
 void GetCountFunc_0042EC30();
-extern cISC4City_0042EC30* gCity_0042EC30;
-extern cIGZMessageServer2_0042EC30* gMsgServer_0042EC30;
+extern cISC4City* gCity_0042EC30;
+extern cIGZMessageServer2* gMsgServer_0042EC30;
 struct cSC4MySimAgentSimulator_0042EC30 {
     void* vt0; void* vt4; void* vt8;
     bool mInit; char pad_0xd[7];
     AutoRef_0042EC30<cISC4MySim_0042EC30>* mMySims;
     char pad_0x18[0x30 - 0x18];
-    AutoRef_0042EC30<cISC4City_0042EC30> mCity;
-    AutoRef_0042EC30<cIGZMessageServer2_0042EC30> mMsgServer;
+    AutoRef_0042EC30<cISC4City> mCity;
+    AutoRef_0042EC30<cIGZMessageServer2> mMsgServer;
     bool Init();
 };
 #pragma code_seg(".text$0042EC30")
@@ -115,7 +103,7 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         mInit = true;
         if (!mCity)
             mCity = gCity_0042EC30;
-        AutoRef_0042EC30<cISC4MySimPool_0042EC30> pool(mCity->GetAdvisorSystem());
+        AutoRef_0042EC30<cISC4AdvisorSystem> pool(mCity->GetAdvisorSystem());
         if (pool)
         {
             OccMap_0042EC30* sims = pool->GetMySims();
@@ -136,17 +124,17 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         if (!mMsgServer)
         {
             mMsgServer = gMsgServer_0042EC30;
-            mMsgServer->AddNotification((char*)this + 4, 0x99ef1142);
-            mMsgServer->AddNotification((char*)this + 4, 0x99ef1145);
-            mMsgServer->AddNotification((char*)this + 4, 0x99ef1143);
-            mMsgServer->AddNotification((char*)this + 4, 0xa6b79602);
-            mMsgServer->AddNotification((char*)this + 4, 0xa6b79612);
-            mMsgServer->AddNotification((char*)this + 4, 0x44778230);
-            mMsgServer->AddNotification((char*)this + 4, 0x8a09fa6c);
-            mMsgServer->AddNotification((char*)this + 4, 0xca1b1e64);
-            mMsgServer->AddNotification((char*)this + 4, 0xea1f0dcd);
-            mMsgServer->AddNotification((char*)this + 4, 0x0a36f1e9);
-            mMsgServer->AddNotification((char*)this + 4, 0xea0d163e);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x99ef1142);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x99ef1145);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x99ef1143);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xa6b79602);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xa6b79612);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x44778230);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x8a09fa6c);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xca1b1e64);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xea1f0dcd);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x0a36f1e9);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xea0d163e);
         }
         {
         ServiceRef_0042EC30 svc;

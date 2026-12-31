@@ -13,13 +13,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "cRZString.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
 
 class cIGZPersistDBRecord;
 class cIGZPersistResourceKeyFilter;
@@ -251,16 +246,6 @@ public:
 	virtual uint32_t ReadRecord(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
 };
 
 class cGZPersistDBSegment : public cIGZPersistDBSegment
@@ -621,7 +606,7 @@ bool cDirFiles::IsFileNameValid(cIGZString const &fileName)
 {
 	cRZString stem;
 	cRZString ext;
-	cGZPersistResourceKey key = { 0, 0, 0 };
+	cGZPersistResourceKey key(0, 0, 0);
 	PathStem(fileName, &stem, 0);
 	PathExtension(fileName, &ext);
 	if (ext.size() != 0 && ext[0] == 0x2e)

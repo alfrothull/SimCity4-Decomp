@@ -1,6 +1,8 @@
 #include <vector>
 #include <list>
 #include "gzcom.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
 
 struct tSolvedCell { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
 
@@ -60,23 +62,6 @@ public:
 	virtual void vfn_0x17c(const float *heights);   // +0x17c
 };
 class cISC4NetworkOccupant : public cISC4NetworkOccupantBase, public cISC4Occupant {};
-
-class cISC4OccupantManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual bool InsertOccupant(cISC4Occupant *occupant, int options);   // +0x50
-};
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual float GetAltitude(int vertex);   // +0x30
-};
 
 struct tPlacementBuffer { char data[0x30]; };
 

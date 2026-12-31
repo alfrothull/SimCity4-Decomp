@@ -3,6 +3,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cIGZWinMgr.h"
 #define SLOT_00810690(n) virtual void vfn_##n();
 #define SLOT4_00810690(n) SLOT_00810690(n##0) SLOT_00810690(n##4) SLOT_00810690(n##8) SLOT_00810690(n##c)
 class cIGZIStream_00810690
@@ -22,12 +23,6 @@ public:
 	virtual void SetArea(int left, int top, uint32_t right, uint32_t bottom);   // +0xdc
 	virtual void SetArea(const cRZRect &area);            // +0xd8
 	virtual void GZWinMoveTo(uint32_t x, uint32_t y);     // +0xe0
-};
-class cIGZWinMgr
-{
-public:
-	SLOT_00810690(0x00) SLOT_00810690(0x04) SLOT_00810690(0x08)
-	virtual cIGZWin *GetMainWindow();                     // +0x0c
 };
 class cIGZBuffer
 {

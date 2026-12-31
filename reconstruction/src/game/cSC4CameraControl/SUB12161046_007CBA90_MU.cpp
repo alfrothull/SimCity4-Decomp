@@ -1,5 +1,8 @@
 #include <vector>
-extern "C" double __cdecl sqrt(double);
+#include "cS3DVector3.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
+
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 extern "C" double __cdecl sin(double);
@@ -16,15 +19,6 @@ struct V2_7CD_007CBA90 {
     float Length() const { return (float)sqrt(x * x + y * y); }
     V2_7CD_007CBA90& operator*=(float s) { x *= s; y *= s; return *this; }
 };
-struct V3_7CD_007CBA90 {
-    float x, y, z;
-    V3_7CD_007CBA90() {}
-    V3_7CD_007CBA90(float a, float b, float c) : x(a), y(b), z(c) {}
-    V3_7CD_007CBA90(const V3_7CD_007CBA90& o) : x(o.x), y(o.y), z(o.z) {}
-    V3_7CD_007CBA90& operator=(const V3_7CD_007CBA90& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    V3_7CD_007CBA90 operator*(float s) const { return V3_7CD_007CBA90(x * s, y * s, z * s); }
-    V3_7CD_007CBA90 operator+(const V3_7CD_007CBA90& o) const { return V3_7CD_007CBA90(x + o.x, y + o.y, z + o.z); }
-};
 class cIGZMessage2_007CBA90 {
 public:
     virtual bool QueryInterface(unsigned, void**);
@@ -38,45 +32,30 @@ public:
     virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16();
     virtual void SetVoid2(void* p);
 };
-class cIGZMessageServer2_007CBA90 {
-public:
-    virtual bool QueryInterface(unsigned, void**);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void MessageSend(cIGZMessage2_007CBA90* m);
-};
-class cIGZFramework {
-public:
-    virtual bool QueryInterface(unsigned, void**);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void Slot3_007CBA90(); virtual void Slot4_007CBA90();
-    virtual bool GetSystemService(unsigned clsid, unsigned iid, void** out);
-};
 cIGZFramework* RZGetFramework();
 struct cRZMessage2Standard_007CBA90 {
     char data[0x2c];
     static void* operator new(unsigned size);
     cRZMessage2Standard_007CBA90* Construct();
 };
-struct MsgSvcRef_7CD_007CBA90 { cIGZMessageServer2_007CBA90* p; void Release(); };
+struct MsgSvcRef_7CD_007CBA90 { cIGZMessageServer2* p; void Release(); };
 struct ViewInput_7CD_007CBA90 { void Update(void* ctl); };
 extern ViewInput_7CD_007CBA90* g_viewInput_7CD_007CBA90;
 extern float g_noHit_7CD_007CBA90;
 struct Terrain_7CD_007CBA90 {
     virtual void Slot0_007CBA90(); virtual void Slot1_007CBA90(); virtual void Slot2_007CBA90();
-    virtual bool Intersect_007CBA90(const V3_7CD_007CBA90* from, const V3_7CD_007CBA90* dir, int flags, V3_7CD_007CBA90* out, bool b);
+    virtual bool Intersect_007CBA90(const cS3DVector3* from, const cS3DVector3* dir, int flags, cS3DVector3* out, bool b);
 };
 Terrain_7CD_007CBA90* GetTerrain_7CD_007CBA90();
 struct ViewTransform_7CD_007CBA90 { void *vt; float r[3][3]; float t[3]; float scale; };
 struct Camera_7CD_007CBA90 { ViewTransform_7CD_007CBA90 *GetViewTransform(); };   // 0x7FFED0
 struct CamCtl_7CD_007CBA90 {
-    char pad0[0xc]; Camera_7CD_007CBA90* cam; V3_7CD_007CBA90 origin;
-    V3_7CD_007CBA90 target;          // 0x1c
+    char pad0[0xc]; Camera_7CD_007CBA90* cam; cS3DVector3 origin;
+    cS3DVector3 target;          // 0x1c
     char pad28[0x1c];
-    V3_7CD_007CBA90 pos;             // 0x44
-    V3_7CD_007CBA90 vel;             // 0x50
-    V3_7CD_007CBA90 dir;             // 0x5c
+    cS3DVector3 pos;             // 0x44
+    cS3DVector3 vel;             // 0x50
+    cS3DVector3 dir;             // 0x5c
     char pad68[0x50];
     float speed[18];        // 0xb8
     char m100[8];           // 0x100
@@ -87,9 +66,9 @@ struct CamCtl_7CD_007CBA90 {
     std::vector<V2_7CD_007CBA90> mBounds; // 0x14c
     // The next three bodies were visible to the original compiler (in Move the zero stores to "from" stand before the sine is computed, although the calls take its address); written after the assembly of
     // 0x7CBCE0 and 0x7CBD70 (both integrated elsewhere) and the recorded draft of 0x7CC650, not byte-verified here.
-    void WorldToPlane_007CBA90(const V3_7CD_007CBA90* in, V2_7CD_007CBA90* out)
+    void WorldToPlane_007CBA90(const cS3DVector3* in, V2_7CD_007CBA90* out)
     {
-        V3_7CD_007CBA90 d(in->x - origin.x, in->y - origin.y, in->z - origin.z);
+        cS3DVector3 d(in->x - origin.x, in->y - origin.y, in->z - origin.z);
         ViewTransform_7CD_007CBA90 *view = cam->GetViewTransform();
         V2_7CD_007CBA90 r(d.z * view->r[0][2] + d.y * view->r[0][1] + d.x * view->r[0][0],
                           d.z * view->r[1][2] + d.y * view->r[1][1] + d.x * view->r[1][0]);
@@ -168,14 +147,14 @@ struct CamCtl_7CD_007CBA90 {
         }
         if (iter == mBounds.size()) *out = *from;
     }
-    void ConvertCameraPlanePointToWorldPoint_007CBA90(const V2_7CD_007CBA90& p, V3_7CD_007CBA90* out)
+    void ConvertCameraPlanePointToWorldPoint_007CBA90(const V2_7CD_007CBA90& p, cS3DVector3* out)
     {
         V2_7CD_007CBA90 q = p;
         ViewTransform_7CD_007CBA90 *view = cam->GetViewTransform();
-        V3_7CD_007CBA90 v(q.y * view->r[1][0] + q.x * view->r[0][0] + view->r[2][0] * 0.0f,
+        cS3DVector3 v(q.y * view->r[1][0] + q.x * view->r[0][0] + view->r[2][0] * 0.0f,
                           q.y * view->r[1][1] + q.x * view->r[0][1] + view->r[2][1] * 0.0f,
                           q.y * view->r[1][2] + q.x * view->r[0][2] + view->r[2][2] * 0.0f);
-        V3_7CD_007CBA90 w = v * (1.0f / view->scale);
+        cS3DVector3 w = v * (1.0f / view->scale);
         *out = w + origin;
     }            // 0x7CBD70
     void UpdateView_007CBA90();                                                                  // 0x7CC290
@@ -184,7 +163,7 @@ struct CamCtl_7CD_007CBA90 {
     bool Move_007CBA90(float angle, float dist);
 };
 #pragma code_seg(".text$007CBA90")
-static __declspec(noinline) bool IntersectGround_7CD_007CBA90(const V3_7CD_007CBA90& o, const V3_7CD_007CBA90& d, V3_7CD_007CBA90* out)
+static __declspec(noinline) bool IntersectGround_7CD_007CBA90(const cS3DVector3& o, const cS3DVector3& d, cS3DVector3* out)
 {
     if ((float)fabs(d.y) < 0.0001f)
         return false;
@@ -215,7 +194,7 @@ void CamCtl_7CD_007CBA90::ClampTargetToScrollBounds()
         ConvertCameraPlanePointToWorldPoint_007CBA90(c, &pos);
     }
     {
-        V3_7CD_007CBA90 hit_007CBA90(g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90);
+        cS3DVector3 hit_007CBA90(g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90);
         if (IntersectGround_7CD_007CBA90(pos, dir, &hit_007CBA90))
         {
             pos = hit_007CBA90;
@@ -242,13 +221,13 @@ void CamCtl_7CD_007CBA90::ClampTargetToScrollBounds()
             m->AddRef();
         m->SetType(0x4a9f2ffe);
         m->SetVoid1(this);
-        svc.p->MessageSend(m);
+        svc.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(m));
         m->SetType(0xa6b79611);
         m->SetVoid1(m100);
         m->SetVoid2(m110);
-        svc.p->MessageSend(m);
+        svc.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(m));
         m->SetType(0xa6b79612);
-        svc.p->MessageSend(m);
+        svc.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(m));
         m->Release();
         svc.Release();
     }
@@ -274,7 +253,7 @@ bool CamCtl_7CD_007CBA90::Move_007CBA90(float angle, float dist)
 		ClampPlanePoint_007CBA90(&from, &to, &clamped);
 		ConvertCameraPlanePointToWorldPoint_007CBA90(clamped, &pos);
 	}
-	V3_7CD_007CBA90 hit(g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90);
+	cS3DVector3 hit(g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90, g_noHit_7CD_007CBA90);
 	if (GetTerrain_7CD_007CBA90()->Intersect_007CBA90(&pos, &dir, 0, &hit, true) || IntersectGround_7CD_007CBA90(pos, dir, &hit))
 		pos = hit;
 	if (cam)
@@ -297,13 +276,13 @@ bool CamCtl_7CD_007CBA90::Move_007CBA90(float angle, float dist)
 			message->AddRef();
 		message->SetType(0x4a9f2ffe);
 		message->SetVoid1(this);
-		messageServer.p->MessageSend(message);
+		messageServer.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(message));
 		message->SetType(0xa6b79611);
 		message->SetVoid1(m100);
 		message->SetVoid2(m110);
-		messageServer.p->MessageSend(message);
+		messageServer.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(message));
 		message->SetType(0xa6b79612);
-		messageServer.p->MessageSend(message);
+		messageServer.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(message));
 		message->Release();
 		messageServer.Release();
 		return true;

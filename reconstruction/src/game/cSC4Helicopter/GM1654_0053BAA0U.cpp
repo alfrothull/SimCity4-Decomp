@@ -1,13 +1,12 @@
 //@@block 0053BAA0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct V3_7_0053BAA0 { float x, y, z; };
 struct Occ7_0053BAA0 { char pad_0xad[0x26c]; float a; float b; };
 struct Mgr7_0053BAA0 { V16 V1 virtual void f(float x, float z, float* a, float* b); };
 extern Mgr7_0053BAA0* DAT_00b43d0c_0053BAA0;
@@ -23,7 +22,7 @@ struct Heli7_0053BAA0 {
     V4 V4 V4 V1
     virtual void m121_0053BAA0(Occ7_0053BAA0* o, float dt);
     char pad_0xad[0x3c];
-    V3_7_0053BAA0 pos;
+    cS3DVector3 pos;
     char pad_0x4c[0x94 - 0x4c];
     float speed;
     void UpdatePhysics_0053BAA0(float t);
@@ -38,7 +37,7 @@ bool Heli7_0053BAA0::DoPlayerDriveTick(float dt)
     {
         t = 0.2f;
     }
-    V3_7_0053BAA0 old;
+    cS3DVector3 old;
     old.x = pos.x;
     old.y = pos.y;
     old.z = pos.z;

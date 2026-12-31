@@ -1,6 +1,7 @@
 // 0052F870: clean rewrite of a junk draft; float vec3 from a float global, Q(v.x, v.z, &ob, &oa), named o and r
+#include "cS3DVector3.h"
+
 template <class T> struct W_prmw_0052F870 { T v; W_prmw_0052F870() {} W_prmw_0052F870(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0052F870 &operator=(T x) { v = x; return *this; } };
-struct G195V3_0052F870_0052F870 { float x, y, z; G195V3_0052F870_0052F870(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct G195O_0052F870_0052F870 {
 virtual void d0_0052F870();
 virtual void d1_0052F870();
@@ -123,7 +124,7 @@ virtual void d3_0052F870();
 virtual void d4_0052F870();
 virtual void d5_0052F870();
 virtual void d6_0052F870();
-virtual void SetV_0052F870(G195V3_0052F870_0052F870 *v);
+virtual void SetV_0052F870(cS3DVector3 *v);
 virtual void d8_0052F870();
 virtual void d9_0052F870();
 virtual void d10_0052F870();
@@ -258,7 +259,7 @@ template <class T> inline T *W_addr_0052F870(T &r) { return &r; }
 long G195T_0052F870_0052F870::Validate()
 {
     if (f1ec == 0) {
-        G195V3_0052F870_0052F870 v(DAT_00b22814_0052F870, DAT_00b22814_0052F870, DAT_00b22814_0052F870);
+        cS3DVector3 v(DAT_00b22814_0052F870, DAT_00b22814_0052F870, DAT_00b22814_0052F870);
         SetV_0052F870(&v);
         int ob, oa;
         DAT_00b43cec_0052F870->Q(v.x, v.z, &ob, &oa);

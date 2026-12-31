@@ -1,6 +1,9 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "cISC4PlumbingSimulator.h"
 
 // A localized string: a cRZString plus its resource key.
 class cSLString_004CF8A0 : public cRZString
@@ -10,35 +13,13 @@ public:
 	uint32_t key[3];
 };
 
-class cISC4NetworkOccupant_004CF8A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004CF8A0() = 0; virtual void vfn_0x10_004CF8A0() = 0; virtual void vfn_0x14_004CF8A0() = 0; virtual void vfn_0x18_004CF8A0() = 0;
-	virtual void vfn_0x1c_004CF8A0() = 0; virtual void vfn_0x20_004CF8A0() = 0; virtual void vfn_0x24_004CF8A0() = 0; virtual void vfn_0x28_004CF8A0() = 0;
-	virtual void vfn_0x2c_004CF8A0() = 0; virtual void vfn_0x30_004CF8A0() = 0; virtual void vfn_0x34_004CF8A0() = 0; virtual void vfn_0x38_004CF8A0() = 0;
-	virtual void vfn_0x3c_004CF8A0() = 0; virtual void vfn_0x40_004CF8A0() = 0; virtual void vfn_0x44_004CF8A0() = 0; virtual void vfn_0x48_004CF8A0() = 0;
-	virtual void vfn_0x4c_004CF8A0() = 0; virtual void vfn_0x50_004CF8A0() = 0; virtual void vfn_0x54_004CF8A0() = 0;
-	virtual bool IsOfType(int networkType) const = 0;   // +0x58
-};
-class cISC4Occupant_004CF8A0 : public cIGZUnknown {};
-
-class cISC4PlumbingSimulator_004CF8A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004CF8A0() = 0; virtual void vfn_0x10_004CF8A0() = 0; virtual void vfn_0x14_004CF8A0() = 0; virtual void vfn_0x18_004CF8A0() = 0;
-	virtual void vfn_0x1c_004CF8A0() = 0; virtual void vfn_0x20_004CF8A0() = 0; virtual void vfn_0x24_004CF8A0() = 0; virtual void vfn_0x28_004CF8A0() = 0;
-	virtual void vfn_0x2c_004CF8A0() = 0; virtual void vfn_0x30_004CF8A0() = 0; virtual void vfn_0x34_004CF8A0() = 0; virtual void vfn_0x38_004CF8A0() = 0;
-	virtual void vfn_0x3c_004CF8A0() = 0; virtual void vfn_0x40_004CF8A0() = 0; virtual void vfn_0x44_004CF8A0() = 0;
-	virtual int GetNumPipes() = 0;             // +0x48
-	virtual int GetNumDistressedPipes() = 0;   // +0x4c
-};
-extern cISC4PlumbingSimulator_004CF8A0 *gPlumbingSimulator_004CF8A0;   // 0x00B43D94
+extern cISC4PlumbingSimulator *gPlumbingSimulator_004CF8A0;   // 0x00B43D94
 
 class cSC4ViewInputControlQuery_004CF8A0
 {
 public:
 	char pad_0x00[0x2c];
-	cISC4Occupant_004CF8A0 *hoveredOccupant;   // +0x2c
+	cISC4Occupant *hoveredOccupant;   // +0x2c
 	bool IsDebugQueryEnabled_004CF8A0();       // 0x004C4700
 	void GetNetworkOccupantSummaryInfo(cRZString &title, cRZString &text);
 };
@@ -47,7 +28,7 @@ public:
 #pragma code_seg(".text$004CF8A0")
 void cSC4ViewInputControlQuery_004CF8A0::GetNetworkOccupantSummaryInfo(cRZString &title, cRZString &text)
 {
-	cISC4NetworkOccupant_004CF8A0 *occupant;
+	cISC4NetworkOccupant *occupant;
 	if (hoveredOccupant->QueryInterface(0xa821ef94, (void **)&occupant))
 	{
 		if (occupant->IsOfType(2))
@@ -77,7 +58,7 @@ void cSC4ViewInputControlQuery_004CF8A0::GetNetworkOccupantSummaryInfo(cRZString
 				// (0x004CFA90 to 0x004CFAAA). The matched 0x00423140 and 0x00567DF0 have the same copy
 				// and the same text: one call through the global, one through a local that was set from it.
 				// (An inline accessor of the global at both calls gives the same bytes here, but not in 0x00567DF0.)
-				cISC4PlumbingSimulator_004CF8A0 *simulator = gPlumbingSimulator_004CF8A0;
+				cISC4PlumbingSimulator *simulator = gPlumbingSimulator_004CF8A0;
 				text.Sprintf("Distressed Pipes: %d / %d\n", simulator->GetNumDistressedPipes(), gPlumbingSimulator_004CF8A0->GetNumPipes());
 			}
 		}

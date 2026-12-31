@@ -3,43 +3,22 @@
 #include <vector>
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
-
-class cISCLua_0042FE60 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0042FE60(); virtual void vfn_0x10_0042FE60(); virtual void vfn_0x14_0042FE60();
-	virtual int GetTop_0042FE60();                      // +0x18
-	virtual void SetTop(int top);              // +0x1c
-	virtual void vfn_0x20_0042FE60(); virtual void vfn_0x24_0042FE60(); virtual void vfn_0x28_0042FE60();
-	virtual void Pop(int count);               // +0x2c
-	virtual int Type(int index);               // +0x30
-	virtual void vfn_0x34_0042FE60(); virtual void vfn_0x38_0042FE60(); virtual void vfn_0x3c_0042FE60();
-	virtual void vfn_0x40_0042FE60(); virtual void vfn_0x44_0042FE60(); virtual void vfn_0x48_0042FE60(); virtual void vfn_0x4c_0042FE60();
-	virtual void vfn_0x50_0042FE60(); virtual void vfn_0x54_0042FE60();
-	virtual int ToSint32(int index);           // +0x58
-	virtual void vfn_0x5c_0042FE60();
-	virtual void vfn_0x60_0042FE60(); virtual void vfn_0x64_0042FE60(); virtual void vfn_0x68_0042FE60(); virtual void vfn_0x6c_0042FE60();
-	virtual void vfn_0x70_0042FE60(); virtual void vfn_0x74_0042FE60(); virtual void vfn_0x78_0042FE60(); virtual void vfn_0x7c_0042FE60();
-	virtual void vfn_0x80_0042FE60();
-	virtual void PushString(const char *text); // +0x84
-	virtual void vfn_0x88_0042FE60(); virtual void vfn_0x8c_0042FE60();
-	virtual void vfn_0x90_0042FE60(); virtual void vfn_0x94_0042FE60();
-	virtual void GetTable(int index);          // +0x98
-};
+#include "cIGZBuffer.h"
+#include "cISCLua.h"
 
 class cSC4AdvisorSystemI_0042FE60 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0042FE60(); virtual void vfn_0x10_0042FE60(); virtual void vfn_0x14_0042FE60(); virtual void vfn_0x18_0042FE60();
 	virtual void vfn_0x1c_0042FE60(); virtual void vfn_0x20_0042FE60(); virtual void vfn_0x24_0042FE60();
-	virtual cISCLua_0042FE60 *GetScriptingContext();    // +0x28
+	virtual cISCLua *GetScriptingContext();    // +0x28
 };
 
 // reads the fields of one Lua table
 class cTablePropertyReader_0042FE60
 {
 public:
-	cTablePropertyReader_0042FE60(cISCLua_0042FE60 *lua, int table, int row);   // 0x4084E0
+	cTablePropertyReader_0042FE60(cISCLua *lua, int table, int row);   // 0x4084E0
 	~cTablePropertyReader_0042FE60() { if (mValid) mLua->SetTop(mTop); }
 	bool HasNumber(const char *key);                          // 0x424A40
 	int GetInt(const char *key);                              // 0x4079A0
@@ -73,7 +52,7 @@ public:
 
 	int mTop;
 	int mRow;
-	cISCLua_0042FE60 *mLua;
+	cISCLua *mLua;
 	bool mValid;
 	cRZString mString;
 };
@@ -83,20 +62,6 @@ class cSLString_0042FE60 : public cRZString
 public:
 	void SetText(const char *text);   // 0x417A00
 	int pad_0x14[3];
-};
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0042FE60(); virtual void vfn_0x10_0042FE60(); virtual void vfn_0x14_0042FE60(); virtual void vfn_0x18_0042FE60(); virtual void vfn_0x1c_0042FE60();
-	virtual void vfn_0x20_0042FE60(); virtual void vfn_0x24_0042FE60(); virtual void vfn_0x28_0042FE60(); virtual void vfn_0x2c_0042FE60();
-	virtual void vfn_0x30_0042FE60(); virtual void vfn_0x34_0042FE60(); virtual void vfn_0x38_0042FE60(); virtual void vfn_0x3c_0042FE60();
-	virtual void vfn_0x40_0042FE60(); virtual void vfn_0x44_0042FE60(); virtual void vfn_0x48_0042FE60(); virtual void vfn_0x4c_0042FE60();
-	virtual void vfn_0x50_0042FE60(); virtual void vfn_0x54_0042FE60(); virtual void vfn_0x58_0042FE60();
-	virtual void SetTransparency(uint32_t color);                        // +0x5c
-	virtual void vfn_0x60_0042FE60(); virtual void vfn_0x64_0042FE60(); virtual void vfn_0x68_0042FE60(); virtual void vfn_0x6c_0042FE60();
-	virtual void vfn_0x70_0042FE60(); virtual void vfn_0x74_0042FE60();
-	virtual uint32_t ConvertRGBValueToNative(uint32_t red, uint32_t green, uint32_t blue); // +0x78
 };
 
 class cSLBuffer_0042FE60
@@ -160,7 +125,7 @@ public:
 bool cSC4MySimBalloonAdvice_0042FE60::Init(int id)
 {
 	bool ok = cSC4Advice_0042FE60::Init(id);
-	cISCLua_0042FE60 *lua = gAdvisorSystem_0042FE60->GetScriptingContext();
+	cISCLua *lua = gAdvisorSystem_0042FE60->GetScriptingContext();
 	cTablePropertyReader_0042FE60 reader_0042FE60(lua, gAdviceTable_0042FE60, id);
 	if (!reader_0042FE60.mValid)
 		return false;

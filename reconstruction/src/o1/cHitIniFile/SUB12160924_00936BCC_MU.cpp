@@ -7,6 +7,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
 
 class cIGZFile : public cIGZUnknown
 {
@@ -92,23 +94,7 @@ protected:
 	bool flag38;                    // +0x38
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGameB_00936BCC
-{
-public:
-	cRZSysServPtrGameB_00936BCC();
-	~cRZSysServPtrGameB_00936BCC();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 class cIGZService3AF85BB7_00936BCC : public cIGZUnknown
@@ -142,7 +128,7 @@ public:
 	virtual bool Slot28(uint32_t id, uint32_t iid, void **outPtr) = 0;   // +0x70
 };
 
-typedef cRZSysServPtrGameB_00936BCC<cIGZService3AF85BB7_00936BCC, 0x3AF85BB7, 0x1AF85BFB> cSoundCreateServicePtr_00936BCC;
+typedef cRZSysServPtrGame<cIGZService3AF85BB7_00936BCC, 0x3AF85BB7, 0x1AF85BFB> cSoundCreateServicePtr_00936BCC;
 
 #include <set>
 #include <map>

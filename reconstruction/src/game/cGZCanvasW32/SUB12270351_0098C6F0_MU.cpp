@@ -1,5 +1,5 @@
-// The window canvas cGZCanvasW32_0098C6F0 (vtables 0x00ADAD88 primary cIGZCanvas_0098C6F0, 0x00ADAD6C cIGZCanvasW32_0098C6F0,
-// 0x00ADAD5C cIGZCanvasMessaging_0098C6F0, 0x00ADAD4C cIGZMessageTarget_0098C6F0, 0x00ADAD3C cIGZMessageTarget2_0098C6F0,
+// The window canvas cGZCanvasW32_0098C6F0 (vtables 0x00ADAD88 primary cIGZCanvas, 0x00ADAD6C cIGZCanvasW32,
+// 0x00ADAD5C cIGZCanvasMessaging, 0x00ADAD4C cIGZMessageTarget_0098C6F0, 0x00ADAD3C cIGZMessageTarget2_0098C6F0,
 // 0x00ADAD08 cRZSystemService_0098C6F0, 0x00ADACF0 its cRZUnknown). Names from the Mac build / gzcom-dll.
 #include <windows.h>
 #include <stdlib.h>
@@ -10,84 +10,17 @@
 #include <vector>
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cRZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCanvasMessaging.h"
+#include "cIGZCanvasW32.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
-
-typedef unsigned int uint32_t;
-typedef int int32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
-typedef short int16_t;
-typedef signed char int8_t;
-typedef __int64 int64_t;
-typedef unsigned __int64 uint64_t;
 
 // cRZUnknown: the framework's reference-counted cIGZUnknown implementation
 // (vtable 0x00ACE638). Constructor and destructor are out of line.
 
-class cRZUnknown : public cIGZUnknown
-{
-public:
-	cRZUnknown();             // 0x0090DA1E
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual ~cRZUnknown();    // 0x0090D990
-	virtual uint32_t RemoveRef();
-	virtual uint32_t RefCount() const;
-protected:
-	uint32_t refCount;
-};
-
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 template <int N> struct F118Idx_0098C6F0 {};
 template <int N> struct F118Fill_0098C6F0 : F118Fill_0098C6F0<N - 1> { virtual void f(F118Idx_0098C6F0<N>) = 0; };
@@ -268,7 +201,7 @@ protected:
 
 // ---- services the canvas talks to (slot numbers only) ----
 struct F118Rect_0098C6F0 { int l, t, r, b; };
-class cIGZWinProcFilterW32_0098C6F0 : public cIGZUnknown
+class cIGZWinProcFilterW32 : public cIGZUnknown
 {
 public:
 	virtual LRESULT FilterMessage(HWND h, UINT msg, WPARAM wp, LPARAM lp, bool *handled) = 0;
@@ -330,7 +263,7 @@ struct F118TmpA_0098C6F0 { F118SvcA_0098C6F0 *p; ~F118TmpA_0098C6F0(); };   // d
 struct F118TmpB_0098C6F0 { F118SvcB_0098C6F0 *p; ~F118TmpB_0098C6F0(); };   // dtor 0x004495C0
 
 // ---- the canvas ----
-class cIGZCanvas_0098C6F0 : public cIGZUnknown
+class cIGZCanvas : public cIGZUnknown
 {
 public:
 	virtual bool Init(const F118Rect_0098C6F0 &area) = 0;
@@ -352,20 +285,7 @@ public:
 	virtual bool PostSystemMessage_0098C6F0(cIGZVariant *variant) = 0;
 	virtual intptr_t GetSystemCanvasIdentifier_0098C6F0() = 0;
 };
-class cIGZCanvasW32_0098C6F0 : public cIGZUnknown
-{
-public:
-	virtual cIGZCanvas_0098C6F0 *AsIGZCanvas_0098C6F0() = 0;
-	virtual intptr_t Handle_0098C6F0() = 0;
-	virtual intptr_t Class() = 0;
-	virtual bool AddWinProcFilter(cIGZWinProcFilterW32_0098C6F0 *, bool add) = 0;
-};
-class cIGZMessageServer2_0098C6F0;
-class cIGZCanvasMessaging_0098C6F0 : public cIGZUnknown
-{
-public:
-	virtual cIGZMessageServer2_0098C6F0 *MessageServer_0098C6F0() const = 0;
-};
+class cIGZMessageServer2;
 class cIGZMessage_0098C6F0;
 class cIGZMessageTarget_0098C6F0 : public cIGZUnknown
 {
@@ -378,7 +298,7 @@ public:
 	virtual bool DoMessage(cIGZMessage2_0098C6F0 *message) = 0;
 };
 
-class cGZCanvasW32_0098C6F0 : public cIGZCanvas_0098C6F0, public cIGZCanvasW32_0098C6F0, public cIGZCanvasMessaging_0098C6F0,
+class cGZCanvasW32_0098C6F0 : public cIGZCanvas, public cIGZCanvasW32, public cIGZCanvasMessaging,
 	public cIGZMessageTarget_0098C6F0, public cIGZMessageTarget2_0098C6F0, public cRZSystemService_0098C6F0
 {
 public:
@@ -389,7 +309,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	// cIGZCanvas_0098C6F0
+	// cIGZCanvas
 	virtual bool Init(const F118Rect_0098C6F0 &area);
 	virtual bool Init(uint32_t unknown1, uint32_t width, uint32_t height);
 	virtual bool IsInitialized();
@@ -419,13 +339,13 @@ public:
 	virtual int32_t GetB();
 	virtual bool GetInputGenerationEnabled_0098C6F0(uint32_t which);
 	virtual void SetInputGenerationEnabled_0098C6F0(uint32_t which, bool enabled);
-	// cIGZCanvasW32_0098C6F0
-	virtual cIGZCanvas_0098C6F0 *AsIGZCanvas_0098C6F0();
+	// cIGZCanvasW32
+	virtual cIGZCanvas *AsIGZCanvas_0098C6F0();
 	virtual intptr_t Handle_0098C6F0();
-	virtual intptr_t Class();
-	virtual bool AddWinProcFilter(cIGZWinProcFilterW32_0098C6F0 *filter, bool add);
-	// cIGZCanvasMessaging_0098C6F0
-	virtual cIGZMessageServer2_0098C6F0 *MessageServer_0098C6F0() const;
+	virtual void *Class();
+	virtual bool AddWinProcFilter(cIGZWinProcFilterW32 *filter, bool add);
+	// cIGZCanvasMessaging
+	virtual cIGZMessageServer2 *MessageServer_0098C6F0() const;
 	// message targets
 	virtual bool DoMessage(cIGZMessage_0098C6F0 *message);
 	virtual bool DoMessage(cIGZMessage2_0098C6F0 *message);
@@ -470,15 +390,15 @@ public:
 	cRZAutoRefCount<cIGZCanvasMessage_0098C6F0> canvasMsg;   // +0xA4
 	cRZAutoRefCount<cIGZMouseMessage_0098C6F0> mouseMsg;     // +0xA8
 	cRZAutoRefCount<cIGZKeyMessage_0098C6F0> keyMsg;         // +0xAC
-	std::list< cRZAutoRefCount<cIGZWinProcFilterW32_0098C6F0> > filters;   // +0xB0
+	std::list< cRZAutoRefCount<cIGZWinProcFilterW32> > filters;   // +0xB0
 
 	static cGZCanvasW32_0098C6F0 *sInstance;   // 0x00BABF90
 };
 
 #pragma code_seg(".text$0098C6F0")
-bool cGZCanvasW32_0098C6F0::AddWinProcFilter(cIGZWinProcFilterW32_0098C6F0 *filter, bool add)
+bool cGZCanvasW32_0098C6F0::AddWinProcFilter(cIGZWinProcFilterW32 *filter, bool add)
 {
-	typedef std::list< cRZAutoRefCount<cIGZWinProcFilterW32_0098C6F0> > tFilterList_0098C6F0;
+	typedef std::list< cRZAutoRefCount<cIGZWinProcFilterW32> > tFilterList_0098C6F0;
 	if (filter)
 	{
 		tFilterList_0098C6F0::iterator it;

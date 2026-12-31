@@ -4,15 +4,9 @@
 #include <set>
 #include <vector>
 #include <utility>
+#include "gzcom.h"
 
 typedef unsigned int u32;
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(u32 iid, void **out) = 0;
-	virtual u32 AddRef() = 0;
-	virtual u32 Release() = 0;
-};
 
 template <int K> struct L { bool operator()(u32 a, u32 b) const { return a < b; } };
 

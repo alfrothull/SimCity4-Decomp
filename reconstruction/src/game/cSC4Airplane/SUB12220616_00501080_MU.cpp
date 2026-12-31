@@ -3,6 +3,7 @@
 #include "cRZString.h"
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
+#include "cS3DVector3.h"
 #define SLOT_00501080(n) virtual void vfn_##n();
 #define SLOT4_00501080(n) SLOT_00501080(n##0) SLOT_00501080(n##4) SLOT_00501080(n##8) SLOT_00501080(n##c)
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
@@ -20,11 +21,7 @@ inline bool Damp_00501080(float &value, float factor)        // true when the va
 	}
 	return false;
 }
-struct cS3DVector3_00501080
-{
-	float x, y, z;
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
+inline float Length(const cS3DVector3 &v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 struct cEffectSet_00501080                                    // the member at +0x18c
 {
 	SLOT4_00501080(0x0) SLOT_00501080(0x10)
@@ -76,7 +73,7 @@ struct cSC4Airplane_00501080
 	int state;                                        // +0x1ec
 	float pitchRate, yawRate, rollRate, throttle, lift, altitudeRate;   // +0x1f0
 	char pad_0x208[0x234 - 0x208];
-	cS3DVector3_00501080 velocity;                             // +0x234
+	cS3DVector3 velocity;                             // +0x234
 	char pad_0x240[0x278 - 0x240];
 	float turnScale;                                  // +0x278
 	char pad_0x27c[0x300 - 0x27c];
@@ -204,7 +201,7 @@ bool cSC4Airplane_00501080::TranslatePlayerDriveCommands(tAutomataStatePlayerDri
 	ClampInPlace_00501080(lift, 0.0f, 1.0f);
 	float high = maxAltitudeRate;
 	ClampInPlace_00501080(altitudeRate, -maxAltitudeRate, high);
-	float speed = velocity.Length();
+	float speed = Length(velocity);
 	engineSpeed.SetTarget(speed * 0.001f);
 	drive->steering = yawRate * 100.0f;
 	drive->brake = throttle >= 0.0f ? throttle : Min_00501080(-throttle, speed * 0.04f);

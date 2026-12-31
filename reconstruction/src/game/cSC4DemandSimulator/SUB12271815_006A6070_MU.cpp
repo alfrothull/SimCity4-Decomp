@@ -1,56 +1,39 @@
 // cSC4DemandSimulator::UpdateTaxAndEconomyModifiers (name inferred)
 #include <map>
+#include "cRZDate.h"
+#include "cISC4App.h"
+#include "cISC4Demand.h"
+#include "cISC4HistoryWarehouse.h"
+#include "cISC4Nation.h"
+#include "cISC4OrdinanceSimulator.h"
+#include "cISC4Simulator.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cIGZDate_006A6070
+class cIGZDate
 {
 public:
 	V16 V4 V4 V1 V1
 	virtual unsigned long DayNumber() const;   // +0x68
 	unsigned long refCount;
-	cIGZDate_006A6070() : refCount(0) {}
+	cIGZDate() : refCount(0) {}
 };
-class cRZDate_006A6070
-{
-public:
-	virtual ~cRZDate_006A6070();
-	unsigned long dateNumber;
-};
-class cGZDate_006A6070 : public cRZDate_006A6070, public cIGZDate_006A6070
+class cGZDate_006A6070 : public cRZDate, public cIGZDate
 {
 public:
 	cGZDate_006A6070(unsigned long dateNumber);   // 0x912e7b
 	virtual ~cGZDate_006A6070();                 // 0x9128bf
 };
 
-class cISC4Simulator_006A6070 { public: V4 V1 V1 V1 virtual const cIGZDate_006A6070 *GetSimDate() const; };                 // +0x1c
-class cISC4Nation_006A6070 { public: V16 virtual float GetEconomyModifier(int demandType); };                      // +0x40
-class cISC4App_006A6070 { public: V16 V16 V1 V1 virtual cISC4Nation_006A6070 *GetNation(); };                               // +0x88
-class cISC4HistoryWarehouse_006A6070
-{
-public:
-	V4 V1 V1 V1
-	virtual void GetMinMaxAverage(unsigned long id, const cIGZDate_006A6070 &first, const cIGZDate_006A6070 &last, float &lowest, float &highest, float &average);   // +0x1c
-};
-class cISC4Demand_006A6070
-{
-public:
-	V16 V4 V1 V1 V1
-	virtual void SetEconomyModifier(float modifier);    // +0x5c
-	V1
-	virtual void SetTaxModifier(float modifier); // +0x64
-};
-class cISC4OrdinanceSimulator_006A6070 { public: V16 V4 V4 V1 virtual float GetCumulativeFactor(unsigned long id, unsigned long index); };  // +0x64
 class cSC4ResponseCurve_006A6070 { public: float GetOutputValue(float input); };   // 0x5f4250
-typedef std::map<unsigned long, cISC4Demand_006A6070 *> DemandMap_006A6070;   // operator[] is 0x497a00
+typedef std::map<unsigned long, cISC4Demand *> DemandMap_006A6070;   // operator[] is 0x497a00
 
-extern cISC4App_006A6070 *DAT_00b43c94_006A6070;
-extern cISC4HistoryWarehouse_006A6070 *DAT_00b43dc0_006A6070;
-extern cISC4Simulator_006A6070 *DAT_00b43d5c_006A6070;
+extern cISC4App *DAT_00b43c94_006A6070;
+extern cISC4HistoryWarehouse *DAT_00b43dc0_006A6070;
+extern cISC4Simulator *DAT_00b43d5c_006A6070;
 
 class cSC4DemandSimulator_006A6070
 {
@@ -58,7 +41,7 @@ public:
 	V4 V4 V1 V1
 	virtual float GetNeutralTaxRate();
 	char pad_0x04[0x44];
-	cISC4OrdinanceSimulator_006A6070 *ordinances;   // +0x48
+	cISC4OrdinanceSimulator *ordinances;   // +0x48
 	char pad_0x4c[4];
 	DemandMap_006A6070 demands;              // +0x50
 	char pad_0x5c[0xa0 - 0x5c];
@@ -75,7 +58,7 @@ public:
 	history->GetMinMaxAverage(historyId, firstDay, *today, lowest, highest, average); \
 	float level = highest * 0.1f; \
 	float effect = curve->GetOutputValue(level / neutralTaxRate); \
-	cISC4Demand_006A6070 *demand = demands[0x20000 + type]; \
+	cISC4Demand *demand = demands[0x20000 + type]; \
 	float ordinanceFactor = ordinances->GetCumulativeFactor(0x2a650000 + type, 0) - 1.0f; \
 	demand->SetTaxModifier(ordinanceFactor + effect); \
 	demand->SetEconomyModifier(nation->GetEconomyModifier(type)); }
@@ -83,7 +66,7 @@ public:
 	history->GetMinMaxAverage(historyId, firstDay, *today, lowest, highest, average); \
 	float level = highest * 0.1f; \
 	float effect = curve->GetOutputValue(level / neutralTaxRate); \
-	cISC4Demand_006A6070 *demand = demands[0x20000 + type]; \
+	cISC4Demand *demand = demands[0x20000 + type]; \
 	float ordinanceFactor = ordinances->GetCumulativeFactor(0x2a650000 + type, 0) - 1.0f; \
 	demand->SetTaxModifier(ordinanceFactor + effect); \
 	float economyModifier = nation->GetEconomyModifier(type) + offset; \
@@ -91,12 +74,12 @@ public:
 #pragma code_seg(".text$006A6070")
 void cSC4DemandSimulator_006A6070::UpdateTaxAndEconomyModifiers()
 {
-	cISC4Nation_006A6070 *nation = DAT_00b43c94_006A6070->GetNation();
-	cISC4HistoryWarehouse_006A6070 *history = DAT_00b43dc0_006A6070;
+	cISC4Nation *nation = DAT_00b43c94_006A6070->GetNation();
+	cISC4HistoryWarehouse *history = DAT_00b43dc0_006A6070;
 	float neutralTaxRate = GetNeutralTaxRate();
 	if (neutralTaxRate < 0.1f)
 		neutralTaxRate = 0.1f;
-	const cIGZDate_006A6070 *today = DAT_00b43d5c_006A6070->GetSimDate();
+	const cIGZDate *today = DAT_00b43d5c_006A6070->GetSimDate();
 	cGZDate_006A6070 firstDay(today->DayNumber() - historyDays);
 	float lowest, highest, average;
 	UPDATE_DEMAND(0xaabaaa9f, 0x1010)

@@ -2,29 +2,12 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
-class cIGZMessageTarget2_004365C0;
-class cISC4Automaton_004365C0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_004365C0(); virtual void vfn_0x10_004365C0(); virtual void vfn_0x14_004365C0(); virtual void vfn_0x18_004365C0();
-	virtual void vfn_0x1C_004365C0(); virtual void vfn_0x20_004365C0(); virtual void vfn_0x24_004365C0(); virtual void vfn_0x28_004365C0();
-	virtual void vfn_0x2C_004365C0(); virtual void vfn_0x30_004365C0();
-	virtual bool Remove(bool deleteNow);   // +0x34
-	virtual void vfn_0x38_004365C0(); virtual void vfn_0x3C_004365C0(); virtual void vfn_0x40_004365C0(); virtual void vfn_0x44_004365C0();
-	virtual void vfn_0x48_004365C0(); virtual void vfn_0x4C_004365C0(); virtual void vfn_0x50_004365C0(); virtual void vfn_0x54_004365C0();
-	virtual void vfn_0x58_004365C0(); virtual void vfn_0x5C_004365C0(); virtual void vfn_0x60_004365C0(); virtual void vfn_0x64_004365C0();
-	virtual void vfn_0x68_004365C0(); virtual void vfn_0x6C_004365C0(); virtual void vfn_0x70_004365C0(); virtual void vfn_0x74_004365C0();
-	virtual void vfn_0x78_004365C0(); virtual void vfn_0x7C_004365C0(); virtual void vfn_0x80_004365C0(); virtual void vfn_0x84_004365C0();
-	virtual void vfn_0x88_004365C0(); virtual void vfn_0x8C_004365C0(); virtual void vfn_0x90_004365C0(); virtual void vfn_0x94_004365C0();
-	virtual void vfn_0x98_004365C0(); virtual void vfn_0x9C_004365C0();
-	virtual bool RemoveCallback(cIGZMessageTarget2_004365C0 *target);   // +0xA0
-};
 class cISC4PathFinder_004365C0;
-class cISC4Occupant_004365C0 : public cIGZUnknown
-{
-public:
-};
 
 class cISC4PathFinder_004365C0 : public cIGZUnknown
 {
@@ -104,15 +87,6 @@ class cISC4MySimDispatch_004365C0
 public:
 	virtual void vfn_0x00_004365C0();   // +0x00
 };
-class cIGZSerializable_004365C0 : public cIGZUnknown
-{
-public:
-};
-class cIGZMessageTarget2_004365C0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message);   // +0x0C
-};
 
 struct cCellPoint_004365C0
 {
@@ -124,7 +98,7 @@ inline bool operator==(const cCellPoint_004365C0 &a, const cCellPoint_004365C0 &
 	return a.x == b.x && a.z == b.z;
 }
 
-class cSC4MySimDispatch_004365C0 : public cISC4MySimDispatch_004365C0, public cIGZSerializable_004365C0, public cIGZMessageTarget2_004365C0
+class cSC4MySimDispatch_004365C0 : public cISC4MySimDispatch_004365C0, public cIGZSerializable, public cIGZMessageTarget2
 {
 public:
 	// A place a sim travels to: a cell of this city or a cell of the region (a commute to a neighbour city).
@@ -142,7 +116,7 @@ public:
 		bool IsValid();                                       // 0x434F90
 		void Invalidate();                                    // 0x4316F0
 
-		cRZAutoRefCount<cISC4Occupant_004365C0> occupant;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		float x, z;                                           // +0x04
 		cCellPoint_004365C0 cell;                                      // +0x0c
 		cCellPoint_004365C0 regionCell;                                // +0x14
@@ -156,8 +130,8 @@ public:
 
 private:
 	void notifyMySim_004365C0(uint32_t messageId, uint32_t data1, uint32_t data2, uint32_t data3);   // 0x431A30
-	void setAutomataOccupant_004365C0(cISC4Occupant_004365C0 *occupant);                                      // 0x432030
-	cISC4Occupant_004365C0 *getOccupantToTrack_004365C0();                                                    // 0x431780
+	void setAutomataOccupant_004365C0(cISC4Occupant *occupant);                                      // 0x432030
+	cISC4Occupant *getOccupantToTrack_004365C0();                                                    // 0x431780
 	bool validateCommuteLocation_004365C0(cLocation_004365C0 &location);                                      // 0x432F50
 	bool updateTrackingOccupant_004365C0();                                                          // 0x435780
 	bool switchTravel_004365C0();                                                                    // 0x435840
@@ -192,7 +166,7 @@ private:
 	cLocation_004365C0 currentDestination;                      // +0xac
 	cLocation_004365C0 currentCommuteDestination;               // +0xd4
 	char pad_0xfc[0x118 - 0xfc];
-	cRZAutoRefCount<cISC4Occupant_004365C0> automaton;          // +0x118
+	cRZAutoRefCount<cISC4Occupant> automaton;          // +0x118
 	char pad_0x11c[0x124 - 0x11c];
 	cRZAutoRefCount<cISC4PathFinder_004365C0> pathFinder;       // +0x124
 	Route_004365C0 route;                                       // +0x128
@@ -464,7 +438,7 @@ bool cSC4MySimDispatch_004365C0::updateState()
 			notifyMySim_004365C0(0xeba06c12, 0, 0, 0);
 			if (automaton)
 			{
-				cRZAutoRefCount<cISC4Automaton_004365C0> oldAutomaton;
+				cRZAutoRefCount<cISC4Automaton> oldAutomaton;
 				automaton->QueryInterface(0xa9b40f05, (void **)&oldAutomaton.p);
 				if (oldAutomaton)
 				{

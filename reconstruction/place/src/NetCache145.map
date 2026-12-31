@@ -5,7 +5,7 @@ S ??_C@_04LOCMGGPM@?$CFd?$CFs?$AA@ .rdata$00ACD40C
 S ??_C@_0BF@DLPOHMKB@Maxis?5Network?5Cache?2?$AA@ .rdata$00ACD488
 N ?Read@cRZFile@@UAE_NPAXI@Z ?Read@cRZFile@@UAE_NPAXI@Z$F
 N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
-N ?Length@cRZFile@@UAEHXZ ?Length@cRZFile@@UAEHXZ$F
+N ?Length@cRZFile@@UAEIXZ ?Length@cRZFile@@UAEHXZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
 N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
 N ?WriteEntry@cRZIniFile@@UAE_NABVcRZString@@00@Z ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z$F

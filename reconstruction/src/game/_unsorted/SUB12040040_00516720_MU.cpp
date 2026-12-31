@@ -1,4 +1,5 @@
 //@@block 00516720
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,10 +7,9 @@
 #define V16 V4 V4 V4 V4
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-struct V516_00516720 { float x, y, z; __forceinline V516_00516720(float a, float b, float c) { x = a; y = b; z = c; }  };
-struct Obj516_00516720 { V4 V4 virtual void GetPos(V516_00516720* p); };
+struct Obj516_00516720 { V4 V4 virtual void GetPos(cS3DVector3* p); };
 struct P516_00516720 { V16 V16 V16 virtual Obj516_00516720* Get(); };
-struct It516_00516720 { V4 V1 virtual unsigned TypeId(); V4 virtual bool Active(); V4 V4 V4 virtual bool GetInfo(V516_00516720* a, int* b); float Strength(void* a, int b); };
+struct It516_00516720 { V4 V1 virtual unsigned TypeId(); V4 virtual bool Active(); V4 V4 V4 virtual bool GetInfo(cS3DVector3* a, int* b); float Strength(void* a, int b); };
 struct LN516_00516720 { LN516_00516720* next; LN516_00516720* prev; It516_00516720* val; };
 struct Grid516_00516720 { char pad_0xad[0x18]; LN516_00516720** GetTract(float x, float z); };
 extern float g_b227cc_00516720;
@@ -21,7 +21,7 @@ float Sc516_00516720::Total(P516_00516720* p)
     if (f55 != 0 && p != 0)
     {
         float sum = 0.0f;
-        V516_00516720 pos(g_b227cc_00516720, g_b227cc_00516720, g_b227cc_00516720);
+        cS3DVector3 pos(g_b227cc_00516720, g_b227cc_00516720, g_b227cc_00516720);
         p->Get()->GetPos(&pos);
         pos.y = 0.0f;
         LN516_00516720** lst = grid.GetTract(pos.x, pos.z);

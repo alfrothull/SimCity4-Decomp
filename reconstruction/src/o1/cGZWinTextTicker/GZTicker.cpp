@@ -18,6 +18,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -26,18 +28,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -99,14 +89,6 @@ public:
 	int32_t Right() const { return f1C; }
 };
 
-struct cSpinTimer
-{
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();   // 0x00A6D837
-	void Start();   // 0x0089058F
-	uint32_t GetElapsedTime();   // 0x00890198
-	char b[0x18];
-};
 
 int __cdecl Fn9106A9(const char *text, uint32_t len, int encoding);   // 0x009106A9
 int __cdecl Fn940DA8();   // 0x00940DA8
@@ -163,7 +145,7 @@ public:
 
 protected:
 	uint32_t padT_;
-	cSpinTimer timer;                       // +0xE0
+	cRZTimer timer;                       // +0xE0
 	int32_t scroll;                         // +0xF8
 	cIGZBuffer *surf;                        // +0xFC
 	uint32_t entryFlags;                    // +0x100
@@ -195,7 +177,7 @@ bool cGZTicker::Init()
 	if (IsInitialized())
 		return true;
 	scroll = 0;
-	timer.Start();
+	timer.Restart();
 	SetH(font114->Slot37(0, 0));
 	int32_t h = rect24.bottom - rect24.top;
 	int32_t w = rect24.right - rect24.left;
@@ -448,7 +430,7 @@ bool cGZTicker::GZPaint()
 	if (timer.GetElapsedTime() > (uint32_t)interval)
 	{
 		Draw();
-		timer.Start();
+		timer.Restart();
 	}
 	member6C->Blt(surf, *surf->GetBufferArea(), rect24);
 	InvalidateSelf();

@@ -1,5 +1,8 @@
 #include <math.h>
 #include <vector>
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt, fabs)
 #pragma function(acos)
 extern const float DAT_00b098f4;                      // 1.0f
@@ -71,32 +74,10 @@ struct cS3DTransform
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cISTETerrain
-{
-public:
-	V4 V4 V1 V1 V1
-	virtual bool LocationIsInBounds(float x, float z);          // +0x2c
-	V16 V4 V1 V1
-	virtual bool vfn_0x88(int cellX, int cellZ);
-};
-class cAirportRunways                                          // the object of city slot +0xb4
+class cISC4AutomataManager                                          // the object of city slot +0xb4
 {
 public:
 	void GetRunwayPoints(const cS3DVector3 &position, std::vector<cS3DVector3> *points);   // 0x004FC7B0
-};
-class cISC4City
-{
-public:
-	V16 V16 V4 V4 V4 V1
-	virtual cAirportRunways *vfn_0xb4();
-	V16 V16 V16 V1
-	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
-};
-class cISC4LotManager
-{
-public:
-	V4 V1
-	virtual void *GetLot(const cS3DVector3 &position);   // +0x14
 };
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4City *DAT_00b43cec;
@@ -204,7 +185,7 @@ void cSC4Airplane::UpdatePhysics(float dt)
 	bool onRunway = false;
 	if (inBounds)
 	{
-		cAirportRunways *runways = DAT_00b43cec->vfn_0xb4();
+		cISC4AutomataManager *runways = DAT_00b43cec->GetAircraftManager();
 		std::vector<cS3DVector3> points;
 		runways->GetRunwayPoints(position, &points);
 		if (!points.empty())
@@ -237,7 +218,7 @@ void cSC4Airplane::UpdatePhysics(float dt)
 		{
 			int cellX, cellZ;
 			DAT_00b43cec->PositionToCell(newPosition.x, newPosition.z, cellX, cellZ);
-			inWater = terrain->vfn_0x88(cellX, cellZ);
+			inWater = terrain->CellHasWater(cellX, cellZ);
 		}
 		float angle = 0.0f;
 		if (!onRunway)
@@ -279,7 +260,7 @@ void cSC4Airplane::UpdatePhysics(float dt)
 		{
 			int cellX, cellZ;
 			DAT_00b43cec->PositionToCell(newPosition.x, newPosition.z, cellX, cellZ);
-			if (!terrain->vfn_0x88(cellX, cellZ))
+			if (!terrain->CellHasWater(cellX, cellZ))
 				SetAirplaneState(1);
 		}
 		else

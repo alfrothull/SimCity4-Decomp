@@ -1,2 +1,2 @@
 # COMDATs of src/game/cSC4CitySituationManager/SUB12270351_005291C0_MU.cpp placed at their original addresses (tools/check.py)
-R ?count@?$hash_set@PAUcISC4Automaton_005291C0@@UAutomatonHash_005291C0@@U?$equal_to@PAUcISC4Automaton_005291C0@@@_STL@@V?$allocator@PAUcISC4Automaton_005291C0@@@4@@_STL@@QBEIABQAUcISC4Automaton_005291C0@@@Z
+R ?count@?$hash_set@PAVcISC4Automaton@@UAutomatonHash_005291C0@@U?$equal_to@PAVcISC4Automaton@@@_STL@@V?$allocator@PAVcISC4Automaton@@@4@@_STL@@QBEIABQAVcISC4Automaton@@@Z

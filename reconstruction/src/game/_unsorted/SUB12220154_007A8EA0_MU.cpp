@@ -1,10 +1,7 @@
 #include "cRZRect.h"
+#include "cIGZMessageTarget2.h"
+#include "gzcom.h"
 
-typedef unsigned int uint32_t;
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-};
 struct cISC4Lot_007A8EA0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_007A8EA0(); virtual void vfn_0x20_007A8EA0(); virtual void vfn_0x24_007A8EA0(); virtual void vfn_0x28_007A8EA0(); virtual void vfn_0x2c_007A8EA0(); virtual void vfn_0x30_007A8EA0(); virtual void vfn_0x34_007A8EA0(); virtual void vfn_0x38_007A8EA0(); virtual void vfn_0x3c_007A8EA0(); virtual void vfn_0x40_007A8EA0(); virtual void vfn_0x44_007A8EA0(); virtual void vfn_0x48_007A8EA0(); virtual void vfn_0x4c_007A8EA0(); virtual void vfn_0x50_007A8EA0(); virtual void vfn_0x54_007A8EA0(); virtual void vfn_0x58_007A8EA0(); virtual void vfn_0x5c_007A8EA0(); virtual void vfn_0x60_007A8EA0(); virtual void vfn_0x64_007A8EA0(); virtual void vfn_0x68_007A8EA0(); virtual void vfn_0x6c_007A8EA0(); virtual void vfn_0x70_007A8EA0(); virtual void vfn_0x74_007A8EA0(); virtual void vfn_0x78_007A8EA0(); virtual void vfn_0x7c_007A8EA0(); virtual void vfn_0x80_007A8EA0(); virtual void vfn_0x84_007A8EA0(); virtual void vfn_0x88_007A8EA0(); virtual void vfn_0x8c_007A8EA0(); virtual void vfn_0x90_007A8EA0(); virtual void vfn_0x94_007A8EA0(); virtual void vfn_0x98_007A8EA0(); virtual void vfn_0x9c_007A8EA0(); virtual void vfn_0xa0_007A8EA0(); virtual void vfn_0xa4_007A8EA0(); virtual void vfn_0xa8_007A8EA0(); virtual void vfn_0xac_007A8EA0(); virtual void vfn_0xb0_007A8EA0(); virtual void vfn_0xb4_007A8EA0(); virtual void vfn_0xb8_007A8EA0(); virtual void vfn_0xbc_007A8EA0(); virtual void vfn_0xc0_007A8EA0(); virtual void vfn_0xc4(); virtual void vfn_0xc8_007A8EA0(); virtual void vfn_0xcc_007A8EA0(); virtual void vfn_0xd0_007A8EA0(); virtual void vfn_0xd4_007A8EA0(); virtual void vfn_0xd8_007A8EA0(); virtual void vfn_0xdc_007A8EA0(); virtual void vfn_0xe0_007A8EA0(); virtual void vfn_0xe4_007A8EA0(); virtual void vfn_0xe8_007A8EA0();
@@ -17,7 +14,7 @@ struct cISC4LotRef_007A8EA0
 	~cISC4LotRef_007A8EA0() { if (object) object->Release(); }
 	void **AsPPVoid();   // 0x4F20A0
 };
-struct cGZMessage
+struct cIGZMessage2
 {
 	virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0();
 	virtual uint32_t GetType();   // +0x10
@@ -47,16 +44,11 @@ struct cISC4WinMiniMap_007A8EA0
 	virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_007A8EA0(); virtual void vfn_0x20_007A8EA0();
 	virtual void Update_007A8EA0();   // +0x24
 };
-struct cIGZMessageTarget2_007A8EA0
-{
-	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage *message);
-};
 template <class T> inline const T &Smaller_007A8EA0(const T &a, const T &b) { return b < a ? b : a; }
-class cSC4WinMiniMap_007A8EA0 : public cGZWin, public cISC4WinMiniMap_007A8EA0, public cIGZMessageTarget2_007A8EA0
+class cSC4WinMiniMap_007A8EA0 : public cGZWin, public cISC4WinMiniMap_007A8EA0, public cIGZMessageTarget2
 {
 public:
-	virtual bool DoMessage(cGZMessage *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 	void OnCityInit_007A8EA0();                       // 0x7A8B40
 	// codegen-only: noinline copy of 0x7A71F0 (body after the integrated SUB12100147_007A71F0_MU.cpp, not byte-verified here), visible so cl knows the rectangle does not escape
 	__declspec(noinline) void InvalidateCells_007A8EA0(const cRZRect &cells_007A8EA0)
@@ -93,7 +85,7 @@ public:
 	uint32_t *cellBits;         // +0x960
 };
 #pragma code_seg(".text$007A8EA0")
-bool cSC4WinMiniMap_007A8EA0::DoMessage(cGZMessage *message)
+bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 {
 	uint32_t type = message->GetType();
 	switch (type)

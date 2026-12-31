@@ -1,7 +1,6 @@
-// @place 00845B70 ?Blit_00845B70@@YAXPAIHUSurf_00845B70@@1UPar_00845B70@@@Z
-struct Surf_00845B70 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_00845B70 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
-struct RGB_00845B70 { unsigned r, g, b; };
+// @place 00845B70 ?Blit_00845B70@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
+#include "GZDrawSoftRender.h"
+
 inline unsigned B555b_00845B70(unsigned d, unsigned s, int a)
 {
     return ((((s & 0x3e0) - (d & 0x3e0)) * a + ((d & 0xffffffe0) + 0x10) * 0x20 & 0x7c00) +
@@ -22,8 +21,8 @@ inline unsigned B4444_00845B70(unsigned d, unsigned s, int a)
     return (((s & 0xf0) - (d & 0xf0)) * a + ((d & 0xfffffff0) + 8) * 0x10 & 0xf00) +
            (((s & 0xf0f) - (d & 0xf0f)) * a + (d & 0xffffff0f) * 0x10 + 0x808 & 0xf0f0) >> 4 | 0xf000;
 }
-inline unsigned Conv_00845B70(unsigned c) { RGB_00845B70 p; p.r = (c >> 8) & 0xf800; p.g = (c >> 5) & 0x7e0; p.b = (c >> 3) & 0x1f; return (p.r & 0xfffff800) + (p.g & 0x7e0) + (p.b & 0x1f); }
-void __cdecl Blit_00845B70(unsigned* spans, int n, Surf_00845B70 dst, Surf_00845B70 src, Par_00845B70 p)
+inline unsigned Conv_00845B70(unsigned c) { cPixelChannels p; p.r = (c >> 8) & 0xf800; p.g = (c >> 5) & 0x7e0; p.b = (c >> 3) & 0x1f; return (p.r & 0xfffff800) + (p.g & 0x7e0) + (p.b & 0x1f); }
+void __cdecl Blit_00845B70(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
         unsigned s = spans[0];
@@ -31,18 +30,18 @@ void __cdecl Blit_00845B70(unsigned* spans, int n, Surf_00845B70 dst, Surf_00845
         spans += 2;
         unsigned x = s & 0xffff;
         unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned sx = (x + p.x) % src.w;
-        unsigned* row = (unsigned*)(src.base + (y + p.y) % src.h * src.pitch);
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned sx = (x + p.u) % src.width;
+        unsigned* row = (unsigned*)(src.bits + (y + p.v) % src.height * src.stride);
         unsigned* sp = row + sx;
         for (unsigned len = e - s; len; --len) {
             unsigned c = *sp;
-            if ((c & 0xffffff) != p.c) {
+            if ((c & 0xffffff) != p.colorKey) {
                 *d = (unsigned short)Conv_00845B70(c);
             }
             d++;
             sp++;
-            if (++sx >= src.w) { sx = 0; sp = row; }
+            if (++sx >= src.width) { sx = 0; sp = row; }
         }
     } while (--n);
 }

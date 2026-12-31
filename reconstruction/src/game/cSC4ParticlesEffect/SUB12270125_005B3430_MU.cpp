@@ -1,4 +1,5 @@
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
 
 // Value of a vector component that has not been set, as in the constructor of this class (matched 005B2B50)
 union tUnsetComponent_005B3430
@@ -14,34 +15,19 @@ inline float UnsetValue_005B3430()
 	return unset_005B3430.value;
 }
 
-struct Vec3_005B3430
-{
-	float x, y, z;
-	Vec3_005B3430() {}
-	Vec3_005B3430(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	explicit Vec3_005B3430(const float &v) : x(v), y(v), z(v) {}
-	Vec3_005B3430(const Vec3_005B3430 &o) : x(o.x), y(o.y), z(o.z) {}
-	Vec3_005B3430 &operator=(const Vec3_005B3430 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	Vec3_005B3430 operator+(const Vec3_005B3430 &o) const { return Vec3_005B3430(x + o.x, y + o.y, z + o.z); }
-	Vec3_005B3430 operator-(const Vec3_005B3430 &o) const { return Vec3_005B3430(x - o.x, y - o.y, z - o.z); }
-	Vec3_005B3430 operator*(float f) const { return Vec3_005B3430(x * f, y * f, z * f); }
-	float Dot(const Vec3_005B3430 &o) const { return x * o.x + y * o.y + z * o.z; }
-	Vec3_005B3430 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	Vec3_005B3430 &operator+=(const Vec3_005B3430 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-};
 struct Matrix3_005B3430
 {
-	Vec3_005B3430 rows[3];
+	cS3DVector3 rows[3];
 	Matrix3_005B3430() {}
 	Matrix3_005B3430 &operator=(const Matrix3_005B3430 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
-	Vec3_005B3430 operator*(const Vec3_005B3430 &v) const { return Vec3_005B3430(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v)); }
+	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v)); }
 };
 struct cS3DTransform_005B3430
 {
 	unsigned char serial;   // +0x0, change counter
 	unsigned char flags;    // +0x1
 	Matrix3_005B3430 rotation;       // +0x4
-	Vec3_005B3430 position;          // +0x28
+	cS3DVector3 position;          // +0x28
 	float scale;            // +0x34
 	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
 	__forceinline cS3DTransform_005B3430 &operator=(const cS3DTransform_005B3430 &o)
@@ -53,9 +39,9 @@ struct cS3DTransform_005B3430
 		flags = o.flags;
 		return *this;
 	}
-	void SetPosition(const Vec3_005B3430 &p) { position = p; flags |= 1; serial++; }
+	void SetPosition(const cS3DVector3 &p) { position = p; flags |= 1; serial++; }
 	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
-	__forceinline void TransformPoint(Vec3_005B3430 &v) const
+	__forceinline void TransformPoint(cS3DVector3 &v) const
 	{
 		v = rotation * v;
 		v *= scale;
@@ -64,9 +50,9 @@ struct cS3DTransform_005B3430
 };
 struct cS3DBox_005B3430
 {
-	Vec3_005B3430 low, high;
-	Vec3_005B3430 Center() const { return (high + low) * 0.5f; }
-	void Move(const Vec3_005B3430 &d) { low += d; high += d; }
+	cS3DVector3 low, high;
+	cS3DVector3 Center() const { return (high + low) * 0.5f; }
+	void Move(const cS3DVector3 &d) { low += d; high += d; }
 };
 struct ParticlesDescription_005B3430                      // reference-counted without virtual calls
 {
@@ -98,7 +84,7 @@ public:
 	cS3DTransform_005B3430 local;                 // +0x8c
 	cS3DTransform_005B3430 parent;                // +0xc4
 	char pad_0xfc[0x98];
-	Vec3_005B3430 worldPosition;                  // +0x194
+	cS3DVector3 worldPosition;                  // +0x194
 	cS3DBox_005B3430 worldBounds;                 // +0x1a0
 	char pad_0x1b8[0x48];
 	cS3DBox_005B3430 modelBounds;                 // +0x200
@@ -112,14 +98,14 @@ void cSC4ParticlesEffect_005B3430::SetTransforms(const cS3DTransform_005B3430 &l
 	parent = parentTransform;
 	if (!field_0x21a && description->Flag(12))
 	{
-		Vec3_005B3430 unset_005B3430(UnsetValue_005B3430());
+		cS3DVector3 unset_005B3430(UnsetValue_005B3430());
 		local.SetPosition(unset_005B3430);
 		parent.SetPosition(unset_005B3430);
 		worldBounds.high = modelBounds.high;
 		worldBounds.low = modelBounds.low;
 		worldPosition = worldBounds.Center();
 	}
-	Vec3_005B3430 oldPosition = worldPosition;
+	cS3DVector3 oldPosition = worldPosition;
 	worldPosition = local.position;
 	parent.TransformPoint(worldPosition);
 	worldBounds.Move(worldPosition - oldPosition);

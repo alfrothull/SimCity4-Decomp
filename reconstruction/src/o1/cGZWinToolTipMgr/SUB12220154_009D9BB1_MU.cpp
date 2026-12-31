@@ -1,13 +1,7 @@
 // flags: o1
 #include "gzcom.h"
+#include "cGZMessage.h"
 
-struct cGZMessage
-{
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
 class cIGZLabelB_009D9BB1;
 
 // the timer that drives the tool tip

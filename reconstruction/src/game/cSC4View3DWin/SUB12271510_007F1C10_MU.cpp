@@ -7,6 +7,13 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cIGZVariant.h"
+#include "cS3DVector3.h"
+#include "cIGZCommandParameterSet.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZWin.h"
+#include "cISC43DRender.h"
+#include "cISC4App.h"
 
 class cISC4ViewInputControl_007F1C10 : public cIGZUnknown
 {
@@ -19,6 +26,29 @@ public:
 class cSC4ViewInputControlLabelTool_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlLabelTool_007F1C10();
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -28,6 +58,29 @@ public:
 class cSC4ViewInputControlSignTool_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlSignTool_007F1C10();
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -37,6 +90,29 @@ public:
 class cSC4ViewInputControlSignLabelDemolish_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlSignLabelDemolish_007F1C10();
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -46,6 +122,29 @@ public:
 class cSC4ViewInputControlNetworkTool_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlNetworkTool_007F1C10(int networkTool);
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -55,6 +154,29 @@ public:
 class cSC4ViewInputControlDemolish_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlDemolish_007F1C10();
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -64,6 +186,29 @@ public:
 class cSC4ViewInputControlQuery_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlQuery_007F1C10(int queryType, int cursorSize);
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -73,6 +218,29 @@ public:
 class cSC4ViewInputControlDispatch_007F1C10 : public cISC4ViewInputControl_007F1C10
 {
 public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
 	cSC4ViewInputControlDispatch_007F1C10(int dispatchType);
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -115,12 +283,6 @@ public:
 	void DoModalWin();
 	char pad_0x04[0x80 - 4];
 };
-class cIGZCommandParameterSet_007F1C10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10();
-	virtual cIGZVariant *GetParameter(int index);    // +0x14
-};
 class cISC4Simulator_007F1C10 : public cIGZUnknown
 {
 public:
@@ -143,21 +305,6 @@ public:
 	virtual void vfn_0x54_007F1C10();
 	virtual bool vfn_0x58();                         // +0x58
 };
-class cISC4App_007F1C10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_007F1C10();
-	virtual void vfn_0x24(bool, bool);               // +0x24
-	virtual void vfn_0x28(bool, bool);               // +0x28
-	virtual void vfn_0x2c_007F1C10();
-	virtual void vfn_0x30(bool);                     // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38_007F1C10(); virtual void vfn_0x3c_007F1C10(); virtual void vfn_0x40(); virtual void vfn_0x44_007F1C10(); virtual void vfn_0x48_007F1C10();
-	virtual void vfn_0x4c_007F1C10(); virtual void vfn_0x50(); virtual void vfn_0x54_007F1C10(); virtual void vfn_0x58(); virtual void vfn_0x5c_007F1C10(); virtual void vfn_0x60();
-	virtual void vfn_0x64_007F1C10(); virtual void vfn_0x68_007F1C10(); virtual void vfn_0x6c_007F1C10(); virtual void vfn_0x70_007F1C10(); virtual void vfn_0x74_007F1C10(); virtual void vfn_0x78_007F1C10();
-	virtual void vfn_0x7c_007F1C10(); virtual void vfn_0x80_007F1C10(); virtual void vfn_0x84_007F1C10(); virtual void vfn_0x88_007F1C10(); virtual void vfn_0x8c_007F1C10(); virtual void vfn_0x90();
-	virtual void vfn_0x94();
-	virtual bool *vfn_0x98();                        // +0x98
-};
 class cISC424HourClock_007F1C10 : public cIGZUnknown
 {
 public:
@@ -177,23 +324,17 @@ public:
 	virtual void ToggleSignsAndLabels();                         // +0x24
 	virtual bool AreSignsAndLabelsVisible();                         // +0x28
 };
-class cRZMessage2Standard_007F1C10 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	static void *operator new(size_t size);
-	cRZMessage2Standard_007F1C10();
+	cIGZMessage2();
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_007F1C10(); virtual uint32_t GetType_007F1C10();
 	virtual void SetType(uint32_t type);      // +0x14
 	char pad_0x04[0x28];
-};
-class cIGZMessageServer2_007F1C10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10();
-	virtual bool MessagePost(cRZMessage2Standard_007F1C10 *message, int priority); // +0x10
 };
 class cGZWin
 {
@@ -202,11 +343,6 @@ public:
 	char pad_0x04[0xe4 - 0x0c - 4];
 
 	void InvalidateSelfAndParents();          // 0x0099BDE4
-};
-struct cS3DVector3_007F1C10
-{
-	float x, y, z;
-	cS3DVector3_007F1C10(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 };
 class cIGZGraphicsWindowManager_007F1C10 : public cIGZUnknown
 {
@@ -227,41 +363,7 @@ class cSC4CameraControl_007F1C10
 {
 public:
 	void ScrollInDirection(float angle, float speed);        // 0x007CD330
-	void SetViewTargetPosition(const cS3DVector3_007F1C10 &position);  // 0x007CD810
-};
-class cISC43DRender_007F1C10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_007F1C10();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c_007F1C10(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38_007F1C10();
-	virtual void vfn_0x3c_007F1C10(); virtual void vfn_0x40(); virtual void vfn_0x44_007F1C10(); virtual void vfn_0x48_007F1C10(); virtual void vfn_0x4c_007F1C10();
-	virtual void vfn_0x50();                         // +0x50
-	virtual void vfn_0x54_007F1C10(); virtual void vfn_0x58(); virtual void vfn_0x5c_007F1C10(); virtual void vfn_0x60(); virtual void vfn_0x64_007F1C10(); virtual void vfn_0x68_007F1C10();
-	virtual void vfn_0x6c_007F1C10(); virtual void vfn_0x70_007F1C10(); virtual void vfn_0x74_007F1C10(); virtual void vfn_0x78_007F1C10(); virtual void vfn_0x7c_007F1C10(); virtual void vfn_0x80_007F1C10();
-	virtual void vfn_0x84_007F1C10(); virtual void vfn_0x88_007F1C10(); virtual void vfn_0x8c_007F1C10(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void vfn_0x9c_007F1C10(); virtual void vfn_0xa0_007F1C10(); virtual void vfn_0xa4_007F1C10(); virtual void vfn_0xa8_007F1C10(); virtual void vfn_0xac_007F1C10(); virtual void vfn_0xb0_007F1C10();
-	virtual void vfn_0xb4_007F1C10(); virtual void vfn_0xb8_007F1C10(); virtual void vfn_0xbc_007F1C10(); virtual void vfn_0xc0_007F1C10(); virtual void vfn_0xc4_007F1C10(); virtual void vfn_0xc8_007F1C10();
-	virtual void vfn_0xcc_007F1C10(); virtual void vfn_0xd0_007F1C10(); virtual void vfn_0xd4_007F1C10(); virtual void vfn_0xd8_007F1C10(); virtual void vfn_0xdc_007F1C10(); virtual void vfn_0xe0_007F1C10();
-	virtual void vfn_0xe4_007F1C10(); virtual void vfn_0xe8_007F1C10(); virtual void vfn_0xec_007F1C10();
-	virtual bool PickTerrain(int x, int y, cS3DVector3_007F1C10 &position, int, int); // +0xf0
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_007F1C10();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c_007F1C10(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38_007F1C10();
-	virtual void vfn_0x3c_007F1C10(); virtual void vfn_0x40(); virtual void vfn_0x44_007F1C10(); virtual void vfn_0x48_007F1C10(); virtual void vfn_0x4c_007F1C10(); virtual void vfn_0x50();
-	virtual void vfn_0x54_007F1C10(); virtual void vfn_0x58(); virtual void vfn_0x5c_007F1C10(); virtual void vfn_0x60(); virtual void vfn_0x64_007F1C10(); virtual void vfn_0x68_007F1C10();
-	virtual void vfn_0x6c_007F1C10(); virtual void vfn_0x70_007F1C10(); virtual void vfn_0x74_007F1C10(); virtual void vfn_0x78_007F1C10(); virtual void vfn_0x7c_007F1C10(); virtual void vfn_0x80_007F1C10();
-	virtual void vfn_0x84_007F1C10(); virtual void vfn_0x88_007F1C10(); virtual void vfn_0x8c_007F1C10(); virtual void vfn_0x90();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **child); // +0x94
-	virtual void vfn_0x98(); virtual void vfn_0x9c_007F1C10(); virtual void vfn_0xa0_007F1C10(); virtual void vfn_0xa4_007F1C10(); virtual void vfn_0xa8_007F1C10(); virtual void vfn_0xac_007F1C10();
-	virtual void vfn_0xb0_007F1C10(); virtual void vfn_0xb4_007F1C10(); virtual void vfn_0xb8_007F1C10(); virtual void vfn_0xbc_007F1C10(); virtual void vfn_0xc0_007F1C10(); virtual void vfn_0xc4_007F1C10();
-	virtual void vfn_0xc8_007F1C10(); virtual void vfn_0xcc_007F1C10(); virtual void vfn_0xd0_007F1C10(); virtual void vfn_0xd4_007F1C10(); virtual void vfn_0xd8_007F1C10(); virtual void vfn_0xdc_007F1C10();
-	virtual void vfn_0xe0_007F1C10(); virtual void vfn_0xe4_007F1C10(); virtual void vfn_0xe8_007F1C10(); virtual void vfn_0xec_007F1C10(); virtual void vfn_0xf0_007F1C10(); virtual void vfn_0xf4_007F1C10();
-	virtual void vfn_0xf8_007F1C10(); virtual void vfn_0xfc_007F1C10(); virtual void vfn_0x100_007F1C10(); virtual void vfn_0x104_007F1C10(); virtual void vfn_0x108_007F1C10(); virtual void vfn_0x10c_007F1C10();
-	virtual void vfn_0x110_007F1C10(); virtual void vfn_0x114_007F1C10(); virtual void vfn_0x118_007F1C10();
-	virtual bool IsVisible();                        // +0x11c
+	void SetViewTargetPosition(const cS3DVector3 &position);  // 0x007CD810
 };
 class cIGZWinDialog_007F1C10 : public cIGZUnknown
 {
@@ -301,10 +403,10 @@ struct sGameOptions_007F1C10    // TODO(layout): only the byte used here
 };
 
 extern cISC4City_007F1C10 *DAT_00b43cec_007F1C10;
-extern cISC4App_007F1C10 *DAT_00b43c94_007F1C10;
+extern cISC4App *DAT_00b43c94_007F1C10;
 extern cISC424HourClock_007F1C10 *DAT_00b43dbc_007F1C10;
 extern cISC4PropDeveloper_007F1C10 *DAT_00b43db8_007F1C10;
-extern cIGZMessageServer2_007F1C10 *DAT_00b43ccc_007F1C10;
+extern cIGZMessageServer2 *DAT_00b43ccc_007F1C10;
 extern sGameOptions_007F1C10 *DAT_00b43cd8_007F1C10;
 extern float DAT_00b4e43c_007F1C10;
 cIGZGraphicsWindowManager_007F1C10 *FUN_00913c46_007F1C10();
@@ -315,7 +417,7 @@ class cISC4View3DWin_007F1C10 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool ProcessCommand(uint32_t command, cIGZCommandParameterSet_007F1C10 *input, cIGZCommandParameterSet_007F1C10 *output); // +0x1c
+	virtual bool ProcessCommand(uint32_t command, cIGZCommandParameterSet *input, cIGZCommandParameterSet *output); // +0x1c
 	virtual bool SetZoom_007F1C10(int zoom);                  // +0x20
 	virtual bool ZoomIn_007F1C10();                           // +0x24
 	virtual bool ZoomOut_007F1C10();                          // +0x28
@@ -340,20 +442,15 @@ public:
 	virtual void CloseSecondaryMenu_007F1C10();               // +0xec
 	virtual void CloseTertiaryMenu_007F1C10();                // +0xf0
 };
-class cIGZMessageTarget2_007F1C10
-{
-public:
-	virtual void vfn_0x00_p04_007F1C10();
-};
 class cIGZWinProcFilter_007F1C10
 {
 public:
 	virtual void vfn_0x00_p08_007F1C10();
 };
-class cSC4View3DWin_007F1C10 : public cISC4View3DWin_007F1C10, public cIGZMessageTarget2_007F1C10, public cIGZWinProcFilter_007F1C10, public cGZWin
+class cSC4View3DWin_007F1C10 : public cISC4View3DWin_007F1C10, public cIGZMessageTarget2, public cIGZWinProcFilter_007F1C10, public cGZWin
 {
 public:
-	virtual bool ProcessCommand(uint32_t command, cIGZCommandParameterSet_007F1C10 *input, cIGZCommandParameterSet_007F1C10 *output);
+	virtual bool ProcessCommand(uint32_t command, cIGZCommandParameterSet *input, cIGZCommandParameterSet *output);
 
 	void UpdateSpeedButtons_007F1C10();                 // 0x007E59B0
 	bool ToggleContourDisplay_007F1C10();               // 0x007E5FB0
@@ -367,7 +464,7 @@ public:
 
 	char pad_0x0e4[0xf0 - 0xe4];
 	cSC4CameraControl_007F1C10 *cameraControl;          // +0x0f0
-	cISC43DRender_007F1C10 *renderer;                   // +0x0f4
+	cISC43DRender *renderer;                   // +0x0f4
 	char pad_0x0f8[0x124 - 0xf8];
 	bool flag_0x124;
 	char pad_0x125[0x134 - 0x125];
@@ -383,7 +480,7 @@ public:
 };
 
 #pragma code_seg(".text$007F1C10")
-bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParameterSet_007F1C10 *input, cIGZCommandParameterSet_007F1C10 *output)
+bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParameterSet *input, cIGZCommandParameterSet *output)
 {
 	switch (command)
 	{
@@ -616,20 +713,20 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		break;
 	case 0x6a935ce5:
 	{
-		cS3DVector3_007F1C10 position(DAT_00b4e43c_007F1C10, DAT_00b4e43c_007F1C10, DAT_00b4e43c_007F1C10);
+		cS3DVector3 position(DAT_00b4e43c_007F1C10, DAT_00b4e43c_007F1C10, DAT_00b4e43c_007F1C10);
 		int x, y;
 		cIGZGraphicsWindowManager_007F1C10 *windowManager = FUN_00913c46_007F1C10();
 		windowManager->GetCursorPositionInWindow(this, &x, &y);
-		if (renderer->PickTerrain(x, y, position, 0, 1))
+		if (renderer->PickTerrain(x, y, reinterpret_cast<float *>(&position), 0, 1))
 			cameraControl->SetViewTargetPosition(position);
 		break;
 	}
 	case 0x6a935ce8:
 	{
-		cIGZMessageServer2_007F1C10 *messageServer = DAT_00b43ccc_007F1C10;
+		cIGZMessageServer2 *messageServer = DAT_00b43ccc_007F1C10;
 		if (messageServer)
 		{
-			cRZMessage2Standard_007F1C10 *message = new cRZMessage2Standard_007F1C10;
+			cIGZMessage2 *message = new cIGZMessage2;
 			message->AddRef();
 			message->SetType(0x277a9364);
 			messageServer->MessagePost(message, 0);
@@ -817,7 +914,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x6a935e1e:
 	{
 		cISC424HourClock_007F1C10 *clock = DAT_00b43dbc_007F1C10;
-		bool *dayNight = DAT_00b43c94_007F1C10->vfn_0x98();
+		bool *dayNight = reinterpret_cast<bool *>(DAT_00b43c94_007F1C10->GetPreferences());
 		clock->EnableDayNightTransitionNotifications(1);
 		clock->SetVisualTimeMode(1);
 		*dayNight = clock->GetVisualTimeMode();
@@ -827,7 +924,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x6a935e21:
 	{
 		cISC424HourClock_007F1C10 *clock = DAT_00b43dbc_007F1C10;
-		bool *dayNight = DAT_00b43c94_007F1C10->vfn_0x98();
+		bool *dayNight = reinterpret_cast<bool *>(DAT_00b43c94_007F1C10->GetPreferences());
 		clock->EnableDayNightTransitionNotifications(1);
 		clock->SetVisualTimeMode(2);
 		*dayNight = clock->GetVisualTimeMode();
@@ -864,22 +961,22 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x6a935e36:
 	case 0x6a935e37:
 	{
-		bool enabled = input->GetParameter(0)->GetValBool();
+		bool enabled = input->operator[](0)->GetValBool();
 		bool wholeRange = command == 0x6a935e37 || IsKeyDownNowStatic_007F1C10(0x12);
-		DAT_00b43c94_007F1C10->vfn_0x24(!enabled, wholeRange);
+		DAT_00b43c94_007F1C10->RequestSaveCity(!enabled, wholeRange);
 		break;
 	}
 	case 0x6a935e39:
 	{
-		bool enabled = input->GetParameter(0)->GetValBool();
-		DAT_00b43c94_007F1C10->vfn_0x30(!enabled);
+		bool enabled = input->operator[](0)->GetValBool();
+		DAT_00b43c94_007F1C10->RequestGoToRegionView(!enabled);
 		break;
 	}
 	case 0x6a935e3c:
 	{
-		bool enabled = input->GetParameter(0)->GetValBool();
-		bool other = input->GetParameter(1)->GetValBool();
-		DAT_00b43c94_007F1C10->vfn_0x28(!enabled, other);
+		bool enabled = input->operator[](0)->GetValBool();
+		bool other = input->operator[](1)->GetValBool();
+		DAT_00b43c94_007F1C10->RequestQuit(!enabled, other);
 		break;
 	}
 	case 0x6a935e3f:
@@ -905,7 +1002,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		break;
 	case 0x6a9391a0:
 		if (renderer)
-			renderer->vfn_0x50();
+			renderer->ForceFullRedraw();
 		break;
 	case 0x6a9753ea:
 		if (flag_0x124)
@@ -977,7 +1074,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		break;
 	case 0xec3e82f8:
 	{
-		uint32_t item = input->GetParameter(0)->AsUint32();
+		uint32_t item = input->operator[](0)->AsUint32();
 		if (item)
 			InvokeCatalogItemCommand_007F1C10(0x6a2b245f, item, 0);
 		break;

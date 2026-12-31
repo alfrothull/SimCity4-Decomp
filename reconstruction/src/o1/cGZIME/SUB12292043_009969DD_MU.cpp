@@ -3,6 +3,8 @@
 // Class and member names are inferred.
 #include <string>
 #include "gzcom.h"
+#include "cIGZMessageServer.h"
+#include "cIGZWinIMEServer.h"
 
 extern "C" __declspec(dllimport) long __stdcall DefWindowProcA(void *hwnd, uint32_t msg, uint32_t wParam, long lParam);
 
@@ -15,12 +17,6 @@ struct cGZMessage
 	uint32_t data1;
 	uint32_t data2;
 	uint32_t data3;
-};
-
-class cIGZMessageServer_009969DD : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cGZMessage &message) = 0;   // +0x0C
 };
 
 class cIGZKeyboardLayouts_009969DD : public cIGZUnknown
@@ -68,15 +64,11 @@ struct cIMECandidates_009969DD
 	uint8_t pad_0x10[0x1c];
 };
 
-class cIGZWinIMEServer_009969DD : public cIGZUnknown
-{
-};
-
-class cGZWinIMEServerBase_009969DD : public cIGZWinIMEServer_009969DD
+class cGZWinIMEServerBase_009969DD : public cIGZWinIMEServer
 {
 public:
 	uint8_t pad_0x04[0x28];
-	cIGZMessageServer_009969DD *messageServer;   // +0x2C
+	cIGZMessageServer *messageServer;   // +0x2C
 	uint8_t pad_0x30[4];
 	cIMEComposition_009969DD composition;        // +0x34
 	cIMECandidates_009969DD candidates;          // +0x64

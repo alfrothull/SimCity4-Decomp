@@ -1,4 +1,6 @@
 #include <vector>
+#include "cS3DVector3.h"
+
 //@@block 00750FC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,12 +8,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Rgb_00750FC0 {
-  float x, y, z;
-  __forceinline Rgb_00750FC0(const Rgb_00750FC0& o) : x(o.x), y(o.y), z(o.z) {}
-};
 struct QuadVtx_00750FC0 { float x, y, z; unsigned char b, g, r, a; };
-struct QuadPt_00750FC0 { float x, y, z; };
 struct HNode_00750FC0 { HNode_00750FC0* next; unsigned key; int state; };
 struct HTable_00750FC0;
 struct HIter_00750FC0 { HNode_00750FC0* node; HTable_00750FC0* table; };
@@ -29,7 +26,7 @@ struct DrawCtx_00750FC0 {
   void FUN_007d2a30();
 };
 struct ISel_00750FC0 { V64 V4 V1 V1 virtual char Flag(unsigned x, unsigned y); };
-extern Rgb_00750FC0 DAT_00b0d6b4, DAT_00b0d6cc, DAT_00b0d6d8, DAT_00b0d6c0, DAT_00b4bd94_00750FC0;
+extern cS3DVector3 DAT_00b0d6b4, DAT_00b0d6cc, DAT_00b0d6d8, DAT_00b0d6c0, DAT_00b4bd94_00750FC0;
 extern float DAT_00ab42e4_00750FC0[];
 extern char DAT_00b0d6a8[], DAT_00b4bda0[], DAT_00b4bda8_00750FC0[];
 extern int DAT_00ab42d8[], DAT_00ab42cc_00750FC0[];
@@ -44,19 +41,19 @@ extern int DAT_00ab42d8[], DAT_00ab42cc_00750FC0[];
     F2B_00750FC0((v).b, tbl[node->state].z);
 struct cSTESelectedTerrainArea_00750FC0 {
   int pad0[3];
-  QuadPt_00750FC0 quad[4];
+  cS3DVector3 quad[4];
   char pad_0x3c[0xa0 - 0x3c];
   HTable_00750FC0 table;
   ISel_00750FC0* sel;
   int pad2[2];
   unsigned width;
-  void FUN_00750820_00750FC0(QuadPt_00750FC0* out, unsigned key);
+  void FUN_00750820_00750FC0(cS3DVector3* out, unsigned key);
   unsigned char FUN_00750fc0(DrawCtx_00750FC0* dc);
 };
 #pragma code_seg(".text$00750FC0")
 unsigned char cSTESelectedTerrainArea_00750FC0::FUN_00750fc0(DrawCtx_00750FC0* dc)
 {
-    static Rgb_00750FC0 tbl[5] = { DAT_00b0d6b4, DAT_00b0d6cc, DAT_00b0d6d8, DAT_00b0d6c0, DAT_00b4bd94_00750FC0 };
+    static cS3DVector3 tbl[5] = { DAT_00b0d6b4, DAT_00b0d6cc, DAT_00b0d6d8, DAT_00b0d6c0, DAT_00b4bd94_00750FC0 };
     if (table.num != 0)
     {
         float t, al;

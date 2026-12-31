@@ -2,6 +2,7 @@
 // Small accessor slots of cGZWinItems (names from the framework's class, bodies
 // as the original's vtable entries). Plain C++ only.
 #include <stddef.h>
+#include "cGZWinItems.h"
 typedef int int32_t;
 typedef unsigned int uint32_t;
 
@@ -26,25 +27,7 @@ public:
 	virtual uint32_t Call();
 };
 
-
 #define H11_AT(T, off) (*reinterpret_cast<T *>(reinterpret_cast<char *>(this) + (off)))
-
-class cGZWinItems
-{
-public:
-	virtual float S04();
-	virtual int32_t S19();
-	virtual void S20(int32_t v);
-	virtual int32_t S24();
-	virtual int32_t S25();
-	virtual int32_t S27();
-	virtual bool S23();
-	virtual bool S33(void *p);
-	virtual uint32_t S32();
-	virtual float GetF160();
-	virtual float GetF164();
-	virtual void SetI15C(int32_t v);
-};
 
 class cStmWavC
 {
@@ -66,27 +49,27 @@ float cGZWinItems::S04()
 #pragma code_seg(".text$009D4185")
 int32_t cGZWinItems::S19()
 {
-	return H11_AT(int32_t, 0x98);
+	return i170;
 }
 #pragma code_seg(".text$009D418C")
 void cGZWinItems::S20(int32_t v)
 {
-	H11_AT(int32_t, 0x98) = v;
+	i170 = v;
 }
 #pragma code_seg(".text$009D4199")
 int32_t cGZWinItems::S24()
 {
-	return H11_AT(int32_t, 0x60);
+	return i138;
 }
 #pragma code_seg(".text$009D419D")
 int32_t cGZWinItems::S25()
 {
-	return H11_AT(int32_t, 0x64);
+	return i13C;
 }
 #pragma code_seg(".text$009D41A5")
 int32_t cGZWinItems::S27()
 {
-	return H11_AT(int32_t, 0x54);
+	return i12C;
 }
 #pragma code_seg(".text$009D41A9")
 int32_t cStmWavC::v24()
@@ -101,32 +84,32 @@ cIGZUnknown *cClassFA3562FB::GetRef5C()
 #pragma code_seg(".text$009D41B1")
 bool cGZWinItems::S33(void *p)
 {
-	reinterpret_cast<IH11Pad14 *>(p)->Call(reinterpret_cast<char *>(this) + 0x1c);
+	reinterpret_cast<IH11Pad14 *>(p)->Call(&textF4);
 	return true;
 }
 #pragma code_seg(".text$009D41C5")
 uint32_t cGZWinItems::S32()
 {
-	return reinterpret_cast<IH11PadRet14 *>(reinterpret_cast<char *>(this) + 0x1c)->Call();
+	return reinterpret_cast<IH11PadRet14 *>(&textF4)->Call();
 }
 #pragma code_seg(".text$009D449C")
 bool cGZWinItems::S23()
 {
-	return H11_AT(bool, 0x70);
+	return b148;
 }
 #pragma code_seg(".text$009D44A0")
 float cGZWinItems::GetF160()
 {
-	return H11_AT(float, 0x88);
+	return f160;
 }
 #pragma code_seg(".text$009D44A7")
 float cGZWinItems::GetF164()
 {
-	return H11_AT(float, 0x8c);
+	return f164;
 }
 #pragma code_seg(".text$009D44AE")
 void cGZWinItems::SetI15C(int32_t v)
 {
-	H11_AT(int32_t, 0x84) = v;
+	i15C = v;
 }
 #pragma code_seg()

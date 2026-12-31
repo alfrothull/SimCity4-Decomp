@@ -2,14 +2,12 @@
 #include <list>
 #include <vector>
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4Lot.h"
 
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 #define SLOTS4_006FD970(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16_006FD970(a) SLOTS4_006FD970(a##0) SLOTS4_006FD970(a##1) SLOTS4_006FD970(a##2) SLOTS4_006FD970(a##3)
 
-struct cS3DVector3_006FD970 { float x, y, z; };
 struct cCell_006FD970 { uint32_t x, z; };
 struct cCurvePoint_006FD970 { float x, y; };
 
@@ -46,29 +44,16 @@ public:
 	SLOTS4_006FD970(vfn_a) virtual void vfn_0x10_006FD970(); virtual void vfn_0x14_006FD970();
 	virtual cISCPropertyHolder_006FD970 *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_006FD970();
-	virtual void GetPosition(cS3DVector3_006FD970 *position);  // +0x20
-};
-class cISC4Lot_006FD970
-{
-public:
-	SLOTS4_006FD970(vfn_a) SLOTS4_006FD970(vfn_b) SLOTS4_006FD970(vfn_c) virtual void vfn_0x30_006FD970(); virtual void vfn_0x34_006FD970(); virtual void vfn_0x38_006FD970();
-	virtual void GetCenter(cS3DVector3_006FD970 *position);  // +0x3c
+	virtual void GetPosition(cS3DVector3 *position);  // +0x20
 };
 class cISC4LotManager_006FD970
 {
 public:
 	SLOTS4_006FD970(vfn_a) SLOTS4_006FD970(vfn_b) SLOTS4_006FD970(vfn_c) virtual void vfn_0x30_006FD970(); virtual void vfn_0x34_006FD970();
-	virtual cISC4Lot_006FD970 *GetOccupantLot(cISC4Occupant_006FD970 *occupant);   // +0x38
-};
-class cISC4City_006FD970
-{
-public:
-	SLOTS16_006FD970(vfn_a) SLOTS16_006FD970(vfn_b) SLOTS16_006FD970(vfn_c) SLOTS16_006FD970(vfn_d) SLOTS16_006FD970(vfn_e) SLOTS4_006FD970(vfn_f) SLOTS4_006FD970(vfn_g) SLOTS4_006FD970(vfn_h)
-	virtual void vfn_0x170_006FD970(); virtual void vfn_0x174_006FD970(); virtual void vfn_0x178_006FD970();
-	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
+	virtual cISC4Lot *GetOccupantLot(cISC4Occupant_006FD970 *occupant);   // +0x38
 };
 extern cISC4LotManager_006FD970 *gLotManager_00B43D08_006FD970;
-extern cISC4City_006FD970 *gCity_00B43CEC_006FD970;
+extern cISC4City *gCity_00B43CEC_006FD970;
 
 template <class T> class cSC4SimGrid_006FD970
 {
@@ -226,7 +211,7 @@ public:
 		if (radius <= 0.0f)
 			return 0;
 		std::list<cCell_006FD970>::iterator cell = cells->begin(), end = cells->end();
-		cS3DVector3_006FD970 position;
+		cS3DVector3 position;
 		occupant->GetPosition(&position);
 		uint32_t centerX, centerZ;
 		mPopulation[0]->PositionToCell(position.x, position.z, &centerX, &centerZ);
@@ -386,14 +371,14 @@ void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD
 
 		float strength = 1.0f;
 		GetProperty_005FD4F0_006FD970(holder, strengthId, &strength);
-		cS3DVector3_006FD970 position;
-		cISC4Lot_006FD970 *lot = gLotManager_00B43D08_006FD970->GetOccupantLot(occupant);
+		cS3DVector3 position;
+		cISC4Lot *lot = gLotManager_00B43D08_006FD970->GetOccupantLot(occupant);
 		if (lot)
-			lot->GetCenter(&position);
+			lot->GetCenter(reinterpret_cast<float *>(&position));
 		else
 			occupant->GetPosition(&position);
 		int cellX, cellZ;
-		gCity_00B43CEC_006FD970->PositionToCell(position.x, position.z, &cellX, &cellZ);
+		gCity_00B43CEC_006FD970->PositionToCell(position.x, position.z, cellX, cellZ);
 		if (radius > 0.0f)
 		{
 			ResponseCurveList_006FD970 distanceCurves;

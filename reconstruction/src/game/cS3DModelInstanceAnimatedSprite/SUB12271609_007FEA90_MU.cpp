@@ -1,20 +1,12 @@
 // cS3DModelInstanceAnimatedSprite_007FEA90::Draw: refreshes the sprite's texture frame and corners when the view or the
 // transform changed, then draws the sprite as one quad.
 #include <math.h>
+#include "cS3DTransform.h"
+
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 #pragma intrinsic(asin, atan2)
 
-struct cS3DVector3_007FEA90
-{
-	float x, y, z;
-	cS3DVector3_007FEA90(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_007FEA90(const cS3DVector3_007FEA90 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_007FEA90 operator+(const cS3DVector3_007FEA90 &other) const
-	{
-		return cS3DVector3_007FEA90(x + other.x, y + other.y, z + other.z);
-	}
-};
 struct cS3DColor_007FEA90 { float r, g, b, a; };
 struct cS3DMaterialState_007FEA90;
 class cIS3DModelInstance_007FEA90;
@@ -44,19 +36,6 @@ public:
 	virtual uint32_t Draw(SC4DrawContext_007FEA90 *context, bool skip) = 0;
 };
 
-struct cS3DMatrix3_007FEA90
-{
-	float m[3][3];
-	cS3DVector3_007FEA90 GetColumn(int i) const { return cS3DVector3_007FEA90(m[0][i], m[1][i], m[2][i]); }
-};
-struct cS3DTransform_007FEA90
-{
-	uint8_t revision;
-	uint8_t flags;
-	cS3DMatrix3_007FEA90 rotation;   // +0x04
-	cS3DVector3_007FEA90 position;   // +0x28
-	float scale;            // +0x34
-};
 struct sSpriteVertex_007FEA90      // as in the matched constructor 007FDCB0, 0x18 bytes
 {
 	float x, y, z;
@@ -87,8 +66,8 @@ private:
 	uint8_t flags;                    // +0x20: 2 = transparent, 4 = self lit
 	cS3DColor_007FEA90 shade;                  // +0x24
 	uint32_t field_0x34;
-	cS3DTransform_007FEA90 transform;       // +0x38
-	cS3DVector3_007FEA90 boundsMin, boundsMax;   // +0x70
+	cS3DTransform transform;       // +0x38
+	cS3DVector3 boundsMin, boundsMax;   // +0x70
 	uint8_t zoom;                     // +0x88
 	uint8_t rotation;                 // +0x89
 	uint32_t materialState[2];        // +0x8c (TODO(layout): cS3DMaterialState_007FEA90)
@@ -102,7 +81,7 @@ private:
 	sTextureTable_007FEA90 *textureTable;      // +0xc4
 	char pad_0xc8[0xdc - 0xc8];
 	sSpriteVertex_007FEA90 vertices[4];        // +0xdc
-	cS3DVector3_007FEA90 corners[4];           // +0x13c
+	cS3DVector3 corners[4];           // +0x13c
 };
 
 #pragma code_seg(".text$007FEA90")
@@ -116,24 +95,24 @@ uint32_t cS3DModelInstanceAnimatedSprite_007FEA90::Draw(SC4DrawContext_007FEA90 
 		{
 			zoom = context->zoom;
 			rotation = context->rotation;
-			cS3DVector3_007FEA90 direction = transform.rotation.GetColumn(2);
+			cS3DVector3 direction = transform.rotation.GetColumn(2);
 			GetTextureData_007FEA90(asin(direction.y), atan2(direction.z, direction.x), 0, zoom, rotation, mirrored, 0, frame);
 			if (viewChanged)
 				UpdateView_007FEA90(context);
 			textureDirty = false;
 		}
-		if (viewChanged || transformRevision != transform.revision)
+		if (viewChanged || transformRevision != transform.changeCount)
 		{
-			cS3DVector3_007FEA90 position = transform.position;
+			cS3DVector3 position = transform.position;
 			for (int i = 0; i < 4; ++i)
 			{
 				// the sum is a vector of its own at [esp+0x14]: its z is stored there and read back (0x007FEBCA)
-				cS3DVector3_007FEA90 corner = position + corners[i];
+				cS3DVector3 corner = position + corners[i];
 				vertices[i].x = corner.x;
 				vertices[i].y = corner.y;
 				vertices[i].z = corner.z;
 			}
-			transformRevision = transform.revision;
+			transformRevision = transform.changeCount;
 			viewChanged = false;
 		}
 		context->ResetModelViewTransform();

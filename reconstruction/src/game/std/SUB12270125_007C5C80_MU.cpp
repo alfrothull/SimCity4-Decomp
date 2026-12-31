@@ -1,11 +1,5 @@
 #include <list>
-
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(unsigned iid, void **object);
-	virtual unsigned AddRef();
-	virtual unsigned Release();
-};
+#include "gzcom.h"
 
 // An object with its priority; the list holds a reference on the object.
 struct PriorityEntry_007C5C80

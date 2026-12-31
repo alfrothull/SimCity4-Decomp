@@ -1,24 +1,12 @@
-typedef unsigned int uint32_t;
+#include "cISC4Occupant.h"
+#include "cISCPropertyHolder.h"
+#include "gzcom.h"
 #define SLOT_006F91C0(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4_006F91C0(n) SLOT_006F91C0(n##0) SLOT_006F91C0(n##4) SLOT_006F91C0(n##8) SLOT_006F91C0(n##c)
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISCPropertyHolder_006F91C0 : public cIGZUnknown {};
-bool GetPropertyValue_006F91C0(cISCPropertyHolder_006F91C0 *properties, unsigned long property, unsigned long *value);   // 0x005FD480
-bool GetPropertyValue_006F91C0(cISCPropertyHolder_006F91C0 *properties, unsigned long property, float *value);           // 0x005FD4F0
+bool GetPropertyValue_006F91C0(cISCPropertyHolder *properties, unsigned long property, unsigned long *value);   // 0x005FD480
+bool GetPropertyValue_006F91C0(cISCPropertyHolder *properties, unsigned long property, float *value);           // 0x005FD4F0
 
-class cISC4Occupant_006F91C0 : public cIGZUnknown
-{
-public:
-	SLOT_006F91C0(0c) SLOT_006F91C0(10) SLOT_006F91C0(14)
-	virtual cISCPropertyHolder_006F91C0 *AsPropertyHolder();   // +0x18
-};
 struct cAnchorInfo_006F91C0
 {
 	cAnchorInfo_006F91C0() : factor(0.0f) {}
@@ -32,7 +20,7 @@ class cAnchorManager_006F91C0 : public cIGZUnknown
 {
 public:
 	SLOT_006F91C0(0c) SLOT4_006F91C0(1) SLOT4_006F91C0(2) SLOT4_006F91C0(3) SLOT4_006F91C0(4) SLOT4_006F91C0(5) SLOT4_006F91C0(6) SLOT4_006F91C0(7) SLOT4_006F91C0(8) SLOT4_006F91C0(9) SLOT4_006F91C0(a) SLOT4_006F91C0(b) SLOT_006F91C0(c0) SLOT_006F91C0(c4) SLOT_006F91C0(c8)
-	virtual bool Find(cISCPropertyHolder_006F91C0 *properties, uint32_t kind, cAnchorInfo_006F91C0 *info);   // +0xcc
+	virtual bool Find(cISCPropertyHolder *properties, uint32_t kind, cAnchorInfo_006F91C0 *info);   // +0xcc
 };
 struct cSchoolQueryData_006F91C0
 {
@@ -52,7 +40,7 @@ extern float DAT_00b0d440_006F91C0;                          // 1.0f
 class cSC4ResidentialSimulator_006F91C0 : public cIGZUnknown
 {
 public:
-	virtual bool GetSchoolQueryData(cISC4Occupant_006F91C0 *occupant, cSchoolQueryData_006F91C0 *data);
+	virtual bool GetSchoolQueryData(cISC4Occupant *occupant, cSchoolQueryData_006F91C0 *data);
 
 	char pad_0x04[0xd0 - 4];                         // TODO(layout): only the members used here are known
 	cAnchorManager_006F91C0 *anchors;                                // +0xd0
@@ -61,9 +49,9 @@ public:
 };
 
 #pragma code_seg(".text$006F91C0")
-bool cSC4ResidentialSimulator_006F91C0::GetSchoolQueryData(cISC4Occupant_006F91C0 *occupant, cSchoolQueryData_006F91C0 *data)
+bool cSC4ResidentialSimulator_006F91C0::GetSchoolQueryData(cISC4Occupant *occupant, cSchoolQueryData_006F91C0 *data)
 {
-	cISCPropertyHolder_006F91C0 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	unsigned long schoolCapacity;
 	if (GetPropertyValue_006F91C0(properties, 0x8922041b, &schoolCapacity))
 	{

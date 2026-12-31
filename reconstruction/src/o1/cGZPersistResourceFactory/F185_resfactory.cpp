@@ -5,59 +5,13 @@
 // overloaded virtuals in reverse order of declaration.)
 #include <stddef.h>
 #include "gzcom.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-};
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void SetKey(const cGZPersistResourceKey &key) = 0;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceFactory.h"
 
 class cIGZPersistDBSerialRecord;
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();     // 0x00930B91
-	~cRZCriticalSection();    // 0x00930B02
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed; see cRZThreadSignal)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-class cIGZPersistResourceFactory : public cIGZUnknown
-{
-public:
-	virtual bool CreateInstance(uint32_t type, uint32_t iid, void **outPtr, uint32_t n3, cIGZUnknown *ptr2) = 0;
-	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t iid, void **outPtr, int32_t n2, cIGZUnknown *ptr2) = 0;
-	virtual bool Read(cIGZPersistResource &resource, cIGZPersistDBRecord &record) = 0;
-	virtual bool Write(const cIGZPersistResource &resource, cIGZPersistDBRecord &record) = 0;
-};
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {
@@ -65,7 +19,7 @@ public:
 	cGZPersistResourceFactory();
 	virtual ~cGZPersistResourceFactory();
 
-	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t iid, void **outPtr, int32_t n2, cIGZUnknown *ptr2);
+	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t riid, void **ppvObj, uint32_t unknown1, cIGZUnknown *unknown2);
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();

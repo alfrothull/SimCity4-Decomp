@@ -1,34 +1,12 @@
 //@@block 00564060
-typedef unsigned int uint32_t;
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T *operator->() const { return object; }
-	void **AsPPVoid();                                                // 0x004F20A0
-private:
-	T *object;
-};
+#include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "gzcom.h"
+
 struct cIGZWinPart_00564060 : cIGZUnknown
 {
 	virtual void vfn_0x0c_00564060(); virtual void vfn_0x10_00564060(); virtual void vfn_0x14_00564060(); virtual void vfn_0x18_00564060(); virtual void vfn_0x1c_00564060(); virtual void vfn_0x20_00564060();
 	virtual void vfn_0x24(bool value);
-};
-struct cIGZWin
-{
-	virtual void vfn_0x00_00564060(); virtual void vfn_0x04_00564060(); virtual void vfn_0x08_00564060(); virtual void vfn_0x0c_00564060(); virtual void vfn_0x10_00564060(); virtual void vfn_0x14_00564060(); virtual void vfn_0x18_00564060(); virtual void vfn_0x1c_00564060();
-	virtual void vfn_0x20_00564060(); virtual void vfn_0x24(); virtual void vfn_0x28_00564060(); virtual void vfn_0x2c_00564060(); virtual void vfn_0x30_00564060(); virtual void vfn_0x34_00564060(); virtual void vfn_0x38_00564060(); virtual void vfn_0x3c_00564060();
-	virtual void vfn_0x40_00564060(); virtual void vfn_0x44_00564060(); virtual void vfn_0x48_00564060(); virtual void vfn_0x4c_00564060(); virtual void vfn_0x50_00564060(); virtual void vfn_0x54_00564060(); virtual void vfn_0x58_00564060(); virtual void vfn_0x5c_00564060();
-	virtual void vfn_0x60_00564060(); virtual void vfn_0x64_00564060(); virtual void vfn_0x68_00564060(); virtual void vfn_0x6c_00564060(); virtual void vfn_0x70_00564060(); virtual void vfn_0x74_00564060(); virtual void vfn_0x78_00564060(); virtual void vfn_0x7c_00564060();
-	virtual void vfn_0x80_00564060(); virtual void vfn_0x84_00564060(); virtual void vfn_0x88_00564060(); virtual void vfn_0x8c_00564060();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **child); // +0x90
 };
 struct tDriveTarget_00564060 { char pad_0x00[0x229]; bool b0x229; };
 struct cISC4DriveControl_00564060

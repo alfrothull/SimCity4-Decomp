@@ -1,4 +1,6 @@
-typedef unsigned int uint32_t;
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
+#include "cISC4View3DWin.h"
 
 // one network intersection piece; the four arrow/tab links name the piece shown next
 struct cSC4NetworkIntersectionRule_00660E60
@@ -11,34 +13,6 @@ struct cSC4NetworkIntersectionRule_00660E60
 };
 cSC4NetworkIntersectionRule_00660E60 *GetIntersectionRule_00660E60(int piece);   // 0x00625380
 
-class cIGZWin;
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_00660E60(); virtual void vfn_0x04_00660E60(); virtual void vfn_0x08_00660E60(); virtual void vfn_0x0c_00660E60();
-	virtual void vfn_0x10_00660E60(); virtual void vfn_0x14_00660E60(); virtual void vfn_0x18_00660E60(); virtual void vfn_0x1c_00660E60();
-	virtual void vfn_0x20_00660E60(); virtual void vfn_0x24_00660E60(); virtual void vfn_0x28_00660E60(); virtual void vfn_0x2c_00660E60();
-	virtual void vfn_0x30_00660E60(); virtual void vfn_0x34_00660E60(); virtual void vfn_0x38_00660E60(); virtual void vfn_0x3c_00660E60();
-	virtual void vfn_0x40_00660E60(); virtual void vfn_0x44_00660E60(); virtual void vfn_0x48_00660E60(); virtual void vfn_0x4c_00660E60();
-	virtual void vfn_0x50_00660E60(); virtual void vfn_0x54_00660E60(); virtual void vfn_0x58_00660E60(); virtual void vfn_0x5c_00660E60();
-	virtual void vfn_0x60_00660E60(); virtual void vfn_0x64_00660E60(); virtual void vfn_0x68_00660E60(); virtual void vfn_0x6c_00660E60();
-	virtual void vfn_0x70_00660E60(); virtual void vfn_0x74_00660E60(); virtual void vfn_0x78_00660E60(); virtual void vfn_0x7c_00660E60();
-	virtual void vfn_0x80_00660E60(); virtual void vfn_0x84_00660E60();
-	virtual void GetCursorRelativePosition(cIGZWin *win, int *x, int *z);   // +0x88
-};
-class cIGZWin
-{
-public:
-	virtual void vfn_0x00_00660E60(); virtual void vfn_0x04_00660E60(); virtual void vfn_0x08_00660E60(); virtual void vfn_0x0c_00660E60();
-	virtual void vfn_0x10_00660E60(); virtual void vfn_0x14_00660E60();
-	virtual cIGZWinMgr *GetWindowManager();   // +0x18
-};
-class cISC4View3DWin_00660E60
-{
-public:
-	virtual void vfn_0x00_00660E60(); virtual void vfn_0x04_00660E60(); virtual void vfn_0x08_00660E60();
-	virtual cIGZWin *AsIGZWin();   // +0x0c
-};
 // codegen-only: small class with operator=, plain uint32_t and inline setter tested (the store then moves
 // behind the vtable load; the binary stores the id first)
 struct cCursorID_00660E60
@@ -60,7 +34,7 @@ public:
 	virtual void EndInput_00660E60();   // +0x6c
 	bool IsOnTop_00660E60();            // 0x005FB190
 	char pad_0x04[0x1c - 4];
-	cISC4View3DWin_00660E60 *view;      // +0x1c
+	cISC4View3DWin *view;      // +0x1c
 	char pad_0x20[0x30 - 0x20];
 	cCursorID_00660E60 cursorID;        // +0x30
 	char pad_0x34[0x4c - 0x34];
@@ -73,7 +47,7 @@ public:
 	__forceinline void RefreshPiece_00660E60()
 	{
 		int x, z;
-		view->AsIGZWin()->GetWindowManager()->GetCursorRelativePosition(view->AsIGZWin(), &x, &z);
+		view->AsIGZWin()->GetWindowManager()->GetCursorRelativePosition(view->AsIGZWin(), x, z);
 		cursorID = 0x501502f9;
 		OnMouseMove_00660E60(x, z, 0);
 	}

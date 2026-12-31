@@ -2,7 +2,8 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
+#include "cISC4App.h"
 
 // cSC4View3DWin_007F1640::AddBackgroundImageToRenderer (007F1640)
 struct cIGZImage_007F1640
@@ -18,21 +19,6 @@ struct cIGZImageFactory_007F1640
 {
     virtual void vfn_0x00_007F1640(); virtual void vfn_0x04_007F1640(); virtual void vfn_0x08_007F1640(); virtual void vfn_0x0c_007F1640();
     virtual bool CreateImage(const cIGZString &path, cIGZImage_007F1640 **image, int flags); // +0x10
-};
-struct cISC4App_007F1640                                    // 0xB43C94
-{
-    virtual void vfn_0x00_007F1640(); virtual void vfn_0x04_007F1640(); virtual void vfn_0x08_007F1640(); virtual void vfn_0x0c_007F1640(); virtual void vfn_0x10_007F1640();
-    virtual void vfn_0x14_007F1640(); virtual void vfn_0x18_007F1640(); virtual void vfn_0x1c_007F1640(); virtual void vfn_0x20_007F1640(); virtual void vfn_0x24_007F1640();
-    virtual void vfn_0x28_007F1640(); virtual void vfn_0x2c_007F1640(); virtual void vfn_0x30_007F1640(); virtual void vfn_0x34_007F1640(); virtual void vfn_0x38_007F1640();
-    virtual void vfn_0x3c_007F1640(); virtual void vfn_0x40_007F1640(); virtual void vfn_0x44_007F1640(); virtual void vfn_0x48_007F1640(); virtual void vfn_0x4c_007F1640();
-    virtual void vfn_0x50_007F1640(); virtual void vfn_0x54_007F1640(); virtual void vfn_0x58_007F1640(); virtual void vfn_0x5c_007F1640(); virtual void vfn_0x60_007F1640();
-    virtual void vfn_0x64_007F1640(); virtual void vfn_0x68_007F1640(); virtual void vfn_0x6c_007F1640(); virtual void vfn_0x70_007F1640(); virtual void vfn_0x74_007F1640();
-    virtual void vfn_0x78_007F1640(); virtual void vfn_0x7c_007F1640(); virtual void vfn_0x80_007F1640(); virtual void vfn_0x84_007F1640(); virtual void vfn_0x88_007F1640();
-    virtual void vfn_0x8c_007F1640(); virtual void vfn_0x90_007F1640(); virtual void vfn_0x94_007F1640(); virtual void vfn_0x98_007F1640(); virtual void vfn_0x9c_007F1640();
-    virtual void vfn_0xa0_007F1640(); virtual void vfn_0xa4_007F1640(); virtual void vfn_0xa8_007F1640(); virtual void vfn_0xac_007F1640(); virtual void vfn_0xb0_007F1640();
-    virtual void vfn_0xb4_007F1640(); virtual void vfn_0xb8_007F1640(); virtual void vfn_0xbc_007F1640(); virtual void vfn_0xc0_007F1640(); virtual void vfn_0xc4_007F1640();
-    virtual void vfn_0xc8_007F1640(); virtual void vfn_0xcc_007F1640(); virtual void vfn_0xd0_007F1640(); virtual void vfn_0xd4_007F1640(); virtual void vfn_0xd8_007F1640();
-    virtual void GetPluginDirectory(cIGZString &directory); // +0xDC
 };
 struct cISC4Renderer_007F1640
 {
@@ -55,8 +41,7 @@ struct cS3DCameraControl_007F1640
     int zoom;                                      // +0x108
 };
 class cRZDirectory_007F1640 { public: static bool DoesAnyEntryExistThatMatchesPattern(const cRZString &pattern); }; // 0x91B312
-class cRZFile { public: static bool FileExists(const cIGZString &path); };                                 // 0x919E96
-extern cISC4App_007F1640 *gApp_007F1640;
+extern cISC4App *gApp_007F1640;
 class cSC4View3DWin_007F1640
 {
 public:

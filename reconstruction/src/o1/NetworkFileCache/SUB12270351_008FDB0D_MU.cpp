@@ -5,7 +5,7 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
 
 extern "C" long __cdecl time(long *t);
 
@@ -25,16 +25,6 @@ struct sCacheHash_008FDB0D
 struct sCacheEq_008FDB0D
 {
 	bool operator()(const cRZString &a, const cRZString &b) const;   // 0x0063C020
-};
-
-class cRZFile
-{
-public:
-	static bool Remove(const cIGZString &path);     // 0x0091A1A6
-protected:
-	static bool FileExists(const cIGZString &path); // 0x00919E96
-	friend class cNetCache_008FDB0D;
-	friend void CacheEnumCB_008FDB0D(cRZString *key, cRZString *value, void *context);
 };
 
 // value of the cache's hash table (0x30 bytes; names inferred)

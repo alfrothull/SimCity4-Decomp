@@ -7,20 +7,13 @@
 #include <stddef.h>
 #include <new>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cRZTimer.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_00720F00(); virtual void vfn_0x04_00720F00(); virtual void vfn_0x08_00720F00(); virtual void vfn_0x0c_00720F00(); virtual void vfn_0x10_00720F00();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00720F00 {
-	virtual void vfn_0x00_00720F00(); virtual void vfn_0x04_00720F00(); virtual void vfn_0x08_00720F00();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00720F00 { cIGZAllocatorService_00720F00 *p; ~AllocHold_00720F00(); };   // 0x411870
-extern cIGZAllocatorService_00720F00 *gListAllocService_00720F00;   // 0xB207DC
+struct AllocHold_00720F00 { cIGZAllocatorService *p; ~AllocHold_00720F00(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00720F00;   // 0xB207DC
 
 template <class T> class ListAlloc_00720F00
 {
@@ -34,7 +27,7 @@ public:
 	template <class U> ListAlloc_00720F00(const ListAlloc_00720F00<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00720F00 *Service_00720F00()
+	static cIGZAllocatorService *Service_00720F00()
 	{
 		if (gListAllocService_00720F00 == 0)
 		{
@@ -62,15 +55,6 @@ template <class T, class U> inline bool operator!=(const ListAlloc_00720F00<T> &
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cRZStopwatch_00720F00 {
-public:
-	cRZStopwatch_00720F00(int units);      // 0x88FEDF
-	~cRZStopwatch_00720F00();              // 0xA6D837
-	void Start();                 // 0x8905C4
-private:
-	char pad_0x00[0x18];
-};
-
 struct CellPosition_00720F00 {
 	int x, z;
 	CellPosition_00720F00(int cellX, int cellZ) : x(cellX), z(cellZ) {}
@@ -95,12 +79,12 @@ struct CellIterator_00720F00 {
 	}
 };
 
-struct cISC4Occupant_00720F00 { V4 V1 V1 virtual void GetCell(int *cellX, int *cellZ); };   // +0x18
-typedef std::list<cISC4Occupant_00720F00 *, ListAlloc_00720F00<cISC4Occupant_00720F00 *> > OccupantList_00720F00;
+struct cISC4Occupant { V4 V1 V1 virtual void GetCell(int *cellX, int *cellZ); };   // +0x18
+typedef std::list<cISC4Occupant *, ListAlloc_00720F00<cISC4Occupant *> > OccupantList_00720F00;
 struct cISC4TransitManager_00720F00 { V16 V1 virtual void GetOccupants(int kind, OccupantList_00720F00 &occupants); };   // +0x44
 extern cISC4TransitManager_00720F00 *gB43D8C_00720F00;
 
-struct cISC4Demand_00720F00 { V16 V4 V4 virtual uint32_t vfn_0x60(); V1 V1 virtual void vfn_0x6c(int); };
+struct cISC4Demand { V16 V4 V4 virtual uint32_t vfn_0x60(); V1 V1 virtual void vfn_0x6c(int); };
 struct TripTable_00720F00 { void Reset(); };                                                 // 0x5117D0
 struct cISC4Residential_00720F00 { V16 V4 V4 virtual TripTable_00720F00 *vfn_0x60(uint32_t); };
 
@@ -202,7 +186,7 @@ private:
 	void Rebuild_00720F00(int left, int top, int right, int bottom);         // 0x71B9A0
 	char pad_0x000[0x38];
 	cISC4Residential_00720F00 *residential;     // +0x38
-	cISC4Demand_00720F00 *demand;               // +0x3c
+	cISC4Demand *demand;               // +0x3c
 	char pad_0x040[0x20];
 	unsigned short mapSize;            // +0x60
 	bool skipState13;                  // +0x62
@@ -239,7 +223,7 @@ private:
 #pragma code_seg(".text$00720F00")
 bool cSC4TrafficSimulator_00720F00::DoStep(uint32_t timeLimit)
 {
-	cRZStopwatch_00720F00 stopwatch_00720F00(4);
+	cRZTimer stopwatch_00720F00(4);
 	stopwatch_00720F00.Start();
 	if (needsRebuild)
 	{
@@ -308,7 +292,7 @@ bool cSC4TrafficSimulator_00720F00::DoStep(uint32_t timeLimit)
 			case 4:
 			{
 				cellIterator->MoveTo(0, 0);
-				cISC4Demand_00720F00 *demandSimulator = demand;
+				cISC4Demand *demandSimulator = demand;
 				cISC4Residential_00720F00 *residentialSimulator = residential;
 				uint32_t population = demandSimulator->vfn_0x60();
 				residentialSimulator->vfn_0x60(population)->Reset();

@@ -1,12 +1,5 @@
+#include "gzcom.h"
 // cSC4MySim_00435030 (0x431xxx to 0x435xxx, class from the neighbours in this area): takes over a location. Member and method names inferred.
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
 
 class cMySimLocation_00435030
 {

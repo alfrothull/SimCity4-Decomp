@@ -1,8 +1,6 @@
 // Copies the pixel spans of a tiled alpha-only (A8) image into an RGB565 surface, blended with a constant alpha.
 // The alpha of the image is ignored and its colour is white, so every pixel gives the same colour.
-struct Span_00846430 { unsigned start, end; };
-struct Surface_00846430 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_00846430 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
 
 // an alpha-only pixel as ARGB8888, colour white
 inline unsigned ExpandA8_00846430(unsigned alpha)
@@ -31,19 +29,20 @@ inline unsigned Blend565_00846430(unsigned d, unsigned s, int alpha)
 }
 
 #pragma code_seg(".text$00846430")
-void __cdecl FUN_00846430(Span_00846430 *spans, int count, Surface_00846430 dst, Surface_00846430 src, BlitParams_00846430 p)
+void __cdecl FUN_00846430(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     unsigned alpha = p.color >> 27;
     do {
-        Span_00846430 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned sx = (x + p.x) % src.width;
-        unsigned char *row = (unsigned char *)(src.base + (y + p.y) % src.height * src.pitch);
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned sx = (x + p.u) % src.width;
+        unsigned char *row = (unsigned char *)(src.bits + (y + p.v) % src.height * src.stride);
         unsigned char *s = row + sx;
-        for (unsigned length = span.end - span.start; length; --length) {
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *s;
             unsigned dv = *d;
             *d = (unsigned short)Blend565_00846430(dv, Pack565_00846430(Opaque_00846430(ExpandA8_00846430(v))), alpha);

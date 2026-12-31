@@ -8,64 +8,10 @@
 #include <list>
 #include <map>
 #include <algorithm>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
+#include "cGZWinScrollbar.h"
 #include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
-
-// ---- cGZWinSlider (name from the Mac build symbols and the interface ID
-// 0x21325207 = cIGZWinSlider): a slider with a thumb. Second base
-// cIGZWinSlider at +0xD8.
-
-class cIGZSliderImage : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0;
-	virtual void GetRect(cRZRect *out) = 0;   // slot 11
-};
 
 template <class T>
 class cRZAutoRefCountA : public cRZAutoRefCount<T>
@@ -74,79 +20,11 @@ public:
 	cRZAutoRefCountA &Assign(T *obj);   // 0x005447B0 (shared by all instances)
 };
 
-class cIGZWinSlider : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual int32_t GetValue() = 0;
-	virtual bool SetValue(int32_t value) = 0;
-	virtual void SetMinimumValue(int32_t value) = 0;
-	virtual int32_t GetMinimumValue() = 0;
-	virtual void SetMaximumValue(int32_t value) = 0;
-	virtual int32_t GetMaximumValue() = 0;
-	virtual void SetDirection(int32_t direction) = 0;
-	virtual void GetDirection(int32_t *direction) = 0;
-	virtual bool SetImage(cIGZSliderImage *image, const cRZRect *area) = 0;
-	virtual bool GetImage(cIGZSliderImage **image, cRZRect *area) = 0;
-};
-
-class cGZWinSlider : public cGZWin, public cIGZWinSlider
-{
-public:
-	cGZWinSlider();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual ~cGZWinSlider();
-	virtual bool ConvertCursorPositionToPercentage(float *percentage, int32_t x, int32_t z);   // slot 151
-	virtual void CalculateThumbPosition();                                                       // 152
-	virtual void CalculateAllMetrics();                                                          // 153
-	virtual int32_t GetThumbWidth();                                                             // 154
-	virtual int32_t GetThumbHeight();                                                            // 155
-	virtual bool SetPercentage(float percentage);                                                // 156
-	virtual cIGZWin *AsIGZWin();
-	virtual int32_t GetValue();
-	virtual bool SetValue(int32_t value);
-	virtual void SetMinimumValue(int32_t value);
-	virtual int32_t GetMinimumValue();
-	virtual void SetMaximumValue(int32_t value);
-	virtual int32_t GetMaximumValue();
-	virtual void SetDirection(int32_t direction);
-	virtual void GetDirection(int32_t *direction);
-	virtual bool SetImage(cIGZSliderImage *image, const cRZRect *area);
-	virtual bool GetImage(cIGZSliderImage **image, cRZRect *area);
-	bool PaintFlat();         // 0x009C3381
-	bool PaintImage();        // 0x009C34A3
-
-protected:
-	int32_t direction;                         // +0xDC (1 horizontal, 2 vertical)
-	int32_t minValue;                          // +0xE0
-	int32_t maxValue;                          // +0xE4
-	float percentage;                          // +0xE8
-	int32_t thumbStart;                        // +0xEC
-	int32_t thumbPos;                          // +0xF0
-	int32_t thumbEnd;                          // +0xF4
-	int32_t thumbExtent;                       // +0xF8
-	int32_t thumbLeft, thumbTop, thumbRight, thumbBottom;   // +0xFC
-	bool busy;                                 // +0x10C
-	cIGZSliderImage *image;                    // +0x110
-	cRZRect imageArea;                         // +0x114
-};
-
 extern const float gFloatMin;   // 0x00A81054
 extern const float gFloatMax;   // 0x00A81228
 
 #pragma code_seg(".text$009C32AC")
-int32_t cGZWinSlider::GetMinimumValue()
+int32_t cGZWinSlider::GetMinimumValue() const
 {
 	return minValue;
 }
@@ -259,7 +137,7 @@ bool cGZWinSlider::ConvertCursorPositionToPercentage(float *outPercentage, int32
 }
 
 #pragma code_seg(".text$009C36E7")
-bool cGZWinSlider::SetImage(cIGZSliderImage *newImage, const cRZRect *area)
+bool cGZWinSlider::SetImage(cIGZBuffer *newImage, const cRZRect &area)
 {
 	bool result = false;
 	cRZRect r;
@@ -269,7 +147,7 @@ bool cGZWinSlider::SetImage(cIGZSliderImage *newImage, const cRZRect *area)
 		image->Release();
 	image = newImage;
 	if (newImage)
-		newImage->GetRect(&r);
+		newImage->GetBufferArea(r);
 	else
 	{
 		imageArea.left = 0;
@@ -277,8 +155,8 @@ bool cGZWinSlider::SetImage(cIGZSliderImage *newImage, const cRZRect *area)
 		imageArea.right = 0x10;
 		imageArea.bottom = 0x10;
 	}
-	if (area)
-		r = *area;
+	if (&area)
+		r = area;
 	switch (direction)
 	{
 	case 1:

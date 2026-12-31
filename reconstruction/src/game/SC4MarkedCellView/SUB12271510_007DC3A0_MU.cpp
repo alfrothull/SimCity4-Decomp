@@ -1,6 +1,7 @@
 // 007DC3A0: draws the marked cells as coloured quads on the terrain, on the lots' buildings if asked to. Member and parameter names are inferred.
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cISC4Occupant.h"
+#include "gzcom.h"
 struct tVertex_007DC3A0 { float x, y, z; uint32_t color; };
 struct tCell_007DC3A0
 {
@@ -20,11 +21,6 @@ struct cISTETerrain_007DC3A0
 	virtual void vfn_0x80_007DC3A0(); virtual void vfn_0x84_007DC3A0(); virtual void vfn_0x88_007DC3A0(); virtual void vfn_0x8c_007DC3A0(); virtual void vfn_0x90_007DC3A0(); virtual void vfn_0x94_007DC3A0(); virtual void vfn_0x98_007DC3A0(); virtual void vfn_0x9c_007DC3A0(); virtual void vfn_0xa0(); virtual void vfn_0xa4_007DC3A0(); virtual void vfn_0xa8_007DC3A0(); virtual void vfn_0xac_007DC3A0(); virtual void vfn_0xb0_007DC3A0(); virtual void vfn_0xb4_007DC3A0(); virtual void vfn_0xb8_007DC3A0(); virtual void vfn_0xbc_007DC3A0(); virtual void vfn_0xc0_007DC3A0(); virtual void vfn_0xc4_007DC3A0(); virtual void vfn_0xc8_007DC3A0(); virtual void vfn_0xcc_007DC3A0(); virtual void vfn_0xd0_007DC3A0(); virtual void vfn_0xd4_007DC3A0(); virtual void vfn_0xd8_007DC3A0(); virtual void vfn_0xdc_007DC3A0(); virtual void vfn_0xe0_007DC3A0(); virtual void vfn_0xe4_007DC3A0(); virtual void vfn_0xe8_007DC3A0(); virtual void vfn_0xec_007DC3A0(); virtual void vfn_0xf0_007DC3A0(); virtual void vfn_0xf4_007DC3A0(); virtual void vfn_0xf8_007DC3A0(); virtual void vfn_0xfc_007DC3A0(); virtual void vfn_0x100_007DC3A0(); virtual void vfn_0x104_007DC3A0(); virtual void vfn_0x108_007DC3A0(); virtual void vfn_0x10c_007DC3A0(); virtual void vfn_0x110_007DC3A0(); virtual void vfn_0x114_007DC3A0();
 	virtual bool IsTriangulationFlipped(int x, int z);    // +0x118
 };
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t id, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-};
-struct cISC4Occupant_007DC3A0 : cIGZUnknown {};
 struct cISC4NetworkOccupant_007DC3A0 : cIGZUnknown            // interface 0xA821EF94
 {
 	virtual void vfn_0x0c_007DC3A0(); virtual void vfn_0x10_007DC3A0(); virtual void vfn_0x14_007DC3A0(); virtual void vfn_0x18_007DC3A0(); virtual void vfn_0x1c_007DC3A0(); virtual void vfn_0x20_007DC3A0(); virtual void vfn_0x24_007DC3A0(); virtual void vfn_0x28_007DC3A0(); virtual void vfn_0x2c_007DC3A0();
@@ -37,7 +33,7 @@ struct cISC4NetworkOccupant_007DC3A0 : cIGZUnknown            // interface 0xA82
 struct cISC4OccupantManager_007DC3A0
 {
 	virtual void vfn_0x00_007DC3A0(); virtual void vfn_0x04_007DC3A0(); virtual void vfn_0x08_007DC3A0(); virtual void vfn_0x0c_007DC3A0(); virtual void vfn_0x10_007DC3A0(); virtual void vfn_0x14_007DC3A0(); virtual void vfn_0x18_007DC3A0(); virtual void vfn_0x1c_007DC3A0(); virtual void vfn_0x20_007DC3A0(); virtual void vfn_0x24_007DC3A0(); virtual void vfn_0x28_007DC3A0(); virtual void vfn_0x2c_007DC3A0(); virtual void vfn_0x30_007DC3A0(); virtual void vfn_0x34_007DC3A0(); virtual void vfn_0x38_007DC3A0(); virtual void vfn_0x3c_007DC3A0(); virtual void vfn_0x40_007DC3A0(); virtual void vfn_0x44_007DC3A0(); virtual void vfn_0x48_007DC3A0(); virtual void vfn_0x4c_007DC3A0(); virtual void vfn_0x50_007DC3A0(); virtual void vfn_0x54_007DC3A0(); virtual void vfn_0x58_007DC3A0(); virtual void vfn_0x5c_007DC3A0(); virtual void vfn_0x60_007DC3A0(); virtual void vfn_0x64_007DC3A0(); virtual void vfn_0x68_007DC3A0(); virtual void vfn_0x6c_007DC3A0(); virtual void vfn_0x70_007DC3A0(); virtual void vfn_0x74_007DC3A0(); virtual void vfn_0x78_007DC3A0(); virtual void vfn_0x7c_007DC3A0();
-	virtual bool GetOccupant(cISC4Occupant_007DC3A0 **out, int x, int z, int kind);   // +0x80
+	virtual bool GetOccupant(cISC4Occupant **out, int x, int z, int kind);   // +0x80
 };
 template <class T> struct cAutoRef_007DC3A0
 {
@@ -140,7 +136,7 @@ void SC4MarkedCellView_007DC3A0::DrawCells(SC4DrawContext_007DC3A0 *context, con
 				{
 					if (drapeOverBuildings)
 					{
-						cAutoRef_007DC3A0<cISC4Occupant_007DC3A0> occupant;
+						cAutoRef_007DC3A0<cISC4Occupant> occupant;
 						if (gOccupantManager_007DC3A0->GetOccupant(&occupant.object, cell.x, cell.z, occupantKind))
 						{
 							cAutoRef_007DC3A0<cISC4NetworkOccupant_007DC3A0> networkOccupant;

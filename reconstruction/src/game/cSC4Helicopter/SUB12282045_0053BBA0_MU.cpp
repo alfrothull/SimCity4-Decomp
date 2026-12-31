@@ -3,6 +3,9 @@
 #include <list>
 #include <vector>
 #include <math.h>
+#include "cISC4City.h"
+#include "cISC4CrimeSimulator.h"
+#include "cISC4TrafficSimulator.h"
 #pragma intrinsic(sqrt, fabs)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -35,8 +38,6 @@ extern float gLiftTime_0053BBA0;                            // 0x00B21C84
 typedef std::list<cS3DVector3_0053BBA0> TargetList_0053BBA0;
 extern TargetList_0053BBA0 gTargets_0053BBA0;                        // 0x00B2289C, the places that a helicopter already flies to
 
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 struct cCellRect_0053BBA0
 {
 	int left, top, right, bottom;
@@ -104,21 +105,12 @@ struct cCongestionMap_0053BBA0
 	virtual void GetCellCenter(int x, int z, float *worldX, float *worldZ);   // +0x54
 	virtual unsigned char GetCellValue(int x, int z);  // +0x58
 };
-struct cISC4TrafficSimulator_0053BBA0 { V4 V4 V1 V1 virtual cCongestionMap_0053BBA0 *GetCongestionMap(); };   // +0x28
-extern cISC4TrafficSimulator_0053BBA0 *gTrafficSimulator_0053BBA0;           // 0x00B43DA8
+extern cISC4TrafficSimulator *gTrafficSimulator_0053BBA0;           // 0x00B43DA8
 struct cCellPosition_0053BBA0 { int x, z; };
 struct cCellList_0053BBA0 { bool GetLast(cCellPosition_0053BBA0 *cell); };   // 0x00551690: copies the last entry, false when the list is empty
-struct cISC4VehicleManager_0053BBA0 { char pad_0x000[0xab8]; cCellList_0053BBA0 cells; };
-struct cISC4City_0053BBA0
-{
-	V16 V16 V1 V4 V4 V1 V1
-	virtual cISC4VehicleManager_0053BBA0 *GetVehicleManager();          // +0xac
-	V16 V16 V16 V4 V1
-	virtual void CellCenterToPosition(int x, int z, float *worldX, float *worldZ);   // +0x184
-};
-extern cISC4City_0053BBA0 *gCity_0053BBA0;                           // 0x00B43CEC
-struct cISC4CrimeSimulator_0053BBA0 { V4 V4 virtual bool GetCrimeHotspot(unsigned char *crime, int *x, int *z); };   // +0x20
-extern cISC4CrimeSimulator_0053BBA0 *gCrimeSimulator_0053BBA0;                   // 0x00B43D70
+struct cISC4AutomataManager { char pad_0x000[0xab8]; cCellList_0053BBA0 cells; };
+extern cISC4City *gCity_0053BBA0;                           // 0x00B43CEC
+extern cISC4CrimeSimulator *gCrimeSimulator_0053BBA0;                   // 0x00B43D70
 
 struct cAutomaton_0053BBA0
 {
@@ -249,7 +241,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 		int x, z;
 		if (gCrimeSimulator_0053BBA0->GetCrimeHotspot(&crime, &x, &z))
 		{
-			gCity_0053BBA0->CellCenterToPosition(x, z, &mTarget[0], &mTarget[2]);
+			gCity_0053BBA0->CellCenterToPosition(x, z, mTarget[0], mTarget[2]);
 			mTarget[1] = 0.0f;
 			TargetList_0053BBA0::iterator found = std::find(gTargets_0053BBA0.begin(), gTargets_0053BBA0.end(), mTarget);
 			if (found == gTargets_0053BBA0.end())
@@ -268,7 +260,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 	case 0x37:
 	{
 		ClearTarget();
-		cCongestionMap_0053BBA0 *map = gTrafficSimulator_0053BBA0->GetCongestionMap();
+		cCongestionMap_0053BBA0 *map = reinterpret_cast<cCongestionMap_0053BBA0 *>(gTrafficSimulator_0053BBA0->GetCongestionMap());
 		cRandomCellIterator_0053BBA0 cells;
 		cells.SetArea(0, 0, (int)map->GetCellSizeX(), (int)map->GetCellSizeZ());
 		cells.Reset(true);
@@ -298,7 +290,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 	{
 		ClearTarget();
 		PushState(0x32, 0, -1.0f, false, 0, 0, 0);
-		cISC4VehicleManager_0053BBA0 *vehicles = gCity_0053BBA0->GetVehicleManager();
+		cISC4AutomataManager *vehicles = gCity_0053BBA0->GetVehicleManager();
 		if (!vehicles)
 			break;
 		cCellPosition_0053BBA0 cell;
@@ -311,7 +303,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 		{
 			gTargets_0053BBA0.push_back(mTarget);
 			PushState(0x35, 0, 6000.0f, false, 0, 0, 0);
-			gCity_0053BBA0->CellCenterToPosition(cell.x, cell.z, &mTarget[0], &mTarget[2]);
+			gCity_0053BBA0->CellCenterToPosition(cell.x, cell.z, mTarget[0], mTarget[2]);
 			mTarget[1] = 0.0f;
 			PushState(0x33, 0, -1.0f, false, 0, 0, 0);
 		}

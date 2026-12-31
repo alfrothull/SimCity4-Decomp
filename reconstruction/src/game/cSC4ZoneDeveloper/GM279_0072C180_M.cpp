@@ -1,5 +1,9 @@
 #include <map>
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
+#include "cISC4LotManager.h"
+#include "cISC4ZoneDeveloper.h"
+#include "cISC4ZoneManager.h"
 
 template <class T> struct SC4Point
 {
@@ -96,12 +100,6 @@ public:
 	SC4Rect<int32_t> area;             // +0x10
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
 class cISC4Lot
 {
 public:
@@ -112,30 +110,12 @@ public:
 	SLOTS4(slot6) virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual int32_t GetZoneType();        // +0x7C
 };
-class cISC4LotManager
-{
-public:
-	SLOTS4(slot0) virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int32_t x, int32_t z, bool createIfMissing);   // +0x18
-};
-class cISC4ZoneManager
-{
-public:
-	SLOTS4(slot0) SLOTS4(slot1) SLOTS4(slot2) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual uint32_t GetZoneDragColor(int32_t zoneType);   // +0x3C
-};
 class cISC4CellOverlay
 {
 public:
 	SLOTS4(slot0)
 	virtual void SetCell(const SC4Point<int32_t> &cell, const cGZPersistResourceKey &texture, uint8_t rotation, uint8_t mirrored,
 		uint32_t color, int32_t layer, int32_t flags);   // +0x10
-};
-class cISC4ZoneDeveloper
-{
-public:
-	SLOTS4(slot0) SLOTS4(slot1)
-	virtual bool ExistsNetworkOfType(int32_t x, int32_t z, uint32_t networkMask);   // +0x20
 };
 
 struct sParcelCell

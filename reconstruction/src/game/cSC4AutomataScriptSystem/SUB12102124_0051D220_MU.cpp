@@ -1,3 +1,4 @@
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -14,10 +15,9 @@ struct Var_0051D220 { char d[0x14]; Var_0051D220 *Set(void*); void Clear(); };
 struct Ret_0051D220 { V4 V1 V1 V1 virtual void Push(int,Var_0051D220*); };
 struct Ctx_0051D220 { V4 V4 virtual int f8(int); V4 V4 V1 virtual int f18(int); };
 struct Auto_0051D220 { V64 V4 virtual void f68(); };
-struct V3_0051D220 { float x, y, z; };
 extern float g_zero_0051D220;
 unsigned __cdecl ArgToID_0051D220(Arg*);
-Auto_0051D220* __cdecl CreateAuto_0051D220(unsigned,V3_0051D220*,unsigned,unsigned*,int,int);
+Auto_0051D220* __cdecl CreateAuto_0051D220(unsigned,cS3DVector3*,unsigned,unsigned*,int,int);
 #pragma code_seg(".text$0051D220")
 char __cdecl sCreateAutomaton_0051D220(int a1, Args_0051D220* args, Ret_0051D220* ret, Ctx_0051D220* ctx)
 {
@@ -25,7 +25,7 @@ char __cdecl sCreateAutomaton_0051D220(int a1, Args_0051D220* args, Ret_0051D220
     int ok = ctx->f18(ctx->f8(a1));
     if (ok) {
         unsigned n = args->Count();
-        V3_0051D220 pos;
+        cS3DVector3 pos;
         pos.x = g_zero_0051D220; pos.y = g_zero_0051D220; pos.z = g_zero_0051D220;
         unsigned flags = 0x2000002;
         unsigned ids[3];

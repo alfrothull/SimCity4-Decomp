@@ -4,7 +4,7 @@
 // It is a dispatcher: it holds lists of child objects (the sound backends) and
 // forwards listener, environment and per-sound settings to them while keeping
 // copies of the values itself. Six interfaces: the service 0x106077D2 (primary,
-// vtable 0x00AD7180), cIGZSystemService (+4, 0x00AD714C), cIGZMessageTarget2_00967DD4
+// vtable 0x00AD7180), cIGZSystemService (+4, 0x00AD714C), cIGZMessageTarget2
 // (+8, 0x00AD713C), the listener 0x406077D2 (+0xC, 0x00AD7110), the
 // environment 0x5B30E7B3 (+0x10, 0x00AD70DC) and 0xAB79E31C (+0x14,
 // 0x00AD70C8). All names are inferred.
@@ -16,28 +16,10 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (constructor 0x0048C9F0)
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSystemService.h"
 
 class cRZTimer_00967DD4
 {
@@ -51,37 +33,6 @@ private:
 	int pad04;
 	uint32_t start[2];
 	uint32_t total[2];
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_00967DD4() = 0;
-	virtual void SetServiceID_00967DD4(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_00967DD4() = 0;
-	virtual bool IsServiceRunning_00967DD4() = 0;
-	virtual void SetServiceRunning_00967DD4(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_00967DD4(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_00967DD4(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_00967DD4() = 0;
-};
-
-class cIGZMessage2_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t typeIID, void **out) const = 0;
-	virtual uint32_t GetType_00967DD4() const = 0;
-	virtual void SetType_00967DD4(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2_00967DD4 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2_00967DD4 const &other) const = 0;
-};
-
-class cIGZMessageTarget2_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_00967DD4 *message) = 0;
 };
 
 // the interface of a sound's parameter block (obtained from cISnd5B523BA4_00967DD4)
@@ -357,7 +308,7 @@ public:
 	virtual uint32_t GetFaderState_00967DD4() = 0;                        // +0xC8
 };
 
-class cSndSystem_00967DD4 : public cISndService_00967DD4, public cIGZSystemService, public cIGZMessageTarget2_00967DD4,
+class cSndSystem_00967DD4 : public cISndService_00967DD4, public cIGZSystemService, public cIGZMessageTarget2,
 	public cISndListener_00967DD4, public cISndEnvironment_00967DD4, public cISndMixer_00967DD4
 {
 public:
@@ -381,7 +332,7 @@ public:
 	virtual bool DisableForward_00967DD4();
 	virtual cRZCriticalSection *GetLock_00967DD4();
 	virtual bool QuerySound_00967DD4(uint32_t soundId, uint32_t iid, void **out);
-	virtual bool DoMessage(cIGZMessage2_00967DD4 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 	virtual bool SubmitSound_00967DD4(cISnd5B523BA4_00967DD4 *sound);
 	virtual bool Svc05_00967DD4(uint32_t id, uint32_t value, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 	virtual bool Svc06_00967DD4(uint32_t id, uint32_t p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);

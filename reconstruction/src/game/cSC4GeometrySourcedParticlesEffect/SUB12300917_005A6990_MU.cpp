@@ -8,9 +8,8 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos)
-
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
+#include "cS3DVector2.h"
+#include "cISC4VisualEffect.h"
 
 extern float DAT_00b22d40_005A6990;                                     // fill value of an unset vector component (see 0x5A6340)
 
@@ -186,20 +185,11 @@ struct tColor_005A6990
 		alpha = UnitToByte_005A6990(opacity);
 	}
 };
-struct cS3DVector2_005A6990
-{
-	float x, y;
-
-	cS3DVector2_005A6990(float ax, float ay) : x(ax), y(ay) {}
-	cS3DVector2_005A6990 &operator=(const cS3DVector2_005A6990 &o) { x = o.x; y = o.y; return *this; }
-	cS3DVector2_005A6990 operator+(const cS3DVector2_005A6990 &o) const { return cS3DVector2_005A6990(x + o.x, y + o.y); }
-	cS3DVector2_005A6990 operator-(const cS3DVector2_005A6990 &o) const { return cS3DVector2_005A6990(x - o.x, y - o.y); }
-};
 struct tParticleVertex_005A6990                                         // 24 bytes
 {
 	cS3DVector3_005A6990 position;
 	tColor_005A6990 color;                                               // +0x0c
-	cS3DVector2_005A6990 texCoord;                                       // +0x10
+	cS3DVector2 texCoord;                                       // +0x10
 };
 
 struct cSC4EffectsParticle_005A6990
@@ -218,7 +208,7 @@ struct cSC4EffectsParticle_005A6990
 struct tTriangle_005A6990                                                // 0x3c bytes
 {
 	cS3DVector3_005A6990 corners[3];                                     // corner 0 seen from the particle's position, then the edges from it to corners 1 and 2
-	cS3DVector2_005A6990 texCoords[3];                                   // +0x24
+	cS3DVector2 texCoords[3];                                   // +0x24
 };
 
 struct tParticlesDescription_005A6990
@@ -279,17 +269,12 @@ public:
 	virtual SC4Material_005A6990 *GetMaterial(uint32_t index);      // +0x18
 };
 
-class cISC4VisualEffect_005A6990
-{
-public:
-	virtual void vfn_0x00();
-};
 class cIParticleHandler_005A6990
 {
 public:
 	virtual void vfn_0x00();
 };
-class cSC4GeometrySourcedParticlesEffect : public cISC4VisualEffect_005A6990, public cIParticleHandler_005A6990
+class cSC4GeometrySourcedParticlesEffect : public cISC4VisualEffect, public cIParticleHandler_005A6990
 {
 public:
 	void RenderActiveParticles(SC4DrawContext_005A6990 *context);

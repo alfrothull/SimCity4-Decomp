@@ -4,6 +4,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
 #pragma intrinsic(sin, cos, fabs)
 
 // default fill value of an unset vector component
@@ -96,14 +99,6 @@ public:
 	virtual void vfn_0x18_00661260();
 	virtual void SetTransform(const cS3DTransform_00661260 &transform);         // +0x1c
 	virtual void SetMarkerTransform(const cS3DTransform_00661260 &transform);   // +0x20
-};
-
-class cISC4EffectsManager_00661260
-{
-public:
-	virtual void vfn_0x00_00661260(); virtual void vfn_0x04_00661260(); virtual void vfn_0x08_00661260(); virtual void vfn_0x0c_00661260(); virtual void vfn_0x10_00661260(); virtual void vfn_0x14_00661260();
-	virtual void vfn_0x18_00661260();
-	virtual bool CreateVisualEffect(const char *name, void **effect);           // +0x1c
 };
 
 class cISC4View3DWin_00661260
@@ -219,35 +214,6 @@ inline uint32_t GetNextIntRuleID_00661260(uint32_t id)
 	return id;
 }
 
-class cISC4BudgetSimulator_00661260
-{
-public:
-	virtual void vfn_0x00_00661260(); virtual void vfn_0x04_00661260(); virtual void vfn_0x08_00661260(); virtual void vfn_0x0c_00661260(); virtual void vfn_0x10_00661260(); virtual void vfn_0x14_00661260();
-	virtual __int64 GetTotalFunds();                                   // +0x18
-};
-class cISC4City_00661260
-{
-public:
-	virtual void vfn_0x00_00661260(); virtual void vfn_0x04_00661260(); virtual void vfn_0x08_00661260(); virtual void vfn_0x0c_00661260(); virtual void vfn_0x10_00661260(); virtual void vfn_0x14_00661260();
-	virtual void vfn_0x18_00661260(); virtual void vfn_0x1c_00661260(); virtual void vfn_0x20_00661260(); virtual void vfn_0x24_00661260(); virtual void vfn_0x28_00661260(); virtual void vfn_0x2c_00661260();
-	virtual void vfn_0x30_00661260(); virtual void vfn_0x34_00661260(); virtual void vfn_0x38_00661260(); virtual void vfn_0x3c_00661260(); virtual void vfn_0x40_00661260(); virtual void vfn_0x44_00661260();
-	virtual void vfn_0x48_00661260(); virtual void vfn_0x4c_00661260(); virtual void vfn_0x50_00661260(); virtual void vfn_0x54_00661260(); virtual void vfn_0x58_00661260(); virtual void vfn_0x5c_00661260();
-	virtual void vfn_0x60_00661260(); virtual void vfn_0x64_00661260(); virtual void vfn_0x68_00661260(); virtual void vfn_0x6c_00661260(); virtual void vfn_0x70_00661260(); virtual void vfn_0x74_00661260();
-	virtual void vfn_0x78_00661260(); virtual void vfn_0x7c_00661260(); virtual void vfn_0x80_00661260(); virtual void vfn_0x84_00661260(); virtual void vfn_0x88_00661260(); virtual void vfn_0x8c_00661260();
-	virtual void vfn_0x90_00661260(); virtual void vfn_0x94_00661260(); virtual void vfn_0x98_00661260(); virtual void vfn_0x9c_00661260(); virtual void vfn_0xa0_00661260(); virtual void vfn_0xa4_00661260();
-	virtual void vfn_0xa8_00661260(); virtual void vfn_0xac_00661260(); virtual void vfn_0xb0_00661260(); virtual void vfn_0xb4_00661260(); virtual void vfn_0xb8_00661260(); virtual void vfn_0xbc_00661260();
-	virtual void vfn_0xc0_00661260(); virtual void vfn_0xc4_00661260(); virtual void vfn_0xc8_00661260(); virtual void vfn_0xcc_00661260();
-	virtual cISC4BudgetSimulator_00661260 *GetBudgetSimulator();                // +0xd0
-	virtual void vfn_0xd4_00661260(); virtual void vfn_0xd8_00661260(); virtual void vfn_0xdc_00661260(); virtual void vfn_0xe0_00661260(); virtual void vfn_0xe4_00661260(); virtual void vfn_0xe8_00661260();
-	virtual void vfn_0xec_00661260(); virtual void vfn_0xf0_00661260(); virtual void vfn_0xf4_00661260(); virtual void vfn_0xf8_00661260(); virtual void vfn_0xfc_00661260(); virtual void vfn_0x100_00661260();
-	virtual void vfn_0x104_00661260(); virtual void vfn_0x108_00661260(); virtual void vfn_0x10c_00661260(); virtual void vfn_0x110_00661260(); virtual void vfn_0x114_00661260(); virtual void vfn_0x118_00661260();
-	virtual void vfn_0x11c_00661260(); virtual void vfn_0x120_00661260(); virtual void vfn_0x124_00661260(); virtual void vfn_0x128_00661260(); virtual void vfn_0x12c_00661260(); virtual void vfn_0x130_00661260();
-	virtual void vfn_0x134_00661260(); virtual void vfn_0x138_00661260(); virtual void vfn_0x13c_00661260(); virtual void vfn_0x140_00661260(); virtual void vfn_0x144_00661260(); virtual void vfn_0x148_00661260();
-	virtual void vfn_0x14c_00661260(); virtual void vfn_0x150_00661260(); virtual void vfn_0x154_00661260(); virtual void vfn_0x158_00661260(); virtual void vfn_0x15c_00661260(); virtual void vfn_0x160_00661260();
-	virtual void vfn_0x164_00661260(); virtual void vfn_0x168_00661260(); virtual void vfn_0x16c_00661260(); virtual void vfn_0x170_00661260();
-	virtual uint32_t CellCountX();                                  // +0x174
-	virtual uint32_t CellCountZ();                                  // +0x178
-};
 class cISTETerrain_00661260
 {
 public:
@@ -274,9 +240,9 @@ public:
 	virtual void vfn_0x30_00661260(); virtual void vfn_0x34_00661260();
 	virtual cIS3DRenderer_00661260 *GetRenderer();                              // +0x38
 };
-extern cISC4City_00661260 *DAT_00b43cec_00661260;
+extern cISC4City *DAT_00b43cec_00661260;
 extern cISTETerrain_00661260 *DAT_00b43cf4_00661260;
-extern cISC4EffectsManager_00661260 *DAT_00b43d1c_00661260;
+extern cISC4EffectsManager *DAT_00b43d1c_00661260;
 extern cISC4App_00661260 *DAT_00b43c9c_00661260;
 
 bool GetLocalizedText_00661260(cRZString *text, uint32_t group, uint32_t id, int flags);   // 0x00603040
@@ -399,7 +365,7 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 			mCanPlace = false;
 			mRule = 0;
 			cIntRule_00661260 *rule = 0;
-			cISC4City_00661260 *city = DAT_00b43cec_00661260;   // loaded once, ahead of both calls
+			cISC4City *city = DAT_00b43cec_00661260;   // loaded once, ahead of both calls
 			uint32_t countX = city->CellCountX();
 			uint32_t countZ = city->CellCountZ();
 			cSC4NetworkTool_00661260 *tool = networkManager->GetNetworkTool(2, false);
@@ -502,8 +468,8 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 					if (effectName != mEffectName)
 					{
 						HideEffect_00661260();
-						cISC4EffectsManager_00661260 *effects = DAT_00b43d1c_00661260;   // loaded once, ahead of the AsPPVoid() call
-						if (effects->CreateVisualEffect(effectName.c_str(), mEffect.AsPPVoid()))
+						cISC4EffectsManager *effects = DAT_00b43d1c_00661260;   // loaded once, ahead of the AsPPVoid() call
+						if (effects->CreateVisualEffect(effectName.c_str(), reinterpret_cast<cISC4VisualEffect **>(mEffect.AsPPVoid())))
 						{
 							mEffectName = effectName;
 							mEffect->Start(0);

@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_00607AD0 { T v; W_prmw_00607AD0() {} W_prmw_00607AD0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00607AD0 &operator=(T x) { v = x; return *this; } };
 // ---- end generated types ----
@@ -12,9 +13,8 @@ struct Occ879_00607AD0 {
     V4 V4 V1 virtual int f12();
     V16 V16 V1 V1 V1 virtual int f48();
 };
-struct Tmr879_00607AD0 { void Restart(); };
 struct Crew879_00607AD0 {
-    unsigned x0; int x4; Occ879_00607AD0* x8; int xc; char pad_0x10[0x1c - 0x10]; int x1c; Tmr879_00607AD0 x20; char pad_0x21[0x38 - 0x21];
+    unsigned x0; int x4; Occ879_00607AD0* x8; int xc; char pad_0x10[0x1c - 0x10]; int x1c; cRZTimer x20; 
     unsigned char x38; char pad_0x39[0x5c - 0x39]; char x5c[8]; W_prmw_00607AD0<int> x64; char pad_0x68[0x74 - 0x68]; char x74;
 };
 struct NCC879_00607AD0 {

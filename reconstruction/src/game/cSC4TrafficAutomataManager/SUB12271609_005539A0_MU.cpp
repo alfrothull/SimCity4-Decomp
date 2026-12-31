@@ -1,5 +1,6 @@
 #include <list>
 #include <vector>
+#include "cRZRandom.h"
 typedef unsigned int uint32_t;
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -22,13 +23,12 @@ struct cTrafficTileInfo_005539A0                                    // as in the
 	char pad_0x00[0x1c];
 	std::list<cSC4TrafficAutomaton_005539A0 *> automata;            // +0x1c
 };
-class cRZRandomMT_005539A0 { public: uint32_t RandInt(uint32_t range); };   // 0x00913A06, class name from the integrated RZRandomMT.cpp
 class cSC4TrafficAutomataManager_005539A0
 {
 public:
 	void RecallAutomatonFromNetwork(cTrafficTileInfo_005539A0 *tile, int pathType);
 	char pad_0x00[0x50];
-	cRZRandomMT_005539A0 mRandom;                                   // +0x50
+	cRZRandomSuper mRandom;                                   // +0x50
 };
 // Removes one randomly chosen automaton of the given path type that is on the tile. The list reference is needed for the bytes
 // (253 bytes without it); the matched 0x004B1C00 is written the same way but is exact with either form.
@@ -46,7 +46,7 @@ void cSC4TrafficAutomataManager_005539A0::RecallAutomatonFromNetwork(cTrafficTil
 			candidates.push_back(automaton);
 	}
 	if (!candidates.empty())
-		candidates[mRandom.RandInt(candidates.size())]->Remove(false);
+		candidates[mRandom.RandomUint32Uniform(candidates.size())]->Remove(false);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

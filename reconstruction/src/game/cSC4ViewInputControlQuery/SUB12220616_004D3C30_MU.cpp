@@ -1,18 +1,11 @@
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWinMgr.h"
+#include "cISC4Occupant.h"
 #define SLOT_004D3C30(n) virtual void vfn_##n();
 #define SLOT4_004D3C30(n) SLOT_004D3C30(n##0) SLOT_004D3C30(n##4) SLOT_004D3C30(n##8) SLOT_004D3C30(n##c)
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
-class cISCPropertyHolder_004D3C30;
-class cISC4Occupant_004D3C30 : public cIGZUnknown
-{
-public:
-	SLOT_004D3C30(0x0c) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14)
-	virtual cISCPropertyHolder_004D3C30 *AsPropertyHolder();   // +0x18
-};
+class cISCPropertyHolder;
 class cIGZWinGen_004D3C30 : public cIGZUnknown                // interface 0x5386d516
 {
 public:
@@ -31,7 +24,7 @@ public:
 class cCoverageRadiusHelper_004D3C30                          // cSC4CoverageRadiusEffectHelper
 {
 public:
-	uint32_t GetCategories(cISC4Occupant_004D3C30 *occupant);  // 0x007D1AB0, the name is a guess
+	uint32_t GetCategories(cISC4Occupant *occupant);  // 0x007D1AB0, the name is a guess
 	void SetCategories(uint32_t categories);          // 0x007D1D10, the name is a guess
 	void Finished();                                  // 0x007D20E0
 	char pad_0x00[0x14];
@@ -46,16 +39,6 @@ public:
 	virtual cCoverageRadiusHelper_004D3C30 *GetCoverageRadiusHelper();   // +0xc4
 };
 extern cSC4View_004D3C30 *g_b43dc4_004D3C30;
-class cIGZWinMgr
-{
-public:
-	SLOT4_004D3C30(0x0) SLOT4_004D3C30(0x1) SLOT4_004D3C30(0x2) SLOT4_004D3C30(0x3) SLOT4_004D3C30(0x4) SLOT_004D3C30(0x50) SLOT_004D3C30(0x54) SLOT_004D3C30(0x58)
-	virtual void vfn_0x5c(cIGZWin *window);
-	SLOT4_004D3C30(0x6) SLOT4_004D3C30(0x7) SLOT4_004D3C30(0x8) SLOT_004D3C30(0x90)
-	virtual void vfn_0x94(int value);
-	SLOT_004D3C30(0x98) SLOT_004D3C30(0x9c) SLOT_004D3C30(0xa0)
-	virtual int DoModalWin(cIGZWin *window);             // +0xa4, the name is a guess
-};
 cIGZWinMgr *RZGetWindowManager_004D3C30();                     // 0x00913C46
 class cISC4WindowStack_004D3C30                               // 0xB43CE0, the names are guesses
 {
@@ -67,9 +50,9 @@ public:
 };
 extern cISC4WindowStack_004D3C30 *g_b43ce0_004D3C30;
 void *AllocateObject_004D3C30(size_t size);                    // 0x005E55E0
-class cQueryWinProcBase0_004D3C30 { public: SLOT_004D3C30(0x00) virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT_004D3C30(0x0c) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14) virtual void SetOccupant(cISC4Occupant_004D3C30 *occupant); int field_0x04; };
-class cQueryWinProcBase8_004D3C30 { public: SLOT_004D3C30(0x00) };
-class cQueryDialogWinProc_004D3C30 : public cQueryWinProcBase0_004D3C30, public cQueryWinProcBase8_004D3C30
+class cQueryWinProcBase0_004D3C30 { public: SLOT_004D3C30(0x00) virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT_004D3C30(0x0c) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14) virtual void SetOccupant(cISC4Occupant *occupant); int field_0x04; };
+class cIGZWinProc { public: SLOT_004D3C30(0x00) };
+class cQueryDialogWinProc_004D3C30 : public cQueryWinProcBase0_004D3C30, public cIGZWinProc
 {
 public:
 	void *operator new(size_t size) { return AllocateObject_004D3C30(size); }
@@ -87,30 +70,6 @@ public:
 	virtual uint32_t Release();
 	SLOT_004D3C30(0x0c)
 };
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	// out-of-line copy at 0x005447B0
-	cRZAutoRefCount &operator=(T *other)
-	{
-		T *old = object;
-		if (other != old)
-		{
-			if (other)
-				other->AddRef();
-			object = other;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	operator T *() const { return object; }
-	T *operator->() const { return object; }
-	T *object;
-};
 class cRZCallbackTimer_004D3C30
 {
 public:
@@ -123,13 +82,13 @@ public:
 };
 struct sQueryDialogState_004D3C30                             // 0x00B21840
 {
-	cISC4Occupant_004D3C30 *occupant;
+	cISC4Occupant *occupant;
 	int field_0x04;
 	tWinProcCallback callback;
 	cIGZWin *window;
 };
 extern sQueryDialogState_004D3C30 gQueryDialog_004D3C30;
-bool GetPropertyValue_004D3C30(cISCPropertyHolder_004D3C30 *holder, uint32_t id, uint32_t &value);   // 0x005FD480
+bool GetPropertyValue_004D3C30(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
 cIGZWin *CreateWindowFromResource_004D3C30(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t iid);   // 0x005F9390
 void QueryTimerCallback_004D3C30(void *data);                  // 0x004C4EE0
 bool AttachQueryListener_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);    // 0x004C4340
@@ -138,7 +97,7 @@ bool QueryDialogCallback_004D3C30(uint32_t message, uint32_t data, void *window,
 bool QueryKeyCallback_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);       // 0x004D3AE0
 bool QueryAcceptCallback_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);    // 0x004D3BD0
 #pragma code_seg(".text$004D3C30")
-bool DoQueryDialog_004D3C30(cISC4Occupant_004D3C30 *occupant)
+bool DoQueryDialog_004D3C30(cISC4Occupant *occupant)
 {
 	bool result = false;
 	uint32_t dialogID;
@@ -166,11 +125,11 @@ bool DoQueryDialog_004D3C30(cISC4Occupant_004D3C30 *occupant)
 		{
 			winProc = new cQueryDialogWinProc_004D3C30(winGen);
 			winProc->SetOccupant(occupant);
-			winGen->SetWinProc(static_cast<cQueryWinProcBase8_004D3C30 *>(winProc.object));
+			winGen->SetWinProc(static_cast<cIGZWinProc *>(winProc.p));
 			winGen->Release();
 		}
 		cRZAutoRefCount<cQueryListener_004D3C30> listener_004D3C30(new cQueryListener_004D3C30);
-		window->EnumChildren(0x22ba0121, AttachQueryListener_004D3C30, listener_004D3C30.object);
+		window->EnumChildren(0x22ba0121, AttachQueryListener_004D3C30, listener_004D3C30.p);
 		gQueryDialog_004D3C30.callback = QueryDialogCallback_004D3C30;
 		occupant->AddRef();
 		gQueryDialog_004D3C30.occupant = occupant;
@@ -191,11 +150,11 @@ bool DoQueryDialog_004D3C30(cISC4Occupant_004D3C30 *occupant)
 		gQueryDialog_004D3C30.window = 0;
 		if (result)
 			window->EnumChildren(0x22ba0121, QueryAcceptCallback_004D3C30, occupant);
-		window->EnumChildren(0x22ba0121, DetachQueryListener_004D3C30, listener_004D3C30.object);
+		window->EnumChildren(0x22ba0121, DetachQueryListener_004D3C30, listener_004D3C30.p);
 		winProc->SetOccupant(0);
-		windowManager->vfn_0x5c(window);
+		windowManager->DestroyWindow(window);
 		window->Release();
-		windowManager->vfn_0x94(g_b43dc4_004D3C30->vfn_0x0c());
+		windowManager->GZSetFocus(reinterpret_cast<cIGZWin *>(g_b43dc4_004D3C30->vfn_0x0c()));
 		if (categories)
 		{
 			view->GetCoverageRadiusHelper()->SetCategories(previousCategories);

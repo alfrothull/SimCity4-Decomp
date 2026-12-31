@@ -1,9 +1,10 @@
-struct G186V3_005D6EA0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 void __cdecl FUN_005d6ea0(float* p1, float* p2, float* p3, float* out);
 #pragma code_seg(".text$005D6EA0")
 void __cdecl FUN_005d6ea0(float* p1, float* p2, float* p3, float* out)
 {
-    G186V3_005D6EA0 a, b;
+    cS3DVector3 a, b;
     a.x = p3[0] - p2[0];
     a.y = p3[1] - p2[1];
     a.z = p3[2] - p2[2];

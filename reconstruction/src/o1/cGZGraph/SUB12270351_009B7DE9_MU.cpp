@@ -14,11 +14,11 @@
 #include "cIGZCursor.h"
 #include "cIGZDrawContext.h"
 #include "cIGZDrawSystem.h"
-#include "cIGZFont.h"
 #include "cIGZGraphicSystem.h"
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -27,18 +27,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -661,6 +649,34 @@ public:
 	virtual void EndDraw_009B7DE9(cIGZPieCanvas_009B5FB1_009B7DE9 *c) = 0;     // 56
 };
 
+
+// (the axis-label font: GetStringWidth and DrawTextParagraph as in cIGZFont)
+class cIGZGraphFont_009B7DE9_009B7DE9 : public cIGZUnknown
+{
+public:
+	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
+	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
+	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
+	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
+	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
+	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
+	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
+	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
+	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
+	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
+	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
+	virtual void Unused36() = 0;
+	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
+	virtual void Unused38() = 0; virtual void Unused39() = 0; virtual void Unused40() = 0;
+	virtual void Unused41() = 0; virtual void Unused42() = 0; virtual void Unused43() = 0;
+	virtual void Unused44() = 0; virtual void Unused45() = 0; virtual void Unused46() = 0;
+	virtual void Unused47() = 0;
+	virtual int32_t GetStringWidth(const char *buffer, uint32_t length) = 0;   // slot 48
+	virtual void Unused49_009B7DE9() = 0; virtual void Unused50() = 0; virtual void Unused51_009B7DE9() = 0;
+	virtual void DrawTextParagraph(cIGZPieCanvas_009B5FB1_009B7DE9 *draw, const cRZRect *rect, const char *buffer, uint32_t length,
+		uint32_t alignment, uint32_t color, uint32_t background, const cRZRect *clip, uint32_t flags) = 0;   // slot 52
+};
+
 // (a cRZString local: out-of-line ctor, inline dtor)
 struct cGraphLabel_009B7DE9_009B7DE9
 {
@@ -689,14 +705,14 @@ void cGZWinPie_009B5FB1_009B7DE9::V156_009B5FB1(cIGZPieCanvas_009B5FB1_009B7DE9 
 	float v;
 	if ((a & 1) && flags7D[0] && obj12C[0])
 	{
-		int32_t h = ((cIGZFont *)obj12C[0])->CharHeight(0, 0);
+		int32_t h = ((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[0])->CharHeight(0, 0);
 		rc.top = iA8[0] + rect08.bottom + 2;
 		rc.bottom = rc.top + h + 2;
 		for (v = f84[0]; f94[0] * 0.25f + f8C[0] >= v; v += f94[0])
 		{
 			fmt[2] = bA4[0] + '0';
 			label.Sprintf(fmt, (double)v);
-			int32_t w = ((cIGZFont *)obj12C[0])->GetStringWidth(label.begin, label.Size());
+			int32_t w = ((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[0])->GetStringWidth(label.begin, label.Size());
 			int32_t x = V160_009B5FB1_009B7DE9(0, v, 0);
 			if (mBC == 0)
 			{
@@ -715,28 +731,28 @@ void cGZWinPie_009B5FB1_009B7DE9::V156_009B5FB1(cIGZPieCanvas_009B5FB1_009B7DE9 
 				rc.right = x;
 			}
 			if (i134[0] == (int32_t)0x80000000)
-				((cIGZFont *)obj12C[0])->DrawTextParagraph(c, rc, label.begin, label.Size(), mBC, background, background, 0, 0);
+				((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[0])->DrawTextParagraph(c, &rc, label.begin, label.Size(), mBC, background, background, 0, 0);
 			else
-				((cIGZFont *)obj12C[0])->DrawTextParagraph(c, rc, label.begin, label.Size(), mBC, i134[0], background, 0, 0);
+				((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[0])->DrawTextParagraph(c, &rc, label.begin, label.Size(), mBC, i134[0], background, 0, 0);
 		}
 	}
 	if ((a & 2) && flags7D[1] && obj12C[1])
 	{
-		int32_t h = ((cIGZFont *)obj12C[1])->CharHeight(0, 0);
+		int32_t h = ((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[1])->CharHeight(0, 0);
 		rc.right = rect08.left - iA8[1] - 2;
 		for (v = f84[1]; f94[1] * 0.01f + f8C[1] >= v; v += f94[1])
 		{
 			fmt[2] = bA4[1] + '0';
 			label.Sprintf(fmt, (double)v);
-			int32_t w = ((cIGZFont *)obj12C[1])->GetStringWidth(label.begin, label.Size());
+			int32_t w = ((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[1])->GetStringWidth(label.begin, label.Size());
 			rc.left = rc.right - w;
 			int32_t y = V160_009B5FB1_009B7DE9(1, v, 0);
 			rc.top = y - h / 2;
 			rc.bottom = h / 2 + y + 2;
 			if (i134[1] == (int32_t)0x80000000)
-				((cIGZFont *)obj12C[1])->DrawTextParagraph(c, rc, label.begin, label.Size(), mC0, background, background, 0, 0);
+				((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[1])->DrawTextParagraph(c, &rc, label.begin, label.Size(), mC0, background, background, 0, 0);
 			else
-				((cIGZFont *)obj12C[1])->DrawTextParagraph(c, rc, label.begin, label.Size(), mC0, i134[1], background, 0, 0);
+				((cIGZGraphFont_009B7DE9_009B7DE9 *)obj12C[1])->DrawTextParagraph(c, &rc, label.begin, label.Size(), mC0, i134[1], background, 0, 0);
 		}
 	}
 }

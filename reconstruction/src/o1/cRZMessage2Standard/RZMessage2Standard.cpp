@@ -6,32 +6,9 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
-
-class cIGZSerializable : public cIGZUnknown
-{
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-};
-
-// Locks a critical section for its lifetime. The constructor (0x0048C9F0,
-// game code) stores a vtable pointer (0x00A8ED58), but the inlined destructor
-// never re-stores it, so here the vtable slot is a plain member.
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessage2.h"
+#include "cIGZSerializable.h"
 
 class cRZMessagePool
 {
@@ -42,16 +19,6 @@ public:
 
 extern cRZCriticalSection gMessagePoolLock;
 extern cRZMessagePool gMessagePool;
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(const cIGZMessage2 &other) const = 0;
-	virtual bool operator<(const cIGZMessage2 &other) const = 0;
-};
 
 class cIGZMessage2Standard : public cIGZMessage2
 {

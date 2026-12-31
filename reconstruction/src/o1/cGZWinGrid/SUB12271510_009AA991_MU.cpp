@@ -15,6 +15,7 @@
 #include "cIGZDrawContext.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "cIGZFont.h"
 
 #pragma warning(disable: 4716)
 
@@ -63,12 +64,6 @@ struct cGridMatrixB_009AA991
 	bool fixed;
 };
 
-class cIGZFont_009AA991 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-};
-
 // (the nine-word cell format a grid keeps as its default: the font first)
 struct cCellFormat_009AA991
 {
@@ -91,8 +86,8 @@ public:
 	virtual void ClearFlag_009AA991(uint32_t flag) = 0;   // 12
 	virtual bool IsFlagSet_009AA991(uint32_t flag) = 0;   // 13
 	virtual uint32_t GetFlags_009AA991() = 0;   // 14
-	virtual void SetDefaultFont_009AA991(cIGZFont_009AA991 *font) = 0;   // 15
-	virtual cIGZFont_009AA991 * GetDefaultFont_009AA991() = 0;   // 16
+	virtual void SetDefaultFont_009AA991(cIGZFont *font) = 0;   // 15
+	virtual cIGZFont * GetDefaultFont_009AA991() = 0;   // 16
 	virtual bool SetDefaultFontColor_009AA991(uint32_t color, uint32_t index) = 0;   // 17
 	virtual bool GetDefaultFontColor_009AA991(uint32_t *color, uint32_t index) = 0;   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count) = 0;   // 19
@@ -255,8 +250,8 @@ public:
 	virtual void ClearFlag_009AA991(uint32_t flag);   // 12
 	virtual bool IsFlagSet_009AA991(uint32_t flag);   // 13
 	virtual uint32_t GetFlags_009AA991();   // 14
-	virtual void SetDefaultFont_009AA991(cIGZFont_009AA991 *font);   // 15
-	virtual cIGZFont_009AA991 * GetDefaultFont_009AA991();   // 16
+	virtual void SetDefaultFont_009AA991(cIGZFont *font);   // 15
+	virtual cIGZFont * GetDefaultFont_009AA991();   // 16
 	virtual bool SetDefaultFontColor_009AA991(uint32_t color, uint32_t index);   // 17
 	virtual bool GetDefaultFontColor_009AA991(uint32_t *color, uint32_t index);   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count);   // 19
@@ -443,7 +438,7 @@ protected:
 	cGridMatrixA_009AA991 m19C;   // +0x19C
 	cGridMatrixA_009AA991 m1C0;   // +0x1C0
 	cGridMatrixB_009AA991 m1E4;   // +0x1E4
-	cIGZFont_009AA991 * defaultFont;   // +0x208
+	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
 	uint8_t pad224[8];
 	cGridSet22C_009AA991 set22C;   // +0x22C

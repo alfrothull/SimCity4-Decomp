@@ -8,61 +8,19 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cIGZCOM.h"
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISC4Occupant.h"
 
-class cIGZCOM
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppvObj);
-};
 cIGZCOM *RZGetFramework();   // 0x0090DDF1
 
 extern float kDefaultCoordinate_0051AD20;   // 0x00B227CC
-struct cS3DVector3_0051AD20
-{
-	cS3DVector3_0051AD20() : x(kDefaultCoordinate_0051AD20), y(kDefaultCoordinate_0051AD20), z(kDefaultCoordinate_0051AD20) {}
-	cS3DVector3_0051AD20 &operator=(const cS3DVector3_0051AD20 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	float x, y, z;
-};
 
-struct cISC4OccupantType_0051AD20;
-class cISC4Occupant_0051AD20
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0051AD20(); virtual void vfn_0x10_0051AD20(); virtual void vfn_0x14_0051AD20(); virtual void vfn_0x18_0051AD20(); virtual void vfn_0x1c_0051AD20();
-	virtual bool GetPosition(cS3DVector3_0051AD20 *pos);   // +0x20
-};
+struct cISC4Lot;
 
-class cISC4LotManager_0051AD20
-{
-public:
-	virtual void vfn_0x00_0051AD20(); virtual void vfn_0x04_0051AD20(); virtual void vfn_0x08_0051AD20(); virtual void vfn_0x0c_0051AD20();
-	virtual void vfn_0x10_0051AD20(); virtual void vfn_0x14_0051AD20(); virtual void vfn_0x18_0051AD20(); virtual void vfn_0x1c_0051AD20();
-	virtual void vfn_0x20_0051AD20(); virtual void vfn_0x24_0051AD20(); virtual void vfn_0x28_0051AD20(); virtual void vfn_0x2c_0051AD20();
-	virtual void vfn_0x30_0051AD20(); virtual void vfn_0x34_0051AD20();
-	virtual cISC4OccupantType_0051AD20 *GetOccupantLot(cISC4Occupant_0051AD20 *occupant);   // +0x38
-};
-
-class cISC4City_0051AD20
-{
-public:
-	virtual void vfn_0x00_0051AD20(); virtual void vfn_0x04_0051AD20(); virtual void vfn_0x08_0051AD20(); virtual void vfn_0x0c_0051AD20();
-	virtual void vfn_0x10_0051AD20(); virtual void vfn_0x14_0051AD20(); virtual void vfn_0x18_0051AD20(); virtual void vfn_0x1c_0051AD20();
-	virtual void vfn_0x20_0051AD20(); virtual void vfn_0x24_0051AD20(); virtual void vfn_0x28_0051AD20(); virtual void vfn_0x2c_0051AD20();
-	virtual void vfn_0x30_0051AD20(); virtual void vfn_0x34_0051AD20(); virtual void vfn_0x38_0051AD20(); virtual void vfn_0x3c_0051AD20();
-	virtual void vfn_0x40_0051AD20(); virtual void vfn_0x44_0051AD20(); virtual void vfn_0x48_0051AD20(); virtual void vfn_0x4c_0051AD20();
-	virtual void vfn_0x50_0051AD20(); virtual void vfn_0x54_0051AD20(); virtual void vfn_0x58_0051AD20(); virtual void vfn_0x5c_0051AD20();
-	virtual void vfn_0x60_0051AD20(); virtual void vfn_0x64_0051AD20(); virtual void vfn_0x68_0051AD20(); virtual void vfn_0x6c_0051AD20();
-	virtual void vfn_0x70_0051AD20(); virtual void vfn_0x74_0051AD20(); virtual void vfn_0x78_0051AD20(); virtual void vfn_0x7c_0051AD20();
-	virtual void vfn_0x80_0051AD20();
-	virtual cISC4LotManager_0051AD20 *GetLotManager();   // +0x84
-};
-extern cISC4City_0051AD20 *gCity_0051AD20;   // 0x00B43CEC
+extern cISC4City *gCity_0051AD20;   // 0x00B43CEC
 
 struct tControllerTemplate_0051AD20
 {
@@ -84,10 +42,10 @@ public:
 	virtual void vfn_0x10_0051AD20(); virtual void vfn_0x14_0051AD20(); virtual void vfn_0x18_0051AD20(); virtual void vfn_0x1c_0051AD20();
 	virtual tControllerTemplate_0051AD20 *GetTemplate();				  // +0x20
 	virtual void vfn_0x24_0051AD20(); virtual void vfn_0x28_0051AD20(); virtual void vfn_0x2c_0051AD20(); virtual void vfn_0x30_0051AD20(); virtual void vfn_0x34_0051AD20();
-	virtual void SetOccupant(cISC4Occupant_0051AD20 *occupant);		   // +0x38
+	virtual void SetOccupant(cISC4Occupant *occupant);		   // +0x38
 	virtual void SetTemplate(tControllerTemplate_0051AD20 *t);			// +0x3c
 	virtual void vfn_0x40_0051AD20();
-	virtual void SetPosition(const cS3DVector3_0051AD20 *pos);			// +0x44
+	virtual void SetPosition(const cS3DVector3 *pos);			// +0x44
 };
 
 typedef std::list<cSC4AutomataController_0051AD20 *> ControllerList_0051AD20;
@@ -101,7 +59,7 @@ public:
 	uint8_t width;			   // +0x0c
 	uint8_t height;			  // +0x0d
 	uint8_t shift;			   // +0x0e
-	void GetBounds(const cS3DVector3_0051AD20 *pos, float radius, sBounds_0051AD20 *out);   // 0x515400
+	void GetBounds(const cS3DVector3 *pos, float radius, sBounds_0051AD20 *out);   // 0x515400
 	void AddController(cSC4AutomataController_0051AD20 *c);					   // 0x517a90
 	ControllerList_0051AD20 &GetCell(uint8_t x, uint8_t z)
 	{
@@ -115,14 +73,14 @@ enum { kGZIID_cISC4AutomataController = 0x6a1857f8 };
 
 struct OccupantHash_0051AD20
 {
-	size_t operator()(const cISC4Occupant_0051AD20 *occupant) const { return reinterpret_cast<size_t>(occupant); }
+	size_t operator()(const cISC4Occupant *occupant) const { return reinterpret_cast<size_t>(occupant); }
 };
-typedef std::hash_map<cISC4Occupant_0051AD20 *, ControllerList_0051AD20, OccupantHash_0051AD20> ControllerMap_0051AD20;
+typedef std::hash_map<cISC4Occupant *, ControllerList_0051AD20, OccupantHash_0051AD20> ControllerMap_0051AD20;
 
 class cSC4AutomataControllerManager_0051AD20
 {
 public:
-	cSC4AutomataController_0051AD20 *AddControllerFromTemplate(cISC4Occupant_0051AD20 *occupant, tControllerTemplate_0051AD20 *controllerTemplate, const cS3DVector3_0051AD20 *position);
+	cSC4AutomataController_0051AD20 *AddControllerFromTemplate(cISC4Occupant *occupant, tControllerTemplate_0051AD20 *controllerTemplate, const cS3DVector3 *position);
 
 	char pad_0x00[0x1c];                // TODO(layout): not used here
 	cSC4ControllerGrid_0051AD20 grid;            // +0x1c
@@ -131,21 +89,21 @@ public:
 };
 
 #pragma code_seg(".text$0051AD20")
-cSC4AutomataController_0051AD20 *cSC4AutomataControllerManager_0051AD20::AddControllerFromTemplate(cISC4Occupant_0051AD20 *occupant, tControllerTemplate_0051AD20 *controllerTemplate, const cS3DVector3_0051AD20 *position)
+cSC4AutomataController_0051AD20 *cSC4AutomataControllerManager_0051AD20::AddControllerFromTemplate(cISC4Occupant *occupant, tControllerTemplate_0051AD20 *controllerTemplate, const cS3DVector3 *position)
 {
-	cISC4LotManager_0051AD20 *occupantManager = gCity_0051AD20->GetLotManager();
+	cISC4LotManager *occupantManager = gCity_0051AD20->GetLotManager();
 	cSC4AutomataController_0051AD20 *controller = 0;
 	if (controllerTemplate)
 	{
 		if (!(controllerTemplate->flags & 0x40))
 		{
-			cISC4OccupantType_0051AD20 *type = occupant ? occupantManager->GetOccupantLot(occupant) : 0;
+			cISC4Lot *type = occupant ? occupantManager->GetOccupantLot(occupant) : 0;
 			if (type)
 			{
 				ControllerMap_0051AD20::iterator group;
 				for (group = controllers.begin(); group != controllers.end(); ++group)
 				{
-					cISC4Occupant_0051AD20 *other = (*group).first;
+					cISC4Occupant *other = (*group).first;
 					if ((other ? occupantManager->GetOccupantLot(other) : 0) == type)
 					{
 						ControllerList_0051AD20 &list = (*group).second;
@@ -160,7 +118,7 @@ cSC4AutomataController_0051AD20 *cSC4AutomataControllerManager_0051AD20::AddCont
 		}
 		if (controllerTemplate->radius >= 1.0f)
 		{
-			cS3DVector3_0051AD20 center;
+			cS3DVector3 center(kDefaultCoordinate_0051AD20);
 			if (occupant)
 				occupant->GetPosition(&center);
 			else

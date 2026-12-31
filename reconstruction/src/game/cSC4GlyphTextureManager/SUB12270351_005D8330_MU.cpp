@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 #include "cRZString.h"
+#include "cIGZFont.h"
 namespace _STL
 {
 // codegen-only: bodiless trait as in 0041E4B0.cpp, plain form tested (the string copies are expanded in place). The
@@ -14,15 +15,12 @@ template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static 
 
 #include "cRZAutoRefCount.h"
 
-class cIGZFont_005D8330 : public cIGZUnknown
-{
-};
 class cIGZFontSystem_005D8330 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_005D8330();
 	virtual void vfn_0x10_005D8330();
-	virtual cIGZFont_005D8330 *GetFont(uint32_t fontID); // 0x14
+	virtual cIGZFont *GetFont(uint32_t fontID); // 0x14
 };
 cIGZFontSystem_005D8330 *GetFontSystem_005D8330(); // 0x913C72
 
@@ -39,7 +37,7 @@ struct tTextRect_005D8330
 	float left, top, right, bottom;
 	tTextRect_005D8330(float l, float t, float r, float b) : left(l), top(t), right(r), bottom(b) {}
 };
-bool CreateTextureFromText_005D8330(const char *text, cPooledTexture_005D8330 **texture, cIGZFont_005D8330 *font_005D8330, tTextSize_005D8330 *size, tTextRect_005D8330 *textRect_005D8330,
+bool CreateTextureFromText_005D8330(const char *text, cPooledTexture_005D8330 **texture, cIGZFont *font_005D8330, tTextSize_005D8330 *size, tTextRect_005D8330 *textRect_005D8330,
 	bool compressed); // 0x80AB90
 
 class cIGZMessage_005D8330 : public cIGZUnknown
@@ -132,7 +130,7 @@ bool cSC4GlyphTextureManager_005D8330::DoMessage(cIGZMessage_005D8330 *message)
 		{
 			tGlyphKey_005D8330 key(glyph->first);
 			cSC4GlyphTexture_005D8330 *glyphTexture = glyph->second;
-			cRZAutoRefCount<cIGZFont_005D8330> font_005D8330(GetFontSystem_005D8330()->GetFont(key.fontID));
+			cRZAutoRefCount<cIGZFont> font_005D8330(GetFontSystem_005D8330()->GetFont(key.fontID));
 			cRZString text(key.text);
 			tTextSize_005D8330 size;
 			tTextRect_005D8330 textRect_005D8330(0.0f, 0.0f, 1.0f, 1.0f);

@@ -8,19 +8,8 @@
 #include <list>
 #include <new>
 #include "cRZUnknown.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual void c0();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual void c3(); virtual void c4(); virtual void c5();
-	virtual ~cRZCriticalSection();
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZSystemService.h"
 
 class cLockHolder
 {
@@ -30,21 +19,6 @@ public:
 private:
 	const void *vtable;
 	cRZCriticalSection &cs;
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(uint32_t tickCount) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
 };
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknown
@@ -65,7 +39,7 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t unknown1);
 	virtual int32_t GetServiceTickPriority();
 
 protected:

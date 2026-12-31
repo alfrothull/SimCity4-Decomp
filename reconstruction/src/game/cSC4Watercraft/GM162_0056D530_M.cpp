@@ -1,6 +1,5 @@
-extern "C" double sqrt(double); extern "C" double fabs(double);
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt,fabs)
-struct G162V3_0056D530 { float x, y, z; };
 struct G162Lot_0056D530 {
   virtual void d0();
   virtual void d1();
@@ -17,7 +16,7 @@ struct G162Lot_0056D530 {
   virtual void d12();
   virtual void d13();
   virtual void d14();
-  virtual void M15(G162V3_0056D530 *v);
+  virtual void M15(cS3DVector3 *v);
 };
 struct G162Mgr_0056D530 { void Done_0056cfe0(G162Lot_0056D530 *l, void *w); };
 struct G162Cty_0056D530 {
@@ -111,7 +110,7 @@ struct G162W_0056D530 {
 void G162W_0056D530::F()
 {
     if (lot && f274) {
-        G162V3_0056D530 v; v.x = DAT_00b22a80; v.y = DAT_00b22a80; v.z = DAT_00b22a80;
+        cS3DVector3 v; v.x = DAT_00b22a80; v.y = DAT_00b22a80; v.z = DAT_00b22a80;
         lot->M15(&v);
         float dx = px - v.x, dy = py - v.y, dz = pz - v.z;
         float d = (float)fabs((float)sqrt(dx*dx + dy*dy + dz*dz));

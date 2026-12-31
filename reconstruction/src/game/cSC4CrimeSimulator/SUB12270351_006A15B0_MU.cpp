@@ -1,10 +1,7 @@
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
 
-class cIGZMessageTarget2_006A15B0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message);
-};
 class cIGZSerializable_006A15B0 : public cIGZUnknown
 {
 public:
@@ -128,14 +125,7 @@ public:
 	virtual void vfn_0x40_006A15B0();
 	virtual void vfn_0x44_006A15B0();
 	virtual void vfn_0x48_006A15B0();
-	virtual void AddAgent(cIGZMessageTarget2_006A15B0 *target, int kind, const cRZString &name, int priority);	// 0x4c
-};
-class cIGZMessageServer2_006A15B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006A15B0();
-	virtual void vfn_0x10_006A15B0();
-	virtual void AddNotification(cIGZMessageTarget2_006A15B0 *target, uint32_t messageType);	// 0x14
+	virtual void AddAgent(cIGZMessageTarget2 *target, int kind, const cRZString &name, int priority);	// 0x4c
 };
 class cISC4City_006A15B0 : public cIGZUnknown
 {
@@ -262,7 +252,7 @@ private:
 
 extern cISC4App_006A15B0 *DAT_00b43c94_006A15B0;
 extern cISC4Simulator_006A15B0 *DAT_00b43d5c_006A15B0;
-extern cIGZMessageServer2_006A15B0 *DAT_00b43ccc_006A15B0;
+extern cIGZMessageServer2 *DAT_00b43ccc_006A15B0;
 extern cISC4City_006A15B0 *DAT_00b43cec_006A15B0;
 extern cIGZUnknown *DAT_00b43d90_006A15B0;
 extern cIGZUnknown *DAT_00b43d98_006A15B0;
@@ -273,7 +263,7 @@ int FUN_006a13e0_006A15B0();
 void FUN_006a1450_006A15B0();
 
 class cISC4CrimeSimulator_006A15B0 : public cIGZUnknown {};
-class cSC4CrimeSimulator_006A15B0 : public cISC4CrimeSimulator_006A15B0, public cIGZMessageTarget2_006A15B0, public cIGZSerializable_006A15B0
+class cSC4CrimeSimulator_006A15B0 : public cISC4CrimeSimulator_006A15B0, public cIGZMessageTarget2, public cIGZSerializable_006A15B0
 {
 public:
 	bool Init();
@@ -286,7 +276,7 @@ private:
 	char pad_0x12[6];
 	cRandomCellIterator_006A15B0 mCells;	// +0x18
 	cISC4City_006A15B0 *mCity;	// +0x48
-	cIGZMessageServer2_006A15B0 *mMessageServer;
+	cIGZMessageServer2 *mMessageServer;
 	cIGZUnknown *mOccupantManager;	// +0x50
 	cIGZUnknown *field_0x54;
 	cIGZUnknown *field_0x58;

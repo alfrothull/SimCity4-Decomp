@@ -10,44 +10,12 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cISCLua.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
 struct lua_State_0040AF90;
-
-class cISCLua_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0;
-	virtual int GetTop() = 0;                              // +0x18
-	virtual void S07_0040AF90() = 0; virtual void S08() = 0; virtual void S09_0040AF90() = 0; virtual void S10_0040AF90() = 0;
-	virtual void S11_0040AF90() = 0;
-	virtual int Type(int index) = 0;                       // +0x30
-	virtual void S13_0040AF90() = 0;
-	virtual bool IsNumber_0040AF90(int index) = 0;                  // +0x38
-	virtual void S15_0040AF90() = 0; virtual void S16() = 0;
-	virtual int S17(int index) = 0;                        // +0x44
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual double ToNumber_0040AF90(int index) = 0;                // +0x5c
-	virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual int S27(int index) = 0;                        // +0x6c
-	virtual class cISC4AdviceSubjectI_0040AF90 *S28(int index) = 0; // +0x70
-	virtual void S29() = 0;
-	virtual void PushNil_0040AF90() = 0;                            // +0x78
-	virtual void S31_0040AF90() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37_0040AF90() = 0; virtual void S38() = 0;
-	virtual void S39_0040AF90() = 0; virtual void S40() = 0; virtual void S41_0040AF90() = 0; virtual void S42() = 0;
-	virtual void S43_0040AF90() = 0; virtual void S44_0040AF90() = 0; virtual void S45_0040AF90() = 0; virtual void S46_0040AF90() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53_0040AF90() = 0; virtual void S54_0040AF90() = 0;
-	virtual void S55_0040AF90() = 0; virtual void S56_0040AF90() = 0; virtual void S57_0040AF90() = 0; virtual void S58_0040AF90() = 0;
-	virtual void S59_0040AF90() = 0; virtual void S60_0040AF90() = 0; virtual void S61_0040AF90() = 0; virtual void S62_0040AF90() = 0;
-	virtual void S63_0040AF90() = 0; virtual void S64_0040AF90() = 0; virtual void S65_0040AF90() = 0; virtual void S66_0040AF90() = 0;
-	virtual void S67_0040AF90() = 0; virtual void S68_0040AF90() = 0;
-	virtual void PushUserData_0040AF90(cIGZString *s, int ref) = 0;   // +0x114
-	virtual void S70_0040AF90() = 0; virtual void S71_0040AF90() = 0; virtual void S72_0040AF90() = 0;
-	virtual bool S73(int index) = 0;                       // +0x124
-};
 
 class cISC4AdviceSubjectI_0040AF90 : public cIGZUnknown
 {
@@ -87,17 +55,11 @@ public:
 extern cSC4AdvisorSystemI_0040AF90 *gAdvisorSystem_0040AF90;   // 0x00B207C0
 
 extern float gInvalidFloat_0040AF90;             // 0x00B207C8
-class cS3DVector3_0040AF90
-{
-public:
-	cS3DVector3_0040AF90() { x = gInvalidFloat_0040AF90; y = gInvalidFloat_0040AF90; z = gInvalidFloat_0040AF90; }
-	float x, y, z;
-};
 
 class cSC4CameraControl_0040AF90
 {
 public:
-	void SetViewTargetPosition(cS3DVector3_0040AF90 *pos);   // 0x007CD810
+	void SetViewTargetPosition(cS3DVector3 *pos);   // 0x007CD810
 	void SetZoom_0040AF90(float zoom);                       // 0x007CDC50
 };
 
@@ -128,14 +90,14 @@ class cISC4Location_0040AF90 : public cIGZUnknown
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0; virtual void S06_0040AF90() = 0;
 	virtual void S07_0040AF90() = 0;
-	virtual void GetPosition(cS3DVector3_0040AF90 *out) = 0;         // +0x20
+	virtual void GetPosition(cS3DVector3 *out) = 0;         // +0x20
 };
 
 void __cdecl gAdviceMessageBox_0040AF90(cIGZString *where, cIGZString *message);   // 0x004179A0
 
 struct sLuaRef_0040AF90
 {
-	cISCLua_0040AF90 *p;
+	cISCLua *p;
 	sLuaRef_0040AF90(lua_State_0040AF90 *L) : p(0)
 	{
 		cIGZUnknown *w = ((cIGZUnknown **)L)[-1];
@@ -143,7 +105,7 @@ struct sLuaRef_0040AF90
 			w->QueryInterface(0xEA10C4A2, (void **)&p);
 	}
 	~sLuaRef_0040AF90() { if (p) p->Release(); }
-	cISCLua_0040AF90 *operator->() const { return p; }
+	cISCLua *operator->() const { return p; }
 };
 
 template <class T> inline T *W_addr_0040AF90(T &r) { return &r; }
@@ -153,13 +115,13 @@ int __cdecl LUAExtension_camera_jump_0040AF90(lua_State_0040AF90 *L)
     sLuaRef_0040AF90 lua_0040AF90(L);
     cSC4AdvisorSystemI_0040AF90 *sys = gAdvisorSystem_0040AF90;
     sys->GetContextAdvice();
-    if (lua_0040AF90->GetTop() > 0 && lua_0040AF90->S73(-1) && lua_0040AF90->S27(-1) && lua_0040AF90->S17(-1) == sys->S22(0))
+    if (lua_0040AF90->GetTop() > 0 && lua_0040AF90->IsUserData(-1) && lua_0040AF90->ToUserData(-1) && lua_0040AF90->Tag(-1) == sys->S22(0))
     {
         cSC4CameraControl_0040AF90 *cam;
         if (gRenderer_0040AF90 && (cam = gRenderer_0040AF90->GetCameraControl()) != 0)
         {
-            cS3DVector3_0040AF90 pos;
-            cISC4AdviceSubjectI_0040AF90 *subj = lua_0040AF90->S28(-1);
+            cS3DVector3 pos(gInvalidFloat_0040AF90);
+            cISC4AdviceSubjectI_0040AF90 *subj = reinterpret_cast<cISC4AdviceSubjectI_0040AF90 *>(lua_0040AF90->ToUserTag(-1));
             if (subj->IsLocation())
             {
                 cISC4TerrainI_0040AF90 *terrain = gTerrain_0040AF90;

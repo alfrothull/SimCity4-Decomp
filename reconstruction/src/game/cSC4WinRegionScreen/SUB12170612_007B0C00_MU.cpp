@@ -1,4 +1,4 @@
-struct Timer2_007B0C00 { int d[6]; Timer2_007B0C00(int); };
+#include "cRZTimer.h"
 struct Cmd_007B0C00 { int d[3]; Cmd_007B0C00(); char Set(void*, int); };
 extern char DAT_00ab8b88_007B0C00[];
 struct Win_7B_007B0C00 { char d[0xd4]; Win_7B_007B0C00(); virtual void w0_007B0C00(); void FUN_0099db6b_007B0C00(int, int); };
@@ -15,12 +15,12 @@ struct RegionScr_007B0C00 : Win_7B_007B0C00, IA_7B_007B0C00, IB_7B_007B0C00 {
     struct G190_007B0C00 {
         int f190_007B0C00, f194_007B0C00;
         int f198_007B0C00, f19c_007B0C00; char f1a0_007B0C00, f1a1_007B0C00, f1a2_007B0C00; int f1a4_007B0C00, f1a8_007B0C00, f1ac, f1b0_007B0C00, f1b4_007B0C00;
-        Timer2_007B0C00 t;
+        cRZTimer t;
         G190_007B0C00() : f190_007B0C00(0), f194_007B0C00(0), f198_007B0C00(0x96), f19c_007B0C00(0x96), f1a0_007B0C00(0), f1a1_007B0C00((char)0x80), f1a2_007B0C00(0x40), f1a4_007B0C00(0), f1a8_007B0C00(1), f1b0_007B0C00(0x808080), f1b4_007B0C00(0xffff00), t(4) {}
     };
     int f178, f17c_007B0C00, f180_007B0C00, f184_007B0C00, f188_007B0C00, f18c_007B0C00;
     G190_007B0C00 g190;
-    Timer2_007B0C00 f1d0_007B0C00; int f1e8_007B0C00; float f1ec_007B0C00, f1f0_007B0C00; int f1f4_007B0C00, f1f8_007B0C00; char f1fc_007B0C00, f1fd_007B0C00;
+    cRZTimer f1d0_007B0C00; int f1e8_007B0C00; float f1ec_007B0C00, f1f0_007B0C00; int f1f4_007B0C00, f1f8_007B0C00; char f1fc_007B0C00, f1fd_007B0C00;
     virtual void w0_007B0C00(); virtual void a0_007B0C00(); virtual void b0_007B0C00();
     RegionScr_007B0C00();
 };

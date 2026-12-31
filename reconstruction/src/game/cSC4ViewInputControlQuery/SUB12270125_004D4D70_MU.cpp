@@ -1,7 +1,9 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 #include "cIGZWin.h"
-struct cS3DVector3_004D4D70 { float x, y, z; };
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4BuildingOccupant.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -13,10 +15,10 @@ struct cS3DVector3_004D4D70 { float x, y, z; };
 #define V32 V16 V16
 #define V64 V32 V32
 
-class cRZMessage2Standard_004D4D70 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_004D4D70();                          // 0x009134D6
+	cIGZMessage2();                          // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad_0x04[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -29,12 +31,6 @@ public:
 	V4
 	virtual void SetData2(uint32_t data);           // +0x40
 };
-class cIGZMessageServer2_004D4D70
-{
-public:
-	V2 V1
-	virtual bool MessageSend(cRZMessage2Standard_004D4D70 *message);   // +0x0c
-};
 class cQueryTip_004D4D70   // TODO(layout): slot names
 {
 public:
@@ -45,20 +41,18 @@ class cISC4View3DWin_004D4D70   // TODO(layout): slot names
 {
 public:
 	V32 V4
-	virtual bool PickTerrain(int x, int y, cS3DVector3_004D4D70 *position, bool includeWater);   // +0x90
+	virtual bool PickTerrain(int x, int y, cS3DVector3 *position, bool includeWater);   // +0x90
 	V4
 	virtual void ClearCursorText(uint32_t id);          // +0xa4
 };
 
-// The two kinds of occupant a click selects (interfaces 0xA9B40F05 and 0xE9793A65).
-class cISC4BuildingOccupant_004D4D70 : public cIGZUnknown {};
 class cISC4PropOccupant_004D4D70 : public cIGZUnknown {};
 
 class cISC4VehicleManager_004D4D70   // TODO(layout): names of the class and the slot
 {
 public:
 	V32 V2
-	virtual void SetCameraFollow(cISC4BuildingOccupant_004D4D70 *building);   // +0x88
+	virtual void SetCameraFollow(cISC4BuildingOccupant *building);   // +0x88
 };
 class cISC4TrafficNetwork_004D4D70   // TODO(layout): names of the class and the slot
 {
@@ -134,13 +128,13 @@ public:
 extern cISC4City_004D4D70 *DAT_00b43cec_004D4D70;
 extern cISC43DRender_004D4D70 *DAT_00b43dd0_004D4D70;
 extern cISC4ResidentialSimulator_004D4D70 *DAT_00b43da4_004D4D70;
-extern cIGZMessageServer2_004D4D70 *DAT_00b43ccc_004D4D70;
+extern cIGZMessageServer2 *DAT_00b43ccc_004D4D70;
 class cRZString;
 extern cRZString DAT_00b2185c, DAT_00b21870, DAT_00b21884_004D4D70;
 
 // The body of 0x004C4D10 (integrated) is visible here: the original compiler saw it. inline only so that
 // this file does not define the integrated function a second time.
-inline bool PickBuilding_004D4D70(int x, int y, cISC4BuildingOccupant_004D4D70 **building)
+inline bool PickBuilding_004D4D70(int x, int y, cISC4BuildingOccupant **building)
 {
 	bool found = false;
 	*building = 0;
@@ -158,7 +152,7 @@ inline bool PickBuilding_004D4D70(int x, int y, cISC4BuildingOccupant_004D4D70 *
 				void *result;
 				if (owner->QueryInterface(0xa9b40f05, &result))
 				{
-					*building = static_cast<cISC4BuildingOccupant_004D4D70 *>(result);
+					*building = static_cast<cISC4BuildingOccupant *>(result);
 					found = true;
 				}
 			}
@@ -235,7 +229,7 @@ bool cSC4ViewInputControlQuery_004D4D70::OnMouseDownL(int x, int y, uint32_t mod
 	view->ClearCursorText(0x2a456cb1);
 	tip->GetWindow()->HideWindow();
 
-	cISC4BuildingOccupant_004D4D70 *building = 0;
+	cISC4BuildingOccupant *building = 0;
 	const uint32_t isLeft = modifiers & 1;
 	if (isLeft)
 	{
@@ -246,10 +240,10 @@ bool cSC4ViewInputControlQuery_004D4D70::OnMouseDownL(int x, int y, uint32_t mod
 		}
 		else
 		{
-			cIGZMessageServer2_004D4D70 *server = DAT_00b43ccc_004D4D70;
+			cIGZMessageServer2 *server = DAT_00b43ccc_004D4D70;
 			if (server)
 			{
-				cRZMessage2Standard_004D4D70 *message = new cRZMessage2Standard_004D4D70;
+				cIGZMessage2 *message = new cIGZMessage2;
 				if (message)
 					message->AddRef();
 				message->SetType(0x2acd2cf3);
@@ -273,7 +267,7 @@ bool cSC4ViewInputControlQuery_004D4D70::OnMouseDownL(int x, int y, uint32_t mod
 
 	if (modifiers & 2)
 	{
-		cS3DVector3_004D4D70 position;
+		cS3DVector3 position;
 		view->PickTerrain(x, y, &position, false);
 		int cellX, cellZ;
 		DAT_00b43cec_004D4D70->PositionToCell(position.x, position.z, cellX, cellZ);

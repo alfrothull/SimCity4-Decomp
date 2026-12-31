@@ -1,4 +1,6 @@
 // Draws the lit cells of a rectangle of the lava grid row by row: every run of lit cells becomes one triangle strip.
+#include "SC4DrawContext.h"
+
 struct LavaCell_0075CED0
 {
 	char pad_0x00[0xf];
@@ -6,22 +8,15 @@ struct LavaCell_0075CED0
 	char pad_0x10[0x10];
 };
 
-class SC4DrawContext_0075CED0
-{
-public:
-	void SetVertexBuffer(int format, int count, LavaCell_0075CED0 *vertices);	// 0x7D2970
-	char DrawIndexed(int first, int count, short *indices);				// 0x7D29F0
-};
-
-extern short DAT_00b4c8d0_0075CED0[];	// strip indices, six per cell
+extern unsigned short DAT_00b4c8d0_0075CED0[];	// strip indices, six per cell
 
 class LavaGrid_0075CED0
 {
 public:
-	void Draw(SC4DrawContext_0075CED0 *context);
+	void Draw(SC4DrawContext *context);
 
 private:
-	void DrawStrip(SC4DrawContext_0075CED0 *context, int row, int start, int end, short *indices);
+	void DrawStrip(SC4DrawContext *context, int row, int start, int end, const unsigned short *indices);
 
 	char pad_0x00[0x20];
 	int cellCountX;			// +0x20
@@ -39,21 +34,21 @@ private:
 };
 
 // Expanded twice in the binary; the row width stays in one register for the count and the row's address.
-inline void LavaGrid_0075CED0::DrawStrip(SC4DrawContext_0075CED0 *context, int row, int start, int end, short *indices)
+inline void LavaGrid_0075CED0::DrawStrip(SC4DrawContext *context, int row, int start, int end, const unsigned short *indices)
 {
 	int triangleCount = (end - start) * 2;
 	if (triangleCount > 0)
 	{
 		int rowWidth = width;
 		context->SetVertexBuffer(0xb, rowWidth, &cells[rowWidth * row]);
-		context->DrawIndexed(0, triangleCount * 3, indices);
+		context->DrawPrimsIndexed(0, triangleCount * 3, indices);
 	}
 }
 
 #pragma code_seg(".text$0075CED0")
-void LavaGrid_0075CED0::Draw(SC4DrawContext_0075CED0 *context)
+void LavaGrid_0075CED0::Draw(SC4DrawContext *context)
 {
-	short *indices;
+	const unsigned short *indices;
 	for (int row = dirtyTop; row < dirtyBottom; row++)
 	{
 		int cell = width * row + dirtyLeft;

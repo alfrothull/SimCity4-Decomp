@@ -1,4 +1,5 @@
 //@@block 00698DE0
+#include "cS3DVector3.h"
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,11 +8,10 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct L12V3_00698DE0 { float x, y, z; };
-struct L12Sub_00698DE0 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(L12V3_00698DE0* p); virtual void GetBox(L12V3_00698DE0* a, L12V3_00698DE0* b); };
+struct L12Sub_00698DE0 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(cS3DVector3* p); virtual void GetBox(cS3DVector3* a, cS3DVector3* b); };
 struct L12Bldg_00698DE0 {
     virtual void v0_00698DE0(); virtual void AddRef(); virtual void Release(); V1 V1 virtual void Init(int id);
-    V1 V1 virtual void SetBox(L12V3_00698DE0* a, L12V3_00698DE0* b); V4 V1 V1 virtual void SetRot(int r);
+    V1 V1 virtual void SetBox(cS3DVector3* a, cS3DVector3* b); V4 V1 V1 virtual void SetRot(int r);
     L12Sub_00698DE0 sub;
 };
 struct L12Mem_00698DE0 { L12Bldg_00698DE0* Ctor(); };
@@ -22,16 +22,16 @@ struct L12Sim_00698DE0 {
     V4 V1 V1 virtual bool Valid(char id);
     char pad_0x4[0x6c - 4]; L12Terr_00698DE0* m6c;
     unsigned char Load(L12Bldg_00698DE0* b, int id);
-    L12Bldg_00698DE0* AddNewBuildingOccupant(int id, L12V3_00698DE0* pos, int rot);
+    L12Bldg_00698DE0* AddNewBuildingOccupant(int id, cS3DVector3* pos, int rot);
 };
 template <class T> inline T *W_addr_00698DE0(T &r) { return &r; }
 #pragma code_seg(".text$00698DE0")
-L12Bldg_00698DE0* L12Sim_00698DE0::AddNewBuildingOccupant(int id, L12V3_00698DE0* pos, int rot)
+L12Bldg_00698DE0* L12Sim_00698DE0::AddNewBuildingOccupant(int id, cS3DVector3* pos, int rot)
 {
-    L12V3_00698DE0 a;
-    L12V3_00698DE0 *a_3060;
-    L12V3_00698DE0 c;
-    L12V3_00698DE0 *c_3482;
+    cS3DVector3 a;
+    cS3DVector3 *a_3060;
+    cS3DVector3 c;
+    cS3DVector3 *c_3482;
     {
         L12Bldg_00698DE0 *r_2218;
         {

@@ -192,7 +192,7 @@ bool cGZResManCOMDirector::OnStart(cIGZCOM *com)
 	if (service)
 	{
 		RZGetFramework()->AddSystemService(service);
-		RZGetFramework()->Unknown11(service);
+		RZGetFramework()->AddToOnIdle(service);
 	}
 	return true;
 }

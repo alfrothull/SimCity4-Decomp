@@ -1,23 +1,19 @@
 #include <string.h>
 #include <string>
 #include "cIGZString.h"
-typedef unsigned int uint32_t;
+#include "cGZMessage.h"
+#include "cIGZFramework.h"
 
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cGZMessage { uint32_t type, data1, data2, data3; };
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
 typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef void *EnumParamsCallback;
-typedef int int32_t;
 struct cWinV
 {
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;   // 0
@@ -222,7 +218,6 @@ struct cWinV
 	virtual void s199() = 0;   // 199
 };
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

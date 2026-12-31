@@ -1,6 +1,7 @@
 //@@block 007140E0
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,9 +10,8 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct F9V_007140E0 { float x, y, z; };
-struct F9Pos_007140E0 { V4 V4 virtual void GetPos(F9V_007140E0 *v); };
-struct F9VehX_007140E0 { V4 V4 virtual void GetPos(F9V_007140E0 *v); };
+struct F9Pos_007140E0 { V4 V4 virtual void GetPos(cS3DVector3 *v); };
+struct F9VehX_007140E0 { V4 V4 virtual void GetPos(cS3DVector3 *v); };
 struct F9VM_007140E0 {
     V1
     virtual void AddRef();               // 1
@@ -52,7 +52,7 @@ struct F9Sim_007140E0 {
 #pragma code_seg(".text$007140E0")
 void F9Sim_007140E0::Update(F9A_007140E0 *a, bool add)
 {
-    F9V_007140E0 p;
+    cS3DVector3 p;
     a->pos.GetPos(&p);
     int cx, cz;
     grid->ToCell(p.x, p.z, &cx, &cz);
@@ -68,7 +68,7 @@ void F9Sim_007140E0::Update(F9A_007140E0 *a, bool add)
         return;
     }
     vm->AddRef();
-    F9V_007140E0 p2;
+    cS3DVector3 p2;
     vm->Get()->GetPos(&p2);
     int dx, dz;
     grid->ToCell(p2.x, p2.z, &dx, &dz);

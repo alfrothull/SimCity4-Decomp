@@ -1,18 +1,12 @@
+#include "cRZTimer.h"
 //@@block 00577EF0
 // rewrite: cSC4DisasterLayer::ClearDispatchTimers (two id->timer trees)
 void __cdecl FUN_0090cf63_00577EF0(void *);
-class cRZTimer_00577EF0 {
-public:
-    ~cRZTimer_00577EF0();
-    void Reset();
-    int mode, pad;
-    unsigned int start, c, elapsed, e;
-};
 struct TNode_577E_00577EF0 {
     int color;
     TNode_577E_00577EF0 *parent, *left, *right;
     unsigned int key;
-    cRZTimer_00577EF0 *val;
+    cRZTimer *val;
 };
 __forceinline TNode_577E_00577EF0 *TInc_577E_00577EF0(TNode_577E_00577EF0 *n)
 {
@@ -67,7 +61,7 @@ public:
     char pad_u1[0x10];
     TTree_577E_00577EF0 mTimersA;
     TTree_577E_00577EF0 mTimersB;
-    cRZTimer_00577EF0 mDispatchTimer;
+    cRZTimer mDispatchTimer;
     void ClearDispatchTimers();
 };
 #pragma code_seg(".text$00577EF0")

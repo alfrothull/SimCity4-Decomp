@@ -4,6 +4,7 @@
 #include "models/RZString.h"
 #include <string.h>
 #include <vector>
+#include "cRZTimer.h"
 #pragma intrinsic(memset)
 extern void* vtA8298C_0044ACD0[]; extern void* vtA81174_0044ACD0[]; extern void* vtA86864_0044ACD0[]; extern void* vtA86878_0044ACD0[];
 extern void* vtA86C2C_0044ACD0[]; extern void* vtA86C1C_0044ACD0[]; extern void* vtA86C0C_0044ACD0[]; extern void* vtA86AF0_0044ACD0[];
@@ -17,7 +18,6 @@ int OnAppCreate601C00_0044ACD0(void*);
 
 struct ViewInputState44_0044ACD0 { char d[0x1c]; ViewInputState44_0044ACD0(); };
 struct CrashReporter44_0044ACD0 { char d[0x12c]; CrashReporter44_0044ACD0(); bool SetHooked(bool on); void SetNames(const cRZString& a, const cRZString& b); };
-struct SpinTimer44_0044ACD0 { char d[0x18]; SpinTimer44_0044ACD0(int n); void Start(); };
 struct Obj44_0044ACD0 { virtual void v0_0044ACD0(); virtual void v1_0044ACD0(); virtual void v2(); };
 struct Buf44_0044ACD0 {
     int a[0x80]; Obj44_0044ACD0* p;
@@ -58,9 +58,9 @@ struct App44_0044ACD0 : AppBase44_0044ACD0 {
     ViewInputState44_0044ACD0 s1cc;
     CrashReporter44_0044ACD0 crash;
     int x314_0044ACD0; int x318_0044ACD0; int x31c_0044ACD0;
-    SpinTimer44_0044ACD0 t320_0044ACD0; int x338_0044ACD0; int x33c;
-    SpinTimer44_0044ACD0 t340_0044ACD0; int x358_0044ACD0; int x35c;
-    SpinTimer44_0044ACD0 t360_0044ACD0; SpinTimer44_0044ACD0 t378_0044ACD0; SpinTimer44_0044ACD0 t390_0044ACD0;
+    cRZTimer t320_0044ACD0; int x338_0044ACD0; int x33c;
+    cRZTimer t340_0044ACD0; int x358_0044ACD0; int x35c;
+    cRZTimer t360_0044ACD0; cRZTimer t378_0044ACD0; cRZTimer t390_0044ACD0;
     int x3a8_0044ACD0; int x3ac_0044ACD0; Prefs44_0044ACD0* prefs_0044ACD0; Buf44_0044ACD0 buf;
     int x5b8_0044ACD0; int x5bc_0044ACD0; int x5c0_0044ACD0; int x5c4_0044ACD0; int x5c8_0044ACD0; List44_0044ACD0 list; char x5d0_0044ACD0; char x5d1_0044ACD0;
     Sub5D444_0044ACD0 s5d4; Sub5D444_0044ACD0 s600;

@@ -1,22 +1,17 @@
 #include <algorithm>
 #include <vector>
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cIGZSystemService.h"
 
-struct cS3DVector3_00593120
-{
-	float x, y, z;
-	cS3DVector3_00593120() {}
-	cS3DVector3_00593120(const cS3DVector3_00593120 &v) : x(v.x), y(v.y), z(v.z) {}
-	float operator[](int i) const { return (&x)[i]; }
-};
-struct cS3DBox_00593120 { cS3DVector3_00593120 min, max; };
+struct cS3DBox_00593120 { cS3DVector3 min, max; };
 struct cS3DColor_00593120
 {
 	float r, g, b, a;
 	cS3DColor_00593120(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha) {}
 };
 
-class cViewVolume_00593120 { public: bool Intersects(const cS3DVector3_00593120 &min, const cS3DVector3_00593120 &max) const; };   // 0x007F6770
+class cViewVolume_00593120 { public: bool Intersects(const cS3DVector3 &min, const cS3DVector3 &max) const; };   // 0x007F6770
 class cISC4Camera_00593120
 {
 public:
@@ -98,7 +93,7 @@ public:
 	char pad_0x1C[8];
 	tEffectDescription_00593120 *mDescription;   // +0x24
 	char pad_0x28[0x194 - 0x28];
-	cS3DVector3_00593120 mPosition;              // +0x194
+	cS3DVector3 mPosition;              // +0x194
 	cS3DBox_00593120 mBounds;                    // +0x1A0
 };
 class cEffectA_00593120 : public cParticleEffect_00593120 {};
@@ -125,7 +120,6 @@ struct tDepthLess_00593120 { bool operator()(const tDepthEntry_00593120 &a, cons
 
 class cSC4EffectMaps_00593120 { public: void Draw(SC4DrawContext_00593120 *context); };   // 0x00586720
 
-class cIGZSystemService { public: virtual void vfn_0x00_00593120(); };
 class cISC4EffectDrawer_00593120 { public: virtual bool Draw(SC4DrawContext_00593120 *context); };
 
 class cSC4EffectsManager_00593120 : public cIGZSystemService, public cISC4EffectDrawer_00593120
@@ -212,7 +206,7 @@ bool cSC4EffectsManager_00593120::Draw(SC4DrawContext_00593120 *context)
 					mHidden.push_back(effect);
 				else
 				{
-					cS3DVector3_00593120 position = effect->mPosition;
+					cS3DVector3 position = effect->mPosition;
 					mVisible.push_back(tDepthEntry_00593120(direction * position[axis] + effect->mDescription->depthOffset, effect));
 				}
 			}
@@ -229,7 +223,7 @@ bool cSC4EffectsManager_00593120::Draw(SC4DrawContext_00593120 *context)
 					mHidden.push_back(effect);
 				else
 				{
-					cS3DVector3_00593120 position = effect->mPosition;
+					cS3DVector3 position = effect->mPosition;
 					mVisible.push_back(tDepthEntry_00593120(direction * position[axis] + effect->mDescription->depthOffset, effect));
 				}
 			}
@@ -246,7 +240,7 @@ bool cSC4EffectsManager_00593120::Draw(SC4DrawContext_00593120 *context)
 					mHidden.push_back(effect);
 				else
 				{
-					cS3DVector3_00593120 position = effect->mPosition;
+					cS3DVector3 position = effect->mPosition;
 					mVisible.push_back(tDepthEntry_00593120(direction * position[axis] + effect->mDescription->depthOffset, effect));
 				}
 			}

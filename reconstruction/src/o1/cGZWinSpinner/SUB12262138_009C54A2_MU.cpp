@@ -23,7 +23,10 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
-
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
+#include "cIGZWinSpinner.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -32,18 +35,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -59,8 +50,8 @@ public:
 #pragma warning(disable: 4716)
 
 // ---- cGZWinSpinner_009C54A2 (name from the Mac build symbols and the interface ID
-// 0x612CE0C3 = cIGZWinSpinner_009C54A2): a number field with up/down buttons. Second
-// base cIGZWinSpinner_009C54A2 at +0xD8. Interface methods are numbered by vtable slot.
+// 0x612CE0C3 = cIGZWinSpinner): a number field with up/down buttons. Second
+// base cIGZWinSpinner at +0xD8. Interface methods are numbered by vtable slot.
 
 struct cFontColor_009C54A2
 {
@@ -68,42 +59,14 @@ struct cFontColor_009C54A2
 	uint32_t value;
 };
 
-class cIGZSpinnerImage_009C54A2 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual int32_t GetWidth() = 0;    // slot 9
-	virtual int32_t GetHeight() = 0;   // slot 10
-	virtual void GetRect_009C54A2(cRZRect *rect) = 0;   // slot 11
-};
-
-class cIGZSpinnerFont_009C54A2 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-};
-
 // (the draw service: slot 5 looks up a font by ID)
 class cIGZFontService_009C54A2 : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZSpinnerFont_009C54A2 *GetFont(uint32_t id) = 0;   // slot 5
+	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
 	virtual void Unused06() = 0;
-	virtual cIGZSpinnerImage_009C54A2 *GetImage_009C54A2(uint32_t id, int32_t flag) = 0;   // slot 7
+	virtual cIGZBuffer *GetImage_009C54A2(uint32_t id, int32_t flag) = 0;   // slot 7
 };
 
 cIGZFontService_009C54A2 *RZGetFontService_009C54A2();   // 0x00913C72 (the draw service)
@@ -115,53 +78,7 @@ public:
 	cRZAutoRefCountA_009C54A2 &Assign(T *obj);   // 0x005447B0 (shared by all instances)
 };
 
-// (an unidentified helper object at +0xE8: it has a destructor and a start method)
-struct cSpinTimer
-{
-	uint8_t data[0x18];
-	cSpinTimer(int32_t n);   // 0x0088FEDF
-	~cSpinTimer();   // 0x00A6D837
-	void Start();    // 0x0089058F
-};
-
-class cIGZWinSpinner_009C54A2 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual bool SetSpinnerType_009C54A2(int32_t type) = 0;               // 4
-	virtual bool GetSpinnerType_009C54A2(int32_t *type) = 0;
-	virtual bool SetSpinnerFlag_009C54A2(int32_t flag, bool enabled) = 0;
-	virtual bool GetSpinnerFlag_009C54A2(uint32_t flag) = 0;
-	virtual int32_t GetValue() = 0;                              // 8
-	virtual bool SetValue(int32_t value) = 0;
-	virtual bool SetMinMax(int32_t min, int32_t max) = 0;
-	virtual bool GetMinMax(int32_t *min, int32_t *max) = 0;
-	virtual bool SetStepSize_009C54A2(int32_t value) = 0;
-	virtual bool GetStepSize_009C54A2(int32_t *value) = 0;
-	virtual bool SetImage_009C54A2(cIGZSpinnerImage_009C54A2 *image, const cRZRect *area) = 0;   // 14
-	virtual bool SetButtonImage_009C54A2(cIGZSpinnerImage_009C54A2 *image) = 0;
-	virtual bool GetButtonImage_009C54A2(cIGZSpinnerImage_009C54A2 **image) = 0;
-	virtual bool SetButtonImageArea_009C54A2(const cRZRect *area) = 0;
-	virtual bool GetButtonImageArea_009C54A2(cRZRect *area) = 0;
-	virtual bool SetFont_009C54A2(cIGZSpinnerFont_009C54A2 *font) = 0;             // 19
-	virtual bool SetFontStyle_009C54A2(uint32_t style) = 0;
-	virtual bool GetFontStyle_009C54A2(uint32_t *style) = 0;
-	virtual bool SetFontColorRaw_009C54A2(int32_t index, uint32_t color) = 0;    // 22
-	virtual bool SetFontColorRef_009C54A2(int32_t index, uint32_t color) = 0;
-	virtual bool GetFontColorRaw_009C54A2(int32_t index, uint32_t *color) = 0;
-	virtual bool GetFontColorRef_009C54A2(int32_t index, uint32_t *color) = 0;
-	virtual bool ClearFontColor_009C54A2(int32_t index) = 0;
-	virtual bool SetTextAlignment_009C54A2(int32_t value) = 0;            // 27
-	virtual bool GetTextAlignment_009C54A2(int32_t *value) = 0;
-	virtual bool SetGutters_009C54A2(uint8_t x, uint8_t y) = 0;
-	virtual bool GetGutters_009C54A2(uint8_t *x, uint8_t *y) = 0;
-	virtual bool SetOutlineColors_009C54A2(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 31
-	virtual bool GetOutlineColors_009C54A2(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d) = 0;
-	virtual bool SetOutlineColor_009C54A2(int32_t index, const uint32_t *color) = 0;
-	virtual bool GetOutlineColor_009C54A2(int32_t index, uint32_t *color) = 0;
-};
-
-class cGZWinSpinner_009C54A2 : public cGZWin, public cIGZWinSpinner_009C54A2
+class cGZWinSpinner_009C54A2 : public cGZWin, public cIGZWinSpinner
 {
 public:
 	cGZWinSpinner_009C54A2();
@@ -191,12 +108,12 @@ public:
 	virtual bool GetMinMax(int32_t *min, int32_t *max);
 	virtual bool SetStepSize_009C54A2(int32_t value);
 	virtual bool GetStepSize_009C54A2(int32_t *value);
-	virtual bool SetImage_009C54A2(cIGZSpinnerImage_009C54A2 *image, const cRZRect *area);
-	virtual bool SetButtonImage_009C54A2(cIGZSpinnerImage_009C54A2 *image);
-	virtual bool GetButtonImage_009C54A2(cIGZSpinnerImage_009C54A2 **image);
+	virtual bool SetImage_009C54A2(cIGZBuffer *image, const cRZRect *area);
+	virtual bool SetButtonImage_009C54A2(cIGZBuffer *image);
+	virtual bool GetButtonImage_009C54A2(cIGZBuffer **image);
 	virtual bool SetButtonImageArea_009C54A2(const cRZRect *area);
 	virtual bool GetButtonImageArea_009C54A2(cRZRect *area);
-	virtual bool SetFont_009C54A2(cIGZSpinnerFont_009C54A2 *newFont);
+	virtual bool SetFont_009C54A2(cIGZFont *newFont);
 	virtual bool SetFontStyle_009C54A2(uint32_t style);
 	virtual bool GetFontStyle_009C54A2(uint32_t *style);
 	virtual bool SetFontColorRaw_009C54A2(int32_t index, uint32_t color);
@@ -222,7 +139,7 @@ protected:
 	uint32_t spinnerFlags;                    // +0xDC
 	int32_t spinnerType;                      // +0xE0
 	uint32_t unknownE4;
-	cSpinTimer timer;                         // +0xE8
+	cRZTimer timer;                         // +0xE8
 	int32_t repeatDelay;                      // +0x100
 	int32_t pressedButton;                    // +0x104
 	int32_t hoverButton;                      // +0x108
@@ -230,13 +147,13 @@ protected:
 	int32_t maxValue;                         // +0x110
 	int32_t value;                            // +0x114
 	int32_t stepSize;                         // +0x118
-	cRZAutoRefCountA_009C54A2<cIGZSpinnerFont_009C54A2> font;   // +0x11C
+	cRZAutoRefCountA_009C54A2<cIGZFont> font;   // +0x11C
 	uint32_t fontStyle;                       // +0x120
 	int16_t lineHeight;                       // +0x124
 	uint8_t textAlignment;                    // +0x126
 	uint8_t unknown127;
 	cFontColor_009C54A2 fontColors[3];                 // +0x128
-	cRZAutoRefCountA_009C54A2<cIGZSpinnerImage_009C54A2> buttonImage;   // +0x134
+	cRZAutoRefCountA_009C54A2<cIGZBuffer> buttonImage;   // +0x134
 	cRZRect buttonImageArea;                  // +0x138
 	int16_t unknown148;
 	int16_t unknown14A;

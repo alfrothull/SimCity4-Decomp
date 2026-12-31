@@ -1,16 +1,6 @@
 #include <stddef.h>
+#include "cS3DVector3.h"
 #define SC4_ASSERT_00804400(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
-
-class cS3DVector3_00804400
-{
-public:
-	cS3DVector3_00804400() {}
-	cS3DVector3_00804400(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00804400(const cS3DVector3_00804400 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_00804400 &operator=(const cS3DVector3_00804400 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-	float x, y, z;
-};
 
 inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min_00804400(float a, float b) { return a < b ? a : b; }
@@ -20,8 +10,8 @@ class cS3DBoundingBox_00804400
 public:
 	bool IsEmpty() const { return minimum.x > maximum.x; }
 
-	cS3DVector3_00804400 minimum;
-	cS3DVector3_00804400 maximum;
+	cS3DVector3 minimum;
+	cS3DVector3 maximum;
 };
 
 struct sModelMesh_00804400
@@ -63,8 +53,8 @@ SC4_ASSERT_00804400(sModelPart_00804400, sizeof(sModelPart_00804400) == 0x1c);
 void cS3DResModel_00804400::GetModelBounds(cS3DBoundingBox_00804400 &bounds) const
 {
 	// minimum > maximum marks an empty box
-	bounds.minimum = cS3DVector3_00804400(1.0f, 1.0f, 1.0f);
-	bounds.maximum = cS3DVector3_00804400(0.0f, 0.0f, 0.0f);
+	bounds.minimum = cS3DVector3(1.0f, 1.0f, 1.0f);
+	bounds.maximum = cS3DVector3(0.0f, 0.0f, 0.0f);
 
 	for (int lod = 0; lod < lodCount; ++lod)
 	{

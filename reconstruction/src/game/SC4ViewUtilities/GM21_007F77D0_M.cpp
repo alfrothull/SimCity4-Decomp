@@ -1,9 +1,7 @@
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 
-struct cS3DVector3
-{
-	float x, y, z;
-};
 struct tScreenPoint { int x, y; };
 
 struct G21Pj { char pad_u1[0x10]; uint32_t viewRotation; char pad_0x14[0x3c-0x14]; float ox, oy, oz; char pad_0x48[0x108-0x48]; float f108; char pad_0x10c[0x114-0x10c]; float f114; float f118; char pad_0x11c[0x448-0x11c]; float c1, c2, c3, c4; float f458; float f45c; float f460; void Proj(float *p); void F(float *v); void G(float *p);

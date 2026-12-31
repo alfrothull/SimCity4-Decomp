@@ -1,3 +1,4 @@
+#include "cIGZMessageServer.h"
 //@@block 0071DC90
 struct cGZMessage
 {
@@ -19,11 +20,6 @@ struct cRZMessage2Standard_0071DC90 : cGZMessage
     static void *operator new(unsigned size);   // 0x9133DA
     cRZMessage2Standard_0071DC90();   // 0x9134D6
     char pad[0x2c - 4];
-};
-struct cIGZMessageServer_0071DC90
-{
-    virtual void v00_0071DC90(); virtual void v04_0071DC90(); virtual void v08_0071DC90(); virtual void v0c_0071DC90();
-    virtual void MessagePost(cGZMessage *, int);
 };
 struct TimeArg_0071DC90 { __int64 deadline; };
 __int64 ReadTimeStamp_0071DC90();
@@ -78,7 +74,7 @@ struct Pair { int a, b; };
 struct Sim_0071DC90
 {
     char p[0x18];
-    cIGZMessageServer_0071DC90 *server;
+    cIGZMessageServer *server;
     char p1[0x104 - 0x1c];
     Node_0071DC90 *head;
     int p108;
@@ -111,7 +107,7 @@ bool Sim_0071DC90::Run(TimeArg_0071DC90 *arg)
                 m->SetType(0x2c06ba82);
                 m->SetVoid1(this);
                 m->SetIGZUnknown(this);
-                server->MessagePost(m, 0);
+                server->MessagePost(*m, 0);
                 m->Release();
                 return true;
             }

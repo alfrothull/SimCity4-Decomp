@@ -63,11 +63,10 @@ def show_check(res, limit=30):
         out += ['            ' + x for x in (r['diff'] + r['unsure'])[:4]]
     note = collections.Counter(x for r in res for x in r.get('note', ()))
     out += ['note, %d source%s: %s' % (n, 's' * (n > 1), x) for x, n in note.most_common(10)]
-    bind = sum(len(r.get('bind', ())) for r in res)
-    ren, extra = sum(len(r.get('ren', ())) for r in res), sum(len(r.get('extra', ())) for r in res)
+    new = {(n, va) for r in res for n, va in r.get('bind', {}).items()}     # each name once, however many sources use it
+    ren, extra = {x for r in res for x in r.get('ren', ())}, sum(len(r.get('extra', ())) for r in res)
     out.append('functions compared: %d; linker names changed: %d (%d new for their address); unused inline copies more: %d' % (
-        sum(r.get('functions', 0) for r in res), ren, bind, extra))
-    new = {(n, va) for r in res for n, va in r.get('bind', {}).items()}
+        sum(r.get('functions', 0) for r in res), len(ren), len(new), extra))
     if new:
         out.append('names that are new for their address (the bytes cannot tell whether they are right):')
         out += ['  %08X %s' % (va, n[:110]) for n, va in sorted(new, key=lambda x: (x[1], x[0]))[:40]] + ['  ... %d in all' % len(new)] * (len(new) > 40)
@@ -115,34 +114,49 @@ def accept(res, shard, rows):
 def main(argv):
     p = argparse.ArgumentParser(prog='struct', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('command', choices='check ratchet gate verify ledger register deal'.split())
-    p.add_argument('files', nargs='*')
-    for o, d in (('--base', None), ('--head', None), ('--shard', None), ('--by', ''), ('--out', None), ('--accept', None), ('--folder', '')):
-        p.add_argument(o, default=d)
-    for o in ('--type', '--rule', '--include', '--skip', '--list'):
-        p.add_argument(o, action='append', default=[])
-    for o, d in (('--jobs', 2), ('--shards', 3), ('--size', 40), ('--quick', 0)):
-        p.add_argument(o, type=int, default=d)
-    for o in ('--json', '--no-build', '--keep', '--pr'):
-        p.add_argument(o, action='store_true')
+    p.add_argument('files', nargs='*', help='check, ratchet: only these files; deal: the name of the shards')
+    for o, d, h in (('--base', None, 'compare with this commit (HEAD); with --pr: the branch that the pull request is for'),
+                    ('--head', None, 'gate: look at this commit, not at the working tree'),
+                    ('--shard', None, 'gate, verify: the JSON file of the shard'),
+                    ('--by', '', 'gate, verify: who did the work; with --pr the login of its author'),
+                    ('--out', None, 'deal: the folder for the shards'),
+                    ('--accept', None, 'file with lines "<source> TAB <reason>" for UNDECIDED sources that a maintainer has looked at'),
+                    ('--folder', '', 'deal: only sources below this folder')):
+        p.add_argument(o, default=d, help=h)
+    for o, h in (('--type', 'deal: sources that declare this type'), ('--rule', 'deal: sources with findings of this rule'), ('--include', 'deal: a header the shard may include'),
+                 ('--skip', 'deal: leave out this source, list or shard'), ('--list', 'deal: this source, list or shard')):
+        p.add_argument(o, action='append', default=[], help=h + '; more than once is fine')
+    for o, d, h in (('--jobs', 2, 'compiles at once (%(default)s)'), ('--shards', 3, 'deal: how many shards (%(default)s)'), ('--size', 40, 'deal: files in one shard (%(default)s)'),
+                    ('--quick', 0, 'check: only a sample of so many sources, never GOOD')):
+        p.add_argument(o, type=int, default=d, help=h)
+    for o, h in (('--json', 'print one JSON object'), ('--no-build', 'register: write the name files, do not build'), ('--keep', 'check, verify, register: keep the compiled objects'),
+                 ('--pr', "gate, verify: a contributor's clean-up pull request instead of a shard")):
+        p.add_argument(o, action='store_true', help=h)
     a = p.parse_args(argv)
     t0, d, out, ok = time.time(), {}, [], True
     shard = {}
     if a.shard:
         with open(a.shard) as f:
             shard = json.load(f)
-    c, bad = a.command, []
+    c, bad, stop = a.command, [], []                          # stop: why the objects are not compared
     if a.pr:
         if c not in ('gate', 'verify'):
             p.error('--pr is for gate and verify')
         a.base = gate.fork_point(a.base, a.head)
         shard, bad = gate.contribution(a.base, a.head, a.by, shard)
         n = [len(shard[k]) for k in ('files', 'headers', 'new')]
+        old = gate.behind(a.base, a.head)
+        if old:
+            out.append('BASE TOO OLD: %s is %d commits behind %s, where this branch left main. What others did in between counts as part of the pull request: leave --base out, or update that branch.' % (
+                a.base[:9], old[1], old[0][:9]))
         out.append('pull request against %s: %d sources, %d shared headers, %d new files' % (a.base[:9], *n))
         if not sum(n) and not bad:
             p.error('nothing differs from %s' % a.base[:9])
         if bad:                                                # other files than such a pull request may have: nothing else is worth the time
             d.update(ok=False, command=c, refused=bad)
-            out += ['REFUSED:'] + ['  ' + x for x in lost.grouped(bad)] + ['If these are not your changes: git fetch, or name the branch with --base']
+            if not old:
+                out.insert(0, 'REFUSED, files below. If they are not your changes, the main branch known here is too old: git fetch, or name the right branch with --base')
+            out += ['REFUSED:'] + ['  ' + x for x in lost.grouped(bad)]
             print(json.dumps(d) if a.json else '\n'.join(out + ['NOT GOOD']))
             return 1
     a.base = a.base or shard.get('base') or 'HEAD'
@@ -159,12 +173,14 @@ def main(argv):
         d['lost'] = gate.taken(a.base, a.head, None, shard, a.jobs)
         bad += [(p, w + ' (if that is wanted, name the type in `may_lose` of the shard)') for p, w in d['lost'].pop('refused')]
         ok = not bad
+        stop += ['the gate refuses something'] * bool(bad)
         out += ['gate: %d files fine to look at, %d refusals' % (len(good), len(bad))] + ['  ' + x for x in lost.grouped(bad)]
         out += lost.show(d['lost']) + original.show(d['lost']['names']) + vslots.show(d['lost']['slots'])
     if c in ('ratchet', 'verify'):
         ch = [x for s, x in trees.scope(a.base, a.files)[0] if s != 'D']
         worse, total, issues, unread = gate.ratchet(a.base, ch, shard)
         ok = ok and not any(w[4] for w in worse) and not unread
+        stop += ['a rule counts higher'] * any(w[4] for w in worse) + ['a file is NOT SCANNED'] * bool(unread)
         d['ratchet'] = {'worse': worse, 'rules': total, 'not_scanned': unread}
         d['issues'] = issues
         out.append('ratchet: %d files; occurrences %d, before %d (each repeat counts, candidates too)' % (
@@ -206,7 +222,7 @@ def main(argv):
             d['used_elsewhere'] = register.short(used)
             out += notes + ['EQUAL is about these objects. It does not prove that the program links: only the full build does (register).']
     elif c in ('verify', 'register'):
-        out.append('objects: not compared, the above comes first')
+        out.append('objects: not compared, this comes first: ' + ', '.join(stop))
     if c in ('ledger', 'verify'):
         rows = gate.ledger(a.base)
         ok = ok and not any(v[2] for v in rows.values())

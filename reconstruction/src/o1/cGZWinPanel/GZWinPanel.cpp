@@ -18,37 +18,12 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
-
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
+#include "cIGZWinSlider.h"
+#include "cIGZFont.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinOptGrp.h"
+#include "cIGZWinScrollbar.h"
+#include "cIGZWinSpinner.h"
 
 // ---- a panel window (name inferred): a cGZWin (+0) with an interface at +0xD8
 // that creates controls through the control manager (RZGetFontService(), 0x913C72)
@@ -63,19 +38,12 @@ template <class T> __forceinline void SafeReleaseP(T **pp)
 	}
 }
 
-class cIGZFont : public cIGZUnknown {};
-
 class cIGZWinCtl : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
 };
 class cIGZWinBMP : public cIGZWinCtl {};
-class cIGZWinBtn : public cIGZWinCtl {};
-class cIGZWinSlider : public cIGZWinCtl {};
-class cIGZWinScrollbar : public cIGZWinCtl {};
-class cIGZWinSpinner : public cIGZWinCtl {};
-class cIGZWinOptGrp : public cIGZWinCtl {};
 class cIGZWinLineInput : public cIGZWinCtl
 {
 public:

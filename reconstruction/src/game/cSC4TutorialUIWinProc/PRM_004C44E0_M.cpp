@@ -1,13 +1,4 @@
-class cRZUnknown_004C44E0
-{
-public:
-	virtual void vfn_0x00();
-	virtual void AddRef();
-	bool QueryInterface(unsigned int interfaceId, void **object);   // 0x009457C6
-
-private:
-	int refCount;
-};
+#include "cRZUnknown.h"
 
 class cInterfaceA_004C44E0
 {
@@ -21,7 +12,7 @@ public:
 	virtual void MethodB();
 };
 
-class cSC4TutorialUIWinProc_004C44E0 : public cRZUnknown_004C44E0, public cInterfaceA_004C44E0, public cInterfaceB_004C44E0
+class cSC4TutorialUIWinProc_004C44E0 : public cRZUnknown, public cInterfaceA_004C44E0, public cInterfaceB_004C44E0
 {
 public:
 	bool QueryInterface(unsigned int interfaceId, void **object);
@@ -40,7 +31,7 @@ bool cSC4TutorialUIWinProc_004C44E0::QueryInterface(unsigned int interfaceId, vo
 		AddRef();
 		return true;
 	}
-	return cRZUnknown_004C44E0::QueryInterface(interfaceId, object);
+	return cRZUnknown::QueryInterface(interfaceId, object);
 }
 #pragma code_seg()
 // submitted: 68656c6c; model claude-opus-5-6

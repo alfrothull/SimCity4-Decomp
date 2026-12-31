@@ -1,16 +1,9 @@
 // cSC4ConstructionOccupant_005CC410::Draw: the four scaffold sides, the poles, the top, the planks and the crane
 #include <list>
 #include <vector>
+#include "cS3DVector3.h"
+#include "cISC4ConstructionOccupant.h"
 #define SLOT_005CC410(n) virtual void vfn_##n() = 0;
-struct cS3DVector3_005CC410
-{
-	float x, y, z;
-	cS3DVector3_005CC410() {}
-	cS3DVector3_005CC410(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005CC410(const cS3DVector3_005CC410 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005CC410 &operator=(const cS3DVector3_005CC410 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-};
 struct cS3DVector4_005CC410
 {
 	float x, y, z, w;
@@ -30,8 +23,8 @@ struct cS3DMaterialState_005CC410
 	cS3DMaterialState_005CC410() : low(0), high(0) {}
 	int low, high;
 };
-struct cScaffoldVertex_005CC410 { cS3DVector3_005CC410 position; float u, v; };       // 20 bytes
-struct cScaffoldVertex16_005CC410 { cS3DVector3_005CC410 position; unsigned char color[4]; };   // 16 bytes
+struct cScaffoldVertex_005CC410 { cS3DVector3 position; float u, v; };       // 20 bytes
+struct cScaffoldVertex16_005CC410 { cS3DVector3 position; unsigned char color[4]; };   // 16 bytes
 struct tTexture_005CC410 { int handle; };
 struct tTextureHolder_005CC410 { tTexture_005CC410 *texture; };
 
@@ -60,7 +53,7 @@ public:
 class SC4ViewUtilities_005CC410
 {
 public:
-	void WorldToScreen(cS3DVector3_005CC410 *point);                                       // 0x007F77D0, name inferred
+	void WorldToScreen(cS3DVector3 *point);                                       // 0x007F77D0, name inferred
 };
 extern SC4ViewUtilities_005CC410 *DAT_00b43dd8_005CC410;
 extern float DAT_00b22f8c_005CC410;           // texture scale of the scaffold sides
@@ -76,10 +69,6 @@ public:
 	virtual int Draw(SC4DrawContext_005CC410 *context, bool selected) = 0;   // +0x30
 };
 
-struct cISC4ConstructionOccupant_005CC410     // vtable 0xAA1F84
-{
-	SLOT_005CC410(0x00) SLOT_005CC410(0x04) SLOT_005CC410(0x08) SLOT_005CC410(0x0c) SLOT_005CC410(0x10)
-};
 struct cISecondInterface_005CC410             // vtable 0xA81174
 {
 	virtual void vfn_b_0x00_005CC410() = 0; virtual void vfn_b_0x04_005CC410() = 0; virtual void vfn_b_0x08_005CC410() = 0; virtual void vfn_b_0x0c_005CC410() = 0;
@@ -126,7 +115,8 @@ struct cS3DModelInstanceBasic_005CC410 : public virtual cS3DModelInstanceBase_00
 };
 struct ListEntry_005CC410 { int first, second; };
 // Draw is entered with `this` at the virtual base (+0x19c, behind its vtordisp field).
-class cSC4ConstructionOccupant_005CC410 : public cISC4ConstructionOccupant_005CC410, public cISecondInterface_005CC410, public cSC4Occupant_005CC410, public cS3DModelInstanceBasic_005CC410
+// vtable of cISC4ConstructionOccupant: 0x00AA1F84
+class cSC4ConstructionOccupant_005CC410 : public cISC4ConstructionOccupant, public cISecondInterface_005CC410, public cSC4Occupant_005CC410, public cS3DModelInstanceBasic_005CC410
 {
 public:
 	cSC4ConstructionOccupant_005CC410();
@@ -147,7 +137,7 @@ public:
 	cS3DMaterialState_005CC410 materialState;    // +0xf8
 	bool needsRotationChange;           // +0x100
 	cISC4ModelInstance_005CC410 *craneModel;     // +0x104
-	cS3DVector3_005CC410 cranePosition;          // +0x108
+	cS3DVector3 cranePosition;          // +0x108
 	cScaffoldVertex16_005CC410 *craneVertices;   // +0x114 (one row of 16)
 	std::vector<std::vector<tTextureHolder_005CC410 *> > textures;   // +0x118: four sides, poles, top; one per zoom level
 	int field_0x124;
@@ -193,7 +183,7 @@ int cSC4ConstructionOccupant_005CC410::Draw(SC4DrawContext_005CC410 *context, bo
 			context->SetTexWrapModes(3, 3, 0);
 			context->EnableDepthWrite(DAT_00aa2040_005CC410[i]);
 			context->SetDepthOffset(DAT_00aa2030_005CC410[i]);
-			cS3DVector3_005CC410 origin;
+			cS3DVector3 origin;
 			origin.x = side[index]->position.x;
 			origin.y = side[index]->position.y;
 			origin.z = side[index]->position.z;
@@ -210,7 +200,7 @@ int cSC4ConstructionOccupant_005CC410::Draw(SC4DrawContext_005CC410 *context, bo
 		transform.rows[0][0] = DAT_00b22f90_005CC410;
 		transform.rows[1][1] = -DAT_00b22f90_005CC410;
 		transform.rows[2][2] = DAT_00b22f90_005CC410;
-		cS3DVector3_005CC410 origin;
+		cS3DVector3 origin;
 		origin.x = top->position.x;
 		origin.y = top->position.y;
 		origin.z = top->position.z;

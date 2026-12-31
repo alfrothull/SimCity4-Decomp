@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
+#include "cIGZLua5.h"
 
 struct sLuaGlobal_008BCEE0;
 struct lua_State_008BCEE0 { char pad0[0x10]; sLuaGlobal_008BCEE0 *l_G; char pad1[0x2e - 0x14]; unsigned short nCcalls; };
@@ -17,18 +18,6 @@ void lua_rawset_008BCEE0(lua_State_008BCEE0 *L, int idx);
 typedef void (*LuaErrFn)(cIGZLua5Thread *self, int status, const char *msg);
 
 // host object of the Lua state (name inferred): AddRef/Release and a error callback
-class cIGZLua5
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cIGZLua5Thread *CreateLua_008BCEE0(); virtual void H4_008BCEE0(); virtual void H5_008BCEE0(); virtual void H6_008BCEE0(); virtual void H7_008BCEE0();
-	virtual void H8_008BCEE0(); virtual void H9_008BCEE0(); virtual void H10_008BCEE0(); virtual void H11_008BCEE0(); virtual void H12_008BCEE0();
-	virtual void H13_008BCEE0();
-	virtual LuaErrFn GetErrorHandler_008BCEE0();   // slot 14
-};
-
 struct sLuaThread_008BCEE0
 {
 	lua_State_008BCEE0 *state;
@@ -87,16 +76,6 @@ __forceinline cLuaThreads_008BCEE0 *LuaThreadsOf_008BCEE0(lua_State_008BCEE0 *L)
 	cLuaMain_008BCEE0 *m = static_cast<cLuaMain_008BCEE0 *>(*pp);
 	return &m->mgr;
 }
-
-
-
-
-
-
-
-
-
-
 
 #pragma code_seg(".text$008BCEE0")
 bool cLuaThreads_008BCEE0::Kill(lua_State_008BCEE0 *killer, int id)

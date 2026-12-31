@@ -1,8 +1,6 @@
 // span loop: 16-bit 565 destination = 16-bit 5-6-5 texture expanded to 8888 * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_00842990_00842990 { int bits; int stride; int w, h, f4, f5; };
-struct Fl_00842990_00842990 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
+#include "GZDrawSoftRender.h"
 
 __forceinline unsigned Pack565_00842990_00842990(unsigned c)
 {
@@ -17,8 +15,8 @@ __forceinline unsigned Blend565_00842990_00842990(unsigned d, unsigned s, unsign
 __forceinline unsigned Expand_00842990_00842990(unsigned v) { unsigned g = (v & 0x7e0) << 5; unsigned t = ((g + (g >> 6)) & 0xff00) + (((((v & 0xf800) + 0xff0000) << 5) + (v & 0x1f)) * 8); return t + ((t >> 5) & 0x70007); }
 
 #pragma code_seg(".text$00842990")
-extern "C" void __cdecl FUN_00842990_00842990(unsigned *spans, int count, SpanSurface_00842990_00842990 dst, SpanSurface_00842990_00842990 src,
-                                     Fl_00842990_00842990 fl)
+extern "C" void __cdecl FUN_00842990_00842990(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
+                                     cSpanImageInfo fl)
 {
     do {
         unsigned a = spans[0];
@@ -26,10 +24,10 @@ extern "C" void __cdecl FUN_00842990_00842990(unsigned *spans, int count, SpanSu
         spans += 2;
         unsigned x = a & 0xffff, y = a >> 16;
         unsigned short *d = (unsigned short *)(dst.bits + dst.stride * y) + x;
-        unsigned short *row = (unsigned short *)(((fl.dv * y + fl.v0) >> 16) * src.stride + src.bits);
-        unsigned u = fl.du * x + fl.u0;
+        unsigned short *row = (unsigned short *)(((fl.dv * y + fl.v) >> 16) * src.stride + src.bits);
+        unsigned u = fl.du * x + fl.u;
         for (int n = b - a; n != 0; --n) {
-            unsigned c = MulColor(Expand_00842990_00842990(row[u >> 16]), fl.col);
+            unsigned c = MulColor(Expand_00842990_00842990(row[u >> 16]), fl.color);
             *d = (unsigned short)Pack565_00842990_00842990(c);
             ++d;
             u += fl.du;

@@ -3,6 +3,7 @@
 // writes a property set as XML, one <Any<Type> key=".." type=".."> element per property.
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZOStream.h"
 
 extern const char *gXmlKeyAttr_0094286B;    // 0x00B16E7C ("key")
 extern const char *gXmlTypeAttr_0094286B;   // 0x00B16E80 ("type")
@@ -37,18 +38,6 @@ public:
 };
 
 // (the output stream: slot 17 writes raw bytes)
-class cIGZOStream_0094286B
-{
-public:
-	virtual void vfn_0x00_0094286B() = 0; virtual void vfn_0x04_0094286B() = 0; virtual void vfn_0x08_0094286B() = 0;
-	virtual void vfn_0x0c_0094286B() = 0; virtual void vfn_0x10_0094286B() = 0; virtual void vfn_0x14_0094286B() = 0;
-	virtual void vfn_0x18_0094286B() = 0; virtual void vfn_0x1c_0094286B() = 0; virtual void vfn_0x20_0094286B() = 0;
-	virtual void vfn_0x24_0094286B() = 0; virtual void vfn_0x28_0094286B() = 0; virtual void vfn_0x2c_0094286B() = 0;
-	virtual void vfn_0x30_0094286B() = 0; virtual void vfn_0x34_0094286B() = 0; virtual void vfn_0x38_0094286B() = 0;
-	virtual void vfn_0x3c_0094286B() = 0; virtual void vfn_0x40_0094286B() = 0;
-	virtual bool SetVoid(const void *data, uint32_t length) = 0;   // 0x44
-};
-
 // the key traits: a key is written as 0x%08x (the original calls this Sprintf through the vtable, unlike all
 // others in the function: the string arrives here as its interface)
 inline void KeyToString_0094286B(uint32_t key, cIGZString &out) { out.Sprintf("0x%08x", key); }
@@ -60,7 +49,7 @@ public:
 	virtual void vfn_0x04_0094286B();
 	virtual void vfn_0x08_0094286B();
 	virtual void vfn_0x0c_0094286B();
-	virtual bool Write(cIGZOStream_0094286B *out, cIGZPropertySet_0094286B *set, uint32_t flags);   // 0x10
+	virtual bool Write(cIGZOStream *out, cIGZPropertySet_0094286B *set, uint32_t flags);   // 0x10
 	void GetSetName_0094286B(cRZString *dst, const uint32_t *key);   // 0x00942D50
 };
 
@@ -74,7 +63,7 @@ enum
 };
 
 #pragma code_seg(".text$0094286B")
-bool cGZPropertySetSerializerXml_0094286B::Write(cIGZOStream_0094286B *out, cIGZPropertySet_0094286B *set, uint32_t)
+bool cGZPropertySetSerializerXml_0094286B::Write(cIGZOStream *out, cIGZPropertySet_0094286B *set, uint32_t)
 {
 	uint32_t key;
 	cIGZPropertyValue_0094286B *value;

@@ -7,6 +7,10 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt, fabs, sin, cos, atan2)
+#include "cS3DVector2.h"
+#include "cISC4AEMSEvents.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4VisualEffect.h"
 
 extern float kVectorDefault_005603F0;                // 00B22978, fill value of an unset vector component
 extern const float kUnitLength_005603F0;             // 00B0A0E8, 1.0f
@@ -82,14 +86,14 @@ struct cS3DMatrix3_005603F0
 };
 
 // TransformVector as in the matched 005A9150, 005A9820 and 005AA700, RotateY on the transform as in 0055ED10.
-struct cS3DTransform_005603F0
+struct cS3DTransform
 {
 	unsigned char changeCount;
 	unsigned char changeFlags;              // 1: moved, 4: rotated
 	cS3DMatrix3_005603F0 rotation;                   // +0x04
 	cS3DVector3_005603F0 position;                   // +0x28
 	float scale;                            // +0x34
-	__forceinline cS3DTransform_005603F0()
+	__forceinline cS3DTransform()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -147,25 +151,6 @@ public:
 	virtual bool GetPathIntersection(unsigned long pathKey, const cS3DVector3_005603F0 &position, const cS3DVector3_005603F0 &direction, float minCosine, cS3DVector3_005603F0 *point, unsigned long *adjacentKey, int *pointIndex);   // +0x9C
 };
 
-class cISC4NetworkOccupant_005603F0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
-	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
-	virtual void vfn_0xC0();
-	virtual cISC4PathInfo_005603F0 *GetPathInfo();   // +0xC4
-};
-
 // Smoothly changing value, member functions out of line.
 struct cSmoothedValue_005603F0
 {
@@ -176,27 +161,11 @@ struct cSmoothedValue_005603F0
 	float GetCurrent();                     // 0x004FA960
 };
 
-class cISC4VisualEffect_005603F0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void SetSourceTransform(const cS3DTransform_005603F0 &transform);   // +0x20
-};
-
-struct cS2DVector2_005603F0
-{
-	cS2DVector2_005603F0(float newX, float newY) : x(newX), y(newY) {}
-	cS2DVector2_005603F0 &operator=(const cS2DVector2_005603F0 &other) { x = other.x; y = other.y; return *this; }
-	void Set(float newX, float newY) { x = newX; y = newY; }
-	float x, y;
-};
-
 // Decal or light that follows the vehicle on the ground.
 struct tGroundMarker_005603F0
 {
-	cS2DVector2_005603F0 position;                   // +0x00
-	cS2DVector2_005603F0 velocity;                   // +0x08
+	cS3DVector2 position;                   // +0x00
+	cS3DVector2 velocity;                   // +0x08
 	float altitude;                         // +0x10
 	int field_0x14;
 	float angle;                            // +0x18
@@ -214,7 +183,7 @@ struct tAutomataStatePlayerDrive_005603F0
 	unsigned int damage;                    // +0x60
 	char pad_0x64[0x70 - 0x64];
 	tGroundMarker_005603F0 **marker;                 // +0x70
-	cISC4VisualEffect_005603F0 *effect;              // +0x74
+	cISC4VisualEffect *effect;              // +0x74
 	char pad_0x78[0x80 - 0x78];
 	float backward;                         // +0x80, as in 005591A0
 	char pad_0x84[0x8c - 0x84];
@@ -250,15 +219,7 @@ struct cAutomatonType_005603F0
 	}
 };
 
-class cISC4AEMSEvents_005603F0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10();
-	virtual void StartSound(int event);   // +0x14
-	virtual void EndSound(int event);   // +0x18
-};
-cISC4AEMSEvents_005603F0 *GetAEMSEvents_005603F0(); // 0x00602640
+cISC4AEMSEvents *GetAEMSEvents_005603F0(); // 0x00602640
 
 class cISC4DisasterGrid_005603F0
 {
@@ -339,7 +300,7 @@ public:
 	virtual bool DoPlayerDriveTick(float elapsed);   // +0x1CC
 	virtual void vfn_0x204(); virtual void vfn_0x208();
 	virtual void vfn_0x20C();
-	virtual void SetPath(cISC4NetworkOccupant_005603F0 *occupant, unsigned long pathKey, const tPathPoints_005603F0 *path, bool keepPosition);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned long pathKey, const tPathPoints_005603F0 *path, bool keepPosition);   // +0x210
 	virtual bool InterpolateAlongPath(float distance, const cS3DVector3_005603F0 &from, cS3DVector3_005603F0 &to, int *pointIndex, const tPathPoints_005603F0 *path, float *pathDistance);   // +0x214
 	virtual void vfn_0x218(); virtual void vfn_0x21C(); virtual void vfn_0x220(); virtual void vfn_0x224();
 	virtual void vfn_0x228(); virtual void vfn_0x22C(); virtual void vfn_0x230(); virtual void vfn_0x234();
@@ -351,16 +312,16 @@ public:
 	virtual void vfn_0x288(); virtual void vfn_0x28C(); virtual void vfn_0x290(); virtual void vfn_0x294();
 	virtual void vfn_0x298(); virtual void vfn_0x29C(); virtual void vfn_0x2A0(); virtual void vfn_0x2A4();
 	virtual void vfn_0x2A8();
-	virtual void GetEdgeFromVector(cISC4NetworkOccupant_005603F0 *occupant, const cS3DVector3_005603F0 &heading, unsigned char *exitSide, int flags);   // +0x2AC
+	virtual void GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3_005603F0 &heading, unsigned char *exitSide, int flags);   // +0x2AC
 	virtual void vfn_0x2B0(); virtual void vfn_0x2B4(); virtual void vfn_0x2B8(); virtual void vfn_0x2BC();
 	virtual void vfn_0x2C0(); virtual void vfn_0x2C4(); virtual void vfn_0x2C8(); virtual void vfn_0x2CC();
 	virtual void vfn_0x2D0(); virtual void vfn_0x2D4(); virtual void vfn_0x2D8(); virtual void vfn_0x2DC();
 	virtual void vfn_0x2E0(); virtual void vfn_0x2E4(); virtual void vfn_0x2E8();
-	virtual bool DoPlayerDriveOffRoadTick(float stepTime, tAutomataStatePlayerDrive_005603F0 *state, float distance, tAutomataPlayerDriveParams_005603F0 *tuning, cISC4NetworkOccupant_005603F0 *occupant);   // +0x2EC
+	virtual bool DoPlayerDriveOffRoadTick(float stepTime, tAutomataStatePlayerDrive_005603F0 *state, float distance, tAutomataPlayerDriveParams_005603F0 *tuning, cISC4NetworkOccupant *occupant);   // +0x2EC
 	virtual void vfn_0x2F0(); virtual void vfn_0x2F4();
 	virtual bool DoCollisionCheck(cS3DVector3_005603F0 &normal, float &force);   // +0x2F8
 	
-	cISC4NetworkOccupant_005603F0 *PlayerDriveGetNetwork(tAutomataStatePlayerDrive_005603F0 *state, bool *onRoad, const cS3DVector3_005603F0 &position, cS3DVector3_005603F0 *out);   // 0x0055C030
+	cISC4NetworkOccupant *PlayerDriveGetNetwork(tAutomataStatePlayerDrive_005603F0 *state, bool *onRoad, const cS3DVector3_005603F0 &position, cS3DVector3_005603F0 *out);   // 0x0055C030
 	float UpdateSpeed(tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning, bool startedBackward, bool onRoad, float elapsed);           // 0x0055EA20
 	const tPathPoints_005603F0 *FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3_005603F0 &position,
 	unsigned long *pathKey, int *pointIndex);   // 0x0055BF70
@@ -379,7 +340,7 @@ public:
 	char pad_0x98[0x1a0 - 0x98];
 	cSmoothedValue_005603F0 currentSpeed;                // +0x1a0
 	char pad_0x1b0[0x1ec - 0x1b0];
-	cRZAutoRefCount<cISC4NetworkOccupant_005603F0> currentOccupant;      // +0x1ec
+	cRZAutoRefCount<cISC4NetworkOccupant> currentOccupant;      // +0x1ec
 	cRZAutoRefCount<cISC4PathInfo_005603F0> currentPathInfo;             // +0x1f0
 	unsigned long currentPathKey;                    // +0x1f4
 	const tPathPoints_005603F0 *currentPath;             // +0x1f8
@@ -443,7 +404,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 
 	bool hasDestination = state->destination != kNoDestination_005603F0;
 	bool onRoad;
-	cISC4NetworkOccupant_005603F0 *occupant = PlayerDriveGetNetwork(state, &onRoad, frontHitch, 0);
+	cISC4NetworkOccupant *occupant = PlayerDriveGetNetwork(state, &onRoad, frontHitch, 0);
 	bool offRoad = hasDestination ? !onRoad : !occupant;
 	if (offRoad != state->offRoad)
 	{
@@ -468,7 +429,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 		}
 
 		cS3DVector3_005603F0 heading = direction;
-		cS3DTransform_005603F0 steering;
+		cS3DTransform steering;
 		steering.RotateY(state->steeringAngle);
 		steering.TransformVector(heading);
 		cS3DVector3_005603F0 center;
@@ -478,7 +439,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 		if (CheckAutomataFlag(0x2000) || frontHitch == kNoDirection_005603F0)
 		{
 			// back on the road: look for the path nearest to the vehicle
-			cISC4PathInfo_005603F0 *pathInfo = occupant->GetPathInfo();
+			cISC4PathInfo_005603F0 *pathInfo = reinterpret_cast<cISC4PathInfo_005603F0 *>(occupant->GetPathInfo());
 			unsigned long pathKey = 0;
 			const tPathPoints_005603F0 *path = 0;
 			unsigned char exitSide = 0xff;
@@ -617,14 +578,14 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 
 	if (state->effect)
 	{
-		cS3DTransform_005603F0 transform;
+		cS3DTransform transform;
 		transform.SetPosition(position);
 		state->effect->SetSourceTransform(transform);
 	}
 	if (state->marker && *state->marker)
 	{
 		tGroundMarker_005603F0 *marker = *state->marker;
-		marker->position = cS2DVector2_005603F0(position.x, position.z);
+		marker->position = cS3DVector2(position.x, position.z);
 		marker->angle = -(float)atan2(direction.x, direction.z);
 		marker->altitude = marker->height + position.y;
 		marker->velocity.Set(pathSpeed * direction.x * 1000.0f, pathSpeed * direction.z * 1000.0f);

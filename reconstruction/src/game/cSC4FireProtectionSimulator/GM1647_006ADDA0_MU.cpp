@@ -1,12 +1,12 @@
 //@@block 006ADDA0
+#include "SC4Point.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4  V1 V1 V1
 typedef unsigned int uint;
 void rzfree_006ADDA0(void* p);
-struct Pt_006ADDA0 { float x, y; };
-struct PVec_006ADDA0 { Pt_006ADDA0* b; Pt_006ADDA0* e; Pt_006ADDA0* c; void Insert(Pt_006ADDA0* pos, const Pt_006ADDA0* v, char* tag, int a, int d); };
+struct PVec_006ADDA0 { SC4Point<float>* b; SC4Point<float>* e; SC4Point<float>* c; void Insert(SC4Point<float>* pos, const SC4Point<float>* v, char* tag, int a, int d); };
 struct Key3_006ADDA0 { uint a, b, c;  };
 struct Curve_006ADDA0 {
     char pad_0xad[0x10];
@@ -38,7 +38,7 @@ void Fire_006ADDA0::ReadTunables()
     PVec_006ADDA0 v1;
     PVec_006ADDA0 v2;
     {
-        Pt_006ADDA0 pt;
+        SC4Point<float> pt;
         char tag;
         m34 = 2;
         m38 = 0x32;
@@ -52,7 +52,7 @@ void Fire_006ADDA0::ReadTunables()
         pt.y = 100.0f;
         if (v1.e != v1.c)
         {
-            Pt_006ADDA0* q = v1.e;
+            SC4Point<float>* q = v1.e;
             if (q != 0)
             {
                 q->x = 100.0f;
@@ -68,7 +68,7 @@ void Fire_006ADDA0::ReadTunables()
         pt.y = 110.0f;
         if (v1.e != v1.c)
         {
-            Pt_006ADDA0* q = v1.e;
+            SC4Point<float>* q = v1.e;
             if (q != 0)
             {
                 q->x = 120.0f;
@@ -95,7 +95,7 @@ void Fire_006ADDA0::ReadTunables()
         pt.y = 100.0f;
         if (v2.e != v2.c)
         {
-            Pt_006ADDA0* q = v2.e;
+            SC4Point<float>* q = v2.e;
             if (q != 0)
             {
                 q->x = 100.0f;

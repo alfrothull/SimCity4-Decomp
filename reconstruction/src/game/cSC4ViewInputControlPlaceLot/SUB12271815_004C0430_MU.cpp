@@ -3,6 +3,9 @@
 #include <vector>
 #include <hash_set>
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -37,27 +40,10 @@ private:
 };
 
 extern float gZero_004C1740;                                // 0x00B2183C
-struct cS3DVector3_004C0430
-{
-    float x, y, z;
-    cS3DVector3_004C0430() : x(gZero_004C1740), y(gZero_004C1740), z(gZero_004C1740) {}
-    cS3DVector3_004C0430(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 struct tCellRect_004C0430
 {
     int left, top, right, bottom;
     tCellRect_004C0430(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : p(0) {}
-    ~cRZAutoRefCount()
-    {
-        if (p)
-            p->Release();
-    }
-    T *p;
 };
 class cSC4Material_004C0430
 {
@@ -66,8 +52,9 @@ public:
 };
 struct cPreviewProp_004C0430
 {
+	cPreviewProp_004C0430() : position(gZero_004C1740) { }
     uint8_t orientation;
-    cS3DVector3_004C0430 position;
+    cS3DVector3 position;
     cIGZUnknown_004C0430 *occupant;
 };
 typedef std::vector<cRZAutoRefCount<cIGZUnknown_004C0430> > EffectVector_004C0430;
@@ -91,7 +78,7 @@ private:
     cIGZUnknown_004C0430 *mpBuildings;    // +0x68
     std::vector<uint32_t> mBuildingIDs;           // +0x6c
     tCellRect_004C0430 mHoverCells;                         // +0x78
-    cS3DVector3_004C0430 mShownPosition;                    // +0x88
+    cS3DVector3 mShownPosition;                    // +0x88
     bool mShownPlaceable, mShownState;             // +0x94
     cRZString mToolTip;                            // +0x98
     cSC4LocalGridHelper_004C0430 mGridHelper;               // +0xac
@@ -101,7 +88,7 @@ private:
     cRZAutoRefCount<cSC4Material_004C0430> mFootprint;      // +0x100
     float mFootprintSize;                          // +0x104
     uint8_t mBuildingOrientation;                  // +0x108
-    cS3DVector3_004C0430 mBuildingPosition;                 // +0x10c
+    cS3DVector3 mBuildingPosition;                 // +0x10c
     bool mEffectShown;                             // +0x118
     float mStrength, mRadius;                      // +0x11c
     uint32_t mCoverageCategories;                  // +0x124
@@ -115,14 +102,7 @@ private:
 };
 
 #pragma code_seg(".text$004C0430")
-cSC4ViewInputControlPlaceLot_004C0430::cSC4ViewInputControlPlaceLot_004C0430(uint32_t mode, uint32_t lotID, uint32_t buildingID, bool flag)
-    : mMode(mode), mLotID(lotID), mBuildingID(buildingID),
-      mOrientation(0), mPlacedOrientation(0), mShownOrientation(-1), mCursorX(0), mCursorY(0), mpLotConfigurations(0), mFlag50(flag),
-      mpBuildings(0), mHoverCells(0, 0, -1, -1),
-      mShownPosition(0.0f, -3.4028235e38f, 0.0f), mShownPlaceable(false), mShownState(false),
-      mFootprintSize(0.0f), mBuildingOrientation(0), mEffectShown(false), mStrength(0.0f), mRadius(0.0f), mCoverageCategories(0),
-      mLotCost(-100000), mCost(-100000), mPushedView(0), mIsNetworkLot(false), mMaxCount(1000)
-{
+cSC4ViewInputControlPlaceLot_004C0430::cSC4ViewInputControlPlaceLot_004C0430(uint32_t mode, uint32_t lotID, uint32_t buildingID, bool flag) : mMode(mode), mLotID(lotID), mBuildingID(buildingID), mOrientation(0), mPlacedOrientation(0), mShownOrientation(-1), mCursorX(0), mCursorY(0), mpLotConfigurations(0), mFlag50(flag), mpBuildings(0), mHoverCells(0, 0, -1, -1), mShownPosition(0.0f, -3.4028235e38f, 0.0f), mShownPlaceable(false), mShownState(false), mFootprintSize(0.0f), mBuildingOrientation(0), mBuildingPosition(gZero_004C1740), mEffectShown(false), mStrength(0.0f), mRadius(0.0f), mCoverageCategories(0), mLotCost(-100000), mCost(-100000), mPushedView(0), mIsNetworkLot(false), mMaxCount(1000) {
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

@@ -1,28 +1,11 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
 
-class cIGZMessage2_0073AC90;
-class cIGZMessageTarget2_0073AC90 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_0073AC90 *message) = 0;
-};
-class cIGZMessageServer2_0073AC90 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0073AC90() = 0;
-	virtual void vfn_0x10_0073AC90() = 0;
-	virtual void vfn_0x14_0073AC90() = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget2_0073AC90 *target, uint32_t messageId) = 0;   // +0x18
-};
-extern cIGZMessageServer2_0073AC90 *DAT_00b43ccc_0073AC90;
-
-struct cS3DVector3_0073AC90
-{
-	float x, y, z;
-	cS3DVector3_0073AC90 &operator=(const cS3DVector3_0073AC90 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
+extern cIGZMessageServer2 *DAT_00b43ccc_0073AC90;
 
 class cOverlayTexture_0073AC90
 {
@@ -40,7 +23,7 @@ struct tOverlay_0073AC90                                      // 0xB4 bytes
 struct tOverlayDecal_0073AC90                                 // 0x30 bytes, as in the integrated 0x00735D10
 {
 	int field_0x00;
-	cS3DVector3_0073AC90 field_0x04, field_0x10, field_0x1c;
+	cS3DVector3 field_0x04, field_0x10, field_0x1c;
 	float field_0x28, field_0x2c;
 };
 
@@ -66,7 +49,7 @@ public:
 	char pad_0x04[0xc];
 };
 
-class cSTEOverlayManager_0073AC90 : public cISTEOverlayManager_0073AC90, public cIGZMessageTarget2_0073AC90
+class cSTEOverlayManager_0073AC90 : public cISTEOverlayManager_0073AC90, public cIGZMessageTarget2
 {
 public:
 	void Shutdown();

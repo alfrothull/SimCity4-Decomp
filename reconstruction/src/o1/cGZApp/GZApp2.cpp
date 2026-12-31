@@ -6,21 +6,9 @@
 // through the cRZSystemService base's cRZUnknown (RemoveRef, a virtual call).
 #include "cRZString.h"
 #include "cRZUnknown.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
+#include "cIGZApp.h"
+#include "cIGZCOM.h"
+#include "cIGZSystemService.h"
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknown
 {
@@ -39,8 +27,8 @@ public:
 	virtual void SetServiceRunning(bool running);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
 	virtual int32_t GetServiceTickPriority();
 
 protected:
@@ -50,25 +38,7 @@ protected:
 	bool running;              // +0x18
 };
 
-
 class cIGZFramework;
-
-class cIGZApp : public cIGZUnknown
-{
-public:
-	virtual cIGZSystemService *AsIGZSystemService() = 0;
-	virtual bool AddApplicationService(cIGZSystemService *service) = 0;
-	virtual const char *ModuleName() = 0;
-	virtual bool PreFrameWorkInit() = 0;
-	virtual bool PostFrameWorkInit() = 0;
-	virtual bool GZRun() = 0;
-	virtual bool PreFrameWorkShutdown() = 0;
-	virtual cIGZFramework *FrameWork() = 0;
-	virtual void AddDynamicLibrariesHere() = 0;
-	virtual void AddCOMDirectorsHere() = 0;
-	virtual void AddApplicationServicesHere() = 0;
-	virtual bool LoadRegistry() = 0;
-};
 
 class cGZApp : public cRZSystemService, public cIGZApp
 {
@@ -87,7 +57,7 @@ public:
 	virtual bool PostFrameWorkInit();
 	virtual bool GZRun();
 	virtual bool PreFrameWorkShutdown();
-	virtual cIGZFramework *FrameWork();
+	virtual cIGZFrameWork *FrameWork();
 	virtual void AddDynamicLibrariesHere();
 	virtual void AddCOMDirectorsHere();
 	virtual void AddApplicationServicesHere();
@@ -95,10 +65,6 @@ public:
 
 protected:
 	cRZString moduleName;   // +0x20
-};
-
-class cIGZCOM : public cIGZUnknown
-{
 };
 
 // layout: cIGZCOM +0x00, cRZSystemService +0x04

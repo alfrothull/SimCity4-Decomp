@@ -1,4 +1,5 @@
 //@@block 00803E10
+#include "cS3DVector3.h"
 #undef VP_
 #undef VP
 #undef V1
@@ -9,17 +10,10 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct V380_00803E10 {
-    float x, y, z;
-    V380_00803E10() {}
-    V380_00803E10(float a, float b, float c) : x(a), y(b), z(c) {}
-    __forceinline V380_00803E10 operator-() const { return V380_00803E10(-x, -y, -z); }
-    V380_00803E10 &operator=(const V380_00803E10 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct M380_00803E10 {
-    V380_00803E10 r[3];
+    cS3DVector3 r[3];
     M380_00803E10() {}
-    M380_00803E10(const V380_00803E10 &a, const V380_00803E10 &b, const V380_00803E10 &c) { r[0] = a; r[1] = b; r[2] = c; }
+    M380_00803E10(const cS3DVector3 &a, const cS3DVector3 &b, const cS3DVector3 &c) { r[0] = a; r[1] = b; r[2] = c; }
     M380_00803E10 &operator=(const M380_00803E10 &o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; return *this; }
     M380_00803E10(const M380_00803E10 &o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; }
     __forceinline M380_00803E10 operator-() const { return M380_00803E10(-r[0], -r[1], -r[2]); }
@@ -27,7 +21,7 @@ struct M380_00803E10 {
 struct Xf80_00803E10 {
     unsigned char cnt, fl;
     M380_00803E10 m;
-    V380_00803E10 t;
+    cS3DVector3 t;
     float sc;
 };
 struct Ob80_00803E10 { V4 V4 V1 virtual void GetXf(Xf80_00803E10 *); };
@@ -36,7 +30,7 @@ struct MeshState80_00803E10 { char pad_0x0[4]; unsigned short flags; };
 struct Ms80_00803E10 { V4 virtual VB80_00803E10 **Mesh(unsigned); V1 virtual MeshState80_00803E10 *Get(int); };
 struct Ld80_00803E10 { V16 V4 V4 V1 V1 V1 virtual void Light(int, void *, int, char *, int, M380_00803E10 *); };
 struct FV80_00803E10 { unsigned **b, **e, **c; unsigned size() const { return e - b; } unsigned *operator[](unsigned i) const { return b[i]; } };
-struct Rng80_00803E10 { V380_00803E10 *b, *e, *c; int size() const { return e - b; } };
+struct Rng80_00803E10 { cS3DVector3 *b, *e, *c; int size() const { return e - b; } };
 unsigned __cdecl GDExpandVertexFormat80_00803E10(int);
 struct Proc80_00803E10 {
     Ob80_00803E10 *obj;

@@ -2,14 +2,10 @@
 // occupant) and starts it.
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cISC4Lot.h"
+#include "cISC4Occupant.h"
 
-struct cS3DVector3_00516850
-{
-	float x, y, z;
-	cS3DVector3_00516850() {}
-	float &operator[](int axis) { return (&x)[axis]; }
-	cS3DVector3_00516850(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 // Cell coordinates, both ends included.
 struct cSC4CellRect_00516850
 {
@@ -18,28 +14,13 @@ struct cSC4CellRect_00516850
 	int Height() const { return bottom - top + 1; }
 };
 
-class cISC4Lot_00516850
-{
-public:
-	virtual void vfn_0x00_00516850(); virtual void vfn_0x04_00516850(); virtual void vfn_0x08_00516850(); virtual void vfn_0x0c_00516850(); virtual void vfn_0x10_00516850();
-	virtual void vfn_0x14_00516850(); virtual void vfn_0x18_00516850(); virtual void vfn_0x1c_00516850(); virtual void vfn_0x20_00516850(); virtual void vfn_0x24_00516850();
-	virtual void vfn_0x28_00516850(); virtual void vfn_0x2c_00516850(); virtual void vfn_0x30_00516850(); virtual void vfn_0x34_00516850();
-	virtual void GetBoundingRect(cSC4CellRect_00516850 *bounds);   // +0x38
-};
-class cISC4Occupant_00516850
-{
-public:
-	virtual void vfn_0x00_00516850(); virtual void vfn_0x04_00516850(); virtual void vfn_0x08_00516850(); virtual void vfn_0x0c_00516850(); virtual void vfn_0x10_00516850();
-	virtual void vfn_0x14_00516850(); virtual void vfn_0x18_00516850(); virtual void vfn_0x1c_00516850();
-	virtual void GetPosition(cS3DVector3_00516850 *position);   // +0x20
-};
 class cISC4LotManager_00516850
 {
 public:
 	virtual void vfn_0x00_00516850(); virtual void vfn_0x04_00516850(); virtual void vfn_0x08_00516850(); virtual void vfn_0x0c_00516850(); virtual void vfn_0x10_00516850();
 	virtual void vfn_0x14_00516850(); virtual void vfn_0x18_00516850(); virtual void vfn_0x1c_00516850(); virtual void vfn_0x20_00516850(); virtual void vfn_0x24_00516850();
 	virtual void vfn_0x28_00516850(); virtual void vfn_0x2c_00516850(); virtual void vfn_0x30_00516850(); virtual void vfn_0x34_00516850();
-	virtual cISC4Lot_00516850 *GetOccupantLot(cISC4Occupant_00516850 *occupant);   // +0x38
+	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
 };
 class cISC4City_00516850
 {
@@ -98,9 +79,9 @@ public:
 private:
 	int field_0x04;
 	bool mInitialized;            // +0x08
-	cISC4Occupant_00516850 *mOccupant;     // +0x0c
+	cISC4Occupant *mOccupant;     // +0x0c
 	int field_0x10;
-	cS3DVector3_00516850 mPosition;        // +0x14
+	cS3DVector3 mPosition;        // +0x14
 	int field_0x20;
 	bool field_0x24, field_0x25, field_0x26, field_0x27;
 	char pad_0x28[0x24];
@@ -121,11 +102,11 @@ bool cSC4AutomataController_00516850::Init()
 		if (CheckFlag_00516850(0x20))
 		{
 			cISC4LotManager_00516850 *lots = gCity_00516850->GetLotManager();
-			cISC4Lot_00516850 *lot;
+			cISC4Lot *lot;
 			if (lots && mOccupant && (lot = lots->GetOccupantLot(mOccupant)) != 0)
 			{
 				cSC4CellRect_00516850 bounds;
-				lot->GetBoundingRect(&bounds);
+				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 				float width = bounds.Width() * 16, depth = bounds.Height() * 16;
 				width *= 0.5f;
 				depth *= 0.5f;
@@ -135,7 +116,7 @@ bool cSC4AutomataController_00516850::Init()
 					mPosition[1] = gTerrain_00516850->GetAltitude(mPosition[0], mPosition[2]);
 				else if (mOccupant)
 				{
-					cS3DVector3_00516850 position(DAT_00b227cc_00516850, DAT_00b227cc_00516850, DAT_00b227cc_00516850);
+					cS3DVector3 position(DAT_00b227cc_00516850, DAT_00b227cc_00516850, DAT_00b227cc_00516850);
 					mOccupant->GetPosition(&position);
 					mPosition[1] = position.y;
 				}

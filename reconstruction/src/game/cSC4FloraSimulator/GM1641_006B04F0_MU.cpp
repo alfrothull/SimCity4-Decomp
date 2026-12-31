@@ -1,14 +1,14 @@
 //@@block 006B04F0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct V3_9_006B04F0 { float x, y, z; };
-struct Obj9_006B04F0 { V4 V4 V1 V1 virtual void GetBBox(V3_9_006B04F0* mn, V3_9_006B04F0* mx); };
+struct Obj9_006B04F0 { V4 V4 V1 V1 virtual void GetBBox(cS3DVector3* mn, cS3DVector3* mx); };
 struct Chk9_006B04F0 { V1 V1 V1 virtual bool Check(Obj9_006B04F0* p); };
 struct Self9_006B04F0 {
-    V16 V4 V1 virtual void Query_006B04F0(V3_9_006B04F0* mn, V3_9_006B04F0* mx, int f);
+    V16 V4 V1 virtual void Query_006B04F0(cS3DVector3* mn, cS3DVector3* mx, int f);
     char pad_0xad[0x24]; Chk9_006B04F0* chk;
     void F(Obj9_006B04F0* p, unsigned msg);
 };
@@ -28,7 +28,7 @@ void Self9_006B04F0::F(Obj9_006B04F0* p, unsigned msg)
         }
         d = 0.0f;
     }
-    struct { V3_9_006B04F0 mn; V3_9_006B04F0 mx; } bx;
+    struct { cS3DVector3 mn; cS3DVector3 mx; } bx;
     bx.mn.x = 1.0f;
     bx.mn.y = 1.0f;
     bx.mn.z = 1.0f;

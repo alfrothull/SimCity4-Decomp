@@ -2,24 +2,12 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWinGrid.h"
+#include "cISC4LotConfiguration.h"
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
-};
-struct cGridCell_00480D10 { int column, row; };
+struct CellCoordinates { int column, row; };
 
 class cIGZWinCheckBox_00480D10
 {
@@ -49,123 +37,6 @@ public:
 	virtual void vfn_0x1c_00480D10();
 	virtual int GetValue();   // 0x20
 	virtual void SetValue(int value);   // 0x24
-};
-class cIGZWinGrid_00480D10
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual void vfn_0x14_00480D10();
-	virtual void vfn_0x18_00480D10();
-	virtual void vfn_0x1c_00480D10();
-	virtual void vfn_0x20_00480D10();
-	virtual void vfn_0x24_00480D10();
-	virtual void vfn_0x28_00480D10();
-	virtual void vfn_0x2c_00480D10();
-	virtual void vfn_0x30_00480D10();
-	virtual void vfn_0x34_00480D10();
-	virtual void vfn_0x38_00480D10();
-	virtual void vfn_0x3c_00480D10();
-	virtual void vfn_0x40_00480D10();
-	virtual void vfn_0x44_00480D10();
-	virtual void vfn_0x48_00480D10();
-	virtual void vfn_0x4c_00480D10();
-	virtual void vfn_0x50_00480D10();
-	virtual void vfn_0x54_00480D10();
-	virtual void vfn_0x58_00480D10();
-	virtual void vfn_0x5c_00480D10();
-	virtual void vfn_0x60_00480D10();
-	virtual void vfn_0x64_00480D10();
-	virtual void vfn_0x68_00480D10();
-	virtual void vfn_0x6c_00480D10();
-	virtual void vfn_0x70_00480D10();
-	virtual void vfn_0x74_00480D10();
-	virtual void ActLikeAListbox(int count, int width, int flags);   // 0x78
-	virtual void vfn_0x7c_00480D10();
-	virtual void vfn_0x80_00480D10();
-	virtual void vfn_0x84_00480D10();
-	virtual void vfn_0x88_00480D10();
-	virtual void vfn_0x8c_00480D10();
-	virtual void vfn_0x90_00480D10();
-	virtual void vfn_0x94_00480D10();
-	virtual void vfn_0x98_00480D10();
-	virtual void vfn_0x9c_00480D10();
-	virtual void vfn_0xa0_00480D10();
-	virtual void GetSelections(cGridCell_00480D10* cells, int& count);   // 0xa4
-	virtual void vfn_0xa8_00480D10();
-	virtual void vfn_0xac_00480D10();
-	virtual void AddCellToSelection(int column, int row, bool select);   // 0xb0
-	virtual void vfn_0xb4_00480D10();
-	virtual void ClearSelection();   // 0xb8
-	virtual void vfn_0xbc_00480D10();
-	virtual void vfn_0xc0_00480D10();
-	virtual void vfn_0xc4_00480D10();
-	virtual void vfn_0xc8_00480D10();
-	virtual void vfn_0xcc_00480D10();
-	virtual void vfn_0xd0_00480D10();
-	virtual void vfn_0xd4_00480D10();
-	virtual void vfn_0xd8_00480D10();
-	virtual void vfn_0xdc_00480D10();
-	virtual void vfn_0xe0_00480D10();
-	virtual void vfn_0xe4_00480D10();
-	virtual void vfn_0xe8_00480D10();
-	virtual void vfn_0xec_00480D10();
-	virtual void vfn_0xf0_00480D10();
-	virtual void vfn_0xf4_00480D10();
-	virtual void vfn_0xf8_00480D10();
-	virtual void vfn_0xfc_00480D10();
-	virtual void vfn_0x100_00480D10();
-	virtual void vfn_0x104_00480D10();
-	virtual void vfn_0x108_00480D10();
-	virtual void vfn_0x10c_00480D10();
-	virtual void vfn_0x110_00480D10();
-	virtual void vfn_0x114_00480D10();
-	virtual void vfn_0x118_00480D10();
-	virtual void vfn_0x11c_00480D10();
-	virtual void vfn_0x120_00480D10();
-	virtual void vfn_0x124_00480D10();
-	virtual void vfn_0x128_00480D10();
-	virtual void vfn_0x12c_00480D10();
-	virtual void vfn_0x130_00480D10();
-	virtual void vfn_0x134_00480D10();
-	virtual void vfn_0x138_00480D10();
-	virtual void vfn_0x13c_00480D10();
-	virtual void vfn_0x140_00480D10();
-	virtual void vfn_0x144_00480D10();
-	virtual void vfn_0x148_00480D10();
-	virtual void vfn_0x14c_00480D10();
-	virtual void vfn_0x150_00480D10();
-	virtual void vfn_0x154_00480D10();
-	virtual void vfn_0x158_00480D10();
-	virtual void vfn_0x15c_00480D10();
-	virtual void vfn_0x160_00480D10();
-	virtual void vfn_0x164_00480D10();
-	virtual void vfn_0x168_00480D10();
-	virtual void vfn_0x16c_00480D10();
-	virtual void vfn_0x170_00480D10();
-	virtual void vfn_0x174_00480D10();
-	virtual void vfn_0x178_00480D10();
-	virtual void vfn_0x17c_00480D10();
-	virtual void vfn_0x180_00480D10();
-	virtual void vfn_0x184_00480D10();
-	virtual void vfn_0x188_00480D10();
-	virtual void vfn_0x18c_00480D10();
-	virtual void vfn_0x190_00480D10();
-	virtual void vfn_0x194_00480D10();
-	virtual void vfn_0x198_00480D10();
-	virtual void vfn_0x19c_00480D10();
-	virtual void vfn_0x1a0_00480D10();
-	virtual void vfn_0x1a4_00480D10();
-	virtual void vfn_0x1a8_00480D10();
-	virtual void vfn_0x1ac_00480D10();
-	virtual void vfn_0x1b0_00480D10();
-	virtual void vfn_0x1b4_00480D10();
-	virtual void vfn_0x1b8_00480D10();
-	virtual void vfn_0x1bc_00480D10();
-	virtual void SetCellTextValue(int column, int row, const char* text, uint32_t length, bool redraw, int flags);   // 0x1c0
 };
 class cIGZWin
 {
@@ -269,26 +140,7 @@ public:
 	virtual void vfn_0x24_00480D10();
 	virtual void BeginDialog(cIGZWin* dialog, bool modal);   // 0x28
 };
-class cISC4LotConfiguration_00480D10
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual void vfn_0x14_00480D10();
-	virtual void vfn_0x18_00480D10();
-	virtual void vfn_0x1c_00480D10();
-	virtual float GetMaximumSlope();   // 0x20
-	virtual float GetMinimumSlope();   // 0x24
-	virtual float GetMaximumSlopeBeforeFoundation();   // 0x28
-	virtual uint8_t GetGrowthStage();   // 0x2c
-	virtual void vfn_0x30_00480D10();
-	virtual void vfn_0x34_00480D10();
-	virtual bool IsCompatibleWithWater();   // 0x38
-};
-class cSC4LotConfiguration_00480D10 : public cISC4LotConfiguration_00480D10
+class cSC4LotConfiguration_00480D10 : public cISC4LotConfiguration
 {
 public:
 	char pad_0x04[0x2c];
@@ -339,9 +191,9 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 		cIGZWinNumberEdit_00480D10* maxSlopeEdit = 0;
 		cIGZWinNumberEdit_00480D10* minSlopeEdit = 0;
 		cIGZWinNumberEdit_00480D10* growthStageEdit = 0;
-		cIGZWinGrid_00480D10* zoneGrid = 0;
-		cIGZWinGrid_00480D10* wealthGrid = 0;
-		cIGZWinGrid_00480D10* purposeGrid = 0;
+		cIGZWinGrid* zoneGrid = 0;
+		cIGZWinGrid* wealthGrid = 0;
+		cIGZWinGrid* purposeGrid = 0;
 		cIGZWinCheckBox_00480D10* roadBoxes[4] = { 0, 0, 0, 0 };
 
 		if (dialog->GetChildAs(0x294053db, 0x8810, (void**)&waterBox))
@@ -556,20 +408,20 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 		if (command == 0x42b7c356)
 		{
 			accepted = true;
-			cGridCell_00480D10 cells[32];
+			CellCoordinates cells[32];
 			int count;
 			count = 32;
-			zoneGrid->GetSelections(cells, count);
+			zoneGrid->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
 			std::fill(mLotConfiguration->zoneTypes.begin(), mLotConfiguration->zoneTypes.end(), false);
 			for (int i = 0; i < count; i++)
 				mLotConfiguration->zoneTypes[cells[i].row + 1] = true;
 			count = 32;
-			wealthGrid->GetSelections(cells, count);
+			wealthGrid->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
 			std::fill(mLotConfiguration->wealthTypes.begin(), mLotConfiguration->wealthTypes.end(), false);
 			for (int i = 0; i < count; i++)
 				mLotConfiguration->wealthTypes[cells[i].row + 1] = true;
 			count = 32;
-			purposeGrid->GetSelections(cells, count);
+			purposeGrid->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
 			std::fill(mLotConfiguration->purposeTypes.begin(), mLotConfiguration->purposeTypes.end(), false);
 			for (int i = 0; i < count; i++)
 				mLotConfiguration->purposeTypes[cells[i].row + 1] = true;

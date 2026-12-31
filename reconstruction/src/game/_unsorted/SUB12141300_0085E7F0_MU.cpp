@@ -1,13 +1,13 @@
-struct Surf_0085E7F0 { int p; int pitch; unsigned w, h; int e, f; };
-struct ARGB_0085E7F0 { unsigned a, r, g, b; };
-__forceinline void Unpack4444_0085E7F0(ARGB_0085E7F0 &p, unsigned c)
+#include "GZDrawSoftRender.h"
+
+__forceinline void Unpack4444_0085E7F0(cPixelChannels &p, unsigned c)
 {
-    ARGB_0085E7F0 q;
+    cPixelChannels q;
     q.a = (c >> 8) & 0xf0; q.r = (c >> 4) & 0xf0; q.g = c & 0xf0; q.b = (c << 4) & 0xf0;
     p.a = (q.a >> 4) + q.a; p.r = (q.r >> 4) + q.r; p.g = (q.g >> 4) + q.g; p.b = (q.b >> 4) + q.b;
 }
 #pragma code_seg(".text$0085E7F0")
-void FUN_0085e7f0_0085E7F0(unsigned *r, int n, Surf_0085E7F0 ds, Surf_0085E7F0 ss)
+void FUN_0085e7f0_0085E7F0(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSurfaceDesc ss)
 {
     do {
         unsigned a = r[0];
@@ -15,10 +15,10 @@ void FUN_0085e7f0_0085E7F0(unsigned *r, int n, Surf_0085E7F0 ds, Surf_0085E7F0 s
         unsigned x = a & 0xffff;
         unsigned y = a >> 16;
         r += 2;
-        unsigned char *d = (unsigned char *)(ds.pitch * y + ds.p) + x;
-        unsigned short *s = (unsigned short *)(ss.pitch * y + ss.p) + x;
+        unsigned char *d = (unsigned char *)(ds.stride * y + ds.bits) + x;
+        unsigned short *s = (unsigned short *)(ss.stride * y + ss.bits) + x;
         for (int c = b - a; c; --c) {
-            ARGB_0085E7F0 p; Unpack4444_0085E7F0(p, *s++);
+            cPixelChannels p; Unpack4444_0085E7F0(p, *s++);
             *d++ = (unsigned char)p.a;
         }
     } while (--n);

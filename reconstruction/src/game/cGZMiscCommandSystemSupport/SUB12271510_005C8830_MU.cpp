@@ -7,6 +7,11 @@
 #include <string>
 #include "cIGZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZDate.h"
+#include "cRZRandom.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZCheatCodeManager.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -83,13 +88,8 @@ public:
 	virtual void SetDebugOutput(int mode);   // +0x74
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_005C8830 {
-	virtual void vfn_0x00_005C8830(); virtual void vfn_0x04_005C8830(); virtual void vfn_0x08_005C8830();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_005C8830 { cIGZAllocatorService_005C8830 *p; ~AllocHold_005C8830(); };   // 0x411870
-extern cIGZAllocatorService_005C8830 *gOccupantListAllocService_005C8830;   // 0xB207E4
+struct AllocHold_005C8830 { cIGZAllocatorService *p; ~AllocHold_005C8830(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_005C8830;   // 0xB207E4
 
 template <class T> class ListAlloc_005C8830
 {
@@ -103,7 +103,7 @@ public:
 	template <class U> ListAlloc_005C8830(const ListAlloc_005C8830<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_005C8830 *Service_005C8830()
+	static cIGZAllocatorService *Service_005C8830()
 	{
 		if (gOccupantListAllocService_005C8830 == 0)
 		{
@@ -314,11 +314,6 @@ public:
 	~cLuaScriptServerPtr_005C8830();   // 0x004495C0
 	cIGZLuaScriptServer_005C8830 *p;
 };
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cIGZPersistDBSegment_005C8830 : public cIGZUnknown
 {
 public:
@@ -345,18 +340,6 @@ public:
 	virtual void vfn_0x70_005C8830(); virtual void vfn_0x74_005C8830(); virtual void vfn_0x78_005C8830(); virtual void vfn_0x7c_005C8830();
 	virtual bool FindDBSegment(const cGZPersistResourceKey &key, void **segment);   // +0x80
 };
-// names as in the class table of cGZCheatCodeManager (0x00ACFCD0)
-class cIGZCheatCodeManager_005C8830
-{
-public:
-	virtual void vfn_0x00_005C8830(); virtual void vfn_0x04_005C8830(); virtual void vfn_0x08_005C8830(); virtual void vfn_0x0c_005C8830();
-	virtual void vfn_0x10_005C8830(); virtual void vfn_0x14_005C8830(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20_005C8830(); virtual void vfn_0x24_005C8830(); virtual void vfn_0x28_005C8830(); virtual void vfn_0x2c_005C8830();
-	virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830(); virtual void vfn_0x38_005C8830(); virtual void vfn_0x3c_005C8830();
-	virtual void vfn_0x40_005C8830(); virtual void vfn_0x44_005C8830(); virtual void vfn_0x48_005C8830(); virtual void vfn_0x4c_005C8830();
-	virtual void vfn_0x50_005C8830(); virtual void vfn_0x54();
-	virtual bool DoDefaultCheatCodeProcessing(const cIGZString &text, uint32_t &cheatID);   // +0x58
-};
 // names as in the class table of cGZCommandServer (0x00AD17A0)
 class cIGZCommandServer_005C8830
 {
@@ -378,25 +361,6 @@ public:
 	virtual void vfn_0x10_005C8830();
 	virtual bool AddNotification(cGZMiscCommandSystemSupport_005C8830 *target, uint32_t messageType);   // +0x14
 	virtual bool RemoveNotification(cGZMiscCommandSystemSupport_005C8830 *target, uint32_t messageType);   // +0x18
-};
-class cRZRandom_005C8830
-{
-public:
-	int RandomSint32RangeUniform(int lower, int upper);              // 0x009136CA
-	double RandomDoubleRangeUniform(double lower, double upper);     // 0x00913761
-};
-class cRZDate_005C8830
-{
-public:
-	cRZDate_005C8830();              // 0x0091307C
-	virtual void NameOfDayString_005C8830(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString_005C8830(cRZString &out, uint32_t format) const;
-	virtual void DateString_005C8830(cRZString &out, uint32_t format) const;
-	uint32_t Year();        // 0x009128A3
-	uint32_t DayOfMonth();  // 0x00912BEB
-	uint32_t Month();       // 0x0091286F
-protected:
-	uint32_t dateCode;
 };
 class cRZTime_005C8830
 {
@@ -424,7 +388,7 @@ class cISC4City_005C8830;
 extern cISC4City_005C8830 *gCity_005C8830;                           // 0x00B43CEC
 extern cISC4OccupantManager_005C8830 *gOccupantManager_005C8830;     // 0x00B43D0C
 extern cIGZPersistResourceManager_005C8830 *gResourceManager_005C8830;   // 0x00B43CA8
-extern cIGZCheatCodeManager_005C8830 *gCheatCodeManager_005C8830;   // 0x00B43CAC
+extern cIGZCheatCodeManager *gCheatCodeManager_005C8830;   // 0x00B43CAC
 
 // (functions of the commands are named after them)
 bool CheckHeap_005C8830();                                                         // 0x00949ADE
@@ -466,7 +430,7 @@ public:
 	cIGZMessageServer2_005C8830 *messageServer;                   // +0x1c
 	std::map<uint32_t, cWaitingScripts_005C8830> mScripts;        // +0x20
 	char pad_0x2c[4];
-	cRZRandom_005C8830 mRandom;                                   // +0x30
+	cRZRandom mRandom;                                   // +0x30
 };
 
 #pragma code_seg(".text$005C4C80")
@@ -658,7 +622,7 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2_005C8830 *mess
 			}
 			if (showDate)
 			{
-				cRZDate_005C8830 date;
+				cRZDate date;
 				FormatString_005C8830(&dateText, "%u/%u/%u", date.Month(), date.DayOfMonth(), date.Year());
 				text.std::string::operator+=(dateText);
 			}
@@ -820,7 +784,7 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2_005C8830 *mess
 		}
 		case 0xabac26b5:   // ExecuteCheat
 		{
-			cIGZCheatCodeManager_005C8830 *cheatCodeManager = gCheatCodeManager_005C8830;
+			cIGZCheatCodeManager *cheatCodeManager = gCheatCodeManager_005C8830;
 			result->SetStatusParameterValue(2);
 			if (cheatCodeManager)
 			{

@@ -1,9 +1,10 @@
 //@@block 0055F7B0
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+#include "cS3DVector3.h"
+
 template <class T> struct W_prmw_0055F7B0 { T v; W_prmw_0055F7B0() {} W_prmw_0055F7B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0055F7B0 &operator=(T x) { v = x; return *this; } };
 // ---- end generated types ----
 #include <math.h>
-struct G232V_0055F7B0_0055F7B0 { float x, y, z; };
 struct G232Q_0055F7B0_0055F7B0 { char pad_0xad[0x47]; float f48; };
 struct G232P_0055F7B0_0055F7B0 { char pad_0xad0[0x28]; W_prmw_0055F7B0<float> f28; float f2c; char pad_0x30[0x60 - 0x30]; unsigned f60; };
 struct G232L_0055F7B0_0055F7B0 { W_prmw_0055F7B0<float> a; float b; int c; int d; float M_004FA960(); };
@@ -13,10 +14,10 @@ struct G232_0055F7B0_0055F7B0 {
     char pad_0x64[0x1a0 - 0x64];
     G232L_0055F7B0_0055F7B0 l;
     unsigned char M_0055F3F0_0055F7B0(G232P_0055F7B0_0055F7B0 *p, G232Q_0055F7B0_0055F7B0 *q);
-    void F(G232V_0055F7B0_0055F7B0 v3, float t, G232P_0055F7B0_0055F7B0 *p, G232Q_0055F7B0_0055F7B0 *q);
+    void F(cS3DVector3 v3, float t, G232P_0055F7B0_0055F7B0 *p, G232Q_0055F7B0_0055F7B0 *q);
 };
 #pragma code_seg(".text$0055F7B0")
-void G232_0055F7B0_0055F7B0::F(G232V_0055F7B0_0055F7B0 v3, float t, G232P_0055F7B0_0055F7B0 *p, G232Q_0055F7B0_0055F7B0 *q)
+void G232_0055F7B0_0055F7B0::F(cS3DVector3 v3, float t, G232P_0055F7B0_0055F7B0 *p, G232Q_0055F7B0_0055F7B0 *q)
 {
     float v;
     t = t / q->f48;

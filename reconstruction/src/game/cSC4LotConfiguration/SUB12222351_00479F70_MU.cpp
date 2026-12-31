@@ -7,6 +7,9 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
 
 // The maximum corner comes first.
 struct cSC4LotRect_00479F70
@@ -34,37 +37,19 @@ struct cSC4LotConfigurationObject_00479F70
 };
 struct cSC4FenceSegmentPosition_00479F70 { uint8_t x0, z0, x1, z1; };
 
-struct cGZPersistResourceKey { uint32_t type, group, instance; };
 class cIGZPersistDBSegment_00479F70;
-class cISCPropertyHolder_00479F70;
-class cISCResExemplar_00479F70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00479F70(); virtual void vfn_0x10_00479F70(); virtual void vfn_0x14_00479F70(); virtual void vfn_0x18_00479F70();
-	virtual cISCPropertyHolder_00479F70 *AsISCPropertyHolder();           // +0x1c
-};
-class cIGZPersistResourceManager_00479F70 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t unknown, void *context);   // +0x0c
-	virtual void vfn_0x10_00479F70(); virtual void vfn_0x14_00479F70(); virtual void vfn_0x18_00479F70(); virtual void vfn_0x1c_00479F70(); virtual void vfn_0x20_00479F70(); virtual void vfn_0x24_00479F70();
-	virtual void vfn_0x28_00479F70(); virtual void vfn_0x2c_00479F70(); virtual void vfn_0x30_00479F70(); virtual void vfn_0x34_00479F70(); virtual void vfn_0x38_00479F70(); virtual void vfn_0x3c_00479F70();
-	virtual void vfn_0x40_00479F70(); virtual void vfn_0x44_00479F70(); virtual void vfn_0x48_00479F70(); virtual void vfn_0x4c_00479F70(); virtual void vfn_0x50_00479F70(); virtual void vfn_0x54_00479F70();
-	virtual void vfn_0x58_00479F70(); virtual void vfn_0x5c_00479F70(); virtual void vfn_0x60_00479F70(); virtual void vfn_0x64_00479F70(); virtual void vfn_0x68_00479F70(); virtual void vfn_0x6c_00479F70();
-	virtual void vfn_0x70_00479F70(); virtual void vfn_0x74_00479F70(); virtual void vfn_0x78_00479F70(); virtual void vfn_0x7c_00479F70();
-	virtual bool FindDBSegment(const cGZPersistResourceKey &key, cIGZPersistDBSegment_00479F70 **segment);   // +0x80
-};
-extern cIGZPersistResourceManager_00479F70 *DAT_00b43ca8_00479F70;
+class cISCPropertyHolder;
+extern cIGZPersistResourceManager *DAT_00b43ca8_00479F70;
 
-bool GetPropertyValue_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, uint8_t &value);                    // 0x005FD3C0
-bool GetPropertyValue_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, bool &value);                       // 0x005FD3C0
-bool GetPropertyValue_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, uint32_t &value);                   // 0x005FD480
-bool GetPropertyValue_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, float &value);                      // 0x005FD4F0
-bool GetPropertyValue_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, cRZString &value);                  // 0x005FD570
-bool GetPropertyValues_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, std::vector<uint32_t> &values);    // 0x005FF510
-bool GetPropertyValues_00479F70(cISCPropertyHolder_00479F70 *properties, uint32_t id, std::vector<uint8_t> &values);     // 0x005FFB40
+bool GetPropertyValue_00479F70(cISCPropertyHolder *properties, uint32_t id, uint8_t &value);                    // 0x005FD3C0
+bool GetPropertyValue_00479F70(cISCPropertyHolder *properties, uint32_t id, bool &value);                       // 0x005FD3C0
+bool GetPropertyValue_00479F70(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);                   // 0x005FD480
+bool GetPropertyValue_00479F70(cISCPropertyHolder *properties, uint32_t id, float &value);                      // 0x005FD4F0
+bool GetPropertyValue_00479F70(cISCPropertyHolder *properties, uint32_t id, cRZString &value);                  // 0x005FD570
+bool GetPropertyValues_00479F70(cISCPropertyHolder *properties, uint32_t id, std::vector<uint32_t> &values);    // 0x005FF510
+bool GetPropertyValues_00479F70(cISCPropertyHolder *properties, uint32_t id, std::vector<uint8_t> &values);     // 0x005FFB40
 
-bool LoadObjects_00479F70(cISCPropertyHolder_00479F70 *properties, std::vector<cSC4LotConfigurationObject_00479F70> &objects, uint8_t version, bool flag);   // 0x00479D10
+bool LoadObjects_00479F70(cISCPropertyHolder *properties, std::vector<cSC4LotConfigurationObject_00479F70> &objects, uint8_t version, bool flag);   // 0x00479D10
 bool CorrectObjectPositions_00479F70(std::vector<cSC4LotConfigurationObject_00479F70> *objects, const cSC4LotRect_00479F70 *lotRect);   // 0x00477BB0
 
 enum { kRequiredRoadSouth = 8 };
@@ -115,10 +100,10 @@ public:
 bool cSC4LotConfiguration_00479F70::Load(const cGZPersistResourceKey &key, bool flag)
 {
 	bool result = false;
-	cISCResExemplar_00479F70 *exemplar;
+	cISCResExemplar *exemplar;
 	if (DAT_00b43ca8_00479F70->GetResource(key, 0xa52160f5, (void **)&exemplar, 0, 0))
 	{
-		cISCPropertyHolder_00479F70 *properties = exemplar->AsISCPropertyHolder();
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 		cRZString unusedText;   // built and freed in the binary, never read
 		bool value = false;
 		uint32_t foundationID = 0;
@@ -244,7 +229,7 @@ bool cSC4LotConfiguration_00479F70::Load(const cGZPersistResourceKey &key, bool 
 			if (needsUpdate)
 			{
 				cIGZPersistDBSegment_00479F70 *segment;
-				DAT_00b43ca8_00479F70->FindDBSegment(key, &segment);
+				DAT_00b43ca8_00479F70->FindDBSegment(key, reinterpret_cast<cIGZPersistDBSegment **>(&segment));
 				Save(key, segment);
 			}
 			result = true;

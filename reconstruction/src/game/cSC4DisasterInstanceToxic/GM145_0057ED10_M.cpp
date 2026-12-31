@@ -1,4 +1,4 @@
-struct G145M_0057ED10 { void Init(); };
+#include "cRZTimer.h"
 struct G145C_0057ED10 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void SetV(void *p, int v); };
 struct G145S2_0057ED10 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void Do(void *p); };
 struct G145B_0057ED10 { virtual void d0(); virtual void AddRef(); char pad_0xad[4]; G145S2_0057ED10 sub; };
@@ -9,7 +9,7 @@ G145C_0057ED10 *G145Get_0057ED10();
 struct G145X_0057ED10 {
     int vptr; int p4; int p8; int pc; bool flag; char pad_0xad[3];
     G145A_0057ED10 *a; G145B_0057ED10 *b; int p1c;
-    G145M_0057ED10 mem;
+    cRZTimer mem;
     bool Init();
 };
 #pragma code_seg(".text$0057ED10")
@@ -17,7 +17,7 @@ bool G145X_0057ED10::Init()
 {
     if (!flag) {
         flag = true;
-        mem.Init();
+        mem.Start();
         a = DAT_00b43cec->Make();
         a->AddRef();
         G145S2_0057ED10 *f = a->Find(0xebfb0404);

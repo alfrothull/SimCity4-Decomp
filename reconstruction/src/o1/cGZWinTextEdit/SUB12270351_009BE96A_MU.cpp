@@ -7,6 +7,7 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cGZWin.h"
+#include "cIGZWinTextEdit.h"
 
 template <int N> struct Idx_009BE96A {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BE96A<N>) = 0; };
@@ -15,32 +16,7 @@ template <class B, int N> struct IdxOn_009BE96A {};
 template <class B, int N> struct FillOn_009BE96A : FillOn_009BE96A<B, N - 1> { virtual void f(IdxOn_009BE96A<B, N>) = 0; };
 template <class B> struct FillOn_009BE96A<B, 0> : B {};
 
-class cIGZWinTextEditSlot51_009BE96A : public Fill<51>
-{
-public:
-	virtual uint32_t InsertText_009BE96A(const char *source, uint32_t length, uint32_t position) = 0;   // slot 51
-};
-class cIGZWinTextEditSlot56_009BE96A : public FillOn_009BE96A<cIGZWinTextEditSlot51_009BE96A, 4>
-{
-public:
-	virtual uint32_t FindText(const char *needle, uint32_t length, uint32_t position, bool forward) = 0;   // slot 56
-};
-class cIGZWinTextEdit_009BE96A : public FillOn_009BE96A<cIGZWinTextEditSlot56_009BE96A, 4>
-{
-public:
-	virtual void GetLineAndColumnFromIndex_009BE96A(uint32_t &line, uint32_t &column, uint32_t index) = 0;   // slot 61
-	virtual void vfn_0xF8_009BE96A() = 0;
-	virtual void vfn_0xFC_009BE96A() = 0;
-	virtual void vfn_0x100_009BE96A() = 0;
-	virtual void vfn_0x104_009BE96A() = 0;
-	virtual void vfn_0x108_009BE96A() = 0;
-	virtual void vfn_0x10C_009BE96A() = 0;
-	virtual void vfn_0x110_009BE96A() = 0;
-	virtual void vfn_0x114_009BE96A() = 0;
-	virtual void IncrementInsertionPosition_009BE96A(int32_t characterCount) = 0;   // slot 70 (name inferred)
-};
-
-class cGZWinTextEdit_009BE96A : public cGZWin, public cIGZWinTextEdit_009BE96A
+class cGZWinTextEdit_009BE96A : public cGZWin, public cIGZWinTextEdit
 {
 public:
 	virtual bool InitializeMemberVariables_009BE96A(uint32_t id) = 0;   // slot 151, the first after cGZWin

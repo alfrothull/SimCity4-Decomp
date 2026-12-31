@@ -1,4 +1,5 @@
 //@@block 006E13F0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,8 +7,7 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct P20 { float x, z; };
-struct V3_20 { float x, y, z; };
-struct S20 { V4 V4 virtual void GetPos(V3_20*); };
+struct S20 { V4 V4 virtual void GetPos(cS3DVector3*); };
 struct N20 { N20* next; N20* prev; S20* s; };
 struct G20 { V64 V16 V16 V1 virtual void CellCenter(int, int, float*, float*); };
 extern G20* DAT_00b43cec;
@@ -22,7 +22,7 @@ S20* C20::F(int a, int b)
     DAT_00b43cec->CellCenter(a, b, &pt.x, &pt.z);
     for (N20* n = list->next; n != list; n = n->next) {
         S20* s = n->s;
-        V3_20 pos;
+        cS3DVector3 pos;
         s->GetPos(&pos);
         P20 sp;
         sp.x = pos.x;

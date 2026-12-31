@@ -5,32 +5,9 @@
 // pointers are stored as raw addresses; slot numbers follow the original.
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cRZCriticalSection.h"
 
 inline const uint32_t &MinU78(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
-
-class cIGZCriticalSection78_00922974
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-};
-
-class cRZCriticalSection78_00922974 : public cIGZCriticalSection78_00922974
-{
-public:
-	void *data;
-};
-
-class cRZCriticalSectionHolder_00922974
-{
-public:
-	cRZCriticalSectionHolder_00922974(cRZCriticalSection78_00922974 &ref);   // 0x0048C9F0
-	~cRZCriticalSectionHolder_00922974() { criticalSection.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection78_00922974 &criticalSection;
-};
 
 struct sNode78_00922974
 {
@@ -118,7 +95,7 @@ public:
 	uint32_t refCount;      // +0x24
 	sMapB78_00922974 clips;          // +0x28
 	uint8_t csbuf[8];       // +0x34
-	cRZCriticalSection78_00922974 &CS() { return *(cRZCriticalSection78_00922974 *)csbuf; }
+	cRZCriticalSection &CS() { return *(cRZCriticalSection *)csbuf; }
 	cMgr78_00922974 *Ctor();         // 0x00923272
 	void Dtor();            // 0x00923035
 	cMgr78_00922974 *SDel(unsigned flags);   // 0x009232C0
@@ -129,7 +106,7 @@ public:
 #pragma code_seg(".text$00922974")
 uint32_t cMgr78_00922974::GetClipboards(cIGZClipboard78_00922974 **arr, uint32_t *count)
 {
-    cRZCriticalSectionHolder_00922974 h(CS());
+    cRZCriticalSectionHolder h(CS());
     uint32_t n = clips.count;
     uint32_t i = 0;
     sNode78_00922974 *it;

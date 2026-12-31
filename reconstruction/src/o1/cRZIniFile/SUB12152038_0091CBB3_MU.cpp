@@ -9,29 +9,7 @@
 #include <string>
 #include <list>
 #include "gzcom.h"
-#include "cRZString.h"
-
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
-	virtual bool IsOpen() = 0;
-	virtual bool Close() = 0;
-	virtual uint32_t Position_0091CBB3() = 0;   // (names of 06..27 inferred from use)
-	virtual uint32_t Length() = 0;
-	virtual void Unused08() = 0;   virtual void Unused09() = 0;
-	virtual void Unused10() = 0;   virtual bool SeekToRelativePosition_0091CBB3(int offset) = 0;
-	virtual uint32_t SeekToPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
-	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
-	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
-	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool Exists_0091CBB3() = 0;
-	virtual void Unused22() = 0;   virtual void Unused23() = 0;
-	virtual void Unused24() = 0;   virtual void Unused25() = 0;
-	virtual void Unused26() = 0;   virtual void Unused27() = 0;
-	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual void GetOpenModes(uint32_t *access, uint32_t *creation, uint32_t *sharing) = 0;
-};
+#include "cRZFile.h"
 
 // +0x1C: the sections (12 bytes)
 class cRZIniFileSections_0091CBB3

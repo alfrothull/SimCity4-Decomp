@@ -1,12 +1,6 @@
 #include <deque>
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **object);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
+#include "cISC4NetworkOccupant.h"
+#include "gzcom.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -47,10 +41,6 @@ private:
 	T *p;
 };
 
-class cISC4NetworkOccupant_00554870 : public cIGZUnknown
-{
-};
-
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
@@ -62,7 +52,7 @@ class cSC4TrafficAutomaton_00554870
 public:
 	struct tLookaheadNode_00554870                                       // 12 bytes
 	{
-		cRZAutoRefCount<cISC4NetworkOccupant_00554870> occupant;
+		cRZAutoRefCount<cISC4NetworkOccupant> occupant;
 		int pathId;
 		bool deadEnd;
 	};
@@ -77,7 +67,7 @@ public:
 	virtual unsigned int GetDesiredLookaheadCount_00554870() const;      // +0x2bc
 
 	char pad_0x004[0x1ec - 4];
-	cRZAutoRefCount<cISC4NetworkOccupant_00554870> occupant;             // +0x1ec
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;             // +0x1ec
 	int field_0x1f0;
 	int pathId;                                                 // +0x1f4
 	char pad_0x1f8[0x204 - 0x1f8];

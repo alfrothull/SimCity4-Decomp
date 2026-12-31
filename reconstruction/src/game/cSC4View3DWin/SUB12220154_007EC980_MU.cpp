@@ -6,25 +6,19 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZBuffer.h"
+#include "cIGZWin.h"
+#include "cISC4App.h"
+#include "cISCPropertyHolder.h"
 
 #define SLOT_007EC980(n) virtual void vfn_##n();
 #define SLOT4_007EC980(n) SLOT_007EC980(n##0) SLOT_007EC980(n##4) SLOT_007EC980(n##8) SLOT_007EC980(n##c)
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-	uint32_t type, group, instance;
-};
-class cISCPropertyHolder_007EC980
-{
-public:
-	SLOT_007EC980(0x00) SLOT_007EC980(0x04) SLOT_007EC980(0x08)
-	virtual bool HasProperty(uint32_t id);   // +0x0c
-};
 class cISC4AutomataModel_007EC980
 {
 public:
 	SLOT4_007EC980(0x0) SLOT_007EC980(0x10) SLOT_007EC980(0x14) SLOT_007EC980(0x18)
-	virtual cISCPropertyHolder_007EC980 *AsPropertyHolder();        // +0x1c
+	virtual cISCPropertyHolder *AsPropertyHolder();        // +0x1c
 	SLOT_007EC980(0x20) SLOT_007EC980(0x24) SLOT_007EC980(0x28)
 	virtual void GetKey(cGZPersistResourceKey &key);       // +0x2c
 };
@@ -44,27 +38,14 @@ public:
 	SLOT_007EC980(0x74) SLOT_007EC980(0x78) SLOT_007EC980(0x7c) SLOT4_007EC980(0x8) SLOT_007EC980(0x90)
 	virtual uint32_t GetCount(uint32_t id);                // +0x94
 };
-class cISC4AutomataManager_007EC980
+class cISC4AutomataManager
 {
 public:
 	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT_007EC980(0x40) SLOT_007EC980(0x44) SLOT_007EC980(0x48)
 	virtual bool vfn_0x4c(uint32_t id);
 };
-class cISC4App_007EC980
-{
-public:
-	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT4_007EC980(0x4) SLOT4_007EC980(0x5) SLOT4_007EC980(0x6) SLOT4_007EC980(0x7) SLOT4_007EC980(0x8)
-	SLOT4_007EC980(0x9) SLOT4_007EC980(0xa) SLOT4_007EC980(0xb) SLOT_007EC980(0xc0)
-	virtual cISC4AutomataManager_007EC980 *GetAutomataManager();    // +0xc4
-};
-extern cISC4App_007EC980 *gApp_007EC980;   // 0x00B43CEC
+extern cISC4App *gApp_007EC980;   // 0x00B43CEC
 
-class cIGZBuffer
-{
-public:
-	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT4_007EC980(0x4) SLOT_007EC980(0x50) SLOT_007EC980(0x54) SLOT_007EC980(0x58)
-	virtual void SetTransparency(uint32_t color);      // +0x5c
-};
 class cSLBuffer_007EC980   // (layout as in the integrated constructor at 0x00602B00)
 {
 public:
@@ -101,9 +82,9 @@ public:
 };
 typedef std::multimap<uint32_t, cSC4ListItem_007EC980 *> cItemList_007EC980;
 
-bool GetLocalizedString_007EC980(cRZString &text, cISCPropertyHolder_007EC980 *holder, uint32_t id, bool param4);   // 0x00603220
-bool GetPropertyValue_007EC980(cISCPropertyHolder_007EC980 *holder, uint32_t id, cRZString &value);                 // 0x005FD570
-bool GetPropertyValue_007EC980(cISCPropertyHolder_007EC980 *holder, uint32_t id, uint32_t &value);                  // 0x005FD480
+bool GetLocalizedString_007EC980(cRZString &text, cISCPropertyHolder *holder, uint32_t id, bool param4);   // 0x00603220
+bool GetPropertyValue_007EC980(cISCPropertyHolder *holder, uint32_t id, cRZString &value);                 // 0x005FD570
+bool GetPropertyValue_007EC980(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);                  // 0x005FD480
 
 class cGZWinBase0x00_007EC980
 {
@@ -111,14 +92,6 @@ public:
 	SLOT_007EC980(0x00)
 	int field_0x04;
 	int field_0x08;
-};
-class cIGZWin
-{
-public:
-	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT4_007EC980(0x4) SLOT4_007EC980(0x5) SLOT4_007EC980(0x6) SLOT4_007EC980(0x7) SLOT4_007EC980(0x8)
-	SLOT4_007EC980(0x9) SLOT4_007EC980(0xa) SLOT4_007EC980(0xb) SLOT4_007EC980(0xc) SLOT4_007EC980(0xd) SLOT4_007EC980(0xe) SLOT4_007EC980(0xf) SLOT4_007EC980(0x10) SLOT4_007EC980(0x11)
-	SLOT4_007EC980(0x12) SLOT4_007EC980(0x13) SLOT4_007EC980(0x14) SLOT4_007EC980(0x15) SLOT4_007EC980(0x16) SLOT4_007EC980(0x17) SLOT4_007EC980(0x18) SLOT4_007EC980(0x19) SLOT4_007EC980(0x1a)
-	virtual uint32_t MakeFillColor_007EC980(int red, int green, int blue);   // +0x1b0
 };
 class cSC4View3DWin_007EC980 : public cGZWinBase0x00_007EC980, public cIGZWin
 {
@@ -130,7 +103,7 @@ public:
 #pragma code_seg(".text$007EC980")
 void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC980 *automata, cItemList_007EC980 &items)
 {
-	cISC4AutomataManager_007EC980 *manager = gApp_007EC980->GetAutomataManager();
+	cISC4AutomataManager *manager = reinterpret_cast<cISC4AutomataManager *>(gApp_007EC980->GetTutorialRegistry());
 	if (!manager || !automata)
 		return;
 	std::vector<cAutomataEntry_007EC980> &entries = automata->GetEntries();
@@ -139,7 +112,7 @@ void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC
 	{
 		cISC4AutomataModel_007EC980 *model = it->model;
 		cGZPersistResourceKey key;
-		cISCPropertyHolder_007EC980 *holder = model->AsPropertyHolder();
+		cISCPropertyHolder *holder = model->AsPropertyHolder();
 		model->GetKey(key);
 		if (holder->HasProperty(0x8bbd735e))
 		{
@@ -167,7 +140,7 @@ void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC
 				cIGZBuffer *buffer = image.buffer;
 				if (buffer)
 				{
-					buffer->SetTransparency(MakeFillColor_007EC980(0xff, 0, 0xff));
+					buffer->SetTransparency(MakeFillColor(0xff, 0, 0xff));
 					item->SetImage(buffer);
 				}
 				uint32_t order = 0;

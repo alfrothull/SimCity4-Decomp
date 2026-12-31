@@ -1,10 +1,9 @@
 //@@block 006F8F60
 #include <list>
 #include <math.h>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
-struct cS3DVector3_006F8F60 { float x, y, z; };
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+
 struct cCell_006F8F60 { uint32_t x, z; };
 class cSC4ResponseCurve_006F8F60
 {
@@ -17,12 +16,6 @@ struct tOrdinanceEffect_006F8F60
 	int field_0x00;
 	cSC4ResponseCurve_006F8F60 mDistanceCurve;   // +0x04
 	cSC4ResponseCurve_006F8F60 mGradeCurve;      // +0x1c
-};
-class cISC4Occupant_006F8F60
-{
-public:
-	virtual void vfn_0x00_006F8F60(); virtual void vfn_0x04_006F8F60(); virtual void vfn_0x08_006F8F60(); virtual void vfn_0x0c_006F8F60(); virtual void vfn_0x10_006F8F60(); virtual void vfn_0x14_006F8F60(); virtual void vfn_0x18_006F8F60(); virtual void vfn_0x1c_006F8F60();
-	virtual void GetPosition(cS3DVector3_006F8F60 *position);   // +0x20
 };
 template <class T> class cSC4SimGrid_006F8F60
 {
@@ -41,7 +34,7 @@ inline int RoundToInt_006F8F60(const float &value)
 class cSC4ResidentialSimulator_006F8F60
 {
 public:
-	int GetPopulationServed(cISC4Occupant_006F8F60 *occupant, float radius, uint32_t capacity, cSC4ResponseCurve_006F8F60 *gradeCurve, cSC4ResponseCurve_006F8F60 *ageCurve,
+	int GetPopulationServed(cISC4Occupant *occupant, float radius, uint32_t capacity, cSC4ResponseCurve_006F8F60 *gradeCurve, cSC4ResponseCurve_006F8F60 *ageCurve,
 		cSC4ResponseCurve_006F8F60 *distanceCurve, std::list<tOrdinanceEffect_006F8F60> *effects, cSC4SimGrid_006F8F60<uint8_t> *counts, uint32_t cellCount,
 		std::list<cCell_006F8F60> *cells, int);
 	char pad_0x00[0x48];
@@ -49,7 +42,7 @@ public:
 	cSC4SimGrid_006F8F60<uint8_t> *mGrades;           // +0x54
 };
 #pragma code_seg(".text$006F8F60")
-int cSC4ResidentialSimulator_006F8F60::GetPopulationServed(cISC4Occupant_006F8F60 *occupant, float radius, uint32_t capacity, cSC4ResponseCurve_006F8F60 *gradeCurve,
+int cSC4ResidentialSimulator_006F8F60::GetPopulationServed(cISC4Occupant *occupant, float radius, uint32_t capacity, cSC4ResponseCurve_006F8F60 *gradeCurve,
 	cSC4ResponseCurve_006F8F60 *ageCurve, cSC4ResponseCurve_006F8F60 *distanceCurve, std::list<tOrdinanceEffect_006F8F60> *effects, cSC4SimGrid_006F8F60<uint8_t> *counts,
 	uint32_t cellCount, std::list<cCell_006F8F60> *cells, int)
 {
@@ -58,7 +51,7 @@ int cSC4ResidentialSimulator_006F8F60::GetPopulationServed(cISC4Occupant_006F8F6
 	if (radius <= 0.0f)
 		return 0;
 	std::list<cCell_006F8F60>::iterator cell = cells->begin(), end = cells->end();
-	cS3DVector3_006F8F60 position;
+	cS3DVector3 position;
 	occupant->GetPosition(&position);
 	uint32_t centerX, centerZ;
 	mPopulation[0]->PositionToCell(position.x, position.z, &centerX, &centerZ);

@@ -4,19 +4,9 @@
 #include <stddef.h>
 #include <map>
 #include <vector>
-#include "gzcom.h"
+#include "cGZWinF2.h"
 
 struct cItemF2;
-
-class cGZWinF2
-{
-public:
-	cItemF2 *FindItem(int32_t id);   // 0x009D1EE1
-
-protected:
-	char pad_0xad000[0xE0];
-	std::map<int32_t, cItemF2 *> items;   // +0xE0
-};
 
 #pragma code_seg(".text$009D1EE1")
 cItemF2 *cGZWinF2::FindItem(int32_t id)

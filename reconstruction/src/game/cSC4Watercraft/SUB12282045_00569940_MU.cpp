@@ -1,6 +1,7 @@
 // cSC4Watercraft: advance the craft along its turning circle. Vector, matrix and transform classes as in the matched 00569E70,
 // the next function in the binary (member names inferred).
 #include <math.h>
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt, fabs, sin, cos)
 extern const float DAT_00b0a18c_00569940;     // numerator of the vector normalisation (1.0f)
 extern float DAT_00b22a80_00569940;           // default fill value of an unset vector component
@@ -79,40 +80,7 @@ struct cS3DTransform_00569940
 	}
 	void SetPosition(const cS3DVector3_00569940 &newPosition) { position = newPosition; changeFlags |= 1; ++changeCount; }
 };
-struct cISTETerrain_00569940
-{
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual float GetSeaLevel();      // +0x74
-};
-extern cISTETerrain_00569940 *g_b43cf4_00569940;
+extern cISTETerrain *g_b43cf4_00569940;
 struct cSC4Watercraft_00569940
 {
 	char pad_0x000[0x2dc];

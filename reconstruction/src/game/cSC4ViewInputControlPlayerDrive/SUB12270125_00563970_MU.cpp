@@ -4,6 +4,9 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include <list>
+#include "cISC43DRender.h"
+#include "cISC4City.h"
+#include "cISC4CitySituationManager.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -43,15 +46,12 @@ struct cIMsgServ_00563970 { V4 V1 virtual bool AddNotification_00563970(cITarget
 struct cIStrList_00563970 { V4 V1 V1 virtual void Add(cRZString*); virtual void Remove(cRZString*); };                                    // +0x18/+0x1c
 struct cIPanel_00563970 : cIRef_00563970 { V4 V4 V1 virtual void Stop(); V1 V1 virtual bool IsRunning(); };                                         // +0x30/+0x3c
 struct cISub_00563970 : cIRef_00563970 { V4 V1 V1 V1 virtual void Detach(); };                                                                      // +0x28
-struct cISC4CitySituationManager_00563970 { V16 V4 V4 V4 V1 V1 virtual bool Get(); };                                                         // +0x78
-struct cISC4City_00563970 { V16 V16 V16 V1 virtual cISC4CitySituationManager_00563970* GetCitySituationManager(); };                                                                         // +0xc4
-struct cIView_00563970;
-struct cISC43DRender_00563970 { V16 V16 V1 virtual void RemoveViewObject(cIView_00563970*); };                                                                 // +0x84
+struct cISC4ViewObject3D;
 struct cIHost_00563970 { V16 V16 virtual void Attach(cIRef_00563970*); V4 V4 virtual void Remove(unsigned); V4 V4 V4 V1 virtual void Show(int); }; // +0x80/+0xa4/+0xdc
 struct cICmdTable_00563970 { struct Entry_00563970 { unsigned id; int a, b; }; };
 struct cIUI_00563970 { V4 V1 V1 virtual void Set(int); };                                                                                     // +0x18
 struct cIWin_00563970 : cIRef_00563970 { void FUN_0046d3a0(int, bool); };
-struct cIView_00563970 : cIRef_00563970 { void FUN_00563730(); };
+struct cISC4ViewObject3D : cIRef_00563970 { void FUN_00563730(); };
 
 struct cCmdSvc_00563970 { V4 V4 V1 V1 virtual void RemoveCommands(cICmdTable_00563970::Entry_00563970*, int); };                                              // +0x28
 struct cFW_00563970 { V4 V1 virtual bool GetSystemService(unsigned, unsigned, void*); };                                                    // +0x14
@@ -73,8 +73,8 @@ cIUI_00563970* __cdecl FUN_00602640_00563970();
 cIStrList_00563970* __cdecl FUN_00913bee_00563970();
 void __cdecl FUN_00506910_00563970();
 
-extern cISC4City_00563970* DAT_00b43cec_00563970;
-extern cISC43DRender_00563970* DAT_00b43dd0_00563970;
+extern cISC4City* DAT_00b43cec_00563970;
+extern cISC43DRender* DAT_00b43dd0_00563970;
 extern cIMsgServ_00563970* DAT_00b43ccc_00563970;
 extern cICmdTable_00563970::Entry_00563970 DAT_00b0a110_00563970[3];
 
@@ -100,7 +100,7 @@ struct cSC4ViewInputControlPlayerDrive_00563970 {
     cIRef_00563970* field_0x84;
     cIRef_00563970* field_0x88;
     cRefPtr_00563970<cISub_00563970> control_0x8c, control_0x90, control_0x94, control_0x98;
-    cRefPtr_00563970<cIView_00563970> view;           // +0x9c
+    cRefPtr_00563970<cISC4ViewObject3D> view;           // +0x9c
     cRefPtr_00563970<cIPanel_00563970> panel;
     char pad_0xa4[8];
     cRefPtr_00563970<cIRef_00563970> field_0xac, field_0xb0;
@@ -144,10 +144,10 @@ bool cSC4ViewInputControlPlayerDrive_00563970::Shutdown()
             bool enabled = true;
             if (DAT_00b43cec_00563970)
             {
-                cISC4CitySituationManager_00563970* options = DAT_00b43cec_00563970->GetCitySituationManager();
+                cISC4CitySituationManager* options = DAT_00b43cec_00563970->GetCitySituationManager();
                 if (options)
                 {
-                    enabled = options->Get();
+                    enabled = options->GetCSIVisible();
                 }
             }
             window->FUN_0046d3a0(4, enabled);

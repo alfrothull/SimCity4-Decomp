@@ -1,27 +1,17 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
 void* GZNew_0069FCF0(unsigned n);
-struct cGZPersistResourceKey
-{
-    cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-    unsigned long type, group, instance;
-};
-struct cISCPropertyHolder_0069FCF0;
-struct cISCResExemplar_0069FCF0 {
-    virtual void a0_0069FCF0(); virtual void a1_0069FCF0(); virtual void Release(); virtual void a3_0069FCF0(); virtual void a4_0069FCF0(); virtual void a5_0069FCF0(); virtual void a6_0069FCF0();
-    virtual cISCPropertyHolder_0069FCF0* AsISCPropertyHolder();
-};
-struct cIGZPersistResourceManager_0069FCF0 {
-    virtual void a0_0069FCF0(); virtual void a1_0069FCF0(); virtual void a2();
-    virtual bool GetResource(const cGZPersistResourceKey& k, unsigned long iid, void** out, int a, int b);
-};
-extern cIGZPersistResourceManager_0069FCF0* gResMgr_0069FCF0;
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder_0069FCF0* p, unsigned long id, cIGZString& s);        // 5fd570
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder_0069FCF0* p, unsigned long id, cGZPersistResourceKey& v);           // 5fd5b0
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder_0069FCF0* p, unsigned long id, std::vector<unsigned char>& v);  // 5ffb40
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder_0069FCF0* p, unsigned long id, unsigned char& v);      // 5fd3c0
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder_0069FCF0* p, unsigned long id, float& v);              // 5fd4f0
+struct cISCPropertyHolder;
+extern cIGZPersistResourceManager* gResMgr_0069FCF0;
+bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, cIGZString& s);        // 5fd570
+bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, cGZPersistResourceKey& v);           // 5fd5b0
+bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, std::vector<unsigned char>& v);  // 5ffb40
+bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, unsigned char& v);      // 5fd3c0
+bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, float& v);              // 5fd4f0
 bool SC4LoadExemplarString_0069FCF0(cRZString& s, unsigned long group, unsigned long instance, unsigned long id, bool f);
 struct CrimeType_0069FCF0 {
     unsigned long id;
@@ -52,7 +42,7 @@ static __declspec(noinline) void ParseFilterData_0069FCF0(const std::vector<unsi
 }
 #pragma code_seg()
 // parameters in the order of the function it wraps (0x00603270): text, group, instance, id
-inline bool LoadLocalizedString_0069FCF0(cRZString& text, unsigned long group, unsigned long instance, unsigned long stringId, cISCPropertyHolder_0069FCF0* props, unsigned long propertyId)
+inline bool LoadLocalizedString_0069FCF0(cRZString& text, unsigned long group, unsigned long instance, unsigned long stringId, cISCPropertyHolder* props, unsigned long propertyId)
 {
     return SC4LoadExemplarString_0069FCF0(text, group, instance, stringId, false) || GetPropertyValue_0069FCF0(props, propertyId, text);
 }
@@ -62,8 +52,8 @@ struct cSC4CrimeSimulator_0069FCF0 {
 #pragma code_seg(".text$006A0BA0")
 void cSC4CrimeSimulator_0069FCF0::LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& key)
 {
-    cISCPropertyHolder_0069FCF0* props;
-    cISCResExemplar_0069FCF0* exemplar;
+    cISCPropertyHolder* props;
+    cISCResExemplar* exemplar;
     if (gResMgr_0069FCF0->GetResource(key, 0xa52160f5, (void**)&exemplar, 0, 0))
     {
         unsigned long crimeTypeId = key.instance;

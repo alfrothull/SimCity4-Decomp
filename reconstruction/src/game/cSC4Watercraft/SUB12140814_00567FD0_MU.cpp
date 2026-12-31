@@ -1,24 +1,24 @@
 //@@block 00567FD0
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
+
 extern "C" double acos(double);
 #pragma intrinsic(sqrt, acos)
 extern const float DAT_00b0a18c_00567FD0;
-struct V3_7fd0_00567FD0 { float x, y, z; V3_7fd0_00567FD0() {} V3_7fd0_00567FD0(float a, float b, float c) : x(a), y(b), z(c) {} V3_7fd0_00567FD0 operator*(float s) const { return V3_7fd0_00567FD0(x*s, y*s, z*s); } };
-__forceinline float Dot7fd0_00567FD0(const V3_7fd0_00567FD0& a, const V3_7fd0_00567FD0& b) { return a.z * b.z + a.y * b.y + a.x * b.x; }
+__forceinline float Dot7fd0_00567FD0(const cS3DVector3& a, const cS3DVector3& b) { return a.z * b.z + a.y * b.y + a.x * b.x; }
 struct W_7fd0_00567FD0 {
-    char pad_u1[0x30c]; V3_7fd0_00567FD0 dir;
+    char pad_u1[0x30c]; cS3DVector3 dir;
     int F();
 };
 #pragma code_seg(".text$00567FD0")
 int W_7fd0_00567FD0::F()
 {
-    V3_7fd0_00567FD0 v(dir.x, dir.y, dir.z);
+    cS3DVector3 v(dir.x, dir.y, dir.z);
     float inv = DAT_00b0a18c_00567FD0 / (float)sqrt(Dot7fd0_00567FD0(v, v));
     v.x *= inv; v.y *= inv; v.z *= inv;
-    float dX = Dot7fd0_00567FD0(v, V3_7fd0_00567FD0(1.0f, 0.0f, 0.0f));
-    float dZ = Dot7fd0_00567FD0(v, V3_7fd0_00567FD0(0.0f, 0.0f, 1.0f));
-    float aX = (float)acos(Dot7fd0_00567FD0(v, V3_7fd0_00567FD0(1.0f, 0.0f, 0.0f))) * 57.29578f;
-    float aNX = (float)acos(Dot7fd0_00567FD0(v, V3_7fd0_00567FD0(-1.0f, 0.0f, 0.0f))) * 57.29578f;
+    float dX = Dot7fd0_00567FD0(v, cS3DVector3(1.0f, 0.0f, 0.0f));
+    float dZ = Dot7fd0_00567FD0(v, cS3DVector3(0.0f, 0.0f, 1.0f));
+    float aX = (float)acos(Dot7fd0_00567FD0(v, cS3DVector3(1.0f, 0.0f, 0.0f))) * 57.29578f;
+    float aNX = (float)acos(Dot7fd0_00567FD0(v, cS3DVector3(-1.0f, 0.0f, 0.0f))) * 57.29578f;
     if (dX == 0.0f)
     {
         if (dZ > 0.0f)

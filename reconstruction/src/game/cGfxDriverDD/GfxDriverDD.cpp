@@ -6,21 +6,9 @@
 #include "gzcom.h"
 #include <string.h>
 #include "cRZUnknown.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(uint32_t tickCount) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
+#include "cRZTimer.h"
+#include "cIGZFramework.h"
+#include "cIGZSystemService.h"
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknown
 {
@@ -40,7 +28,7 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t unknown1);
 	virtual int32_t GetServiceTickPriority();
 
 protected:
@@ -66,13 +54,6 @@ struct cGfxRect
 	int32_t left, top, right, bottom;
 };
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **outPtr) = 0;   // slot 5
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // (a service pointer whose constructor is expanded inline here; destructor 0x004495C0)
@@ -115,9 +96,6 @@ public:
 private:
 	void *platformData;
 };
-
-struct cSpinTimer { cSpinTimer(int mode); ~cSpinTimer(); char b[0x18]; };   // 0x0088FEDF, 0x00A6D837
-struct cTimerB { void Init(int mode); };      // 0x00890181
 
 class cGfxMsgInfo : public cIGZUnknown
 {
@@ -628,8 +606,8 @@ public:
 	uint8_t pad10d[0x110 - 0x10d];
 	int32_t m110;
 	uint8_t pad114[0x118 - 0x114];
-	cSpinTimer timerA;   // +0x118
-	cSpinTimer timerB;   // +0x130
+	cRZTimer timerA;   // +0x118
+	cRZTimer timerB;   // +0x130
 	int32_t m148, m14c, m150, m154;
 	std::vector<float> v158;   // +0x158
 	bool m164;
@@ -749,8 +727,8 @@ cGfxDriverBase::cGfxDriverBase()
 	  mfc(true), mfd(true), m100(0), m108(0), m10c(false), m110(0),
 	  timerA(4), timerB(4), m148(0), m14c(0), m150(0), m154(0), v158(10, 0), m164(false), m168(0)
 {
-	((cTimerB *)&timerA)->Init(3);
-	((cTimerB *)&timerB)->Init(4);
+	timerA.SetUnits(3);
+	timerB.SetUnits(4);
 }
 
 #pragma code_seg()

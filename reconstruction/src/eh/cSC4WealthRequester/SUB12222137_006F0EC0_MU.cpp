@@ -1,25 +1,14 @@
 // flags: eh
 #include <vector>
+#include "cS3DVector3.h"
+#include "cISC4City.h"
 #define SLOT_006F0EC0(n) virtual void vfn_0x##n();
 #define SLOT4_006F0EC0(n) SLOT_006F0EC0(n##0) SLOT_006F0EC0(n##4) SLOT_006F0EC0(n##8) SLOT_006F0EC0(n##c)
 
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B4A5B8_006F0EC0;
-struct cS3DVector3_006F0EC0
-{
-	float x, y, z;
-	cS3DVector3_006F0EC0() : x(gUnsetComponent_00B4A5B8_006F0EC0), y(gUnsetComponent_00B4A5B8_006F0EC0), z(gUnsetComponent_00B4A5B8_006F0EC0) {}
-};
-class cISC4City_006F0EC0
-{
-public:
-	SLOT4_006F0EC0(0) SLOT4_006F0EC0(1) SLOT4_006F0EC0(2) SLOT4_006F0EC0(3) SLOT4_006F0EC0(4) SLOT4_006F0EC0(5) SLOT4_006F0EC0(6) SLOT4_006F0EC0(7) SLOT4_006F0EC0(8) SLOT4_006F0EC0(9) SLOT4_006F0EC0(a) SLOT4_006F0EC0(b) SLOT4_006F0EC0(c) SLOT4_006F0EC0(d) SLOT4_006F0EC0(e) SLOT4_006F0EC0(f)
-	SLOT4_006F0EC0(10) SLOT4_006F0EC0(11) SLOT4_006F0EC0(12) SLOT4_006F0EC0(13) SLOT4_006F0EC0(14) SLOT4_006F0EC0(15) SLOT_006F0EC0(160) SLOT_006F0EC0(164) SLOT_006F0EC0(168)
-	virtual float CellWidthX();                         // +0x16c
-	virtual float CellWidthZ();                         // +0x170
-};
-extern cISC4City_006F0EC0 *gCity_006F0EC0;                                // 0xB43CEC
-class cS3DOccupantModel_006F0EC0 { public: SLOT4_006F0EC0(0) SLOT4_006F0EC0(1) virtual void GetPosition(cS3DVector3_006F0EC0 &position); };   // +0x20
+extern cISC4City *gCity_006F0EC0;                                // 0xB43CEC
+class cS3DOccupantModel_006F0EC0 { public: SLOT4_006F0EC0(0) SLOT4_006F0EC0(1) virtual void GetPosition(cS3DVector3 &position); };   // +0x20
 class cStateOccupant_006F0EC0
 {
 public:
@@ -62,7 +51,7 @@ void cOccupantStateUpdater_006F0EC0::Tick(unsigned int elapsed)
 		for (; next < end; ++next)
 		{
 			bool active = isOn;
-			cS3DVector3_006F0EC0 position;
+			cS3DVector3 position(gUnsetComponent_00B4A5B8_006F0EC0);
 			cStateOccupant_006F0EC0 *occupant = occupants[next];
 			if (isOn == true)
 			{

@@ -1,6 +1,7 @@
 //@@block 0074F180
 #include <hash_map>
 #include <vector>
+#include "cS3DVector2.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,8 +19,7 @@ struct IProp_0074F180 { V4 V1 virtual IVar_0074F180* Var(); };
 struct IHold_0074F180 { V4 V4 V1 virtual IProp_0074F180* GetProp(uint); };
 struct IRes_0074F180 { V1 V1 virtual void Release(); V4 virtual IHold_0074F180* Holder(); };
 struct IRM_0074F180 { V1 V1 V1 virtual bool Get(TKey_0074F180*, uint, IRes_0074F180**, int, int); };
-struct Pt_0074F180 { float x, y; };
-typedef std::vector<Pt_0074F180> PtVec_0074F180;
+typedef std::vector<cS3DVector2> PtVec_0074F180;
 extern uint g_max_b4bc44_0074F180;
 extern uint g_hi_b4bc48_0074F180[5];
 extern TexMap_0074F180 g_tab_b4bcdc_0074F180;
@@ -68,7 +68,7 @@ void ReadTextureInfo_0074F180(TKey_0074F180* key)
             long half = cnt / 2;
             for (int j = 0; j < half; j++)
             {
-                Pt_0074F180 pt;
+                cS3DVector2 pt;
                 pt.x = d[j * 2];
                 pt.y = d[j * 2 + 1];
                 pts.push_back(pt);

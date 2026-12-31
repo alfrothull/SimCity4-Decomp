@@ -1,10 +1,7 @@
-extern float DAT_00b22978_0055BCF0;    // fill value of an unset vector component
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
 
-struct cS3DVector3_0055BCF0
-{
-	float x, y, z;
-	cS3DVector3_0055BCF0() : x(DAT_00b22978_0055BCF0), y(DAT_00b22978_0055BCF0), z(DAT_00b22978_0055BCF0) {}
-};
+extern float DAT_00b22978_0055BCF0;    // fill value of an unset vector component
 
 class cISC4PathNode_0055BCF0
 {
@@ -31,17 +28,7 @@ public:
 	virtual bool GetUint64_0055BCF0(unsigned __int64 &value);
 	virtual bool GetFloat32(float &value);              // +0x30
 };
-cIGZIStream_0055BCF0 &operator>>(cIGZIStream_0055BCF0 &stream, cS3DVector3_0055BCF0 &vector);    // 005DA550
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : mpObject_0055BCF0(0) {}
-	~cRZAutoRefCount() { if (mpObject_0055BCF0) mpObject_0055BCF0->Release(); }
-
-private:
-	T *mpObject_0055BCF0;
-};
+cIGZIStream_0055BCF0 &operator>>(cIGZIStream_0055BCF0 &stream, cS3DVector3 &vector);    // 005DA550
 
 struct cPathEntry_0055BCF0
 {
@@ -58,7 +45,7 @@ public:
 
 	char pad_0x0[0x258];
 	float mStopTime;                                    // +0x258
-	cS3DVector3_0055BCF0 mTargetPosition;                        // +0x25c
+	cS3DVector3 mTargetPosition;                        // +0x25c
 };
 
 #pragma code_seg(".text$0055BCF0")
@@ -83,7 +70,7 @@ bool cSC4Vehicle_0055BCF0::Read(cIGZIStream_0055BCF0 &stream)
 			stream.GetSint32(cell.z);
 		}
 		unsigned long unusedValue = 0;
-		cS3DVector3_0055BCF0 unusedPosition;
+		cS3DVector3 unusedPosition(DAT_00b22978_0055BCF0);
 		stream.GetUint32(unusedValue);
 		stream >> mTargetPosition;
 		stream >> unusedPosition;

@@ -5,7 +5,8 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "gzcom.h"
 
 struct cIGZFramework {
 	virtual void vfn_0x00_0052AD00(); virtual void vfn_0x04_0052AD00(); virtual void vfn_0x08_0052AD00(); virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00();
@@ -54,23 +55,8 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_0052AD00<T> &, const ListAlloc_0052AD00<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_0052AD00<T> &, const ListAlloc_0052AD00<U> &) { return false; }
 
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t id, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 extern float gZeroF_0052AD00;                                 // 0xB227E0
-struct cS3DVector3_0052AD00
-{
-	float x, y, z;
-	cS3DVector3_0052AD00() : x(gZeroF_0052AD00), y(gZeroF_0052AD00), z(gZeroF_0052AD00) {}
-	cS3DVector3_0052AD00(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_0052AD00 &operator=(const cS3DVector3_0052AD00 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
-float LengthOfLineSquared_0052AD00(const cS3DVector3_0052AD00 &a, const cS3DVector3_0052AD00 &b);   // 0x5D6F90
+float LengthOfLineSquared_0052AD00(const cS3DVector3 &a, const cS3DVector3 &b);   // 0x5D6F90
 class cISC4Occupant_0052AD00 : public cIGZUnknown {};
 typedef std::list<cISC4Occupant_0052AD00 *, ListAlloc_0052AD00<cISC4Occupant_0052AD00 *> > OccupantList_0052AD00;
 class cISC4Automaton_0052AD00 : public cIGZUnknown
@@ -79,7 +65,7 @@ public:
 	virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00();
 	virtual cISC4Occupant_0052AD00 *AsOccupant();             // +0x14
 	virtual void vfn_0x18_0052AD00();
-	virtual bool GetPosition(cS3DVector3_0052AD00 *position); // +0x1C
+	virtual bool GetPosition(cS3DVector3 *position); // +0x1C
 };
 struct AutomatonHash_0052AD00 { size_t operator()(const cISC4Automaton_0052AD00 *automaton) const { return (size_t)automaton; } };
 typedef std::hash_set<cISC4Automaton_0052AD00 *, AutomatonHash_0052AD00> AutomatonSet_0052AD00;
@@ -100,7 +86,7 @@ class cPositionSource_0052AD00 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00(); virtual void vfn_0x14_0052AD00(); virtual void vfn_0x18_0052AD00();
-	virtual bool GetPosition(cS3DVector3_0052AD00 *position); // +0x1C
+	virtual bool GetPosition(cS3DVector3 *position); // +0x1C
 };
 class cISC4Lot_0052AD00
 {
@@ -123,12 +109,15 @@ public:
 class cSC4OccupantFilterByGroupAndDistance_0052AD00 : public cIGZUnknown
 {
 public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00(); virtual void vfn_0x14_0052AD00(); virtual void vfn_0x18_0052AD00(); virtual void vfn_0x1c_0052AD00();
 	virtual void SetGroups(const std::vector<uint32_t> &groups);   // +0x20
 	cSC4OccupantFilterByGroupAndDistance_0052AD00();          // 0x526610
 	char pad_0x04[0x18 - 4];
 	float minDistanceSquared;                        // +0x18
-	cS3DVector3_0052AD00 center;                              // +0x1C
+	cS3DVector3 center;                              // +0x1C
 };
 class cISC4OccupantManager_0052AD00 : public cIGZUnknown
 {
@@ -139,7 +128,7 @@ public:
 	virtual void vfn_0x54_0052AD00(); virtual void vfn_0x58_0052AD00(); virtual void vfn_0x5c_0052AD00(); virtual void vfn_0x60_0052AD00(); virtual void vfn_0x64_0052AD00(); virtual void vfn_0x68_0052AD00();
 	virtual void vfn_0x6c_0052AD00(); virtual void vfn_0x70_0052AD00(); virtual void vfn_0x74_0052AD00(); virtual void vfn_0x78_0052AD00(); virtual void vfn_0x7c_0052AD00(); virtual void vfn_0x80_0052AD00();
 	virtual void vfn_0x84_0052AD00(); virtual void vfn_0x88_0052AD00(); virtual void vfn_0x8c_0052AD00();
-	virtual bool GetOccupants(OccupantList_0052AD00 *list, const cS3DVector3_0052AD00 *low, const cS3DVector3_0052AD00 *high, cSC4OccupantFilterByGroupAndDistance_0052AD00 *filter, int maxCount);   // +0x90
+	virtual bool GetOccupants(OccupantList_0052AD00 *list, const cS3DVector3 *low, const cS3DVector3 *high, cSC4OccupantFilterByGroupAndDistance_0052AD00 *filter, int maxCount);   // +0x90
 	virtual void vfn_0x94_0052AD00(); virtual void vfn_0x98_0052AD00(); virtual void vfn_0x9c_0052AD00(); virtual void vfn_0xa0_0052AD00(); virtual void vfn_0xa4_0052AD00(); virtual void vfn_0xa8_0052AD00();
 	virtual void vfn_0xac_0052AD00(); virtual void vfn_0xb0_0052AD00(); virtual void vfn_0xb4_0052AD00(); virtual void vfn_0xb8_0052AD00(); virtual void vfn_0xbc_0052AD00();
 	virtual void ReleaseOccupantList(OccupantList_0052AD00 *list);   // +0xC0
@@ -189,7 +178,7 @@ cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notif
 	cRZAutoRefCount<cISC4Occupant_0052AD00> result;
 	std::vector<uint32_t> groups;
 	GetCurrentTargetGroups_0052AD00(groups);
-	cS3DVector3_0052AD00 center, position;
+	cS3DVector3 center(gZeroF_0052AD00), position(gZeroF_0052AD00);
 	positionSource->GetPosition(&center);
 	if (advice->CheckSituationFlag(0x20) && std::find(groups.begin(), groups.end(), kPlayerVehicleGroup_0052AD00) != groups.end())
 		result = FindOccupantByGroup_0052AD00(0x193a);
@@ -230,8 +219,8 @@ cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notif
 			{
 				cRZAutoRefCount<cISC4OccupantManager_0052AD00> manager_0052AD00(gOccupantManager_0052AD00);
 				OccupantList_0052AD00 occupants;
-				cS3DVector3_0052AD00 low(center.x - radius, -3.402823466e+38f, center.z - radius);
-				cS3DVector3_0052AD00 high(center.x + radius, 3.402823466e+38f, center.z + radius);
+				cS3DVector3 low(center.x - radius, -3.402823466e+38f, center.z - radius);
+				cS3DVector3 high(center.x + radius, 3.402823466e+38f, center.z + radius);
 				cRZAutoRefCount<cSC4OccupantFilterByGroupAndDistance_0052AD00> filter(new cSC4OccupantFilterByGroupAndDistance_0052AD00);
 				filter->SetGroups(groups);
 				filter->center = center;

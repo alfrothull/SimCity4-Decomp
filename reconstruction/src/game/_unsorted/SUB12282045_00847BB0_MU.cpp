@@ -1,9 +1,7 @@
 // Copies the pixel spans of a tiled alpha-only (A8) image into an RGB565 surface; with a colour key.
 // The alpha of the image is ignored and its colour is white, so every pixel gives the same colour.
 // The key test does not depend on the pixel: key 0 skips every pixel, any other key copies every pixel.
-struct Span_00847BB0 { unsigned start, end; };
-struct Surface_00847BB0 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_00847BB0 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
 
 // an alpha-only pixel as ARGB8888, colour white
 inline unsigned ExpandA8_00847BB0(unsigned alpha)
@@ -25,20 +23,21 @@ inline unsigned Pack565_00847BB0(unsigned c)
 }
 
 #pragma code_seg(".text$00847BB0")
-void __cdecl FUN_00847BB0(Span_00847BB0 *spans, int count, Surface_00847BB0 dst, Surface_00847BB0 src, BlitParams_00847BB0 p)
+void __cdecl FUN_00847BB0(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
-        Span_00847BB0 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned sx = (x + p.x) % src.width;
-        unsigned char *row = (unsigned char *)(src.base + (y + p.y) % src.height * src.pitch);
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned sx = (x + p.u) % src.width;
+        unsigned char *row = (unsigned char *)(src.bits + (y + p.v) % src.height * src.stride);
         unsigned char *s = row + sx;
-        for (unsigned length = span.end - span.start; length; --length) {
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *s;
-            if (p.key != 0)   // A8 has no colour bits: key 0 skips every pixel, any other key none
+            if (p.colorKey != 0)   // A8 has no colour bits: key 0 skips every pixel, any other key none
                 *d = (unsigned short)Pack565_00847BB0(Opaque_00847BB0(ExpandA8_00847BB0(v)));
             d++;
             s++;

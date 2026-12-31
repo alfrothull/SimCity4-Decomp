@@ -3,37 +3,21 @@
 #include <vector>
 #include <string>
 #include "cRZString.h"
+#include "cIGZCmdLine.h"
 
-class cIGZCmdLine_00913F1A : public cIGZUnknown
-{
-public:
-	virtual int argc() const = 0;
-	virtual const char *argv(int index) const = 0;
-	virtual bool GetCommandLineText(cIGZString &out) const = 0;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual int FindSubString(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch(char option, int startIndex) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch(const cIGZString &searchTerm, int startIndex) const = 0;
-	virtual bool InsertArgument(const cIGZString &arg, int index) = 0;
-	virtual bool EraseArgument(int index) = 0;
-};
-
-class cRZCmdLine_00913F1A : public cIGZCmdLine_00913F1A
+class cRZCmdLine_00913F1A : public cIGZCmdLine
 {
 public:
 	cRZCmdLine_00913F1A(const char *cmdLine);
-	cRZCmdLine_00913F1A(const cIGZCmdLine_00913F1A &cmdLine);
+	cRZCmdLine_00913F1A(const cIGZCmdLine &cmdLine);
 	virtual ~cRZCmdLine_00913F1A();
 
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual int argc() const;
-	virtual const char *argv(int index) const;
+	virtual uint32_t argc() const;
+	virtual const char *const argv(int index) const;
 	virtual bool GetCommandLineText(cIGZString &out) const;
 	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const;
 	virtual int FindSubString(const cIGZString &searchTerm, bool caseSensitive) const;

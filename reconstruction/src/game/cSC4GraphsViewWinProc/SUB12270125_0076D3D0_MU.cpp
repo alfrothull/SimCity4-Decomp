@@ -5,8 +5,8 @@
 #include <vector>
 #include "cIGZVariant.h"
 #include "cRZString.h"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZPersistResourceManager.h"
 
 class cSLString_0076D3D0 : public cRZString
 {
@@ -14,27 +14,6 @@ public:
 	cSLString_0076D3D0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
 private:
 	uint32_t key[3];
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount& operator=(T* q)   // 0x005447B0
-	{
-		T* old = p;
-		if (q != old)
-		{
-			if (q) q->AddRef();
-			p = q;
-			if (old) old->Release();
-		}
-		return *this;
-	}
-	void** AsPPVoid() { if (p) { T* old = p; p = 0; old->Release(); } return (void**)&p; }
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
 };
 struct cRZRect
 {
@@ -467,14 +446,6 @@ public:
 	virtual void vfn_0x18_0076D3D0();
 	virtual cISCPropertyHolder_0076D3D0* AsISCPropertyHolder();   // 0x1c
 };
-class cIGZPersistResourceManager_0076D3D0
-{
-public:
-	virtual void vfn_0x00_0076D3D0();
-	virtual void vfn_0x04_0076D3D0();
-	virtual void vfn_0x08_0076D3D0();
-	virtual bool GetResource(const cGZPersistResourceKey& key, uint32_t iid, void** ppv, uint32_t flags, void* context);   // 0x0c
-};
 class cIGZWinFrame_0076D3D0
 {
 public:
@@ -527,7 +498,7 @@ public:
 	virtual void vfn_0xb8_0076D3D0();
 	virtual void GetArea(cRZRect& area);   // 0xbc
 };
-extern cIGZPersistResourceManager_0076D3D0* gResourceManager_0076D3D0;   // 0x00B43CA8
+extern cIGZPersistResourceManager* gResourceManager_0076D3D0;   // 0x00B43CA8
 extern uint32_t gGraphButtonIDs_0076D3D0[3];                    // 0x00B0DAA4
 cIGZGraphicSystem* RZGetGraphicSystem();               // 0x00913C1A
 cIGZFontSystem_0076D3D0* RZGetFontSystem_0076D3D0();                     // 0x00913C72

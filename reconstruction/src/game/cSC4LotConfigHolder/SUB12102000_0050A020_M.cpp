@@ -1,8 +1,4 @@
-struct cIGZUnknown {
-    virtual int QueryInterface(unsigned int, void**);
-    virtual int AddRef();
-    virtual int Release();
-};
+#include "gzcom.h"
 struct cISC4LotConfig : virtual cIGZUnknown {
     virtual void Init();
 };

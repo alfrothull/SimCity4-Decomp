@@ -5,6 +5,11 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4Simulator.h"
+#include "cISC4VisualEffect.h"
+#include "cISTETerrain.h"
 extern const float gVectorZero_00B4AF94_006FA450;                       // 0xB4AF94
 struct cS3DVector3_006FA450
 {
@@ -26,7 +31,7 @@ struct cS3DMatrix3_006FA450
 		row[0].z = 0.0f; row[1].z = 0.0f; row[2].z = 1.0f;
 	}
 };
-struct cS3DTransform_006FA450
+struct cS3DTransform
 {
 	uint8_t serial;           // +0x00, change counter
 	uint8_t flags;            // +0x01: 1 = moved, 2 = scaled, 4 = rotated
@@ -34,7 +39,7 @@ struct cS3DTransform_006FA450
 	cS3DVector3_006FA450 position;     // +0x28
 	float scale;              // +0x34
 	// codegen-only: __forceinline (plain inline leaves a call)
-	__forceinline cS3DTransform_006FA450(const cS3DVector3_006FA450 &position_) : position(position_)
+	__forceinline cS3DTransform(const cS3DVector3_006FA450 &position_) : position(position_)
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -85,49 +90,15 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30) SLOT(0x34) SLOT(0x38)
 	virtual cSC4SimGrid_006FA450<unsigned short> *GetGrid();                              // +0x3c
 };
-class cISC4VisualEffect_006FA450
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int mode);                              // +0x0c
-	SLOT4(0x1)
-	virtual void SetSourceTransform(const cS3DTransform_006FA450 &transform); // +0x20
-};
-class cISC4EffectsManager_006FA450
-{
-public:
-	SLOT4(0x0) SLOT(0x10) SLOT(0x14) SLOT(0x18)
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
-};
-class cISTETerrain_006FA450
-{
-public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT(0x30)
-	virtual float GetAltitude(float x, float z);               // +0x34
-};
-class cISC4Simulator_006FA450
-{
-public:
-	SLOT4(0x0) SLOT(0x10) SLOT(0x14)
-	virtual void GetSimDate(int *day, int *month, int *year, int *hour, int *minute);   // +0x18
-};
-extern cISC4EffectsManager_006FA450 *gEffectsManager_006FA450;                   // 0xB43D1C
-inline cISC4EffectsManager_006FA450 *GetEffectsManager_006FA450() { return gEffectsManager_006FA450; }
-extern cISTETerrain_006FA450 *gTerrain_006FA450;                                 // 0xB43CF4
-extern cISC4Simulator_006FA450 *gSimulator_006FA450;                             // 0xB43D5C
+extern cISC4EffectsManager *gEffectsManager_006FA450;                   // 0xB43D1C
+inline cISC4EffectsManager *GetEffectsManager_006FA450() { return gEffectsManager_006FA450; }
+extern cISTETerrain *gTerrain_006FA450;                                 // 0xB43CF4
+extern cISC4Simulator *gSimulator_006FA450;                             // 0xB43D5C
 struct cRZRandom_006FA450
 {
 	double RandomDoubleRangeUniform(double low, double high);  // 0x913761
 };
-class cISC4ResidentialSimulator_006FA450
-{
-public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT(0x70)
-	virtual unsigned char GetCellLifeExpectancy(int x, int z); // +0x74
-};
-class cSC4ResidentialSimulator_006FA450 : public cISC4ResidentialSimulator_006FA450
+class cSC4ResidentialSimulator_006FA450 : public cISC4ResidentialSimulator
 {
 public:
 	unsigned char GetPollutionTractValue(int kind, int x, int z, int size);   // 0x6F7FF0, does not use this
@@ -186,8 +157,8 @@ void cSC4ResidentialSimulator_006FA450::UpdateCell(const sResidentTuning_006FA45
 		if (value < tuning.buzzardHQ && !effectStarted && populationGrids[i]->GetTractValue(x, z) != 0
 			&& random.RandomDoubleRangeUniform(0.0, 100.0) < tuning.buzzardChance)
 		{
-			cRZAutoRefCount<cISC4VisualEffect_006FA450> effect;
-			GetEffectsManager_006FA450()->CreateVisualEffect(effectName.ToChar(), effect.AsPPVoid());
+			cRZAutoRefCount<cISC4VisualEffect> effect;
+			GetEffectsManager_006FA450()->CreateVisualEffect(effectName.ToChar(), reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid()));
 			if (effect)
 			{
 				cS3DVector3_006FA450 position;
@@ -195,7 +166,7 @@ void cSC4ResidentialSimulator_006FA450::UpdateCell(const sResidentTuning_006FA45
 				position.z = (eqGrids[i]->GetTractSizeZ() * z) + (eqGrids[i]->GetTractSizeZ() * 0.5f);
 				position.y = gTerrain_006FA450->GetAltitude(position.x, position.z) + tuning.buzzardHeight
 					+ random.RandomDoubleRangeUniform(-tuning.buzzardHeightJitter, tuning.buzzardHeightJitter);
-				cS3DTransform_006FA450 transform(position);
+				cS3DTransform transform(position);
 				effect->SetSourceTransform(transform);
 				effect->Start(0);
 				effectStarted = true;
@@ -247,7 +218,7 @@ void cSC4ResidentialSimulator_006FA450::UpdateCell(const sResidentTuning_006FA45
 	if (total != 0)
 	{
 		int month;
-		gSimulator_006FA450->GetSimDate(0, &month, 0, 0, 0);
+		gSimulator_006FA450->GetSimDate(0, reinterpret_cast<uint32_t *>(&month), 0, 0, 0);
 		if (month == 12)
 			++oldAge;
 	}

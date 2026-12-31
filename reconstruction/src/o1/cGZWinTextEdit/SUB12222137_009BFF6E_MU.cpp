@@ -6,6 +6,7 @@
 #include "cIGZString.h"
 #include "cRZString.h"
 #include "cRZRect.h"
+#include "cRZTimer.h"
 template <int N> struct Idx_009BFF6E {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BFF6E<N>) = 0; };
 template <> struct Fill<1> { virtual void f(Idx_009BFF6E<1>) = 0; };
@@ -53,14 +54,6 @@ struct cFontPtr_009BFF6E
 {
 	cFontPtr_009BFF6E &operator=(cIGZFont_009BFF6E *font);   // 0x005447B0
 	cIGZFont_009BFF6E *p;
-};
-
-class cRZTimer_009BFF6E
-{
-public:
-	void SetMode(int32_t mode);   // 0x00890181
-private:
-	uint32_t data[6];
 };
 
 typedef void (__cdecl *TimerFunc)(void *arg);
@@ -125,7 +118,7 @@ protected:
 	cRZRect scrollAreaV;             // +0x1E4
 	cRZRect scrollAreaH;             // +0x1F4
 	uint8_t pad_0x204[4];
-	cRZTimer_009BFF6E keyTimer;               // +0x208
+	cRZTimer keyTimer;               // +0x208
 	uint32_t repeatInterval;         // +0x220
 	uint32_t repeatDelay;            // +0x224
 	uint8_t field_0x228;
@@ -184,7 +177,7 @@ bool cGZWinTextEdit_009BFF6E::InitDefaults(uint32_t flags)
 	ClearFontColor_009BFF6E(3);
 	ClearFontColor_009BFF6E(4);
 	ClearFontColor_009BFF6E(5);
-	keyTimer.SetMode(4);
+	keyTimer.SetUnits(4);
 	repeatDelay = 1000;
 	repeatInterval = 500;
 	blinkTimer.SetCallback(BlinkCallback_009BFF6E, this);

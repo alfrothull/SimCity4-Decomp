@@ -4,9 +4,11 @@
 #include <vector>
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4PropOccupant.h"
+#include "cISTETerrain.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -49,59 +51,6 @@ public:
 };
 
 extern float DAT_00b22a80_0056FD60;
-struct cS3DVector3_0056FD60
-{
-	float x, y, z;
-	cS3DVector3_0056FD60() : x(DAT_00b22a80_0056FD60), y(DAT_00b22a80_0056FD60), z(DAT_00b22a80_0056FD60) {}
-	cS3DVector3_0056FD60(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0056FD60(const cS3DVector3_0056FD60 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_0056FD60 &operator=(const cS3DVector3_0056FD60 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_0056FD60 &operator+=(const cS3DVector3_0056FD60 &other) { x += other.x; y += other.y; z += other.z; return *this; }
-	float Length() const { return (float)sqrt(z * z + y * y + x * x); }
-};
-inline cS3DVector3_0056FD60 operator*(const cS3DVector3_0056FD60 &v, float scale) { return cS3DVector3_0056FD60(v.x * scale, v.y * scale, v.z * scale); }
-inline cS3DVector3_0056FD60 operator-(const cS3DVector3_0056FD60 &a, const cS3DVector3_0056FD60 &b) { return cS3DVector3_0056FD60(a.x - b.x, a.y - b.y, a.z - b.z); }
-
-class cISCPropertyHolder_0056FD60
-{
-public:
-	virtual void vfn_0x00_0056FD60(); virtual void vfn_0x04_0056FD60(); virtual void vfn_0x08_0056FD60();
-	virtual bool HasProperty_0056FD60(uint32_t id);   // +0x0C
-};
-
-class cISC4Occupant_0056FD60
-{
-public:
-	virtual bool QueryInterface(uint32_t id, void **object);
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_0056FD60(); virtual void vfn_0x10_0056FD60(); virtual void vfn_0x14_0056FD60();
-	virtual cISCPropertyHolder_0056FD60 *AsPropertyHolder_0056FD60();   // +0x18
-	virtual void vfn_0x1C_0056FD60();
-	virtual void GetPosition(cS3DVector3_0056FD60 *position);   // +0x20
-	virtual void vfn_0x24_0056FD60();
-	virtual void GetBoundingBox(cS3DVector3_0056FD60 *minimum, cS3DVector3_0056FD60 *maximum);   // +0x28
-	virtual void vfn_0x2C_0056FD60(); virtual void vfn_0x30_0056FD60(); virtual void vfn_0x34_0056FD60(); virtual void vfn_0x38_0056FD60();
-	virtual void vfn_0x3C_0056FD60(); virtual void vfn_0x40_0056FD60(); virtual void vfn_0x44_0056FD60(); virtual void vfn_0x48_0056FD60();
-	virtual void vfn_0x4C_0056FD60(); virtual void vfn_0x50_0056FD60(); virtual void vfn_0x54_0056FD60(); virtual void vfn_0x58_0056FD60();
-	virtual void vfn_0x5C_0056FD60(); virtual void vfn_0x60_0056FD60(); virtual void vfn_0x64_0056FD60(); virtual void vfn_0x68_0056FD60();
-	virtual void vfn_0x6C_0056FD60(); virtual void vfn_0x70_0056FD60(); virtual void vfn_0x74_0056FD60(); virtual void vfn_0x78_0056FD60();
-	virtual void vfn_0x7C_0056FD60(); virtual void vfn_0x80_0056FD60(); virtual void vfn_0x84_0056FD60(); virtual void vfn_0x88_0056FD60();
-	virtual uint32_t vfn_0x8C_0056FD60();   // +0x8C
-};
-
-
-class cISC4PropOccupant_0056FD60
-{
-public:
-	virtual void vfn_0x00_0056FD60();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual cISC4Occupant_0056FD60 *AsOccupant();   // +0x0C
-	virtual void vfn_0x10_0056FD60(); virtual void vfn_0x14_0056FD60(); virtual void vfn_0x18_0056FD60(); virtual void vfn_0x1C_0056FD60();
-	virtual void vfn_0x20_0056FD60();
-	virtual int GetOrientation();   // +0x24
-};
 
 struct cRouteBytes_0056FD60 : public std::vector<uint8_t>
 {
@@ -114,8 +63,8 @@ struct cFerryTrip_0056FD60
 	cFerryTrip_0056FD60(const cFerryTrip_0056FD60 &other);              // 0x0056D770
 	cFerryTrip_0056FD60 &operator=(const cFerryTrip_0056FD60 &other);   // 0x0056D7F0
 
-	cRZAutoRefCount<cISC4Occupant_0056FD60> from;   // +0x00
-	cRZAutoRefCount<cISC4Occupant_0056FD60> to;     // +0x04
+	cRZAutoRefCount<cISC4Occupant> from;   // +0x00
+	cRZAutoRefCount<cISC4Occupant> to;     // +0x04
 	int field_0x08;
 	uint16_t field_0x0c, field_0x0e, field_0x10, field_0x12;
 	bool leavesCity;                       // +0x14
@@ -153,10 +102,10 @@ inline cFerryTrip_0056FD60 &cFerryTrip_0056FD60::operator=(const cFerryTrip_0056
 // (a boat's way over a route: 0x34 bytes)
 struct cFerryCourse_0056FD60
 {
-	cRZAutoRefCount<cISC4Occupant_0056FD60> station;
+	cRZAutoRefCount<cISC4Occupant> station;
 	cRouteBytes_0056FD60 route;            // +0x04
-	cS3DVector3_0056FD60 position;         // +0x10
-	cS3DVector3_0056FD60 direction;        // +0x1c
+	cS3DVector3 position;         // +0x10
+	cS3DVector3 direction;        // +0x1c
 	bool field_0x28;
 	int cellsTravelled;           // +0x2c
 	bool field_0x30, active;
@@ -203,77 +152,19 @@ struct cFerryStation_0056FD60
 {
 	cRZAutoRefCount<cSC4Watercraft_0056FD60> boats[2];   // +0x00
 	std::vector<cFerryTripInfo_0056FD60> trips;          // +0x08
-	cISC4Occupant_0056FD60 *dock;                        // +0x14
+	cISC4Occupant *dock;                        // +0x14
 };
 
 struct cOccupantHash_0056FD60
 {
-	size_t operator()(const cRZAutoRefCount<cISC4Occupant_0056FD60> &occupant) const { return reinterpret_cast<size_t>(occupant.p); }
+	size_t operator()(const cRZAutoRefCount<cISC4Occupant> &occupant) const { return reinterpret_cast<size_t>(occupant.p); }
 };
-typedef std::hash_map<cRZAutoRefCount<cISC4Occupant_0056FD60>, cFerryStation_0056FD60, cOccupantHash_0056FD60> cFerryStationMap_0056FD60;
-typedef std::hash_map<cRZAutoRefCount<cISC4Occupant_0056FD60>, cRZAutoRefCount<cSC4Watercraft_0056FD60>, cOccupantHash_0056FD60> cHarborMap_0056FD60;
+typedef std::hash_map<cRZAutoRefCount<cISC4Occupant>, cFerryStation_0056FD60, cOccupantHash_0056FD60> cFerryStationMap_0056FD60;
+typedef std::hash_map<cRZAutoRefCount<cISC4Occupant>, cRZAutoRefCount<cSC4Watercraft_0056FD60>, cOccupantHash_0056FD60> cHarborMap_0056FD60;
 
-class cISC4TrafficSimulator_0056FD60
-{
-public:
-	virtual void vfn_0x00_0056FD60(); virtual void vfn_0x04_0056FD60(); virtual void vfn_0x08_0056FD60(); virtual void vfn_0x0C_0056FD60();
-	virtual void vfn_0x10_0056FD60(); virtual void vfn_0x14_0056FD60(); virtual void vfn_0x18_0056FD60(); virtual void vfn_0x1C_0056FD60();
-	virtual void vfn_0x20_0056FD60(); virtual void vfn_0x24_0056FD60(); virtual void vfn_0x28_0056FD60(); virtual void vfn_0x2C_0056FD60();
-	virtual void vfn_0x30_0056FD60(); virtual void vfn_0x34_0056FD60(); virtual void vfn_0x38_0056FD60(); virtual void vfn_0x3C_0056FD60();
-	virtual void vfn_0x40_0056FD60(); virtual void vfn_0x44_0056FD60(); virtual void vfn_0x48_0056FD60(); virtual void vfn_0x4C_0056FD60();
-	virtual void vfn_0x50_0056FD60(); virtual void vfn_0x54_0056FD60(); virtual void vfn_0x58_0056FD60(); virtual void vfn_0x5C_0056FD60();
-	virtual void vfn_0x60_0056FD60(); virtual void vfn_0x64_0056FD60(); virtual void vfn_0x68_0056FD60(); virtual void vfn_0x6C_0056FD60();
-	virtual void vfn_0x70_0056FD60(); virtual void vfn_0x74_0056FD60(); virtual void vfn_0x78_0056FD60();
-	virtual void GetFerryRoutesInUse_0056FD60(std::list<cFerryTrip_0056FD60> &trips);   // +0x7C
-};
+extern cISC4City *DAT_00b43cec_0056FD60;
 
-class cISC4City_0056FD60
-{
-public:
-	virtual void vfn_0x00_0056FD60(); virtual void vfn_0x04_0056FD60(); virtual void vfn_0x08_0056FD60(); virtual void vfn_0x0C_0056FD60();
-	virtual void vfn_0x10_0056FD60(); virtual void vfn_0x14_0056FD60(); virtual void vfn_0x18_0056FD60(); virtual void vfn_0x1C_0056FD60();
-	virtual void vfn_0x20_0056FD60(); virtual void vfn_0x24_0056FD60(); virtual void vfn_0x28_0056FD60(); virtual void vfn_0x2C_0056FD60();
-	virtual void vfn_0x30_0056FD60(); virtual void vfn_0x34_0056FD60(); virtual void vfn_0x38_0056FD60(); virtual void vfn_0x3C_0056FD60();
-	virtual void vfn_0x40_0056FD60(); virtual void vfn_0x44_0056FD60(); virtual void vfn_0x48_0056FD60(); virtual void vfn_0x4C_0056FD60();
-	virtual void vfn_0x50_0056FD60(); virtual void vfn_0x54_0056FD60(); virtual void vfn_0x58_0056FD60(); virtual void vfn_0x5C_0056FD60();
-	virtual void vfn_0x60_0056FD60(); virtual void vfn_0x64_0056FD60(); virtual void vfn_0x68_0056FD60(); virtual void vfn_0x6C_0056FD60();
-	virtual void vfn_0x70_0056FD60(); virtual void vfn_0x74_0056FD60(); virtual void vfn_0x78_0056FD60(); virtual void vfn_0x7C_0056FD60();
-	virtual void vfn_0x80_0056FD60(); virtual void vfn_0x84_0056FD60(); virtual void vfn_0x88_0056FD60(); virtual void vfn_0x8C_0056FD60();
-	virtual void vfn_0x90_0056FD60(); virtual void vfn_0x94_0056FD60(); virtual void vfn_0x98_0056FD60(); virtual void vfn_0x9C_0056FD60();
-	virtual void vfn_0xA0_0056FD60(); virtual void vfn_0xA4_0056FD60(); virtual void vfn_0xA8_0056FD60(); virtual void vfn_0xAC_0056FD60();
-	virtual void vfn_0xB0_0056FD60(); virtual void vfn_0xB4_0056FD60(); virtual void vfn_0xB8_0056FD60(); virtual void vfn_0xBC_0056FD60();
-	virtual void vfn_0xC0_0056FD60(); virtual void vfn_0xC4_0056FD60(); virtual void vfn_0xC8_0056FD60(); virtual void vfn_0xCC_0056FD60();
-	virtual void vfn_0xD0_0056FD60(); virtual void vfn_0xD4_0056FD60(); virtual void vfn_0xD8_0056FD60(); virtual void vfn_0xDC_0056FD60();
-	virtual void vfn_0xE0_0056FD60(); virtual void vfn_0xE4_0056FD60(); virtual void vfn_0xE8_0056FD60(); virtual void vfn_0xEC_0056FD60();
-	virtual void vfn_0xF0_0056FD60(); virtual void vfn_0xF4_0056FD60(); virtual void vfn_0xF8_0056FD60(); virtual void vfn_0xFC_0056FD60();
-	virtual void vfn_0x100_0056FD60(); virtual void vfn_0x104_0056FD60(); virtual void vfn_0x108_0056FD60(); virtual void vfn_0x10C_0056FD60();
-	virtual void vfn_0x110_0056FD60();
-	virtual cISC4TrafficSimulator_0056FD60 *GetTrafficSimulator_0056FD60();   // +0x114
-	virtual void vfn_0x118_0056FD60(); virtual void vfn_0x11C_0056FD60(); virtual void vfn_0x120_0056FD60(); virtual void vfn_0x124_0056FD60();
-	virtual void vfn_0x128_0056FD60(); virtual void vfn_0x12C_0056FD60(); virtual void vfn_0x130_0056FD60(); virtual void vfn_0x134_0056FD60();
-	virtual void vfn_0x138_0056FD60(); virtual void vfn_0x13C_0056FD60(); virtual void vfn_0x140_0056FD60(); virtual void vfn_0x144_0056FD60();
-	virtual void vfn_0x148_0056FD60(); virtual void vfn_0x14C_0056FD60(); virtual void vfn_0x150_0056FD60(); virtual void vfn_0x154_0056FD60();
-	virtual void vfn_0x158_0056FD60(); virtual void vfn_0x15C_0056FD60(); virtual void vfn_0x160_0056FD60(); virtual void vfn_0x164_0056FD60();
-	virtual void vfn_0x168_0056FD60(); virtual void vfn_0x16C_0056FD60(); virtual void vfn_0x170_0056FD60(); virtual void vfn_0x174_0056FD60();
-	virtual void vfn_0x178_0056FD60(); virtual void vfn_0x17C_0056FD60(); virtual void vfn_0x180_0056FD60();
-	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
-};
-extern cISC4City_0056FD60 *DAT_00b43cec_0056FD60;
-
-class cISTETerrain_0056FD60
-{
-public:
-	virtual void vfn_0x00_0056FD60(); virtual void vfn_0x04_0056FD60(); virtual void vfn_0x08_0056FD60(); virtual void vfn_0x0C_0056FD60();
-	virtual void vfn_0x10_0056FD60(); virtual void vfn_0x14_0056FD60(); virtual void vfn_0x18_0056FD60(); virtual void vfn_0x1C_0056FD60();
-	virtual void vfn_0x20_0056FD60(); virtual void vfn_0x24_0056FD60(); virtual void vfn_0x28_0056FD60(); virtual void vfn_0x2C_0056FD60();
-	virtual void vfn_0x30_0056FD60(); virtual void vfn_0x34_0056FD60(); virtual void vfn_0x38_0056FD60(); virtual void vfn_0x3C_0056FD60();
-	virtual void vfn_0x40_0056FD60(); virtual void vfn_0x44_0056FD60(); virtual void vfn_0x48_0056FD60(); virtual void vfn_0x4C_0056FD60();
-	virtual void vfn_0x50_0056FD60(); virtual void vfn_0x54_0056FD60(); virtual void vfn_0x58_0056FD60(); virtual void vfn_0x5C_0056FD60();
-	virtual void vfn_0x60_0056FD60(); virtual void vfn_0x64_0056FD60(); virtual void vfn_0x68_0056FD60(); virtual void vfn_0x6C_0056FD60();
-	virtual void vfn_0x70_0056FD60();
-	virtual float GetSeaLevel();   // +0x74
-};
-extern cISTETerrain_0056FD60 *DAT_00b43cf4_0056FD60;
+extern cISTETerrain *DAT_00b43cf4_0056FD60;
 
 class cSC4AutomataManager_0056FD60
 {
@@ -310,21 +201,21 @@ public:
 protected:
 	// 0x00568CE0, body visible ahead of its caller: cl then knows that only the position is passed on to other functions
 	// (written after its assembly, not byte-verified here)
-	bool GetDockPosition_0056FD60(cISC4Occupant_0056FD60 *dock, cS3DVector3_0056FD60 *position, cS3DVector3_0056FD60 *direction, bool alongSide)
+	bool GetDockPosition_0056FD60(cISC4Occupant *dock, cS3DVector3 *position, cS3DVector3 *direction, bool alongSide)
 	{
 		if (!dock)
 			return false;
 		dock->GetPosition(position);
 		position->y = DAT_00b43cf4_0056FD60->GetSeaLevel();
-		cS3DVector3_0056FD60 directions[4] = { cS3DVector3_0056FD60(0.0f, 0.0f, 1.0f), cS3DVector3_0056FD60(-1.0f, 0.0f, 0.0f),
-			cS3DVector3_0056FD60(0.0f, 0.0f, -1.0f), cS3DVector3_0056FD60(1.0f, 0.0f, 0.0f) };
-		cRZAutoRefCount<cISC4PropOccupant_0056FD60> building;
+		cS3DVector3 directions[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f),
+			cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f) };
+		cRZAutoRefCount<cISC4PropOccupant> building;
 		if (!dock->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&building.p)) || !building.p)
 			return false;
 		int orientation = building->GetOrientation();
-		cS3DVector3_0056FD60 minimum, maximum;
+		cS3DVector3 minimum(DAT_00b22a80_0056FD60), maximum(DAT_00b22a80_0056FD60);
 		building->AsOccupant()->GetBoundingBox(&minimum, &maximum);
-		cS3DVector3_0056FD60 front = directions[orientation];
+		cS3DVector3 front = directions[orientation];
 		*direction = front;
 		float length;
 		if ((float)fabs(direction->x) > (float)fabs(direction->z))
@@ -333,10 +224,10 @@ protected:
 			length = maximum.z - minimum.z;
 		front = front * (1.0f / front.Length());
 		*direction = front;
-		cS3DVector3_0056FD60 offset;
+		cS3DVector3 offset(DAT_00b22a80_0056FD60);
 		if (alongSide)
 		{
-			cS3DVector3_0056FD60 side(direction->z, 0.0f, -direction->x);
+			cS3DVector3 side(direction->z, 0.0f, -direction->x);
 			side = side * (1.0f / side.Length());
 			offset = side * (length * 0.333333f);
 		}
@@ -354,7 +245,6 @@ protected:
 	uint8_t pad_0xaa0[0xab4 - 0xaa0];
 	cHarborMap_0056FD60 harbors;            // +0xab4
 };
-
 
 struct sRouteCell_0056FD60
 {
@@ -383,7 +273,7 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 		speed = 1.0f;
 	else
 		speed = trip->boat->GetRadius();
-	cS3DVector3_0056FD60 direction, position;
+	cS3DVector3 direction(DAT_00b22a80_0056FD60), position(DAT_00b22a80_0056FD60);
 	GetDockPosition_0056FD60((*station).second.dock, &position, &direction, false);
 	outbound->active = true;
 	position += direction * speed;
@@ -400,7 +290,7 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 		cFerryStationMap_0056FD60::iterator destination = stations.find(trip->trip.to);
 		if (destination != stations.end())
 		{
-			cS3DVector3_0056FD60 direction, position;
+			cS3DVector3 direction(DAT_00b22a80_0056FD60), position(DAT_00b22a80_0056FD60);
 			GetDockPosition_0056FD60((*destination).second.dock, &position, &direction, false);
 			inbound->active = true;
 			position += direction * speed;
@@ -430,10 +320,10 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 				if (reader.GetNext(&nextCell))
 				{
 					++cells;
-					cS3DVector3_0056FD60 position, nextPosition;
-					DAT_00b43cec_0056FD60->CellCenterToPosition(cell.x, cell.z, &position.x, &position.z);
-					DAT_00b43cec_0056FD60->CellCenterToPosition(nextCell.x, nextCell.z, &nextPosition.x, &nextPosition.z);
-					cS3DVector3_0056FD60 direction = nextPosition - position;
+					cS3DVector3 position(DAT_00b22a80_0056FD60), nextPosition(DAT_00b22a80_0056FD60);
+					DAT_00b43cec_0056FD60->CellCenterToPosition(cell.x, cell.z, position.x, position.z);
+					DAT_00b43cec_0056FD60->CellCenterToPosition(nextCell.x, nextCell.z, nextPosition.x, nextPosition.z);
+					cS3DVector3 direction = nextPosition - position;
 					position.y = DAT_00b43cf4_0056FD60->GetSeaLevel();
 					nextPosition.y = DAT_00b43cf4_0056FD60->GetSeaLevel();
 					inbound->active = true;

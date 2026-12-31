@@ -3,49 +3,11 @@
 #include <map>
 #include <string>
 #include "cRZString.h"
-
-typedef unsigned int uint32_t;
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 
 // Smart pointer that keeps a reference while it holds an object.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : mObject(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : mObject(other.mObject)
-	{
-		if (mObject)
-			mObject->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (mObject)
-			mObject->Release();
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other);       // 0x0054DB10
-	// for GetClassObject(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (mObject)
-		{
-			T *old = mObject;
-			mObject = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&mObject);
-	}
-	T *operator->() const { return mObject; }
-	operator T *() const { return mObject; }
 
-private:
-	T *mObject;
-};
-
-class cIGZCOM
-{
-public:
-	virtual void vfn_0x00_00681DA0(); virtual void vfn_0x04_00681DA0(); virtual void vfn_0x08_00681DA0();
-	virtual bool GetClassObject(uint32_t classID, uint32_t interfaceID, void **object);   // +0x0C
-};
 cIGZCOM *RZGetCOM_00681DA0();   // 0x0090DDF1
 
 struct cInputListener_00681DA0

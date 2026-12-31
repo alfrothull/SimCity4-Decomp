@@ -1,7 +1,8 @@
 typedef unsigned short u16_00827CE0;
 struct SS_00827CE0_00827CE0 { int a; unsigned *p; int pitch; };
-struct RGB_00827CE0_00827CE0 { unsigned r, g, b; };
-inline unsigned Conv_00827CE0_00827CE0(unsigned c) { RGB_00827CE0_00827CE0 p; p.r = (c >> 9) & 0x7c00; p.g = (c >> 6) & 0x3e0; p.b = (c >> 3) & 0x1f; unsigned s = (p.r & 0xfc00) + (p.g & 0x3e0); s += (p.b & 0x1f); return s | 0xffff8000; }
+#include "GZDrawSoftRender.h"
+
+inline unsigned Conv_00827CE0_00827CE0(unsigned c) { cPixelChannels p; p.r = (c >> 9) & 0x7c00; p.g = (c >> 6) & 0x3e0; p.b = (c >> 3) & 0x1f; unsigned s = (p.r & 0xfc00) + (p.g & 0x3e0); s += (p.b & 0x1f); return s | 0xffff8000; }
 
 #pragma code_seg(".text$00827CE0")
 struct SD_00827CE0 { u16_00827CE0 *p; int pitch; };

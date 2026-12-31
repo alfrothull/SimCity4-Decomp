@@ -1,5 +1,6 @@
 #include <vector>
-struct Pt_0082CAE0_0082CAE0 { float x, y; };
+#include "cS3DVector2.h"
+
 struct Drawer_0082CAE0_0082CAE0 {
     virtual void vfn_0x00_0082CAE0(); virtual void vfn_0x04_0082CAE0(); virtual void vfn_0x08_0082CAE0(); virtual void vfn_0x0c_0082CAE0();
     virtual void vfn_0x10_0082CAE0(); virtual void vfn_0x14_0082CAE0(); virtual void vfn_0x18_0082CAE0(); virtual void vfn_0x1c_0082CAE0();
@@ -13,10 +14,10 @@ struct Drawer_0082CAE0_0082CAE0 {
     virtual void vfn_0x90_0082CAE0(); virtual void vfn_0x94_0082CAE0(); virtual void vfn_0x98_0082CAE0(); virtual void vfn_0x9c_0082CAE0();
     virtual void vfn_0xa0_0082CAE0(); virtual void vfn_0xa4_0082CAE0(); virtual void vfn_0xa8_0082CAE0(); virtual void vfn_0xac_0082CAE0();
     virtual void vfn_0xb0_0082CAE0(); virtual void DrawPrims_0082CAE0(int type, const float* verts, int count);
-    void DrawPointQuads(const Pt_0082CAE0_0082CAE0* pts, int count);
+    void DrawPointQuads(const cS3DVector2* pts, int count);
 };
 #pragma code_seg(".text$0082CAE0")
-void Drawer_0082CAE0_0082CAE0::DrawPointQuads(const Pt_0082CAE0_0082CAE0* pts, int count)
+void Drawer_0082CAE0_0082CAE0::DrawPointQuads(const cS3DVector2* pts, int count)
 {
     std::vector<float> v(count * 4);
     float* out = v.begin();

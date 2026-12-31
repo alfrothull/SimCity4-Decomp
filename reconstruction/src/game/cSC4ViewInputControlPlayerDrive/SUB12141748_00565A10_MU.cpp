@@ -3,6 +3,7 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -29,7 +30,6 @@ struct cIWinSrc_00565A10 { V16 V4 V1 V1 virtual cIRef_00565A10* GetWin(); };    
 struct cIUnkAny_00565A10 : cIRef_00565A10 { virtual void Set(unsigned); };                                    // +0xc
 struct cIFinder_00565A10 { V1 V1 V1 virtual bool Find(unsigned*, unsigned, cIUnkAny_00565A10**, int, int); }; // +0xc
 struct cIMaker_00565A10 { V16 V4 V4 V4 V1 V1 V1 virtual cIRef_00565A10* Make(); };                          // +0x7c
-struct cIGZCOM { V1 V1 V1 virtual bool GetClassObject(unsigned, unsigned, void*); };       // +0xc
 struct cIHost_00565A10 { V16 V16 virtual void Attach(cIRef_00565A10*); };                                    // +0x80
 struct cIFW_00565A10 { V4 V1 virtual bool GetSystemService(unsigned, unsigned, void*); };           // +0x14
 struct cICmdTable_00565A10 { V4 V1 V1 V1 virtual void AddCommands(void*, int); };                  // +0x1c
@@ -161,7 +161,7 @@ bool cSC4ViewInputControlPlayerDrive_00565A10::Init()
                 made = DAT_00b43dc4_00565A10->Make();
                 if (made)
                     made->AddRef();
-                if (FUN_0090ddf1_00565A10()->GetClassObject(0x42e967be, 0xe2c1b3c4, &obj))
+                if (FUN_0090ddf1_00565A10()->GetClassObject(0x42e967be, 0xe2c1b3c4, reinterpret_cast<void **>(&obj)))
                     found->Set((unsigned)obj);
                 host->Attach((cIRef_00565A10*)obj);
             }

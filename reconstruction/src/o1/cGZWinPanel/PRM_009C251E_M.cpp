@@ -14,11 +14,13 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-
+#include "models/RZSysServPtr.h"
+#include "cIGZBuffer.h"
+#include "cIGZCursor.h"
+#include "cIGZFont.h"
 
 // cIGZString_009C251E: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
-
 
 class __declspec(novtable) cIGZString_009C251E : public cIGZUnknown
 {
@@ -49,7 +51,6 @@ public:
 	virtual uint32_t RFind(const cIGZString_009C251E &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-
 
 class cRZString_009C251E : public cIGZString_009C251E, public std::string
 {
@@ -100,7 +101,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-
 
 struct cGZMessage_009C251E
 {
@@ -184,7 +184,6 @@ struct cGZWinChildList_009C251E
 	int32_t lockCount;
 };
 
-
 class cIGZWinMessageFilter_009C251E : public cIGZUnknown
 {
 public:
@@ -220,26 +219,6 @@ public:
 	virtual void ClearEffect() = 0;                // slot 27
 };
 
-class cIGZCursor_009C251E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void SetCursor(bool show) = 0;   // slot 5
-};
-
-class cIGZCursorManager_009C251E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual cIGZCursor_009C251E *GetCursor(uint32_t id) = 0;   // slot 9
-};
-
 // (only the slots used here)
 class cIGZWinMgr_009C251E : public cIGZUnknown
 {
@@ -273,7 +252,7 @@ public:
 	virtual bool Unknown29(cIGZWin_009C251E *win) = 0;
 	virtual bool Unknown30(cIGZWin_009C251E *win) = 0;
 	virtual void Unused31() = 0;
-	virtual cIGZCursorManager_009C251E *GetCursorManager() = 0;   // slot 32
+	virtual cIGZCursorManager *GetCursorManager() = 0;   // slot 32
 	virtual void Unused33() = 0;
 	virtual void Unused34() = 0;
 	virtual void Unused35() = 0;
@@ -302,7 +281,6 @@ public:
 };
 
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-class cIGZBuffer_009C251E;
 
 class cIGZGraphicSystem_009C251E : public cIGZUnknown
 {
@@ -310,7 +288,7 @@ public:
 	virtual void CreateBuffer(cIGZWinSurface_009C251E **surface) = 0;   // slot 3
 	virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer_009C251E *ActiveDrawBuffer() = 0;   // slot 8
+	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
 	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
@@ -327,18 +305,6 @@ public:
 
 cIGZGraphicSystem_009C251E *RZGetGraphicSystem();   // 0x00913C1A
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T_009C251E, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame_009C251E
-{
-public:
-	cRZSysServPtrGame_009C251E();
-	~cRZSysServPtrGame_009C251E();
-	operator T_009C251E*() const { return srv; }
-protected:
-	T_009C251E *srv;
-};
 
 class cIGZWinSurfaceFactory_009C251E : public cIGZUnknown
 {
@@ -347,8 +313,8 @@ public:
 	virtual bool CreateSurface(cIGZWinSurface_009C251E **surface, int32_t width, int32_t height, uint32_t flags) = 0;   // slot 5
 };
 
-typedef cRZSysServPtrGame_009C251E<cIGZGraphicSystem_009C251E, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame_009C251E<cIGZWinSurfaceFactory_009C251E, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
+typedef cRZSysServPtrGame<cIGZGraphicSystem_009C251E, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
+typedef cRZSysServPtrGame<cIGZWinSurfaceFactory_009C251E, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 // (a drawing context: the slots used here)
 class cIGZWinDraw_009C251E : public cIGZUnknown
@@ -398,22 +364,6 @@ public:
 };
 
 cIGZDrawService_009C251E *RZGetDrawService();   // 0x00913C72
-
-class cIGZBuffer_009C251E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-};
 
 class __declspec(novtable) cIGZWin_009C251E : public cIGZUnknown
 {
@@ -503,7 +453,7 @@ public:
 	virtual cIGZWin_009C251E *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual void Slot083() = 0;
 	virtual void UpdateCursor() = 0;
-	virtual void SetCursor(cIGZCursor_009C251E *cursor, bool update) = 0;
+	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;
 	virtual void SetNotificationTarget(cIGZWin_009C251E *target) = 0;
 	virtual cIGZWin_009C251E *GetNotificationTarget() = 0;
 	virtual bool GZPaint() = 0;
@@ -512,14 +462,14 @@ public:
 	virtual void InvalidateSelf() = 0;
 	virtual void InvalidateSelfAndParents() = 0;
 	virtual cIGZWinDraw_009C251E *GetDrawContext() = 0;
-	virtual cIGZBuffer_009C251E *GetBufferToDrawTo() = 0;
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;
 	virtual void Slot095() = 0;
 	virtual void Slot095Recursive() = 0;
 	virtual void Slot097() = 0;
 	virtual void Slot097Recursive() = 0;
 	virtual void Slot099() = 0;
 	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer_009C251E *GetPrivateBuffer() = 0;
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;
 	virtual bool GetFillColor(uint32_t &color) = 0;
 	virtual uint32_t GetFillColorNative() = 0;
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
@@ -666,7 +616,7 @@ public:
 	virtual cIGZWin_009C251E *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual void Slot083();
 	virtual void UpdateCursor();
-	virtual void SetCursor(cIGZCursor_009C251E *cursor, bool update);
+	virtual void SetCursor(cIGZCursor *cursor, bool update);
 	virtual void SetNotificationTarget(cIGZWin_009C251E *target);
 	virtual cIGZWin_009C251E *GetNotificationTarget();
 	virtual bool GZPaint();
@@ -675,14 +625,14 @@ public:
 	virtual void InvalidateSelf();
 	virtual void InvalidateSelfAndParents();
 	virtual cIGZWinDraw_009C251E *GetDrawContext();
-	virtual cIGZBuffer_009C251E *GetBufferToDrawTo();
+	virtual cIGZBuffer *GetBufferToDrawTo();
 	virtual void Slot095();
 	virtual void Slot095Recursive();
 	virtual void Slot097();
 	virtual void Slot097Recursive();
 	virtual void Slot099();
 	virtual bool Slot100(bool value);
-	virtual cIGZBuffer_009C251E *GetPrivateBuffer();
+	virtual cIGZBuffer *GetPrivateBuffer();
 	virtual bool GetFillColor(uint32_t &color);
 	virtual uint32_t GetFillColorNative();
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
@@ -750,7 +700,7 @@ public:
 	bool WinMgrCall28();
 	bool WinMgrCall30();
 	bool IsWindowValid(cIGZWin_009C251E *win);
-	cIGZCursorManager_009C251E *GetCursorManager();
+	cIGZCursorManager *GetCursorManager();
 	void UnlockChildren(cGZWinChildList_009C251E *list);
 	void InvalidateParentChain();
 	bool FocusWindow(cIGZWin_009C251E *win);
@@ -773,12 +723,12 @@ protected:
 	cIGZWin_009C251E *notificationTarget;              // +0x4C
 	cRZString_009C251E caption;                        // +0x50
 	cIGZWinSurface_009C251E *surface;                  // +0x64
-	cIGZBuffer_009C251E *member68;                     // +0x68
+	cIGZBuffer *member68;                     // +0x68
 	cIGZWinDraw_009C251E *member6C;                    // +0x6C (the buffer's drawing context)
 	bool dirty;                               // +0x70
 	bool suppressPresent;                     // +0x71
 	uint8_t unknown72[2];
-	cIGZCursor_009C251E *cursor;                       // +0x74
+	cIGZCursor *cursor;                       // +0x74
 	cIGZWinKeyAccelerator_009C251E *keyAccelerator;    // +0x78
 	ParamMap params;                          // +0x7C
 	FilterList filters;                       // +0x88
@@ -798,7 +748,6 @@ protected:
 	uint32_t fillColor;                       // +0xD4
 };
 
-
 // ---- a panel window (name inferred): a cGZWin_009C251E (+0) with an interface at +0xD8
 // that creates controls through the control manager (RZGetFontService(), 0x913C72)
 // and adds them as children. vtables 0xAE0240 (window), 0xAE01E8 (interface).
@@ -811,8 +760,6 @@ template <class T_009C251E> __forceinline void SafeReleaseP(T_009C251E **pp)
 		*pp = 0;
 	}
 }
-
-class cIGZFont_009C251E : public cIGZUnknown {};
 
 class cIGZWinCtl_009C251E : public cIGZUnknown
 {
@@ -828,7 +775,7 @@ class cIGZWinOptGrp_009C251E : public cIGZWinCtl_009C251E {};
 class cIGZWinLineInput_009C251E : public cIGZWinCtl_009C251E
 {
 public:
-	virtual bool SetFont(cIGZFont_009C251E *font) = 0;   // slot 4
+	virtual bool SetFont(cIGZFont *font) = 0;   // slot 4
 };
 class cIGZWinLabel_009C251E : public cIGZWinCtl_009C251E
 {
@@ -840,7 +787,7 @@ public:
 	virtual void S14() = 0; virtual void S15() = 0;
 	virtual bool SetBackgroundOpaque(bool value) = 0;   // slot 16
 	virtual void S17() = 0;
-	virtual bool SetFont(cIGZFont_009C251E *font) = 0;   // slot 18
+	virtual bool SetFont(cIGZFont *font) = 0;   // slot 18
 	virtual void S19() = 0; virtual void S20() = 0;
 	virtual bool SetAlignment(uint32_t alignment) = 0;   // slot 21
 };
@@ -851,17 +798,17 @@ class cIGZFontService_009C251E : public cIGZUnknown
 public:
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
-	virtual cIGZFont_009C251E *SystemFont(int32_t id) = 0;   // slot 5
-	virtual void SetSystemFont(int32_t id, cIGZFont_009C251E *font) = 0;
-	virtual cIGZBuffer_009C251E *SystemBMP(int32_t id) = 0;   // slot 7
-	virtual void SetSystemBMP(int32_t id, cIGZBuffer_009C251E *buffer) = 0;
-	virtual cIGZWinBtn_009C251E *CreateButton5(uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer_009C251E *image, const cRZRect *area, uint32_t key) = 0;   // 9
-	virtual cIGZWinBtn_009C251E *CreateButton6(uint32_t style, uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer_009C251E *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinBtn_009C251E *CreateToggleButton(uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer_009C251E *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinBtn_009C251E *CreateRadioCheck(uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer_009C251E *image, const cRZRect *area, uint32_t key) = 0;
+	virtual cIGZFont *SystemFont(int32_t id) = 0;   // slot 5
+	virtual void SetSystemFont(int32_t id, cIGZFont *font) = 0;
+	virtual cIGZBuffer *SystemBMP(int32_t id) = 0;   // slot 7
+	virtual void SetSystemBMP(int32_t id, cIGZBuffer *buffer) = 0;
+	virtual cIGZWinBtn_009C251E *CreateButton5(uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;   // 9
+	virtual cIGZWinBtn_009C251E *CreateButton6(uint32_t style, uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
+	virtual cIGZWinBtn_009C251E *CreateToggleButton(uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
+	virtual cIGZWinBtn_009C251E *CreateRadioCheck(uint32_t id, cIGZString_009C251E const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
 	virtual cIGZWinLabel_009C251E *CreateLabel(uint32_t id, cIGZString_009C251E const &caption) = 0;   // 13
 	virtual cIGZWinOptGrp_009C251E *CreateOptGrp(uint32_t id, cIGZString_009C251E const &caption, const cRZRect *area) = 0;
-	virtual cIGZWinBMP_009C251E *CreateWinBMP(uint32_t id, cIGZBuffer_009C251E *buffer, bool updateSize) = 0;   // 15
+	virtual cIGZWinBMP_009C251E *CreateWinBMP(uint32_t id, cIGZBuffer *buffer, bool updateSize) = 0;   // 15
 	virtual cIGZWinSlider_009C251E *CreateSlider(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
 	virtual cIGZWinScrollbar_009C251E *CreateScrollbar(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
 	virtual cIGZWinSpinner_009C251E *CreateSpinner(uint32_t id, int32_t type, int32_t minValue, int32_t maxValue, int32_t step, int32_t value) = 0;
@@ -890,7 +837,7 @@ public:
 	virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26();
 	virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32();
 	virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37();
-	virtual void SetFont(cIGZFont_009C251E *font);   // slot 38
+	virtual void SetFont(cIGZFont *font);   // slot 38
 };
 class cClass00000598_009C251E : public cGZWin_009C251E, public cIGZWinEditLike_009C251E
 {
@@ -904,7 +851,7 @@ class cIGZWinIface0B_009C251E : public cIGZUnk_009C251E
 public:
 	virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8();
 	virtual void S9(); virtual void S10();
-	virtual void SetFont(cIGZFont_009C251E *font);   // slot 11
+	virtual void SetFont(cIGZFont *font);   // slot 11
 };
 class cClass0000059B_009C251E : public cGZWin_009C251E, public cIGZWinIface0B_009C251E
 {
@@ -924,7 +871,7 @@ class cIGZWinIface09_009C251E : public cIGZUnk_009C251E
 {
 public:
 	virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8();
-	virtual void SetFont(cIGZFont_009C251E *font);   // slot 9
+	virtual void SetFont(cIGZFont *font);   // slot 9
 	virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15();
 	virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21();
 	virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
@@ -964,9 +911,9 @@ struct cRectRet_009C251E : cRZRect
 class cIGZWinPanel_009C251E : public cIGZUnknown
 {
 public:
-	virtual bool SetBackBMP(cIGZBuffer_009C251E *bmp) = 0;   // slot 3
+	virtual bool SetBackBMP(cIGZBuffer *bmp) = 0;   // slot 3
 	virtual cIGZWin_009C251E *AddEdit(const cRZRect *area) = 0;
-	virtual cIGZWin_009C251E *AddBMP(const cRZRect *area, cIGZBuffer_009C251E *buffer) = 0;
+	virtual cIGZWin_009C251E *AddBMP(const cRZRect *area, cIGZBuffer *buffer) = 0;
 	virtual cIGZWin_009C251E *AddButton(const cRZRect *area, cIGZString_009C251E const &caption) = 0;
 	virtual cIGZWin_009C251E *AddWindow59B(const cRZRect *area, uint32_t a) = 0;
 	virtual cIGZWin_009C251E *AddLineInput(const cRZRect *area) = 0;
@@ -1000,9 +947,9 @@ public:
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnCommand(uint32_t command, uint32_t data);
 	virtual ~cGZWinPanel_009C251E();
-	virtual bool SetBackBMP(cIGZBuffer_009C251E *bmp);
+	virtual bool SetBackBMP(cIGZBuffer *bmp);
 	virtual cIGZWin_009C251E *AddEdit(const cRZRect *area);
-	virtual cIGZWin_009C251E *AddBMP(const cRZRect *area, cIGZBuffer_009C251E *buffer);
+	virtual cIGZWin_009C251E *AddBMP(const cRZRect *area, cIGZBuffer *buffer);
 	virtual cIGZWin_009C251E *AddButton(const cRZRect *area, cIGZString_009C251E const &caption);
 	virtual cIGZWin_009C251E *AddWindow59B(const cRZRect *area, uint32_t a);
 	virtual cIGZWin_009C251E *AddLineInput(const cRZRect *area);
@@ -1021,10 +968,10 @@ public:
 	virtual void SetCallback(PanelCallback callback, void *context);
 
 protected:
-	cIGZFont_009C251E *font1;       // +0xDC
-	cIGZFont_009C251E *font2;       // +0xE0
+	cIGZFont *font1;       // +0xDC
+	cIGZFont *font2;       // +0xE0
 	bool flagE4;
-	cIGZBuffer_009C251E *bmp;       // +0xE8
+	cIGZBuffer *bmp;       // +0xE8
 	bool flagEC;
 	cRZRect rect;          // +0xF0
 	PanelCallback callback;   // +0x100

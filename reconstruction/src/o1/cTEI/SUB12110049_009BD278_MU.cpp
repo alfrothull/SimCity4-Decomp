@@ -1,6 +1,7 @@
 // flags: o1
+#include "cIGZFramework.h"
 // More cHW_009BD278 (HTML window) methods; this-relative offsets are those of the original object (names inferred).
-typedef unsigned int uint32_t;
+
 struct sz;
 
 struct cGZWinS_009BD278
@@ -458,7 +459,6 @@ struct RectU_009BD278 { union { Rect_009BD278 rc; struct { int rl, rt, rr, rb; }
 
 struct sz { int w, h; bool Eq_009BD278(const sz *o); };   // 0x00798070
 class cIGZPersistCacheStrategy_009BD278 { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-template <class T> class cRZAutoRefCount { public: T *p; cRZAutoRefCount(T *q); ~cRZAutoRefCount() { if (p) p->Release(); } };
 class cRZCriticalSection { public: virtual ~cRZCriticalSection(); virtual uint32_t Lock(); virtual uint32_t Unlock(); private: void *platformData; };
 class cRZCriticalSectionHolder { public: cRZCriticalSectionHolder(cRZCriticalSection &cs); ~cRZCriticalSectionHolder() { cs.Unlock(); } private: const void *vtable; cRZCriticalSection &cs; };
 struct IfOutA_009BD278
@@ -480,15 +480,6 @@ struct IfFw2_009BD278
 	virtual void v20_009BD278(void*);
 };
 struct sOut_009BD278 { char pad_0xad[4]; int kind; };
-struct cIGZFramework
-{
-	virtual void g0_009BD278();
-	virtual void g1_009BD278();
-	virtual void g2_009BD278();
-	virtual void g3_009BD278();
-	virtual void g4_009BD278();
-	virtual bool GetSystemService_009BD278(uint32_t,uint32_t,void**);
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 struct cSysSrv_009BD278
 {
@@ -625,20 +616,6 @@ struct cHW_009BD278 : cPre_009BD278, cSubA_009BD278, cSubB_009BD278, cHWm_009BD2
 	void F6F3_009BD278(bool a, bool b);   // 0x008FA6F3
 	bool F57D_009BD278(int a, int b, int c);   // 0x008FA57D
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 struct cSlowB_009BD278
 {

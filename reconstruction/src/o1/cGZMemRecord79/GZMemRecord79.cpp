@@ -1,6 +1,7 @@
 // flags: o1
 #include <string.h>
 #include "gzcom.h"
+#include "cIGZPersistDBSegment.h"
 
 class cIGZString;
 class cIGZVariant;
@@ -13,10 +14,6 @@ struct cGZPersistResourceKey
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord : public cIGZUnknown
@@ -279,7 +276,6 @@ public:
 	virtual bool GetRZCharStr(char *value, uint32_t size);
 	virtual bool GetGZStr(cIGZString &value);
 	virtual bool GetVoid(void *data, uint32_t size);
-
 
 protected:
 	uint32_t unknown3C;              // +0x3C

@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 0042CCF0
 struct IUnk_0042CCF0 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 template <class T> struct Ref_0042CCF0 {
@@ -67,7 +68,6 @@ struct Inner_0042CCF0 { virtual void v00_0042CCF0(); virtual void v01_0042CCF0()
     virtual void v30_0042CCF0(); virtual void v31_0042CCF0(); virtual void v32_0042CCF0(); virtual void v33_0042CCF0(); virtual void v34_0042CCF0(); virtual void v35_0042CCF0(); virtual void v36_0042CCF0(); virtual void v37_0042CCF0();
     virtual void v38_0042CCF0(); virtual void v39_0042CCF0(); virtual void v3a_0042CCF0(); virtual void v3b_0042CCF0(); virtual void v3c_0042CCF0(); virtual void v3d_0042CCF0(); virtual void v3e_0042CCF0(); virtual void v3f_0042CCF0();
     virtual void v40_0042CCF0(); virtual void v41_0042CCF0(); virtual void v42_0042CCF0(); virtual void v43_0042CCF0(); virtual void Refresh(); };
-struct SpinTimer_0042CCF0 { void Start(); };
 struct Sub42CC_0042CCF0 {
     char pad_u1[0xb0];
     Inner_0042CCF0 inner;            // 0xb0
@@ -87,7 +87,7 @@ struct Sub42CC_0042CCF0 {
     char pad_0x1f8[0x204 - 0x1f8];
     struct H204_0042CCF0 { Obj433_0042CCF0* p; void Assign(Obj433_0042CCF0* n); } h204;
     char pad_0x208[0x278 - 0x208];
-    SpinTimer_0042CCF0 timer;
+    cRZTimer timer;
     __forceinline Full42CC_0042CCF0* Owner_0042CCF0() { return (Full42CC_0042CCF0*)((char*)this - 8); }
     bool Check(int);
     bool Init(int arg);
@@ -96,7 +96,7 @@ struct Full42CC_0042CCF0 { int a, b; Sub42CC_0042CCF0 s; void Fa40(); void Fc0e0
 #pragma code_seg(".text$0042CCF0")
 bool Sub42CC_0042CCF0::Init(int arg)
 {
-    timer.Start();
+    timer.Restart();
     if (!Check(arg))
         return false;
     r1e8 = g_FW_b43cec_0042CCF0->GetApp()->GetThing();

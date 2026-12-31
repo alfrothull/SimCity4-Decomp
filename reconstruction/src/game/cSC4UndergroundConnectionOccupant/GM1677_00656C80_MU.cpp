@@ -1,4 +1,5 @@
 //@@block 00656C80
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,13 +7,12 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IUnk_00656C80 { virtual bool QI_00656C80(unsigned, void**); virtual int AddRef(); virtual int Release(); };
-struct Vec3_00656C80 { float x, y, z; };
 struct Occ_00656C80 : IUnk_00656C80 { V16 V16 V16 V4 V4 virtual void GetCell(int*, int*); V16 V4 V4 V4 V1 virtual void Highlight(int); };
 struct Msg_00656C80 { V4 virtual unsigned GetType(); V4 V1 virtual void* GetData1(); V4 virtual void* GetData2(); };
 struct MD_00656C80 { int a; int b; };
 struct MS { V16 V4 V1 virtual void Unreg(void*, int, int); };
 extern MS* g_ms_00656C80;
-struct OuterV_00656C80 { V4 virtual void Upd_00656C80(); V1 V1 V1 virtual void GetPos_00656C80(Vec3_00656C80*); V16 V16 V1 V1 virtual void Rebuild_00656C80(); virtual bool GetOcc_00656C80(void*, Occ_00656C80**); char pad_0xad[0x2e]; };
+struct OuterV_00656C80 { V4 virtual void Upd_00656C80(); V1 V1 V1 virtual void GetPos_00656C80(cS3DVector3*); V16 V16 V1 V1 virtual void Rebuild_00656C80(); virtual bool GetOcc_00656C80(void*, Occ_00656C80**); char pad_0xad[0x2e]; };
 struct MsgBase_00656C80 { virtual bool DoMessage(Msg_00656C80*); };
 struct UCO_00656C80 : OuterV_00656C80, MsgBase_00656C80 {
   char pad_0x38[0xc8 - 0x38]; Occ_00656C80* f94; IUnk_00656C80* f98;
@@ -40,7 +40,7 @@ bool UCO_00656C80::DoMessage(Msg_00656C80* m)
                         f94->Release();
                         f94 = 0;
                         dirty = true;
-                        Vec3_00656C80 p;
+                        cS3DVector3 p;
                         GetPos_00656C80(&p);
                         h = p.y - 15.0f;
                     }

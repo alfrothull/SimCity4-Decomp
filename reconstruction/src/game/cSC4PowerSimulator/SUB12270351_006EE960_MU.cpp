@@ -2,20 +2,14 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
 
-typedef unsigned int uint32_t;
-struct cIGZFramework {
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0c_006EE960(); virtual void vfn_0x10_006EE960();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006EE960 {
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_006EE960 { cIGZAllocatorService_006EE960 *p; ~AllocHold_006EE960(); };   // 0x411870
-extern cIGZAllocatorService_006EE960 *gPowerListAllocService_006EE960;   // 0xB20D58
+struct AllocHold_006EE960 { cIGZAllocatorService *p; ~AllocHold_006EE960(); };   // 0x411870
+extern cIGZAllocatorService *gPowerListAllocService_006EE960;   // 0xB20D58
 
 template <class T> class PowerListAlloc_006EE960
 {
@@ -29,7 +23,7 @@ public:
 	template <class U> PowerListAlloc_006EE960(const PowerListAlloc_006EE960<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006EE960 *Service_006EE960()
+	static cIGZAllocatorService *Service_006EE960()
 	{
 		if (gPowerListAllocService_006EE960 == 0)
 		{
@@ -51,7 +45,7 @@ public:
 template <class T, class U> inline bool operator==(const PowerListAlloc_006EE960<T> &, const PowerListAlloc_006EE960<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const PowerListAlloc_006EE960<T> &, const PowerListAlloc_006EE960<U> &) { return false; }
 
-extern cIGZAllocatorService_006EE960 *gOccupantListAllocService_006EE960;   // 0xB207DC
+extern cIGZAllocatorService *gOccupantListAllocService_006EE960;   // 0xB207DC
 
 template <class T> class OccupantListAlloc_006EE960
 {
@@ -65,7 +59,7 @@ public:
 	template <class U> OccupantListAlloc_006EE960(const OccupantListAlloc_006EE960<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006EE960 *Service_006EE960()
+	static cIGZAllocatorService *Service_006EE960()
 	{
 		if (gOccupantListAllocService_006EE960 == 0)
 		{
@@ -180,8 +174,6 @@ private:
 	int field_0x04, field_0x08, mCount;
 };
 
-struct cVector3_006EE960 { float x, y, z; };
-
 class cISC4Occupant_006EE960
 {
 public:
@@ -191,7 +183,7 @@ public:
 	virtual void vfn_0x0C_006EE960(); virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960();
 	virtual cISCPropertyHolder_006EE960 *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_006EE960();
-	virtual void GetPosition(cVector3_006EE960 *position);   // +0x20
+	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
 	virtual void SetRemovalFlags_006EE960(int powered);   // +0x30
 };
@@ -295,10 +287,10 @@ public:
 extern cISC4HistoryWarehouse_006EE960 *gHistoryWarehouse_006EE960;  // 0xB43DC0
 extern cISC4NeighborsSimulator_006EE960 *gNeighborsSimulator_006EE960;  // 0xB43D8C
 
-class cGZMessage
+class cIGZMessage2
 {
 public:
-	cGZMessage();  // 0x009134D6
+	cIGZMessage2();  // 0x009134D6
 	static void *operator new(size_t size);   // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
@@ -310,13 +302,7 @@ public:
 private:
 	char pad_0x04[0x28];
 };
-class cIGZMessageServer2_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
-};
-extern cIGZMessageServer2_006EE960 *gMessageServer_006EE960;  // 0xB43CCC
+extern cIGZMessageServer2 *gMessageServer_006EE960;  // 0xB43CCC
 
 struct cCellRect_006EE960 { int left, top, right, bottom; };
 typedef std::pair<uint32_t, cISC4Occupant_006EE960 *> cPowerPlantEntry_006EE960;   // output, plant (submissions/match/006EBA30.cpp)
@@ -467,7 +453,7 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 		{
 			if ((*it).first == 0)
 			{
-				cVector3_006EE960 position;
+				cS3DVector3 position;
 				(*it).second->GetPosition(&position);
 				int cellX, cellZ;
 				PositionToCell_006EE960(position.x, position.z, cellX, cellZ);
@@ -551,8 +537,8 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 		UpdatePoweredLots_006EE960();
 		if (field_0x2D9)
 		{
-			cIGZMessageServer2_006EE960 *server = gMessageServer_006EE960;
-			cGZMessage *message = new cGZMessage;
+			cIGZMessageServer2 *server = gMessageServer_006EE960;
+			cIGZMessage2 *message = new cIGZMessage2;
 			message->AddRef();
 			message->SetType(0x6a07c2ee);
 			server->MessagePost(message, 0);

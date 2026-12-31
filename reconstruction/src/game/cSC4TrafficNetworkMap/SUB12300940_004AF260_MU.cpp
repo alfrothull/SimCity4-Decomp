@@ -1,5 +1,5 @@
 #include <math.h>
-typedef unsigned int uint32_t;
+#include "cISC4NetworkOccupant.h"
 
 extern float gUndefinedCoordinate_004AF260;                            // 0xB217F0
 class cS3DVector3_004AF260
@@ -22,14 +22,6 @@ inline float Sign_004AF260(float value) { return value < 0.0f ? -1.0f : 1.0f; }
 inline float Clamp_004AF260(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
 // codegen-only: assigning the result of Clamp directly gives other bytes
 inline void ClampTo_004AF260(float &value, float low, float high) { value = Clamp_004AF260(value, low, high); }
-class cISC4NetworkOccupant_004AF260
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual bool HasAnyNetworkFlag(uint32_t networkMask);   // +0x24
-};
 class cSC4TrafficNetworkMap_004AF260
 {
 public:
@@ -37,7 +29,7 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4NetworkOccupant_004AF260 **SafeGetTileInfoAtCell(int x, int z);       // +0x38
+	virtual cISC4NetworkOccupant **SafeGetTileInfoAtCell(int x, int z);       // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual float GetRoadAltitude(float x, float z);                            // +0x48
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
@@ -58,7 +50,7 @@ bool cSC4TrafficNetworkMap_004AF260::ConstrainVectorToNetworkTile(const cS3DVect
 {
 	bool result = false;
 	sNetworkCell_004AF260 cell = GetNetworkCell_004AF260(position.x, position.z);
-	cISC4NetworkOccupant_004AF260 **tile = SafeGetTileInfoAtCell(cell.x, cell.z);
+	cISC4NetworkOccupant **tile = SafeGetTileInfoAtCell(cell.x, cell.z);
 	if (tile && *tile && (*tile)->HasAnyNetworkFlag(networkMask))
 		return true;
 	cS3DVector3_004AF260 delta;
@@ -107,7 +99,7 @@ bool cSC4TrafficNetworkMap_004AF260::ConstrainVectorToNetworkTile(const cS3DVect
 		for (int i = 0; i < count; ++i)
 		{
 			sNetworkCell_004AF260 crossedCell = GetNetworkCell_004AF260(crossings[i].x, crossings[i].z);
-			cISC4NetworkOccupant_004AF260 **crossed = SafeGetTileInfoAtCell(crossedCell.x, crossedCell.z);
+			cISC4NetworkOccupant **crossed = SafeGetTileInfoAtCell(crossedCell.x, crossedCell.z);
 			if (crossed && *crossed && (*crossed)->HasAnyNetworkFlag(networkMask))
 			{
 				position = crossings[i];

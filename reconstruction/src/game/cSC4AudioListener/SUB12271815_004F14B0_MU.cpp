@@ -1,6 +1,10 @@
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
 
 #define VP_(a,b) a##b
@@ -8,7 +12,6 @@
 #define V1 virtual void VP(vslot_,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 extern const float DAT_00b0986c_004F14B0;    // 1.0f
 extern float DAT_00b21a34_004F14B0;          // read by the default constructor, as in the constructor 0x004F1930 (integrated)
@@ -36,12 +39,6 @@ struct cS3DPlane_004F14B0 { cS3DVector3_004F14B0 normal; float distance; };
 bool RayIntersectsPlane_004F14B0(const cS3DVector3_004F14B0 *origin, const cS3DVector3_004F14B0 *direction, const cS3DPlane_004F14B0 *plane, cS3DVector3_004F14B0 *hit);    // 005D7360
 float LengthOfLineSquared_004F14B0(const cS3DVector3_004F14B0 *from, const cS3DVector3_004F14B0 *to);                                                     // 005D6F90
 
-class cISC4OccupantManager_004F14B0
-{
-public:
-	V16 V1 V1
-	virtual void vfn_0x48(int cellX, int cellZ, float *x, float *z);    // +0x48, 0x0049DB20: cell * 16.0
-};
 class SC4ViewUtilities_004F14B0
 {
 public:
@@ -53,23 +50,10 @@ public:
 	char pad_0x54[0x6c - 0x54];
 	cS3DVector3_004F14B0 mUp;                // +0x6c
 };
-class cISC4City_004F14B0
-{
-public:
-	V64 V16 V4 V4 V4 V1
-	virtual int CellCountX();       // +0x174
-	virtual int CellCountZ();       // +0x178
-};
-class cISTETerrain_004F14B0
-{
-public:
-	V16 V4 V4 V4 V1
-	virtual float GetSeaLevel();  // +0x74
-};
-extern cISC4OccupantManager_004F14B0 *DAT_00b43d0c_004F14B0;
+extern cISC4OccupantManager *DAT_00b43d0c_004F14B0;
 extern SC4ViewUtilities_004F14B0 *DAT_00b43dd8_004F14B0;
-extern cISC4City_004F14B0 *DAT_00b43cec_004F14B0;
-extern cISTETerrain_004F14B0 *DAT_00b43cf4_004F14B0;
+extern cISC4City *DAT_00b43cec_004F14B0;
+extern cISTETerrain *DAT_00b43cf4_004F14B0;
 extern float DAT_00b21a20_004F14B0[5];  // height of the listener above the ground for each zoom
 
 class cIGZSoundListener_004F14B0
@@ -87,11 +71,11 @@ public:
 	virtual cIGZSoundListener_004F14B0 *GetListener();       // +0x0c
 };
 
-class cRZMessage2Standard_004F14B0
+class cIGZMessage2
 {
 public:
 	static void *operator new(unsigned int size);   // 0x009133DA
-	cRZMessage2Standard_004F14B0();                          // 009134D6
+	cIGZMessage2();                          // 009134D6
 	V1
 	virtual unsigned long AddRef();
 	virtual unsigned long Release();
@@ -102,12 +86,6 @@ public:
 	V16 V4 V1
 	virtual void SetIGZUnknown(void *sender);           // +0x84
 	char pad_0x4[0x28];
-};
-class cIGZMessageServer2_004F14B0
-{
-public:
-	V4
-	virtual void MessagePost(cRZMessage2Standard_004F14B0 *message, int flags);    // +0x10
 };
 
 class cSC4AudioListener_004F14B0
@@ -126,13 +104,13 @@ public:
 	float mHeightScale;                     // +0x6c
 	float mValue0x70;                       // 4.0 in the constructor
 	cIGZSoundSystem_004F14B0 *mpSoundSystem;         // +0x74
-	cIGZMessageServer2_004F14B0 *mpMessageServer;    // +0x78
+	cIGZMessageServer2 *mpMessageServer;    // +0x78
 };
 
 // Inferred accessors, GetCity() as in the matched 0x004B04F0. The binary loads the city once for both calls and copies the
 // manager pointer (0x4F152C); with plain reads of the globals cl loads the city again before the second call.
-inline cISC4OccupantManager_004F14B0 *GetOccupantManager_004F14B0() { return DAT_00b43d0c_004F14B0; }
-inline cISC4City_004F14B0 *GetCity_004F14B0() { return DAT_00b43cec_004F14B0; }
+inline cISC4OccupantManager *GetOccupantManager_004F14B0() { return DAT_00b43d0c_004F14B0; }
+inline cISC4City *GetCity_004F14B0() { return DAT_00b43cec_004F14B0; }
 #pragma code_seg(".text$004F14B0")
 bool cSC4AudioListener_004F14B0::UpdateListener()
 {
@@ -149,7 +127,7 @@ bool cSC4AudioListener_004F14B0::UpdateListener()
 	if (zoom < 2)
 	{
 		float x, z;
-		GetOccupantManager_004F14B0()->vfn_0x48(GetCity_004F14B0()->CellCountX(), GetCity_004F14B0()->CellCountZ(), &x, &z);
+		GetOccupantManager_004F14B0()->StandardCityCellToPosition(GetCity_004F14B0()->CellCountX(), GetCity_004F14B0()->CellCountZ(), x, z);   // 0x0049DB20: cell * 16.0
 		target[0] = x * 0.5f;
 		target[2] = z * 0.5f;
 	}
@@ -181,7 +159,7 @@ bool cSC4AudioListener_004F14B0::UpdateListener()
 	if (distance > mMoveThresholds[camera->mZoom])
 	{
 		mLastEyePosition = camera->mEyePosition;
-		cRZAutoRefCount<cRZMessage2Standard_004F14B0> message(new cRZMessage2Standard_004F14B0);
+		cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2);
 		message->SetType(0x8a4a69c7);
 		message->SetIGZUnknown(this);
 		message->SetData1(&mPosition);

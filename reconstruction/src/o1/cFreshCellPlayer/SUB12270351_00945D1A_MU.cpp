@@ -9,18 +9,14 @@
 // code folding) and are defined there. Names are inferred.
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cRZRandom.h"
 
 // (only the parts of the owner and the cell data used here)
-class cRZRandom_00945D1A
-{
-public:
-	uint32_t RandomUint32_00945D1A();   // 0x00913696
-};
 
 struct cBDD9D7A5Owner_00945D1A
 {
 	uint8_t pad00[0x10];
-	cRZRandom_00945D1A *random;   // +0x10
+	cRZRandom *random;   // +0x10
 	int32_t volume;                 // +0x14
 	uint8_t pad18[4];
 	struct cOwnerData_00945D1A *data;        // +0x1C
@@ -109,8 +105,6 @@ public:
 	virtual int32_t GetValueB_00945D1A() = 0;
 	virtual int32_t GetValueC_00945D1A() = 0;
 };
-
-
 
 // a service whose slot +0x7C removes a target (constructor 0x004302E0, destructor 0x00430310)
 class cIServiceRT_00945D1A : public cIGZUnknown

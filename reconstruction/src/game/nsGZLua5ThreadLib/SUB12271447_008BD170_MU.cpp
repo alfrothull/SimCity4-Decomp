@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
+#include "cFPUGuard.h"
+#include "cIGZLua5.h"
 
 struct sLuaGlobal_008BD170;
 struct lua_State_008BD170 { char pad0[0x10]; sLuaGlobal_008BD170 *l_G; char pad1[0x2e - 0x14]; unsigned short nCcalls; };
@@ -19,41 +21,11 @@ double lua_tonumber_008BD170(lua_State_008BD170 *L, int idx);
 void lua_pushboolean_008BD170(lua_State_008BD170 *L, int b);
 }
 
-int FPUGetPrecision_008BD170();       // 0x00892A0A
-void FPUSetPrecision_008BD170(int p); // 0x008929E0
-
 // scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard_008BD170
-{
-	cFPUGuard_008BD170() : prev(FPUGetPrecision_008BD170()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision_008BD170(1);
-	}
-	~cFPUGuard_008BD170()
-	{
-		if (changed)
-			FPUSetPrecision_008BD170(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 typedef void (*LuaErrFn)(cIGZLua5Thread *self, int status, const char *msg);
 
 // host object of the Lua state (name inferred): AddRef/Release and a error callback
-class cIGZLua5
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cIGZLua5Thread *CreateLua_008BD170(); virtual void H4_008BD170(); virtual void H5_008BD170(); virtual void H6_008BD170(); virtual void H7_008BD170();
-	virtual void H8_008BD170(); virtual void H9_008BD170(); virtual void H10_008BD170(); virtual void H11_008BD170(); virtual void H12_008BD170();
-	virtual void H13_008BD170();
-	virtual LuaErrFn GetErrorHandler_008BD170();   // slot 14
-};
-
 struct sLuaThread_008BD170
 {
 	lua_State_008BD170 *state;
@@ -103,7 +75,6 @@ public:
 	cLuaThreads_008BD170 mgr;   // +0x20
 };
 
-
 inline cLuaThreads_008BD170 *LuaThreadsOf_008BD170(lua_State_008BD170 *L)
 {
 	lua_State_008BD170 *mt = L->l_G->mainthread;
@@ -114,7 +85,7 @@ inline cLuaThreads_008BD170 *LuaThreadsOf_008BD170(lua_State_008BD170 *L)
 #pragma code_seg(".text$008BD170")
 int LuaThreadResume_008BD170(lua_State_008BD170 *L)
 {
-	cFPUGuard_008BD170 guard;
+	cFPUGuard guard;
 	int top = lua_gettop_008BD170(L);
 	cLuaThreads_008BD170 *m = LuaThreadsOf_008BD170(L);
 	bool ok = false;

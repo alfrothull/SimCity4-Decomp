@@ -1,22 +1,6 @@
 #include "cRZAutoRefCount.h"
+#include "cFPUGuard.h"
 typedef unsigned int uint32_t;
-int FPUGetPrecision();       // 0x00892A0A
-void FPUSetPrecision(int p); // 0x008929E0
-struct cFPUGuard
-{
-	cFPUGuard() : prev(FPUGetPrecision()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision(1);
-	}
-	~cFPUGuard()
-	{
-		if (changed)
-			FPUSetPrecision(prev);
-	}
-	int prev;
-	bool changed;
-};
 void __cdecl operator delete(void *);
 struct cIRel { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct cLuaThreadsR { void Dtor8BCC20(); cLuaThreadsR *Ctor8BD600(); };

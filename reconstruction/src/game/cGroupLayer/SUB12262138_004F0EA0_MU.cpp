@@ -2,16 +2,8 @@
 #include <math.h>
 #include <list>
 #include <algorithm>
+#include "cS3DVector3.h"
 
-struct cS3DVector3_004F0EA0
-{
-	float x, y, z;
-	cS3DVector3_004F0EA0() {}
-	cS3DVector3_004F0EA0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_004F0EA0(const cS3DVector3_004F0EA0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_004F0EA0 operator-(const cS3DVector3_004F0EA0 &o) const { return cS3DVector3_004F0EA0(x - o.x, y - o.y, z - o.z); }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 void *SC4Alloc_004F0EA0(unsigned int size);   // 0x005E55E0
 struct cInstance_004F0EA0;
 
@@ -20,11 +12,11 @@ struct cGroup_004F0EA0
 	std::list<cInstance_004F0EA0 *> instances;
 	unsigned int count;        // +0x04
 	unsigned int maxCount;     // +0x08
-	cS3DVector3_004F0EA0 position;      // +0x0c
+	cS3DVector3 position;      // +0x0c
 	float radius;              // +0x18
 	bool merged;               // +0x1c
 
-	cGroup_004F0EA0(const cS3DVector3_004F0EA0 &position_, float radius_) : count(0), maxCount(0), position(position_), radius(radius_), merged(false) {}
+	cGroup_004F0EA0(const cS3DVector3 &position_, float radius_) : count(0), maxCount(0), position(position_), radius(radius_), merged(false) {}
 	void *operator new(size_t size) { return SC4Alloc_004F0EA0(size); }
 };
 

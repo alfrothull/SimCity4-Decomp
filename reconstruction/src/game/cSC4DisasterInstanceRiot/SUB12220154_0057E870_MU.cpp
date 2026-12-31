@@ -1,23 +1,6 @@
 #include <list>
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **object);   // +0x0
-	virtual unsigned long AddRef();   // +0x4
-	virtual unsigned long Release();   // +0x8
-};
-class cIGZIStream_0057E870
-{
-public:
-	virtual void vfn_0x00_0057E870(); virtual void vfn_0x04_0057E870(); virtual void vfn_0x08_0057E870(); virtual void vfn_0x0c_0057E870();
-	virtual void vfn_0x10_0057E870(); virtual void vfn_0x14_0057E870(); virtual void vfn_0x18_0057E870();
-	virtual void GetUint16(unsigned short &value);   // +0x1C
-	virtual void GetFloat32(float &value);   // +0x20
-	virtual void GetUint32(unsigned &value);   // +0x24
-	virtual void vfn_0x28_0057E870(); virtual void vfn_0x2c_0057E870(); virtual void vfn_0x30_0057E870(); virtual void vfn_0x34_0057E870();
-	virtual void vfn_0x38_0057E870(); virtual void vfn_0x3c_0057E870(); virtual void vfn_0x40_0057E870(); virtual void vfn_0x44_0057E870();
-	virtual bool GetError();   // +0x48
-};
+#include "cIGZIStream.h"
+#include "gzcom.h"
 struct cRiotTargetPtr_0057E870
 {
 	cIGZUnknown *object;
@@ -50,12 +33,12 @@ struct RiotLeaderList_0057E870 : public std::list<RiotLeader_0057E870>
 {
 	void resize(unsigned count, const RiotLeader_0057E870 &value);   // 0x57DF50
 };
-void ReadTransform_0057E870(cIGZIStream_0057E870 &stream, char *transform);                               // 0x5DA1C0
-bool ReadObjectReference_0057E870(cIGZIStream_0057E870 &stream, unsigned long iid, void **object, int);   // 0x5D9730
+void ReadTransform_0057E870(cIGZIStream &stream, char *transform);                               // 0x5DA1C0
+bool ReadObjectReference_0057E870(cIGZIStream &stream, unsigned long iid, void **object, int);   // 0x5D9730
 class cSC4DisasterInstanceRiot_0057E870
 {
 public:
-	bool Read(cIGZIStream_0057E870 &stream);
+	bool Read(cIGZIStream &stream);
 	char pad_0x00[0x10];
 	RiotLeaderList_0057E870 leaders;     // +0x10
 	char pad_0x14[8];
@@ -65,7 +48,7 @@ public:
 	unsigned field_0x3c;
 };
 #pragma code_seg(".text$0057E870")
-bool cSC4DisasterInstanceRiot_0057E870::Read(cIGZIStream_0057E870 &stream)
+bool cSC4DisasterInstanceRiot_0057E870::Read(cIGZIStream &stream)
 {
 	unsigned short version;
 	stream.GetUint16(version);
@@ -81,9 +64,9 @@ bool cSC4DisasterInstanceRiot_0057E870::Read(cIGZIStream_0057E870 &stream)
 	{
 		RiotLeader_0057E870 leader;
 		ReadObjectReference_0057E870(stream, 0xa9b40f05, &leader.occupant, 0);
-		stream.GetFloat32(leader.x);
-		stream.GetFloat32(leader.y);
-		stream.GetFloat32(leader.z);
+		stream.GetSint32(reinterpret_cast<int &>(leader.x));
+		stream.GetSint32(reinterpret_cast<int &>(leader.y));
+		stream.GetSint32(reinterpret_cast<int &>(leader.z));
 		cIGZUnknown *target = 0;
 		ReadObjectReference_0057E870(stream, 0xa821ef94, reinterpret_cast<void **>(&target), 0);
 		leader.target = target;

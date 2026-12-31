@@ -16,7 +16,10 @@
 #include <list>
 #include <string.h>
 #include <string>
-#include "cRZString.h"
+#include "cRZCriticalSection.h"
+#include "cRZFile.h"
+#include "cRZTimer.h"
+#include "cRZRandom.h"
 
 #pragma intrinsic(memset)
 
@@ -47,56 +50,6 @@ public:
 	T *operator->() const { return p; }
 	operator T *() const { return p; }
 	T *p;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();      // 0x00930B35
-	virtual uint32_t Unlock();    // 0x00930B6D
-	uint32_t GetLockCount_00947F58();      // 0x00930B2E
-private:
-	void *platformData;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-// the clock (0x0088FEDF constructor, 0x0088FF0A, 0x0089058F, 0x00890198)
-class cRZTimer_00947F58
-{
-public:
-	cRZTimer_00947F58(int units);
-	~cRZTimer_00947F58();
-	void Reset();                // 0x0088FF0A
-	void Start();                // 0x0089058F
-	void Stop_00947F58();                // 0x008905F0
-	void Restart_00947F58();             // 0x008905C4
-	uint32_t GetElapsedTime();
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
-
-class cRZRandom_00947F58
-{
-public:
-	cRZRandom_00947F58(uint32_t seed);   // 0x00913A5C
-	void Seed_00947F58(uint32_t seed);   // 0x00913667
-	uint32_t RandomUint32Uniform_00947F58(uint32_t limit);   // 0x009136B1
-	uint32_t RandomUint32_00947F58();                        // 0x00913696
-private:
-	uint32_t state[6];
 };
 
 class cClass3C1CF59E_00947F58;
@@ -140,7 +93,6 @@ struct cBDDA72DDCellData_00947F58
 };
 
 // the data record (constructor 0x0094585F, 0x4048 bytes)
-class cIGZFile;
 
 class cClass5C1CF5A3_00947F58 : public cIGZUnknown
 {
@@ -248,12 +200,6 @@ struct cBDDA72DDTriple_00947F58
 		return *this;
 	}
 	int32_t a, b, c;
-};
-
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open() = 0;
 };
 
 class cIDC1CF595_00947F58 : public cIGZUnknown
@@ -389,9 +335,9 @@ protected:
 
 	bool loaded;                            // +0x08
 	int32_t refCount;                       // +0x0C
-	cRZRandom_00947F58 *random;                      // +0x10
+	cRZRandom *random;                      // +0x10
 	uint32_t volume;                        // +0x14
-	cRZTimer_00947F58 *timer;                        // +0x18
+	cRZTimer *timer;                        // +0x18
 	cClass5C1CF5A3_00947F58 *data;                   // +0x1C
 	bool started;                           // +0x20
 	bool flag21;                            // +0x21
@@ -474,7 +420,7 @@ void cClass3C1CF59E_00947F58::OnTick(uint32_t)
 			if (now > 0x5265C00)
 			{
 				value40 = value3C = value44 = data->value34;
-				timer->Start();
+				timer->Restart();
 				timer->GetElapsedTime();
 				break;
 			}

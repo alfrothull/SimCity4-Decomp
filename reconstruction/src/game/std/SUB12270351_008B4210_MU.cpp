@@ -5,14 +5,10 @@
 #include <map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
 
 #include <new>
 
-struct cIGZFramework {
-	virtual void vfn_0x00_008B4210(); virtual void vfn_0x04_008B4210(); virtual void vfn_0x08_008B4210(); virtual void vfn_0x0c_008B4210(); virtual void vfn_0x10_008B4210();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_008B4210 {
 	virtual void vfn_0x00_008B4210(); virtual void vfn_0x04_008B4210(); virtual void vfn_0x08_008B4210();

@@ -4,6 +4,7 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #include <vector>
+#include "cRZRandom.h"
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
@@ -54,12 +55,7 @@ struct cS3DTransform_005B7580
 	__forceinline void TransformPoint(cS3DVector3_005B7580 &v) const { v = rotation * v; v *= scale; v += position; }
 };
 
-class cRZRandom_005B7580
-{
-public:
-	double RandomDoubleRangeUniform(double low, double high);   // 0x00913761
-};
-extern cRZRandom_005B7580 DAT_00b22df8_005B7580;
+extern cRZRandom DAT_00b22df8_005B7580;
 
 inline float RandomInRange_005B7580(float low, float high) { return (float)DAT_00b22df8_005B7580.RandomDoubleRangeUniform(low, high); }
 // 1 plus or minus a relative variation

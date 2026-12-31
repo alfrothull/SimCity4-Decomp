@@ -4,12 +4,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
+#include "cGZPersistResourceKey.h"
 
 // ---- typed values (as SndValue.cpp, with a value constructor) ----
 class cSndValue_00942F24

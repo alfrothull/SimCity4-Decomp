@@ -6,22 +6,13 @@
 #include <map>
 #include <hash_map>
 #include <new>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4NeighborConnection.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00720430 {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00720430 { cIGZAllocatorService_00720430 *p; ~AllocHold_00720430(); };   // 0x411870
-extern cIGZAllocatorService_00720430 *gConnectionListAllocService_00720430;   // 0xB207DC
+struct AllocHold_00720430 { cIGZAllocatorService *p; ~AllocHold_00720430(); };   // 0x411870
+extern cIGZAllocatorService *gConnectionListAllocService_00720430;   // 0xB207DC
 
 template <class T> class ConnectionListAlloc_00720430
 {
@@ -35,7 +26,7 @@ public:
 	template <class U> ConnectionListAlloc_00720430(const ConnectionListAlloc_00720430<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00720430 *Service()
+	static cIGZAllocatorService *Service()
 	{
 		if (gConnectionListAllocService_00720430 == 0)
 		{
@@ -57,7 +48,7 @@ public:
 template <class T, class U> inline bool operator==(const ConnectionListAlloc_00720430<T> &, const ConnectionListAlloc_00720430<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ConnectionListAlloc_00720430<T> &, const ConnectionListAlloc_00720430<U> &) { return false; }
 
-extern cIGZAllocatorService_00720430 *gOccupantListAllocService_00720430;   // 0xB207E4
+extern cIGZAllocatorService *gOccupantListAllocService_00720430;   // 0xB207E4
 
 template <class T> class OccupantListAlloc_00720430
 {
@@ -71,7 +62,7 @@ public:
 	template <class U> OccupantListAlloc_00720430(const OccupantListAlloc_00720430<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00720430 *Service()
+	static cIGZAllocatorService *Service()
 	{
 		if (gOccupantListAllocService_00720430 == 0)
 		{
@@ -98,7 +89,6 @@ template <class T, class U> inline bool operator!=(const OccupantListAlloc_00720
 #define V1 virtual void VP(vslot_,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-
 
 // a point in time, in processor ticks
 struct cDeadline_00720430
@@ -223,13 +213,7 @@ struct cISC4LotManager_00720430
 };
 extern cISC4LotManager_00720430 *gLotManager_00720430;                               // 0xB43D08
 
-struct cISC4NeighborConnection_00720430
-{
-	V4 V1
-	virtual int GetNetwork();                                      // +0x14
-	virtual void GetConnectionCell(int &cellX, int &cellZ);        // +0x18
-};
-typedef std::list<cISC4NeighborConnection_00720430 *, ConnectionListAlloc_00720430<cISC4NeighborConnection_00720430 *> > NeighborConnectionList_00720430;
+typedef std::list<cISC4NeighborConnection *, ConnectionListAlloc_00720430<cISC4NeighborConnection *> > NeighborConnectionList_00720430;
 struct cISC4NetworkManager_00720430 { V16 virtual void GetAllConnections(NeighborConnectionList_00720430 &connections); };   // +0x40
 extern cISC4NetworkManager_00720430 *gNetworkManager_00720430;                       // 0xB43D8C
 
@@ -434,10 +418,10 @@ void cSC4TrafficSimulator_00720430::PrepareAfterLoad()
 	NeighborConnectionList_00720430::iterator last = connections.end();
 	for (NeighborConnectionList_00720430::iterator c = connections.begin(); c != last; ++c)
 	{
-		cISC4NeighborConnection_00720430 *connection = *c;
+		cISC4NeighborConnection *connection = *c;
 		int cellX, cellZ;
 		connection->GetConnectionCell(cellX, cellZ);
-		AddNeighborConnection(connection->GetNetwork(), cellX, cellZ);
+		AddNeighborConnection(connection->GetType(), cellX, cellZ);
 	}
 	F_007138B0();
 

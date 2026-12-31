@@ -1,4 +1,5 @@
-struct V2_005DEEA0 { float x, y; };
+#include "cS3DVector2.h"
+
 extern const float DAT_00a81228;
 struct G154_Cls_005DEEA0 {
     char pad_0xad[0x3a];
@@ -43,6 +44,6 @@ void G154_Cls_005DEEA0::F()
         fa4 = DAT_00a81228 - fa4;
         fbc = DAT_00a81228 - fbc;
     }
-    V2_005DEEA0 *d = (V2_005DEEA0*)o; d[0] = *(V2_005DEEA0*)&f74; d[1] = *(V2_005DEEA0*)&f8c; d[2] = *(V2_005DEEA0*)&fa4; d[3] = *(V2_005DEEA0*)&fbc;
+    cS3DVector2 *d = (cS3DVector2*)o; d[0] = *(cS3DVector2*)&f74; d[1] = *(cS3DVector2*)&f8c; d[2] = *(cS3DVector2*)&fa4; d[3] = *(cS3DVector2*)&fbc;
 }
 #pragma code_seg()

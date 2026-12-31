@@ -1,15 +1,6 @@
 // flags: o2
-#define SLOT4_0061FE60(n) virtual void vfn_##n##_0(); virtual void vfn_##n##_1(); virtual void vfn_##n##_2(); virtual void vfn_##n##_3();
-// the terrain interface, with the slot this function calls
-class cISTETerrain_0061FE60
-{
-public:
-	SLOT4_0061FE60(0) SLOT4_0061FE60(1) SLOT4_0061FE60(2) SLOT4_0061FE60(3) SLOT4_0061FE60(4) SLOT4_0061FE60(5) SLOT4_0061FE60(6) SLOT4_0061FE60(7) SLOT4_0061FE60(8)
-	SLOT4_0061FE60(9) SLOT4_0061FE60(10) SLOT4_0061FE60(11) SLOT4_0061FE60(12) SLOT4_0061FE60(13) SLOT4_0061FE60(14) SLOT4_0061FE60(15) SLOT4_0061FE60(16)
-	virtual void vfn_0x110_0061FE60(); virtual void vfn_0x114_0061FE60();
-	virtual bool IsTriangulationFlipped(unsigned int x, unsigned int z); // +0x118
-};
-extern cISTETerrain_0061FE60 *DAT_00b43cf4_0061FE60;
+#include "cISTETerrain.h"
+extern cISTETerrain *DAT_00b43cf4_0061FE60;
 extern int DAT_00aa82ac_0061FE60[];    // x offset of each cell corner (0 0 1 1)
 extern int DAT_00aa82bc_0061FE60[];    // z offset of each cell corner (0 1 1 0)
 extern int DAT_00aa82d0[][4]; // the four corners, starting at corner 0 or 1

@@ -78,7 +78,7 @@ N ?Resize@cRZString@@UAEXI@Z ?Resize@cRZString@@UAEXI@Z$F
 N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?Read@cRZFile@@UAE_NPAXI@Z ?Read@cRZFile@@UAE_NPAXI@Z$F
 N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
-N ?Length@cRZFile@@UAEHXZ ?Length@cRZFile@@UAEHXZ$F
+N ?Length@cRZFile@@UAEIXZ ?Length@cRZFile@@UAEHXZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
 N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

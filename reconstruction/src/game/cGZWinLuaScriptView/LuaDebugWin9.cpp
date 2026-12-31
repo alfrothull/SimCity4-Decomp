@@ -5,6 +5,9 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
+
+
+
 #include "cRZAutoRefCount.h"
 
 struct cWinY : Fill<70> { virtual void s70() = 0; };

@@ -7,69 +7,12 @@
 #include <map>
 #include <algorithm>
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZCOM.h"
+#include "cIGZWin.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinMgr.h"
 
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C();
-	virtual bool Init();   // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual bool ChildAdd(cIGZWin *win);   // +0x38
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void vfn_0x9C(); virtual void vfn_0xA0();
-	virtual int32_t GetW() const;   // +0xA4
-	virtual int32_t GetH() const;   // +0xA8
-	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
-	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual void SetW(int32_t width);   // +0xCC
-	virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);   // +0xDC
-	virtual void GZWinMoveTo(int32_t x, int32_t y);   // +0xE0
-	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
-	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
-	virtual void SetID(uint32_t id);   // +0x100
-	virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);   // +0x110
-	virtual void vfn_0x114();
-	virtual void HideWindow();   // +0x118
-	virtual void vfn_0x11C(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128();
-	virtual void vfn_0x12C(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138();
-	virtual void vfn_0x13C(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148();
-	virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158();
-	virtual void vfn_0x15C(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
-	virtual void vfn_0x16C(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
-	virtual void vfn_0x17C(); virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188();
-	virtual void vfn_0x18C(); virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198();
-	virtual void vfn_0x19C(); virtual void vfn_0x1A0(); virtual void vfn_0x1A4();
-	virtual void SetFillColorNative(uint32_t color);   // +0x1A8
-	virtual void vfn_0x1AC();
-	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
-};
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
-	virtual void vfn_0x90();
-	virtual bool GZSetFocus(cIGZWin *win);   // +0x94
-};
 class cGZWin : public cIGZWin
 {
 public:
@@ -80,7 +23,7 @@ protected:
 private:
 	char pad_0x08[0xD8 - 0x08];
 };
-class cIGZWinText_00686D30
+class cIGZWinText
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
@@ -94,14 +37,6 @@ public:
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
 	virtual void vfn_0x44();
 	virtual void vfn_0x48(uint32_t value);   // +0x48
-};
-class cIGZWinBtn_00686D30
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual cIGZWin *AsIGZWin();   // +0x0C
 };
 // The list of resources (class 0x59B).
 class cIGZWinItemList_00686D30
@@ -133,12 +68,6 @@ public:
 	virtual cIGZWin *AsIGZWin();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(bool value);   // +0x18
-};
-class cIGZCOM
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppvObj);   // +0x0C
 };
 cIGZCOM *GZCOM();                                   // 0x0090DDF1
 // Creates an object of a registered class; the caller owns the reference.
@@ -188,11 +117,6 @@ private:
 	char pad_0x04[0x2E8 - 0x04];
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 struct cSCResourceType_00686D30                              // 0x20 bytes
 {
 	uint32_t type;
@@ -212,8 +136,8 @@ class cSCResourceCatalogView_00686D30 : public cISCResourceCatalog_00686D30, pub
 public:
 	virtual bool Init();
 private:
-	void CreateButton(cIGZWinBtn_00686D30 **button, uint32_t id, uint32_t group, uint32_t instance, const cRZString &caption);   // 0x006859B0
-	void CreateLabel(cIGZWinText_00686D30 **label, const cRZString &text, uint32_t color);   // 0x006856C0
+	void CreateButton(cIGZWinBtn **button, uint32_t id, uint32_t group, uint32_t instance, const cRZString &caption);   // 0x006859B0
+	void CreateLabel(cIGZWinText **label, const cRZString &text, uint32_t color);   // 0x006856C0
 	void RegisterResourceTypes();                                                   // 0x00686B90
 	void UpdateKeyList(const cGZPersistResourceKey &selected);                      // 0x00685AE0
 
@@ -240,17 +164,17 @@ bool cSCResourceCatalogView_00686D30::Init()
 	const int32_t listWidth = std::min(200, GetW() / 3);
 	if (!IsInitialized())
 	{
-		SetFillColorNative(MakeFillColor(0xf0, 0xf0, 0xf0));
+		SetFillColor(MakeFillColor(0xf0, 0xf0, 0xf0));
 		SetFlag(0x800, false);
 		SetFlag(0x10000, true);
 		cGZWin::Init();
 		{
-			cIGZWinText_00686D30 *title = 0;
+			cIGZWinText *title = 0;
 			if (CreateObject_00686D30(0xc2afa76e, 0xc2afa76f, title))
 			{
 				cIGZWin *win = title->AsIGZWin();
 				win->SetArea(0, 0, GetW(), GetH());
-				win->SetFillColorNative(backColor);
+				win->SetFillColor(backColor);
 				win->SetFlag(0x800, false);
 				title->SetColor(titleColor);
 				title->vfn_0x48(0);
@@ -262,7 +186,7 @@ bool cSCResourceCatalogView_00686D30::Init()
 		int32_t x = GetW();
 		int32_t y = GetH();
 		{
-			cIGZWinBtn_00686D30 *button;
+			cIGZWinBtn *button;
 			cIGZWin *win;
 			if (mIsDialog)
 			{
@@ -299,7 +223,7 @@ bool cSCResourceCatalogView_00686D30::Init()
 			}
 		}
 		int32_t bottom = y - 5;
-		cIGZWinText_00686D30 *label;
+		cIGZWinText *label;
 		CreateLabel(&label, cRZString("Resource Type:"), textColor);
 		ChildAdd(label->AsIGZWin());
 		label->AsIGZWin()->GZWinMoveTo(5, 5);
@@ -338,7 +262,7 @@ bool cSCResourceCatalogView_00686D30::Init()
 					}
 				}
 				list->SetSelectionColor(selectionColor);
-				win->SetFillColorNative(backColor);
+				win->SetFillColor(backColor);
 				list->Select(0, false);
 				mSelectedType = mListedTypes[0];
 				ChildAdd(win);
@@ -369,7 +293,7 @@ bool cSCResourceCatalogView_00686D30::Init()
 			mGrid->SetDefaultFontColor(textColor, 0);
 			mGrid->SetDefaultFontColor(selectedTextColor, 4);
 			mGrid->SetDefaultFontColor(selectionColor, 5);
-			mGrid->AsIGZWin()->SetFillColorNative(backColor);
+			mGrid->AsIGZWin()->SetFillColor(backColor);
 			ChildAdd(mGrid->AsIGZWin());
 		}
 		CreateLabel(&label, cRZString("Filename:"), textColor);

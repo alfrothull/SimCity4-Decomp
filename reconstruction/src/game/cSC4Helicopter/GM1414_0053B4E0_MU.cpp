@@ -1,4 +1,6 @@
 //@@block 0053B4E0
+#include "cS3DMatrix3.h"
+
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 #define VP_(a,b) a##b
@@ -26,18 +28,17 @@ struct Vec3_0053B4E0 {
 __forceinline Vec3_0053B4E0 operator-(const Vec3_0053B4E0& a, const Vec3_0053B4E0& b) { return Vec3_0053B4E0(a.x - b.x, a.y - b.y, a.z - b.z); }
 __forceinline Vec3_0053B4E0 operator+(const Vec3_0053B4E0& a, const Vec3_0053B4E0& b) { return Vec3_0053B4E0(a.x + b.x, a.y + b.y, a.z + b.z); }
 __forceinline Vec3_0053B4E0 operator*(const Vec3_0053B4E0& a, float s) { return Vec3_0053B4E0(a.x * s, a.y * s, a.z * s); }
-struct Mat3_0053B4E0 { float m[3][3]; };
-__forceinline Vec3_0053B4E0 operator*(const Mat3_0053B4E0& m, const Vec3_0053B4E0& v)
+__forceinline Vec3_0053B4E0 operator*(const cS3DMatrix3& m, const Vec3_0053B4E0& v)
 {
-    return Vec3_0053B4E0(v.y * m.m[0][1] + v.z * m.m[0][2] + v.x * m.m[0][0],
-                v.y * m.m[1][1] + v.z * m.m[1][2] + v.x * m.m[1][0],
-                v.y * m.m[2][1] + v.z * m.m[2][2] + v.x * m.m[2][0]);
+    return Vec3_0053B4E0(v.y * m.rows[0][1] + v.z * m.rows[0][2] + v.x * m.rows[0][0],
+                v.y * m.rows[1][1] + v.z * m.rows[1][2] + v.x * m.rows[1][0],
+                v.y * m.rows[2][1] + v.z * m.rows[2][2] + v.x * m.rows[2][0]);
 }
 struct cTransform_0053B4E0 {
     unsigned char ver;
     unsigned char flags;
     char pad_0xad[2];
-    Mat3_0053B4E0 rot;
+    cS3DMatrix3 rot;
     Vec3_0053B4E0 trans;
     float pad2;
     __forceinline void SetTranslation(const Vec3_0053B4E0& v) { trans = v; flags |= 1; ver++; }
@@ -115,9 +116,9 @@ void cSC4Helicopter_0053B4E0::UpdatePhysics(float dt)
     cPhysObj_0053B4E0* o;
     if (NaN3__0053B4E0(m_40) ||
         (o = m_254->obj, IsNaN__0053B4E0(o->t1.trans.x)) || IsNaN__0053B4E0(o->t1.trans.y) || IsNaN__0053B4E0(o->t1.trans.z) ||
-        IsNaN__0053B4E0(o->t1.rot.m[0][0]) || IsNaN__0053B4E0(o->t1.rot.m[0][1]) || IsNaN__0053B4E0(o->t1.rot.m[0][2]) ||
-        IsNaN__0053B4E0(o->t1.rot.m[1][0]) || IsNaN__0053B4E0(o->t1.rot.m[1][1]) || IsNaN__0053B4E0(o->t1.rot.m[1][2]) ||
-        IsNaN__0053B4E0(o->t1.rot.m[2][0]) || IsNaN__0053B4E0(o->t1.rot.m[2][1]) || IsNaN__0053B4E0(o->t1.rot.m[2][2]))
+        IsNaN__0053B4E0(o->t1.rot.rows[0][0]) || IsNaN__0053B4E0(o->t1.rot.rows[0][1]) || IsNaN__0053B4E0(o->t1.rot.rows[0][2]) ||
+        IsNaN__0053B4E0(o->t1.rot.rows[1][0]) || IsNaN__0053B4E0(o->t1.rot.rows[1][1]) || IsNaN__0053B4E0(o->t1.rot.rows[1][2]) ||
+        IsNaN__0053B4E0(o->t1.rot.rows[2][0]) || IsNaN__0053B4E0(o->t1.rot.rows[2][1]) || IsNaN__0053B4E0(o->t1.rot.rows[2][2]))
     {
         m_40 = m_1f0;
         m_58 = g_b09b40_0053B4E0;

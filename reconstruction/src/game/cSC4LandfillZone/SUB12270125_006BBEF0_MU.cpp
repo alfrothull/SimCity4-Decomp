@@ -1,30 +1,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZIStream.h"
 
-class cIGZString;
-class cIGZIStream_006BBEF0 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_006BBEF0(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16_006BBEF0(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;     // 0x20
-	virtual bool GetUint32_006BBEF0(uint32_t &v) = 0;
-	virtual bool GetSint64_006BBEF0(int64_t &v) = 0;
-	virtual bool GetUint64_006BBEF0(uint64_t &v) = 0;
-	virtual bool GetFloat32_006BBEF0(float &v) = 0;
-	virtual bool GetFloat64_006BBEF0(double &v) = 0;
-	virtual bool GetRZCharStr_006BBEF0(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_006BBEF0(cIGZString &s) = 0;   // 0x3c
-	virtual bool GetGZSerializable_006BBEF0(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_006BBEF0(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;                // 0x48
-};
-bool __cdecl ReadBool_006BBEF0(cIGZIStream_006BBEF0 &in, bool &value);                                           // 0x005D9FA0
-bool __cdecl ReadGZSerializable_006BBEF0(cIGZIStream_006BBEF0 &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
+bool __cdecl ReadBool_006BBEF0(cIGZIStream &in, bool &value);                                           // 0x005D9FA0
+bool __cdecl ReadGZSerializable_006BBEF0(cIGZIStream &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
 
 struct tCellRect_006BBEF0
 {
@@ -79,7 +59,7 @@ public:
 		field_0x1c = other.field_0x1c;
 	}
 	virtual ~cLandfillCell_006BBEF0() {}
-	bool Read(cIGZIStream_006BBEF0 &stream);             // 0x6BA2A0
+	bool Read(cIGZIStream &stream);             // 0x6BA2A0
 
 	int32_t x, z;
 	bool field_0x0c, field_0x0d;
@@ -93,7 +73,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Write(cIGZUnknown &stream);
-	virtual bool Read(cIGZIStream_006BBEF0 &stream);
+	virtual bool Read(cIGZIStream &stream);
 
 	int32_t refCount;
 	bool field_0x08;
@@ -109,7 +89,7 @@ public:
 	cRZAutoRefCount<cIGZUnknown> field_0x44;
 };
 #pragma code_seg(".text$006BBEF0")
-bool cSC4Landfill_006BBEF0::Read(cIGZIStream_006BBEF0 &stream)
+bool cSC4Landfill_006BBEF0::Read(cIGZIStream &stream)
 {
 	uint16_t version;
 	stream.GetUint16(version);

@@ -7,6 +7,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
 
 class cIGZFile : public cIGZUnknown
 {
@@ -92,17 +93,6 @@ protected:
 	bool flag38;                    // +0x38
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGameB_0093756A
-{
-public:
-	cRZSysServPtrGameB_0093756A();
-	~cRZSysServPtrGameB_0093756A();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 unsigned long RZStringToULong_0093756A(const char *text);   // 0x0090FE93
 
@@ -201,8 +191,8 @@ public:
 	virtual void Unused22() = 0;
 	virtual void AddDefaultSource(const cRZString &extension, uint32_t classId_0093756A) = 0;   // +0x5C
 };
-typedef cRZSysServPtrGameB_0093756A<cIGZSndDataSourceFinder_0093756A, 1, 1> cSndFinderPtr_0093756A;       // ctor 0x004EDFD0
-typedef cRZSysServPtrGameB_0093756A<cIGZSndFileSourceRegistry_0093756A, 2, 2> cSndFileRegPtr_0093756A;   // ctor 0x004302E0
+typedef cRZSysServPtrGame<cIGZSndDataSourceFinder_0093756A, 1, 1> cSndFinderPtr_0093756A;       // ctor 0x004EDFD0
+typedef cRZSysServPtrGame<cIGZSndFileSourceRegistry_0093756A, 2, 2> cSndFileRegPtr_0093756A;   // ctor 0x004302E0
 
 #pragma code_seg(".text$0093756A")
 bool cSndConfig_0093756A::Load()

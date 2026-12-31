@@ -1,6 +1,7 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
@@ -50,16 +51,6 @@ struct Lua_0043EC30 {
 struct Scr_0043EC30 { V4 V4 V1 V1 virtual Lua_0043EC30 *GetLua(); V4 V1 V1 V1 virtual void Lock(void *o); virtual void Unlock(); };
 struct Rec_0043EC30 { char pad_0x0[0x30]; __int64 a; __int64 b; };
 class cI206077D2_0043EC30 { public: V1 V1 virtual void Release(); V1 V1 V1 V1 V1 V1 V1 virtual void SetA(int v); V1 virtual void SetB(int v); };
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : p(0) {}
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    void **AsPPVoid();   // 0x004F20A0
-    T *operator->() const { return p; }
-    operator T *() const { return p; }
-    T *p;
-};
 struct Cat_0043EC30 { V16 V16 V4 V4 virtual Rec_0043EC30 *Get(uint32_t id); };
 struct cICOMLib_0043EC30 { V1 V1 V1 virtual void Make(uint32_t a, uint32_t b, void **out); };
 cICOMLib_0043EC30 *GZCOM();

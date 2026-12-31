@@ -7,7 +7,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZRect.h"
-#include "cRZString.h"
+#include "cRZFile.h"
 
 struct cGZGraphicFormat_007AEDD0
 {
@@ -47,12 +47,6 @@ public:
 	int name[5];                                                       // +0x14
 	int type;
 	bool flag;
-};
-
-class cRZFile
-{
-public:
-	static bool FileExists(const cIGZString &path);                    // 0x00919E96
 };
 
 // What the file dialog_007AEDD0 returns.

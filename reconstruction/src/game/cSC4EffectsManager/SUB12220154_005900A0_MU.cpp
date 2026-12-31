@@ -3,6 +3,11 @@
 #include <map>
 #include <vector>
 #include <string>
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4EffectsManager.h"
+#include "gzcom.h"
 
 class cSC4Simulator_005900A0
 {
@@ -12,23 +17,7 @@ public:
 };
 extern cSC4Simulator_005900A0 *gSimulator_005900A0;   // 0x00B43DD8
 
-class cIGZMessageTarget2_005900A0
-{
-public:
-    virtual bool QueryInterface(unsigned iid, void **out);
-};
-
-class cIGZMessageServer2_005900A0
-{
-public:
-    virtual void vfn_0x00_005900A0();
-    virtual void vfn_0x04_005900A0();
-    virtual void vfn_0x08_005900A0();
-    virtual void vfn_0x0C_005900A0();
-    virtual void vfn_0x10_005900A0();
-    virtual bool AddNotification(cIGZMessageTarget2_005900A0 *target, unsigned messageId);   // +0x14
-};
-extern cIGZMessageServer2_005900A0 *gMessageServer_005900A0;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_005900A0;   // 0x00B43CCC
 
 // a sampled curve; Evaluate has the same shape as in 0x00593BE0 (integrated)
 struct cCurve_005900A0
@@ -93,9 +82,6 @@ public:
     char pad_0x108[0x9ec];
 };
 
-class cIGZUnknown { public: virtual bool QueryInterface(unsigned iid, void **out); };
-class cISC4EffectsManager_005900A0 : public cIGZUnknown {};
-class cIGZSerializable_005900A0 : public cIGZUnknown {};
 class cEffectMaps_005900A0
 {
 public:
@@ -103,7 +89,7 @@ public:
     char pad_0x04[0x84];
 };
 
-class cSC4EffectsManager_005900A0 : public cISC4EffectsManager_005900A0, public cIGZSerializable_005900A0, public cIGZMessageTarget2_005900A0, public cEffectMaps_005900A0, public cSC4EffectsCollection_005900A0
+class cSC4EffectsManager_005900A0 : public cISC4EffectsManager, public cIGZSerializable, public cIGZMessageTarget2, public cEffectMaps_005900A0, public cSC4EffectsCollection_005900A0
 {
 public:
     virtual void EndCollection();
@@ -132,7 +118,7 @@ void cSC4EffectsManager_005900A0::EndCollection()
     }
     for (unsigned i = 0; i < triggers.size(); i++)
         triggerIndex[triggers[i].messageId] = i;
-    cIGZMessageServer2_005900A0 *server = gMessageServer_005900A0;
+    cIGZMessageServer2 *server = gMessageServer_005900A0;
     if (server)
     {
         for (unsigned i = 0; i < triggers.size(); i++)

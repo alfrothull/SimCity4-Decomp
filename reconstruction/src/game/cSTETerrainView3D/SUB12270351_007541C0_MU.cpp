@@ -1,5 +1,6 @@
 #include <algorithm>
 #include "cRZRect.h"
+#include "SC4DrawContext.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -18,14 +19,6 @@ struct cTerrainRow_007541C0
 	cQuad_007541C0 *quads;
 	int pad_0x04[2];
 };
-struct SC4DrawContext_007541C0
-{
-	void SetVertexBuffer(int format, int vertexCount, const cSurfaceVertex_007541C0 *vertices);           // 0x007D2970
-	void SetIndexBuffer(int indexCount, const uint16_t *indices);                                // 0x007D2980
-	void DrawPrimsIndexed(int primType, int firstIndex, int indexCount);                         // 0x007D29C0
-	void DrawPrims(int primType, int format, int vertexCount, const cSurfaceVertex_007541C0 *vertices);   // 0x007D2990
-};
-
 extern uint16_t *gRowIndices_007541C0;        // 0x00B4C6F4
 extern cSurfaceVertex_007541C0 *gSurfaceVertices_007541C0;   // 0x00B4C758
 extern bool *gRowIsVisible_007541C0;          // 0x00B4C6D0
@@ -40,7 +33,7 @@ extern int gVertexCountZ_007541C0;            // 0x00B4C750
 class cSTETerrainView3D_007541C0
 {
 public:
-	void DrawTerrainMeshSubsetInDrawFrustum(cRZRect cells, SC4DrawContext_007541C0 *context);
+	void DrawTerrainMeshSubsetInDrawFrustum(cRZRect cells, SC4DrawContext *context);
 
 private:
 	static int GetRowCount_007541C0() { return gVertexCountZ_007541C0; }
@@ -54,7 +47,7 @@ private:
 };
 
 #pragma code_seg(".text$007541C0")
-void cSTETerrainView3D_007541C0::DrawTerrainMeshSubsetInDrawFrustum(cRZRect cells, SC4DrawContext_007541C0 *context)
+void cSTETerrainView3D_007541C0::DrawTerrainMeshSubsetInDrawFrustum(cRZRect cells, SC4DrawContext *context)
 {
 	int firstRow = std::max(0, cells.top);
 	int endRow = std::min<int>(GetRowCount_007541C0(), cells.bottom);

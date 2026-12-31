@@ -6,65 +6,13 @@
 // only declared here. The interface's two Init overloads share one group of
 // slots (as MSVC lays out overloads), which puts Lock at slot 12.
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
 
 class cIGZString;
 class cIGZPersistDBRecord;
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-
-private:
-	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref) : criticalSection(ref)
-	{
-		criticalSection.Lock();
-	}
-	virtual ~cRZCriticalSectionHolder()
-	{
-		criticalSection.Unlock();
-	}
-
-private:
-	cRZCriticalSection &criticalSection;
-};
 
 class cIGZPersistDBSegment : public cIGZUnknown
 {

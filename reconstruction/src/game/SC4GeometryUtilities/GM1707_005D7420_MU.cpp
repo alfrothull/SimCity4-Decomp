@@ -1,24 +1,14 @@
+#include "cS3DVector2.h"
+
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
-struct V2_5D74_005D7420 {
-    float x, y;
-    V2_5D74_005D7420() {}
-    V2_5D74_005D7420(float a, float b) : x(a), y(b) {}
-    V2_5D74_005D7420(const V2_5D74_005D7420& o) : x(o.x), y(o.y) {}
-    V2_5D74_005D7420& operator=(const V2_5D74_005D7420& o) { x = o.x; y = o.y; return *this; }
-    V2_5D74_005D7420 operator-(const V2_5D74_005D7420& o) const { return V2_5D74_005D7420(x - o.x, y - o.y); }
-    V2_5D74_005D7420 operator+(const V2_5D74_005D7420& o) const { return V2_5D74_005D7420(x + o.x, y + o.y); }
-    V2_5D74_005D7420 operator*(float f) const { return V2_5D74_005D7420(x * f, y * f); }
-    V2_5D74_005D7420 Perp_005D7420() const { return V2_5D74_005D7420(-y, x); }
-    float Dot_005D7420(const V2_5D74_005D7420& o) const { return x * o.x + y * o.y; }
-};
 #pragma code_seg(".text$005D7420")
 char FUN_005d7420_005D7420(float *a, float *d1, float *c, float *d2, float *out)
 {
     if (out) {
-        V2_5D74_005D7420 diff = *(V2_5D74_005D7420*)c - *(V2_5D74_005D7420*)a;
+        cS3DVector2 diff = *(cS3DVector2*)c - *(cS3DVector2*)a;
         float dx = diff.x, dy = diff.y;
         float nx = -d2[1];
         float ny = d2[0];
@@ -33,19 +23,15 @@ char FUN_005d7420_005D7420(float *a, float *d1, float *c, float *d2, float *out)
     return 0;
 }
 #pragma code_seg()
-struct tPoint2D_005D7800
-{
-	float x, y;
-};
 
 // Inner side of the edge from edgeStart to edgeEnd.
-inline bool IsInside_005D7800(const tPoint2D_005D7800 &point, const tPoint2D_005D7800 *edgeStart, const tPoint2D_005D7800 *edgeEnd)
+inline bool IsInside_005D7800(const cS3DVector2 &point, const cS3DVector2 *edgeStart, const cS3DVector2 *edgeEnd)
 {
 	return (edgeEnd->y - edgeStart->y) * (point.x - edgeStart->x)
 		- (edgeEnd->x - edgeStart->x) * (point.y - edgeStart->y) >= 0.0f;
 }
 
-inline void AddPoint_005D7800(tPoint2D_005D7800 *output, int maxOutput, int *outputCount, const float *point)
+inline void AddPoint_005D7800(cS3DVector2 *output, int maxOutput, int *outputCount, const float *point)
 {
 	if (*outputCount < maxOutput)
 	{
@@ -58,8 +44,8 @@ inline void AddPoint_005D7800(tPoint2D_005D7800 *output, int maxOutput, int *out
 #pragma code_seg(".text$005D7800")
 // Sutherland-Hodgman polygon clipping (a published algorithm), one clip edge; written from the binary.
 // Clips the polygon to the inner side of the edge from edgeStart to edgeEnd: keeps the points inside, adds one where a side crosses the edge.
-void ClipPolygonToEdge2D_005D7800(const tPoint2D_005D7800 *edgeStart, const tPoint2D_005D7800 *edgeEnd, const tPoint2D_005D7800 *points, int pointCount,
-	tPoint2D_005D7800 *output, int maxOutput, int *outputCount)
+void ClipPolygonToEdge2D_005D7800(const cS3DVector2 *edgeStart, const cS3DVector2 *edgeEnd, const cS3DVector2 *points, int pointCount,
+	cS3DVector2 *output, int maxOutput, int *outputCount)
 {
 	*outputCount = 0;
 	if (pointCount > 0)

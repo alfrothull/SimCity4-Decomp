@@ -7,6 +7,6 @@ S __real@c052c00000000000 .rdata$00A9B348
 S __real@4052c00000000000 .rdata$00A9B350
 R __real@3f800000
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
-R ??4?$cRZAutoRefCount@VcISC4VisualEffect_00549A50@@@@QAEAAV0@PAVcISC4VisualEffect_00549A50@@@Z
+R ??4?$cRZAutoRefCount@VcISC4VisualEffect@@@@QAEAAV0@PAVcISC4VisualEffect@@@Z
 R __real@3a83126f
 R __real@3e800000

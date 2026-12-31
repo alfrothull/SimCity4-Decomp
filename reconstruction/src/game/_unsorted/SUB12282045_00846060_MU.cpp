@@ -1,8 +1,6 @@
 // Copies the pixel spans of an alpha-only (A8) image into an RGB565 surface, blended with a constant alpha.
 // The alpha of the image is ignored and its colour is white, so every pixel gives the same colour.
-struct Span_00846060 { unsigned start, end; };
-struct Surface_00846060 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_00846060 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
+#include "GZDrawSoftRender.h"
 
 unsigned FUN_00845450_00846060(unsigned d, unsigned s, int alpha);   // blends two RGB565 pixels, alpha 0 to 31
 
@@ -26,17 +24,18 @@ inline unsigned Pack565_00846060(unsigned c)
 }
 
 #pragma code_seg(".text$00846060")
-void __cdecl FUN_00846060(Span_00846060 *spans, int count, Surface_00846060 dst, Surface_00846060 src, BlitParams_00846060 p)
+void __cdecl FUN_00846060(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     unsigned alpha = p.color >> 27;
     do {
-        Span_00846060 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned char *s = (unsigned char *)(src.base + y * src.pitch) + x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned char *s = (unsigned char *)(src.bits + y * src.stride) + x;
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned v = *s;
             unsigned dv = *d;
             *d = (unsigned short)FUN_00845450_00846060(dv, Pack565_00846060(Opaque_00846060(ExpandA8_00846060(v))), alpha);

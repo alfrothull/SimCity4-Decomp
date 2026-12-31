@@ -1,23 +1,8 @@
 #include "cRZAutoRefCount.h"
-struct cIGZUnknown
-{
-    virtual bool QueryInterface(unsigned iid, void **object);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-struct cIGZMessage2_00507CD0 : cIGZUnknown
-{
-    virtual void vfn_0x0c_00507CD0();
-    virtual unsigned GetType();
-    virtual void vfn_0x14_00507CD0(); virtual void vfn_0x18_00507CD0(); virtual void vfn_0x1c_00507CD0();
-};
-struct cIGZMessage2Standard_00507CD0 : cIGZMessage2_00507CD0
-{
-    virtual void vfn_0x20_00507CD0(); virtual void vfn_0x24_00507CD0();
-    virtual cIGZUnknown *GetVoid1();
-    virtual void vfn_0x2c_00507CD0(); virtual void vfn_0x30_00507CD0(); virtual void vfn_0x34_00507CD0();
-    virtual unsigned GetData2();
-};
+#include "cIGZMessage2.h"
+#include "cIGZMessage2Standard.h"
+#include "cIGZMessageTarget2.h"
+#include "gzcom.h"
 struct AutomatonController_00507CD0_00507CD0
 {
     char pad_0x00[0x28];
@@ -44,25 +29,24 @@ struct cSC4AutomatonBase_00507CD0_00507CD0
     virtual AutomatonController_00507CD0_00507CD0 *FindState_00507CD0(int kind);
     char pad_0x04[0x34];
 };
-struct cIGZMessageTarget2_00507CD0 { virtual bool DoMessage(cIGZMessage2_00507CD0 *message); };
-struct cSC4Automaton_00507CD0_00507CD0 : cSC4AutomatonBase_00507CD0_00507CD0, cIGZMessageTarget2_00507CD0
+struct cSC4Automaton_00507CD0_00507CD0 : cSC4AutomatonBase_00507CD0_00507CD0, cIGZMessageTarget2
 {
-    virtual bool DoMessage(cIGZMessage2_00507CD0 *message);
+    virtual bool DoMessage(cIGZMessage2 *message);
 };
 #pragma code_seg(".text$00507CD0")
-bool cSC4Automaton_00507CD0_00507CD0::DoMessage(cIGZMessage2_00507CD0 *message)
+bool cSC4Automaton_00507CD0_00507CD0::DoMessage(cIGZMessage2 *message)
 {
     bool handled = false;
     if (message->GetType() == 0x9d92fc3)
     {
-        cIGZMessage2Standard_00507CD0 *standard = static_cast<cIGZMessage2Standard_00507CD0 *>(message);
-        unsigned state = standard->GetData2();
+        cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(message);
+        unsigned state = reinterpret_cast<unsigned int>(standard->GetData2());
         if (state >= 2 && state <= 3)
         {
             AutomatonController_00507CD0_00507CD0 *controller = FindState_00507CD0(0x34);
             if (controller != 0)
             {
-                cIGZUnknown *sender = standard->GetVoid1();
+                cIGZUnknown *sender = reinterpret_cast<cIGZUnknown *>(standard->GetVoid1());
                 if (controller->sender == sender)
                 {
                     controller->sender = 0;

@@ -1,3 +1,4 @@
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -5,8 +6,7 @@
 struct Rc_004E8EA0_004E8EA0 { virtual void QI_004E8EA0(); virtual void AddRef(); virtual void Release(); };
 struct Clock_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 { V4 V1 V1 V1 virtual unsigned Hour(); V1 V1 virtual unsigned Minute(); };  // +0x28, +0x34
 struct PH_004E8EA0_004E8EA0;
-struct V3_004E8EA0_004E8EA0 { float x, y, z; };
-struct Occ_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 { V1 V1 V1 virtual PH_004E8EA0_004E8EA0 *GetPropertyHolder(); V1 virtual void GetPosition(V3_004E8EA0_004E8EA0 *p); };  // +0x18, +0x20
+struct Occ_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 { V1 V1 V1 virtual PH_004E8EA0_004E8EA0 *GetPropertyHolder(); V1 virtual void GetPosition(cS3DVector3 *p); };  // +0x18, +0x20
 struct Msg_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 {};
 struct MsgSrv_004E8EA0_004E8EA0 {
   V4 V4 V4 virtual void Post(Msg_004E8EA0_004E8EA0 *m);   // +0x30
@@ -87,7 +87,7 @@ void Amb_004E8EA0_004E8EA0::UpdateAlarms()
       {
         GetCOMDirector_004E8EA0_004E8EA0() ? 0 : TmpRef_004E8EA0_004E8EA0().p;
         unsigned snd = GetSoundMgr_004E8EA0_004E8EA0();
-        V3_004E8EA0_004E8EA0 pos;
+        cS3DVector3 pos;
         a->occ->GetPosition(&pos);
         Msg_004E8EA0_004E8EA0 *m = 0;
         msgs->Create(0xea451903, 0x5b523ba4, &m, a->sound, snd, 1, 0);

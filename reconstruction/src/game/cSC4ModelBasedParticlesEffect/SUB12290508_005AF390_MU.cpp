@@ -5,10 +5,11 @@
 // The transform classes are those of the matched 0x005AE6E0, the matrix product is that of 0x005BC3B0.
 #include <string>
 #include "cRZAutoRefCount.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
+#include "gzcom.h"
 
 extern float DAT_00b22d4c_005AF390;                                     // fill value of an unset vector component
-
-typedef unsigned char uint8_t;
 
 struct cS3DVector3_005AF390
 {
@@ -56,7 +57,7 @@ __forceinline cS3DMatrix3_005AF390 operator*(const cS3DMatrix3_005AF390 &a, cons
 	return cS3DMatrix3_005AF390(RowTimesMatrix_005AF390(a.rows[0], b), RowTimesMatrix_005AF390(a.rows[1], b), RowTimesMatrix_005AF390(a.rows[2], b));
 }
 
-struct cS3DTransform_005AF390
+struct cS3DTransform
 {
 	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
 
@@ -66,7 +67,7 @@ struct cS3DTransform_005AF390
 	cS3DVector3_005AF390 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform_005AF390()
+	__forceinline cS3DTransform()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -75,8 +76,8 @@ struct cS3DTransform_005AF390
 		changeCount = 0;
 	}
 
-	__forceinline cS3DTransform_005AF390(const cS3DTransform_005AF390 &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
-	__forceinline cS3DTransform_005AF390 &operator=(const cS3DTransform_005AF390 &o)
+	__forceinline cS3DTransform(const cS3DTransform &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
+	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
 		rotation = o.rotation;
@@ -91,7 +92,7 @@ struct cS3DTransform_005AF390
 		flags |= kTranslated;
 		++changeCount;
 	}
-	__forceinline void Multiply(const cS3DTransform_005AF390 &o)
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
 		if (flags)
 		{
@@ -106,43 +107,19 @@ struct cS3DTransform_005AF390
 	}
 };
 
-__forceinline cS3DTransform_005AF390 operator*(const cS3DTransform_005AF390 &a, const cS3DTransform_005AF390 &b)
+__forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransform &b)
 {
-	cS3DTransform_005AF390 result(a);
+	cS3DTransform result(a);
 	result.Multiply(b);
 	return result;
 }
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **out);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
-
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISC4VisualEffect_005AF390 : public cIGZUnknown
-{
-public:
-	virtual void Start(int mode);                               // +0x0c
-	virtual void Stop(int mode);                                // +0x10
-	SLOT(14) SLOT(18) SLOT(1c)
-	virtual void SetSourceTransform(const cS3DTransform_005AF390 &transform);  // +0x20
-	SLOT(24) SLOT(28) SLOT(2c) SLOT(30)
-	virtual void SetVoidParams(unsigned char id, const int *values, int count);   // +0x34
-};
 
-class cISC4EffectsManager_005AF390 : public cIGZUnknown
-{
-public:
-	SLOT(0c) SLOT(10) SLOT(14) SLOT(18)
-	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_005AF390 **effect);   // +0x1c
-};
-extern cISC4EffectsManager_005AF390 *DAT_00b43d1c_005AF390;
+extern cISC4EffectsManager *DAT_00b43d1c_005AF390;
 // by value: the binary holds the pointer in a register while it builds the name (also in 0x005AEF20)
-inline cISC4EffectsManager_005AF390 *GetEffectsManager_005AF390() { return DAT_00b43d1c_005AF390; }
+inline cISC4EffectsManager *GetEffectsManager_005AF390() { return DAT_00b43d1c_005AF390; }
 
 struct tModelParticle_005AF390
 {
@@ -151,7 +128,7 @@ struct tModelParticle_005AF390
 	float lifetime;                                             // +0x08
 	cS3DVector3_005AF390 position;                                       // +0x0c
 	unsigned char pad_0x18[0x44 - 0x18];
-	cRZAutoRefCount<cISC4VisualEffect_005AF390> effect;                  // +0x44
+	cRZAutoRefCount<cISC4VisualEffect> effect;                  // +0x44
 };
 
 extern tModelParticle_005AF390 *DAT_00b0a5cc_005AF390;                           // free particles, member +0x0c of the pool 0x00B0A5C0
@@ -199,7 +176,7 @@ private:
 	unsigned char pad_0x01c[0x24 - 0x1c];
 	cRZAutoRefCount<tParticlesDescription_005AF390> mDescription;        // +0x24, released by the destructor 0x005A62B0
 	unsigned char pad_0x028[0xc4 - 0x28];
-	cS3DTransform_005AF390 mTransform;                                   // +0xc4
+	cS3DTransform mTransform;                                   // +0xc4
 	unsigned char pad_0x0fc[0x18c - 0xfc];
 	int mStopMode;                                              // +0x18c
 	unsigned char pad_0x190[0x26e - 0x190];
@@ -222,16 +199,16 @@ void cSC4ModelBasedParticlesEffect_005AF390::DestroyParticle(tModelParticle_005A
 			particle->effect->Stop(mStopMode);
 			particle->effect = 0;
 		}
-		cRZAutoRefCount<cISC4VisualEffect_005AF390> deathEffect;
+		cRZAutoRefCount<cISC4VisualEffect> deathEffect;
 		if (mHasDeathEffect && mStopMode == 0
 			&& GetEffectsManager_005AF390()->CreateVisualEffect((mDescription->childEffectName + "_death").c_str(),
-				reinterpret_cast<cISC4VisualEffect_005AF390 **>(deathEffect.AsPPVoid())))
+				reinterpret_cast<cISC4VisualEffect **>(deathEffect.AsPPVoid())))
 		{
-			cS3DTransform_005AF390 particleTransform;
+			cS3DTransform particleTransform;
 			particleTransform.SetPosition(particle->position);
 			deathEffect->SetSourceTransform(mTransform * particleTransform);
 			if (mHasEffectParam)
-				deathEffect->SetVoidParams(0xd, &mEffectParam, 1);
+				deathEffect->SetVoidParams(0xd, reinterpret_cast<void **>(&mEffectParam), 1);
 			deathEffect->Start(0);
 		}
 		FreeParticle_005AF390(particle);

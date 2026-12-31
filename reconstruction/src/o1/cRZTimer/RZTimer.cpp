@@ -4,33 +4,11 @@
 #include <windows.h>
 #include "sc4_asm.h"
 #include "gzcom.h"
+#include "cRZTimer.h"
 
 extern unsigned __int64 gTimerOverhead;   // 0x00B54358
 extern float gUnitsA2, gUnitsA3, gUnitsA4, gUnitsA5, gUnitsA6;  // 0xB54360..0xB54370
 extern float gUnitsB2, gUnitsB3, gUnitsB4, gUnitsB5, gUnitsB6;  // 0xB54374..0xB54384
-
-class cRZTimer
-{
-public:
-	cRZTimer(int m) { mode = m; start = 0; elapsed = 0; }
-	uint32_t GetElapsedTime();
-	void GetElapsedTime(unsigned __int64 *out);
-	void GetElapsedTime(float *out);
-	void SetElapsedTime(unsigned __int64 v);
-	void SetElapsedTime(float v);
-	void Restart();
-	void Stop();
-	int mode;
-	int pad;
-	unsigned __int64 start;
-	unsigned __int64 elapsed;
-};
-
-class cSpinTimer : public cRZTimer
-{
-public:
-	void Start();
-};
 
 #define NOW(dst) \
 	{ if (mode == 0) QueryTimeStampCounter((__int64 *)&dst); \
@@ -127,7 +105,7 @@ void cRZTimer::SetElapsedTime(unsigned __int64 v)
 }
 
 #pragma code_seg(".text$0089058F")
-void cSpinTimer::Start()
+void cRZTimer::Restart()
 {
 	if (mode == 0)
 		NOW(start)
@@ -157,7 +135,7 @@ void cRZTimer::SetElapsedTime(float v)
 }
 
 #pragma code_seg(".text$008905C4")
-void cRZTimer::Restart()
+void cRZTimer::Start()
 {
 	if (mode == 0)
 		NOW(start)

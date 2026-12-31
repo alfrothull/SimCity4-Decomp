@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 0057A0D0
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
@@ -118,7 +119,6 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct Fire894 { void SetSev(int); void SetPh(int); };
 struct Tree894 { int *hdr; int size; void Erase(int); };
-struct Tm894 { undefined4 Elapsed(); };
 class cSC4DisasterInstanceFire_0057A0D0
 {
 public:
@@ -177,7 +177,7 @@ void cSC4DisasterInstanceFire_0057A0D0::UpdatePhase()
     }
     pi1 = (int *)FUN_00602600();
     VC2(pi1,5,&unknown_0x10,0xc0);
-    u2 = ((Tm894 *)(&unknown_0x30))->Elapsed();
+    u2 = ((cRZTimer *)(&unknown_0x30))->GetElapsedTime();
     unknown_0xc8 = u2;
     reinterpret_cast<Fire894*>(this)->SetPh(1);
     reinterpret_cast<Fire894*>(this)->SetSev(1);

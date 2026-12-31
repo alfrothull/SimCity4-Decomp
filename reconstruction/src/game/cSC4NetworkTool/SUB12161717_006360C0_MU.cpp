@@ -1,9 +1,7 @@
 // cSC4NetworkTool_006360C0::InsertRangeConstraintsForCell (006360C0)
 #include <hash_set>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vfn_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 // TODO(layout): cell record fields as used here
 struct cSC4NetworkCellInfo_006360C0 {
     int x, z;
@@ -33,15 +31,7 @@ struct cSC4LotBounds_006360C0 {
     int x0, z0, x1, z1;
     __forceinline bool Contains(int x, int z) const { return x >= x0 && z >= z0 && x <= x1 && z <= z1; }
 };
-struct cISC4Lot_006360C0 {
-    V4 V4 V4 V1 V1
-    virtual void GetBoundingRect(cSC4LotBounds_006360C0 *bounds); // +0x38
-};
-struct cISC4LotManager_006360C0 {
-    V4 V1 V1
-    virtual cISC4Lot_006360C0 *GetLot(int x, int z, int flags); // +0x18
-};
-extern cISC4LotManager_006360C0 *g_lotManager_006360C0;
+extern cISC4LotManager *g_lotManager_006360C0;
 extern unsigned char g_edgeMasks_006360C0[4];
 struct cSC4NetworkTool_006360C0 {
     char pad_0x0[0xb8];
@@ -61,13 +51,13 @@ void cSC4NetworkTool_006360C0::InsertRangeConstraintsForCell(int cell)
     }
     if (c->onLot)
     {
-        cISC4Lot_006360C0 *lot = g_lotManager_006360C0->GetLot(c->x, c->z, 0);
+        cISC4Lot *lot = g_lotManager_006360C0->GetLot(c->x, c->z, 0);
         if (!lot)
         {
             return;
         }
         cSC4LotBounds_006360C0 bounds;
-        lot->GetBoundingRect(&bounds);
+        lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
         unsigned mask = 0;
         int i;
         for (i = 0; i < 13; i++)

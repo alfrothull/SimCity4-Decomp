@@ -5,10 +5,17 @@
 #include <list>
 #include <math.h>
 #include <string>
+#include "cS3DVector3.h"
 
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4Advisor.h"
 // codegen-only: cRZAutoRefCount under another name. Its operator= for a cIGZString is called at 0x005447B0 here; the name
 // cRZAutoRefCount<cIGZString>::operator= belongs to the copy at 0x0094909A.
 template <class T> class cRZTextRefCount
@@ -55,20 +62,8 @@ public:
 	T *p;
 };
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cIGZAllocatorService : public cIGZUnknown
-{
-public:
-	virtual void *Allocate(uint32_t size);   // +0x0C
-	virtual void Deallocate(void *block);    // +0x10
-};
 struct cAllocatorServiceHolder
 {
 	cIGZAllocatorService *service;
@@ -109,10 +104,6 @@ public:
 template <class T, class U> inline bool operator==(const cListAllocator<T> &, const cListAllocator<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cListAllocator<T> &, const cListAllocator<U> &) { return false; }
 
-struct cS3DVector3
-{
-	float x, y, z;
-};
 struct sCellRect
 {
 	int left, top, right, bottom;
@@ -1483,12 +1474,6 @@ private:
 	char pad_0x04[0x10];
 };
 class cISC4Occupant_00425B80;
-class cISC4AdviceSubject : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetOccupant(cISC4Occupant_00425B80 *occupant);   // +0x1C
-};
 class cIGZLua_00427770 : public cIGZUnknown
 {
 public:
@@ -1579,11 +1564,6 @@ public:
 	int m20;
 	int m24;
 };
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0C
-};
 cIGZCOM *GZCOM_00427770();                                          // 0x0090DDF1
 extern cISC4AdvisorSystem_00425B80 *gpAdvisorSystem;                // 0x00B43D34
 // file-static: its arguments are in registers, so it stands with its caller
@@ -1605,7 +1585,7 @@ static __declspec(noinline) void SetTableOccupantSubject(const char *key, cIGZLu
 		location = lua->GetUserObject(-1);
 	lua->Pop(1);
 	if (location)
-		location->SetOccupant(occupant);
+		location->SetObject(occupant);
 }
 #pragma code_seg()
 // codegen-only: __forceinline; the plain inline form stays a call
@@ -1638,18 +1618,7 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(int mode);   // +0x2C
 };
-class cRZTimer { public: uint32_t Restart(); };   // 0x0089058F
 void SC4PostMessage(uint32_t message, int, int, int, int, void *data);   // 0x005F98C0
-class cISC4Advisor
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void PushEvent(uint32_t message, int);   // +0x48 (name inferred)
-};
 class cISC4MySim_00427770
 {
 public:

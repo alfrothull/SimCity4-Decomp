@@ -6,23 +6,7 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-
-class cIGZCmdLine : public cIGZUnknown
-{
-public:
-	virtual int argc() const = 0;
-	virtual const char *argv(int index) const = 0;
-	virtual bool GetCommandLineText(cIGZString &out) const = 0;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual int FindSubString(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch(char option, int startIndex) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch(const cIGZString &searchTerm, int startIndex) const = 0;
-	virtual bool InsertArgument(const cIGZString &arg, int index) = 0;
-	virtual bool EraseArgument(int index) = 0;
-};
+#include "cIGZCmdLine.h"
 
 class cRZCmdLine : public cIGZCmdLine
 {
@@ -35,8 +19,8 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual int argc() const;
-	virtual const char *argv(int index) const;
+	virtual uint32_t argc() const;
+	virtual const char *const argv(int index) const;
 	virtual bool GetCommandLineText(cIGZString &out) const;
 	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const;
 	virtual int FindSubString(const cIGZString &searchTerm, bool caseSensitive) const;

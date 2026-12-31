@@ -1,48 +1,9 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sin, cos)
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	cRZAutoRefCount(T *object) : pointer(object) { if (pointer) pointer->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : pointer(other.pointer) { if (pointer) pointer->AddRef(); }
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	void **AsPPVoid()
-	{
-		if (pointer)
-		{
-			T *old = pointer;
-			pointer = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&pointer);
-	}
-	cRZAutoRefCount &operator=(T *object)
-	{
-		if (object != pointer)
-		{
-			T *old = pointer;
-			if (object)
-				object->AddRef();
-			pointer = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other) 
-	{
-		if (this != &other)
-			*this = other.pointer;
-		return *this;
-	}
-	operator T *() const { return pointer; }
-	T *operator->() const { return pointer; }
-	T *pointer;
-};
+#include "cRZAutoRefCount.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
 extern const float gVectorZero_004C2660;                       // 0xB2183C
 struct cS3DVector3_004C2660
 {
@@ -72,7 +33,7 @@ struct cS3DMatrix3_004C2660
 		SetColumnZ(cS3DVector3_004C2660(0.0f, 0.0f, 1.0f));
 	}
 };
-struct cS3DTransform_004C2660
+struct cS3DTransform
 {
 	uint8_t serial;           // +0x00, change counter
 	uint8_t flags;            // +0x01: 1 = moved, 2 = scaled, 4 = rotated
@@ -80,7 +41,7 @@ struct cS3DTransform_004C2660
 	float position[3];        // +0x28
 	float scale;              // +0x34
 	// codegen-only: __forceinline on the next three members (tested: plain inline leaves calls)
-	__forceinline cS3DTransform_004C2660()
+	__forceinline cS3DTransform()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -126,26 +87,6 @@ struct cEffectTint_004C2660                       // names follow the use in thi
 };
 #define SLOT_004C2660(n) virtual void vfn_##n();
 #define SLOT4_004C2660(n) SLOT_004C2660(n##0) SLOT_004C2660(n##4) SLOT_004C2660(n##8) SLOT_004C2660(n##c)
-class cISC4VisualEffect_004C2660
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int mode);                              // +0x0c
-	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsStarted();                                  // +0x14
-	SLOT_004C2660(0x18) SLOT_004C2660(0x1c)
-	virtual void SetSourceTransform(const cS3DTransform_004C2660 &transform); // +0x20
-	SLOT_004C2660(0x24) SLOT_004C2660(0x28) SLOT_004C2660(0x2c) SLOT_004C2660(0x30)
-	virtual void SetVoidParams(int id, const void *values, int count);   // +0x34
-};
-class cISC4EffectsManager_004C2660
-{
-public:
-	SLOT4_004C2660(0x0) SLOT_004C2660(0x10) SLOT_004C2660(0x14) SLOT_004C2660(0x18)
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
-};
 class cNetworkInfo_004C2660
 {
 public:
@@ -182,10 +123,10 @@ public:
 	char data[0x2c];
 };
 extern cCity_004C2660 *gCity_004C2660;                                           // 0xB43CF4
-extern cISC4EffectsManager_004C2660 *gEffectsManager_004C2660;                   // 0xB43D1C
-inline cISC4EffectsManager_004C2660 *GetEffectsManager_004C2660() { return gEffectsManager_004C2660; }
+extern cISC4EffectsManager *gEffectsManager_004C2660;                   // 0xB43D1C
+inline cISC4EffectsManager *GetEffectsManager_004C2660() { return gEffectsManager_004C2660; }
 extern const cS3DVector3_004C2660 gDefaultColour_004C2660;                       // 0xB095E8
-typedef std::vector<cRZAutoRefCount<cISC4VisualEffect_004C2660> > EffectVector_004C2660;
+typedef std::vector<cRZAutoRefCount<cISC4VisualEffect> > EffectVector_004C2660;
 class cSC4ViewInputControlPlaceLot_004C2660
 {
 public:
@@ -201,9 +142,9 @@ public:
 	bool shownPlaceable;                                       // +0x94
 	char pad_0x95[0xac - 0x95];
 	cSC4LocalGridHelper_004C2660 gridHelper;                            // +0xac
-	cRZAutoRefCount<cISC4VisualEffect_004C2660> radiusEffect;           // +0xd8
-	cRZAutoRefCount<cISC4VisualEffect_004C2660> footprintEffect;        // +0xdc
-	cRZAutoRefCount<cISC4VisualEffect_004C2660> arrowEffect;            // +0xe0
+	cRZAutoRefCount<cISC4VisualEffect> radiusEffect;           // +0xd8
+	cRZAutoRefCount<cISC4VisualEffect> footprintEffect;        // +0xdc
+	cRZAutoRefCount<cISC4VisualEffect> arrowEffect;            // +0xe0
 	int hasCoverage;                                           // +0xe4
 	EffectVector_004C2660 buildingEffects;                              // +0xe8
 	EffectVector_004C2660 coverageEffects;                              // +0xf4
@@ -227,7 +168,7 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 		gridHelper.Show(!info->vfn_0x50());
 		if (radiusEffect && radius > 0.0)
 		{
-			cS3DTransform_004C2660 transform;
+			cS3DTransform transform;
 			transform.SetScale(radius + radius);
 			transform.SetPosition(position);
 			radiusEffect->SetSourceTransform(transform);
@@ -245,9 +186,9 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 			const char *name = "building_footprint_ok";
 			if (!placeable)
 				name = "building_footprint_notok";
-			GetEffectsManager_004C2660()->CreateVisualEffect(name, footprintEffect.AsPPVoid());
+			GetEffectsManager_004C2660()->CreateVisualEffect(name, reinterpret_cast<cISC4VisualEffect **>(footprintEffect.AsPPVoid()));
 			if (footprintEffect && footprintParameter)
-				footprintEffect->SetVoidParams(6, &footprintParameter, 1);
+				footprintEffect->SetVoidParams(6, reinterpret_cast<void **>(&footprintParameter), 1);
 		}
 		if (footprintEffect)
 		{
@@ -256,7 +197,7 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 			{
 				uint32_t width, depth;
 				lot->GetSize(&width, &depth);
-				cS3DTransform_004C2660 transform;
+				cS3DTransform transform;
 				transform.SetScale(footprintScale * 0.99999f);
 				transform.RotateY(placedOrientation * 1.570795f);
 				transform.SetPosition(position);
@@ -273,7 +214,7 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 					arrowEffect->Stop(0);
 				arrowEffect = 0;
 			}
-			GetEffectsManager_004C2660()->CreateVisualEffect("Lot_Direction_Arrow", arrowEffect.AsPPVoid());
+			GetEffectsManager_004C2660()->CreateVisualEffect("Lot_Direction_Arrow", reinterpret_cast<cISC4VisualEffect **>(arrowEffect.AsPPVoid()));
 		}
 		if (arrowEffect)
 		{
@@ -299,7 +240,7 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 					arrowPosition_004C2660.x += depth;
 					break;
 				}
-				cS3DTransform_004C2660 transform;
+				cS3DTransform transform;
 				transform.RotateY(placedOrientation * -1.570795);
 				transform.SetPosition(arrowPosition_004C2660);
 				arrowEffect->SetSourceTransform(transform);

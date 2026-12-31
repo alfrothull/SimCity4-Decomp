@@ -1,5 +1,7 @@
 // Distance in cells from a cell to the nearest water inside a square around it, walking outwards in a spiral.
 #include "cRZRect.h"
+#include "cISC4City.h"
+#include "cISTETerrain.h"
 
 class SpiralIterator
 {
@@ -32,59 +34,6 @@ private:
 	bool alongX;                    // +0x29
 	unsigned char finished;         // +0x2a: one bit per side that left the range
 	int steps;                      // +0x2c
-};
-
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual int CellCountX();            // 0x1c
-	virtual int CellCountZ();            // 0x20
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual bool CellHasWater(int x, int z); // 0x88
-};
-#define VIRTUALS_4(n) virtual void vfn_##n##0(); virtual void vfn_##n##4(); virtual void vfn_##n##8(); virtual void vfn_##n##c();
-#define VIRTUALS_16(n) VIRTUALS_4(n##0) VIRTUALS_4(n##1) VIRTUALS_4(n##2) VIRTUALS_4(n##3)
-class cISC4City
-{
-public:
-	VIRTUALS_16(0x0)
-	VIRTUALS_16(0x1)
-	VIRTUALS_16(0x2)
-	VIRTUALS_16(0x3)
-	VIRTUALS_16(0x4)
-	VIRTUALS_4(0x50)
-	virtual cISTETerrain *GetTerrain();     // 0x150
 };
 
 class cSC4PlumbingSimulator

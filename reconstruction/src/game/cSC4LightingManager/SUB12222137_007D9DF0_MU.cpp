@@ -2,44 +2,18 @@
 #include <algorithm>
 #include "gzcom.h"
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cS3DVector2.h"
+#include "cIGZMessageServer2.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007D9DF0(n) SLOT_(n)
 #define SLOT4_007D9DF0(n) SLOT_007D9DF0(n##0) SLOT_007D9DF0(n##4) SLOT_007D9DF0(n##8) SLOT_007D9DF0(n##c)
 
-template <class T> class cRZAutoRefCount
+class cIGZMessage2                  // 0x2c bytes
 {
 public:
-	cRZAutoRefCount() : object(0) {}
-	cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }          // out-of-line copy at 0x004F20C0
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T *operator->() const { return object; }
-	operator T *() const { return object; }
-
-private:
-	T *object;
-};
-
-struct cS3DVector3_007D9DF0
-{
-	float x, y, z;
-	cS3DVector3_007D9DF0() {}
-	cS3DVector3_007D9DF0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_007D9DF0 &operator=(const cS3DVector3_007D9DF0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_007D9DF0 operator-(const cS3DVector3_007D9DF0 &o) const { return cS3DVector3_007D9DF0(x - o.x, y - o.y, z - o.z); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-};
-
-struct cS3DVector2_007D9DF0
-{
-	float x, y;
-	// (the store of the first factor goes through a reference: lightLevel is read again after it)
-	float &operator[](int i) { return (&x)[i]; }
-};
-
-class cRZMessage2Standard_007D9DF0                  // 0x2c bytes
-{
-public:
-	cRZMessage2Standard_007D9DF0();                                                       // 0x009134D6
+	cIGZMessage2();                                                       // 0x009134D6
 	static void *operator new(uint32_t size);                                    // 0x009133DA
 	SLOT_007D9DF0(0x00)
 	virtual uint32_t AddRef();
@@ -51,12 +25,6 @@ public:
 	SLOT4_007D9DF0(0x3)
 	virtual void SetData2(float data);                                           // +0x40
 	char pad_0x04[0x28];
-};
-class cIGZMessageServer2_007D9DF0 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_007D9DF0 *message);                      // +0x0c
-	virtual bool MessagePost(cRZMessage2Standard_007D9DF0 *message, int priority);        // +0x10
 };
 class cISC4Simulator_007D9DF0
 {
@@ -71,7 +39,7 @@ struct cGraphicsOptions_007D9DF0
 	sSettings_007D9DF0 *settings;                       // +0x0c
 };
 extern cISC4Simulator_007D9DF0 *gSimulator_007D9DF0;                                                   // 0x00B43DAC
-extern cIGZMessageServer2_007D9DF0 *gMessageServer_007D9DF0;                                           // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_007D9DF0;                                           // 0x00B43CCC
 extern cGraphicsOptions_007D9DF0 *gGraphicsOptions_007D9DF0;                                           // 0x00B43CC4
 extern float gLightChangeThreshold_007D9DF0;                                                  // 0x00B0DC6C (0.0001)
 extern float gNightThreshold_007D9DF0;                                                        // 0x00B0DC70 (0.8)
@@ -90,11 +58,11 @@ public:
 	int day;                               // +0x20
 	bool isNight;                          // +0x24
 	char pad_0x25[0x8c - 0x25];
-	cS3DVector3_007D9DF0 lightColor;                // +0x8c
-	cS3DVector3_007D9DF0 lightLevel;                // +0x98
-	cS3DVector3_007D9DF0 lastLightColor;            // +0xa4
-	cS3DVector3_007D9DF0 lastLightLevel;            // +0xb0
-	cS3DVector2_007D9DF0 factors;                   // +0xbc (day, night)
+	cS3DVector3 lightColor;                // +0x8c
+	cS3DVector3 lightLevel;                // +0x98
+	cS3DVector3 lastLightColor;            // +0xa4
+	cS3DVector3 lastLightLevel;            // +0xb0
+	cS3DVector2 factors;                   // +0xbc (day, night)
 	char pad_0xc4[0xd4 - 0xc4];
 	float nightLevel;                      // +0xd4
 };
@@ -110,14 +78,14 @@ bool cSC4LightingManager_007D9DF0::SetTimeOfDay(float time)
 	bool changed = (lastLightColor - lightColor).Length() > gLightChangeThreshold_007D9DF0;
 	if (changed && terrain)
 	{
-		cIGZMessageServer2_007D9DF0 *messageServer = gMessageServer_007D9DF0;
+		cIGZMessageServer2 *messageServer = gMessageServer_007D9DF0;
 		bool wasNight = lastLightLevel.x < gNightThreshold_007D9DF0;
 		bool night = lightLevel.x < gNightThreshold_007D9DF0;
 		if (messageServer)
 		{
 			if (wasNight != night && !gGraphicsOptions_007D9DF0->settings->noDayNightSwitch)
 			{
-				cRZAutoRefCount<cRZMessage2Standard_007D9DF0> message(new cRZMessage2Standard_007D9DF0);
+				cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2);
 				if (wasNight)
 					message->SetType(0xc9da96e8);
 				else
@@ -129,7 +97,7 @@ bool cSC4LightingManager_007D9DF0::SetTimeOfDay(float time)
 				range = 0.0001f;
 			factors[0] = std::max((lightLevel.x - gNightThreshold_007D9DF0) / (1.0f - gNightThreshold_007D9DF0), 0.0f);
 			factors[1] = std::max(1.0f - (lightLevel.x - nightLevel) / range, 0.0f);
-			cRZAutoRefCount<cRZMessage2Standard_007D9DF0> message(new cRZMessage2Standard_007D9DF0);
+			cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2);
 			message->SetType(0xc9da96ea);
 			message->SetData1(factors[0]);
 			message->SetData2(factors[1]);

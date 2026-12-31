@@ -1,4 +1,5 @@
 //@@block 005017C0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -17,7 +18,6 @@ struct Str_005017C0 {
     __forceinline void dtor() { char* q = p; vt = DAT_00a80810_005017C0; if (q) FUN_0090cf63_005017C0(q); }
 };
 struct IUnk_005017C0 { V1 virtual void AddRef(); virtual void Release(); };
-struct V3F_5017_005017C0 { float x, y, z; V3F_5017_005017C0& operator=(const V3F_5017_005017C0& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct RegMap_005017C0 {
     char* FUN_00662840(Str_005017C0*);
     char* end;
@@ -65,7 +65,7 @@ unsigned char Plane_005017C0::Init()
         Str_005017C0 c_86;
         if (!b4->IsInit())
         {
-            V3F_5017_005017C0 saved;
+            cS3DVector3 saved;
             Str_005017C0 s;
             FUN_004fa770_005017C0();
             s.FUN_00408480("jetbomb");
@@ -76,7 +76,7 @@ unsigned char Plane_005017C0::Init()
             FUN_004fcca0_005017C0();
             FUN_004fc910_005017C0();
             AT(int, 0x1ec) = 3;
-            saved = AT(V3F_5017_005017C0, 0x58);
+            saved = AT(cS3DVector3, 0x58);
             SetPos(DAT_00b09904_005017C0);
             AT(float, 0x28c) = FUN_004ff840_005017C0();
             AT(float, 0x290) = FUN_004ffae0_005017C0();
@@ -86,11 +86,11 @@ unsigned char Plane_005017C0::Init()
             SetPos(a_159);
             if (AT(char, 0x348))
             {
-                AT(V3F_5017_005017C0, 0x40) = AT(V3F_5017_005017C0, 0x34c);
+                AT(cS3DVector3, 0x40) = AT(cS3DVector3, 0x34c);
             }
             else
             {
-                AT(V3F_5017_005017C0, 0x34c) = AT(V3F_5017_005017C0, 0x40);
+                AT(cS3DVector3, 0x34c) = AT(cS3DVector3, 0x40);
             }
             s.FUN_00408480("fx_00_planepropstill");
             Str_005017C0 c_17 = s;

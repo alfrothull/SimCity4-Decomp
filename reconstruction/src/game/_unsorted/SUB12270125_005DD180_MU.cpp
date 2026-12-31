@@ -1,15 +1,6 @@
 #include "cRZRect.h"
+#include "cRZAutoRefCount.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : pointer(0) {}
-    ~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-    T *operator->() const { return pointer; }
-    operator T *() const { return pointer; }
-    T **AsPPObj() { return &pointer; }
-    T *pointer;
-};
 struct tBufferFormat_005DD180                                             // passed by value
 {
     int colorType, bitsPerPixel;

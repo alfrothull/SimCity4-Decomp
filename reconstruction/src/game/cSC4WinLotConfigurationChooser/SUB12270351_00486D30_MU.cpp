@@ -2,17 +2,12 @@
 #include "cRZString.h"
 #include "cIGZWin.h"
 #include "cIGZWinMgr.h"
+#include "cGZPersistResourceKey.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_00486D30(n) virtual void vfn_0x##n();
 #define SLOT4_00486D30(n) SLOT_00486D30(n##0) SLOT_00486D30(n##4) SLOT_00486D30(n##8) SLOT_00486D30(n##c)
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
 extern cIGZWin *DAT_00b43dc8_00486D30;
 cIGZWin *FUN_005f9390_00486D30(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // creates a window from a UI resource
 

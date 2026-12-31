@@ -1,9 +1,8 @@
 //@@block 00707A60
 #include <vector>
 #include <map>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
+#include "cISC4LotConfiguration.h"
 
 struct tZoneInfo_00707A60
 {
@@ -73,39 +72,6 @@ struct cISC4FilterProvider_00707A60
 	virtual void vfn_0x28_00707A60(); virtual void vfn_0x2c_00707A60(); virtual void vfn_0x30_00707A60();
 	virtual cISC4CellFilter_00707A60 *GetFilter();             // +0x34
 };
-struct cISC4LotConfiguration_00707A60
-{
-	virtual void vfn_0x00_00707A60(); virtual void vfn_0x04_00707A60(); virtual void vfn_0x08_00707A60(); virtual void vfn_0x0c_00707A60(); virtual void vfn_0x10_00707A60();
-	virtual void vfn_0x14_00707A60(); virtual void vfn_0x18_00707A60(); virtual void vfn_0x1c(); virtual void vfn_0x20_00707A60(); virtual void vfn_0x24_00707A60();
-	virtual void vfn_0x28_00707A60();
-	virtual uint8_t GetGrowthStage();                       // +0x2c
-};
-struct cISC4Lot_00707A60
-{
-	virtual void vfn_0x00_00707A60(); virtual void vfn_0x04_00707A60(); virtual void vfn_0x08_00707A60(); virtual void vfn_0x0c_00707A60(); virtual void vfn_0x10_00707A60();
-	virtual void vfn_0x14_00707A60(); virtual void vfn_0x18_00707A60(); virtual void vfn_0x1c(); virtual void vfn_0x20_00707A60();
-	virtual cISC4LotConfiguration_00707A60 *GetLotConfiguration();     // +0x24
-	virtual void vfn_0x28_00707A60(); virtual void vfn_0x2c_00707A60(); virtual void vfn_0x30_00707A60(); virtual void vfn_0x34_00707A60();
-	virtual void GetBoundingRect(tCellRect_00707A60 *out);           // +0x38
-	virtual void vfn_0x3c_00707A60(); virtual void vfn_0x40_00707A60(); virtual void vfn_0x44_00707A60(); virtual void vfn_0x48_00707A60(); virtual void vfn_0x4c_00707A60();
-	virtual void vfn_0x50();
-	virtual void GetLocation(int *x, int *z);         // +0x54
-	virtual void vfn_0x58_00707A60(); virtual void vfn_0x5c_00707A60(); virtual void vfn_0x60_00707A60(); virtual void vfn_0x64_00707A60(); virtual void vfn_0x68_00707A60();
-	virtual void vfn_0x6c_00707A60();
-	virtual bool vfn_0x70();
-	virtual bool vfn_0x74(int zoneType);
-	virtual void vfn_0x78_00707A60(); virtual void vfn_0x7c_00707A60(); virtual void vfn_0x80_00707A60();
-	virtual int vfn_0x84();
-	virtual void vfn_0x88_00707A60(); virtual void vfn_0x8c_00707A60(); virtual void vfn_0x90_00707A60();
-	virtual bool vfn_0x94();
-	virtual bool vfn_0x98();
-	virtual void vfn_0x9c_00707A60();
-	virtual uint32_t vfn_0xa0();
-	virtual void vfn_0xa4_00707A60(); virtual void vfn_0xa8_00707A60();
-	virtual bool vfn_0xac();
-	virtual void vfn_0xb0_00707A60(); virtual void vfn_0xb4_00707A60();
-	virtual int GetBuildingType(int index);           // +0xb8
-};
 struct tDeveloperStatistics_00707A60
 {
 	char pad_0x00[0x60];
@@ -135,32 +101,32 @@ struct cSC4TractDeveloper_00707A60
 	char pad_0xa0[0x58];
 	int rejectedLevel;                                // +0xf8
 	char pad_0xfc[0x10];
-	std::map<cISC4Lot_00707A60 *, int> lotResults;             // +0x10c
+	std::map<cISC4Lot *, int> lotResults;             // +0x10c
 	char pad_0x118[0x170 - 0x118];
 	tDeveloperStatistics_00707A60 *statistics;                 // +0x170
 
-	int IsLotSuitable(cISC4Lot_00707A60 *lot, bool useCache);
+	int IsLotSuitable(cISC4Lot *lot, bool useCache);
 };
 
 #pragma code_seg(".text$00707A60")
-int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot_00707A60 *lot, bool useCache)
+int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot *lot, bool useCache)
 {
 	if (useCache)
 	{
-		std::map<cISC4Lot_00707A60 *, int>::iterator cached = lotResults.find(lot);
+		std::map<cISC4Lot *, int>::iterator cached = lotResults.find(lot);
 		if (cached != lotResults.end())
 			return (*cached).second;
 	}
 	int x, z;
 	tZoneInfo_00707A60 info;
 	int result = 0x1b;
-	lot->GetLocation(&x, &z);
+	lot->GetLocation(x, z);
 	zoneDeveloper->GetZoneInfo(&info);
 	if (!ZoneTypesMatch_00707A60(info.zoneType, zoneManager->GetZoneType(x, z)))
 		result = 6;
 	if (result == 0x1b)
 	{
-		if (useCache && lot->vfn_0x94() && lot->vfn_0xa0() < 180)
+		if (useCache && lot->IsInLivableState() && lot->GetDaysSinceLastStateChange() < 180)
 			result = 0x13;
 	}
 	if (result == 0x1b)
@@ -177,14 +143,14 @@ int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot_00707A60 *lot, bool useC
 	}
 	if (result == 0x1b)
 	{
-		int state = lot->vfn_0x84();
+		int state = lot->GetState();
 		if (state == 2 || state >= 5)
 			result = 4;
 	}
 	if (result == 0x1b)
 	{
 		tCellRect_00707A60 bounds;
-		lot->GetBoundingRect(&bounds);
+		lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 		int test = lotPlacement->vfn_0x50(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
 		if (test != 8 && test != 7)
 		{
@@ -199,7 +165,7 @@ int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot_00707A60 *lot, bool useC
 		}
 
 	}
-	if (result == 0x1b && lot->vfn_0x98())
+	if (result == 0x1b && lot->HasCapacity())
 	{
 		int building = lot->GetBuildingType(0);
 		if (building)
@@ -221,12 +187,12 @@ int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot_00707A60 *lot, bool useC
 				}
 				if (result == 0x1b)
 				{
-					if (lot->vfn_0xac())
+					if (lot->IsHistorical())
 						result = 0x12;
 				}
 				if (result == 0x1b)
 				{
-					cISC4LotConfiguration_00707A60 *occupant = lot->GetLotConfiguration();
+					cISC4LotConfiguration *occupant = lot->GetLotConfiguration();
 					if (occupant)
 					{
 						unsigned char oldStage = occupant->GetGrowthStage();
@@ -247,9 +213,9 @@ int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot_00707A60 *lot, bool useC
 		if (kind != 1)
 		{
 			if (kind > 5 && kind <= 8)
-				served = lot->vfn_0x74(kind);
+				served = lot->HasOrganicRoadAccess(kind);
 			else
-			served = lot->vfn_0x70();
+			served = lot->HasRoadAccess();
 		}
 		else
 		served = filterProvider->GetFilter()->vfn_0x1c(x, z);

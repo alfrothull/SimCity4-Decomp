@@ -1,5 +1,7 @@
 #include "cRZString.h"
 //@@block 004251A0
+#include "cS3DVector3.h"
+
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
@@ -32,11 +34,10 @@ public:
 	virtual void v3c_004251A0();
 	virtual bool IsDestroyed();
 };
-struct cS3DVector3_004251A0 { float x, y, z; };
 struct cSC4Vec2List_004251A0 { char d[0x10]; };
 void __cdecl WriteObjectRef_004251A0(cIGZOStream_004251A0 *out, cIGZUnknown *object);   // 0x005D99A0
 void __cdecl WriteBool_004251A0(cIGZOStream_004251A0 *out, uint8_t b);                  // 0x005D9FD0
-void __cdecl WriteVector3_004251A0(cIGZOStream_004251A0 *out, const cS3DVector3_004251A0 &v);    // 0x005DA0A0
+void __cdecl WriteVector3_004251A0(cIGZOStream_004251A0 *out, const cS3DVector3 &v);    // 0x005DA0A0
 void __cdecl WriteList_004251A0(cIGZOStream_004251A0 *out, const cSC4Vec2List_004251A0 &v);      // 0x005DA240
 
 class cSC4Advisor_004251A0
@@ -62,7 +63,7 @@ public:
 	int32_t mDC, mE0, mE4, mE8;
 	int32_t mEC;
 	uint32_t mF0;
-	cS3DVector3_004251A0 mF4;
+	cS3DVector3 mF4;
 	uint8_t m100;
 	char pad_0x101[3];
 	uint16_t m104;
@@ -91,8 +92,8 @@ public:
 	char pad_0x204[0x35];
 	uint8_t m239;
 	cISC4Occupant_004251A0 *m23C;
-	cS3DVector3_004251A0 m240;
-	cS3DVector3_004251A0 m24C;
+	cS3DVector3 m240;
+	cS3DVector3 m24C;
 	int32_t p258;
 	cSC4Vec2List_004251A0 m25C;
 	char pad_0x26c[0x20];

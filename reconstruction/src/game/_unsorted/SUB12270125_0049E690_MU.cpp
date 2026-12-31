@@ -2,37 +2,9 @@
 // Grid of occupant lists: first occupant that overlaps one cell and passes the filter (names inferred).
 #include <list>
 #include <vector>
-
-struct cS3DVector3_0049E690
-{
-	float x, y, z;
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-};
-
-class cISC4Occupant_0049E690
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-	virtual void vfn_0x0c_0049E690();
-	virtual void vfn_0x10_0049E690();
-	virtual void vfn_0x14_0049E690();
-	virtual void vfn_0x18_0049E690();
-	virtual void vfn_0x1c_0049E690();
-	virtual void vfn_0x20_0049E690();
-	virtual void vfn_0x24_0049E690();
-	virtual void GetBoundingBox(cS3DVector3_0049E690 *low, cS3DVector3_0049E690 *high);   // 0x28
-};
-
-class cISC4OccupantFilter_0049E690
-{
-public:
-	virtual void vfn_0x00_0049E690();
-	virtual void vfn_0x04_0049E690();
-	virtual void vfn_0x08_0049E690();
-	virtual bool IsOccupantIncluded(cISC4Occupant_0049E690 *occupant);      // 0x0c
-};
+#include "cS3DVector3.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
 
 class cLock_0049E690
 {
@@ -74,7 +46,7 @@ public:
 	virtual void vfn_0x38_0049E690();
 	virtual void PositionToCell_0049E690(float x, float z, int *cellX, int *cellZ);   // 0x3c
 
-	bool FindOccupantInCell(cISC4Occupant_0049E690 **result, int x, int z, cISC4OccupantFilter_0049E690 *filter);
+	bool FindOccupantInCell(cISC4Occupant **result, int x, int z, cISC4OccupantFilter *filter);
 
 private:
 	int pad_0x04[2];
@@ -89,13 +61,13 @@ private:
 };
 
 #pragma code_seg(".text$0049E690")
-bool cOccupantGrid_0049E690::FindOccupantInCell(cISC4Occupant_0049E690 **result, int x, int z, cISC4OccupantFilter_0049E690 *filter)
+bool cOccupantGrid_0049E690::FindOccupantInCell(cISC4Occupant **result, int x, int z, cISC4OccupantFilter *filter)
 {
 	bool found = false;
 	cLockHolder_0049E690 holder_0049E690(&lock);
 	if (hasOccupants)
 	{
-		cS3DVector3_0049E690 areaHigh, areaLow;
+		cS3DVector3 areaHigh, areaLow;
 		areaLow.Set((float)(x << 4), 0.0f, (float)(z << 4));
 		areaHigh.Set(areaLow.x + 16.0f, 0.0f, areaLow.z + 16.0f);
 		areaLow.x += 0.1f;
@@ -110,10 +82,10 @@ bool cOccupantGrid_0049E690::FindOccupantInCell(cISC4Occupant_0049E690 **result,
 			tOccupantList_0049E690::iterator end = cell->end();
 			for (tOccupantList_0049E690::iterator it = cell->begin(); it != end; ++it)
 			{
-				cISC4Occupant_0049E690 *occupant = reinterpret_cast<cISC4Occupant_0049E690 *>(*it & ~1u);
+				cISC4Occupant *occupant = reinterpret_cast<cISC4Occupant *>(*it & ~1u);
 				if (!filter || filter->IsOccupantIncluded(occupant))
 				{
-					cS3DVector3_0049E690 low, high;
+					cS3DVector3 low, high;
 					occupant->GetBoundingBox(&low, &high);
 					if (!(low.x >= areaHigh.x || areaLow.x >= high.x || low.z >= areaHigh.z || areaLow.z >= high.z))
 					{

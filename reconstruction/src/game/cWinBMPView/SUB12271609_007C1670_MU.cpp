@@ -1,39 +1,10 @@
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007C1670(n) SLOT_(n)
 #define SLOT4_007C1670(n) SLOT_007C1670(n##0) SLOT_007C1670(n##4) SLOT_007C1670(n##8) SLOT_007C1670(n##c)
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : object(0) {}
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)                     // 0x0054DB10; its body has to be visible: the buffer pointer stays in edi across the calls
-	{
-		if (&other != this)
-			*this = other.object;
-		return *this;
-	}
-	cRZAutoRefCount &operator=(T *added)
-	{
-		if (added != object)
-		{
-			T *old = object;
-			if (added)
-				added->AddRef();
-			object = added;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return object; }
-	operator T *() const { return object; }
-	T **AsPtr() { return &object; }
-
-private:
-	T *object;
-};
 
 class cIGZString;
 struct cGZBufferFormat_007C1670
@@ -54,12 +25,6 @@ class cIGZGraphicSystem : public cIGZUnknown // interface 0x0073283c
 {
 public:
 	virtual bool CreateBuffer(cIGZBuffer **buffer);                              // +0x0c
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	SLOT_007C1670(0x0c) SLOT_007C1670(0x10)
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **service); // +0x14
 };
 cIGZFramework *RZGetFramework();                                                     // 0x008793EC
 template <class T, uint32_t iid, uint32_t srvid> class cRZSysServPtr
@@ -123,11 +88,6 @@ public:
 	virtual bool LoadFromFile(const cIGZString &path, cIGZBuffer **buffer, int format);  // +0x10
 };
 extern cIGZGimexFactory_007C1670 *gGimexFactory_007C1670;                                              // 0x00B4E1DC
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);
-};
 cIGZCOM *GZCOM();                                                                    // 0x0090DDF1
 // 0x007BFD60, the only caller is below; its body has to be visible for the same reason
 inline bool LoadBufferFromFile_007C1670(cIGZBuffer **buffer, const cIGZString &path)
@@ -150,7 +110,7 @@ inline bool LoadBufferFromFile_007C1670(cIGZBuffer **buffer, const cIGZString &p
 bool cWinBMPView_007C1670::SetBMPFromFile(const cIGZString &path)
 {
 	cRZAutoRefCount<cIGZBuffer> buffer;
-	if (LoadBufferFromFile_007C1670(buffer.AsPtr(), path))
+	if (LoadBufferFromFile_007C1670(buffer.AsPPObj(), path))
 	{
 		if (fitToWindow)
 		{
@@ -165,7 +125,7 @@ bool cWinBMPView_007C1670::SetBMPFromFile(const cIGZString &path)
 			{
 				// The temporary service pointer in this condition is what leaves the zero store to [esp+0x20] at the
 				// start of the function: its construction flag, which is never read.
-				if (cGraphicSystemServicePtr_007C1670()->CreateBuffer(scaled.AsPtr())
+				if (cGraphicSystemServicePtr_007C1670()->CreateBuffer(scaled.AsPPObj())
 					&& scaled->Init((int)windowWidth, (int)windowHeight, cGZBufferFormat_007C1670(9, 32)))
 				{
 					Resample_007C1670(scaled, buffer);

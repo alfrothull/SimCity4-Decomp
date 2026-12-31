@@ -2,8 +2,7 @@
 // (f182) more members of cS937_009384C1 (see Snd937_124.cpp). Small members of the sound system classes at 0x937xxx (raw offsets; the
 // classes are not declared elsewhere). Names inferred.
 #include <new>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
+#include "cGZWinF2.h"
 
 template <int N> struct Idx_009384C1 {};
 template <int N> struct Fill_009384C1 : Fill_009384C1<N - 1> { virtual void f(Idx_009384C1<N>) = 0; };
@@ -54,12 +53,6 @@ public:
 struct SetIt_009384C1 { RbNode_009384C1 *n; SetIt_009384C1(RbNode_009384C1 *x) : n(x) {} SetIt_009384C1(const SetIt_009384C1 &o) : n(o.n) {} };
 struct cSet_009384C1 { RbNode_009384C1 *header; uint32_t cnt; SetIt_009384C1 begin() { return SetIt_009384C1(header->left); } SetIt_009384C1 end() { return SetIt_009384C1(header); } void EraseRange(SetIt_009384C1 first, SetIt_009384C1 last); };   // 0x00938220
 struct cTreeFind_009384C1 { RbNode_009384C1 *header; uint32_t cnt; RbNode_009384C1 *Find(const uint32_t &k); };   // 0x0098129C
-struct cItemF2_009384C1
-{
-	cItemF2_009384C1(int id);   // 0x0093873F
-	virtual bool QI(uint32_t iid, void **out);
-	char d[0x34];
-};
 class cIGetId_009384C1 : public cIGZUnknown { public: virtual uint32_t GetId() = 0; };
 struct cIIY_009384C1 : cIGZUnknown { virtual void a3() = 0; virtual void a4() = 0; virtual void m5() = 0; };
 template <int N> struct FillU_009384C1 : FillU_009384C1<N - 1> { virtual void g(Idx_009384C1<N>) = 0; };
@@ -71,7 +64,6 @@ struct RefPF83_009384C1
 	cIGZUnknown *p;
 };
 struct cLstPush_009384C1 { LNode_009384C1 *head; void PushBack(const RefPF83_009384C1 &r); };   // 0x009690F4
-
 
 struct cS937_009384C1
 {
@@ -151,7 +143,7 @@ struct cS937_009384C1
 	void SetAd(uint32_t key, cIGZUnknown *p);   // 0x00938A26
 	uint32_t GetPers(uint32_t key);   // 0x00938AC6
 	void SetPers(uint32_t key, uint32_t val);   // 0x00938A41
-	cItemF2_009384C1 *GetItem(int id);   // 0x00938AF0
+	cItemF2 *GetItem(int id);   // 0x00938AF0
 	void SetSeg(uint32_t key, cIGZUnknown *p);   // 0x00938B50
 	bool AddAd(cIGetId_009384C1 *p);   // 0x00938BF1
 	void DeleteAll();   // 0x00939040

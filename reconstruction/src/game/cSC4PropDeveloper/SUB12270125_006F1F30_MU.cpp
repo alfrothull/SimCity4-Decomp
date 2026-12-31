@@ -1,4 +1,5 @@
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
 void *FUN_005e55e0_006F1F30(unsigned n);
 extern char PTR_PTR_00a80784_006F1F30;
 extern char PTR_FUN_00ab29b0_006F1F30;
@@ -35,19 +36,13 @@ public:
 	virtual void vfn_0x48_006F1F30();
 	virtual void AddAgent(void *target, int kind, cRZString *name, int priority);   // +0x4c
 };
-class cIGZMessageServer2_006F1F30
-{
-public:
-	virtual void vfn_0x00_006F1F30(); virtual void vfn_0x04_006F1F30(); virtual void vfn_0x08_006F1F30(); virtual void vfn_0x0c_006F1F30(); virtual void vfn_0x10_006F1F30();
-	virtual void AddNotification(void *target, unsigned long id);    // +0x14
-};
-cIGZMessageServer2_006F1F30 *FUN_00602600_006F1F30();
+cIGZMessageServer2 *FUN_00602600_006F1F30();
 extern cIGZUnknown *DAT_00b43d08_006F1F30;
 extern cIGZUnknown *DAT_00b43d10_006F1F30;
 extern cIGZUnknown *DAT_00b43da0_006F1F30;
 extern cISC4City_006F1F30 *DAT_00b43cec_006F1F30;
 extern cISC4Simulator_006F1F30 *DAT_00b43d5c_006F1F30;
-extern cIGZMessageServer2_006F1F30 *DAT_00b43ccc_006F1F30;
+extern cIGZMessageServer2 *DAT_00b43ccc_006F1F30;
 struct cB4_006F1F30 { void *vt4; cB4_006F1F30() { vt4 = &PTR_PTR_00a80784_006F1F30; } };
 struct cSC4WealthRequester_006F1F30 {
     void *vt0; cB4_006F1F30 b4; int m8;
@@ -146,23 +141,23 @@ bool cSC4PropDeveloper_006F1F30::Init()
             sim->AddAgent(mMessageTarget, 10, &name, 2);
             sim->AddAgent(mMessageTarget, 4, &name, 2);
         }
-        cIGZMessageServer2_006F1F30 *messageServer = DAT_00b43ccc_006F1F30;
+        cIGZMessageServer2 *messageServer = DAT_00b43ccc_006F1F30;
         if (messageServer) {
-            messageServer->AddNotification(mMessageTarget, 0x99ef1142);
-            messageServer->AddNotification(mMessageTarget, 0x99ef1143);
-            messageServer->AddNotification(mMessageTarget, 0xc9da96e8);
-            messageServer->AddNotification(mMessageTarget, 0xc9da96e9);
-            messageServer->AddNotification(mMessageTarget, 0x44778231);
-            messageServer->AddNotification(mMessageTarget, 0x44778234);
-            messageServer->AddNotification(mMessageTarget, 0x26d31ec1);
-            messageServer->AddNotification(mMessageTarget, 0xe8bda2e7);
-            messageServer->AddNotification(mMessageTarget, 0x8a07ae00);
-            messageServer->AddNotification(mMessageTarget, 0xaa375fe8);
-            messageServer->AddNotification(mMessageTarget, 0xca5e5027);
-            messageServer->AddNotification(mMessageTarget, 0x278e6003);
-            messageServer->AddNotification(mMessageTarget, 0x678e6e3a);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x99ef1142);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x99ef1143);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xc9da96e8);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xc9da96e9);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x44778231);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x44778234);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x26d31ec1);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xe8bda2e7);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x8a07ae00);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xaa375fe8);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xca5e5027);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x278e6003);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x678e6e3a);
         }
-        FUN_00602600_006F1F30()->AddNotification(mMessageTarget, 0xc0);
+        FUN_00602600_006F1F30()->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xc0);
     }
     return true;
 }

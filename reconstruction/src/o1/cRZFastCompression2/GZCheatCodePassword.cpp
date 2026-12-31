@@ -5,50 +5,10 @@
 // cGZPersistBufferResourceFactory::LoadFromSerialRecord).
 #include <string.h>
 #include "gzcom.h"
+#include "cIGZPersistDBSerialRecord.h"
+#include "cIGZPersistResourceFactory.h"
 
-class cIGZString;
-class cIGZVariant;
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistDBRecord;
 class cIGZPersistResource;
-
-// (each pair is declared value first; MSVC lays overload groups out in reverse)
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-	virtual bool GetFieldUint8(uint8_t &value) = 0;
-	virtual bool GetFieldUint8(uint8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint8(int8_t &value) = 0;
-	virtual bool GetFieldSint8(int8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint16(uint16_t &value) = 0;
-	virtual bool GetFieldUint16(uint16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint16(int16_t &value) = 0;
-	virtual bool GetFieldSint16(int16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint32(uint32_t &value) = 0;
-	virtual bool GetFieldUint32(uint32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint32(int32_t &value) = 0;
-	virtual bool GetFieldSint32(int32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint64(uint64_t &value) = 0;
-	virtual bool GetFieldUint64(uint64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint64(int64_t &value) = 0;
-	virtual bool GetFieldSint64(int64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat32(float &value) = 0;
-	virtual bool GetFieldFloat32(float *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat64(double &value) = 0;
-	virtual bool GetFieldFloat64(double *values, uint32_t count) = 0;
-	virtual bool GetFieldString(cIGZString &value) = 0;
-	virtual bool GetFieldResKey(cGZPersistResourceKey &value) = 0;
-	virtual bool GetFieldVariant(cIGZVariant **value) = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t size) = 0;
-};
 
 struct tFmt
 {
@@ -106,10 +66,6 @@ struct sCodec
 };
 
 bool ConvertSurfaceFormat_00931CF0(cIGZBufferX *surface, int format);   // 0x00931CF0
-
-class cIGZPersistResourceFactory : public cIGZUnknown
-{
-};
 
 // the loader interface at +0x10 (pure vtable 0x00AD8E80)
 class cIGZImageLoader1

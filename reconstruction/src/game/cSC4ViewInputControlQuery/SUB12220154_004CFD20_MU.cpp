@@ -4,20 +4,12 @@
 #include <stddef.h>
 #include <string.h>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_004CFD20(); virtual void vfn_0x04_004CFD20(); virtual void vfn_0x08_004CFD20(); virtual void vfn_0x0c_004CFD20(); virtual void vfn_0x10_004CFD20();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004CFD20 {
-	virtual void vfn_0x00_004CFD20(); virtual void vfn_0x04_004CFD20(); virtual void vfn_0x08_004CFD20();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004CFD20 { cIGZAllocatorService_004CFD20 *p; ~AllocHold_004CFD20(); };   // 0x411870
-extern cIGZAllocatorService_004CFD20 *gListAllocService_004CFD20;   // 0xB207DC
+struct AllocHold_004CFD20 { cIGZAllocatorService *p; ~AllocHold_004CFD20(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_004CFD20;   // 0xB207DC
 
 template <class T> class ListAlloc_004CFD20
 {
@@ -31,7 +23,7 @@ public:
 	template <class U> ListAlloc_004CFD20(const ListAlloc_004CFD20<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004CFD20 *Service_004CFD20()
+	static cIGZAllocatorService *Service_004CFD20()
 	{
 		if (gListAllocService_004CFD20 == 0)
 		{

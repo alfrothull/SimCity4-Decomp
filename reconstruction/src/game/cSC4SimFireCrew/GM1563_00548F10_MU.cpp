@@ -2,8 +2,9 @@
 #include <vector>
 #include <map>
 #include <string>
-struct cS3DVector3_00548F10 { float fX, fY, fZ; cS3DVector3_00548F10() {} cS3DVector3_00548F10(const cS3DVector3_00548F10 &o) : fX(o.fX), fY(o.fY), fZ(o.fZ) {} };
-struct RegPt_8F10_00548F10 { cS3DVector3_00548F10 pos; int pad[4]; };
+#include "cS3DVector3.h"
+
+struct RegPt_8F10_00548F10 { cS3DVector3 pos; int pad[4]; };
 struct RegEff_8F10_00548F10 { std::vector<RegPt_8F10_00548F10> pts; };
 struct RegKey_8F10_00548F10 { int tag; std::string s; int extra; RegKey_8F10_00548F10(const char *); bool operator<(const RegKey_8F10_00548F10 &o) const; };
 typedef std::map<RegKey_8F10_00548F10, RegEff_8F10_00548F10> RegMap_8F10_00548F10;
@@ -14,7 +15,7 @@ struct cSC4SimFireCrew_00548F10 {
     char pad[0x110];
     Model_8F10_00548F10 **model;
     char pad_0x114[0x284 - 0x114];
-    std::vector<cS3DVector3_00548F10> regPoints;
+    std::vector<cS3DVector3> regPoints;
     void InitRegTranslationArray();
 };
 #pragma code_seg(".text$00548F10")
@@ -31,7 +32,7 @@ void cSC4SimFireCrew_00548F10::InitRegTranslationArray()
             regPoints.clear();
             for (std::vector<RegPt_8F10_00548F10>::iterator p = (*it).second.pts.begin(); p != (*it).second.pts.end(); ++p)
             {
-                cS3DVector3_00548F10 v = p->pos;
+                cS3DVector3 v = p->pos;
                 regPoints.push_back(v);
             }
         }

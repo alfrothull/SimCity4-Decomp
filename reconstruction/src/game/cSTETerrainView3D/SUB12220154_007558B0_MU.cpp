@@ -1,9 +1,5 @@
-struct Vec3_007558B0
-{
-    float x, y, z;
-    Vec3_007558B0() {}
-    Vec3_007558B0(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
+#include "cS3DVector3.h"
+
 struct TerrainVertex_007558B0
 {
     float x, y, z;
@@ -19,27 +15,27 @@ public:
     virtual void vfn_0x30_007558B0(); virtual void vfn_0x34_007558B0(); virtual void vfn_0x38_007558B0(); virtual void vfn_0x3c_007558B0();
     virtual void vfn_0x40_007558B0(); virtual void vfn_0x44_007558B0(); virtual void vfn_0x48_007558B0(); virtual void vfn_0x4c_007558B0();
     virtual void vfn_0x50_007558B0(); virtual void vfn_0x54_007558B0(); virtual void vfn_0x58_007558B0();
-    virtual Vec3_007558B0 *Transform(Vec3_007558B0 *result, const Vec3_007558B0 *direction);   // +0x5c
+    virtual cS3DVector3 *Transform(cS3DVector3 *result, const cS3DVector3 *direction);   // +0x5c
 };
 extern LightTransform_007558B0 *DAT_00b43ddc_007558B0;
-extern Vec3_007558B0 DAT_00b0d720_007558B0;                    // light direction
+extern cS3DVector3 DAT_00b0d720_007558B0;                    // light direction
 extern int DAT_00b4c74c_007558B0;                     // columns of the skirts 0 and 2
 extern int DAT_00b4c750_007558B0;                     // columns of the skirts 1 and 3
 extern TerrainVertex_007558B0 *DAT_00b4c760[4][3];    // skirt vertices, three rows for each side
 #pragma code_seg(".text$007558B0")
 void DoLighting_007558B0_007558B0()
 {
-    static Vec3_007558B0 sideNormal[4] = {
-        Vec3_007558B0(0.0f, 0.0f, 1.0f),
-        Vec3_007558B0(1.0f, 0.0f, 0.0f),
-        Vec3_007558B0(0.0f, 0.0f, -1.0f),
-        Vec3_007558B0(-1.0f, 0.0f, 0.0f)
+    static cS3DVector3 sideNormal[4] = {
+        cS3DVector3(0.0f, 0.0f, 1.0f),
+        cS3DVector3(1.0f, 0.0f, 0.0f),
+        cS3DVector3(0.0f, 0.0f, -1.0f),
+        cS3DVector3(-1.0f, 0.0f, 0.0f)
     };
     LightTransform_007558B0 *transform = DAT_00b43ddc_007558B0;
     for (int side = 0; side < 4; side++)
     {
-        Vec3_007558B0 result;
-        const Vec3_007558B0 &normal = *transform->Transform(&result, &sideNormal[side]);
+        cS3DVector3 result;
+        const cS3DVector3 &normal = *transform->Transform(&result, &sideNormal[side]);
         float biased = DAT_00b0d720_007558B0.x * normal.x + (DAT_00b0d720_007558B0.z * normal.z + DAT_00b0d720_007558B0.y * normal.y) + 49152.0f;
         unsigned int bits = reinterpret_cast<unsigned int &>(biased) + 0xb8c00000;
         unsigned char luminance = (unsigned char)bits - (unsigned char)(bits >> 8);

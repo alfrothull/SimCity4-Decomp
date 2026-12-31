@@ -4,50 +4,19 @@
 #include <new>
 #include <list>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4App.h"
+#include "cISC4NeighborDeal.h"
+#include "cISC4RegionalCity.h"
 
 // Same class as the shared cRZAutoRefCount.h, with the copy constructor that list nodes need.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *other) : p(other)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *operator->() const { return p; }
 
-	T *p;
-};
-
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_006D3250(); virtual void vfn_0x04_006D3250(); virtual void vfn_0x08_006D3250(); virtual void vfn_0x0C_006D3250();
-	virtual void vfn_0x10_006D3250();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);   // +0x14
-};
 cIGZFramework *RZGetFramework();
-class cIGZAllocatorService_006D3250
-{
-public:
-	virtual void vfn_0x00_006D3250(); virtual void vfn_0x04_006D3250(); virtual void vfn_0x08_006D3250();
-	virtual void *Allocate(uint32_t size);   // +0x0C
-	virtual void Deallocate(void *p);   // +0x10
-};
 struct AllocatorServiceHold_006D3250
 {
-	cIGZAllocatorService_006D3250 *p;
+	cIGZAllocatorService *p;
 	~AllocatorServiceHold_006D3250();   // 0x411870
 };
 
@@ -64,7 +33,7 @@ public:
 	template <class U> ListAlloc_006D3250(const ListAlloc_006D3250<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006D3250 *Service_006D3250()
+	static cIGZAllocatorService *Service_006D3250()
 	{
 		if (sService == 0)
 		{
@@ -83,61 +52,14 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 
-	static cIGZAllocatorService_006D3250 *sService;   // 0xB20D58
+	static cIGZAllocatorService *sService;   // 0xB20D58
 };
 template <class T, class U> inline bool operator==(const ListAlloc_006D3250<T> &, const ListAlloc_006D3250<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006D3250<T> &, const ListAlloc_006D3250<U> &) { return false; }
 
-class cISC4NeighborDeal_006D3250 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D3250(); virtual void vfn_0x10_006D3250(); virtual void vfn_0x14_006D3250(); virtual void vfn_0x18_006D3250();
-	virtual void vfn_0x1C_006D3250(); virtual void vfn_0x20_006D3250(); virtual void vfn_0x24_006D3250();
-	virtual int32_t GetAmount() const;   // +0x28
-};
-typedef std::list<cRZAutoRefCount<cISC4NeighborDeal_006D3250>, ListAlloc_006D3250<cRZAutoRefCount<cISC4NeighborDeal_006D3250> > > DealList_006D3250;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc_006D3250<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006D3250;
 
-class cISC4RegionalCity_006D3250 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D3250(); virtual void vfn_0x10_006D3250(); virtual void vfn_0x14_006D3250(); virtual void vfn_0x18_006D3250();
-	virtual void vfn_0x1C_006D3250(); virtual void vfn_0x20_006D3250(); virtual void vfn_0x24_006D3250(); virtual void vfn_0x28_006D3250();
-	virtual void vfn_0x2C_006D3250(); virtual void vfn_0x30_006D3250(); virtual void vfn_0x34_006D3250(); virtual void vfn_0x38_006D3250();
-	virtual void vfn_0x3C_006D3250(); virtual void vfn_0x40_006D3250(); virtual void vfn_0x44_006D3250(); virtual void vfn_0x48_006D3250();
-	virtual void vfn_0x4C_006D3250(); virtual void vfn_0x50_006D3250(); virtual void vfn_0x54_006D3250(); virtual void vfn_0x58_006D3250();
-	virtual void vfn_0x5C_006D3250(); virtual void vfn_0x60_006D3250(); virtual void vfn_0x64_006D3250(); virtual void vfn_0x68_006D3250();
-	virtual void vfn_0x6C_006D3250(); virtual void vfn_0x70_006D3250(); virtual void vfn_0x74_006D3250(); virtual void vfn_0x78_006D3250();
-	virtual void vfn_0x7C_006D3250(); virtual void vfn_0x80_006D3250(); virtual void vfn_0x84_006D3250(); virtual void vfn_0x88_006D3250();
-	virtual void vfn_0x8C_006D3250(); virtual void vfn_0x90_006D3250(); virtual void vfn_0x94_006D3250(); virtual void vfn_0x98_006D3250();
-	virtual void vfn_0x9C_006D3250(); virtual void vfn_0xA0_006D3250(); virtual void vfn_0xA4_006D3250(); virtual void vfn_0xA8_006D3250();
-	virtual void vfn_0xAC_006D3250(); virtual void vfn_0xB0_006D3250(); virtual void vfn_0xB4_006D3250(); virtual void vfn_0xB8_006D3250();
-	virtual void vfn_0xBC_006D3250(); virtual void vfn_0xC0_006D3250(); virtual void vfn_0xC4_006D3250(); virtual void vfn_0xC8_006D3250();
-	virtual void vfn_0xCC_006D3250(); virtual void vfn_0xD0_006D3250(); virtual void vfn_0xD4_006D3250();
-	virtual double vfn_0xD8(int32_t commodity) const;   // TODO(names): capacity and demand figures of one commodity
-	virtual void vfn_0xDC_006D3250();
-	virtual double vfn_0xE0(int32_t commodity) const;
-	virtual void vfn_0xE4_006D3250();
-	virtual double vfn_0xE8(int32_t commodity) const;
-	virtual void vfn_0xEC_006D3250();
-	virtual double vfn_0xF0(int32_t commodity) const;
-	virtual void vfn_0xF4_006D3250();
-	virtual double vfn_0xF8(int32_t commodity) const;   // base price
-};
-class cISC4App_006D3250 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D3250(); virtual void vfn_0x10_006D3250(); virtual void vfn_0x14_006D3250(); virtual void vfn_0x18_006D3250();
-	virtual void vfn_0x1C_006D3250(); virtual void vfn_0x20_006D3250(); virtual void vfn_0x24_006D3250(); virtual void vfn_0x28_006D3250();
-	virtual void vfn_0x2C_006D3250(); virtual void vfn_0x30_006D3250(); virtual void vfn_0x34_006D3250(); virtual void vfn_0x38_006D3250();
-	virtual void vfn_0x3C_006D3250(); virtual void vfn_0x40_006D3250(); virtual void vfn_0x44_006D3250(); virtual void vfn_0x48_006D3250();
-	virtual void vfn_0x4C_006D3250(); virtual void vfn_0x50_006D3250(); virtual void vfn_0x54_006D3250(); virtual void vfn_0x58_006D3250();
-	virtual void vfn_0x5C_006D3250(); virtual void vfn_0x60_006D3250(); virtual void vfn_0x64_006D3250(); virtual void vfn_0x68_006D3250();
-	virtual void vfn_0x6C_006D3250(); virtual void vfn_0x70_006D3250(); virtual void vfn_0x74_006D3250(); virtual void vfn_0x78_006D3250();
-	virtual void vfn_0x7C_006D3250(); virtual void vfn_0x80_006D3250(); virtual void vfn_0x84_006D3250(); virtual void vfn_0x88_006D3250();
-	virtual void vfn_0x8C_006D3250();
-	virtual cISC4RegionalCity_006D3250 *GetRegionalCity();   // +0x90
-};
-extern cISC4App_006D3250 *gSC4App_006D3250;   // 0xB43C94
+extern cISC4App *gSC4App_006D3250;   // 0xB43C94
 class cISCPropertyHolder_006D3250;
 class cISCExemplar_006D3250 : public cIGZUnknown
 {
@@ -163,8 +85,8 @@ public:
 	virtual void vfn_0x4C_006D3250(); virtual void vfn_0x50_006D3250(); virtual void vfn_0x54_006D3250(); virtual void vfn_0x58_006D3250();
 	virtual void vfn_0x5C_006D3250(); virtual void vfn_0x60_006D3250(); virtual void vfn_0x64_006D3250(); virtual void vfn_0x68_006D3250();
 	virtual void vfn_0x6C_006D3250(); virtual void vfn_0x70_006D3250();
-	virtual bool FindDeals_006D3250(uint32_t type, const cISC4RegionalCity_006D3250 *city, DealList_006D3250 &deals) const;   // +0x74
-	double GetDealCost(uint32_t type, double amount, const cISC4RegionalCity_006D3250 *otherCity) const;
+	virtual bool FindDeals_006D3250(uint32_t type, const cISC4RegionalCity *city, DealList_006D3250 &deals) const;   // +0x74
+	double GetDealCost(uint32_t type, double amount, const cISC4RegionalCity *otherCity) const;
 
 	char pad_0x04[0x24];
 	cISCExemplar_006D3250 *mExemplar;        // +0x28
@@ -172,10 +94,10 @@ public:
 };
 
 #pragma code_seg(".text$006D3250")
-double cSC4NeighborsSimulator_006D3250::GetDealCost(uint32_t type, double amount, const cISC4RegionalCity_006D3250 *otherCity) const
+double cSC4NeighborsSimulator_006D3250::GetDealCost(uint32_t type, double amount, const cISC4RegionalCity *otherCity) const
 {
-	const cISC4RegionalCity_006D3250 *importer = gSC4App_006D3250->GetRegionalCity();
-	const cISC4RegionalCity_006D3250 *exporter = otherCity;
+	const cISC4RegionalCity *importer = gSC4App_006D3250->GetRegionalCity();
+	const cISC4RegionalCity *exporter = otherCity;
 	bool fromOtherCity = true;
 	cISCPropertyHolder_006D3250 *properties = mExemplar->AsPropertyHolder();
 	float unit = 1.0f;
@@ -214,16 +136,16 @@ double cSC4NeighborsSimulator_006D3250::GetDealCost(uint32_t type, double amount
 		existing = (*deals.begin())->GetAmount();
 	if (!fromOtherCity)
 	{
-		const cISC4RegionalCity_006D3250 *thisCity = importer;
+		const cISC4RegionalCity *thisCity = importer;
 		importer = exporter;
 		exporter = thisCity;
 	}
 
 	// first the capacity, below the shortfall that remains after the demand (one variable: both sit in the same stack slot)
-	double exporterBalance = exporter->vfn_0xF0(commodity) + exporter->vfn_0xD8(commodity);
-	double importerCapacity = importer->vfn_0xF0(commodity) + importer->vfn_0xD8(commodity) - existing;
-	double exporterDemand = exporter->vfn_0xE8(commodity) + exporter->vfn_0xE0(commodity) - existing;
-	double importerDemand = importer->vfn_0xE8(commodity) + importer->vfn_0xE0(commodity);
+	double exporterBalance = exporter->GetDemanded(commodity) + exporter->GetExported(commodity);
+	double importerCapacity = importer->GetDemanded(commodity) + importer->GetExported(commodity) - existing;
+	double exporterDemand = exporter->GetProduced(commodity) + exporter->GetImported(commodity) - existing;
+	double importerDemand = importer->GetProduced(commodity) + importer->GetImported(commodity);
 	minimum = minimum / unit + 1.0f;
 	if (exporterBalance < minimum)
 		exporterBalance = minimum;
@@ -239,7 +161,7 @@ double cSC4NeighborsSimulator_006D3250::GetDealCost(uint32_t type, double amount
 	maximumMarkup += 1.0;
 	GetPropertyValue_006D3250(properties, 0x6a469342, &minimumMarkup);
 	minimumMarkup += 1.0;
-	double basePrice = importer->vfn_0xF8(commodity);
+	double basePrice = importer->GetCostPerUnit(commodity);
 	double lowest = minimumMarkup * basePrice;
 	double highest = basePrice * maximumMarkup;
 	double exporterFactor = mPriceCurve.GetOutputValue(exporterBalance / amount);

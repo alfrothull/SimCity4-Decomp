@@ -1,49 +1,16 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZCOM.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistResourceManager.h"
 
 uint32_t RZHexToULong_00456BA0(const char *s);   // 0x0090FCEF
 
-class cIGZCOM
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppvObj);
-};
 cIGZCOM *RZGetCOM_00456BA0();   // 0x0090DDF1
 
-class cIGZLanguageManager_00456BA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_00456BA0(); virtual void vfn_0x10_00456BA0(); virtual void vfn_0x14_00456BA0(); virtual void vfn_0x18_00456BA0();
-	virtual void vfn_0x1c_00456BA0(); virtual void vfn_0x20_00456BA0(); virtual void vfn_0x24_00456BA0(); virtual void vfn_0x28_00456BA0();
-	virtual void vfn_0x2c_00456BA0(); virtual void vfn_0x30_00456BA0(); virtual void vfn_0x34_00456BA0(); virtual void vfn_0x38_00456BA0();
-	virtual void GetLanguageDirectoryName(cIGZString &out, uint32_t language);   // +0x3c
-};
-cIGZLanguageManager_00456BA0 *RZGetLanguageManager_00456BA0();   // 0x00913D7A
-
-class cIGZPersistDBSegment_00456BA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_00456BA0();
-	virtual bool Init();                                // +0x10
-	virtual bool Shutdown();                            // +0x14
-	virtual bool Open(bool read, bool write);           // +0x18
-	virtual bool IsOpen();                              // +0x1c
-	virtual bool Close();                               // +0x20
-	virtual void vfn_0x24_00456BA0(); virtual void vfn_0x28_00456BA0();
-	virtual bool SetPath(const cIGZString &path);       // +0x2c
-	virtual void vfn_0x30_00456BA0(); virtual void vfn_0x34_00456BA0(); virtual void vfn_0x38_00456BA0();
-	virtual void SetSegmentID(const uint32_t &id);      // +0x3c
-};
+cIGZLanguageManager *RZGetLanguageManager_00456BA0();   // 0x00913D7A
 
 class cIGZPersistDBSegmentMultiPackedFiles_00456BA0
 {
@@ -55,21 +22,6 @@ public:
 	virtual void vfn_0x1c_00456BA0(); virtual void vfn_0x20_00456BA0(); virtual void vfn_0x24_00456BA0(); virtual void vfn_0x28_00456BA0();
 	virtual void vfn_0x2c_00456BA0(); virtual void vfn_0x30_00456BA0(); virtual void vfn_0x34_00456BA0(); virtual void vfn_0x38_00456BA0();
 	virtual void ConsiderSubdirectories(bool a, bool b);   // +0x3c
-};
-
-class cIGZPersistResourceManager_00456BA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_00456BA0(); virtual void vfn_0x10_00456BA0(); virtual void vfn_0x14_00456BA0(); virtual void vfn_0x18_00456BA0();
-	virtual void vfn_0x1c_00456BA0(); virtual void vfn_0x20_00456BA0(); virtual void vfn_0x24_00456BA0(); virtual void vfn_0x28_00456BA0();
-	virtual void vfn_0x2c_00456BA0(); virtual void vfn_0x30_00456BA0(); virtual void vfn_0x34_00456BA0(); virtual void vfn_0x38_00456BA0();
-	virtual void vfn_0x3c_00456BA0(); virtual void vfn_0x40_00456BA0(); virtual void vfn_0x44_00456BA0(); virtual void vfn_0x48_00456BA0();
-	virtual void vfn_0x4c_00456BA0(); virtual void vfn_0x50_00456BA0(); virtual void vfn_0x54_00456BA0(); virtual void vfn_0x58_00456BA0();
-	virtual void vfn_0x5c_00456BA0(); virtual void vfn_0x60_00456BA0(); virtual void vfn_0x64_00456BA0();
-	virtual bool RegisterDBSegment(cIGZPersistDBSegment_00456BA0 *segment);   // +0x68
 };
 
 class cIGZFrameWork_00456BA0
@@ -88,8 +40,8 @@ class cRZAutoRefCountRM_00456BA0
 public:
 	cRZAutoRefCountRM_00456BA0() : p(0) {}
 	~cRZAutoRefCountRM_00456BA0();   // 0x004495C0
-	cIGZPersistResourceManager_00456BA0 *operator->() const { return p; }
-	cIGZPersistResourceManager_00456BA0 *p;
+	cIGZPersistResourceManager *operator->() const { return p; }
+	cIGZPersistResourceManager *p;
 };
 
 class cRZDirectory_00456BA0
@@ -121,7 +73,7 @@ void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App
 	cRZString primary_00456BA0(path);
 	cRZString secondary_00456BA0(path);
 	uint32_t clsid = RZHexToULong_00456BA0(clsidText_00456BA0.c_str());
-	cIGZPersistDBSegment_00456BA0 *segment;
+	cIGZPersistDBSegment *segment;
 	cIGZCOM *com = RZGetCOM_00456BA0();
 	bool isDirectory = false;
 	bool isFile = false;
@@ -137,13 +89,13 @@ void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App
 				multi->ConsiderSubdirectories(true, true);
 				multi->Release();
 			}
-			cIGZPersistDBSegment_00456BA0 *single;
+			cIGZPersistDBSegment *single;
 			if (segment->QueryInterface(0xe90f85f3, (void **)&single))
 			{
 				isFile = true;
 				single->Release();
 			}
-			cIGZPersistDBSegment_00456BA0 *other;
+			cIGZPersistDBSegment *other;
 			if (segment->QueryInterface(0x286d4a6a, (void **)&other))
 			{
 				other->Release();
@@ -185,7 +137,7 @@ void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App
 					framework->GetSystemService(0x56b906e, 0x656b8efc, (void **)&resourceManager.p);
 				if (segment->Open(true, false))
 				{
-					resourceManager->RegisterDBSegment(segment);
+					resourceManager->RegisterDBSegment(*segment);
 					loaded = true;
 				}
 				else if (isDirectory || isFile)

@@ -1,26 +1,20 @@
 #include <hash_map>
 #include <vector>
 #include "cIGZVariant.h"
+#include "SC4Point.h"
+#include "cISCPropertyHolder.h"
 
-struct tCurvePoint_00512940 {
-    float x, y;
-    tCurvePoint_00512940(float px, float py) : x(px), y(py) {}
-    // Memberwise copy: the original stores 1.0f as an immediate both in the temporary and in
-    // the vector element; the implicit (block) copy reads the temporary back.
-    tCurvePoint_00512940(const tCurvePoint_00512940 &other) : x(other.x), y(other.y) {}
-};
-
-class cISCProperty_00512940;
+class cISCProperty;
 
 class cSC4ResponseCurve_00512940
 {
 public:
     cSC4ResponseCurve_00512940();
     cSC4ResponseCurve_00512940(const cSC4ResponseCurve_00512940 &other);
-    unsigned int SetResponseCurveData(const std::vector<tCurvePoint_00512940> &points);
-    bool SetResponseCurveData(cISCProperty_00512940 *property);
+    unsigned int SetResponseCurveData(const std::vector<SC4Point<float> > &points);
+    bool SetResponseCurveData(cISCProperty *property);
 private:
-    std::vector<tCurvePoint_00512940> mPoints;
+    std::vector<SC4Point<float> > mPoints;
     int mType;
 };
 
@@ -39,7 +33,7 @@ struct tSpawnRecord_00512940 {
 #define V1_00512940(n) virtual void vfn_##n();
 #define V8_00512940(n) V1_00512940(n##0) V1_00512940(n##1) V1_00512940(n##2) V1_00512940(n##3) V1_00512940(n##4) V1_00512940(n##5) V1_00512940(n##6) V1_00512940(n##7)
 
-class cISCProperty_00512940
+class cISCProperty
 {
 public:
     virtual void vfn_0x00_00512940(); virtual void vfn_0x04_00512940(); virtual void vfn_0x08_00512940();
@@ -47,29 +41,20 @@ public:
     virtual cIGZVariant *GetPropertyValue();                              // +0x14
 };
 
-class cISCPropertyHolder_00512940
-{
-public:
-    virtual void vfn_0x00_00512940(); virtual void vfn_0x04_00512940(); virtual void vfn_0x08_00512940();
-    virtual void vfn_0x0c_00512940(); virtual void vfn_0x10_00512940(); virtual void vfn_0x14_00512940();
-    virtual void vfn_0x18_00512940(); virtual void vfn_0x1c_00512940(); virtual void vfn_0x20_00512940();
-    virtual cISCProperty_00512940 *GetProperty(unsigned long id);                  // +0x24
-};
-
 typedef std::hash_map<unsigned long, tSpawnRecord_00512940> tSpawnMap_00512940;
 extern tSpawnMap_00512940 gSpawnRecords_00512940;   // 0x00B21D60
 
 #pragma code_seg(".text$00512940")
-void __cdecl LoadSpawnRecord_00512940(cISCPropertyHolder_00512940 *holder, unsigned long propertyID, unsigned long key)
+void __cdecl LoadSpawnRecord_00512940(cISCPropertyHolder *holder, unsigned long propertyID, unsigned long key)
 {
     tSpawnMap_00512940::iterator it;
     it = gSpawnRecords_00512940.find(key);
     if (it == gSpawnRecords_00512940.end())
     {
         tSpawnRecord_00512940 record;
-        std::vector<tCurvePoint_00512940> points;
-        points.push_back(tCurvePoint_00512940(0.0f, 0.0f));
-        points.push_back(tCurvePoint_00512940(1.0f, 1.0f));
+        std::vector<SC4Point<float> > points;
+        points.push_back(SC4Point<float>(0.0f, 0.0f));
+        points.push_back(SC4Point<float>(1.0f, 1.0f));
         record.curve.SetResponseCurveData(points);
 
         // Assigned, not constructed in place: the returned pair is read into registers before
@@ -81,7 +66,7 @@ void __cdecl LoadSpawnRecord_00512940(cISCPropertyHolder_00512940 *holder, unsig
     }
     if (it != gSpawnRecords_00512940.end())
     {
-        cISCProperty_00512940 *property = holder->GetProperty(propertyID);
+        cISCProperty *property = holder->GetProperty(propertyID);
         if (property)
         {
             const float *values = property->GetPropertyValue()->RefFloat32();

@@ -1,14 +1,14 @@
 //@@block 004CAAE0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Vec3_004CAAE0 { float x, y, z; };
 struct Unk_004CAAE0 { virtual char QI(unsigned iid, void *out); virtual int AddRef(); virtual int Release(); };
 struct OccQ_004CAAE0 : Unk_004CAAE0 { V16 V1 V1 V1 virtual char f58(int); V4 V4 V4 V1 V1 V1 virtual unsigned f98(int); };
-struct Ob2c_004CAAE0 : Unk_004CAAE0 { V4 V1 virtual void GetPos(Vec3_004CAAE0 *); };
+struct Ob2c_004CAAE0 : Unk_004CAAE0 { V4 V1 virtual void GetPos(cS3DVector3 *); };
 struct World { V64 V16 V4 virtual void f150(); V4 V4 V1 V1 virtual char f17c(float, float, int *, int *); };
 extern World *DAT_00b43cec_004CAAE0;
 struct QCtl_004CAAE0 {
@@ -23,7 +23,7 @@ bool QCtl_004CAAE0::GetNetworkOccupantPaths()
     OccQ_004CAAE0 *occ = 0;
     if (m2c->QI(0xa821ef94, &occ))
     {
-        Vec3_004CAAE0 pos;
+        cS3DVector3 pos;
         m2c->GetPos(&pos);
         int x, z;
         DAT_00b43cec_004CAAE0->f17c(pos.x, pos.z, &x, &z);

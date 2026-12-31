@@ -3,34 +3,26 @@
 // the riot in its cell is over.
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+#include "cISC4City.h"
 
 extern const float DAT_00b0a00c_00546220;   // 1.0f
 
-struct cS3DVector3_00546220
+inline void Normalize(cS3DVector3 &v) { v *= DAT_00b0a00c_00546220 / v.Length(); }
+inline void SetLength(cS3DVector3 &v, float length)
 {
-	float x, y, z;
-	cS3DVector3_00546220() {}
-	cS3DVector3_00546220(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00546220(const cS3DVector3_00546220 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00546220 &operator+=(const cS3DVector3_00546220 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3_00546220 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float LengthSquared_00546220() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_00546220()); }
-	void Normalize() { *this *= DAT_00b0a00c_00546220 / Length(); }
-	void SetLength(float length)
-	{
-		float square = LengthSquared_00546220();
-		if (square > 0.0f)
-			*this *= length / (float)sqrt(square);
-	}
-};
+	float square = v.LengthSquared();
+	if (square > 0.0f)
+		v *= length / (float)sqrt(square);
+}
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cRiotMap_00546220
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1
@@ -44,28 +36,16 @@ public:
 		return cell && *cell;
 	}
 };
-class cISC4City_00546220
-{
-public:
-	V16 V16 V4 V4
-	virtual cRiotMap_00546220 *GetRiotMap();                    // +0xa0
-};
 class cISC4NetworkManager_00546220
 {
 public:
 	V16 V4 V4 V4 V1
 	virtual bool CanWalkTo(int cellX, int cellZ, int fromEdge, int direction, int networkType);   // +0x74
 };
-extern cISC4City_00546220 *DAT_00b43cec_00546220;
+extern cISC4City *DAT_00b43cec_00546220;
 extern cISC4NetworkManager_00546220 *DAT_00b43d54_00546220;
 
-class cRZRandomMT_00546220
-{
-public:
-	unsigned int RandInt(unsigned int limit);          // 0x00913A06
-	double Rand(double low, double high);              // 0x00913A46
-};
-extern cRZRandomMT_00546220 DAT_00b21d78_00546220;
+extern cRZRandomSuper DAT_00b21d78_00546220;
 
 extern const int DAT_00a9a9dc_00546220[4];    // z step for each direction
 extern const int DAT_00a9a9ec_00546220[4];    // x step for each direction
@@ -109,13 +89,13 @@ public:
 	V16 V16 V16
 	virtual void vfn_0x1a4_00546220();                          // +0x1a4
 
-	bool MoveForwardWithCollision_00546220(const cS3DVector3_00546220 &direction, float elapsed);   // 0x00545D60
+	bool MoveForwardWithCollision_00546220(const cS3DVector3 &direction, float elapsed);   // 0x00545D60
 	bool DoRiotLeaderTick(float elapsed, bool start);
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_00546220 position;                              // +0x40
+	cS3DVector3 position;                              // +0x40
 	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3_00546220 direction;                             // +0x58
+	cS3DVector3 direction;                             // +0x58
 	char pad_0x064[0x1a0 - 0x64];
 	cTimedState_00546220 animation;                             // +0x1a0
 };
@@ -126,7 +106,7 @@ bool cSC4Pedestrian_00546220::DoRiotLeaderTick(float elapsed, bool start)
 	cRiotLeaderState_00546220 *state = GetState_00546220();
 	int riotX = (int)(position.x * 0.0625f);
 	int riotZ = (int)(position.z * 0.0625f);
-	if (!DAT_00b43cec_00546220->GetRiotMap()->HasRiot(riotX, riotZ))
+	if (!DAT_00b43cec_00546220->GetTrafficNetwork()->HasRiot(riotX, riotZ))
 	{
 		Remove(0);
 		return false;
@@ -135,7 +115,7 @@ bool cSC4Pedestrian_00546220::DoRiotLeaderTick(float elapsed, bool start)
 	int cellZ = (int)(position.z * 0.0625f);
 	if (start)
 	{
-		state->direction = (unsigned char)DAT_00b21d78_00546220.RandInt(4);
+		state->direction = (unsigned char)DAT_00b21d78_00546220.RandomUint32Uniform(4);
 		state->cellX = -1;
 		state->cellZ = -1;
 		animation.Set(0x3ab60b61);
@@ -160,18 +140,18 @@ bool cSC4Pedestrian_00546220::DoRiotLeaderTick(float elapsed, bool start)
 			}
 		}
 		if (turn == 4)
-			state->direction = (unsigned char)DAT_00b21d78_00546220.RandInt(4);
+			state->direction = (unsigned char)DAT_00b21d78_00546220.RandomUint32Uniform(4);
 	}
-	cS3DVector3_00546220 heading = direction;
+	cS3DVector3 heading = direction;
 	{
-		cS3DVector3_00546220 side(-direction.z, 0.0f, direction.x);
-		side.SetLength((float)DAT_00b21d78_00546220.Rand(-1.0, 1.0));
+		cS3DVector3 side(-direction.z, 0.0f, direction.x);
+		SetLength(side, (float)DAT_00b21d78_00546220.RandomDoubleRangeUniform(-1.0, 1.0));
 		heading += side;
 	}
-	cS3DVector3_00546220 step((float)DAT_00a9a9ec_00546220[state->direction], 0.0f, (float)DAT_00a9a9dc_00546220[state->direction]);
-	step.SetLength(0.25f);
+	cS3DVector3 step((float)DAT_00a9a9ec_00546220[state->direction], 0.0f, (float)DAT_00a9a9dc_00546220[state->direction]);
+	SetLength(step, 0.25f);
 	heading += step;
-	heading.Normalize();
+	Normalize(heading);
 	MoveForwardWithCollision_00546220(heading, elapsed);
 	vfn_0x1a4_00546220();
 	return true;

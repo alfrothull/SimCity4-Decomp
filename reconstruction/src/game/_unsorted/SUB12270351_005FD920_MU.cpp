@@ -1,13 +1,9 @@
 #include "cRZVariant.h"
+#include "cIGZPersistResourceManager.h"
 
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
 
-class cIGZPersistResourceManager_005FD920 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **out, uint32_t, void *);   // +0x0c
-};
-extern cIGZPersistResourceManager_005FD920 *DAT_00b43ca8_005FD920;
+extern cIGZPersistResourceManager *DAT_00b43ca8_005FD920;
 
 class cSCResProperty_005FD920 : public cIGZUnknown   // vtable 0x00AA6C10
 {
@@ -27,7 +23,7 @@ cRZVariant &cSCResProperty_005FD920::GetVariant()
 {
 	if (variant.RefIGZUnknown() == 0)
 	{
-		cIGZPersistResourceManager_005FD920 *manager = DAT_00b43ca8_005FD920;
+		cIGZPersistResourceManager *manager = DAT_00b43ca8_005FD920;
 		cIGZUnknown *object;
 		if (manager->GetResource(GetKey_005FD920(), 1, reinterpret_cast<void **>(&object), 0, 0))
 		{

@@ -1,4 +1,6 @@
 #include <map>
+#include "cS3DVector3.h"
+
 //@@block 006B0A80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,8 +8,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Vec0A80_006AFBE0 { float x, y, z; };
-struct Prop0A80_006AFBE0 { V4 V4 virtual void GetPos(Vec0A80_006AFBE0*); V1 virtual void vf10(Vec0A80_006AFBE0*, Vec0A80_006AFBE0*); V4 virtual void vf15(unsigned, int); };
+struct Prop0A80_006AFBE0 { V4 V4 virtual void GetPos(cS3DVector3*); V1 virtual void vf10(cS3DVector3*, cS3DVector3*); V4 virtual void vf15(unsigned, int); };
 struct Occ0A80_006AFBE0 {
     V1 virtual void AddRef(); virtual void Release(); virtual Prop0A80_006AFBE0* GetProp(); virtual unsigned long GetType();
     V1 virtual int GetBirth(); virtual void SetBirth(int); virtual unsigned GetLastSeed(); virtual void SetLastSeed(unsigned);
@@ -68,7 +69,7 @@ reset:
         return;
     }
     occ->AddRef();
-    Vec0A80_006AFBE0 pos;
+    cS3DVector3 pos;
     occ->GetProp()->GetPos(&pos);
     bool drop = false;
     float score = GetPropagationScoreForFlora_006AFBE0(type, pos.x, pos.z);
@@ -81,7 +82,7 @@ reset:
     }
     if (stage != ns)
     {
-        Vec0A80_006AFBE0 a, b;
+        cS3DVector3 a, b;
         occ->GetProp()->vf10(&b, &a);
         occ->SetStage(ns);
         switch (ns)

@@ -3,12 +3,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZUnknown.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
+#include "cGZPersistResourceKey.h"
 
 class cIGZWinProc_00764030 : public cIGZUnknown
 {

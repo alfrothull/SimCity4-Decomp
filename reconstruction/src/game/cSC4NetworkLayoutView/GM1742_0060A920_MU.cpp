@@ -1,8 +1,9 @@
 //@@block 0060A920
-struct V3_990_0060A920 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct Xf990_0060A920 {
   char a; char b;
-  float m[9]; V3_990_0060A920 t; float w;
+  float m[9]; cS3DVector3 t; float w;
   __forceinline Xf990_0060A920() { m[0] = 1.0f; m[3] = 0; m[6] = 0; m[1] = 0; m[4] = 1.0f; m[7] = 0; m[2] = 0; m[5] = 0; m[8] = 1.0f; w = 1.0f; t.x = 0; t.y = 0; t.z = 0; b = 0; a = 0; }
 };
 struct DC990_0060A920 {

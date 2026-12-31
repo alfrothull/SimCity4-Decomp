@@ -1,16 +1,13 @@
 //@@block 00568FD0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct V568_00568FD0 { float x, y, z; __forceinline V568_00568FD0() {} __forceinline V568_00568FD0(float a, float b, float c) { x = a; y = b; z = c; }
-    __forceinline V568_00568FD0 operator-(const V568_00568FD0& o) const { return V568_00568FD0(x - o.x, y - o.y, z - o.z); }
-    __forceinline float Len_00568FD0() const { return (float)sqrt(x * x + y * y + z * z); } };
-struct Boat568_00568FD0 { V4 V1 V1 V1 virtual void GetPos(V568_00568FD0* p); V4 V4 V1 virtual float Rad(); };
+struct Boat568_00568FD0 { V4 V1 V1 V1 virtual void GetPos(cS3DVector3* p); V4 V4 V1 virtual float Rad(); };
 struct LN568_00568FD0 { LN568_00568FD0* next; LN568_00568FD0* prev; Boat568_00568FD0* val; };
 struct Cf0568_00568FD0 { V4 V4 virtual bool Ok(int a, int b, int c, int d); };
 struct Cf4568_00568FD0 { V16 V4 V4 V4 V1 virtual float Lvl(); };
@@ -25,7 +22,7 @@ char WM568_00568FD0::ClearToLaunchBoat(int a1, int a2, int a3)
 {
     if (g_b43cf0_00568FD0->Ok(a1, a2, a3, 0))
     {
-        V568_00568FD0 p;
+        cS3DVector3 p;
         p.y = g_b43cf4_00568FD0->Lvl();
         p.x = 0;
         p.z = 0;
@@ -34,7 +31,7 @@ char WM568_00568FD0::ClearToLaunchBoat(int a1, int a2, int a3)
         LN568_00568FD0* n = list->next;
         while (n != list)
         {
-            V568_00568FD0 v(g_b22a80_00568FD0, g_b22a80_00568FD0, g_b22a80_00568FD0);
+            cS3DVector3 v(g_b22a80_00568FD0, g_b22a80_00568FD0, g_b22a80_00568FD0);
             if (n->val)
             {
                 Boat568_00568FD0* c_20 = n->val;

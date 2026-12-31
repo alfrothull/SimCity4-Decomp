@@ -1,4 +1,5 @@
 #include <list>
+#include "cRZTimer.h"
 //@@block 004EA390
 struct __declspec(novtable) G14j_I0_004EA390 { virtual void a0_004EA390(); };
 struct G14j_I1_004EA390 { virtual void a1_004EA390(); };
@@ -21,7 +22,6 @@ template <class T, class U> inline bool operator!=(const GAl14_004EA390<T>&, con
 struct E14j_004EA390 { int d[8]; };
 typedef std::list<long, GAl14_004EA390<long> > G14j_List_004EA390;
 typedef std::list<E14j_004EA390, GAl14_004EA390<E14j_004EA390> > G14j_List2_004EA390;
-struct G14j_Timer_004EA390 { char p[0x18]; G14j_Timer_004EA390(int); };
 extern float g14j_f_004EA390;
 template <class T> struct W_004EA390_004EA390 { T v; W_004EA390_004EA390() {} W_004EA390_004EA390(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_004EA390_004EA390 &operator=(T x) { v = x; return *this; } };
 struct G14j_Mgr_004EA390 : G14j_I0_004EA390, G14j_I1_004EA390, G14j_I2_004EA390, G14j_I3_004EA390 {
@@ -29,7 +29,7 @@ struct G14j_Mgr_004EA390 : G14j_I0_004EA390, G14j_I1_004EA390, G14j_I2_004EA390,
     G14j_List_004EA390 layers; int f30; float f34, f38, f3c_004EA390, f40, f44_004EA390, f48_004EA390;
     G14j_List2_004EA390 l4c; W_004EA390_004EA390<bool> f50; W_004EA390_004EA390<int> f54, f58, f5c_004EA390, f60_004EA390, f64_004EA390, f68_004EA390; char pad_0x6c[0x40];
     W_004EA390_004EA390<bool> fac_004EA390; W_004EA390_004EA390<int> fb0_004EA390; W_004EA390_004EA390<bool> fb4_004EA390, fb5_004EA390, fb6_004EA390; W_004EA390_004EA390<int> fb8_004EA390, fbc_004EA390, fc0_004EA390, fc4_004EA390, fc8_004EA390, fcc_004EA390, fd0_004EA390, fd4_004EA390; struct Q14_004EA390 { int a, b, c; Q14_004EA390() : a(0), b(0), c(1) {} } fd8; int fe4;
-    G14j_Timer_004EA390 t1; G14j_Timer_004EA390 t2; W_004EA390_004EA390<int> f118_004EA390; int f11c_004EA390;
+    cRZTimer t1; cRZTimer t2; W_004EA390_004EA390<int> f118_004EA390; int f11c_004EA390;
     G14j_Mgr_004EA390();
     virtual void a0_004EA390(); virtual void a1_004EA390(); virtual void a2(); virtual void a3_004EA390();
 };

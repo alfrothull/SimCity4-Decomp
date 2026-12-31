@@ -1,3 +1,6 @@
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
+#include "cISCLua.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,14 +17,14 @@ struct cIGZMessage2_0041AAC0 {
   V4 virtual uint GetType(); V4 virtual uint Get24(); virtual cISC4CityArg_0041AAC0* Get28();
   V4 virtual cIGZStringArg_0041AAC0* Get3c();
 };
-struct cRZMessage2Standard_0041AAC0 {
+struct cIGZMessage2 {
   V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(uint); V4 V1 virtual void SetData1(int);
-  cRZMessage2Standard_0041AAC0* Construct();
+  cIGZMessage2* Construct();
 };
 void* __cdecl AllocateMessage_0041AAC0(uint);
 // cRZAutoRefCount constructor 0x004F20C0.
 // codegen-only: its body (faithful to 0x004F20C0, not byte-verified here) is visible, so cl knows the holder does not escape (tested: declared only, 0.020)
-struct cMessageHolder_0041AAC0 { cRZMessage2Standard_0041AAC0* p; cMessageHolder_0041AAC0* Set(cRZMessage2Standard_0041AAC0* message) { p = message; if (p) p->AddRef(); return this; } };
+struct cMessageHolder_0041AAC0 { cIGZMessage2* p; cMessageHolder_0041AAC0* Set(cIGZMessage2* message) { p = message; if (p) p->AddRef(); return this; } };
 struct sStringData_0041AAC0 { char* b; char* e; char* c; };
 // cRZString, constructors and destructor written out.
 // codegen-only: the original inlines the destructor for `value` at the end and for the "guids" string, and calls it for
@@ -54,15 +57,12 @@ struct cRZDate_0041AAC0 {
   int InterfaceYear();   // 0x00912964, cGZDate_0041AAC0::Year on the cIGZDate part
 };
 struct cGZDate_0041AAC0 { char p[8]; cRZDate_0041AAC0 d; void Construct(); void Destruct(); };
-struct cIGZMessageServer2_0041AAC0 { V4 virtual void MessagePost(cRZMessage2Standard_0041AAC0*, int); };
-extern cIGZMessageServer2_0041AAC0* DAT_00b43ccc_0041AAC0;
-struct cISC4City_0041AAC0 { V16 V4 V1 V1 virtual char B58(); };
-extern cISC4City_0041AAC0* DAT_00b43cec_0041AAC0;
-struct cISC424HourClock_0041AAC0 {
+extern cIGZMessageServer2* DAT_00b43ccc_0041AAC0;
+extern cISC4City* DAT_00b43cec_0041AAC0;
+struct cISC424HourClock {
   V4 V1 virtual void GetStart(cRZDate_0041AAC0*); V1 virtual int Now(); V4 V4 V1 V1 virtual char Paused();
 };
-extern cISC424HourClock_0041AAC0* DAT_00b43d5c_0041AAC0;
-struct cISCLua_0041AAC0 { V16 V16 V16 V4 V4 virtual void E0(); virtual void E4(); virtual void E8(int); };
+extern cISC424HourClock* DAT_00b43d5c_0041AAC0;
 struct cStopwatch_0041AAC0 { uint ElapsedMilliseconds(); void Restart(); };
 struct cISC4AdvisorSystem_0041AAC0 {
   V4 V4 V4 V1 virtual void SetVar(const char*, double); V1 virtual void Post(uint, int);
@@ -73,7 +73,7 @@ struct cISC4AdvisorSystem_0041AAC0 {
 };
 inline bool IsStopwatchExpired_0041AAC0(cStopwatch_0041AAC0* t) { return t->ElapsedMilliseconds() > 500; }
 struct cSC4AdvisorSystemTarget_0041AAC0 {
-  char p0[0x24]; unsigned char field_0x24; char p1[0x1f]; int lastDate; char p2[0xc]; cISCLua_0041AAC0* lua; char p3[4]; char reloadPending; char p4[0x2f]; cStopwatch_0041AAC0 timer;
+  char p0[0x24]; unsigned char field_0x24; char p1[0x1f]; int lastDate; char p2[0xc]; cISCLua* lua; char p3[4]; char reloadPending; char p4[0x2f]; cStopwatch_0041AAC0 timer;
   char DoMessage(cIGZMessage2_0041AAC0* msg);
 };
 #pragma code_seg(".text$0041AAC0")
@@ -138,10 +138,10 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                 }
                 {
                     void* p = AllocateMessage_0041AAC0(0x2c);
-                    cRZMessage2Standard_0041AAC0* created;
+                    cIGZMessage2* created;
                     if (p)
                     {
-                        created = ((cRZMessage2Standard_0041AAC0*)p)->Construct();
+                        created = ((cIGZMessage2*)p)->Construct();
                     }
                     else
                     {
@@ -149,7 +149,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     }
                     holder.Set(created);
                 }
-                cRZMessage2Standard_0041AAC0* message = holder.p;
+                cIGZMessage2* message = holder.p;
                 message->SetType(0xea917750);
                 message->SetData1(show != 0);
                 DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
@@ -161,17 +161,17 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                 if (found)
                 {
                     void* p = AllocateMessage_0041AAC0(0x2c);
-                    cRZMessage2Standard_0041AAC0* created;
+                    cIGZMessage2* created;
                     if (p)
                     {
-                        created = ((cRZMessage2Standard_0041AAC0*)p)->Construct();
+                        created = ((cIGZMessage2*)p)->Construct();
                     }
                     else
                     {
                         created = 0;
                     }
                     holder.Set(created);
-                    cRZMessage2Standard_0041AAC0* message = holder.p;
+                    cIGZMessage2* message = holder.p;
                     message->SetType(0x4a91dd6e);
                     message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
                     DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
@@ -183,17 +183,17 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     if (found)
                     {
                         void* p = AllocateMessage_0041AAC0(0x2c);
-                        cRZMessage2Standard_0041AAC0* created;
+                        cIGZMessage2* created;
                         if (p)
                         {
-                            created = ((cRZMessage2Standard_0041AAC0*)p)->Construct();
+                            created = ((cIGZMessage2*)p)->Construct();
                         }
                         else
                         {
                             created = 0;
                         }
                         holder.Set(created);
-                        cRZMessage2Standard_0041AAC0* message = holder.p;
+                        cIGZMessage2* message = holder.p;
                         message->SetType(0x4a92ecef);
                         message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
                         DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
@@ -205,17 +205,17 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                         if (found)
                         {
                             void* p = AllocateMessage_0041AAC0(0x2c);
-                            cRZMessage2Standard_0041AAC0* created;
+                            cIGZMessage2* created;
                             if (p)
                             {
-                                created = ((cRZMessage2Standard_0041AAC0*)p)->Construct();
+                                created = ((cIGZMessage2*)p)->Construct();
                             }
                             else
                             {
                                 created = 0;
                             }
                             holder.Set(created);
-                            cRZMessage2Standard_0041AAC0* message = holder.p;
+                            cIGZMessage2* message = holder.p;
                             message->SetType(0x8a917759);
                             DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                             message->Release();
@@ -255,7 +255,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
         }
         case 0xca5501f2:
         {
-            if (DAT_00b43cec_0041AAC0 && !DAT_00b43cec_0041AAC0->B58())
+            if (DAT_00b43cec_0041AAC0 && !DAT_00b43cec_0041AAC0->GetEstablished())
             {
                 break;
             }
@@ -266,9 +266,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                 lastDate = date.val;
                 if (date.DayOfMonth() == 0x1c)
                 {
-                    lua->E0();
-                    lua->E4();
-                    lua->E8(0);
+                    lua->GetGCCount();
+                    lua->GetGCThreshold();
+                    lua->SetGCThreshold(0);
                     ((cISC4AdvisorSystem_0041AAC0*)((char*)this - 4))->UpdateAdvisors(1);
                 }
                 cISC4AdvisorSystem_0041AAC0* system = (cISC4AdvisorSystem_0041AAC0*)((char*)this - 4);

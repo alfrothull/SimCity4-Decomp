@@ -1,4 +1,5 @@
 #include <vector>
+#include "cISC4Occupant.h"
 //@@block 005E9CA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -99,23 +100,10 @@ bool Lvl_005E9E40_005E9CA0::IsOccupantIncluded(Occ_005E9CA0* o)
 
 // cSC4StringSpecificationOccupantFilter::IsOccupantIncluded: an occupant passes if its type, one of its groups and its view level are
 // in the three lists; an empty list lets every occupant pass.
-class cISC4Occupant_005E9F20
-{
-public:
-    virtual bool QueryInterface(unsigned iid, void **out);
-    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual unsigned GetType();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool IsOccupantGroup(unsigned group);
-};
 class cSC4StringSpecificationOccupantFilter_005E9F20
 {
 public:
-    virtual bool IsOccupantIncluded(cISC4Occupant_005E9F20 *occupant);
+    virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
     char pad_0x04[0x20];
     std::vector<unsigned> occupantTypes;   // +0x24
     std::vector<unsigned> occupantGroups;   // +0x30
@@ -124,7 +112,7 @@ public:
 // The group is read into a local before the call, as the element of an id array in the matched 0x006BE110 ("int type = typeArray[i];",
 // used once, needed there too). Written as IsOccupantGroup(occupantGroups[i]) four instructions differ, in registers only.
 #pragma code_seg(".text$005E9F20")
-bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occupant_005E9F20 *occupant)
+bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occupant *occupant)
 {
     bool typeOk = occupantTypes.empty();
     bool groupOk = occupantGroups.empty();

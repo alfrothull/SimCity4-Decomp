@@ -1,14 +1,9 @@
+#include "cISC4PollutionSimulator.h"
+#include "gzcom.h"
 // cSC4PollutionSimulator_006E3820::EatGarbage: takes garbage out of the city, first into the landfills, then into two other
 // collectors, then by recycling and last into the uncollected amount. Returns how much was taken.
-typedef unsigned int uint32_t;
 
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4ResidentialSimulator_006E3820 : public cIGZUnknown
+class cISC4ResidentialSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_006E3820();
@@ -48,44 +43,13 @@ __forceinline int FloorToInt_006E3820(float value)
 }
 template <class T> inline const T &Min_006E3820(const T &a, const T &b) { return b < a ? b : a; }
 
-class cISC4PollutionSimulator_006E3820 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006E3820();
-	virtual void vfn_0x10_006E3820();
-	virtual void vfn_0x14_006E3820();
-	virtual void vfn_0x18_006E3820();
-	virtual void vfn_0x1c_006E3820();
-	virtual void vfn_0x20_006E3820();
-	virtual void vfn_0x24_006E3820();
-	virtual void vfn_0x28_006E3820();
-	virtual void vfn_0x2c_006E3820();
-	virtual void vfn_0x30_006E3820();
-	virtual void vfn_0x34_006E3820();
-	virtual void vfn_0x38_006E3820();
-	virtual void vfn_0x3c_006E3820();
-	virtual void vfn_0x40_006E3820();
-	virtual void vfn_0x44_006E3820();
-	virtual void vfn_0x48_006E3820();
-	virtual void vfn_0x4c_006E3820();
-	virtual void vfn_0x50_006E3820();
-	virtual void vfn_0x54_006E3820();
-	virtual void vfn_0x58_006E3820();
-	virtual void vfn_0x5c_006E3820();
-	virtual void vfn_0x60_006E3820();
-	virtual void vfn_0x64_006E3820();
-	virtual void vfn_0x68_006E3820();
-	virtual void vfn_0x6c_006E3820();
-	virtual void vfn_0x70_006E3820();
-	virtual void AddToGarbageSupply_006E3820(int amount);   // 0x74
-};
-class cSC4PollutionSimulator_006E3820 : public cISC4PollutionSimulator_006E3820
+class cSC4PollutionSimulator_006E3820 : public cISC4PollutionSimulator
 {
 public:
 	float EatGarbage(float amount, uint32_t *capacityA, uint32_t *capacityB);
 private:
 	char pad_0x004[0x3c - 4];
-	cISC4ResidentialSimulator_006E3820 *mSimulator;   // +0x3c
+	cISC4ResidentialSimulator *mSimulator;   // +0x3c
 	char pad_0x040[0x150 - 0x40];
 	__int64 field_0x150;
 	char pad_0x158[8];
@@ -177,13 +141,13 @@ float cSC4PollutionSimulator_006E3820::EatGarbage(float amount, uint32_t *capaci
 						float taken;
 						if (amount <= capacity)
 						{
-							AddToGarbageSupply_006E3820(RoundToInt_006E3820(amount));
+							AddToGarbageSupply(RoundToInt_006E3820(amount));
 							taken = amount;
 							amount = 0.0f;
 						}
 						else
 						{
-							AddToGarbageSupply_006E3820(room);
+							AddToGarbageSupply(room);
 							taken = capacity;
 							amount -= taken;
 						}

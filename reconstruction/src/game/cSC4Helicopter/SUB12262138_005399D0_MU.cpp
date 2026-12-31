@@ -5,15 +5,8 @@
 #include <math.h>
 #include "cRZString.h"
 #pragma intrinsic(fabs, sqrt)
-
-struct cS3DVector3_005399D0 {
-	float x, y, z;
-	cS3DVector3_005399D0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005399D0 &operator=(const cS3DVector3_005399D0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005399D0 operator-(const cS3DVector3_005399D0 &o) const { return cS3DVector3_005399D0(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_005399D0 operator*(float f) const { return cS3DVector3_005399D0(x * f, y * f, z * f); }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
+#include "cS3DVector3.h"
+#include "cISC43DRender.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -30,13 +23,7 @@ public:
 };
 cAudioManager_005399D0 *GetAudioManager_005399D0();    // 0x00602640
 
-class cISC43DRender_005399D0
-{
-public:
-	V16 V16 V16 V4 V4 V4
-	virtual bool PickTerrain(int screenX, int screenY, cS3DVector3_005399D0 *position, bool arg4, bool arg5);    // +0xf0
-};
-extern cISC43DRender_005399D0 *DAT_00b43dd0_005399D0;
+extern cISC43DRender *DAT_00b43dd0_005399D0;
 extern const float DAT_00a952e0_005399D0;    // -1.0f, the time of a key that is not pressed
 extern bool DAT_00b09fcd_005399D0;    // the steering keys tilt the helicopter forward and backward
 extern bool DAT_00b09fcc_005399D0;    // the steering keys also roll it
@@ -58,7 +45,7 @@ public:
 
 	char pad_0x04[0x14 - 4];
 };
-class cISC4Automaton_005399D0
+class cISC4Automaton
 {
 public:
 	V16 V4 V1 V1
@@ -112,7 +99,7 @@ struct cPlayerDriveState_005399D0
 	char pad_0x200[0x214 - 0x200];
 	int cursorX;                   // +0x214
 	int cursorY;                   // +0x218
-	cS3DVector3_005399D0 pickedPosition;    // +0x21c
+	cS3DVector3 pickedPosition;    // +0x21c
 	char pad_0x228;
 	bool hasPickedPosition;        // +0x229
 	char pad_0x22a[0x234 - 0x22a];
@@ -143,7 +130,7 @@ struct cHelicopterBody_005399D0
 	char pad_0x08[0x94 - 8];
 	cHelicopterPosition_005399D0 *place;    // +0x94
 	char pad_0x98[0xd0 - 0x98];
-	cS3DVector3_005399D0 velocity;          // +0xd0
+	cS3DVector3 velocity;          // +0xd0
 	char pad_0xdc[0x104 - 0xdc];
 	float tilt;                    // +0x104
 	float field_0x108;
@@ -177,14 +164,14 @@ class cSC4Automaton_005399D0
 {
 public:
 	V4 V1
-	virtual cISC4Automaton_005399D0 *AsOccupant_005399D0();                           // +0x14
+	virtual cISC4Automaton *AsOccupant_005399D0();                           // +0x14
 	V16 V16 V16 V16 V4 V1 V1 V1
 	virtual void EnableActiveSound_005399D0(bool running);                      // +0x134
 
 	bool TranslatePlayerDriveCommands(cPlayerDriveState_005399D0 *state, float elapsed);   // 0x00509070
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_005399D0 position;          // +0x40
+	cS3DVector3 position;          // +0x40
 	char pad_0x04c[0x18c - 0x4c];
 	cSoundEmitter_005399D0 sound;           // +0x18c
 	char pad_0x190[0x1a0 - 0x190];
@@ -195,7 +182,7 @@ class cSC4Helicopter_005399D0 : public cSC4Automaton_005399D0
 {
 public:
 	bool TranslatePlayerDriveCommands(cPlayerDriveState_005399D0 *state, float elapsed);
-	float GetAltitude_005399D0(const cS3DVector3_005399D0 &at);          // 0x004FB0B0
+	float GetAltitude_005399D0(const cS3DVector3 &at);          // 0x004FB0B0
 	void ControlHover_005399D0(float height, float seconds);    // 0x005353C0
 	// codegen-only: __forceinline because the plain member stays a call; the binary expands it at both places
 	__forceinline void UpdateEngineSounds_005399D0()
@@ -216,10 +203,10 @@ public:
 	char pad_0x1e4[0x1e8 - 0x1e4];
 	bool playStartSound;           // +0x1e8
 	char pad_0x1e9[0x1f0 - 0x1e9];
-	cS3DVector3_005399D0 takeOffPosition;   // +0x1f0
+	cS3DVector3 takeOffPosition;   // +0x1f0
 	float hoverHeight;             // +0x1fc
 	char pad_0x200[0x208 - 0x200];
-	cS3DVector3_005399D0 searchPosition;    // +0x208
+	cS3DVector3 searchPosition;    // +0x208
 	char pad_0x214[0x220 - 0x214];
 	bool hasSearchPosition;        // +0x220
 	char pad_0x221[0x22c - 0x221];
@@ -304,7 +291,7 @@ bool cSC4Helicopter_005399D0::TranslatePlayerDriveCommands(cPlayerDriveState_005
 		}
 		else if (state->tiltDownKey >= 0.0f || state->tiltUpKey >= 0.0f)
 		{
-			cS3DVector3_005399D0 velocity = body->velocity * 0.3f;
+			cS3DVector3 velocity = body->velocity * 0.3f;
 			// a running sum: the binary squares x in its own register and keeps z
 			float groundSpeed = velocity.x * velocity.x;
 			groundSpeed += velocity.z * velocity.z;
@@ -358,13 +345,13 @@ bool cSC4Helicopter_005399D0::TranslatePlayerDriveCommands(cPlayerDriveState_005
 	hasSearchPosition = state->hasPickedPosition;
 	if (state->pickKey >= 0.0f)
 	{
-		if (DAT_00b43dd0_005399D0->PickTerrain(state->cursorX, state->cursorY, &searchPosition, true, true))
+		if (DAT_00b43dd0_005399D0->PickTerrain(state->cursorX, state->cursorY, reinterpret_cast<float *>(&searchPosition), true, true))
 			state->pickedPosition = searchPosition;
 		state->hasPickedPosition = true;
 		hasSearchPosition = true;
 	}
-	cS3DVector3_005399D0 toTakeOff = takeOffPosition - position;
-	cS3DVector3_005399D0 velocity = body->velocity * 0.3f;
+	cS3DVector3 toTakeOff = takeOffPosition - position;
+	cS3DVector3 velocity = body->velocity * 0.3f;
 	float speed = velocity.Length();
 	if (body->mode == 4)
 	{

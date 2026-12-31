@@ -2,10 +2,7 @@
 // and an optional clip rectangle. A target with a tiled-draw interface (0xab300b2b) does the work
 // itself; otherwise the pixels are sampled one by one with 16.16 steps. Names are inferred.
 #include "cRZAutoRefCount.h"
-
-typedef unsigned int uint32_t;
-typedef int int32_t;
-typedef unsigned char uint8_t;
+#include "gzcom.h"
 
 struct cRZRect
 {
@@ -30,13 +27,6 @@ struct cRZRect
 	int32_t left, top, right, bottom;
 };
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x00
-	virtual uint32_t AddRef();                               // +0x04
-	virtual uint32_t Release();                              // +0x08
-};
 class cIGZBuffer : public cIGZUnknown   // TODO(layout): only the slots used here
 {
 public:

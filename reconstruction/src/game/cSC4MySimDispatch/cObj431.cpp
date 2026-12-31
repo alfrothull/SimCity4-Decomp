@@ -1,4 +1,10 @@
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
 template <class T> class cRZOccupantRef
 {
@@ -29,27 +35,6 @@ public:
 	T *p;
 };
 
-struct cS3DVector3
-{
-	float x, y, z;
-};
-class cISC4Occupant : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void GetPosition(cS3DVector3 &position) = 0;   // 0x20
-};
-class cISC4Automaton : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual cISC4Occupant *AsOccupant() = 0;   // 0x14
-};
 // one step of the commute; type 0xfe marks a change of vehicle
 struct SwitchPathSegment
 {
@@ -260,26 +245,6 @@ public:
 	virtual void vfn_0x7c() = 0;
 	virtual void vfn_0x80() = 0;   // called before GetByte
 };
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message) = 0;
-};
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(void *out) = 0;
-	virtual bool Read(void *in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;      // 0x14
-	virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;   // 0x18
-};
 class cISC4VehicleManager : public cIGZUnknown
 {
 public:
@@ -442,7 +407,7 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 				else
 				{
 					cS3DVector3 position;
-					traveler->GetPosition(position);
+					traveler->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 					current.SetPosition(position.x, position.z);
 					SetFlag(0x420, true);
 					SetNextPathLeg();
@@ -471,7 +436,7 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 					vfn_0x1c();
 				}
 				cS3DVector3 position;
-				traveler->GetPosition(position);
+				traveler->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 				cLocation location;
 				location.SetPosition(position.x, position.z);
 				if (location.cell != current.cell && !GetFlagBit16())

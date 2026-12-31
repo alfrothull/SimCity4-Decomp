@@ -1,68 +1,17 @@
 #include <hash_map>
 #include <hash_set>
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
+#include "gzcom.h"
 
 // cRZAutoRefCount.h with an operator=(T *) that reads the old pointer only after the compare (as in 00563970 and 00416030)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-typedef unsigned int uint32_t; typedef unsigned short uint16_t;
 #define V4_00529B80(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
-struct cS3DVector3_00529B80
-{
-	float x, y, z;
-	cS3DVector3_00529B80(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
 extern float kUnsetCoordinate_00529B80;                            // 0x00B227E0
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 template <class T> struct SC4Rect_00529B80
 {
 	T left, top, right, bottom;
@@ -83,26 +32,11 @@ public:
 		SetFloatParams_00529B80(0xc, &bounds.left, 4);
 	}
 };
-class cISC4EffectsManager_00529B80 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00529B80();
-	virtual void vfn_0x10_00529B80(); virtual void vfn_0x14_00529B80(); virtual void vfn_0x18_00529B80();
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
-};
-extern cISC4EffectsManager_00529B80 *gEffectsManager_00529B80;              // 0x00B43D1C
+extern cISC4EffectsManager *gEffectsManager_00529B80;              // 0x00B43D1C
 extern const char *kWaterCellShrinkEffect_00529B80;                // 0x00B09AEC, "mission_selection_water_yellow_shrink"
 extern const char *kCellShrinkEffect_00529B80;                     // 0x00B09AE4, "mission_selection_yellow_shrink"
 
-class cISC4City_00529B80
-{
-public:
-	V4_00529B80(0) V4_00529B80(1) V4_00529B80(2) V4_00529B80(3) V4_00529B80(4) V4_00529B80(5) V4_00529B80(6) V4_00529B80(7) V4_00529B80(8) V4_00529B80(9) V4_00529B80(a) V4_00529B80(b) V4_00529B80(c) V4_00529B80(d) V4_00529B80(e) V4_00529B80(f)
-	V4_00529B80(10) V4_00529B80(11) V4_00529B80(12) V4_00529B80(13) V4_00529B80(14) V4_00529B80(15) V4_00529B80(16)
-	virtual void vfn_0x170_00529B80(); virtual void vfn_0x174_00529B80(); virtual void vfn_0x178_00529B80();
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
-};
-extern cISC4City_00529B80 *gCity_00529B80;                                  // 0x00B43CEC
+extern cISC4City *gCity_00529B80;                                  // 0x00B43CEC
 
 struct sPercent_00529B80
 {
@@ -150,7 +84,7 @@ public:
 	int CheckCellCoverageSuccess(uint32_t deltaTime);
 	float GetDistanceToTarget_00529B80(int target);                // 0x00526A20
 	float GetFlashPeriod_00529B80(float distance);                 // 0x00524660
-	bool GetActivePosition_00529B80(cS3DVector3_00529B80 *position);        // 0x005256E0
+	bool GetActivePosition_00529B80(cS3DVector3 *position);        // 0x005256E0
 	void UpdateCoverageTarget_00529B80();                          // 0x00529560
 	void HandleStatusChanged_00529B80(int status);                 // 0x00524C40
 private:
@@ -178,14 +112,14 @@ int cSC4CitySituationManager_00529B80::CheckCellCoverageSuccess(uint32_t deltaTi
 		mVehicleView->FlashIndicator(mIndicator, true, period);
 	}
 
-	cISC4City_00529B80 *city = gCity_00529B80;
-	cS3DVector3_00529B80 position(kUnsetCoordinate_00529B80, kUnsetCoordinate_00529B80, kUnsetCoordinate_00529B80);
+	cISC4City *city = gCity_00529B80;
+	cS3DVector3 position(kUnsetCoordinate_00529B80, kUnsetCoordinate_00529B80, kUnsetCoordinate_00529B80);
 	float radius = mSituation->GetActiveRadius();
 	int minX, minZ, maxX, maxZ;
 	if (GetActivePosition_00529B80(&position))
 	{
-		city->PositionToCell(position.x - radius, position.z - radius, &minX, &minZ);
-		city->PositionToCell(position.x + radius, position.z + radius, &maxX, &maxZ);
+		city->PositionToCell(position.x - radius, position.z - radius, minX, minZ);
+		city->PositionToCell(position.x + radius, position.z + radius, maxX, maxZ);
 		for (int z = minZ; z <= maxZ; ++z)
 		{
 			for (int x = minX; x <= maxX; ++x)
@@ -199,13 +133,13 @@ int cSC4CitySituationManager_00529B80::CheckCellCoverageSuccess(uint32_t deltaTi
 						cRZAutoRefCount<cISC4VisualEffect_00529B80> &effect = (*it).second;
 						effect->Stop(1);
 						effect = 0;
-						cISC4EffectsManager_00529B80 *effectsManager = gEffectsManager_00529B80;
+						cISC4EffectsManager *effectsManager = gEffectsManager_00529B80;
 						const char *effectName;
 						if (mSituation->GetCoverageType() == 6)
 							effectName = kWaterCellShrinkEffect_00529B80;
 						else
 							effectName = kCellShrinkEffect_00529B80;
-						if (effectsManager && effectsManager->CreateVisualEffect(effectName, effect.AsPPVoid()))
+						if (effectsManager && effectsManager->CreateVisualEffect(effectName, reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid())))
 						{
 							// the binary builds the four integers next to each other (0x00529DDF)
 							SC4Rect_00529B80<int> cell(key.x, key.z, key.x + 1, key.z + 1);

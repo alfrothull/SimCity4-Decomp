@@ -5,6 +5,9 @@
 #include <hash_map>
 #include <algorithm>
 #include "cRZUnknown.h"
+#include "cRZCriticalSection.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZSystemService.h"
 
 struct cGZMessage
 {
@@ -17,45 +20,6 @@ struct cGZMessage
 	void *data1;
 	void *data2;
 	void *data3;
-};
-
-class cIGZMessageTarget : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage const &msg) = 0;
-};
-
-class cIGZSystemService;
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-
-private:
-	void *data;
 };
 
 // (only its size and the methods used here)
@@ -100,21 +64,6 @@ private:
 	uint8_t data[0x1C - 4];
 };
 
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(uint32_t tickCount) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
 class cRZSystemService : public cIGZSystemService, public cRZUnknown
 {
 public:
@@ -133,7 +82,7 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t unknown1);
 	virtual int32_t GetServiceTickPriority();
 
 protected:

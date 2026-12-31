@@ -7,6 +7,7 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
 
 class cRZCriticalSection
 {
@@ -71,12 +72,6 @@ public:
 	virtual void SetVoid3_008F736E(void *p);          // 22 (+0x58)
 	virtual void v23_008F736E(); virtual void v24_008F736E(); virtual void v25_008F736E();
 };
-class cIGZMessageServer2_008F736E
-{
-public:
-	virtual void v0_008F736E(); virtual void v1_008F736E(); virtual void v2_008F736E();
-	virtual bool MessageSend_008F736E(cIGZMessage2Std_008F736E *m);   // 3
-};
 
 struct cObjQ_008F736E { char pad_0xad[0x1c]; int f1c; bool F819170_008F736E(int id, std::string *s, unsigned idx); };   // 0x00819170
 struct cIfB_008F736E
@@ -98,8 +93,8 @@ struct cEPrimary_008F736E
 	virtual void v4(); virtual void v5_008F736E(); virtual void v6_008F736E(); virtual void v7_008F736E(); virtual void v8_008F736E(); virtual bool v9(cObjP_008F736E *o, int *out);
 	virtual bool v10_008F736E(cObjQ_008F736E *o);
 	virtual bool v11_008F736E(cIGZMessage2Std_008F736E *m); virtual bool v12_008F736E(cIGZMessage2Std_008F736E *m); virtual bool v13_008F736E(cIGZMessage2Std_008F736E *m); virtual bool v14_008F736E(cIGZMessage2Std_008F736E *m);
-	virtual void v15_008F736E(cIGZMessageServer2_008F736E *srv, sElem_008F736E *e);     // 0x008F6A9A
-	virtual void v16_008F736E(cIGZMessageServer2_008F736E *srv, void *a, void *b);   // 0x008F6B15
+	virtual void v15_008F736E(cIGZMessageServer2 *srv, sElem_008F736E *e);     // 0x008F6A9A
+	virtual void v16_008F736E(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
 };
 struct cObjC2_008F736E { char pad_0xad[0x48]; cObjC2_008F736E(); virtual void c0_008F736E(); virtual void c1_008F736E(); virtual void c2_008F736E(); void F8120b0_008F736E(int a); };
 struct cNetCacheX_008F736E { cNetCacheX_008F736E(); virtual void c0_008F736E(); virtual void c1_008F736E(); virtual void c2_008F736E(); virtual void c3_008F736E(); virtual void c4_008F736E(); char pad_0xad[0x58]; };   // 0x008FD389
@@ -110,8 +105,8 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual bool DoMessage(cIGZMessage2Std_008F736E *msg);
-	virtual void v15_008F736E(cIGZMessageServer2_008F736E *srv, sElem_008F736E *e);
-	virtual void v16_008F736E(cIGZMessageServer2_008F736E *srv, void *a, void *b);
+	virtual void v15_008F736E(cIGZMessageServer2 *srv, sElem_008F736E *e);
+	virtual void v16_008F736E(cIGZMessageServer2 *srv, void *a, void *b);
 	virtual bool v11_008F736E(cIGZMessage2Std_008F736E *m);
 	virtual bool v13_008F736E(cIGZMessage2Std_008F736E *m);
 	virtual bool v10_008F736E(cObjQ_008F736E *o);

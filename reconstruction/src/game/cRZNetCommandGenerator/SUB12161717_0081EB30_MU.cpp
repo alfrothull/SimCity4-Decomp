@@ -1,12 +1,9 @@
 // cRZNetCommandGenerator::ExecuteCommand (Mac name)
 #include <vector>
-struct cIGZUnknown_0081EB30_0081EB30 {
-    virtual bool QueryInterface(unsigned riid, void** obj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-struct cIGZNetMessage_0081EB30_0081EB30 : cIGZUnknown_0081EB30_0081EB30 {};
-struct cIGZNetSystem_0081EB30_0081EB30 : cIGZUnknown_0081EB30_0081EB30 {
+#include "cIGZFramework.h"
+#include "gzcom.h"
+struct cIGZNetMessage_0081EB30_0081EB30 : cIGZUnknown {};
+struct cIGZNetSystem_0081EB30_0081EB30 : cIGZUnknown {
     virtual void vfn_0xc_0081EB30(); virtual void vfn_0x10_0081EB30();
     virtual void CreateMessage(cIGZNetMessage_0081EB30_0081EB30** out);   // +0x14
     virtual void vfn_0x18_0081EB30(); virtual void vfn_0x1c_0081EB30(); virtual void vfn_0x20_0081EB30(); virtual void vfn_0x24_0081EB30();
@@ -17,11 +14,7 @@ struct cIGZNetSystem_0081EB30_0081EB30 : cIGZUnknown_0081EB30_0081EB30 {
     virtual void vfn_0x50_0081EB30(); virtual void vfn_0x54_0081EB30(); virtual void vfn_0x58_0081EB30(); virtual void vfn_0x5c_0081EB30();
     virtual void Send(cIGZNetMessage_0081EB30_0081EB30* msg, int target);   // +0x60
 };
-struct cIGZFramework_0081EB30_0081EB30 : cIGZUnknown_0081EB30_0081EB30 {
-    virtual void vfn_0xc_0081EB30(); virtual void vfn_0x10_0081EB30();
-    virtual bool GetSystemService(unsigned clsid, unsigned iid, void** out);   // +0x14
-};
-cIGZFramework_0081EB30_0081EB30* RZGetFramework();   // 008793EC
+cIGZFramework* RZGetFramework();   // 008793EC
 struct NetSystemHolder_0081EB30_0081EB30 {   // cRZAutoRefCount-like holder, out-of-line dtor 00562DD0
     cIGZNetSystem_0081EB30_0081EB30* p;
     void Release_00562DD0();
@@ -39,7 +32,7 @@ int __stdcall cRZNetCommandGenerator_0081EB30_0081EB30::ExecuteCommand(cRZNetCom
     int result = 2;
     NetSystemHolder_0081EB30_0081EB30 net;
     net.p = 0;
-    cIGZFramework_0081EB30_0081EB30* fw = RZGetFramework();
+    cIGZFramework* fw = RZGetFramework();
     if (fw)
         fw->GetSystemService(0xeb903a32, 0xcb90253a, (void**)&net.p);
     if (net.p)

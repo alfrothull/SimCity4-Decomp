@@ -1,15 +1,13 @@
+#include "cS3DVector2.h"
+#include "cISTETerrain.h"
+
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 #pragma intrinsic(sin, cos)
 
-struct cVec2_00747510
-{
-	float x, y;
-};
-
 struct cQuad_00747510
 {
-	cVec2_00747510 corners[4];
+	cS3DVector2 corners[4];
 };
 
 class cIGZTerrainPersist_00747510
@@ -18,14 +16,8 @@ public:
 	virtual void vfn_0x00_00747510();
 };
 
-class cISTETerrain_00747510
-{
-public:
-	virtual void vfn_0x00_00747510();
-};
-
 // two bases with virtual functions: a pointer to member has eight bytes (the class of 0x00742590)
-class cSTETerrain_00747510 : public cIGZTerrainPersist_00747510, public cISTETerrain_00747510
+class cSTETerrain_00747510 : public cIGZTerrainPersist_00747510, public cISTETerrain
 {
 public:
 	bool QuadIsInBounds_00747510(const cQuad_00747510 &quad);                                                     // 0x00741F10

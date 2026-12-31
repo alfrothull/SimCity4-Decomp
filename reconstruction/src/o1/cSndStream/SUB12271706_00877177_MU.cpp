@@ -6,25 +6,8 @@
 // data has been played or read completely, the stream is stopped.
 #include <string.h>
 #include "gzcom.h"
+#include "cRZCriticalSection.h"
 
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);   // 0x0048C9F0
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
 extern cRZCriticalSection gSndCS_00877177;   // 0x00B54098
 
 // the DirectSound buffer (COM, only the methods used here)

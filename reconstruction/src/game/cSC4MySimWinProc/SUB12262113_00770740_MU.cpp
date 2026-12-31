@@ -7,6 +7,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cISC4MySim.h"
 
 // a message shown in the text pane; the slot names are guesses from their use
 class cISC4AdviceMessage_00770740
@@ -46,31 +47,6 @@ public:
 	virtual void BeginUpdate(uint32_t id);   // 0x18
 	virtual void Clear();   // 0x1c
 };
-class cISC4MySim_00770740
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00770740();
-	virtual void vfn_0x10_00770740();
-	virtual void vfn_0x14_00770740();
-	virtual void vfn_0x18_00770740();
-	virtual void vfn_0x1c_00770740();
-	virtual void vfn_0x20_00770740();
-	virtual void vfn_0x24_00770740();
-	virtual void vfn_0x28_00770740();
-	virtual void vfn_0x2c_00770740();
-	virtual void vfn_0x30_00770740();
-	virtual void vfn_0x34_00770740();
-	virtual void vfn_0x38_00770740();
-	virtual void vfn_0x3c_00770740();
-	virtual void vfn_0x40_00770740();
-	virtual void vfn_0x44_00770740();
-	virtual void vfn_0x48_00770740();
-	virtual void vfn_0x4c_00770740();
-	virtual bool IsActive();   // 0x50
-};
 class cSC4MySimWinProc_00770740
 {
 public:
@@ -78,7 +54,7 @@ public:
 
 	char pad_0x00[0x18];
 	cRZAutoRefCount<cISC4AdviceListCtrl_00770740> textCtrl;                // 0x18
-	cISC4MySim_00770740 *sims[6];                                          // 0x1c
+	cISC4MySim *sims[6];                                          // 0x1c
 	uint32_t field_0x34;
 	std::list<cISC4AdviceMessage_00770740 *> messages;     // 0x38
 	char pad_0x3c[0x48 - 0x3c];
@@ -189,7 +165,7 @@ void cSC4MySimWinProc_00770740::updateBodyTextCtrl()
 	{
 		textCtrl->Clear();
 		textCtrl->BeginUpdate(0x14416264);
-		cISC4MySim_00770740 *sim = sims[currentSim];
+		cISC4MySim *sim = sims[currentSim];
 		if (sim && sim->IsActive())
 		{
 			for (std::list<cISC4AdviceMessage_00770740 *>::iterator it = messages.begin(), last = messages.end(); it != last; ++it)

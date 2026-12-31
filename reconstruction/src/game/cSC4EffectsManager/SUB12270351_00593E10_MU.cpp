@@ -1,9 +1,10 @@
+#include "cIGZFramework.h"
+#include "gzcom.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cIGZUnknown { virtual bool QueryInterface(unsigned iid, void **object); virtual void AddRef(); virtual void Release(); };
 struct cISC4Effect_00593E10 : cIGZUnknown
 {
 	virtual void Start(int transition);          // +0x0c
@@ -50,7 +51,6 @@ struct cISC4RendererState_00593E10 { char pad_0x0[0x30]; cIGZUnknown *camera; };
 struct cISC4Renderer_00593E10 { V4 V4 V1 V1 virtual cISC4RendererState_00593E10 *GetState(); V4 V4 V1 virtual void Invalidate(); };   // +0x28, +0x50
 struct cIGZTimer_00593E10 { V4 V4 V1 virtual void SetMode(int mode); virtual void SetCount(int count); V1 V1 V1 virtual void SetInterval(int milliseconds); };   // +0x24, +0x28, +0x38
 struct cTimerPtr_00593E10 { cIGZTimer_00593E10 *pointer; cTimerPtr_00593E10() : pointer(0) {} ~cTimerPtr_00593E10(); };   // dtor 0x004495C0
-struct cIGZFramework { V4 V1 virtual bool GetSystemService(unsigned id, unsigned iid, void **service); };   // +0x14
 cIGZFramework *RZGetFramework();                 // 0x008793EC
 struct cEffectLayer_00593E10 { void SetCamera(cIGZUnknown *camera); };   // 0x005B26B0
 struct cLayerVector_00593E10 { cEffectLayer_00593E10 **first, **last, **end; unsigned size() const { return last - first; } cEffectLayer_00593E10 *operator[](unsigned i) const { return first[i]; } };

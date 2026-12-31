@@ -22,6 +22,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZWinOptGrp.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -30,18 +32,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -110,41 +100,9 @@ public:
 	virtual void SetFont_009C7803(cIGZUnknown *font);   // slot 18
 };
 
-class cIGZWinOptGrp_009C7803 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual bool Slot04(uint32_t flag) = 0;
-	virtual bool Slot05(uint32_t a, bool b) = 0;
-	virtual bool SetGutters_009C7803(uint8_t x, uint8_t y) = 0;               // 6
-	virtual bool GetGutters_009C7803(uint32_t *x, uint32_t *y) = 0;
-	virtual bool SetLabelFont_009C7803(cIGZUnknown *obj) = 0;                   // 8
-	virtual bool SetBtnFont_009C7803(cIGZUnknown *obj) = 0;
-	virtual bool SetFontColor_009C7803(int32_t index, uint32_t color) = 0;   // 10
-	virtual bool GetFontColor_009C7803(int32_t index, uint32_t *color) = 0;
-	virtual bool Slot12(int32_t index) = 0;
-	virtual bool Slot13() = 0;
-	virtual bool Slot14(uint32_t id) = 0;
-	virtual bool Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual bool Slot16(uint32_t id) = 0;
-	virtual bool Slot17(uint32_t id, int32_t a, int32_t b) = 0;
-	virtual bool Slot18(uint32_t id, int32_t a, int32_t b) = 0;
-	virtual bool Slot19(uint32_t id, void **out) = 0;
-	virtual bool SetBackBMP_009C7803(cIGZUnknown *obj) = 0;                   // 20
-	virtual bool SetOutlineColors_009C7803(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 21
-	virtual bool GetOutlineColors_009C7803(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d) = 0;
-	virtual bool Slot23() = 0;
-	virtual bool Slot24() = 0;
-	virtual bool Slot25() = 0;
-	virtual bool Slot26_009C7803() = 0;
-	virtual bool Slot27(cRZRect *out) = 0;
-	virtual void SetAutoFillType(int32_t a, int32_t b) = 0;                 // 28
-	virtual bool GetAutoFillType_009C7803(int32_t *a, int32_t *b) = 0;
-};
-
 bool __cdecl OptGrpEnumCb7543_009C7803(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009C7543
 
-class cGZWinOptGrp_009C7803 : public cGZWin, public cIGZWinOptGrp_009C7803
+class cGZWinOptGrp_009C7803 : public cGZWin, public cIGZWinOptGrp
 {
 public:
 	cGZWinOptGrp_009C7803();   // 0x009C7BB8

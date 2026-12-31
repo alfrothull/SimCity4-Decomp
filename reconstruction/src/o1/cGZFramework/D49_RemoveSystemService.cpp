@@ -11,61 +11,18 @@
 #include <hash_map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZCriticalSection.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZApp.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZSystemService.h"
 // (cRZAutoRefCount.h, with the copy constructor the original has)
 
-
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-class cIGZApp;
-class cIGZCOM;
 class cIGZDebugStream;
 class cIGZFrameworkHooks : public cIGZUnknown
 {
@@ -79,101 +36,13 @@ public:
 	virtual bool AbortiveQuit() = 0;
 	virtual bool OnInstall() = 0;
 };
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() { return 0; }
-};
 class cIGZUnknownEnumerator;
-class cRZCmdLine;
-class cRZExceptionNotification;
-
-class cIGZOStream : public cIGZUnknown
-{
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-};
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-// Locks a critical section for its lifetime (constructor at 0x0048C9F0; see
-// RZMessage2Standard.cpp for why the vtable slot is a plain member).
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+class cIGZCmdLine_00000001;
+class cIGZExceptionNotification;
 
 enum FrameworkState
 {
 	kFrameworkStateUnknown
-};
-
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(cIGZSystemService *service) = 0;
-	virtual bool RemoveSystemService(cIGZSystemService *service) = 0;
-	virtual bool GetSystemService(uint32_t serviceId, uint32_t iid, void **outPtr) = 0;
-	virtual bool EnumSystemServices(cIGZUnknownEnumerator *enumerator, cIGZUnknown *context, uint32_t iid) = 0;
-	virtual bool AddHook(cIGZFrameworkHooks *hook) = 0;
-	virtual bool RemoveHook(cIGZFrameworkHooks *hook) = 0;
-	virtual bool AddToTick(cIGZSystemService *service) = 0;
-	virtual bool RemoveFromTick(cIGZSystemService *service) = 0;
-	virtual bool AddToOnIdle(cIGZSystemService *service) = 0;
-	virtual bool RemoveFromOnIdle(cIGZSystemService *service) = 0;
-	virtual int32_t GetOnIdleInterval() const = 0;
-	virtual void SetOnIdleInterval(int32_t idleFrameInterval) = 0;
-	virtual void OnTick(uint32_t totalTickFrames) = 0;
-	virtual void OnIdle() = 0;
-	virtual bool IsTickEnabled() const = 0;
-	virtual void ToggleTick(bool toggle) = 0;
-	virtual void Quit(int exitCode) = 0;
-	virtual void AbortiveQuit(int exitCode) = 0;
-	virtual cRZCmdLine *CommandLine() = 0;
-	virtual bool IsInstall() const = 0;
-	virtual cIGZCOM *GetCOMObject() = 0;
-	virtual FrameworkState GetState() const = 0;
-	virtual cIGZDebugStream *GetDebugStream() = 0;
-	virtual cIGZDebugStream *DefaultDebugStream() = 0;
-	virtual cIGZDebugStream *DebugStream() = 0;
-	virtual void SetDebugStream(cIGZDebugStream *debugStream) = 0;
-	virtual void SetDebugLevel(int32_t level) = 0;
-	virtual int GetDebugLevel() const = 0;
-	virtual cIGZOStream *StdOut() = 0;
-	virtual cIGZOStream *StdErr() = 0;
-	virtual cIGZIStream *StdIn() = 0;
-	virtual bool GetStream(int32_t streamNum, uint32_t iid, void **outPtr) = 0;
-	virtual bool SetStream(int32_t streamNum, cIGZUnknown *stream) = 0;
-	virtual void SetApplication(cIGZApp *app) = 0;
-	virtual cIGZApp *Application() const = 0;
-	virtual void ReportException(const char *exceptionReport) = 0;
-	virtual cRZExceptionNotification *ExceptionNotificationObj() const = 0;
 };
 
 class cIGZFrameworkW32 : public cIGZUnknown
@@ -185,6 +54,7 @@ public:
 	virtual void SetMainHWND(HWND hwnd) = 0;
 };
 
+// the embedded cGZCOM and cIGZCmdLine_00000001, by their out-of-line constructors and
 // the embedded cGZCOM and cRZCmdLine, by their out-of-line constructors and
 // destructors (0x0087B9A1/0x0087B881, 0x00913E97/0x00419490)
 class tGZCOMMember
@@ -203,10 +73,10 @@ public:
 	uint8_t data[0x3C];
 };
 
-class cRZExceptionNotification : public cIGZUnknown
+class cIGZExceptionNotification : public cIGZUnknown
 {
 public:
-	cRZExceptionNotification();   // 0x00892B08
+	cIGZExceptionNotification();   // 0x00892B08
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -224,40 +94,40 @@ public:
 	virtual bool AddSystemService(cIGZSystemService *service);
 	virtual bool RemoveSystemService(cIGZSystemService *service);
 	virtual bool GetSystemService(uint32_t serviceId, uint32_t iid, void **outPtr);
-	virtual bool EnumSystemServices(cIGZUnknownEnumerator *enumerator, cIGZUnknown *context, uint32_t iid);
+	virtual bool EnumSystemServices(void *enumerator, cIGZUnknown *pUnknown, uint32_t dwUnknown);
 	virtual bool AddHook(cIGZFrameworkHooks *hook);
 	virtual bool RemoveHook(cIGZFrameworkHooks *hook);
 	virtual bool AddToTick(cIGZSystemService *service);
 	virtual bool RemoveFromTick(cIGZSystemService *service);
 	virtual bool AddToOnIdle(cIGZSystemService *service);
 	virtual bool RemoveFromOnIdle(cIGZSystemService *service);
-	virtual int32_t GetOnIdleInterval() const;
+	virtual int32_t GetOnIdleInterval();
 	virtual void SetOnIdleInterval(int32_t idleFrameInterval);
-	virtual void OnTick(uint32_t totalTickFrames);
-	virtual void OnIdle();
-	virtual bool IsTickEnabled() const;
+	virtual bool OnTick(uint32_t totalTickFrames);
+	virtual bool OnIdle();
+	virtual bool IsTickEnabled();
 	virtual void ToggleTick(bool toggle);
 	virtual void Quit(int exitCode);
 	virtual void AbortiveQuit(int exitCode);
-	virtual cRZCmdLine *CommandLine();
-	virtual bool IsInstall() const;
+	virtual cIGZCmdLine *CommandLine();
+	virtual bool IsInstall();
 	virtual cIGZCOM *GetCOMObject();
-	virtual FrameworkState GetState() const;
-	virtual cIGZDebugStream *GetDebugStream();
-	virtual cIGZDebugStream *DefaultDebugStream();
-	virtual cIGZDebugStream *DebugStream();
-	virtual void SetDebugStream(cIGZDebugStream *debugStream);
-	virtual void SetDebugLevel(int32_t level);
-	virtual int GetDebugLevel() const;
+	virtual int32_t GetState();
+	virtual void *GetDebugStream();
+	virtual int32_t DefaultDebugStream();
+	virtual int32_t DebugStream();
+	virtual void SetDebugStream(void *pIGZDebugStream);
+	virtual bool SetDebugLevel(int32_t level);
+	virtual int32_t GetDebugLevel();
 	virtual cIGZOStream *StdOut();
 	virtual cIGZOStream *StdErr();
 	virtual cIGZIStream *StdIn();
 	virtual bool GetStream(int32_t streamNum, uint32_t iid, void **outPtr);
 	virtual bool SetStream(int32_t streamNum, cIGZUnknown *stream);
 	virtual void SetApplication(cIGZApp *app);
-	virtual cIGZApp *Application() const;
+	virtual cIGZApp *const Application();
 	virtual void ReportException(const char *exceptionReport);
-	virtual cRZExceptionNotification *ExceptionNotificationObj() const;
+	virtual cIGZExceptionNotification *ExceptionNotificationObj();
 
 	static cIGZApp *mpApp;
 
@@ -285,7 +155,7 @@ public:
 	virtual void Slot47();
 	virtual void Run();
 
-	static bool sInit(const cRZCmdLine &cmdLine, bool inMainLoop);
+	static bool sInit(const cIGZCmdLine_00000001 &cmdLine, bool inMainLoop);
 	static bool sShutdown();
 	static void sReleaseStatics();
 	static cGZFramework *mpFramework;        // 0x00B540AC
@@ -304,7 +174,7 @@ protected:
 	bool HookAbortiveQuit();
 	bool ClearSystemServices();
 	void ShutdownCOM();   // (name not known)
-	void SetCommandLine(const cRZCmdLine &cmdLine);   // (name not known)
+	void SetCommandLine(const cIGZCmdLine_00000001 &cmdLine);   // (name not known)
 
 	tGZCOMMember com;                      // +0x08 cGZCOM
 	uint32_t refCount;                     // +0x80
@@ -329,35 +199,18 @@ protected:
 	int32_t pendingIdleFrames;             // +0xD8
 	int32_t pendingTickFrames;             // +0xDC
 	cRZCriticalSection criticalSection;    // +0xE0
-	tCmdLineMember cmdLine;                // +0xE8 cRZCmdLine
+	tCmdLineMember cmdLine;                // +0xE8 cIGZCmdLine_00000001
 	bool inMainLoop;                       // +0x124
 	cIGZDebugStream *debugStream;          // +0x128
 	cRZAutoRefCount<cIGZOStream> stdOut;   // +0x12C
 	cRZAutoRefCount<cIGZOStream> stdErr;   // +0x130
 	cRZAutoRefCount<cIGZIStream> stdIn;    // +0x134
 	int debugLevel;                        // +0x138
-	cRZExceptionNotification *exceptionNotification;  // +0x13C
+	cIGZExceptionNotification *exceptionNotification;  // +0x13C
 	bool hasQuit;                          // +0x140
 	int exitCode;                          // +0x144
 	HINSTANCE windowsInstance;             // +0x148
 	HWND mainHwnd;                         // +0x14C
-};
-
-class cIGZApp : public cIGZUnknown
-{
-public:
-	virtual cIGZSystemService *AsIGZSystemService() = 0;
-	virtual bool AddApplicationService(cIGZSystemService *service) = 0;
-	virtual const char *ModuleName() = 0;
-	virtual bool PreFrameWorkInit() = 0;
-	virtual bool PostFrameWorkInit() = 0;
-	virtual bool GZRun() = 0;
-	virtual bool PreFrameWorkShutdown() = 0;
-	virtual cIGZFramework *FrameWork() = 0;
-	virtual void AddDynamicLibrariesHere() = 0;
-	virtual void AddCOMDirectorsHere() = 0;
-	virtual void AddApplicationServicesHere() = 0;
-	virtual bool LoadRegistry() = 0;
 };
 
 // (the copy assignment is the implicit one, out of line at 0x0087AEA8)
@@ -365,28 +218,13 @@ class cIGZCmdLine : public cIGZUnknown
 {
 };
 
-class cRZCmdLine : public cIGZCmdLine
+class cIGZCmdLine_00000001 : public cIGZCmdLine
 {
 protected:
 	uint32_t refCount;
 	std::vector<cRZString> arguments;
 	cRZString fullText;
 	cRZString emptyStr;
-};
-
-// (only the slots used here)
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0;
-	virtual void Slot04() = 0;
-	virtual void Slot05() = 0;
-	virtual void Slot06() = 0;
-	virtual void Slot07() = 0;
-	virtual void Slot08() = 0;
-	virtual bool RealInit() = 0;
-	virtual void RealShutdown() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
 };
 
 class cIGZUnknownEnumerator : public cIGZUnknown
@@ -397,7 +235,6 @@ public:
 
 // (reversePriority: lowest priority first; the copies are made by appending an
 // empty pointer and assigning the service to it)
-
 
 #pragma code_seg(".text$0087A90E")
 bool cGZFramework::RemoveSystemService(cIGZSystemService *service)

@@ -1,11 +1,15 @@
 #include <list>
 #include <map>
 #include "gzcom.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
+#include "cISC4Lot.h"
+#include "cISC4LotConfiguration.h"
 
-class cRZMessage2Standard : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard();                         // 0x009134D6
+	cIGZMessage2();                         // 0x009134D6
 	static void *operator new(unsigned int size);  // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
@@ -18,26 +22,6 @@ public:
 private:
 	char pad_0x04[0x28];
 };
-
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C();
-	virtual void MessagePost(cRZMessage2Standard *message, int flags);   // +0x10
-};
-
-class cISC4City : public cIGZUnknown
-{
-public:
-#define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
-	SLOTS16(slotA) SLOTS16(slotB) SLOTS16(slotC) SLOTS16(slotD) SLOTS16(slotE)
-	SLOTS4(slotF) SLOTS4(slotG)
-	virtual void CellWidthX(); virtual void CellWidthZ();
-	virtual int CellCountX();   // +0x174
-	virtual int CellCountZ();   // +0x178
-};
-
 
 struct tCellRect
 {
@@ -147,30 +131,6 @@ struct cCellKeyLess
 
 typedef std::map<cCellKey, cPlannedLot, cCellKeyLess> cPlannedLotMap;
 
-class cISC4LotConfiguration
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual bool IsCompatibleWithZoneType(int zoneType) const;
-};
-class cISC4Lot
-{
-public:
-	virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual cISC4LotConfiguration *GetLotConfiguration();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual int GetZoneType() const;   // +0x7c
-};
 class cISC4LotManager
 {
 public:
@@ -437,7 +397,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 		return;
 	}
 
-	cRZMessage2Standard *message = new cRZMessage2Standard;
+	cIGZMessage2 *message = new cIGZMessage2;
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(1);
@@ -552,7 +512,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 	if (mUpdateZone)
 		UpdateRegion(*region);
 
-	message = new cRZMessage2Standard;
+	message = new cIGZMessage2;
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(0);

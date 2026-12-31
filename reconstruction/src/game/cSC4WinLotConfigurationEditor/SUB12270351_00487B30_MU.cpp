@@ -2,6 +2,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector2.h"
+#include "cIGZWinMgr.h"
 
 #define V4_00487B30(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -18,13 +20,6 @@ public:
 	virtual void vfn_0xf0_00487B30();
 	virtual void vfn_0xf4(cIGZWin *window, int &x, int &y);   // maps a position of the window
 };
-class cIGZWinMgr
-{
-public:
-	V4_00487B30(0) V4_00487B30(1) V4_00487B30(2) V4_00487B30(3) V4_00487B30(4) V4_00487B30(5) V4_00487B30(6) V4_00487B30(7) V4_00487B30(8)
-	virtual void vfn_0x90_00487B30();
-	virtual void GZSetFocus(cIGZWin *window);   // 0x94 (name as in 0x0047CC30)
-};
 class cLotView_00487B30   // the window that shows the lot
 {
 public:
@@ -40,11 +35,6 @@ public:
 };
 cNetworkManager_00487B30 *GetNetworkManager_00487B30();   // 0x00602680
 
-struct cS3DVector2_00487B30
-{
-	float x, y;
-	cS3DVector2_00487B30(float ax, float ay) : x(ax), y(ay) {}
-};
 struct cBounds2D_00487B30
 {
 	float maxX_00487B30, maxZ_00487B30, minX_00487B30, minZ_00487B30;
@@ -52,7 +42,7 @@ struct cBounds2D_00487B30
 	// (inlined with the arguments evaluated from the last to the first and stored from the first to the last)
 	void Set(float x0, float z0, float x1, float z1) { minX_00487B30 = x0; minZ_00487B30 = z0; maxX_00487B30 = x1; maxZ_00487B30 = z1; }
 	// returns a pair: every use below has its own 8-byte temporary in the original's frame (0x3c-0x5b)
-	cS3DVector2_00487B30 Size() const { return cS3DVector2_00487B30(maxX_00487B30 - minX_00487B30, maxZ_00487B30 - minZ_00487B30); }
+	cS3DVector2 Size() const { return cS3DVector2(maxX_00487B30 - minX_00487B30, maxZ_00487B30 - minZ_00487B30); }
 };
 typedef std::vector<uint32_t> tIDList_00487B30;
 class cFamilyManager_00487B30

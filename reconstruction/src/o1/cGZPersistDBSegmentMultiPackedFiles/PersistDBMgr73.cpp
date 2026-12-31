@@ -4,41 +4,16 @@
 // stand-in; find() is the library instance at 0x0096F290).
 #include <hash_map>
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "cIGZPersistResource.h"
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(cGZPersistResourceKey const &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-	}
-	bool operator==(cGZPersistResourceKey const &other) const;   // 0x00431180
-
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
 typedef cGZPersistResourceKey tKey;
 
 // (buckets by instance)
 struct ResourceKeyHash
 {
 	size_t operator()(cGZPersistResourceKey const key) const { return key.instance; }
-};
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() const = 0;
-	virtual void SetKey(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetGroup() const = 0;
-	virtual uint32_t GetInstance() const = 0;
-	virtual void SetType(uint32_t value) = 0;
-	virtual void SetGroup(uint32_t value) = 0;
-	virtual void SetInstance(uint32_t value) = 0;
-	virtual uint32_t GetRefCount() = 0;
 };
 
 struct tSeg
@@ -60,7 +35,6 @@ struct tSeg
 
 typedef std::hash_map<cGZPersistResourceKey, cIGZPersistResource *, ResourceKeyHash> tMap;
 
-
 struct tMgr
 {
 	char pad_0xad[0x44];
@@ -73,53 +47,6 @@ struct tMgr
 	bool DoCloseRecord(cIGZPersistResource *o);
 	bool DoAbortRecord(cIGZPersistResource *o);
 	uint32_t DoReadRecord(const tKey &k, uint32_t a, uint32_t b);
-};
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-
-private:
-	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref) : criticalSection(ref)
-	{
-		criticalSection.Lock();
-	}
-	virtual ~cRZCriticalSectionHolder()
-	{
-		criticalSection.Unlock();
-	}
-
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 struct tSegB : cIGZUnknown
@@ -189,7 +116,6 @@ struct tMgr3 : tList
 	uint32_t SumSegments2(uint32_t a, uint32_t b);
 	bool ShutDown();
 };
-
 
 #pragma code_seg(".text$0097E61C")
 bool tMgr::DoTestForRecord(const cGZPersistResourceKey &k)

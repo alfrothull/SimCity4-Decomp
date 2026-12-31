@@ -4,6 +4,8 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
 
 struct cBrowserString
 {
@@ -17,21 +19,6 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-template <class T, unsigned iid, unsigned srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-protected:
-	T *srv;
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 class cIGZService000005A4 : public Fill<0xc / 4> { public: virtual void *m0c() = 0; };
 class cISegA : public Fill<0xc / 4>

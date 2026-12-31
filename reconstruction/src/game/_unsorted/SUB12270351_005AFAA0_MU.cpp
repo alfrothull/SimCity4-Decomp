@@ -1,11 +1,9 @@
 // Element: two float triples followed by two scalar members (32 bytes).
-struct Vector3_005AFAA0 {
-    float x, y, z;
-    Vector3_005AFAA0 &operator=(const Vector3_005AFAA0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
+#include "cS3DVector3.h"
+
 struct Element {
-    Vector3_005AFAA0 first;
-    Vector3_005AFAA0 second;
+    cS3DVector3 first;
+    cS3DVector3 second;
     int     member_0x18;
     int     member_0x1c;
 };

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <string>
 #include <math.h>
+#include "cIGZWin.h"
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
@@ -20,6 +21,10 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZWinScrollbar.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -28,18 +33,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -60,62 +53,6 @@ public:
 // overrides are compiled with `this` at +4. Interface slots are numbered; the
 // ones the code makes clear carry the Mac symbol names (inferred).
 
-class cIGZFont_009AF168 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_009AF168() = 0;
-	virtual void vfn_0x10_009AF168() = 0;
-	virtual void vfn_0x14_009AF168() = 0;
-	virtual void vfn_0x18_009AF168() = 0;
-	virtual void vfn_0x1c_009AF168() = 0;
-	virtual void vfn_0x20_009AF168() = 0;
-	virtual void vfn_0x24_009AF168() = 0;
-	virtual void vfn_0x28_009AF168() = 0;
-	virtual void vfn_0x2c_009AF168() = 0;
-	virtual void vfn_0x30_009AF168() = 0;
-	virtual void vfn_0x34_009AF168() = 0;
-	virtual void vfn_0x38_009AF168() = 0;
-	virtual void vfn_0x3c_009AF168() = 0;
-	virtual void vfn_0x40_009AF168() = 0;
-	virtual void vfn_0x44_009AF168() = 0;
-	virtual void vfn_0x48_009AF168() = 0;
-	virtual void vfn_0x4c_009AF168() = 0;
-	virtual void vfn_0x50_009AF168() = 0;
-	virtual void vfn_0x54_009AF168() = 0;
-	virtual void vfn_0x58_009AF168() = 0;
-	virtual void vfn_0x5c_009AF168() = 0;
-	virtual void vfn_0x60_009AF168() = 0;
-	virtual void vfn_0x64_009AF168() = 0;
-	virtual void vfn_0x68_009AF168() = 0;
-	virtual void vfn_0x6c_009AF168() = 0;
-	virtual void vfn_0x70_009AF168() = 0;
-	virtual void vfn_0x74_009AF168() = 0;
-	virtual void vfn_0x78_009AF168() = 0;
-	virtual void vfn_0x7c_009AF168() = 0;
-	virtual void vfn_0x80_009AF168() = 0;
-	virtual void vfn_0x84_009AF168() = 0;
-	virtual void vfn_0x88_009AF168() = 0;
-	virtual void vfn_0x8c_009AF168() = 0;
-	virtual void vfn_0x90_009AF168() = 0;
-	virtual int32_t CharHeight(const char *text, uint32_t length) = 0;   // slot 37
-	virtual void vfn_0x98_009AF168() = 0;
-	virtual void vfn_0x9c_009AF168() = 0;
-	virtual void vfn_0xa0_009AF168() = 0;
-	virtual void vfn_0xa4_009AF168() = 0;
-	virtual void vfn_0xa8_009AF168() = 0;
-	virtual void vfn_0xac_009AF168() = 0;
-	virtual void vfn_0xb0_009AF168() = 0;
-	virtual void vfn_0xb4_009AF168() = 0;
-	virtual void vfn_0xb8_009AF168() = 0;
-	virtual void vfn_0xbc_009AF168() = 0;
-	virtual void vfn_0xc0_009AF168() = 0;
-	virtual void vfn_0xc4_009AF168() = 0;
-	virtual void vfn_0xc8_009AF168() = 0;
-	virtual void vfn_0xcc_009AF168() = 0;
-	virtual void DrawTextParagraph(cIGZBuffer *buffer, const cRZRect &rect, const char *text, uint32_t length,
-		int32_t alignment, uint32_t color, uint32_t background, const cRZRect *clip, cRZPoint *end) = 0;   // slot 52
-};
-
 class cIGZCtlA_009AF168 : public cIGZUnknown
 {
 public:
@@ -129,23 +66,11 @@ struct cCellFormat_009AF168
 	uint32_t rest[8];
 };
 
-// (the target of the owner-draw messages)
-class cIGZMessageTarget_009AF168 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage &msg) = 0;   // slot 3
-};
-class cIGZWinScrollbar_009AF168 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-
 // (the format of a cell or a heading: 0x24 bytes)
 struct cGridFormatBase_009AF168
 {
 	__declspec(noinline) cGridFormatBase_009AF168();   // 0x009A5BF2
-	cIGZFont_009AF168 *font;
+	cIGZFont *font;
 	uint32_t colors[6];
 	uint8_t field_0x1c, alignV, alignH, border;
 	int32_t borderWidth;
@@ -189,8 +114,8 @@ public:
 	virtual void ClearFlag_009AF168(uint32_t flag) = 0;   // 12
 	virtual bool IsFlagSet_009AF168(uint32_t flag) = 0;   // 13
 	virtual uint32_t GetFlags_009AF168() = 0;   // 14
-	virtual void SetDefaultFont_009AF168(cIGZFont_009AF168 *font) = 0;   // 15
-	virtual cIGZFont_009AF168 * GetDefaultFont_009AF168() = 0;   // 16
+	virtual void SetDefaultFont_009AF168(cIGZFont *font) = 0;   // 15
+	virtual cIGZFont * GetDefaultFont_009AF168() = 0;   // 16
 	virtual bool SetDefaultFontColor_009AF168(uint32_t color, uint32_t index) = 0;   // 17
 	virtual bool GetDefaultFontColor_009AF168(uint32_t *color, uint32_t index) = 0;   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count) = 0;   // 19
@@ -345,8 +270,8 @@ public:
 	virtual void ClearFlag_009AF168(uint32_t flag);   // 12
 	virtual bool IsFlagSet_009AF168(uint32_t flag);   // 13
 	virtual uint32_t GetFlags_009AF168();   // 14
-	virtual void SetDefaultFont_009AF168(cIGZFont_009AF168 *font);   // 15
-	virtual cIGZFont_009AF168 * GetDefaultFont_009AF168();   // 16
+	virtual void SetDefaultFont_009AF168(cIGZFont *font);   // 15
+	virtual cIGZFont * GetDefaultFont_009AF168();   // 16
 	virtual bool SetDefaultFontColor_009AF168(uint32_t color, uint32_t index);   // 17
 	virtual bool GetDefaultFontColor_009AF168(uint32_t *color, uint32_t index);   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count);   // 19
@@ -522,7 +447,7 @@ protected:
 	int32_t recentColumn;   // +0x15C
 	int32_t recentRow;   // +0x160
 	cIGZBuffer *backgroundBitmap;   // +0x164
-	cIGZMessageTarget_009AF168 *ownerDrawTarget;   // +0x168
+	cIGZMessageTarget *ownerDrawTarget;   // +0x168
 	uint8_t pad16C[28];
 	int32_t extraKind;   // +0x188
 	int32_t selectionRuleA;   // +0x18C
@@ -531,12 +456,12 @@ protected:
 	int32_t defaultTextAlignment;   // +0x198
 	uint8_t pad19C[72];
 	cGridCellMap_009AF168 cells;   // +0x1E4
-	cIGZFont_009AF168 * defaultFont;   // +0x208
+	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
 	uint8_t pad224[68];
 	cIGZUnknown * extraObject;   // +0x268
-	cIGZWinScrollbar_009AF168 *scrollBarV;   // +0x26C
-	cIGZWinScrollbar_009AF168 *scrollBarH;   // +0x270
+	cIGZWinScrollbar *scrollBarV;   // +0x26C
+	cIGZWinScrollbar *scrollBarH;   // +0x270
 	cIGZUnknown * scrollImageV;   // +0x274
 	cIGZUnknown * scrollImageH;   // +0x278
 	cRZRect scrollAreaV;   // +0x27C
@@ -555,8 +480,8 @@ enum { kGridNoColor = 0x40000000 };
 // the paint record are set once before the heading loops, although the record is passed to this function in every pass.
 inline void cGZWinGrid_009AF168::CalcCellDrawingParams(cRZString *text, cGridCellPaint_009AF168 *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
 {
-	cIGZFont_009AF168 *font = cell->format->font;
-	int32_t height = font->CharHeight(text->Data(), text->Strlen());
+	cIGZFont *font = cell->format->font;
+	int32_t height = font->CharHeight(const_cast<char *>(text->Data()), text->Strlen());
 	uint8_t alignV = cell->format->alignV;
 	if (alignV == 3)
 		*vertical = 1;
@@ -784,7 +709,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 			cRZRect clip = columnRect;
 			int32_t colorA, colorB;
 			CalcCellDrawingParams(&heading, &paint, &columnRect, &vertical, &colorA, &colorB);
-			headingFormat.font->DrawTextParagraph(member68, columnRect, heading.c_str(), heading.size(), vertical, colorA, colorB, &clip, 0);
+			headingFormat.font->DrawTextParagraph(member68, columnRect, const_cast<char *>(heading.c_str()), heading.size(), vertical, colorA, colorB, &clip, 0);
 		}
 	}
 	if (flags & 0x10)
@@ -815,7 +740,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 			cRZRect clip = rowRect;
 			int32_t colorA, colorB;
 			CalcCellDrawingParams(&heading, &paint, &rowRect, &vertical, &colorA, &colorB);
-			headingFormat.font->DrawTextParagraph(member68, rowRect, heading.c_str(), heading.size(), vertical, colorA, colorB, &clip, 0);
+			headingFormat.font->DrawTextParagraph(member68, rowRect, const_cast<char *>(heading.c_str()), heading.size(), vertical, colorA, colorB, &clip, 0);
 		}
 	}
 

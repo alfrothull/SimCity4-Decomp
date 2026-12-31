@@ -4,9 +4,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
-#define SLOTS4_006BC150(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16_006BC150(a) SLOTS4_006BC150(a##0) SLOTS4_006BC150(a##1) SLOTS4_006BC150(a##2) SLOTS4_006BC150(a##3)
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4PropManager.h"
 
 void *GameNew_006BC150(uint32_t size);   // 0x005E55E0
 void GameDelete_006BC150(void *p);       // 0x005E5620
@@ -77,25 +77,6 @@ public:
 	int field_0x10_006BC150, field_0x14_006BC150, field_0x18_006BC150;
 	int field_0x1c;
 };
-class cISC4Zot_006BC150
-{
-public:
-	virtual void vfn_0x00_006BC150();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4ZotManager_006BC150   // TODO(names): the object that the city returns at +0x8c
-{
-public:
-	SLOTS16_006BC150(vfn_a) SLOTS4_006BC150(vfn_b) SLOTS4_006BC150(vfn_c) SLOTS4_006BC150(vfn_d) virtual void vfn_0x70_006BC150();
-	virtual void Remove(cISC4Zot_006BC150 *zot);   // +0x74
-};
-class cISC4City_006BC150
-{
-public:
-	SLOTS16_006BC150(vfn_a) SLOTS16_006BC150(vfn_b) virtual void vfn_0x80_006BC150(); virtual void vfn_0x84_006BC150(); virtual void vfn_0x88_006BC150();
-	virtual cISC4ZotManager_006BC150 *vfn_0x8c();   // +0x8c
-};
 
 class cSC4LandfillZone_006BC150
 {
@@ -114,9 +95,9 @@ public:
 	char pad_0x31[7];
 	float mLevel;                         // +0x38
 	char pad_0x3c[8];
-	cRZAutoRefCount<cISC4Zot_006BC150> mZot;       // +0x44
+	cRZAutoRefCount<cISC4Occupant> mZot;       // +0x44
 	char pad_0x48[0x14];
-	cISC4City_006BC150 *mCity;                     // +0x5c
+	cISC4City *mCity;                     // +0x5c
 };
 
 #pragma code_seg(".text$006BC150")
@@ -126,9 +107,9 @@ void cSC4LandfillZone_006BC150::AddRegionToZone(cSC4CellRegion_006BC150 *region)
 	{
 		if (mCity)
 		{
-			cISC4ZotManager_006BC150 *manager = mCity->vfn_0x8c();
+			cISC4PropManager *manager = mCity->GetPropManager();
 			if (manager)
-				manager->Remove(mZot);
+				manager->RemovePropA(mZot);
 		}
 		mZot = 0;
 	}

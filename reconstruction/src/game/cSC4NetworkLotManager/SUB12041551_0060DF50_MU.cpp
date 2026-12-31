@@ -1,4 +1,5 @@
 //@@block 0060DF50
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +7,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #define M(T,o) (*(T*)((char*)this+(o)))
-struct Vec3_0060DF50 { float x, y, z; };
 struct It { void* node; void* tbl; };
 struct Map_0060DF50 {
   short FUN_0060d170(It*, int*);
@@ -29,7 +29,7 @@ struct Filter_0060DF50 : Unk_0060DF50 {
 struct Net_0060DF50 : Unk_0060DF50 { V16 V16 V4 V1 virtual char Dir(); V4 V4 V4 V1 V1 V1 virtual float H(float, float); };
 struct NetSlope_0060DF50 : Unk_0060DF50 { V4 V4 V1 virtual unsigned Flags(); };
 struct Occ_0060DF50 : Unk_0060DF50 {};
-struct Xf_0060DF50 { V4 V4 V1 virtual void SetPos(Vec3_0060DF50*); };
+struct Xf_0060DF50 { V4 V4 V1 virtual void SetPos(cS3DVector3*); };
 struct Fx_0060DF50 : Unk_0060DF50 { virtual Xf_0060DF50* Get(); V1 V1 virtual void SetName(const char*); virtual void On(int); virtual void Off(int); };
 struct Dr_0060DF50 { V16 V4 virtual void Add(Xf_0060DF50*, int); virtual void Rem(Xf_0060DF50*, int, int); };
 struct NM_0060DF50 { V16 V16 virtual char Find(Occ_0060DF50**, int, int, Filter_0060DF50*); };
@@ -64,7 +64,7 @@ void LM_0060DF50::DoRoad(int x, int z, char on)
             if (FUN_0090ddf1_0060DF50()->Get(0x2977aa49, 0x9820792, &fx))
             {
                 bool rail = false;
-                Vec3_0060DF50 pos;
+                cS3DVector3 pos;
                 DAT_00b43cec_0060DF50->CellToWorld(x, z, &pos.x, &pos.z);
                 pos.y = DAT_00b43cf4_0060DF50->Alt(pos.x, pos.z);
                 Ref_0060DF50<Occ_0060DF50> occ;

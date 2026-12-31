@@ -1,6 +1,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageTarget2.h"
 #define SLOT_0042EFA0(n) virtual void vfn_##n() = 0;
 #define SLOT4_0042EFA0(n) SLOT_0042EFA0(n##0) SLOT_0042EFA0(n##4) SLOT_0042EFA0(n##8) SLOT_0042EFA0(n##c)
 class cISC4Occupant_0042EFA0 : public cIGZUnknown              // the interface names are guesses
@@ -9,7 +10,7 @@ public:
 	SLOT_0042EFA0(0x0c) SLOT4_0042EFA0(0x1) SLOT4_0042EFA0(0x2) SLOT4_0042EFA0(0x3) SLOT4_0042EFA0(0x4) SLOT4_0042EFA0(0x5) SLOT4_0042EFA0(0x6) SLOT4_0042EFA0(0x7) SLOT4_0042EFA0(0x8) SLOT4_0042EFA0(0x9) SLOT_0042EFA0(0xa0)
 	virtual void vfn_0xa4(uint32_t value) = 0;        // +0xa4
 };
-class cIGZMessage2_0042EFA0 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	SLOT_0042EFA0(0x0c)
@@ -63,20 +64,15 @@ public:
 	bool IsSwitchPresent(const cIGZString &name) const;   // 0x00913EC2
 	char pad_0x04[0x38];
 };
-class cIGZMessageTarget2_0042EFA0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_0042EFA0 *message) = 0;   // +0x0c
-};
 class cSC4MySimAgentSimulatorBase_0042EFA0
 {
 public:
 	virtual void vfn_base_0x00_0042EFA0();
 };
-class cSC4MySimAgentSimulator_0042EFA0 : public cSC4MySimAgentSimulatorBase_0042EFA0, public cIGZMessageTarget2_0042EFA0
+class cSC4MySimAgentSimulator_0042EFA0 : public cSC4MySimAgentSimulatorBase_0042EFA0, public cIGZMessageTarget2
 {
 public:
-	virtual bool DoMessage(cIGZMessage2_0042EFA0 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 	void vfn_42eae0_0042EFA0(uint32_t);                        // 0x0042EAE0
 	void vfn_42e7f0_0042EFA0(uint32_t, uint32_t);              // 0x0042E7F0
 	void vfn_42e880_0042EFA0(uint32_t, uint32_t);              // 0x0042E880
@@ -84,12 +80,12 @@ public:
 	void vfn_42e750_0042EFA0(uint32_t);                        // 0x0042E750
 	void vfn_42e6f0_0042EFA0(uint32_t);                        // 0x0042E6F0
 	void vfn_42eab0_0042EFA0();                                // 0x0042EAB0
-	void vfn_42e640_0042EFA0(cIGZMessage2_0042EFA0 *message);           // 0x0042E640
+	void vfn_42e640_0042EFA0(cIGZMessage2 *message);           // 0x0042E640
 	void vfn_42e7a0_0042EFA0(uint32_t, uint32_t);              // 0x0042E7A0
 	void vfn_42e840_0042EFA0(uint32_t, uint32_t);              // 0x0042E840
 };
 #pragma code_seg(".text$0042EFA0")
-bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2_0042EFA0 *message)
+bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{

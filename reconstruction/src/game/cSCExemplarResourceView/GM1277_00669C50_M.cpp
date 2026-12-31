@@ -1,10 +1,10 @@
+#include "cRZTimer.h"
 //@@block 00669C50
 struct G13Pri { virtual void p(); };
 struct G13Z { virtual void z(); };
 struct G13Mb { G13Mb(); char pad_0xad[0x60]; };
-struct G13Mc { G13Mc(int); char pad_0xad[0x18]; };
 struct G13Net : G13Pri, G13Z {
-	bool f8; int fc; G13Mb m10; G13Mc m70; int f88;
+	bool f8; int fc; G13Mb m10; cRZTimer m70; int f88;
 	G13Net();
 	virtual void p(); virtual void z();
 };

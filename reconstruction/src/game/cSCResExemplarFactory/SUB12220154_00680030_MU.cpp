@@ -1,6 +1,10 @@
 #include <string>
 #include <map>
 #include "gzcom.h"
+#include "cIGZPersistDBSerialRecord.h"
+#include "cIGZPersistResource.h"
+#include "cISCResExemplar.h"
+#include "cISCResExemplarCohort.h"
 
 #define SC4_MODEL_RZSTRING_NV
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
@@ -39,7 +43,6 @@ public:
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-
 
 class cRZString : public cIGZString, public std::string
 {
@@ -103,7 +106,7 @@ protected:
 #include <stdio.h>
 #pragma function(sprintf)
 
-struct sResourceKey { uint32_t type, group, instance; sResourceKey() : type(0), group(0), instance(0) {} };
+struct cGZPersistResourceKey { uint32_t type, group, instance; cGZPersistResourceKey() : type(0), group(0), instance(0) {} };
 
 class cIGZVariant
 {
@@ -168,23 +171,8 @@ class cISCKeyProperty                                           // interface 0xe
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual sResourceKey GetKey();                              // +0x18
+	virtual cGZPersistResourceKey GetKey();                              // +0x18
 };
-class cIGZPersistDBSerialRecord
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual bool SetFieldUint8(const void *data, uint32_t size); // +0x70
-	virtual bool SetFieldUint8_2(bool value);                      // +0x74
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual bool SetFieldUint32(uint32_t value);                // +0x94
-	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0();
-	virtual bool SetFieldResKey(const sResourceKey &key);          // +0xc4
-	virtual bool SetFieldVariant(cIGZVariant *value);           // +0xc8
-};
-class cISCResExemplarCohort { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual cISCResExemplarCohort *GetParent(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void GetKey(sResourceKey &key); };   // +0x18, +0x2c
-class cIGZPersistResource { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual uint32_t GetType(); };   // +0x14
-class cISCResExemplar { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual cISCResExemplarCohort *GetCohort(); };   // +0x24
 struct sPropertyEntry { uint32_t id; cISCProperty *property; };
 class cSCResExemplar : public cISCResExemplar, public cIGZPersistResource
 {
@@ -276,12 +264,12 @@ static __declspec(noinline) int TrimTrailingZeros(char *text, int length)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0067C590")
-static bool WriteKeyText(cIGZPersistDBSerialRecord &record, const cRZString &name, const sResourceKey &key)
+static bool WriteKeyText(cIGZPersistDBSerialRecord &record, const cRZString &name, const cGZPersistResourceKey &key)
 {
 	char buffer[512];
 	uint32_t type = key.type, instance = key.instance, group = key.group;
 	int length = sprintf(buffer, "%s=Key:{0x%08x,0x%08x,0x%08x}\r\n", name.c_str(), group, instance, type);
-	record.SetFieldUint8(buffer, length);
+	record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 	return true;
 }
 #pragma code_seg(".text$0067C5E0")
@@ -289,7 +277,7 @@ static bool WriteUint32Text(cIGZPersistDBSerialRecord &record, const cRZString &
 {
 	char buffer[512];
 	int length = sprintf(buffer, "%s=0x%08x\r\n", name.c_str(), value);
-	record.SetFieldUint8(buffer, length);
+	record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 	return true;
 }
 #pragma code_seg(".text$0067CDD0")
@@ -298,165 +286,165 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 	char buffer[2048];
 	char text[128];
 	int length = sprintf(buffer, "0x%08x:{\"%s\"}=", id, name.c_str());
-	record.SetFieldUint8(buffer, length);
+	record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 	uint32_t count = value->GetCount();
 	switch (value->GetType())
 	{
 	case 1:
 		length = sprintf(buffer, "Bool:%d:{%s", count, *value->AsBool() ? "True" : "False");
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 2:
 		length = sprintf(buffer, "Uint8:%d:{0x%02x", count, *value->AsUint8());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 3:
 		length = sprintf(buffer, "Sint8:%d:{0x%02x", count, *value->AsSint8());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 4:
 		length = sprintf(buffer, "Uint16:%d:{0x%04x", count, *value->AsUint16());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 5:
 		length = sprintf(buffer, "Sint16:%d:{0x%04x", count, *value->AsSint16());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 6:
 		length = sprintf(buffer, "Uint32:%d:{0x%08x", count, *value->AsUint32());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 7:
 		length = sprintf(buffer, "Sint32:%d:{0x%08x", count, *value->AsSint32());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 8:
 	{
 		uint64_t number = *value->AsUint64();
 		length = sprintf(buffer, "Uint64:%d:{0x%08x%08x", count, static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 	}
 		break;
 	case 9:
 	{
 		uint64_t number = *value->AsUint64();
 		length = sprintf(buffer, "Sint64:%d:{0x%08x%08x", count, static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 	}
 		break;
 	case 10:
 		TrimTrailingZeros(text, sprintf(text, "%f", *value->AsFloat32()));
 		length = sprintf(buffer, "Float32:%d:{%s", count, text);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	case 0x8001:
 		length = sprintf(buffer, "Bool:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "%s,", value->RefBool()[i] ? "True" : "False");
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "%s", value->RefBool()[i] ? "True" : "False");
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8002:
 		length = sprintf(buffer, "Uint8:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%02x,", value->RefUint8()[i]);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "0x%02x", value->RefUint8()[i]);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8003:
 		length = sprintf(buffer, "Sint8:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%02x,", value->RefSint8()[i]);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "0x%02x", value->RefSint8()[i]);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8004:
 		length = sprintf(buffer, "Uint16:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%04x,", value->RefUint16()[i]);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "0x%04x", value->RefUint16()[i]);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8005:
 		length = sprintf(buffer, "Sint16:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%04x,", value->RefSint16()[i]);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "0x%04x", value->RefSint16()[i]);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8006:
 		length = sprintf(buffer, "Uint32:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%08x,", value->RefUint32()[i]);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "0x%08x", value->RefUint32()[i]);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8007:
 		length = sprintf(buffer, "Sint32:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%08x,", value->RefSint32()[i]);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			length = sprintf(buffer, "0x%08x", value->RefSint32()[i]);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8008:
 		length = sprintf(buffer, "Uint64:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
@@ -464,16 +452,16 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			{
 				uint64_t number = value->RefUint64()[i];
 				length = sprintf(buffer, "%08x%08x,", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			uint64_t number = value->RefUint64()[i];
 			length = sprintf(buffer, "0x%08x%08x", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x8009:
 		length = sprintf(buffer, "Sint64:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
@@ -481,16 +469,16 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			{
 				uint64_t number = value->RefSint64()[i];
 				length = sprintf(buffer, "%08x%08x,", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			uint64_t number = value->RefSint64()[i];
 			length = sprintf(buffer, "0x%08x%08x", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x800a:
 		length = sprintf(buffer, "Float32:%d:{", count);
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		if (count != 0)
 		{
 			uint32_t i;
@@ -498,11 +486,11 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			{
 				TrimTrailingZeros(text, sprintf(text, "%f", value->RefFloat32()[i]));
 				length = sprintf(buffer, "%s,", text);
-				record.SetFieldUint8(buffer, length);
+				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
 			TrimTrailingZeros(text, sprintf(text, "%f", value->RefFloat32()[i]));
 			length = sprintf(buffer, "%s", text);
-			record.SetFieldUint8(buffer, length);
+			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
 		break;
 	case 0x800e:
@@ -510,12 +498,12 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 		cRZString string;
 		value->GetString(&string);
 		length = sprintf(buffer, "String:%d:{\"%s\"", 0, string.c_str());
-		record.SetFieldUint8(buffer, length);
+		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
 	}
 	}
 	length = sprintf(buffer, "}\r\n");
-	record.SetFieldUint8(buffer, length);
+	record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 	return true;
 }
 #pragma code_seg(".text$00680030")
@@ -525,10 +513,10 @@ bool cSCResExemplarFactory::SerialWrite(cIGZPersistResource &resource, cIGZPersi
 	if (resource.GetType() == 0x6534284a)
 	{
 		cSCResExemplar &exemplar = static_cast<cSCResExemplar &>(resource);
-		sResourceKey parentKey;
+		cGZPersistResourceKey parentKey;
 		if (!textMode)
 		{
-			ok = record.SetFieldUint8(kBinaryExemplarTag, sizeof(kBinaryExemplarTag));
+			ok = record.SetFieldUint8(reinterpret_cast<unsigned char *>(const_cast<char *>(kBinaryExemplarTag)), sizeof(kBinaryExemplarTag));
 			if (ok)
 			{
 				cISCResExemplarCohort *parent = exemplar.GetCohort();
@@ -552,7 +540,7 @@ bool cSCResExemplarFactory::SerialWrite(cIGZPersistResource &resource, cIGZPersi
 							{
 								if (ok)
 								{
-									ok = record.SetFieldUint8_2(true);
+									ok = record.SetFieldUint8(true);
 									if (ok)
 										ok = record.SetFieldResKey(keyProperty->GetKey());
 								}
@@ -560,7 +548,7 @@ bool cSCResExemplarFactory::SerialWrite(cIGZPersistResource &resource, cIGZPersi
 							}
 							else if (ok)
 							{
-								ok = record.SetFieldUint8_2(false);
+								ok = record.SetFieldUint8(false);
 								if (ok)
 									ok = record.SetFieldVariant(property->GetPropertyValue());
 							}
@@ -571,7 +559,7 @@ bool cSCResExemplarFactory::SerialWrite(cIGZPersistResource &resource, cIGZPersi
 		}
 		else
 		{
-			ok = record.SetFieldUint8("EQZT1###\r\n", 10);
+			ok = record.SetFieldUint8(reinterpret_cast<unsigned char *>(const_cast<char *>("EQZT1###\r\n")), 10);
 			if (ok)
 			{
 				cISCResExemplarCohort *parent = exemplar.GetCohort();
@@ -634,11 +622,11 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 	{
 		char binaryTag[8] = { 'C', 'Q', 'Z', 'B', '1', '#', '#', '#' };
 		char textTag[10] = { 'C', 'Q', 'Z', 'T', '1', '#', '#', '#', '\r', '\n' };
-		sResourceKey parentKey;
+		cGZPersistResourceKey parentKey;
 		cSCResExemplarCohort &cohort = static_cast<cSCResExemplarCohort &>(resource);
 		if (!textMode)
 		{
-			ok = record.SetFieldUint8(binaryTag, sizeof(binaryTag));
+			ok = record.SetFieldUint8(reinterpret_cast<unsigned char *>(binaryTag), sizeof(binaryTag));
 			if (ok)
 			{
 				cISCResExemplarCohort *parent = cohort.GetParent();
@@ -662,7 +650,7 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 					{
 						if (ok)
 						{
-							ok = record.SetFieldUint8_2(true);
+							ok = record.SetFieldUint8(true);
 							if (ok)
 								ok = record.SetFieldResKey(keyProperty->GetKey());
 						}
@@ -670,7 +658,7 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 					}
 					else if (ok)
 					{
-						ok = record.SetFieldUint8_2(false);
+						ok = record.SetFieldUint8(false);
 						if (ok)
 							ok = record.SetFieldVariant(property->GetPropertyValue());
 					}
@@ -679,7 +667,7 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 		}
 		else
 		{
-			ok = record.SetFieldUint8(textTag, sizeof(textTag));
+			ok = record.SetFieldUint8(reinterpret_cast<unsigned char *>(textTag), sizeof(textTag));
 			if (ok)
 			{
 				cISCResExemplarCohort *parent = cohort.GetParent();

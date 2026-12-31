@@ -7,6 +7,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4ZoneManager.h"
 
 template <class T> class cISCGrid_004CD820
 {
@@ -38,16 +39,8 @@ public:
 	virtual void vfn_0x78_004CD820(); virtual void vfn_0x7c_004CD820();
 	virtual cISC4DemandMaps_004CD820 *GetDemand(int purpose);             // +0x80
 };
-class cISC4ZoneManager_004CD820                                           // 0xB43D14
-{
-public:
-	virtual void vfn_0x00_004CD820(); virtual void vfn_0x04_004CD820(); virtual void vfn_0x08_004CD820(); virtual void vfn_0x0c_004CD820(); virtual void vfn_0x10_004CD820();
-	virtual void vfn_0x14_004CD820(); virtual void vfn_0x18_004CD820(); virtual void vfn_0x1c_004CD820(); virtual void vfn_0x20_004CD820(); virtual void vfn_0x24_004CD820();
-	virtual void vfn_0x28_004CD820(); virtual void vfn_0x2c_004CD820();
-	virtual int GetZoneType(int x, int z);                           // +0x30
-};
 extern cISC4DemandSimulator_004CD820 *gDemandSimulator_004CD820;
-extern cISC4ZoneManager_004CD820 *gZoneManager_004CD820;
+extern cISC4ZoneManager *gZoneManager_004CD820;
 #pragma code_seg(".text$004CD820")
 void DescribeDemand_004CD820(int x, int z, cRZString &description)
 {

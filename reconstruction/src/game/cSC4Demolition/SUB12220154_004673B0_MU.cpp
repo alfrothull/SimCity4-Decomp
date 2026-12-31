@@ -1,11 +1,9 @@
 //@@block 004673B0
 #include <algorithm>
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4EffectsManager.h"
 
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-struct cS3DVector3_004672E0 { float x, y, z; cS3DVector3_004672E0(); };         // 0x409670
 struct cISCPropertyHolder_004672E0;
 
 struct cS3DBoundingBox_004672E0
@@ -52,14 +50,8 @@ struct cISC4Effect_004672E0
 	virtual void vfn_0x10_004672E0(); virtual void vfn_0x14_004672E0(); virtual void vfn_0x18_004672E0(); virtual void vfn_0x1c_004672E0(); virtual void vfn_0x20_004672E0();
 	virtual bool AttachTo(cISC4Occupant_004672E0 *occupant);   // +0x24
 	virtual void vfn_0x28_004672E0();
-	virtual void SetVectors(int id, const cS3DVector3_004672E0 *values, int count);   // +0x2c
+	virtual void SetVectors(int id, const cS3DVector3 *values, int count);   // +0x2c
 	virtual void SetValues(int id, const void *values, int count);           // +0x30
-};
-struct cISC4EffectsManager_004672E0
-{
-	virtual void vfn_0x00_004672E0(); virtual void vfn_0x04_004672E0(); virtual void vfn_0x08_004672E0(); virtual void vfn_0x0c_004672E0(); virtual void vfn_0x10_004672E0();
-	virtual void vfn_0x14_004672E0();
-	virtual bool CreateVisualEffect(uint32_t group, uint32_t id, cISC4Effect_004672E0 **out);   // +0x18
 };
 struct cISC4DemolitionSource_004672E0
 {
@@ -76,7 +68,7 @@ struct cSC4View_004672E0
 {
 	char pad_0x00[0x154];
 	float zoomScale;                                  // +0x154
-	void ScreenToWorldRay(int x, int y, cS3DVector3_004672E0 *first, cS3DVector3_004672E0 *second);   // 0x7F9080
+	void ScreenToWorldRay(int x, int y, cS3DVector3 *first, cS3DVector3 *second);   // 0x7F9080
 };
 struct cSC4GraphicsOptions_004672E0 { char pad_0x00[0x15c]; float smallestEffectExtent; };
 struct cSC4OptionsOwner_004672E0 { char pad_0x00[0x24]; cSC4GraphicsOptions_004672E0 *options; };
@@ -87,7 +79,7 @@ extern uint32_t gMediumEffectExtent_004672E0;                  // 0xB07F40
 extern uint32_t gLargeEffectExtent_004672E0;                   // 0xB07F44
 extern const float gEffectValues_004672E0[3];                  // 0xB215EC
 extern cSC4OptionsOwner_004672E0 *gOptionsOwner_004672E0;               // 0xB43CC4
-extern cISC4EffectsManager_004672E0 *gEffectsManager_004672E0;          // 0xB43D1C
+extern cISC4EffectsManager *gEffectsManager_004672E0;          // 0xB43D1C
 extern cSC4View_004672E0 *gView_004672E0;                               // 0xB43DD8
 
 #pragma code_seg(".text$004672E0")
@@ -166,14 +158,14 @@ void __stdcall DoDemolishOccupantEffect_004672E0(cISC4Occupant_004672E0 *occupan
 	cRZAutoRefCount<cISC4Effect_004672E0> effect;
 	do
 	{
-		gEffectsManager_004672E0->CreateVisualEffect(0x6a3589a0, effectId, &effect.p);
+		gEffectsManager_004672E0->CreateVisualEffect(0x6a3589a0, effectId, reinterpret_cast<cISC4VisualEffect **>(&effect.p));
 		if (effect.p)
 		{
 			if (effect->AttachTo(occupant))
 			{
 				if (atCursor)
 				{
-					cS3DVector3_004672E0 ray[2];
+					cS3DVector3 ray[2];
 					gView_004672E0->ScreenToWorldRay(cursorX, cursorY, &ray[0], &ray[1]);
 					effect->SetVectors(9, ray, 2);
 				}

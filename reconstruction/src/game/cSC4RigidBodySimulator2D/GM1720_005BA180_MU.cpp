@@ -2,21 +2,11 @@
 // The bodies of both callees are visible here because the original compiler saw them: the caller's stack slots depend on it.
 #include <math.h>
 #pragma intrinsic(fabs)
-struct Vec2_005BA2F0
-{
-	float x, y;
-	Vec2_005BA2F0() {}
-	Vec2_005BA2F0(float x_, float y_) : x(x_), y(y_) {}
-	Vec2_005BA2F0(const Vec2_005BA2F0 &o) : x(o.x), y(o.y) {}
-	Vec2_005BA2F0 &operator=(const Vec2_005BA2F0 &o) { x = o.x; y = o.y; return *this; }
-	Vec2_005BA2F0 operator-(const Vec2_005BA2F0 &o) const { return Vec2_005BA2F0(x - o.x, y - o.y); }
-	Vec2_005BA2F0 operator-() const { return Vec2_005BA2F0(-x, -y); }
-	Vec2_005BA2F0 operator+(const Vec2_005BA2F0 &o) const { return Vec2_005BA2F0(x + o.x, y + o.y); }
-	Vec2_005BA2F0 operator*(float f) const { return Vec2_005BA2F0(x * f, y * f); }
-	Vec2_005BA2F0 Perp() const { return Vec2_005BA2F0(-y, x); }
-};
-inline float Dot_005BA2F0(Vec2_005BA2F0 a, Vec2_005BA2F0 b) { return a.x * b.x + a.y * b.y; }
-inline float DotReference_005BA2F0(const Vec2_005BA2F0 &a, const Vec2_005BA2F0 &b) { return a.x * b.x + a.y * b.y; }
+#include "cS3DVector2.h"
+
+inline cS3DVector2 Perp(const cS3DVector2 &v) { return cS3DVector2(-v.y, v.x); }
+inline float Dot_005BA2F0(cS3DVector2 a, cS3DVector2 b) { return a.x * b.x + a.y * b.y; }
+inline float DotReference_005BA2F0(const cS3DVector2 &a, const cS3DVector2 &b) { return a.x * b.x + a.y * b.y; }
 struct Rotation2_005BA2F0
 {
 	float c, s;
@@ -31,55 +21,55 @@ struct Rotation2_005BA2F0
 		s = sine;
 		return *this;
 	}
-	Vec2_005BA2F0 AxisX() const { Vec2_005BA2F0 r; r.x = c; r.y = s; return r; }
-	Vec2_005BA2F0 AxisY() const { Vec2_005BA2F0 r; r.x = -s; r.y = c; return r; }
+	cS3DVector2 AxisX() const { cS3DVector2 r; r.x = c; r.y = s; return r; }
+	cS3DVector2 AxisY() const { cS3DVector2 r; r.x = -s; r.y = c; return r; }
 };
 inline Rotation2_005BA2F0 operator*(Rotation2_005BA2F0 a, const Rotation2_005BA2F0 &b) { return a *= b; }
 struct Body2_005BA2F0
 {
-	Vec2_005BA2F0 position;          // +0x0
-	Vec2_005BA2F0 velocity;          // +0x8
+	cS3DVector2 position;          // +0x0
+	cS3DVector2 velocity;          // +0x8
 	char pad_0x10[0xc];
 	float spin;             // +0x1c
-	Vec2_005BA2F0 halfSize;          // +0x20
+	cS3DVector2 halfSize;          // +0x20
 	char pad_0x28[0x6c - 0x28];
 	Rotation2_005BA2F0 rotation;     // +0x6c
 };
-inline Vec2_005BA2F0 operator*(const Rotation2_005BA2F0 &r, const Vec2_005BA2F0 &v) { return Vec2_005BA2F0(r.c * v.x - r.s * v.y, r.s * v.x + r.c * v.y); }
+inline cS3DVector2 operator*(const Rotation2_005BA2F0 &r, const cS3DVector2 &v) { return cS3DVector2(r.c * v.x - r.s * v.y, r.s * v.x + r.c * v.y); }
 // The corner of other that lies deepest in body along axis.
 // (0x005BA080, defined in SUB12270351_005BA080_MU.cpp)
-inline Vec2_005BA2F0 FindDeepestCorner_005BA2F0(const Body2_005BA2F0 *body, const Vec2_005BA2F0 &axis, const Body2_005BA2F0 *other)
+inline cS3DVector2 FindDeepestCorner_005BA2F0(const Body2_005BA2F0 *body, const cS3DVector2 &axis, const Body2_005BA2F0 *other)
 {
 	float distance = DotReference_005BA2F0(other->position - body->position, axis);
 	float width = other->halfSize.x;
-	Vec2_005BA2F0 across = other->rotation.AxisX() * width;
+	cS3DVector2 across = other->rotation.AxisX() * width;
 	float height = other->halfSize.y;
-	Vec2_005BA2F0 along = other->rotation.AxisY() * height;
+	cS3DVector2 along = other->rotation.AxisY() * height;
 	if (DotReference_005BA2F0(across, axis) * distance > 0.0f)
 		across = -across;
 	if (DotReference_005BA2F0(along, axis) * distance > 0.0f)
 		along = -along;
-	Vec2_005BA2F0 corner = across + other->position + along;
+	cS3DVector2 corner = across + other->position + along;
 	return corner;
 }
 
 // The velocity of b against a at a point both bodies touch.
 #pragma code_seg(".text$005BA180")
-Vec2_005BA2F0 RelativeVelocity_005BA2F0(const Body2_005BA2F0 *a, const Body2_005BA2F0 *b, const Vec2_005BA2F0 &point)
+cS3DVector2 RelativeVelocity_005BA2F0(const Body2_005BA2F0 *a, const Body2_005BA2F0 *b, const cS3DVector2 &point)
 {
-	Vec2_005BA2F0 armA = point - a->position;
-	Vec2_005BA2F0 armB = point - b->position;
-	Vec2_005BA2F0 velocityA = a->velocity + armA.Perp() * a->spin;
-	Vec2_005BA2F0 velocityB = b->velocity + armB.Perp() * b->spin;
-	Vec2_005BA2F0 velocity = velocityB - velocityA;
+	cS3DVector2 armA = point - a->position;
+	cS3DVector2 armB = point - b->position;
+	cS3DVector2 velocityA = a->velocity + Perp(armA) * a->spin;
+	cS3DVector2 velocityB = b->velocity + Perp(armB) * b->spin;
+	cS3DVector2 velocity = velocityB - velocityA;
 	return velocity;
 }
 #pragma code_seg()
 
 #pragma code_seg(".text$005BA2F0")
-bool __cdecl TestForCollision_005BA2F0(const Body2_005BA2F0 *a, const Body2_005BA2F0 *b, Vec2_005BA2F0 *normal, Vec2_005BA2F0 *point)
+bool __cdecl TestForCollision_005BA2F0(const Body2_005BA2F0 *a, const Body2_005BA2F0 *b, cS3DVector2 *normal, cS3DVector2 *point)
 {
-	Vec2_005BA2F0 offset;
+	cS3DVector2 offset;
 	Rotation2_005BA2F0 turn;
 	offset = a->rotation.Inverse() * (b->position - a->position);
 	turn = a->rotation.Inverse() * b->rotation;
@@ -91,12 +81,12 @@ bool __cdecl TestForCollision_005BA2F0(const Body2_005BA2F0 *a, const Body2_005B
 		return false;
 	if (fabsf(Dot_005BA2F0(turn.AxisY(), offset)) - (fabsf(turn.AxisY().x) * a->halfSize.x + (float)fabsf(turn.AxisY().y) * a->halfSize.y + b->halfSize.y) > 0.0f)
 		return false;
-	Vec2_005BA2F0 corner0 = FindDeepestCorner_005BA2F0(a, a->rotation.AxisX(), b);
-	Vec2_005BA2F0 corner1 = FindDeepestCorner_005BA2F0(a, a->rotation.AxisY(), b);
-	Vec2_005BA2F0 corner2 = FindDeepestCorner_005BA2F0(b, b->rotation.AxisX(), a);
-	Vec2_005BA2F0 corner3 = FindDeepestCorner_005BA2F0(b, b->rotation.AxisY(), a);
+	cS3DVector2 corner0 = FindDeepestCorner_005BA2F0(a, a->rotation.AxisX(), b);
+	cS3DVector2 corner1 = FindDeepestCorner_005BA2F0(a, a->rotation.AxisY(), b);
+	cS3DVector2 corner2 = FindDeepestCorner_005BA2F0(b, b->rotation.AxisX(), a);
+	cS3DVector2 corner3 = FindDeepestCorner_005BA2F0(b, b->rotation.AxisY(), a);
 	float nearest = 1e37f;
-	Vec2_005BA2F0 axis;
+	cS3DVector2 axis;
 	if (fabsf(Dot_005BA2F0(corner0 - a->position, a->rotation.AxisY())) <= a->halfSize.y)
 	{
 		float depth = Dot_005BA2F0(corner0 - a->position, a->rotation.AxisX());

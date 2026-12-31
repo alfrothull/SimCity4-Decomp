@@ -4,32 +4,16 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
 #include "cIGZWinMessageFilter.h"
-typedef unsigned int uint32_t;
+#include "cIGZMessageTarget2.h"
+#include "cIGZWinBtn.h"
+#include "cISC4City.h"
+#include "cISC4View3DWin.h"
 
 bool FilterTutorialMessage_007F58E0(const cGZMessage &message);   // 0x0043F530, name inferred
 
-class cIGZWinBtn_007F58E0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007F58E0();
-	virtual bool GetBtnFlag(long flag) const;            // 0x10
-	virtual void SetBtnFlag(long flag, bool on);         // 0x14
-};
 bool SetButtonState_007F58E0(cIGZWin *window, uint32_t id, bool pressed);   // 0x009AFE69, name inferred
 
-class cISC4City_007F58E0
-{
-public:
-	virtual void vfn_0x00_007F58E0(); virtual void vfn_0x04_007F58E0(); virtual void vfn_0x08_007F58E0(); virtual void vfn_0x0c_007F58E0(); virtual void vfn_0x10_007F58E0(); virtual void vfn_0x14();
-	virtual void vfn_0x18_007F58E0(); virtual void vfn_0x1c_007F58E0(); virtual void vfn_0x20_007F58E0(); virtual void vfn_0x24_007F58E0(); virtual void vfn_0x28_007F58E0(); virtual void vfn_0x2c_007F58E0();
-	virtual void vfn_0x30_007F58E0(); virtual void vfn_0x34_007F58E0(); virtual void vfn_0x38_007F58E0(); virtual void vfn_0x3c_007F58E0(); virtual void vfn_0x40_007F58E0(); virtual void vfn_0x44_007F58E0();
-	virtual void vfn_0x48_007F58E0(); virtual void vfn_0x4c_007F58E0(); virtual void vfn_0x50_007F58E0(); virtual void vfn_0x54_007F58E0();
-	virtual bool GetEstablished() const;                 // 0x58
-};
-extern cISC4City_007F58E0 *DAT_00b43cec_007F58E0;
+extern cISC4City *DAT_00b43cec_007F58E0;
 
 class cMainMenuWinProc_007F58E0
 {
@@ -41,31 +25,7 @@ public:
 	virtual void vfn_0x14();
 };
 
-class cISC4View3DWin_007F58E0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007F58E0(); virtual void vfn_0x10_007F58E0(); virtual void vfn_0x14(); virtual void vfn_0x18_007F58E0(); virtual void vfn_0x1c_007F58E0(); virtual void vfn_0x20_007F58E0();
-	virtual void vfn_0x24_007F58E0(); virtual void vfn_0x28_007F58E0(); virtual void vfn_0x2c_007F58E0(); virtual void vfn_0x30_007F58E0(); virtual void vfn_0x34_007F58E0(); virtual void vfn_0x38_007F58E0();
-	virtual void vfn_0x3c_007F58E0(); virtual void vfn_0x40_007F58E0(); virtual void vfn_0x44_007F58E0(); virtual void vfn_0x48_007F58E0(); virtual void vfn_0x4c_007F58E0(); virtual void vfn_0x50_007F58E0();
-	virtual void vfn_0x54_007F58E0(); virtual void vfn_0x58_007F58E0(); virtual void vfn_0x5c_007F58E0(); virtual void vfn_0x60_007F58E0(); virtual void vfn_0x64_007F58E0(); virtual void vfn_0x68_007F58E0();
-	virtual void vfn_0x6c_007F58E0(); virtual void vfn_0x70_007F58E0(); virtual void vfn_0x74_007F58E0(); virtual void vfn_0x78_007F58E0(); virtual void vfn_0x7c_007F58E0(); virtual void vfn_0x80_007F58E0();
-	virtual void vfn_0x84_007F58E0(); virtual void vfn_0x88_007F58E0(); virtual void vfn_0x8c_007F58E0(); virtual void vfn_0x90_007F58E0(); virtual void vfn_0x94_007F58E0(); virtual void vfn_0x98_007F58E0();
-	virtual void vfn_0x9c_007F58E0(); virtual void vfn_0xa0_007F58E0(); virtual void vfn_0xa4_007F58E0(); virtual void vfn_0xa8_007F58E0(); virtual void vfn_0xac_007F58E0(); virtual void vfn_0xb0_007F58E0();
-	virtual void vfn_0xb4_007F58E0(); virtual void vfn_0xb8_007F58E0(); virtual void vfn_0xbc_007F58E0(); virtual void vfn_0xc0_007F58E0(); virtual void vfn_0xc4_007F58E0(); virtual void vfn_0xc8_007F58E0();
-	virtual void vfn_0xcc_007F58E0(); virtual void vfn_0xd0_007F58E0(); virtual void vfn_0xd4_007F58E0(); virtual void vfn_0xd8_007F58E0(); virtual void vfn_0xdc_007F58E0(); virtual void vfn_0xe0_007F58E0();
-	virtual void vfn_0xe4_007F58E0(); virtual void vfn_0xe8_007F58E0();
-	virtual void CloseSecondaryMenu();                   // 0xec
-};
-class cIGZMessageTarget2_007F58E0
-{
-public:
-	virtual void vfn_0x00_p04_007F58E0();
-};
-
-class cSC4View3DWin_007F58E0 : public cISC4View3DWin_007F58E0, public cIGZMessageTarget2_007F58E0, public cIGZWinMessageFilter   // TODO(layout): the base at +0x0c is missing
+class cSC4View3DWin_007F58E0 : public cISC4View3DWin, public cIGZMessageTarget2, public cIGZWinMessageFilter   // TODO(layout): the base at +0x0c is missing
 {
 public:
 	virtual bool DoMessage(cIGZWin *window, cGZMessage &message);
@@ -151,7 +111,7 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 					cSC4View3DWin_007F58E0 *view = this;
 					bool shown = false;
 					{
-						cRZAutoRefCount<cIGZWinBtn_007F58E0> button;
+						cRZAutoRefCount<cIGZWinBtn> button;
 						if (view->mainWindow->GetChildAsRecursive(0x4988bc6a, 0x8810, reinterpret_cast<void **>(&button.p)))
 							shown = button->GetBtnFlag(1);
 					}
@@ -167,7 +127,7 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 					cSC4View3DWin_007F58E0 *view = this;
 					bool shown = false;
 					{
-						cRZAutoRefCount<cIGZWinBtn_007F58E0> button;
+						cRZAutoRefCount<cIGZWinBtn> button;
 						if (view->mainWindow->GetChildAsRecursive(0x8988bc94, 0x8810, button.AsPPVoid()))
 							shown = button->GetBtnFlag(1);
 					}
@@ -180,7 +140,7 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 					cSC4View3DWin_007F58E0 *view = this;
 					bool shown = false;
 					{
-						cRZAutoRefCount<cIGZWinBtn_007F58E0> button;
+						cRZAutoRefCount<cIGZWinBtn> button;
 						if (view->mainWindow->GetChildAsRecursive(0xc988bc79, 0x8810, reinterpret_cast<void **>(&button.p)))
 						{
 							shown = button->GetBtnFlag(1);

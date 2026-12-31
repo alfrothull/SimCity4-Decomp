@@ -1,13 +1,19 @@
 #include <vector>
 #include <math.h>
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
 #pragma intrinsic(sqrt)
+#include "cRZRandom.h"
+#include "cISC4City.h"
+#include "cISC4NeighborConnection.h"
+#include "cISC4NeighborsSimulator.h"
+#include "cISC4Occupant.h"
+#include "cISC4TrafficSimulator.h"
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 extern const float DAT_00b0a18c_005710A0;   // 1.0f
 extern float DAT_00b22a80_005710A0;         // fill value of an unset vector component
@@ -26,11 +32,6 @@ struct cS3DVector3_005710A0
 	// codegen-only: __forceinline because plain inline leaves two calls here; the original expands both
 	__forceinline void Normalize() { float inverse = DAT_00b0a18c_005710A0 / (float)sqrt(x * x + y * y + z * z); x *= inverse; y *= inverse; z *= inverse; }
 };
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 
 // assignment is a call in the original (0x005447B0)
 template <class T> class cRZAutoRefCount
@@ -43,14 +44,11 @@ public:
 };
 typedef std::vector<uint8_t> cRoute_005710A0;   // one direction per step
 
-class cISC4Occupant_005710A0 : public cIGZUnknown
-{
-};
 class cSC4Watercraft_005710A0
 {
 public:
 	bool IsNeighborConnectionAllowed();            // 0x00566DA0
-	void SetRoute(cRoute_005710A0 route, cISC4Occupant_005710A0 *pier);   // 0x0056F510, keeps a reference to the pier
+	void SetRoute(cRoute_005710A0 route, cISC4Occupant *pier);   // 0x0056F510, keeps a reference to the pier
 	void SetWaitTime(float time)
 	{
 		field_0x2b4 = time;
@@ -77,61 +75,30 @@ public:
 	V4 V1 V1
 	virtual int GetBehavior() = 0;                                                                           // +0xec
 };
-class cISC4City_005710A0
-{
-public:
-	V64 V16 V4 V4 V4 V1
-	virtual int CellCountX() = 0;                                             // +0x174
-	virtual int CellCountZ() = 0;                                             // +0x178
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
-};
-class cISC4NeighborConnection_005710A0 : public cIGZUnknown
-{
-public:
-	V1 V1 V1
-	virtual void GetConnectionCell(int *cellX, int *cellZ) = 0;   // +0x18
-};
 // list of smart pointers, constructor and destructor are calls in the original
 struct cNeighborConnectionList_005710A0
 {
 	struct cNode_005710A0
 	{
 		cNode_005710A0 *next, *prev;
-		cRZAutoRefCount<cISC4NeighborConnection_005710A0> connection;
+		cRZAutoRefCount<cISC4NeighborConnection> connection;
 	};
 	cNeighborConnectionList_005710A0();    // 0x004124F0
 	~cNeighborConnectionList_005710A0();   // 0x00411F80
 	cNode_005710A0 *head;
 };
-class cISC4NeighborsSimulator_005710A0
-{
-public:
-	V16 V1
-	virtual void GetConnectionsOfType(int network, cNeighborConnectionList_005710A0 *connections) = 0;   // +0x44
-};
-class cISC4TrafficSimulator_005710A0
-{
-public:
-	V16 V16 V1
-	virtual bool GetWaterRoute(int fromX, int fromZ, int toX, int toZ, cRoute_005710A0 *route) = 0;   // +0x84
-};
-class cRZRandomMT_005710A0
-{
-public:
-	double Rand();   // 0x00913A29
-};
 class cIGZMessageTarget2_005710A0;
 
-extern cISC4City_005710A0 *DAT_00b43cec_005710A0;
-extern cISC4NeighborsSimulator_005710A0 *DAT_00b43d8c_005710A0;
-extern cISC4TrafficSimulator_005710A0 *DAT_00b43da8_005710A0;
-extern cRZRandomMT_005710A0 *DAT_00b22a78_005710A0;
+extern cISC4City *DAT_00b43cec_005710A0;
+extern cISC4NeighborsSimulator *DAT_00b43d8c_005710A0;
+extern cISC4TrafficSimulator *DAT_00b43da8_005710A0;
+extern cRZRandomSuper *DAT_00b22a78_005710A0;
 extern int DAT_00b0a164_005710A0;   // cells next to the map's edge where no boat may start
 
 struct cDispatchRequest_005710A0
 {
 	int field_0x00;
-	cRZAutoRefCount<cISC4Occupant_005710A0> pier;          // 0x04
+	cRZAutoRefCount<cISC4Occupant> pier;          // 0x04
 	cRZAutoRefCount<cSC4Watercraft_005710A0> watercraft;   // 0x08
 };
 
@@ -142,7 +109,7 @@ public:
 	virtual cISC4Automaton_005710A0 *CreateAutomaton_005710A0(uint32_t group, const cS3DVector3_005710A0 &position, uint32_t flags,
 		const cGZPersistResourceKey &key, cIGZMessageTarget2_005710A0 *target, uint8_t arg5, const cS3DVector3_005710A0 *direction);   // +0x3c
 
-	bool GetStart_005710A0(cISC4Occupant_005710A0 *pier, cS3DVector3_005710A0 *position, cS3DVector3_005710A0 *direction, int arg3);   // 0x00568CE0
+	bool GetStart_005710A0(cISC4Occupant *pier, cS3DVector3_005710A0 *position, cS3DVector3_005710A0 *direction, int arg3);   // 0x00568CE0
 	bool Launch(cDispatchRequest_005710A0 *request, int arg1, uint32_t group);
 };
 #pragma code_seg(".text$005710A0")
@@ -154,7 +121,7 @@ bool cSC4WatercraftManager_005710A0::Launch(cDispatchRequest_005710A0 *request, 
 	if (!GetStart_005710A0(request->pier, &position, &direction, 0))
 		return false;
 	int cellX, cellZ;
-	DAT_00b43cec_005710A0->PositionToCell(position[0], position[2], &cellX, &cellZ);
+	DAT_00b43cec_005710A0->PositionToCell(position[0], position[2], cellX, cellZ);
 	if (cellX < DAT_00b0a164_005710A0 || cellX > DAT_00b43cec_005710A0->CellCountX() - DAT_00b0a164_005710A0 ||
 	    cellZ < DAT_00b0a164_005710A0 || cellZ > DAT_00b43cec_005710A0->CellCountZ() - DAT_00b0a164_005710A0)
 		return false;
@@ -191,20 +158,20 @@ bool cSC4WatercraftManager_005710A0::Launch(cDispatchRequest_005710A0 *request, 
 		automaton->PushState(0x4e, 0, -1.0f, 0, 0, 0, 0);
 		float duration = 30000.0f;
 		if (DAT_00b22a78_005710A0)
-			duration = ((float)DAT_00b22a78_005710A0->Rand() + 1.0f) * 30000.0f;
+			duration = ((float)DAT_00b22a78_005710A0->RandomDoubleUniform() + 1.0f) * 30000.0f;
 		automaton->PushState(0x4c, 0, duration, 0, 0, 0, 0);
 
 		int startX, startZ;
-		DAT_00b43cec_005710A0->PositionToCell(position[0], position[2], &startX, &startZ);
+		DAT_00b43cec_005710A0->PositionToCell(position[0], position[2], startX, startZ);
 		cNeighborConnectionList_005710A0 connections;
-		DAT_00b43d8c_005710A0->GetConnectionsOfType(9, &connections);
+		DAT_00b43d8c_005710A0->GetConnectionsOfType(9, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborConnection> > &>(connections));
 		for (cNeighborConnectionList_005710A0::cNode_005710A0 *node = connections.head->next; node != connections.head; node = node->next)
 		{
 			if (node->connection)
 			{
 				cRoute_005710A0 route;
 				int edgeX, edgeZ;
-				node->connection->GetConnectionCell(&edgeX, &edgeZ);
+				node->connection->GetConnectionCell(edgeX, edgeZ);
 				if (edgeX < 0)
 					edgeX++;
 				if (edgeX == DAT_00b43cec_005710A0->CellCountX())
@@ -213,7 +180,7 @@ bool cSC4WatercraftManager_005710A0::Launch(cDispatchRequest_005710A0 *request, 
 					edgeZ++;
 				if (edgeZ == DAT_00b43cec_005710A0->CellCountZ())
 					edgeZ--;
-				if (request->watercraft && DAT_00b43da8_005710A0->GetWaterRoute(startX, startZ, edgeX, edgeZ, &route))
+				if (request->watercraft && DAT_00b43da8_005710A0->GetWaterRoute(startX, startZ, edgeX, edgeZ, reinterpret_cast<std::vector<unsigned char> &>(route)))
 				{
 					request->watercraft->SetRoute(route, request->pier);
 					hasRoute = true;

@@ -1,28 +1,23 @@
 #include <map>
 #include <set>
 #include <vector>
-class cISC4DepartmentBudget_00691D00 {
-public:
-	virtual bool QueryInterface(unsigned long iid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
+#include "cISC4DepartmentBudget.h"
 // TODO(layout): only the set of department ids at +0x2C is known.
 struct DepartmentGroup_00691D00 {
 	char pad_0x00[0x2C];
 	std::set<unsigned> departments;
 };
-typedef std::map<unsigned, cISC4DepartmentBudget_00691D00 *> DepartmentMap_00691D00;
+typedef std::map<unsigned, cISC4DepartmentBudget *> DepartmentMap_00691D00;
 typedef std::map<unsigned, DepartmentGroup_00691D00> GroupMap_00691D00;
 class cSC4BudgetSimulator_00691D00 {
 public:
-	void GetDepartmentBudgetsInGroup(unsigned group, std::vector<cISC4DepartmentBudget_00691D00 *> &budgets);
+	void GetDepartmentBudgetsInGroup(unsigned group, std::vector<cISC4DepartmentBudget *> &budgets);
 	char pad_0x00[0x54];
 	DepartmentMap_00691D00 departments;   // +0x54
 	GroupMap_00691D00 groups;             // +0x60
 };
 #pragma code_seg(".text$00691D00")
-void cSC4BudgetSimulator_00691D00::GetDepartmentBudgetsInGroup(unsigned group, std::vector<cISC4DepartmentBudget_00691D00 *> &budgets)
+void cSC4BudgetSimulator_00691D00::GetDepartmentBudgetsInGroup(unsigned group, std::vector<cISC4DepartmentBudget *> &budgets)
 {
 	budgets.clear();
 	GroupMap_00691D00::iterator it = groups.find(group);
@@ -35,7 +30,7 @@ void cSC4BudgetSimulator_00691D00::GetDepartmentBudgetsInGroup(unsigned group, s
 			DepartmentMap_00691D00::iterator found = departments.find(id);
 			if (found != departments.end())
 			{
-				cISC4DepartmentBudget_00691D00 *budget = (*found).second;
+				cISC4DepartmentBudget *budget = (*found).second;
 				budget->AddRef();
 				budgets.push_back(budget);
 			}

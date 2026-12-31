@@ -4,18 +4,13 @@
 #include <vector>
 #include <math.h>
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gListAllocService_0048E460;   // 0xB207E4
 
@@ -53,7 +48,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
-struct cISC4Occupant { virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
 struct Cell { int x, z; Cell() {} Cell(int x_, int z_) : x(x_), z(z_) {} };
 struct cISC4OccupantManager
@@ -62,27 +56,12 @@ struct cISC4OccupantManager
 	virtual void GetOccupants(OccupantList &occupants, const Cell &first, const Cell &last, int type, int filter);   // +0xa0
 };
 
-class cRZCriticalSection
-{
-public:
-	virtual void vfn_0x00();
-	virtual void Lock();
-	virtual void Unlock();
-	void *section;
-};
 class cRZAutoLock
 {
 public:
 	cRZAutoLock(cRZCriticalSection &section) : lock(section) { lock.Lock(); }
 	~cRZAutoLock() { lock.Unlock(); }
 	cRZCriticalSection &lock;
-};
-class cSpinTimer
-{
-public:
-	void Start();                    // 0x89058F
-	uint32_t GetElapsedTime();       // 0x890198
-	char pad_0x00[0x18];
 };
 struct cResponseCurve
 {
@@ -161,8 +140,8 @@ struct cSC4ModelBackgroundLoader
 	bool paused;                     // +0x28
 	bool postWhenLoaded;             // +0x29
 	char pad_0x2a[6];
-	cSpinTimer stepTimer;            // +0x30
-	cSpinTimer timer;                // +0x48
+	cRZTimer stepTimer;            // +0x30
+	cRZTimer timer;                // +0x48
 	char pad_0x60[8];
 	bool quit;                       // +0x68
 	cRZCriticalSection lock;         // +0x6c
@@ -246,7 +225,7 @@ int cSC4ModelBackgroundLoader::Run()
 	{
 		{
 		cRZAutoLock hold(lock);
-		stepTimer.Start();
+		stepTimer.Restart();
 		float budget = budgetCurve.Evaluate(0.0f);
 		bool canContinue = true;
 		while (!tasks.empty() && !paused && canContinue)

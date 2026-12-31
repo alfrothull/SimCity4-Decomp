@@ -5,13 +5,12 @@
 #include <algorithm>
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
+#include "cIGZMessageServer.h"
+#include "cISC4App.h"
+#include "cISC4Occupant.h"
 
 // List allocator on the game's allocator service (as in submissions/match/0048D800.cpp).
-struct cIGZFramework {
-	virtual void vfn_0x00_006E1C90(); virtual void vfn_0x04_006E1C90(); virtual void vfn_0x08_006E1C90(); virtual void vfn_0x0c_006E1C90(); virtual void vfn_0x10_006E1C90();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006E1C90 {
 	virtual void vfn_0x00_006E1C90(); virtual void vfn_0x04_006E1C90(); virtual void vfn_0x08_006E1C90();
@@ -59,13 +58,6 @@ template <class T, class U> inline bool operator!=(const ListAlloc_006E1C90<T> &
 #define SLOT_006E1C90(n) virtual void vfn_0x##n();
 #define SLOT4_006E1C90(n) SLOT_006E1C90(n##0) SLOT_006E1C90(n##4) SLOT_006E1C90(n##8) SLOT_006E1C90(n##c)
 
-class cISC4Occupant_006E1C90
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 class cGZMessage
 {
 public:
@@ -83,48 +75,35 @@ public:
 
 	char pad_0x04[0x28];                             // TODO(layout): only the size (0x2c) is known
 };
-class cIGZMessageServer_006E1C90
-{
-public:
-	SLOT4_006E1C90(0)
-	virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
-};
-class cISC4SituationManager_006E1C90   // TODO(layout): the interface name is not known
+class cISCLua
 {
 public:
 	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2)
-	virtual void EndSituation(const cRZString &name, cISC4Occupant_006E1C90 *occupant);   // +0x30
+	virtual void EndSituation(const cRZString &name, cISC4Occupant *occupant);   // +0x30
 };
-class cISC4App_006E1C90
-{
-public:
-	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2) SLOT4_006E1C90(3) SLOT4_006E1C90(4) SLOT4_006E1C90(5) SLOT4_006E1C90(6) SLOT4_006E1C90(7) SLOT4_006E1C90(8) SLOT4_006E1C90(9) SLOT4_006E1C90(a)
-	SLOT_006E1C90(b0) SLOT_006E1C90(b4) SLOT_006E1C90(b8)
-	virtual cISC4SituationManager_006E1C90 *GetLuaInterpreter();       // +0xbc
-};
-extern cISC4App_006E1C90 *gSC4App_006E1C90;                            // 0x00B43CEC
+extern cISC4App *gSC4App_006E1C90;                            // 0x00B43CEC
 extern const char *kJailbreakSituation_006E1C90;              // 0x00B0D3F4, "jailbreak"
 
-typedef std::list<cISC4Occupant_006E1C90 *, ListAlloc_006E1C90<cISC4Occupant_006E1C90 *> > tOccupantList_006E1C90;
+typedef std::list<cISC4Occupant *, ListAlloc_006E1C90<cISC4Occupant *> > tOccupantList_006E1C90;
 class cSC4PoliceSimulator_006E1C90   // TODO(layout)
 {
 public:
 	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2) SLOT4_006E1C90(3) SLOT4_006E1C90(4) SLOT4_006E1C90(5) SLOT4_006E1C90(6) SLOT4_006E1C90(7) SLOT_006E1C90(80)
-	virtual bool IsJail_006E1C90(cISC4Occupant_006E1C90 *occupant);    // +0x84
+	virtual bool IsJail_006E1C90(cISC4Occupant *occupant);    // +0x84
 	SLOT_006E1C90(88) SLOT_006E1C90(8c) SLOT4_006E1C90(9) SLOT_006E1C90(a0)
-	virtual bool EndJailbreak(cISC4Occupant_006E1C90 *jail);  // +0xa4
+	virtual bool EndJailbreak(cISC4Occupant *jail);  // +0xa4
 
 	char pad_0x04[0x6c];
-	cIGZMessageServer_006E1C90 *messageServer;                // +0x70
+	cIGZMessageServer *messageServer;                // +0x70
 	char pad_0x74[0xf0];
 	tOccupantList_006E1C90 jailbreaks;                        // +0x164
 };
 #pragma code_seg(".text$006E1C90")
-bool cSC4PoliceSimulator_006E1C90::EndJailbreak(cISC4Occupant_006E1C90 *jail)
+bool cSC4PoliceSimulator_006E1C90::EndJailbreak(cISC4Occupant *jail)
 {
 	if (jail && IsJail_006E1C90(jail))
 	{
-		cISC4SituationManager_006E1C90 *situations = gSC4App_006E1C90->GetLuaInterpreter();
+		cISCLua *situations = gSC4App_006E1C90->GetLuaInterpreter();
 		if (situations)
 			situations->EndSituation(kJailbreakSituation_006E1C90, jail);
 		tOccupantList_006E1C90::iterator it = jailbreaks.begin();
@@ -141,7 +120,7 @@ bool cSC4PoliceSimulator_006E1C90::EndJailbreak(cISC4Occupant_006E1C90 *jail)
 			message->SetType(0x2a614892);
 			message->SetData1(this);
 			message->SetData2(jail);
-			messageServer->MessagePost(message, 0);
+			messageServer->MessagePost(*message, 0);
 			jailbreaks.erase(it);
 			jail->Release();
 			message->Release();

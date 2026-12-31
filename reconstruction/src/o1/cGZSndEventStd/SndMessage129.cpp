@@ -6,32 +6,10 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
-
-class cIGZSerializable : public cIGZUnknown
-{
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-};
-
-// Locks a critical section for its lifetime. The constructor (0x0048C9F0,
-// game code) stores a vtable pointer (0x00A8ED58), but the inlined destructor
-// never re-stores it, so here the vtable slot is a plain member.
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
+#include "cRZCriticalSection.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessage2Standard.h"
+#include "cIGZSerializable.h"
 
 class cRZMessagePool
 {
@@ -42,50 +20,6 @@ public:
 
 extern cRZCriticalSection gMessagePoolLock;
 extern cRZMessagePool gMessagePool;
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(const cIGZMessage2 &other) const = 0;
-	virtual bool operator<(const cIGZMessage2 &other) const = 0;
-};
-
-class cIGZMessage2Standard : public cIGZMessage2
-{
-public:
-	virtual bool GetHasData1() const = 0;
-	virtual uint32_t GetData1() const = 0;
-	virtual void *GetVoid1() const = 0;
-	virtual void SetData1(uint32_t data) = 0;
-	virtual void SetVoid1(void *data) = 0;
-	virtual bool GetHasData2() const = 0;
-	virtual uint32_t GetData2() const = 0;
-	virtual void *GetVoid2() const = 0;
-	virtual void SetData2(uint32_t data) = 0;
-	virtual void SetVoid2(void *data) = 0;
-	virtual bool GetHasData3() const = 0;
-	virtual uint32_t GetData3() const = 0;
-	virtual void *GetVoid3() const = 0;
-	virtual void SetData3(uint32_t data) = 0;
-	virtual void SetVoid3(void *data) = 0;
-	virtual bool GetHasData4() const = 0;
-	virtual uint32_t GetData4() const = 0;
-	virtual void *GetVoid4() const = 0;
-	virtual void SetData4(uint32_t data) = 0;
-	virtual void SetVoid4(void *data) = 0;
-	virtual bool GetHasString() const = 0;
-	virtual bool GetString(uint32_t iid, void **outPtr) = 0;
-	virtual void SetString(cIGZString *str) = 0;
-	virtual bool GetHasIGZUnknown() const = 0;
-	virtual cIGZUnknown *GetIGZUnknown() = 0;
-	virtual void SetIGZUnknown(cIGZUnknown *unknown) = 0;
-	virtual bool GetHasExtra() const = 0;
-	virtual bool GetExtra(uint32_t iid, void **outPtr) = 0;
-	virtual void SetExtra(cIGZSerializable *extra) = 0;
-};
 
 class cRZMessage2Standard : public cIGZMessage2Standard
 {
@@ -107,33 +41,33 @@ public:
 	virtual bool operator<(const cIGZMessage2 &other) const;
 
 	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
+	virtual void *GetData1() const;
 	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);
+	virtual void SetData1(void *ulData);
 	virtual void SetVoid1(void *data);
 	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
+	virtual void *GetData2() const;
 	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);
+	virtual void SetData2(void *ulData);
 	virtual void SetVoid2(void *data);
 	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
+	virtual void *GetData3() const;
 	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
+	virtual void SetData3(void *ulData);
 	virtual void SetVoid3(void *data);
 	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
+	virtual void *GetData4() const;
 	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
+	virtual void SetData4(void *ulData);
 	virtual void SetVoid4(void *data);
 	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
+	virtual bool GetString(uint32_t dwMaxLen, void **ppStringOut) const;
 	virtual void SetString(cIGZString *str);
 	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
+	virtual cIGZUnknown *GetIGZUnknown() const;
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);
 	virtual bool GetHasExtra() const;
-	virtual bool GetExtra(uint32_t iid, void **outPtr);
+	virtual bool GetExtra(uint32_t dwLen, void **ppOut) const;
 	virtual void SetExtra(cIGZSerializable *extra);
 
 protected:

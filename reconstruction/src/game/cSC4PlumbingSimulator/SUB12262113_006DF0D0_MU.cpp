@@ -6,76 +6,19 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRandom.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4DepartmentBudget.h"
+#include "cISC4LineItem.h"
 
-class cISC4CityPart_006DF0D0 : public cIGZUnknown
+class cISC4OccupantManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_006DF0D0();   // +0x0c
-};
-class cISC4LineItem_006DF0D0
-{
-public:
-	virtual void vfn_0x00_006DF0D0(); virtual void vfn_0x04_006DF0D0(); virtual void vfn_0x08_006DF0D0(); virtual void vfn_0x0c_006DF0D0();
-	virtual void vfn_0x10_006DF0D0(); virtual void vfn_0x14_006DF0D0(); virtual void vfn_0x18_006DF0D0();
-	virtual void SetName(uint32_t department, uint32_t lineItem);   // +0x1c
-};
-class cISC4DepartmentBudget_006DF0D0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006DF0D0(); virtual void vfn_0x10_006DF0D0();
-	virtual void SetDepartmentName(uint32_t group, uint32_t instance);   // +0x14
-	virtual void vfn_0x18_006DF0D0(); virtual void vfn_0x1c_006DF0D0(); virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0();
-	virtual void vfn_0x28_006DF0D0(); virtual void vfn_0x2c_006DF0D0(); virtual void vfn_0x30_006DF0D0();
-	virtual void SetMaxAllowedFundingPercentage(void *funding);   // +0x34
-	virtual void vfn_0x38_006DF0D0(); virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0();
-	virtual cISC4LineItem_006DF0D0 *CreateLineItem(uint32_t id, int kind);   // +0x44
-	virtual void vfn_0x48_006DF0D0();
-	virtual void vfn_0x4c(int value);   // +0x4c
-};
-class cISC4BudgetSimulator_006DF0D0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006DF0D0(); virtual void vfn_0x10_006DF0D0(); virtual void vfn_0x14_006DF0D0(); virtual void vfn_0x18_006DF0D0();
-	virtual void vfn_0x1c_006DF0D0(); virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0(); virtual void vfn_0x28_006DF0D0();
-	virtual void vfn_0x2c_006DF0D0(); virtual void vfn_0x30_006DF0D0(); virtual void vfn_0x34_006DF0D0(); virtual void vfn_0x38_006DF0D0();
-	virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0(); virtual void vfn_0x48_006DF0D0();
-	virtual void vfn_0x4c(); virtual void vfn_0x50_006DF0D0(); virtual void vfn_0x54_006DF0D0(); virtual void vfn_0x58_006DF0D0();
-	virtual void vfn_0x5c_006DF0D0(); virtual void vfn_0x60_006DF0D0();
-	virtual cISC4DepartmentBudget_006DF0D0 *CreateDepartmentBudget(uint32_t id, uint32_t group);   // +0x64
-	virtual void vfn_0x68_006DF0D0(); virtual void vfn_0x6c();
-	virtual cISC4DepartmentBudget_006DF0D0 *GetDepartment_006DF0D0(uint32_t id);   // +0x70
-};
-class cISC4City_006DF0D0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006DF0D0(); virtual void vfn_0x10_006DF0D0(); virtual void vfn_0x14_006DF0D0(); virtual void vfn_0x18_006DF0D0();
-	virtual void vfn_0x1c_006DF0D0(); virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0(); virtual void vfn_0x28_006DF0D0();
-	virtual void vfn_0x2c_006DF0D0(); virtual void vfn_0x30_006DF0D0(); virtual void vfn_0x34_006DF0D0(); virtual void vfn_0x38_006DF0D0();
-	virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0(); virtual void vfn_0x48_006DF0D0();
-	virtual void vfn_0x4c(); virtual void vfn_0x50_006DF0D0(); virtual void vfn_0x54_006DF0D0(); virtual void vfn_0x58_006DF0D0();
-	virtual void vfn_0x5c_006DF0D0(); virtual void vfn_0x60_006DF0D0(); virtual void vfn_0x64_006DF0D0(); virtual void vfn_0x68_006DF0D0();
-	virtual void vfn_0x6c(); virtual void vfn_0x70_006DF0D0(); virtual void vfn_0x74_006DF0D0(); virtual void vfn_0x78_006DF0D0();
-	virtual void vfn_0x7c_006DF0D0(); virtual void vfn_0x80_006DF0D0(); virtual void vfn_0x84_006DF0D0();
-	virtual cISC4CityPart_006DF0D0 *vfn_0x88();   // +0x88
-	virtual void vfn_0x8c_006DF0D0(); virtual void vfn_0x90_006DF0D0(); virtual void vfn_0x94_006DF0D0(); virtual void vfn_0x98_006DF0D0();
-	virtual void vfn_0x9c_006DF0D0(); virtual void vfn_0xa0_006DF0D0(); virtual void vfn_0xa4_006DF0D0(); virtual void vfn_0xa8_006DF0D0();
-	virtual void vfn_0xac_006DF0D0(); virtual void vfn_0xb0_006DF0D0(); virtual void vfn_0xb4_006DF0D0(); virtual void vfn_0xb8_006DF0D0();
-	virtual void vfn_0xbc_006DF0D0(); virtual void vfn_0xc0_006DF0D0(); virtual void vfn_0xc4_006DF0D0(); virtual void vfn_0xc8_006DF0D0();
-	virtual void vfn_0xcc_006DF0D0(); virtual void vfn_0xd0_006DF0D0(); virtual void vfn_0xd4_006DF0D0(); virtual void vfn_0xd8_006DF0D0();
-	virtual void vfn_0xdc_006DF0D0(); virtual void vfn_0xe0_006DF0D0(); virtual void vfn_0xe4_006DF0D0(); virtual void vfn_0xe8_006DF0D0();
-	virtual void vfn_0xec_006DF0D0(); virtual void vfn_0xf0_006DF0D0(); virtual void vfn_0xf4_006DF0D0();
-	virtual cISC4CityPart_006DF0D0 *vfn_0xf8();   // +0xf8
-	virtual void vfn_0xfc_006DF0D0(); virtual void vfn_0x100_006DF0D0(); virtual void vfn_0x104_006DF0D0();
-	virtual cISC4CityPart_006DF0D0 *vfn_0x108();   // +0x108
-	virtual void vfn_0x10c_006DF0D0(); virtual void vfn_0x110_006DF0D0(); virtual void vfn_0x114_006DF0D0(); virtual void vfn_0x118_006DF0D0();
-	virtual void vfn_0x11c_006DF0D0(); virtual void vfn_0x120_006DF0D0(); virtual void vfn_0x124_006DF0D0(); virtual void vfn_0x128_006DF0D0();
-	virtual void vfn_0x12c_006DF0D0(); virtual void vfn_0x130_006DF0D0(); virtual void vfn_0x134_006DF0D0(); virtual void vfn_0x138_006DF0D0();
-	virtual void vfn_0x13c_006DF0D0(); virtual void vfn_0x140_006DF0D0(); virtual void vfn_0x144_006DF0D0(); virtual void vfn_0x148_006DF0D0();
-	virtual void vfn_0x14c_006DF0D0(); virtual void vfn_0x150_006DF0D0(); virtual void vfn_0x154_006DF0D0(); virtual void vfn_0x158_006DF0D0();
-	virtual void vfn_0x15c_006DF0D0(); virtual void vfn_0x160_006DF0D0(); virtual void vfn_0x164_006DF0D0(); virtual void vfn_0x168_006DF0D0();
-	virtual void vfn_0x16c_006DF0D0(); virtual void vfn_0x170_006DF0D0();
-	virtual int CellCountX();   // +0x174
-	virtual int CellCountZ();   // +0x178
 };
 class cISC4SimGrid_006DF0D0 : public cIGZUnknown
 {
@@ -92,12 +35,6 @@ public:
 	virtual void vfn_0x68_006DF0D0();
 	virtual void vfn_0x6c(int value);   // +0x6c
 };
-class cIGZMessageServer2_006DF0D0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006DF0D0(); virtual void vfn_0x10_006DF0D0();
-	virtual void AddNotification(class cIGZMessageTarget2_006DF0D0 *target, uint32_t message);   // +0x14
-};
 class cISC4SerializationManager_006DF0D0
 {
 public:
@@ -106,25 +43,19 @@ public:
 	virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0(); virtual void vfn_0x28_006DF0D0(); virtual void vfn_0x2c_006DF0D0();
 	virtual void vfn_0x30_006DF0D0(); virtual void vfn_0x34_006DF0D0(); virtual void vfn_0x38_006DF0D0(); virtual void vfn_0x3c_006DF0D0();
 	virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0(); virtual void vfn_0x48_006DF0D0();
-	virtual void RegisterTarget(class cIGZMessageTarget2_006DF0D0 *target, int event, const cRZString &name, int version);   // +0x4c
+	virtual void RegisterTarget(class cIGZMessageTarget2 *target, int event, const cRZString &name, int version);   // +0x4c
 };
 class cISC4WaterSimulator_006DF0D0 : public cIGZUnknown
 {
 public:
 	virtual bool Init();   // +0x0c
 };
-class cIGZMessageTarget2_006DF0D0 : public cIGZUnknown
-{
-};
-class cIGZSerializable_006DF0D0 : public cIGZUnknown
-{
-};
 
 extern bool gPlumbingSimulatorCreated_006DF0D0;                     // 0x00B49B40
-extern cISC4City_006DF0D0 *gCity_006DF0D0;                                   // 0x00B43CEC
+extern cISC4City *gCity_006DF0D0;                                   // 0x00B43CEC
 extern cISC4SerializationManager_006DF0D0 *gSerializationManager_006DF0D0;   // 0x00B43D5C
-extern cIGZMessageServer2_006DF0D0 *gMessageServer_006DF0D0;                 // 0x00B43CCC
-extern cISC4BudgetSimulator_006DF0D0 *gBudgetSimulator_006DF0D0;             // 0x00B43D64
+extern cIGZMessageServer2 *gMessageServer_006DF0D0;                 // 0x00B43CCC
+extern cISC4BudgetSimulator *gBudgetSimulator_006DF0D0;             // 0x00B43D64
 void *AllocateObject_006DF0D0(size_t size);                         // 0x005E55E0
 void SetIdentityBits_006DF0D0(uint32_t *bits, int size);            // 0x00603E00
 
@@ -164,16 +95,6 @@ struct cSC4SimGrid_006DF0D0 : cSimGridInterface_006DF0D0, cSimGridSerializable_0
 	int field_0x38, field_0x3c, field_0x40;
 };
 
-class cRZRandom_006DF0D0
-{
-public:
-	cRZRandom_006DF0D0(uint32_t seed);   // 0x00913A5C
-	static void *operator new(size_t size) { return AllocateObject_006DF0D0(size); }
-
-private:
-	uint8_t pad_0x00[0x18];
-};
-
 struct cCellRect_006DF0D0
 {
 	cCellRect_006DF0D0() {}
@@ -200,7 +121,7 @@ private:
 	cCellRect_006DF0D0 bounds;   // +0x10
 };
 
-class cSC4PlumbingSimulator_006DF0D0 : public cISC4WaterSimulator_006DF0D0, public cIGZMessageTarget2_006DF0D0, public cIGZSerializable_006DF0D0
+class cSC4PlumbingSimulator_006DF0D0 : public cISC4WaterSimulator_006DF0D0, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	virtual bool Init();
@@ -211,12 +132,12 @@ private:
 	bool isActive;                       // +0x0c
 	bool isInitialized;                  // +0x0d
 	char pad_0x0e[0x18 - 0x0e];
-	cISC4City_006DF0D0 *city;                     // +0x18
-	cIGZMessageServer2_006DF0D0 *messageServer;   // +0x1c
-	cISC4CityPart_006DF0D0 *field_0x20;
-	cISC4CityPart_006DF0D0 *field_0x24;
-	cISC4CityPart_006DF0D0 *field_0x28;
-	cRZRandom_006DF0D0 *random;                   // +0x2c
+	cISC4City *city;                     // +0x18
+	cIGZMessageServer2 *messageServer;   // +0x1c
+	cISC4OccupantManager *field_0x20;
+	cISC4OccupantManager *field_0x24;
+	cISC4OccupantManager *field_0x28;
+	cRZRandom *random;                   // +0x2c
 	cISC4SimGrid_006DF0D0 *grid1;                 // +0x30
 	cISC4SimGrid_006DF0D0 *grid2;                 // +0x34
 	char pad_0x38[0x88 - 0x38];
@@ -225,7 +146,7 @@ private:
 	uint32_t *cellBits;                  // +0x94
 	int cellCountMax;                    // +0x98
 	char pad_0x9c[0xa4 - 0x9c];
-	cRZAutoRefCount<cISC4DepartmentBudget_006DF0D0> department;   // +0xa4
+	cRZAutoRefCount<cISC4DepartmentBudget> department;   // +0xa4
 	char pad_0xa8[0xc0 - 0xa8];
 	int field_0xc0;
 	bool field_0xc4;
@@ -246,20 +167,20 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		city->AddRef();
 	}
 	if (!random)
-		random = new cRZRandom_006DF0D0(-1);
+		random = new cRZRandom(-1);
 	if (!field_0x20)
 	{
-		field_0x20 = city->vfn_0x88();
+		field_0x20 = city->GetOccupantManager();
 		field_0x20->AddRef();
 	}
 	if (!field_0x24)
 	{
-		field_0x24 = city->vfn_0x108();
+		field_0x24 = reinterpret_cast<cISC4OccupantManager *>(city->GetPollutionSimulator());
 		field_0x24->AddRef();
 	}
 	if (!field_0x28)
 	{
-		field_0x28 = city->vfn_0xf8();
+		field_0x28 = reinterpret_cast<cISC4OccupantManager *>(city->GetNeighborsSimulator());
 		field_0x28->AddRef();
 	}
 	if (!isActive)
@@ -286,11 +207,11 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		{
 			department = gBudgetSimulator_006DF0D0->CreateDepartmentBudget(0xaa4014b4, 0x4a357eaf);
 			department->SetDepartmentName(0x6a3ff01c, 0x2a4937d3);
-			department->SetMaxAllowedFundingPercentage(funding);
+			department->SetMaxAllowedFundingPercentage(reinterpret_cast<const SC4Percentage &>(*funding));
 			department->CreateLineItem(2, 0)->SetName(0x6a3ff01c, 0x8a75f61e);
 		}
 		else
-			department->vfn_0x4c(1);
+			department->RemoveLineItem(1);
 	}
 	if (!isInitialized)
 	{

@@ -6,12 +6,7 @@
 
 #include <time.h>
 #include "cRZString.h"
-class cRZCriticalSection
-{
-public:
-	uint32_t Lock();     // 0x930B35
-	uint32_t Unlock();   // 0x930B6D
-};
+#include "cRZCriticalSection.h"
 struct CachedAddress_0081E020
 {
 	CachedAddress_0081E020(uint32_t a, uint32_t l) : address(a), lifetime(l), added(time(0)) {}

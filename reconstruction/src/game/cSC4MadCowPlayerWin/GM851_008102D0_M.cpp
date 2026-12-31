@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 008102D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -5,12 +6,11 @@
 #define V4 V1 V1 V1 V1
 struct O1_810 { V1 V1 virtual void Release(); V1 V1 virtual void F5(); };
 struct O2_810 { V4 V1 V1 V1 virtual bool F7(); V1 virtual void F9(); };
-struct Tmr_810 { void Reset(); };
 struct HE_810 { int a, b, c; };
 struct Cmp_810 { char c; };
 void __cdecl Adj_810(HE_810*, int, int, HE_810, Cmp_810);
 struct X_810 {
-    char pad_u1[0xe0]; Tmr_810 tm; char pad_0xe1[0x3f]; O1_810* m120; char pad_0x124[0x4c]; int m170; char pad_0x174[0xc];
+    char pad_u1[0xe0]; cRZTimer tm; char pad_0xe1[0x3f - 0x17]; O1_810* m120; char pad_0x124[0x4c]; int m170; char pad_0x174[0xc];
     HE_810* m180; HE_810* m184; char pad_0x188[4]; Cmp_810 m18c; char pad_0x18d[3]; O2_810* m190;
     void F();
 };

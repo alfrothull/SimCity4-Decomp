@@ -2,26 +2,14 @@
 #include <vector>
 #include <math.h>
 #include <string.h>
+#include "cGZPersistResourceKey.h"
 #pragma intrinsic(sqrt)
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cIGZPersistResourceManager.h"
+
 extern float DAT_00b46824_006537E0; // value of an unset component
-struct cS3DVector3_006537E0
-{
-	float x, y, z;
-	cS3DVector3_006537E0() : x(DAT_00b46824_006537E0), y(DAT_00b46824_006537E0), z(DAT_00b46824_006537E0) {}
-	cS3DVector3_006537E0(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	cS3DVector3_006537E0 &operator=(const cS3DVector3_006537E0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_006537E0 operator-(const cS3DVector3_006537E0 &other) const { return cS3DVector3_006537E0(x - other.x, y - other.y, z - other.z); }
-	float &operator[](int axis) { return (&x)[axis]; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-struct sPath_006537E0 { std::vector<cS3DVector3_006537E0> points; float length; };
+struct sPath_006537E0 { std::vector<cS3DVector3> points; float length; };
 typedef std::hash_map<int, sPath_006537E0> PathMap_006537E0;
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cSC4SubwayOccupant_006537E0;
 struct cISC4PathInfo_006537E0
 {
@@ -41,12 +29,7 @@ struct cISC4PathResource_006537E0
 	virtual void vfn_0x48_006537E0(); virtual void vfn_0x4c_006537E0(); virtual void vfn_0x50_006537E0(); virtual void vfn_0x54_006537E0(); virtual void vfn_0x58_006537E0(); virtual void vfn_0x5c_006537E0(); virtual void vfn_0x60_006537E0();
 	virtual cISC4PathInfo_006537E0 *CreatePathInfo(cSC4SubwayOccupant_006537E0 *occupant);   // +0x64
 };
-struct cIGZPersistResourceManager_006537E0
-{
-	virtual void vfn_0x00_006537E0(); virtual void vfn_0x04_006537E0(); virtual void vfn_0x08_006537E0();
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t a, void *factory);   // +0x0c
-};
-extern cIGZPersistResourceManager_006537E0 *gResourceManager_006537E0;            // 0xB45254
+extern cIGZPersistResourceManager *gResourceManager_006537E0;            // 0xB45254
 class cSC4SubwayOccupant_006537E0
 {
 public:
@@ -92,8 +75,8 @@ cISC4PathInfo_006537E0 *cSC4SubwayOccupant_006537E0::GetPathInfo()
 				{
 					sPath_006537E0 &path = it->second;
 					path.length = 0.0f;
-					cS3DVector3_006537E0 previous;
-					for (std::vector<cS3DVector3_006537E0>::iterator point = path.points.begin(); point != path.points.end(); ++point)
+					cS3DVector3 previous(DAT_00b46824_006537E0);
+					for (std::vector<cS3DVector3>::iterator point = path.points.begin(); point != path.points.end(); ++point)
 					{
 						(*point)[1] = GetAltitude_006537E0(point->x, point->z);
 						if (point != path.points.begin())

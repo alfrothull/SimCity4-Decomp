@@ -1,5 +1,6 @@
 //@@block 00706500
 #include <vector>
+#include "cISC4Lot.h"
 
 class cSC4LotConfiguration_00706500
 {
@@ -16,16 +17,6 @@ public:
 	virtual bool IsCompatibleWithWealthType(int wealth);
 	virtual void vfn_0x44_00706500(); virtual void vfn_0x48_00706500(); virtual void vfn_0x4c_00706500(); virtual void vfn_0x50_00706500();
 	virtual void GetRequiredRoads(std::vector<bool> &corners);
-};
-class cISC4Lot_00706500
-{
-public:
-	virtual void vfn_0x00_00706500(); virtual void vfn_0x04_00706500(); virtual void vfn_0x08_00706500(); virtual void vfn_0x0c_00706500();
-	virtual void vfn_0x10_00706500(); virtual void vfn_0x14_00706500(); virtual void vfn_0x18_00706500(); virtual void vfn_0x1c_00706500();
-	virtual void vfn_0x20_00706500(); virtual void vfn_0x24_00706500(); virtual void vfn_0x28_00706500(); virtual void vfn_0x2c_00706500();
-	virtual void vfn_0x30_00706500(); virtual void vfn_0x34_00706500(); virtual void vfn_0x38_00706500(); virtual void vfn_0x3c_00706500();
-	virtual void vfn_0x40_00706500(); virtual void vfn_0x44_00706500();
-	virtual float GetSlope();
 };
 class cISC4LotDeveloper_00706500
 {
@@ -149,7 +140,7 @@ extern cISC4AuraSimulator_00706500 *DAT_00b43d60_00706500;
 struct DevelopmentPlot_00706500
 {
 	int pad_0x00;
-	cISC4Lot_00706500 *lot;                      // +0x04
+	cISC4Lot *lot;                      // +0x04
 	int x;                              // +0x08
 	int z;                              // +0x0c
 	int pad_0x10;

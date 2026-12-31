@@ -3,27 +3,16 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
+#include "cRZDate.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZLanguageUtility.h"
 
 class cRZTime_007B93C0;
 class cIGZDate_007B93C0;
 class cGZDate_007B93C0;
 
-// cRZDate_007B93C0 and cGZDate_007B93C0 as in GZDate.cpp
-class cRZDate_007B93C0
-{
-public:
-	cRZDate_007B93C0();
-	cRZDate_007B93C0(uint32_t dateCode_007B93C0) : dateCode_007B93C0(dateCode_007B93C0) {}
-	uint32_t DayOfMonth() const;   // 0x912BEB
-	uint32_t Month() const;        // 0x91286F
-	uint32_t Year() const;         // 0x9128A3
-	virtual void NameOfDayString_007B93C0(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString_007B93C0(cRZString &out, uint32_t format) const;
-	virtual void DateString_007B93C0(cRZString &out, uint32_t format) const;
-protected:
-	uint32_t dateCode_007B93C0;
-};
+// cRZDate and cGZDate_007B93C0 as in GZDate.cpp
 
 class cIGZDate_007B93C0 : public cIGZUnknown
 {
@@ -73,13 +62,13 @@ public:
 	virtual int LeapYear_007B93C0(uint32_t year) = 0;
 };
 
-class cGZDate_007B93C0 : public cRZDate_007B93C0, public cIGZDate_007B93C0
+class cGZDate_007B93C0 : public cRZDate, public cIGZDate_007B93C0
 {
 public:
 	cGZDate_007B93C0();
 	cGZDate_007B93C0(const cIGZDate_007B93C0 &d);
 	cGZDate_007B93C0(const cGZDate_007B93C0 &d);
-	cGZDate_007B93C0(const cRZDate_007B93C0 &d);
+	cGZDate_007B93C0(const cRZDate &d);
 	cGZDate_007B93C0(uint32_t month, uint32_t day, uint32_t year);
 	cGZDate_007B93C0(uint32_t dateCode_007B93C0);
 	virtual ~cGZDate_007B93C0();   // 0x9128BF
@@ -139,44 +128,8 @@ protected:
 	uint32_t refCount;
 };
 
-class cRZFile
-{
-public:
-	cRZFile(const cIGZString &path);   // 0x918C00
-	~cRZFile();                        // 0x918C70
-	bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);   // 0x919B00
-	bool ReadWithCount(void *data, uint32_t &byteCount);   // 0x9192A9
-	bool Close();                      // 0x9188A5
-private:
-	char pad_0x00[0x80];
-};
-
-class cISC4LanguageUtility_007B93C0
-{
-public:
-	virtual void vfn_0x00_007B93C0(); virtual void vfn_0x04_007B93C0(); virtual void vfn_0x08_007B93C0(); virtual void vfn_0x0C_007B93C0();
-	virtual void vfn_0x10_007B93C0(); virtual void vfn_0x14_007B93C0(); virtual void vfn_0x18_007B93C0(); virtual void vfn_0x1C_007B93C0();
-	virtual void vfn_0x20_007B93C0(); virtual void vfn_0x24_007B93C0();
-	virtual bool MakeDateString(uint32_t month, uint32_t day, uint32_t year, cIGZString &out, uint32_t format);   // +0x28
-};
-class cIGZLanguageManager_007B93C0
-{
-public:
-	virtual void vfn_0x00_007B93C0(); virtual void vfn_0x04_007B93C0(); virtual void vfn_0x08_007B93C0(); virtual void vfn_0x0C_007B93C0();
-	virtual void vfn_0x10_007B93C0(); virtual void vfn_0x14_007B93C0(); virtual void vfn_0x18_007B93C0(); virtual void vfn_0x1C_007B93C0();
-	virtual void vfn_0x20_007B93C0(); virtual void vfn_0x24_007B93C0(); virtual void vfn_0x28_007B93C0(); virtual void vfn_0x2C_007B93C0();
-	virtual void vfn_0x30_007B93C0(); virtual void vfn_0x34_007B93C0(); virtual void vfn_0x38_007B93C0(); virtual void vfn_0x3C_007B93C0();
-	virtual void vfn_0x40_007B93C0(); virtual void vfn_0x44_007B93C0(); virtual void vfn_0x48_007B93C0(); virtual void vfn_0x4C_007B93C0();
-	virtual void vfn_0x50_007B93C0(); virtual void vfn_0x54_007B93C0(); virtual void vfn_0x58_007B93C0(); virtual void vfn_0x5C_007B93C0();
-	virtual void vfn_0x60_007B93C0(); virtual void vfn_0x64_007B93C0(); virtual void vfn_0x68_007B93C0(); virtual void vfn_0x6C_007B93C0();
-	virtual void vfn_0x70_007B93C0(); virtual void vfn_0x74_007B93C0(); virtual void vfn_0x78_007B93C0(); virtual void vfn_0x7C_007B93C0();
-	virtual void vfn_0x80_007B93C0(); virtual void vfn_0x84_007B93C0(); virtual void vfn_0x88_007B93C0(); virtual void vfn_0x8C_007B93C0();
-	virtual void vfn_0x90_007B93C0(); virtual void vfn_0x94_007B93C0();
-	virtual cISC4LanguageUtility_007B93C0 *GetLanguageUtility(uint32_t language);   // +0x98
-};
-
 extern "C" int __cdecl atoi(const char *text);
-cIGZLanguageManager_007B93C0 *RZGetLanguageManager_007B93C0();                                               // 0x913D7A
+cIGZLanguageManager *RZGetLanguageManager_007B93C0();                                               // 0x913D7A
 bool RZPathStem_007B93C0(const cIGZString &path, cIGZString &out, bool withExtension);              // 0x91A93D
 bool UnObfuscateData_007B93C0(const cRZString &in, cRZString &out);                                 // 0x7B7F20
 bool SC4LoadString_007B93C0(cIGZString &out, uint32_t group, uint32_t instance, const char *fallback);   // 0x603040
@@ -226,7 +179,7 @@ bool cSC4WinSnapshotAlbum_007B93C0::GetInformationOfStandardFile(const cRZString
 		line11 = data.SplitToken("\n");
 		if (version.compare(gInformationFileVersion_00B0DBF8_007B93C0) == 0)
 		{
-			cISC4LanguageUtility_007B93C0 *language = RZGetLanguageManager_007B93C0()->GetLanguageUtility(0);
+			cIGZLanguageUtility *language = RZGetLanguageManager_007B93C0()->GetLanguageUtility(0);
 			cRZString line;
 			cRZString format;
 			SC4LoadString_007B93C0(format, 0x6A231EAA, 0xEA946EFE, 0);
@@ -240,7 +193,7 @@ bool cSC4WinSnapshotAlbum_007B93C0::GetInformationOfStandardFile(const cRZString
 			information.push_back('\n');
 
 			SC4LoadString_007B93C0(format, 0x6A231EAA, 0xEA946EFC, 0);
-			cRZDate_007B93C0 date(atoi(dateNumber.c_str()));
+			cRZDate date(atoi(dateNumber.c_str()));
 			cGZDate_007B93C0 startDate;
 			cRZString dateText;
 			GetSimStartDate_007B93C0(startDate);

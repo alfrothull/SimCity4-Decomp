@@ -1,4 +1,7 @@
 #include <math.h>
+#include "cS3DMatrix3.h"
+#include "gzcom.h"
+
 extern float gOne_00B09978_0050A310;   // 0x00B09978, 1.0f
 
 struct cS3DVector2_0050A310
@@ -8,7 +11,7 @@ struct cS3DVector2_0050A310
 	cS3DVector2_0050A310(float ax, float az) : x(ax), z(az) {}
 	cS3DVector2_0050A310 &operator=(const cS3DVector2_0050A310 &o) { x = o.x; z = o.z; return *this; }
 	cS3DVector2_0050A310 operator*(float factor) const { return cS3DVector2_0050A310(x * factor, z * factor); }
-	// sum built term by term, as in the matched cS3DVector3_0050A310::Length copies (00545840, 006A0E50); one expression gives rel > 0
+	// sum built term by term, as in the matched cS3DVector3::Length copies (00545840, 006A0E50); one expression gives rel > 0
 	void Normalize()
 	{
 		float lengthSquared = x * x;
@@ -18,34 +21,16 @@ struct cS3DVector2_0050A310
 		z *= inverse;
 	}
 };
-struct cS3DVector3_0050A310
-{
-	float x, y, z;
-	cS3DVector3_0050A310() {}
-	cS3DVector3_0050A310(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	float &operator[](int i) { return (&x)[i]; }
-	cS3DVector3_0050A310 operator-(const cS3DVector3_0050A310 &o) const { return cS3DVector3_0050A310(x - o.x, y - o.y, z - o.z); }
-};
 struct cS3DBox3_0050A310
 {
-	cS3DVector3_0050A310 min, max;
+	cS3DVector3 min, max;
 	cS3DBox3_0050A310() : min(1.0f, 1.0f, 1.0f), max(0.0f, 0.0f, 0.0f) {}
-};
-struct cS3DMatrix3_0050A310 {
-    cS3DVector3_0050A310 rows[3];
-    void SetColumn_0050A310(int i, const cS3DVector3_0050A310 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-    void SetIdentity()
-    {
-        SetColumn_0050A310(0, cS3DVector3_0050A310(1.0f, 0.0f, 0.0f));
-        SetColumn_0050A310(1, cS3DVector3_0050A310(0.0f, 1.0f, 0.0f));
-        SetColumn_0050A310(2, cS3DVector3_0050A310(0.0f, 0.0f, 1.0f));
-    }
 };
 struct cS3DTransform_0050A310 {
     unsigned char changeCount;
     unsigned char changeFlags;
-    cS3DMatrix3_0050A310 rotation;    // +0x04
-    cS3DVector3_0050A310 position;    // +0x28
+    cS3DMatrix3 rotation;    // +0x04
+    cS3DVector3 position;    // +0x28
     float scale;             // +0x34
     void SetIdentity()
     {
@@ -71,13 +56,6 @@ class cIS3DModelInstance_0050A310 : public virtual cISModelInstance_0050A310
 public:
 	virtual void vfn_own_0x00_0050A310();
 };
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
 class cISC4Automaton_0050A310 : public cIGZUnknown
 {
 public:
@@ -100,10 +78,10 @@ struct cOrientedFootprint_0050A310
 	cS3DVector2_0050A310 halfSize_0050A310;     // +0x0c
 	cS3DVector2_0050A310 field_0x14_0050A310;
 	cS3DVector2_0050A310 direction;    // +0x1c
-	cOrientedFootprint_0050A310(cISC4Automaton_0050A310 *automaton, cS3DVector3_0050A310 position, float scale);
+	cOrientedFootprint_0050A310(cISC4Automaton_0050A310 *automaton, cS3DVector3 position, float scale);
 };
 #pragma code_seg(".text$0050A310")
-cOrientedFootprint_0050A310::cOrientedFootprint_0050A310(cISC4Automaton_0050A310 *automaton, cS3DVector3_0050A310 position, float scale)
+cOrientedFootprint_0050A310::cOrientedFootprint_0050A310(cISC4Automaton_0050A310 *automaton, cS3DVector3 position, float scale)
 	: center_0050A310(0.0f, 0.0f), halfSize_0050A310(0.0f, 0.0f), field_0x14_0050A310(0.0f, 0.0f)
 {
 	cS3DTransform_0050A310 transform;
@@ -112,7 +90,7 @@ cOrientedFootprint_0050A310::cOrientedFootprint_0050A310(cISC4Automaton_0050A310
 	if (model)
 	{
 		model->GetBounds(&box);
-		cS3DVector3_0050A310 size = box.max - box.min;
+		cS3DVector3 size = box.max - box.min;
 		cIGZUnknown *vehicle = 0;
 		if (automaton->QueryInterface(0x4a416254, reinterpret_cast<void **>(&vehicle)))
 		{

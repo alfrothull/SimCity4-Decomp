@@ -1,9 +1,5 @@
 #include <list>
-struct cIGZFramework {
-    virtual void vfn_0x00_004A8790(); virtual void vfn_0x04_004A8790(); virtual void vfn_0x08_004A8790(); virtual void vfn_0x0c_004A8790();
-    virtual void vfn_0x10_004A8790();
-    virtual bool GetSystemService(unsigned srv, unsigned iid, void** out);   // +0x14
-};
+#include "cIGZFramework.h"
 cIGZFramework* RZGetFramework();
 template <class T, unsigned iid, unsigned srv> struct cSvcP_004A8790 {
     T* p;

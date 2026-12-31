@@ -1,7 +1,7 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZSndSys.h"
 
 // smart pointer: assignment 0x004F2020, destructor 0x00430310
 template <class T> class cRZAutoRefCount
@@ -15,22 +15,6 @@ public:
 	void **AsPPVoid() { return reinterpret_cast<void **>(&mPtr_00793400); }
 private:
 	T *mPtr_00793400;
-};
-class cIGZSndSys_00793400
-{
-public:
-	virtual void vfn_0x00_00793400();
-	virtual void vfn_0x04_00793400();
-	virtual void vfn_0x08_00793400();
-	virtual void vfn_0x0c_00793400();
-	virtual void vfn_0x10_00793400();
-	virtual void vfn_0x14_00793400();
-	virtual void vfn_0x18_00793400();
-	virtual void vfn_0x1c_00793400();
-	virtual void vfn_0x20_00793400();
-	virtual void vfn_0x24_00793400();
-	virtual void vfn_0x28_00793400();
-	virtual void PostEvent(bool on, uint32_t id, int a, int b, int c);   // +0x2c
 };
 class cIGZFrameWork_00793400
 {
@@ -144,7 +128,7 @@ bool cSC4WinAdviceList_00793400::DoMessage(cGZMessage *message)
 	case 0xe4a85d91:   // a link was clicked
 	{
 		cRZString *link = message->link;
-		cRZAutoRefCount<cIGZSndSys_00793400> audio;
+		cRZAutoRefCount<cIGZSndSys> audio;
 		cIGZFrameWork_00793400 *framework = RZGetFrameWork_00793400();
 		if (framework)
 			framework->GetSystemService(0x23cecba0, 0x106077d2, audio.AsPPVoid());

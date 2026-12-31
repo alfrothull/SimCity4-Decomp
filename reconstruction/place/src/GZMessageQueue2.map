@@ -3,9 +3,6 @@ S ?pop_back@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRe
 S ?push_front@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z .text$0092DC08
 S ??_GcGZMessageQueue2@@UAEPAXI@Z .text$0092E27C
 S ??_7cGZMessageQueue2@@6B@ .rdata$00AD1AD0
-R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
-R ??_7cRZCriticalSectionHolder@@6B@
-R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
 R ??1?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@XZ

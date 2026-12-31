@@ -4,6 +4,9 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
 
 struct tSolvedCell_006597E0 { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
 
@@ -30,14 +33,6 @@ struct tCellInfo_006597E0
 	int field_0xb8;
 };
 
-class cISC4Occupant_006597E0
-{
-public:
-	virtual void slot_0x00(); virtual void slot_0x04(); virtual void slot_0x08(); virtual void slot_0x0c(); virtual void slot_0x10(); virtual void slot_0x14();
-	virtual void slot_0x18(); virtual void slot_0x1c(); virtual void slot_0x20(); virtual void slot_0x24(); virtual void slot_0x28(); virtual void slot_0x2c();
-	virtual void slot_0x30(); virtual void slot_0x34(); virtual void slot_0x38(); virtual void slot_0x3c(); virtual void slot_0x40();
-	virtual void SetHighlight(int highlight, int options);   // +0x44
-};
 class cNetworkModel_006597E0
 {
 public:
@@ -74,24 +69,7 @@ public:
 	virtual void vfn_0x16c(int value); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
 	virtual void vfn_0x17c(const float *heights);   // +0x17c
 };
-class cISC4NetworkOccupant_006597E0 : public cISC4NetworkOccupantBase_006597E0, public cISC4Occupant_006597E0 {};
-
-class cISC4OccupantManager_006597E0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual bool InsertOccupant(cISC4Occupant_006597E0 *occupant, int options);   // +0x50
-};
-class cISTETerrain_006597E0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual float GetAltitude(int vertex);   // +0x30
-};
+class cISC4NetworkOccupant : public cISC4NetworkOccupantBase_006597E0, public cISC4Occupant {};
 
 struct tPlacementBuffer_006597E0 { char data[0x30]; };
 
@@ -113,11 +91,11 @@ public:
 	virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134();
 	virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140();
 	virtual int GetNetworkType();   // +0x144
-	virtual void CreateOccupant(tCellInfo_006597E0 *info, cISC4NetworkOccupant_006597E0 **occupant, tPlacementBuffer_006597E0 *buffer, int options);   // +0x148
+	virtual void CreateOccupant(tCellInfo_006597E0 *info, cISC4NetworkOccupant **occupant, tPlacementBuffer_006597E0 *buffer, int options);   // +0x148
 
 	char pad_0x04[0x40];
-	cISTETerrain_006597E0 *terrain;                         // +0x44
-	cISC4OccupantManager_006597E0 *occupantManager;         // +0x48
+	cISTETerrain *terrain;                         // +0x44
+	cISC4OccupantManager *occupantManager;         // +0x48
 	int field_0x4c;
 	bool field_0x50;
 	char pad_0x51[0x208 - 0x51];
@@ -131,14 +109,14 @@ public:
 class cSC4UndergroundNetworkTool_006597E0 : public cSC4NetworkTool_006597E0
 {
 public:
-	bool CreateNewUndergroundOccupant(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell, cISC4NetworkOccupant_006597E0 **occupant, bool *existing);
+	bool CreateNewUndergroundOccupant(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell, cISC4NetworkOccupant **occupant, bool *existing);
 	void AddCellPreview(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell);   // 0x006597E0
 
 	char pad_0x370[0x384 - 0x370];
-	std::list<cISC4NetworkOccupant_006597E0 *> newOccupants;        // +0x384
-	std::list<cISC4NetworkOccupant_006597E0 *> existingOccupants;   // +0x388
+	std::list<cISC4NetworkOccupant *> newOccupants;        // +0x384
+	std::list<cISC4NetworkOccupant *> existingOccupants;   // +0x388
 };
-bool __cdecl FindUndergroundOccupant_006597E0(tCellPosition_006597E0 position, cISC4NetworkOccupant_006597E0 **occupant, int network);   // 0x006584D0
+bool __cdecl FindUndergroundOccupant_006597E0(tCellPosition_006597E0 position, cISC4NetworkOccupant **occupant, int network);   // 0x006584D0
 
 #pragma code_seg(".text$006597E0")
 void cSC4UndergroundNetworkTool_006597E0::AddCellPreview(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell)
@@ -154,7 +132,7 @@ void cSC4UndergroundNetworkTool_006597E0::AddCellPreview(tCellInfo_006597E0 *inf
 			heights[i] = height;
 			buried.heights[i] = height - undergroundDepth;
 		}
-		cISC4NetworkOccupant_006597E0 *occupant;   // set to 0 by FindUndergroundOccupant() when there is none
+		cISC4NetworkOccupant *occupant;   // set to 0 by FindUndergroundOccupant() when there is none
 		bool existing;
 		if (!FindUndergroundOccupant_006597E0(info->position, &occupant, GetNetworkType()))
 		{

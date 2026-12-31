@@ -1,6 +1,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT(n) SLOT_(n)
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -37,10 +38,10 @@ public:
 	virtual int FindInt(const char *name);                                       // +0x34
 	virtual int FindFloat(const char *name);                                     // +0x38
 };
-class cRZMessage2Standard                  // 0x2c bytes
+class cIGZMessage2                  // 0x2c bytes
 {
 public:
-	cRZMessage2Standard();                                                       // 0x009134D6
+	cIGZMessage2();                                                       // 0x009134D6
 	static void *operator new(uint32_t size);                                    // 0x009133DA
 	SLOT(0x00)
 	virtual uint32_t AddRef();
@@ -48,12 +49,6 @@ public:
 	SLOT(0x0c) SLOT(0x10)
 	virtual void SetType(uint32_t type);                                         // +0x14
 	char pad_0x04[0x28];
-};
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard *message);                      // +0x0c
-	virtual bool MessagePost(cRZMessage2Standard *message, int priority);        // +0x10
 };
 extern cIGZProperties *gRenderProperties;                                            // 0x00B43CC4
 extern cIGZMessageServer2 *gMessageServer;                                           // 0x00B43CCC
@@ -102,7 +97,7 @@ done:
 			cIGZMessageServer2 *messageServer = gMessageServer;
 			if (messageServer)
 			{
-				cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);
+				cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2);
 				message->SetType(0xc9f775bb);
 				messageServer->MessagePost(message, 0);
 			}

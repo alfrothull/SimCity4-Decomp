@@ -2,6 +2,7 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cFPUGuard.h"
 
 struct lua_State;
 typedef int (*lua_CFunction)(lua_State *L);
@@ -62,25 +63,7 @@ int luaL_ref(lua_State *L, int t);
 void luaL_unref(lua_State *L, int t, int ref);
 }
 
-int FPUGetPrecision();       // 0x00892A0A
-void FPUSetPrecision(int p); // 0x008929E0
-
 // scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard
-{
-	cFPUGuard() : prev(FPUGetPrecision()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision(1);
-	}
-	~cFPUGuard()
-	{
-		if (changed)
-			FPUSetPrecision(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 class cSCLua;
 typedef void (*LuaErrFn)(cSCLua *self, int status, const char *msg);

@@ -8,6 +8,11 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "cIGZPersistDBSerialRecord.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
+#include "cISCResExemplarCohort.h"
 #pragma intrinsic(memcmp)
 
 // codegen-only: novtable on both interfaces (without either one the string constructors store the interface
@@ -21,32 +26,7 @@ struct cGZPersistResourceKey {
     bool IsEqual(const cGZPersistResourceKey &other) const { return type == other.type && group == other.group && instance == other.instance; }
 };
 
-struct cIGZPersistDBSerialRecord_0067DFD0 : cIGZUnknownNV {
-    virtual void vfn_0x0c_0067DFD0();
-    // cl puts overloads into the vtable in reverse order
-    virtual bool GetFieldUint8(uint8_t &value);                        // +0x14
-    virtual bool GetFieldUint8(uint8_t *values, uint32_t count);       // +0x10
-    virtual void vfn_0x18_0067DFD0(); virtual void vfn_0x1c_0067DFD0(); virtual void vfn_0x20_0067DFD0();
-    virtual void vfn_0x24_0067DFD0(); virtual void vfn_0x28_0067DFD0(); virtual void vfn_0x2c_0067DFD0();
-    virtual void vfn_0x30_0067DFD0();
-    virtual bool GetFieldUint32(uint32_t &value);                      // +0x34
-    virtual void vfn_0x38_0067DFD0(); virtual void vfn_0x3c_0067DFD0(); virtual void vfn_0x40_0067DFD0();
-    virtual void vfn_0x44_0067DFD0(); virtual void vfn_0x48_0067DFD0(); virtual void vfn_0x4c_0067DFD0();
-    virtual void vfn_0x50_0067DFD0(); virtual void vfn_0x54_0067DFD0(); virtual void vfn_0x58_0067DFD0();
-    virtual void vfn_0x5c_0067DFD0(); virtual void vfn_0x60_0067DFD0();
-    virtual bool GetFieldResKey(cGZPersistResourceKey &key);           // +0x64
-    virtual bool GetFieldVariant(void **out);                          // +0x68
-};
-
-struct cIGZPersistResource_0067DFD0 : cIGZUnknownNV {
-    virtual void vfn_0x0c_0067DFD0(); virtual void vfn_0x10_0067DFD0();
-    virtual uint32_t GetType();                                        // +0x14
-};
-
-struct cIGZPersistResourceManager_0067DFD0 : cIGZUnknownNV {
-    virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **out, uint32_t a, void *b);   // +0x0c
-};
-extern cIGZPersistResourceManager_0067DFD0 *gPersistResourceManager_0067DFD0;   // 00B43CA8
+extern cIGZPersistResourceManager *gPersistResourceManager_0067DFD0;   // 00B43CA8
 
 struct cISCProperty_0067DFD0 : cIGZUnknownNV {
     virtual void vfn_0x0c_0067DFD0();
@@ -58,7 +38,7 @@ struct cISCResProperty_0067DFD0 : cIGZUnknownNV {
     virtual void vfn_0x0c_0067DFD0();
     virtual void SetPropertyID(uint32_t id);                           // +0x10
     virtual void vfn_0x14_0067DFD0(); virtual void vfn_0x18_0067DFD0();
-    virtual bool SetResource(cIGZPersistResource_0067DFD0 *resource);           // +0x1c, takes the key from the resource
+    virtual bool SetResource(cIGZPersistResource *resource);           // +0x1c, takes the key from the resource
     virtual bool SetResourceKey(const cGZPersistResourceKey &key);     // +0x20
 };
 // property_0067DFD0 whose value lives in a resource of its own (0x38 bytes)
@@ -96,7 +76,7 @@ struct PropertyData_0067DFD0 {
 struct cExemplarReader_0067DFD0 {
     std::vector<char> text;
     const char *cur, *end;
-    cExemplarReader_0067DFD0(cIGZPersistDBSerialRecord_0067DFD0 &record);                    // 0067CAC0
+    cExemplarReader_0067DFD0(cIGZPersistDBSerialRecord &record);                    // 0067CAC0
     bool GetDataEntry(cRZString &name, cRZString &value);                 // 0067E0B0
 };
 uint32_t RZConvertToUint32A_0067DFD0(const char *text);                                                        // 0090FE93
@@ -104,15 +84,7 @@ extern "C" int __cdecl FUN_00a04487_0067DFD0(const char *a, const char *b);     
 bool ReadCountLine_0067DFD0(cExemplarReader_0067DFD0 &reader_0067DFD0, const cRZString &name, uint32_t &count);               // 0067E250
 bool ReadPropertyLine_0067DFD0(cExemplarReader_0067DFD0 &reader_0067DFD0, uint32_t &id, cRZVariant &value);                   // 0067F0D0
 
-struct cISCResExemplarCohort_0067DFD0 : cIGZUnknownNV {
-    virtual void vfn_0x0c_0067DFD0();
-    virtual void vfn_0x10_0067DFD0(); virtual void vfn_0x14_0067DFD0(); virtual void vfn_0x18_0067DFD0();
-    virtual void SetParent(cISCResExemplarCohort_0067DFD0 *parent, bool notify); // +0x1c
-    virtual void vfn_0x20_0067DFD0(); virtual void vfn_0x24_0067DFD0(); virtual void vfn_0x28_0067DFD0(); virtual void vfn_0x2c_0067DFD0();
-    virtual void vfn_0x30_0067DFD0();
-    virtual void CompactProperties();                                  // +0x34
-};
-struct cSCResExemplarCohort_0067DFD0 : cISCResExemplarCohort_0067DFD0, cIGZPersistResource_0067DFD0 {
+struct cSCResExemplarCohort_0067DFD0 : cISCResExemplarCohort, cIGZPersistResource {
     virtual void DebugInstanceTag_0067DFD0(cIGZString &tag);                    // +0x38
     virtual void GenerateCachedMap(std::vector<PropertyData_0067DFD0> *map);    // +0x3c, 0: the map of the object itself
     char pad_0x8[0x14];
@@ -124,15 +96,7 @@ struct cSCResExemplarCohort_0067DFD0 : cISCResExemplarCohort_0067DFD0, cIGZPersi
 extern const char kCohortBinarySignature_0067DFD0[];   // 00AAF37C "CQZB1###"
 extern const char kCohortTextSignature_0067DFD0[];     // 00AAF370 "CQZT1###\r\n"
 
-struct cISCResExemplar_0067DFD0 {
-    virtual void vfn_0x00_0067DFD0(); virtual void vfn_0x04_0067DFD0(); virtual void vfn_0x08_0067DFD0(); virtual void vfn_0x0c_0067DFD0();
-    virtual void vfn_0x10_0067DFD0(); virtual void vfn_0x14_0067DFD0(); virtual void vfn_0x18_0067DFD0(); virtual void vfn_0x1c_0067DFD0();
-    virtual void vfn_0x20_0067DFD0(); virtual void vfn_0x24_0067DFD0();
-    virtual void SetCohort(cISCResExemplarCohort_0067DFD0 *cohort, bool notify); // +0x28
-    virtual void vfn_0x2c_0067DFD0(); virtual void vfn_0x30_0067DFD0();
-    virtual void CompactProperties();                                  // +0x34
-};
-struct cSCResExemplar_0067DFD0 : cISCResExemplar_0067DFD0, cIGZPersistResource_0067DFD0 {
+struct cSCResExemplar_0067DFD0 : cISCResExemplar, cIGZPersistResource {
     virtual void DebugInstanceTag_0067DFD0(cIGZString &tag);                    // +0x38
     virtual void GenerateCachedMap(std::vector<PropertyData_0067DFD0> *map);    // +0x3c, 0: the map of the object itself
     char pad_0x8[0x14];
@@ -145,7 +109,7 @@ struct cSCResExemplarFactory_0067DFD0 {
     char pad_0x4[0x10];
     typedef std::hash_map<uint32_t, uint32_t> tIgnoredMap_0067DFD0;
     tIgnoredMap_0067DFD0 ignored;                                               // +0x14, ids that are skipped on load
-    bool SerialRead(cIGZPersistResource_0067DFD0 &resource, cIGZPersistDBSerialRecord_0067DFD0 &record);
+    bool SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record);
 };
 
 struct cSCResExemplarCohortFactory_0067DFD0 {
@@ -153,7 +117,7 @@ struct cSCResExemplarCohortFactory_0067DFD0 {
     char pad_0x4[0x10];
     typedef std::hash_map<uint32_t, uint32_t> tIgnoredMap_0067DFD0;
     tIgnoredMap_0067DFD0 ignored;                                               // +0x14, ids that are skipped on load
-    bool SerialRead(cIGZPersistResource_0067DFD0 &resource, cIGZPersistDBSerialRecord_0067DFD0 &record);
+    bool SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record);
 };
 
 // file-static helper: "Key:{type,group,instance}"; text arrives in eax, key in esi
@@ -187,17 +151,17 @@ static bool ReadKeyLine_0067DFD0(cExemplarReader_0067DFD0 &reader_0067DFD0, cons
 #pragma code_seg()
 
 #pragma code_seg(".text$0067F1E0")
-bool cSCResExemplarFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DFD0 &resource, cIGZPersistDBSerialRecord_0067DFD0 &record)
+bool cSCResExemplarFactory_0067DFD0::SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record)
 {
     bool ok = false;
-    cIGZPersistResourceManager_0067DFD0 *manager = gPersistResourceManager_0067DFD0;
+    cIGZPersistResourceManager *manager = gPersistResourceManager_0067DFD0;
     if (resource.GetType() == 0x6534284a) {
         char binaryTag[8] = { 'E', 'Q', 'Z', 'B', '1', '#', '#', '#' };
         char textTag[10] = { 'E', 'Q', 'Z', 'T', '1', '#', '#', '#', '\r', '\n' };
         char header[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
         cSCResExemplar_0067DFD0 &exemplar = static_cast<cSCResExemplar_0067DFD0 &>(resource);
         cGZPersistResourceKey key;
-        cISCResExemplarCohort_0067DFD0 *parent;
+        cISCResExemplarCohort *parent;
         uint32_t count;
         record.GetFieldUint8(reinterpret_cast<uint8_t *>(header), 8);
         if (memcmp(binaryTag, header, 4) == 0) {
@@ -226,7 +190,7 @@ bool cSCResExemplarFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DFD0 &re
                         ok = record.GetFieldResKey(key);
                     if (ok && ignored.find(id) == ignored.end()) {
                         cRZAutoRefCount<cSCResProperty_0067DFD0> property_0067DFD0;
-                        cRZAutoRefCount<cIGZPersistResource_0067DFD0> value;
+                        cRZAutoRefCount<cIGZPersistResource> value;
                         property_0067DFD0 = new cSCResProperty_0067DFD0;
                         property_0067DFD0->SetPropertyID(id);
                         property_0067DFD0->SetResourceKey(key);
@@ -239,7 +203,7 @@ bool cSCResExemplarFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DFD0 &re
                 } else if (kind == 0) {
                     cRZAutoRefCount<cIGZVariant> value;
                     if (ok) {
-                        ok = record.GetFieldVariant((void **)&value.p);
+                        ok = record.GetFieldVariant(reinterpret_cast<cIGZVariant **>((void **)&value.p));
                         if (ok && ignored.find(id) == ignored.end()) {
                             cRZAutoRefCount<cSCProperty_0067DFD0> property_0067DFD0(new cSCProperty_0067DFD0(0));
                             property_0067DFD0->SetPropertyID(id);
@@ -298,15 +262,15 @@ bool cSCResExemplarFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DFD0 &re
 #pragma code_seg()
 
 #pragma code_seg(".text$0067F7D0")
-bool cSCResExemplarCohortFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DFD0 &resource, cIGZPersistDBSerialRecord_0067DFD0 &record)
+bool cSCResExemplarCohortFactory_0067DFD0::SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record)
 {
     bool ok = false;
-    cIGZPersistResourceManager_0067DFD0 *manager = gPersistResourceManager_0067DFD0;
+    cIGZPersistResourceManager *manager = gPersistResourceManager_0067DFD0;
     if (resource.GetType() == 0x05342861) {
         char header[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
         cSCResExemplarCohort_0067DFD0 &cohort = static_cast<cSCResExemplarCohort_0067DFD0 &>(resource);
         cGZPersistResourceKey key;
-        cISCResExemplarCohort_0067DFD0 *parent;
+        cISCResExemplarCohort *parent;
         uint32_t count;
         record.GetFieldUint8(reinterpret_cast<uint8_t *>(header), 8);
         if (memcmp(kCohortBinarySignature_0067DFD0, header, 4) == 0) {
@@ -335,7 +299,7 @@ bool cSCResExemplarCohortFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DF
                         ok = record.GetFieldResKey(key);
                     if (ok && ignored.find(id) == ignored.end()) {
                         cRZAutoRefCount<cSCResProperty_0067DFD0> property_0067DFD0;
-                        cRZAutoRefCount<cIGZPersistResource_0067DFD0> value;
+                        cRZAutoRefCount<cIGZPersistResource> value;
                         property_0067DFD0 = new cSCResProperty_0067DFD0;
                         property_0067DFD0->SetPropertyID(id);
                         property_0067DFD0->SetResourceKey(key);
@@ -348,7 +312,7 @@ bool cSCResExemplarCohortFactory_0067DFD0::SerialRead(cIGZPersistResource_0067DF
                 } else if (kind == 0) {
                     cRZAutoRefCount<cIGZVariant> value;
                     if (ok) {
-                        ok = record.GetFieldVariant((void **)&value.p);
+                        ok = record.GetFieldVariant(reinterpret_cast<cIGZVariant **>((void **)&value.p));
                         if (ok && ignored.find(id) == ignored.end()) {
                             cRZAutoRefCount<cSCProperty_0067DFD0> property_0067DFD0(new cSCProperty_0067DFD0(0));
                             property_0067DFD0->SetPropertyID(id);

@@ -7,6 +7,10 @@
 // only declared in the others; GetType and AddRef fold with code elsewhere.
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cIGZCanvasMessage.h"
+#include "cIGZKeyMessage.h"
+#include "cIGZMessage2.h"
+#include "cIGZMouseMessage.h"
 
 // a free list of fixed-size blocks, refilled blockSize bytes at a time
 class cFixedSizeAllocator
@@ -33,43 +37,6 @@ public:
 	uint32_t blockSize;
 	void *blocks;
 	void *freeList;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-
-class cIGZCanvasMessage : public cIGZMessage2
-{
-public:
-	virtual void Initialize(int32_t event) = 0;
-	virtual int32_t EventType() const = 0;
-};
-
-class cIGZMouseMessage : public cIGZMessage2
-{
-public:
-	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, int32_t wheelDelta) = 0;
-	virtual int32_t EventType() const = 0;
-	virtual cRZPoint Position() const = 0;
-	virtual int32_t WheelDelta() const = 0;
-	virtual uint32_t KeyFlags() const = 0;
-};
-
-class cIGZKeyMessage : public cIGZMessage2
-{
-public:
-	virtual void Initialize(int32_t event, uint32_t key, uint32_t keyFlags, uint32_t repeatCount) = 0;
-	virtual int32_t EventType() = 0;
-	virtual uint32_t Key() = 0;
-	virtual uint32_t KeyFlags() = 0;
-	virtual uint32_t RepeatCount() = 0;
 };
 
 class cCanvasMessage : public cIGZCanvasMessage

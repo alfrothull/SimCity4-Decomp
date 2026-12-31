@@ -1,6 +1,6 @@
+#define GZ_UNKNOWN_NOVTABLE
 #include <string>
-typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+#include "gzcom.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {

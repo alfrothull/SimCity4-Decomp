@@ -1,14 +1,14 @@
 //@@block 005E9990
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Pt876 { float x, y, z; };
 struct UnkB876 { V1 V1 virtual void Release(); };
 struct Occ876 {
-    virtual bool QI(unsigned id, void* out); V4 V1 V1 virtual unsigned GetType(); virtual void GetPos(Pt876*);
+    virtual bool QI(unsigned id, void* out); V4 V1 V1 virtual unsigned GetType(); virtual void GetPos(cS3DVector3*);
     V4 V4 V4 V1 virtual bool HasFlag(unsigned);
 };
 struct Grid876 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void ToCell(float x, float z, int* cx, int* cz); };
@@ -43,7 +43,7 @@ bool Flt876::F(Occ876* o)
             if (!c) {
                 UnkB876* p = 0;
                 if (o->QI(0x97f6d98, &p)) {
-                    Pt876 pt;
+                    cS3DVector3 pt;
                     o->GetPos(&pt);
                     int cx, cz;
                     g_b43cec->ToCell(pt.x, pt.z, &cx, &cz);

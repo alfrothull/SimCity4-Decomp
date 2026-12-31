@@ -3,19 +3,19 @@
 #include <deque>
 #include <stddef.h>
 #include <new>
+#include "cRZCriticalSection.h"
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
 
 struct cIGZFramework {
     virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360(); virtual void vfn_0x0c_004A1360(); virtual void vfn_0x10_004A1360();
     virtual int GetSystemService(unsigned clsid, unsigned iid, void *out);
 };
-struct cIGZAllocatorService_004A1360 {
-    virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360();
-    virtual void *Allocate(int n);
-    virtual void Deallocate(void *p);
-};
-struct AllocHold_004A1360 { cIGZAllocatorService_004A1360 *p; ~AllocHold_004A1360(); };   // 0x411870
+struct AllocHold_004A1360 { cIGZAllocatorService *p; ~AllocHold_004A1360(); };   // 0x411870
 cIGZFramework *__cdecl RZGetFramework();
-extern cIGZAllocatorService_004A1360 *DAT_00b207e4_004A1360;
+extern cIGZAllocatorService *DAT_00b207e4_004A1360;
 
 #define GZALLOC_004A1360(NAME, GLOBAL) \
 template <class T> class NAME \
@@ -30,7 +30,7 @@ public: \
     template <class U> NAME(const NAME<U> &) {} \
     pointer address(reference x) const { return &x; } \
     const_pointer address(const_reference x) const { return &x; } \
-    static cIGZAllocatorService_004A1360 *Service_004A1360() { \
+    static cIGZAllocatorService *Service_004A1360() { \
         if (GLOBAL == 0) { \
             AllocHold_004A1360 loc; \
             loc.p = GLOBAL; \
@@ -52,21 +52,9 @@ template <class T, class U> inline bool operator!=(const NAME<T> &, const NAME<U
 
 GZALLOC_004A1360(ListAlloc, DAT_00b207e4_004A1360)
 
-struct Vec3_004A1360 { float x, y, z; };
-struct cISC4Occupant_004A1360 {
-    virtual void vfn_0x00_004A1360(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c_004A1360();
-    virtual void vfn_0x10_004A1360(); virtual void vfn_0x14_004A1360(); virtual void vfn_0x18_004A1360(); virtual void vfn_0x1c_004A1360();
-    virtual void vfn_0x20_004A1360(); virtual void vfn_0x24_004A1360();
-    virtual void GetBoundingBox_004A1360(Vec3_004A1360 *lo, Vec3_004A1360 *hi);
-};
-struct cISC4OccupantFilter_004A1360 {
-    virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360();
-    virtual bool IsOccupantIncluded(cISC4Occupant_004A1360 *occupant);
-};
-struct cRZCriticalSection { virtual void vfn_0x00_004A1360(); virtual void Lock(); virtual void Unlock(); };
-typedef bool (__cdecl *OccupantCallback)(cISC4Occupant_004A1360 *occupant, void *context);
+typedef bool (__cdecl *OccupantCallback)(cISC4Occupant *occupant, void *context);
 typedef std::list<unsigned> Cell_004A1360;
-typedef std::list<cISC4Occupant_004A1360 *, ListAlloc<cISC4Occupant_004A1360 *> > OccupantList_004A1360;
+typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList_004A1360;
 // Set of occupants already seen during a multi-cell walk (constructor 0x49fa80).
 struct VisitedSet_004A1360 {
     struct Entry_004A1360 { Entry_004A1360 *next; unsigned key; };
@@ -77,7 +65,7 @@ struct VisitedSet_004A1360 {
     std::deque<Entry_004A1360> entries;
     std::deque<Entry_004A1360>::iterator freeEntry;
     VisitedSet_004A1360();
-    bool Insert(cISC4Occupant_004A1360 *occupant);   // 0x4a03b0
+    bool Insert(cISC4Occupant *occupant);   // 0x4a03b0
 };
 // TODO(layout): the middle word is not read here
 struct CellPos_004A1360 { int x, field_0x4, z; };
@@ -104,15 +92,15 @@ struct cSC4OccupantManager_004A1360 {
     bool initialized;       // +0x0c
     char pad_0x0d[7];
     cRZCriticalSection lock;    // +0x14
-    char pad_0x18[0xc];
+    char pad_0x1c[8];
     int cellCountX;         // +0x24
     int cellCountZ;         // +0x28
     char pad_0x2c[0xc];
     std::vector<std::vector<Cell_004A1360 *> > cells;    // +0x38
-    bool ForEachOccupantInCells(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter_004A1360 *filter);
+    bool ForEachOccupantInCells(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter *filter);
 };
 #pragma code_seg(".text$004A1360")
-bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter_004A1360 *filter)
+bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter *filter)
 {
     LockHold_004A1360 hold(&lock);
     if (initialized) {
@@ -141,7 +129,7 @@ bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callb
             if (cell) {
                 Cell_004A1360::iterator end = cell->end();
                 for (Cell_004A1360::iterator it = cell->begin(); it != end;) {
-                    cISC4Occupant_004A1360 *occupant = (cISC4Occupant_004A1360 *)(*it++ & ~1u);
+                    cISC4Occupant *occupant = (cISC4Occupant *)(*it++ & ~1u);
                     if (filter && !filter->IsOccupantIncluded(occupant))
                         continue;
                     occupant->AddRef();
@@ -150,7 +138,7 @@ bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callb
             }
             lock.Unlock();
             for (OccupantList_004A1360::iterator f = found.begin(); f != found.end(); ++f) {
-                cISC4Occupant_004A1360 *occupant = *f;
+                cISC4Occupant *occupant = *f;
                 if (keepGoing && !callback(occupant, context))
                     keepGoing = false;
                 occupant->Release();
@@ -168,7 +156,7 @@ bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callb
                         for (Cell_004A1360::iterator it = cell->begin(); it != end;) {
                             unsigned entry = *it++;
                             bool firstVisit = entry & 1;
-                            cISC4Occupant_004A1360 *occupant = (cISC4Occupant_004A1360 *)(entry & ~1u);
+                            cISC4Occupant *occupant = (cISC4Occupant *)(entry & ~1u);
                             if (!firstVisit)
                                 firstVisit = visited.Insert(occupant);
                             if (!firstVisit)
@@ -181,7 +169,7 @@ bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callb
                     }
                     lock.Unlock();
                     for (OccupantList_004A1360::iterator f = found.begin(); f != found.end(); ++f) {
-                        cISC4Occupant_004A1360 *occupant = *f;
+                        cISC4Occupant *occupant = *f;
                         if (keepGoing && !callback(occupant, context))
                             keepGoing = false;
                         occupant->Release();

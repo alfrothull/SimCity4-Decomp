@@ -1,10 +1,11 @@
-struct Vec2_007FF150 { float x, y; };
+#include "cS3DVector2.h"
+
 struct RectF_007FF150 { float left, top, right, bottom; };
 
 struct cS3DCamera_007FF150
 {
 	char pad_0x0[8];
-	Vec2_007FF150 viewSize;   // +0x08
+	cS3DVector2 viewSize;   // +0x08
 	char pad_0x10[4];
 	bool flag14;   // +0x14
 	char pad_0x15[3];

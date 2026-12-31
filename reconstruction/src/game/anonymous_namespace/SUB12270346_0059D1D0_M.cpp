@@ -4,6 +4,10 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cS3DVector2.h"
+#include "cISTETerrain.h"
 // codegen-only: the string copy constructor stays out of line (0x00408A20) in this whole unit: its only callers
 // are 0x0059DB00-0x005A1920; written as in the integrated sibling 0x005A0D40 (not byte-verified here)
 namespace std
@@ -18,49 +22,6 @@ namespace std
 #include "cRZString.h"
 
 #include <vector>
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 class cIGZExceptionBase
 {
@@ -97,24 +58,6 @@ inline float UnsetValue()
 	unset.bits = DAT_00b22cc0.bits;
 	return unset.value;
 }
-
-struct cS3DVector2
-{
-	float x, y;
-	cS3DVector2() : x(0.0f), y(0.0f) {}
-};
-
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b22cc0.value), y(DAT_00b22cc0.value), z(DAT_00b22cc0.value) {}
-	explicit cS3DVector3(const float &v) : x(v), y(v), z(v) {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-	float &operator[](int i) { return (&x)[i]; }
-};
 
 struct cS3DMatrix3
 {
@@ -209,15 +152,6 @@ public:
 	virtual bool CreateEffect(const char *name, void **effect);                      // +0x1c
 };
 
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual float GetAltitude(float x, float z);                                     // +0x34
-};
 extern cISTETerrain *DAT_00b43cf4;
 
 // The running effects test: the effects started from the console and whether each one is stopped hard.

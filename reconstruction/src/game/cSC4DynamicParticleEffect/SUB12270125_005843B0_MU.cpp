@@ -2,29 +2,14 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRandom.h"
+#include "cISC4EffectsManager.h"
 
-typedef unsigned int uint32_t;
-
-class cRZRandom_005843B0
-{
-public:
-	uint32_t Uniform(uint32_t limit);                                       // 0x009136b1
-};
-extern cRZRandom_005843B0 DAT_00b22c38_005843B0;
+extern cRZRandom DAT_00b22c38_005843B0;
 
 extern cIGZString *(*DAT_00a8087c_005843B0)(cRZString *text, const char *format, ...);   // sprintf into a string
 
-class cISC4EffectsManager_005843B0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void vfn_0x0c_005843B0() = 0;
-	virtual void vfn_0x10_005843B0() = 0;
-	virtual bool HasVisualEffect(const char *name) = 0;                     // +0x14
-};
-extern cISC4EffectsManager_005843B0 *DAT_00b43d1c_005843B0;
+extern cISC4EffectsManager *DAT_00b43d1c_005843B0;
 
 class cSC4DynamicParticleDescription_005843B0
 {
@@ -73,14 +58,14 @@ void cSC4DynamicParticleEffect_005843B0::SetDescription(cSC4DynamicParticleDescr
 	if ((modelID != 0 && modelID != (uint32_t)-1) || !newDescription->modelIDs.empty())
 	{
 		if (!newDescription->modelIDs.empty())
-			SetModel_005843B0(newDescription->modelIDs[DAT_00b22c38_005843B0.Uniform(newDescription->modelIDs.size())]);
+			SetModel_005843B0(newDescription->modelIDs[DAT_00b22c38_005843B0.RandomUint32Uniform(newDescription->modelIDs.size())]);
 		else
 			SetModel_005843B0(modelID);
 	}
 
 	cRZString name;
 	cIGZString *text = DAT_00a8087c_005843B0(&name, "%s_collide", description->effectName.c_str());
-	cISC4EffectsManager_005843B0 *effectsManager = DAT_00b43d1c_005843B0;
+	cISC4EffectsManager *effectsManager = DAT_00b43d1c_005843B0;
 	hasCollisionEffect = effectsManager->HasVisualEffect(text->ToChar());
 }
 #pragma code_seg()

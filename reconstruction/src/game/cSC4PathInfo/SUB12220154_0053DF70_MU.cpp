@@ -1,31 +1,16 @@
 //@@block 0053DF70
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+
 extern "C" double fabs(double);
 #pragma intrinsic(sqrt, fabs)
 #include <hash_map>
 #include <vector>
-struct cS3DVector3_0053DF70 {
-    float x, y, z;
-    cS3DVector3_0053DF70() {}
-    cS3DVector3_0053DF70(float a, float b, float c) : x(a), y(b), z(c) {}
-    cS3DVector3_0053DF70 &operator=(const cS3DVector3_0053DF70 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    __forceinline cS3DVector3_0053DF70 operator-(const cS3DVector3_0053DF70 &o) const { return cS3DVector3_0053DF70(x - o.x, y - o.y, z - o.z); }
-};
-struct PathEntry_0053DF70 { std::vector<cS3DVector3_0053DF70> points; float length; };
+struct PathEntry_0053DF70 { std::vector<cS3DVector3> points; float length; };
 typedef std::hash_map<unsigned long, PathEntry_0053DF70> PathMap_0053DF70;
-class cRZRandom_0053DF70 {
-public:
-    cRZRandom_0053DF70(unsigned seed);
-    unsigned RandomUint32Uniform();
-protected:
-    unsigned integerSeed;          // +0x00
-    unsigned doubleSeed;           // +0x04
-    int hasSavedGaussianNoise;     // +0x08
-    double savedGaussianNoise;     // +0x10
-};
 __forceinline bool Coin_0053DF70()
 {
-    cRZRandom_0053DF70 rnd_0053DF70(-1);
+    cRZRandom rnd_0053DF70(-1);
     return rnd_0053DF70.RandomUint32Uniform() < 0x7fffffff;
 }
 struct cSC4PathInfo_0053DF70 {
@@ -36,10 +21,10 @@ struct cSC4PathInfo_0053DF70 {
     virtual bool UseElevation_0053DF70();
     char pad_0x04[0x18];
     PathMap_0053DF70 paths;
-    PathEntry_0053DF70 *GetBestPath(unsigned long type, unsigned char entryEdge, unsigned char exitEdge, const cS3DVector3_0053DF70 &from, unsigned long *keyOut, float *lengthOut);
+    PathEntry_0053DF70 *GetBestPath(unsigned long type, unsigned char entryEdge, unsigned char exitEdge, const cS3DVector3 &from, unsigned long *keyOut, float *lengthOut);
 };
 #pragma code_seg(".text$0053DF70")
-PathEntry_0053DF70 *cSC4PathInfo_0053DF70::GetBestPath(unsigned long type, unsigned char entryEdge, unsigned char exitEdge, const cS3DVector3_0053DF70 &from, unsigned long *keyOut, float *lengthOut)
+PathEntry_0053DF70 *cSC4PathInfo_0053DF70::GetBestPath(unsigned long type, unsigned char entryEdge, unsigned char exitEdge, const cS3DVector3 &from, unsigned long *keyOut, float *lengthOut)
 {
     PathEntry_0053DF70 *result = 0;
     float best = 3.4028235e+38f;
@@ -56,9 +41,9 @@ PathEntry_0053DF70 *cSC4PathInfo_0053DF70::GetBestPath(unsigned long type, unsig
         if ((key & mask) == want)
         {
             PathEntry_0053DF70 &path = (*it).second;
-            for (cS3DVector3_0053DF70 *point = path.points.begin(); point != path.points.end(); ++point)
+            for (cS3DVector3 *point = path.points.begin(); point != path.points.end(); ++point)
             {
-                cS3DVector3_0053DF70 v;
+                cS3DVector3 v;
                 v = from - *point;
                 if (!UseElevation_0053DF70())
                     v.y = 0.0f;

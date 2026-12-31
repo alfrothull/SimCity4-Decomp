@@ -1,11 +1,6 @@
 #include <vector>
-struct Vec3_00582090
-{
-    float x, y, z;
-    Vec3_00582090(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
-inline Vec3_00582090 operator+(const Vec3_00582090 &a, const Vec3_00582090 &b) { return Vec3_00582090(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline Vec3_00582090 operator*(const Vec3_00582090 &a, float s) { return Vec3_00582090(a.x * s, a.y * s, a.z * s); }
+#include "cS3DVector3.h"
+
 inline int RoundDown_00582090(float value)
 {
     float biased = (value - 0.5f) + 12582912.0f;
@@ -33,7 +28,7 @@ __forceinline float SampleCurve_00582090(const std::vector<float> &curve, float 
     }
     return curve[index];
 }
-__forceinline Vec3_00582090 SampleCurve_00582090(const std::vector<Vec3_00582090> &curve, float t)
+__forceinline cS3DVector3 SampleCurve_00582090(const std::vector<cS3DVector3> &curve, float t)
 {
     unsigned int last = curve.size() - 1;
     if (last == 0)
@@ -45,7 +40,7 @@ __forceinline Vec3_00582090 SampleCurve_00582090(const std::vector<Vec3_00582090
     float fraction = position - (float)(unsigned int)index;
     if (fraction > 0.0f)
     {
-        Vec3_00582090 next = curve[index + 1] * fraction;
+        cS3DVector3 next = curve[index + 1] * fraction;
         return curve[index] * (1.0f - fraction) + next;
     }
     return curve[index];
@@ -76,7 +71,7 @@ public:
     virtual void GetDecalInfo(int id, DecalInfo_00582090 &info);         // +0x38
     virtual void vfn_0x3c(); virtual void vfn_0x40();
     virtual void SetOpacity(int id, float opacity);             // +0x44
-    virtual void SetColor(int id, const Vec3_00582090 &color);           // +0x48
+    virtual void SetColor(int id, const cS3DVector3 &color);           // +0x48
     virtual void SetDrawMode(int id, int mode);                 // +0x4c
     virtual void vfn_0x50(int id, int enable);                  // +0x50
 };
@@ -107,7 +102,7 @@ struct DecalDescription_00582090
     std::vector<float> rotationCurve;    // +0x10
     std::vector<float> scaleCurve;       // +0x1c
     std::vector<float> opacityCurve;     // +0x28
-    std::vector<Vec3_00582090> colorCurve;        // +0x34
+    std::vector<cS3DVector3> colorCurve;        // +0x34
     std::vector<float> aspectCurve;      // +0x40
     char pad_0x4c[0xc];
     float field_0x58;

@@ -1,18 +1,8 @@
+#include "cIGZIStream.h"
 // Reads the saved data of one budget department (006F7BA0). Member names are inferred from use;
 // before version 5 (member +0x10: version 6) the fractions were saved as percentages.
 class cIGZSerializable_006F7BA0;
-class cIGZIStream_006F7BA0
-{
-public:
-	virtual void vfn_0x00_006F7BA0(); virtual void vfn_0x04_006F7BA0(); virtual void vfn_0x08_006F7BA0(); virtual void vfn_0x0c_006F7BA0(); virtual void vfn_0x10_006F7BA0();
-	virtual bool GetUint8(unsigned char &value);                             // +0x14
-	virtual void vfn_0x18_006F7BA0(); virtual void vfn_0x1c_006F7BA0();
-	virtual bool GetSint32(int &value);                                      // +0x20
-	virtual bool GetUint32(unsigned int &value);                             // +0x24
-	virtual void vfn_0x28_006F7BA0(); virtual void vfn_0x2c_006F7BA0();
-	virtual bool GetFloat32(float &value);                                   // +0x30
-};
-bool __cdecl SC4ReadGZSerializable_006F7BA0(cIGZIStream_006F7BA0 *stream, unsigned int interfaceId, cIGZSerializable_006F7BA0 **object, int);   // 0x005D9730
+bool __cdecl SC4ReadGZSerializable_006F7BA0(cIGZIStream *stream, unsigned int interfaceId, cIGZSerializable_006F7BA0 **object, int);   // 0x005D9730
 
 struct cDepartmentData_006F7BA0
 {
@@ -31,7 +21,7 @@ struct cDepartmentData_006F7BA0
 	unsigned int value_0x5c;
 };
 #pragma code_seg(".text$006F7BA0")
-bool __stdcall ReadDepartmentData_006F7BA0(cIGZIStream_006F7BA0 *stream, cDepartmentData_006F7BA0 *data, unsigned short version)
+bool __stdcall ReadDepartmentData_006F7BA0(cIGZIStream *stream, cDepartmentData_006F7BA0 *data, unsigned short version)
 {
 	float value;
 	if (version >= 5)

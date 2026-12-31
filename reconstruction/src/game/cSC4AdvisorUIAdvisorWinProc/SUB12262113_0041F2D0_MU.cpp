@@ -6,6 +6,8 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cISC4AdvisorSystem.h"
+#include "cISC4City.h"
 
 class cIGZWin
 {
@@ -86,7 +88,7 @@ public:
 	virtual void vfn_0x124_0041F2D0();
 	virtual void SetCaption(const cRZString &text);   // 0x128
 };
-class cISC4Advisor_0041F2D0
+class cISC4Advisor
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
@@ -99,105 +101,7 @@ public:
 	virtual void vfn_0x1c_0041F2D0();
 	virtual const cIGZString *GetPersonalName();   // 0x20
 };
-class cISC4AdvisorSystem_0041F2D0
-{
-public:
-	virtual void vfn_0x00_0041F2D0();
-	virtual void vfn_0x04_0041F2D0();
-	virtual void vfn_0x08_0041F2D0();
-	virtual void vfn_0x0c_0041F2D0();
-	virtual void vfn_0x10_0041F2D0();
-	virtual void vfn_0x14_0041F2D0();
-	virtual void vfn_0x18_0041F2D0();
-	virtual cISC4Advisor_0041F2D0 *GetAdvisor(int id);   // 0x1c
-};
-class cISC4City_0041F2D0
-{
-public:
-	virtual void vfn_0x00_0041F2D0();
-	virtual void vfn_0x04_0041F2D0();
-	virtual void vfn_0x08_0041F2D0();
-	virtual void vfn_0x0c_0041F2D0();
-	virtual void vfn_0x10_0041F2D0();
-	virtual void vfn_0x14_0041F2D0();
-	virtual void vfn_0x18_0041F2D0();
-	virtual void vfn_0x1c_0041F2D0();
-	virtual void vfn_0x20_0041F2D0();
-	virtual void vfn_0x24_0041F2D0();
-	virtual void vfn_0x28_0041F2D0();
-	virtual void vfn_0x2c_0041F2D0();
-	virtual void vfn_0x30_0041F2D0();
-	virtual void vfn_0x34_0041F2D0();
-	virtual void vfn_0x38_0041F2D0();
-	virtual void vfn_0x3c_0041F2D0();
-	virtual void vfn_0x40_0041F2D0();
-	virtual void vfn_0x44_0041F2D0();
-	virtual void vfn_0x48_0041F2D0();
-	virtual void vfn_0x4c_0041F2D0();
-	virtual void vfn_0x50_0041F2D0();
-	virtual void vfn_0x54_0041F2D0();
-	virtual void vfn_0x58_0041F2D0();
-	virtual void vfn_0x5c_0041F2D0();
-	virtual void vfn_0x60_0041F2D0();
-	virtual void vfn_0x64_0041F2D0();
-	virtual void vfn_0x68_0041F2D0();
-	virtual void vfn_0x6c_0041F2D0();
-	virtual void vfn_0x70_0041F2D0();
-	virtual void vfn_0x74_0041F2D0();
-	virtual void vfn_0x78_0041F2D0();
-	virtual void vfn_0x7c_0041F2D0();
-	virtual void vfn_0x80_0041F2D0();
-	virtual void vfn_0x84_0041F2D0();
-	virtual void vfn_0x88_0041F2D0();
-	virtual void vfn_0x8c_0041F2D0();
-	virtual void vfn_0x90_0041F2D0();
-	virtual void vfn_0x94_0041F2D0();
-	virtual void vfn_0x98_0041F2D0();
-	virtual void vfn_0x9c_0041F2D0();
-	virtual void vfn_0xa0_0041F2D0();
-	virtual void vfn_0xa4_0041F2D0();
-	virtual void vfn_0xa8_0041F2D0();
-	virtual void vfn_0xac_0041F2D0();
-	virtual void vfn_0xb0_0041F2D0();
-	virtual void vfn_0xb4_0041F2D0();
-	virtual void vfn_0xb8_0041F2D0();
-	virtual void vfn_0xbc_0041F2D0();
-	virtual void vfn_0xc0_0041F2D0();
-	virtual void vfn_0xc4_0041F2D0();
-	virtual void vfn_0xc8_0041F2D0();
-	virtual void vfn_0xcc_0041F2D0();
-	virtual void vfn_0xd0_0041F2D0();
-	virtual void vfn_0xd4_0041F2D0();
-	virtual void vfn_0xd8_0041F2D0();
-	virtual void vfn_0xdc_0041F2D0();
-	virtual void vfn_0xe0_0041F2D0();
-	virtual void vfn_0xe4_0041F2D0();
-	virtual void vfn_0xe8_0041F2D0();
-	virtual void vfn_0xec_0041F2D0();
-	virtual void vfn_0xf0_0041F2D0();
-	virtual void vfn_0xf4_0041F2D0();
-	virtual void vfn_0xf8_0041F2D0();
-	virtual void vfn_0xfc_0041F2D0();
-	virtual void vfn_0x100_0041F2D0();
-	virtual void vfn_0x104_0041F2D0();
-	virtual void vfn_0x108_0041F2D0();
-	virtual void vfn_0x10c_0041F2D0();
-	virtual void vfn_0x110_0041F2D0();
-	virtual void vfn_0x114_0041F2D0();
-	virtual void vfn_0x118_0041F2D0();
-	virtual void vfn_0x11c_0041F2D0();
-	virtual void vfn_0x120_0041F2D0();
-	virtual void vfn_0x124_0041F2D0();
-	virtual void vfn_0x128_0041F2D0();
-	virtual void vfn_0x12c_0041F2D0();
-	virtual void vfn_0x130_0041F2D0();
-	virtual void vfn_0x134_0041F2D0();
-	virtual void vfn_0x138_0041F2D0();
-	virtual void vfn_0x13c_0041F2D0();
-	virtual void vfn_0x140_0041F2D0();
-	virtual cISC4AdvisorSystem_0041F2D0 *GetAdvisorSystem();   // 0x144
-};
-extern cISC4City_0041F2D0 *DAT_00b43cec_0041F2D0;
+extern cISC4City *DAT_00b43cec_0041F2D0;
 extern const int DAT_00a83508_0041F2D0[7];   // the advisor ids in button order
 
 class cSC4AdvisorUIAdvisorWinProc_0041F2D0
@@ -206,11 +110,11 @@ public:
 	void SetIndividualAdvisorWindow(int id);
 	void ClearMessages_0041F2D0();                             // 0x0041D530
 	void SetAdvisorButton_0041F2D0(int id, uint32_t window);   // 0x0041DCE0
-	void CollectMessages_0041F2D0(cISC4Advisor_0041F2D0 *source);       // 0x0041E000
+	void CollectMessages_0041F2D0(cISC4Advisor *source);       // 0x0041E000
 	void updateBodyTextCtrl_0041F2D0();                        // 0x0041E4B0
 
 	char pad_0x00[0xc];
-	cRZAutoRefCount<cISC4Advisor_0041F2D0> advisor;            // 0x0c
+	cRZAutoRefCount<cISC4Advisor> advisor;            // 0x0c
 	int advisorID;                                    // 0x10
 	uint32_t advisorIndex;                            // 0x14
 	cIGZWin *mainWindow;                              // 0x18
@@ -228,7 +132,7 @@ void cSC4AdvisorUIAdvisorWinProc_0041F2D0::SetIndividualAdvisorWindow(int id)
 		index++;
 	if (index < 7)
 	{
-		cISC4AdvisorSystem_0041F2D0 *system = DAT_00b43cec_0041F2D0->GetAdvisorSystem();
+		cISC4AdvisorSystem *system = DAT_00b43cec_0041F2D0->GetAdvisorSystem();
 		cIGZWin *main = mainWindow->AsIGZWin()->GetParentWin();
 		cIGZWin *window = main->GetChildWindowFromIDRecursive(0x6a15c767);
 		ClearMessages_0041F2D0();

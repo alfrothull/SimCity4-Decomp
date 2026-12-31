@@ -9,9 +9,10 @@
 // (f182: replacement copy of src/o1/SndObject206077D2b.cpp adding UpdateVolPan 0x0093F136, SetProperty 0x0093FD3C and SetFloatProperty 0x0093FD99.)
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
 // A second copy of the smart pointer: the original calls a different instance
 // of cRZAutoRefCount<cIGZUnknown>::operator= here (0x0094909A).
-
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 template <class T> class cRZAutoRefCountL
@@ -140,7 +141,6 @@ public:
 	T value;
 };
 
-
 typedef tSndValue<uint32_t, 0xEB61E4F7> cSndUint32Value;
 typedef tSndValue<float, 0xABC78708> cSndFloatValue;
 
@@ -195,17 +195,6 @@ public:
 	virtual uint32_t Get() = 0;                     // +0x0C
 	virtual uint32_t Get10() = 0;                   // +0x10
 };
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGameB
-{
-public:
-	cRZSysServPtrGameB();
-	~cRZSysServPtrGameB();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 class cIGZService3AF85BB7 : public cIGZUnknown {};
 // the property map implementation (constructor 0x00939237, size 0x18)
 class cPropMapImpl
@@ -213,11 +202,6 @@ class cPropMapImpl
 public:
 	cPropMapImpl();
 	uint32_t data[6];
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
 };
 cIGZCOM *GZCOM();   // 0x0090DDF1
 class cISndIdSource2 : public cIGZUnknown
@@ -435,7 +419,6 @@ protected:
 	std::list<cRZAutoRefCount<cIPropMap> > stores;      // +0x34
 };
 
-
 #pragma code_seg(".text$0093ED2C")
 void cClass206077D2::Unknown04(float *x, float *y, float *z)
 {
@@ -588,7 +571,7 @@ cClass206077D2::cClass206077D2()
 {
 	cRZAutoRefCount<cIPropMap> map((cIPropMap *)new cPropMapImpl);
 	stores.push_back(map);
-	cRZSysServPtrGameB<cIGZService3AF85BB7, 0x3AF85BB7, 0x1AF85BFB> service;
+	cRZSysServPtrGame<cIGZService3AF85BB7, 0x3AF85BB7, 0x1AF85BFB> service;
 	object30 = service;
 }
 #pragma code_seg()

@@ -11,6 +11,9 @@
 // out each overload group in reverse).
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinGrid.h"
 
 // codegen-only: copies of cIGZString.h (novtable added: no interface vtable store in the inlined constructor)
 // and cRZString.h; with the plain interface rel is 0.009 instead of 0.004.
@@ -99,55 +102,6 @@ protected:
 	uint32_t refCount;
 };
 
-class cIGZWin
-{
-public:
-	virtual void vfn_0x00_0049B070(); virtual void vfn_0x04_0049B070();
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_0049B070(); virtual void vfn_0x10_0049B070();
-	virtual bool Shutdown();   // +0x14
-	virtual void vfn_0x18_0049B070(); virtual void vfn_0x1C_0049B070(); virtual void vfn_0x20_0049B070(); virtual void vfn_0x24_0049B070();
-	virtual void vfn_0x28_0049B070(); virtual void vfn_0x2C_0049B070(); virtual void vfn_0x30_0049B070(); virtual void vfn_0x34_0049B070();
-	virtual void vfn_0x38_0049B070(); virtual void vfn_0x3C_0049B070(); virtual void vfn_0x40_0049B070(); virtual void vfn_0x44_0049B070();
-	virtual void vfn_0x48_0049B070(); virtual void vfn_0x4C_0049B070(); virtual void vfn_0x50_0049B070(); virtual void vfn_0x54_0049B070();
-	virtual void vfn_0x58_0049B070(); virtual void vfn_0x5C_0049B070(); virtual void vfn_0x60_0049B070(); virtual void vfn_0x64_0049B070();
-	virtual void vfn_0x68_0049B070(); virtual void vfn_0x6C_0049B070(); virtual void vfn_0x70_0049B070(); virtual void vfn_0x74_0049B070();
-	virtual void vfn_0x78_0049B070(); virtual void vfn_0x7C_0049B070(); virtual void vfn_0x80_0049B070(); virtual void vfn_0x84_0049B070();
-	virtual void vfn_0x88_0049B070(); virtual void vfn_0x8C_0049B070();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **object);   // +0x90
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // +0x94
-	virtual void vfn_0x98_0049B070(); virtual void vfn_0x9C_0049B070(); virtual void vfn_0xA0_0049B070();
-	virtual int GetW();   // +0xA4
-	virtual int GetH();   // +0xA8
-	virtual int GetL();   // +0xAC
-	virtual int GetT();   // +0xB0
-	virtual void vfn_0xB4_0049B070(); virtual void vfn_0xB8_0049B070(); virtual void vfn_0xBC_0049B070(); virtual void vfn_0xC0_0049B070();
-	virtual void vfn_0xC4_0049B070(); virtual void vfn_0xC8_0049B070(); virtual void vfn_0xCC_0049B070(); virtual void vfn_0xD0_0049B070();
-	virtual void vfn_0xD4_0049B070(); virtual void vfn_0xD8_0049B070(); virtual void vfn_0xDC_0049B070();
-	virtual void GZWinMoveTo(int x, int y);   // +0xE0
-};
-class cIGZWinBtn_0049B070
-{
-public:
-	virtual void vfn_0x00_0049B070(); virtual void vfn_0x04_0049B070();
-	virtual uint32_t Release();   // +0x08
-	virtual cIGZWin *AsIGZWin();   // +0x0C
-	virtual void vfn_0x10_0049B070(); virtual void vfn_0x14_0049B070(); virtual void vfn_0x18_0049B070(); virtual void vfn_0x1C_0049B070();
-	virtual void vfn_0x20_0049B070();
-	virtual void SetChecked(bool on);   // +0x24
-	virtual bool IsChecked();   // +0x28
-	virtual void vfn_0x2C_0049B070(); virtual void vfn_0x30_0049B070(); virtual void vfn_0x34_0049B070(); virtual void vfn_0x38_0049B070();
-	virtual void vfn_0x3C_0049B070(); virtual void vfn_0x40_0049B070(); virtual void vfn_0x44_0049B070(); virtual void vfn_0x48_0049B070();
-	virtual void vfn_0x4C_0049B070(); virtual void vfn_0x50_0049B070(); virtual void vfn_0x54_0049B070(); virtual void vfn_0x58_0049B070();
-	virtual void vfn_0x5C_0049B070(); virtual void vfn_0x60_0049B070(); virtual void vfn_0x64_0049B070(); virtual void vfn_0x68_0049B070();
-	virtual void vfn_0x6C_0049B070(); virtual void vfn_0x70_0049B070(); virtual void vfn_0x74_0049B070(); virtual void vfn_0x78_0049B070();
-	virtual void vfn_0x7C_0049B070(); virtual void vfn_0x80_0049B070(); virtual void vfn_0x84_0049B070(); virtual void vfn_0x88_0049B070();
-	virtual void vfn_0x8C_0049B070(); virtual void vfn_0x90_0049B070(); virtual void vfn_0x94_0049B070(); virtual void vfn_0x98_0049B070();
-	virtual void vfn_0x9C_0049B070(); virtual void vfn_0xA0_0049B070(); virtual void vfn_0xA4_0049B070(); virtual void vfn_0xA8_0049B070();
-	virtual void vfn_0xAC_0049B070(); virtual void vfn_0xB0_0049B070(); virtual void vfn_0xB4_0049B070(); virtual void vfn_0xB8_0049B070();
-	virtual void vfn_0xBC_0049B070(); virtual void vfn_0xC0_0049B070();
-	virtual void SetCaption(const cIGZString &caption);   // +0xC4
-};
 class cIGZWinSpinner_0049B070
 {
 public:
@@ -169,47 +123,7 @@ public:
 	virtual int GetValue();   // +0x34
 	virtual void SetValue(int value);   // +0x38
 };
-struct cGridCell_0049B070 { int column, row; };
-class cIGZWinGrid_0049B070
-{
-public:
-	virtual void vfn_0x00_0049B070(); virtual void vfn_0x04_0049B070();
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_0049B070(); virtual void vfn_0x10_0049B070(); virtual void vfn_0x14_0049B070(); virtual void vfn_0x18_0049B070();
-	virtual void vfn_0x1C_0049B070(); virtual void vfn_0x20_0049B070(); virtual void vfn_0x24_0049B070(); virtual void vfn_0x28_0049B070();
-	virtual void vfn_0x2C_0049B070(); virtual void vfn_0x30_0049B070(); virtual void vfn_0x34_0049B070(); virtual void vfn_0x38_0049B070();
-	virtual void vfn_0x3C_0049B070(); virtual void vfn_0x40_0049B070(); virtual void vfn_0x44_0049B070(); virtual void vfn_0x48_0049B070();
-	virtual void vfn_0x4C_0049B070(); virtual void vfn_0x50_0049B070(); virtual void vfn_0x54_0049B070(); virtual void vfn_0x58_0049B070();
-	virtual void vfn_0x5C_0049B070(); virtual void vfn_0x60_0049B070(); virtual void vfn_0x64_0049B070(); virtual void vfn_0x68_0049B070();
-	virtual void vfn_0x6C_0049B070(); virtual void vfn_0x70_0049B070(); virtual void vfn_0x74_0049B070();
-	virtual void ActLikeAListbox(int count, int width, int flags);   // +0x78
-	virtual void vfn_0x7C_0049B070(); virtual void vfn_0x80_0049B070(); virtual void vfn_0x84_0049B070(); virtual void vfn_0x88_0049B070();
-	virtual void vfn_0x8C_0049B070(); virtual void vfn_0x90_0049B070(); virtual void vfn_0x94_0049B070(); virtual void vfn_0x98_0049B070();
-	virtual void vfn_0x9C_0049B070(); virtual void vfn_0xA0_0049B070();
-	virtual void GetSelection(cGridCell_0049B070 *cells, int &count);   // +0xA4
-	virtual void vfn_0xA8_0049B070(); virtual void vfn_0xAC_0049B070();
-	virtual void AddCellToSelection(int column, int row, bool on);   // +0xB0
-	virtual void vfn_0xB4_0049B070();
-	virtual void ClearSelection();   // +0xB8
-	virtual void vfn_0xBC_0049B070(); virtual void vfn_0xC0_0049B070(); virtual void vfn_0xC4_0049B070(); virtual void vfn_0xC8_0049B070();
-	virtual void vfn_0xCC_0049B070(); virtual void vfn_0xD0_0049B070(); virtual void vfn_0xD4_0049B070(); virtual void vfn_0xD8_0049B070();
-	virtual void vfn_0xDC_0049B070(); virtual void vfn_0xE0_0049B070(); virtual void vfn_0xE4_0049B070(); virtual void vfn_0xE8_0049B070();
-	virtual void vfn_0xEC_0049B070(); virtual void vfn_0xF0_0049B070(); virtual void vfn_0xF4_0049B070(); virtual void vfn_0xF8_0049B070();
-	virtual void vfn_0xFC_0049B070(); virtual void vfn_0x100_0049B070(); virtual void vfn_0x104_0049B070(); virtual void vfn_0x108_0049B070();
-	virtual void vfn_0x10C_0049B070(); virtual void vfn_0x110_0049B070(); virtual void vfn_0x114_0049B070(); virtual void vfn_0x118_0049B070();
-	virtual void vfn_0x11C_0049B070(); virtual void vfn_0x120_0049B070(); virtual void vfn_0x124_0049B070(); virtual void vfn_0x128_0049B070();
-	virtual void vfn_0x12C_0049B070(); virtual void vfn_0x130_0049B070(); virtual void vfn_0x134_0049B070(); virtual void vfn_0x138_0049B070();
-	virtual void vfn_0x13C_0049B070(); virtual void vfn_0x140_0049B070(); virtual void vfn_0x144_0049B070(); virtual void vfn_0x148_0049B070();
-	virtual void vfn_0x14C_0049B070(); virtual void vfn_0x150_0049B070(); virtual void vfn_0x154_0049B070(); virtual void vfn_0x158_0049B070();
-	virtual void vfn_0x15C_0049B070(); virtual void vfn_0x160_0049B070(); virtual void vfn_0x164_0049B070(); virtual void vfn_0x168_0049B070();
-	virtual void vfn_0x16C_0049B070(); virtual void vfn_0x170_0049B070(); virtual void vfn_0x174_0049B070(); virtual void vfn_0x178_0049B070();
-	virtual void vfn_0x17C_0049B070(); virtual void vfn_0x180_0049B070(); virtual void vfn_0x184_0049B070(); virtual void vfn_0x188_0049B070();
-	virtual void vfn_0x18C_0049B070(); virtual void vfn_0x190_0049B070(); virtual void vfn_0x194_0049B070(); virtual void vfn_0x198_0049B070();
-	virtual void vfn_0x19C_0049B070(); virtual void vfn_0x1A0_0049B070(); virtual void vfn_0x1A4_0049B070(); virtual void vfn_0x1A8_0049B070();
-	virtual void vfn_0x1AC_0049B070(); virtual void vfn_0x1B0_0049B070(); virtual void vfn_0x1B4_0049B070(); virtual void vfn_0x1B8_0049B070();
-	virtual void vfn_0x1BC_0049B070();
-	virtual void SetCellTextValue(int column, int row, const char *text, uint32_t length, int kind, int data);   // +0x1C0
-};
+struct CellCoordinates { int column, row; };
 class cModalWindowHost_0049B070
 {
 public:
@@ -312,13 +226,13 @@ void cSC4WinNetworkLotEditor_0049B070::DoNetworkCompatibilitiesUI()
 	if (!dialog)
 		return;
 
-	cIGZWinBtn_0049B070 *button = 0;
-	cIGZWinGrid_0049B070 *networkList = 0;
-	cIGZWinGrid_0049B070 *wealthList = 0;
+	cIGZWinBtn *button = 0;
+	cIGZWinGrid *networkList = 0;
+	cIGZWinGrid *wealthList = 0;
 	cIGZWinSpinner_0049B070 *variantSpinner = 0;
 	cIGZWinSpinner_0049B070 *minSpinner = 0;
 	cIGZWinSpinner_0049B070 *maxSpinner = 0;
-	cIGZWinBtn_0049B070 *edgeButton = 0;
+	cIGZWinBtn *edgeButton = 0;
 	cIGZWinOptGrp_0049B070 *stageOptions = 0;
 	int left, top, width, height;
 	for (int row = 0; row < 4; ++row)
@@ -444,14 +358,14 @@ void cSC4WinNetworkLotEditor_0049B070::DoNetworkCompatibilitiesUI()
 		}
 		mData->variant = variantSpinner->GetValue();
 
-		cGridCell_0049B070 cells[32];
+		CellCoordinates cells[32];
 		count = 32;
-		networkList->GetSelection(cells, count);
+		networkList->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
 		std::fill(mData->networks.begin(), mData->networks.end(), false);
 		for (int i = 0; i < count; ++i)
 			mData->networks[cells[i].row] = true;
 		count = 32;
-		wealthList->GetSelection(cells, count);
+		wealthList->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
 		std::fill(mData->wealths.begin(), mData->wealths.end(), false);
 		for (int i = 0; i < count; ++i)
 			mData->wealths[cells[i].row] = true;

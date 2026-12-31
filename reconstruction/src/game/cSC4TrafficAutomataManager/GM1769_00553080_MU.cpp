@@ -1,4 +1,6 @@
 //@@block 00553080
+#include "cS3DVector3.h"
+
 typedef unsigned int u32_00553080;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +9,6 @@ typedef unsigned int u32_00553080;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_00553080 { T v; W_prmw_00553080() {} W_prmw_00553080(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00553080 &operator=(T x) { v = x; return *this; } };
-struct V3_833b_00553080 { float x, y, z; };
 struct Rect833b_00553080 { int x0, z0, x1, z1; };
 struct IUnk833b_00553080 { V1 virtual void AddRef(); virtual void Release(); };
 struct IOcc833b_00553080 : IUnk833b_00553080 {
@@ -28,7 +29,7 @@ struct Rand833b_00553080 { W_prmw_00553080<int> pad; u32_00553080 Uniform(u32_00
 void __cdecl Free833b_00553080(void *p);   // 0x0090CF63
 extern IMgr833b_00553080 *gMgr833b_00553080;   // 0x00B43CEC
 extern INet833b_00553080 *gNet833b_00553080;   // 0x00B43D08
-struct Base833b_00553080 { bool GetRandomCreationPoint(u32_00553080 t, V3_833b_00553080 *p, float a, float b, V3_833b_00553080 *o, u32_00553080 f, int g); };   // 0x00506DC0
+struct Base833b_00553080 { bool GetRandomCreationPoint(u32_00553080 t, cS3DVector3 *p, float a, float b, cS3DVector3 *o, u32_00553080 f, int g); };   // 0x00506DC0
 inline bool Sp_00553080(u32_00553080 t) { return t == 0x4208 || t == 0x4217; }
 inline float Lim_00553080(IMgr833b_00553080 *gm) { return gm->GetA() * ((float)gm->GetB()); }
 struct Mgr833b_00553080 {
@@ -37,11 +38,11 @@ struct Mgr833b_00553080 {
     bool IsA_00553080(u32_00553080 t);   // 0x0054D210
     bool IsB_00553080(u32_00553080 t);   // 0x0054D230
     bool IsC_00553080(u32_00553080 t);   // 0x0054D1A0
-    bool GetRandomCreationPoint(u32_00553080 t, V3_833b_00553080 *p, float rmin, float rmax, V3_833b_00553080 *o, u32_00553080 f, int g);
+    bool GetRandomCreationPoint(u32_00553080 t, cS3DVector3 *p, float rmin, float rmax, cS3DVector3 *o, u32_00553080 f, int g);
 };
 //<<
 #pragma code_seg(".text$00553080")
-bool Mgr833b_00553080::GetRandomCreationPoint(u32_00553080 type, V3_833b_00553080 *pos, float rmin, float rmax, V3_833b_00553080 *out, u32_00553080 flags, int g)
+bool Mgr833b_00553080::GetRandomCreationPoint(u32_00553080 type, cS3DVector3 *pos, float rmin, float rmax, cS3DVector3 *out, u32_00553080 flags, int g)
 {
     int cz;
     if (!(flags & 0x22000))

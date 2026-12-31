@@ -1,11 +1,10 @@
 #include <hash_map>
 #include <list>
+#include "cS3DVector3.h"
 #include "cIGZOStream.h"
 
-struct cS3DVector3_005174D0 { float x, y, z; };
-
 bool __cdecl WriteGZSerializable_005174D0(cIGZOStream &stream, cIGZUnknown *object);
-cIGZOStream &__cdecl operator<<(cIGZOStream &stream, const cS3DVector3_005174D0 &value);
+cIGZOStream &__cdecl operator<<(cIGZOStream &stream, const cS3DVector3 &value);
 cIGZOStream &__cdecl operator<<(cIGZOStream &stream, bool value);
 
 class cISC4Automaton_005174D0
@@ -23,8 +22,8 @@ struct sControllerInfo_005174D0
 {
     AutomatonList_005174D0 automata;
     int pad_0x04;
-    cS3DVector3_005174D0 minPos;         // +0x08
-    cS3DVector3_005174D0 maxPos;         // +0x14
+    cS3DVector3 minPos;         // +0x08
+    cS3DVector3 maxPos;         // +0x14
     bool active;                // +0x20
 };
 

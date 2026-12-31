@@ -1,3 +1,4 @@
+#include "cGZMessage.h"
 // f51: GZWin-derived classes near 0x8AF980 (stand-in structs, raw vptr stores).
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -19,8 +20,6 @@ public:
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
 };
-
-struct cGZMessage { uint32_t type, data1, data2, data3; };
 
 VS(50, void, (int *))
 VS(51, void, (int *))

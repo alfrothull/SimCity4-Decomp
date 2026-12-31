@@ -1,33 +1,12 @@
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
+#include "cISC4View3DWin.h"
 // cSC4ViewInputControlQuery_004C5BA0: hands the two queried objects to the query tip and shows it at the mouse, or hides it when
 // neither has anything to show. Class and member names after submissions/match/004D4D70.cpp; the others are inferred.
-typedef unsigned int uint32_t;
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-class cIGZWin   // TODO(layout): slot names
-{
-public:
-	V16 V16 V16 V16 V4 V1
-	virtual void ShowWindow();                      // +0x114
-	virtual void HideWindow();                      // +0x118
-	virtual bool IsVisible();                       // +0x11c
-};
-class cISC4View3DWin_004C5BA0   // TODO(layout): slot names
-{
-public:
-	V1 V1 V1
-	virtual cIGZWin *AsIGZWin();                   // +0x0c
-	V16 V16 V4 V1
-	virtual void ClearCursorText(uint32_t id);          // +0xa4
-};
-class cIGZWinMgr
-{
-public:
-	V16 V16 V1 V1
-	virtual void GetCursorRelativePosition(cIGZWin *window, int &x, int &y);   // +0x88
-};
 cIGZWinMgr *RZGetWinMgr();                              // 0x00913C46
 class cQueryObject_004C5BA0   // TODO(layout): names of the class and the slot
 {
@@ -60,7 +39,7 @@ public:
 	void UpdateTip(cQueryObject_004C5BA0 *first, cQueryObject_004C5BA0 *second);
 private:
 	char pad_0x00[0x1c];
-	cISC4View3DWin_004C5BA0 *view;                           // +0x1c
+	cISC4View3DWin *view;                           // +0x1c
 	char pad_0x20[0x24];
 	cQueryTip_004C5BA0 *tip;                                 // +0x44
 };

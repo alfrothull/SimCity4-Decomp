@@ -1,18 +1,12 @@
 // cSC4ViewInputControlTerrainScrubber_004D9160::SetCursorEchoPos (004D9160)
 #include <numeric>
 #include <functional>
+#include "cS3DVector3.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004D9160(n) virtual void vfn_0x##n();
 #define SLOT4_004D9160(n) SLOT_004D9160(n##0) SLOT_004D9160(n##4) SLOT_004D9160(n##8) SLOT_004D9160(n##c)
 
-struct cS3DVector3_004D9160
-{
-	float x, y, z;
-	cS3DVector3_004D9160() {}
-	cS3DVector3_004D9160(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_004D9160 &operator=(const cS3DVector3_004D9160 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
 class cSTETransform_004D9160   // rotation, translation and scale with a change counter
 {
 public:
@@ -36,7 +30,7 @@ public:
 			flags |= kScaled;
 		++changeCount;
 	}
-	void SetTranslation(const cS3DVector3_004D9160 &newTranslation)
+	void SetTranslation(const cS3DVector3 &newTranslation)
 	{
 		translation = newTranslation;
 		flags |= kTranslated;
@@ -46,7 +40,7 @@ public:
 	char changeCount;
 	char flags;
 	float rotation[3][3];          // +0x04
-	cS3DVector3_004D9160 translation;       // +0x28
+	cS3DVector3 translation;       // +0x28
 	float scale;                   // +0x34
 };
 class cCursorEcho_004D9160
@@ -79,7 +73,7 @@ class cSC4ViewInputControlTerrainScrubber_004D9160   // TODO(layout)
 public:
 	SLOT4_004D9160(0) SLOT4_004D9160(1)
 	virtual void SetCursor(int cursor);                       // +0x20
-	void SetCursorEchoPos(const cS3DVector3_004D9160 &position, bool show);
+	void SetCursorEchoPos(const cS3DVector3 &position, bool show);
 
 	char pad_0x04[0x28];
 	int brush;                                                // +0x2c
@@ -90,12 +84,12 @@ public:
 	char pad_0x94[0x54];
 	cCursorEcho_004D9160 *brushEcho;                                   // +0xe8
 	cCursorEcho_004D9160 *pointerEcho;                                 // +0xec
-	cS3DVector3_004D9160 echoPosition;                                 // +0xf0
+	cS3DVector3 echoPosition;                                 // +0xf0
 	int activeCursor;                                         // +0xfc
 	int inactiveCursor;                                       // +0x100
 };
 #pragma code_seg(".text$004D9160")
-void cSC4ViewInputControlTerrainScrubber_004D9160::SetCursorEchoPos(const cS3DVector3_004D9160 &position, bool show)
+void cSC4ViewInputControlTerrainScrubber_004D9160::SetCursorEchoPos(const cS3DVector3 &position, bool show)
 {
 	echoPosition = position;
 	if (brushEcho)

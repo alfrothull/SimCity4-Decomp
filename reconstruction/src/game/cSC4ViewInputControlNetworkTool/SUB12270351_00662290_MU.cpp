@@ -1,33 +1,25 @@
 #include <math.h>
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cISC43DRender.h"
+
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(fabs)
 
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B46894_00662290_00662290;
 
-struct cS3DVector3_00662290_00662290
-{
-	float x, y, z;
-	cS3DVector3_00662290_00662290() : x(gUnsetComponent_00B46894_00662290_00662290), y(gUnsetComponent_00B46894_00662290_00662290), z(gUnsetComponent_00B46894_00662290_00662290) {}
-	cS3DVector3_00662290_00662290(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_00662290_00662290(const cS3DVector3_00662290_00662290 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_00662290_00662290 &operator=(const cS3DVector3_00662290_00662290 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
-
 // codegen-only: the three __forceinline marks; plain inline leaves calls the original does not have (rel 0.17 to 0.32).
 struct cS3DMatrix3_00662290_00662290
 {
-	cS3DVector3_00662290_00662290 rows[3];
+	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3_00662290_00662290() {}
 	cS3DMatrix3_00662290_00662290 &operator=(const cS3DMatrix3_00662290_00662290 &other) { rows[0] = other.rows[0]; rows[1] = other.rows[1]; rows[2] = other.rows[2]; return *this; }
-	void SetColumn_00662290(int i, const cS3DVector3_00662290_00662290 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
+	void SetColumn_00662290(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
 	void SetIdentity()
 	{
-		SetColumn_00662290(0, cS3DVector3_00662290_00662290(1.0f, 0.0f, 0.0f));
-		SetColumn_00662290(1, cS3DVector3_00662290_00662290(0.0f, 1.0f, 0.0f));
-		SetColumn_00662290(2, cS3DVector3_00662290_00662290(0.0f, 0.0f, 1.0f));
+		SetColumn_00662290(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn_00662290(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn_00662290(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 };
 
@@ -36,17 +28,17 @@ struct cS3DTransform_00662290_00662290
 	uint8_t changeCount;
 	uint8_t changeFlags;     // 1: moved, 2: scaled, 4: rotated
 	cS3DMatrix3_00662290_00662290 rotation;    // +0x04
-	cS3DVector3_00662290_00662290 position;    // +0x28
+	cS3DVector3 position;    // +0x28
 	float scale;             // +0x34
 	__forceinline cS3DTransform_00662290_00662290()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
-		position = cS3DVector3_00662290_00662290(0.0f, 0.0f, 0.0f);
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
 		changeFlags = 0;
 		changeCount = 0;
 	}
-	void SetPosition(const cS3DVector3_00662290_00662290 &newPosition)
+	void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
 		changeFlags |= 1;
@@ -79,13 +71,13 @@ public:
 class cSC4LocalGridHelper_00662290_00662290
 {
 public:
-	void SetPosition(const cS3DVector3_00662290_00662290 &position);            // 0x005FB360
+	void SetPosition(const cS3DVector3 &position);            // 0x005FB360
 	void Show(bool show);                                              // 0x005FB2D0
 private:
 	cISC4Effect_00662290_00662290 *mGrid;
 };
 
-class cISC4Camera_00662290_00662290
+class cSC4CameraControl
 {
 public:
 	int GetRotation() const { return mRotation; }
@@ -93,26 +85,18 @@ private:
 	char pad_0x00[0x10c];
 	int mRotation;                                                     // +0x10c
 };
-class cISC43DRender_00662290_00662290
-{
-public:
-	virtual void vfn_0x00_00662290(); virtual void vfn_0x04_00662290(); virtual void vfn_0x08_00662290(); virtual void vfn_0x0c_00662290(); virtual void vfn_0x10_00662290(); virtual void vfn_0x14_00662290();
-	virtual void vfn_0x18_00662290(); virtual void vfn_0x1c_00662290(); virtual void vfn_0x20_00662290(); virtual void vfn_0x24_00662290(); virtual void vfn_0x28_00662290(); virtual void vfn_0x2c_00662290();
-	virtual void vfn_0x30_00662290(); virtual void vfn_0x34_00662290(); virtual void vfn_0x38_00662290(); virtual void vfn_0x3c_00662290();
-	virtual cISC4Camera_00662290_00662290 *GetCameraControl();                         // +0x40
-};
 class cISC4View3DWin_00662290_00662290
 {
 public:
 	virtual void vfn_0x00_00662290(); virtual void vfn_0x04_00662290(); virtual void vfn_0x08_00662290(); virtual void vfn_0x0c_00662290();
-	virtual cISC43DRender_00662290_00662290 *GetRenderer();                     // +0x10
+	virtual cISC43DRender *GetRenderer();                     // +0x10
 	virtual void vfn_0x14_00662290(); virtual void vfn_0x18_00662290(); virtual void vfn_0x1c_00662290(); virtual void vfn_0x20_00662290(); virtual void vfn_0x24_00662290(); virtual void vfn_0x28_00662290();
 	virtual void vfn_0x2c_00662290(); virtual void vfn_0x30_00662290(); virtual void vfn_0x34_00662290(); virtual void vfn_0x38_00662290(); virtual void vfn_0x3c_00662290(); virtual void vfn_0x40_00662290();
 	virtual void vfn_0x44_00662290(); virtual void vfn_0x48_00662290(); virtual void vfn_0x4c_00662290(); virtual void vfn_0x50_00662290(); virtual void vfn_0x54_00662290(); virtual void vfn_0x58_00662290();
 	virtual void vfn_0x5c_00662290(); virtual void vfn_0x60_00662290(); virtual void vfn_0x64_00662290(); virtual void vfn_0x68_00662290(); virtual void vfn_0x6c_00662290(); virtual void vfn_0x70_00662290();
 	virtual void vfn_0x74_00662290(); virtual void vfn_0x78_00662290(); virtual void vfn_0x7c_00662290(); virtual void vfn_0x80_00662290(); virtual void vfn_0x84_00662290(); virtual void vfn_0x88_00662290();
 	virtual void vfn_0x8c_00662290();
-	virtual bool PickTerrain(int x, int y, cS3DVector3_00662290_00662290 *position, bool ignoreWater);   // +0x90
+	virtual bool PickTerrain(int x, int y, cS3DVector3 *position, bool ignoreWater);   // +0x90
 };
 class cISC4CursorMode_00662290_00662290
 {
@@ -144,7 +128,7 @@ public:
 inline double RoundDown_00662290_00662290(double value, double step) { return floor(value / step) * step; }
 
 // The original sets the result on both exits of this comparison (0 on one, 1 on the other): an expanded function.
-inline bool IsDifferentPosition_00662290_00662290(const cS3DVector3_00662290_00662290 &left, const cS3DVector3_00662290_00662290 &right)
+inline bool IsDifferentPosition_00662290_00662290(const cS3DVector3 &left, const cS3DVector3 &right)
 {
 	if (fabs(left.x - right.x) < 0.0001f && fabs(left.y - right.y) < 0.0001f && fabs(left.z - right.z) < 0.0001f)
 		return false;
@@ -169,7 +153,7 @@ private:
 	char pad_0x20[0x2c - 0x20];
 	cISC4CursorMode_00662290_00662290 *mMode;                                   // +0x2c
 	float mGridSize;                                                   // +0x30
-	cS3DVector3_00662290_00662290 mPosition;                                    // +0x34
+	cS3DVector3 mPosition;                                    // +0x34
 	cRZAutoRefCount<cISC4Effect_00662290_00662290> mMarker;                     // +0x40
 	cSC4LocalGridHelper_00662290_00662290 mGridHelper;                          // +0x44
 	int field_0x48;
@@ -181,7 +165,7 @@ private:
 #pragma code_seg(".text$00662290")
 bool cSC4ViewInputControlNetworkTool_00662290_00662290::OnMouseMove(int x, int y, uint32_t modifiers)
 {
-	cS3DVector3_00662290_00662290 position = mPosition;
+	cS3DVector3 position = mPosition;
 	bool onTerrain = false;
 	if (mView->PickTerrain(x, y, &position, false))
 	{

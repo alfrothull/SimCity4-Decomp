@@ -1,6 +1,8 @@
 //@@block 005DF880
 #include <string.h>
 #pragma intrinsic(memset)
+#include "cS3DVector3.h"
+
 extern float DAT_00b2305c_005DF880_005DF880;
 struct VB_5DF880_005DF880_005DF880 {
     virtual int s0_005DF880_005DF880(int, int) = 0; virtual int AddRef() = 0; virtual int Release() = 0; virtual int GetOwner_005DF880_005DF880() = 0;
@@ -15,14 +17,9 @@ struct Basic_5DF880_005DF880_005DF880 : virtual VB_5DF880_005DF880_005DF880 {
     virtual void b0_005DF880_005DF880();
     int b8, bc, b10, b14, b18, b1c, b20, b24, b28;
 };
-struct V3_5DF880_005DF880_005DF880 {
-    float x, y, z;
-    V3_5DF880_005DF880_005DF880() : x(DAT_00b2305c_005DF880_005DF880), y(DAT_00b2305c_005DF880_005DF880), z(DAT_00b2305c_005DF880_005DF880) {}
-    void Set(float a, float b, float c) { x = a; y = b; z = c; }
-};
 struct Xf_5DF880_005DF880_005DF880 {
-    V3_5DF880_005DF880_005DF880 s, t;
-    Xf_5DF880_005DF880_005DF880() { s.Set(1.0f, 1.0f, 1.0f); t.Set(0.0f, 0.0f, 0.0f); }
+    cS3DVector3 s, t;
+    Xf_5DF880_005DF880_005DF880() : s(DAT_00b2305c_005DF880_005DF880), t(DAT_00b2305c_005DF880_005DF880) { s.Set(1.0f, 1.0f, 1.0f); t.Set(0.0f, 0.0f, 0.0f); }
 };
 struct Attr_5DF880_005DF880_005DF880 {
     char f30;

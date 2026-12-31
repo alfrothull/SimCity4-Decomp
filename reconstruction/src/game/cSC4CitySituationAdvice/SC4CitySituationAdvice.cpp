@@ -10,76 +10,11 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZIStream;
-class cIGZOStream;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;
-	virtual bool GetUint32(uint32_t &v) = 0;
-	virtual bool GetSint64(int64_t &v) = 0;
-	virtual bool GetUint64(uint64_t &v) = 0;
-	virtual bool GetFloat32(float &v) = 0;
-	virtual bool GetFloat64(double &v) = 0;
-	virtual bool GetRZCharStr(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;
-	virtual bool GetGZSerializable(cIGZUnknown &s) = 0;
-	virtual bool GetVoid(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &out) = 0;
-	virtual bool Read(cIGZIStream &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-
-// event subject (location/object) of an advice; only the used slots
-class cISC4AdviceSubject : public cIGZUnknown
-{
-public:
-	virtual bool Slot3() = 0;
-	virtual bool Slot4() = 0;
-	virtual bool Slot5() = 0;
-	virtual bool Slot6() = 0;
-	virtual bool Slot7() = 0;
-	virtual bool Slot8() = 0;
-	virtual bool Slot9() = 0;
-	virtual bool Slot10() = 0;
-	virtual bool Slot11() = 0;
-	virtual bool Slot12() = 0;
-	virtual bool Clone(cISC4AdviceSubject **out) = 0;   // +0x34
-};
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZSerializable.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4Automaton.h"
 
 // the Lua wrapper returned by the advisor system (only the slots used here)
 class cISCLua : public cIGZUnknown
@@ -250,7 +185,7 @@ protected:
 // Vtable 0x00A845B8 (interface order below), sub-vtable 0x00A84508.
 struct sRect16 { int16_t left, top, right, bottom; };
 
-class cISC4GroupSet
+class cISC4Occupant
 {
 public:
 	virtual void S0() = 0; virtual void S1() = 0; virtual void S2() = 0; virtual void S3() = 0;
@@ -260,13 +195,6 @@ public:
 	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
 	virtual void S20() = 0; virtual void S21() = 0;
 	virtual bool HasGroup(uint32_t group) = 0;   // +0x58
-};
-
-class cISC4Automaton : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0;
-	virtual cISC4GroupSet *AsOccupant() = 0;      // +0x14
 };
 
 union sSituationFlags

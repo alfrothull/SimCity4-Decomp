@@ -2,6 +2,8 @@
 // from the player's keys, then starts or ends the sound events of turret and barrel. Field names and the names of the model, sound,
 // effect and state classes are inferred from the use here and from 0x0054B7C0.
 #include <math.h>
+#include "cISC4AEMSEvents.h"
+#include "cISC4View3DWin.h"
 #pragma intrinsic(sqrt, fabs, acos)
 
 extern const float DAT_00b0a078_0054B030;   // 1.0f
@@ -59,12 +61,10 @@ struct cGunModel_0054B030 : virtual cModelBase_0054B030 { virtual void d0_0054B0
 struct cSoundEffect_0054B030 { V1 V1 V1 virtual void vfn_0x0c(int); V4 V1 V1 V1 virtual void vfn_0x2c(int id, cS3DVector3_0054B030* v, int f); virtual void vfn_0x30(int id, float* v, int f); };
 struct cGunEffect_0054B030 { V4 virtual void Set(cS3DVector3_0054B030* p, cS3DVector3_0054B030* v, int f); };
 struct cTimedState_0054B030 { float a, b, c, d; float GetCurrent(); };
-struct cISC4View3DWin_0054B030 { V16 V16 V4 virtual bool PickTerrain(int x, int y, float *position, bool unknown); };
-struct cISC4AEMSEvents_0054B030 { V4 V1 virtual bool StartSound(int event); virtual bool EndSound(int event); };
-cISC4AEMSEvents_0054B030* GetAEMSEvents_00602640_0054B030();   // 0x00602640: system service 0xAC1FAE31, interface 0x8C1FAEB7
-extern cISC4View3DWin_0054B030* DAT_00b43dc4_0054B030;
+cISC4AEMSEvents* GetAEMSEvents_00602640_0054B030();   // 0x00602640: system service 0xAC1FAE31, interface 0x8C1FAEB7
+extern cISC4View3DWin* DAT_00b43dc4_0054B030;
 // codegen-only: with the plain global in place of this getter the function does not match
-inline cISC4View3DWin_0054B030* View3DWin_0054B030() { return DAT_00b43dc4_0054B030; }
+inline cISC4View3DWin* View3DWin_0054B030() { return DAT_00b43dc4_0054B030; }
 static float soundCheckInterval = 50.0f;   // 0x00B0A074, in .data
 extern float DAT_00b228fc_0054B030;
 extern float DAT_00b228f8_0054B030;

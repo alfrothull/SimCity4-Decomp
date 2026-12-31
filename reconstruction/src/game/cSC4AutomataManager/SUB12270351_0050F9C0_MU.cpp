@@ -1,21 +1,13 @@
 #include <string.h>
 #include <hash_map>
 #include "cIGZVariant.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
 #pragma intrinsic(memset)
-class cISCProperty_0050F9C0 {
+class cISCProperty {
 public:
     virtual void vfn_0x00_0050F9C0_0050F9C0(); virtual void vfn_0x04_0050F9C0_0050F9C0(); virtual void vfn_0x08_0050F9C0_0050F9C0(); virtual void vfn_0x0C_0050F9C0_0050F9C0(); virtual void vfn_0x10_0050F9C0_0050F9C0();
     virtual cIGZVariant *GetPropertyValue();         // +0x14
-};
-class cISCPropertyHolder_0050F9C0 {
-public:
-    virtual void vfn_0x00_0050F9C0_0050F9C0(); virtual void vfn_0x04_0050F9C0_0050F9C0(); virtual void vfn_0x08_0050F9C0_0050F9C0(); virtual void vfn_0x0C_0050F9C0_0050F9C0(); virtual void vfn_0x10_0050F9C0_0050F9C0(); virtual void vfn_0x14_0050F9C0_0050F9C0(); virtual void vfn_0x18_0050F9C0_0050F9C0(); virtual void vfn_0x1C_0050F9C0_0050F9C0(); virtual void vfn_0x20_0050F9C0_0050F9C0();
-    virtual cISCProperty_0050F9C0 *GetProperty(unsigned int id);   // +0x24
-};
-class cISCResExemplar_0050F9C0 {
-public:
-    virtual void vfn_0x00_0050F9C0_0050F9C0(); virtual void vfn_0x04_0050F9C0_0050F9C0(); virtual void vfn_0x08_0050F9C0_0050F9C0(); virtual void vfn_0x0C_0050F9C0_0050F9C0(); virtual void vfn_0x10_0050F9C0_0050F9C0(); virtual void vfn_0x14_0050F9C0_0050F9C0(); virtual void vfn_0x18_0050F9C0_0050F9C0();
-    virtual cISCPropertyHolder_0050F9C0 *AsISCPropertyHolder();    // +0x1c
 };
 class cSC4OccupantGroupTemplate_0050F9C0 {
 public:
@@ -43,12 +35,12 @@ struct tExemplarData_0050F9C0 {
     unsigned char groupCount;                        // +0x64
     unsigned int type;                               // +0x68
 };
-bool GetPropertyValue(cISCPropertyHolder_0050F9C0 *properties, unsigned int id, void *flags);           // 005FD570
-bool GetPropertyValue(cISCPropertyHolder_0050F9C0 *properties, unsigned int id, unsigned int &value);   // 005FD480
-bool GetPropertyValue(cISCPropertyHolder_0050F9C0 *properties, unsigned int id, bool &value);           // 005FD390
+bool GetPropertyValue(cISCPropertyHolder *properties, unsigned int id, void *flags);           // 005FD570
+bool GetPropertyValue(cISCPropertyHolder *properties, unsigned int id, unsigned int &value);   // 005FD480
+bool GetPropertyValue(cISCPropertyHolder *properties, unsigned int id, bool &value);           // 005FD390
 class cSC4AutomataManager_0050F9C0 {
 public:
-    void InitExemplarData(tExemplarData_0050F9C0 &data, cISCResExemplar_0050F9C0 *exemplar);
+    void InitExemplarData(tExemplarData_0050F9C0 &data, cISCResExemplar *exemplar);
     char pad_0x000[0xa44];
     unsigned int defaultType;                        // +0xa44
     char pad_0xa48[0xa64 - 0xa48];
@@ -57,9 +49,9 @@ public:
     cISC4OccupantGroupTemplateManager_0050F9C0 *templateManager;   // +0xa80
 };
 #pragma code_seg(".text$0050F9C0")
-void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data, cISCResExemplar_0050F9C0 *exemplar)
+void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data, cISCResExemplar *exemplar)
 {
-    cISCPropertyHolder_0050F9C0 *properties = exemplar->AsISCPropertyHolder();
+    cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
     data.flag = false;
     data.unknown_0x38 = 0;
     data.masks[0] = 0;
@@ -73,7 +65,7 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
     data.groupCount = 0;
     memset(data.groups, 0, sizeof(data.groups));
     GetPropertyValue(properties, 0x20, data.flags);
-    cISCProperty_0050F9C0 *property = properties->GetProperty(0xaa1dd396);
+    cISCProperty *property = properties->GetProperty(0xaa1dd396);
     if (property)
     {
         cSC4OccupantGroupTemplate_0050F9C0 *typeTemplate = 0;

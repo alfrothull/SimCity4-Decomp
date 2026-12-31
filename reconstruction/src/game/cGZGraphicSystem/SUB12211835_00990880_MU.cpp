@@ -10,21 +10,9 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_00990880() = 0;
-	virtual void SetServiceID_00990880(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_00990880() = 0;
-	virtual bool IsServiceRunning_00990880() = 0;
-	virtual void SetServiceRunning_00990880(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_00990880(uint32_t tickCount) = 0;
-	virtual bool OnIdle_00990880(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_00990880() = 0;
-};
+#include "cIGZCmdLine.h"
+#include "cIGZFramework.h"
+#include "cIGZSystemService.h"
 
 class cRZSystemService_00990880 : public cIGZSystemService, public cRZUnknown
 {
@@ -34,16 +22,16 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual uint32_t GetServiceID_00990880();
-	virtual void SetServiceID_00990880(uint32_t id);
-	virtual int32_t GetServicePriority_00990880();
-	virtual bool IsServiceRunning_00990880();
-	virtual void SetServiceRunning_00990880(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_00990880(uint32_t tickCount);
-	virtual bool OnIdle_00990880(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_00990880();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 protected:
 	uint32_t serviceId;
 	int32_t servicePriority;
@@ -51,38 +39,6 @@ protected:
 	bool running;
 };
 
-// the command line (only GetArgument is used here)
-class cIGZCommandLine_00990880 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00990880() = 0; virtual void vfn_0x10_00990880() = 0; virtual void vfn_0x14_00990880() = 0;
-	virtual void vfn_0x18_00990880() = 0; virtual void vfn_0x1c_00990880() = 0;
-	virtual bool GetArgument(const cIGZString &key, cIGZString &value, bool caseSensitive) = 0;   // +0x20 TODO(layout): name and third parameter guessed
-};
-
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00990880() = 0;
-	virtual void vfn_0x10_00990880() = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **outPtr) = 0;   // slot 5
-	virtual void vfn_0x18_00990880() = 0;
-	virtual void AddHook(cIGZUnknown *hook) = 0;   // slot 7 TODO(layout): name guessed
-	virtual void vfn_0x20_00990880() = 0;
-	virtual void AddSystemService(cIGZSystemService *service) = 0;   // slot 9 TODO(layout): name guessed
-	virtual void vfn_0x28_00990880() = 0;
-	virtual void vfn_0x2c_00990880() = 0;
-	virtual void vfn_0x30_00990880() = 0;
-	virtual void vfn_0x34_00990880() = 0;
-	virtual void vfn_0x38_00990880() = 0;
-	virtual void vfn_0x3c_00990880() = 0;
-	virtual void vfn_0x40_00990880() = 0;
-	virtual void vfn_0x44_00990880() = 0;
-	virtual void vfn_0x48_00990880() = 0;
-	virtual void vfn_0x4c_00990880() = 0;
-	virtual void vfn_0x50_00990880() = 0;
-	virtual cIGZCommandLine_00990880 *CommandLine() = 0;   // slot 21
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // (a service pointer whose constructor is expanded inline here)
@@ -291,7 +247,7 @@ public:
 	virtual bool b10_00990880(const cGfxMode_00990880 *mode, uint32_t id) = 0;
 	virtual bool b11_00990880(const cGfxMode_00990880 *mode, uint32_t id) = 0;
 };
-class cIGfxC_00990880 : public cIGZUnknown { public: virtual void c03_00990880() = 0; };
+class cIGZFrameworkHooks : public cIGZUnknown { public: virtual void c03_00990880() = 0; };
 class cIGfxD_00990880 : public cIGZUnknown { public: virtual void d03_00990880() = 0; };
 class cIGfxE_00990880 : public cIGZUnknown { public: virtual void e03_00990880() = 0; };
 
@@ -353,7 +309,7 @@ public:
 	uint8_t pad_0x50[0x88 - 0x50];
 };
 
-class cGfxDriverBase_00990880 : public cRZSystemService_00990880, public cIGfxA_00990880, public cIGfxB_00990880, public cIGfxC_00990880, public cIGfxD_00990880, public cIGfxE_00990880
+class cGfxDriverBase_00990880 : public cRZSystemService_00990880, public cIGfxA_00990880, public cIGfxB_00990880, public cIGZFrameworkHooks, public cIGfxD_00990880, public cIGfxE_00990880
 {
 public:
 	virtual bool Init();
@@ -403,7 +359,7 @@ bool cGfxDriverBase_00990880::Init()
 		if (!m68)
 			return false;
 	}
-	cIGZCommandLine_00990880 *cmdLine = m68->CommandLine();
+	cIGZCmdLine *cmdLine = m68->CommandLine();
 	cRZString value;
 	cRZString key;
 	ma2 = (g_babfb4_00990880 == 0);
@@ -411,7 +367,7 @@ bool cGfxDriverBase_00990880::Init()
 		cRZString option("flipping");
 		key = option;
 	}
-	if (cmdLine->GetArgument(key, value, true))
+	if (cmdLine->IsSwitchPresent(key, value, true))
 	{
 		value.MakeLower();
 		if (value.find("off") == 0)
@@ -438,8 +394,8 @@ bool cGfxDriverBase_00990880::Init()
 	m100->AddRef();
 	m100->surface.Create(g_gfxRequestedMode_00990880.width, g_gfxRequestedMode_00990880.height, g_b17add_00990880, cGfxSurfFormat_00990880(1, 0));
 	m100->SetOwner(this);
-	m68->AddSystemService(this);
-	m68->AddHook(static_cast<cIGfxC_00990880 *>(this));
+	m68->AddToTick(this);
+	m68->AddHook(static_cast<cIGZFrameworkHooks *>(this));
 	cGfxServPtr_00990880<cIGfxHookSrv_00990880, 0x652294C7, 0x04FA845B> hookSrv;
 	if (hookSrv)
 		hookSrv->AddHook(static_cast<cIGfxE_00990880 *>(this), 0x8ACAA95F);

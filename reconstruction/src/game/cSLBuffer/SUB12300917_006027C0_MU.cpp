@@ -3,6 +3,9 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZCOM.h"
+#include "cIGZPersistResourceManager.h"
 
 struct cGZBufferColorType
 {
@@ -85,11 +88,6 @@ private:
 	T *p;
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-};
-
 enum { kColorType16Bit = 3 };                       // any type with 16 bits per pixel (4 is 5-5-5, 6 is 1-5-5-5, see 0x0090BA37)
 
 static const uint32_t GZIID_cIGZBuffer = 0x20732180;
@@ -103,27 +101,11 @@ public:
 	virtual cIGZBuffer *GetBuffer() const;          // +0x0c, the caller releases it
 };
 
-class cIGZPersistResourceManager_006027C0 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZPersistBufferResource_006027C0 **resource, int32_t colorType, cIGZUnknown *context);          // +0x0c
-	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZPersistBufferResource_006027C0 **resource, int32_t colorType, cIGZUnknown *context);   // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual bool TestForKey(const cGZPersistResourceKey &key);   // +0x38
-};
-
 class cImageLoader_006027C0
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void Load(const cRZString &fileName, cRZAutoRefCount<cIGZBuffer> &image, int32_t colorType);   // +0x10
-};
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t classID, uint32_t iid, void **object);   // +0x0c
 };
 
 struct cDisplaySettings_006027C0
@@ -138,7 +120,7 @@ struct cGameContext_006027C0
 };
 
 extern cImageLoader_006027C0 *gImageLoader_006027C0;                                  // 0x00B43CD0
-extern cIGZPersistResourceManager_006027C0 *gResourceManager_006027C0;                // 0x00B43CA8
+extern cIGZPersistResourceManager *gResourceManager_006027C0;                // 0x00B43CA8
 extern cGameContext_006027C0 *gGameContext_006027C0;                                  // 0x00B43CC4
 cIGZCOM *RZGetCOM_006027C0();                                                // 0x0090DDF1
 void SwapBuffers_006027C0(cRZAutoRefCount<cIGZBuffer> &a, cRZAutoRefCount<cIGZBuffer> &b);   // 0x00602730
@@ -182,7 +164,7 @@ bool cSLBuffer::Load()
 			key.type = mKey.type;
 			key.group = mKey.group;
 			key.instance = mKey.instance;
-			cIGZPersistResourceManager_006027C0 *manager = gResourceManager_006027C0;
+			cIGZPersistResourceManager *manager = gResourceManager_006027C0;
 			if (!key.type)
 				key.type = 0x856ddbac;
 			if (gGameContext_006027C0->settings->useAlternateImages)
@@ -194,12 +176,12 @@ bool cSLBuffer::Load()
 			cIGZPersistBufferResource_006027C0 *resource = 0;
 			if (mIsPrivate)
 			{
-				if (manager->GetPrivateResource(key, GZIID_cIGZPersistBufferResource, &resource, mColorType, 0))
+				if (manager->GetPrivateResource(key, GZIID_cIGZPersistBufferResource, reinterpret_cast<void **>(&resource), mColorType, 0))
 				{
 					ReadImage(resource);
 				}
 			}
-			else if (manager->GetResource(key, GZIID_cIGZPersistBufferResource, &resource, mColorType, 0))
+			else if (manager->GetResource(key, GZIID_cIGZPersistBufferResource, reinterpret_cast<void **>(&resource), mColorType, 0))
 			{
 				ReadImage(resource);
 			}

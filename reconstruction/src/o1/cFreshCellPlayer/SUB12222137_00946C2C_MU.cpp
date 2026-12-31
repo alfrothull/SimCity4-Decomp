@@ -5,12 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZRandom_00946C2C
-{
-public:
-	uint32_t RandomUint32Uniform();   // 0x00913696
-};
+#include "cRZRandom.h"
 
 class cRZPathParts_00946C2C
 {
@@ -25,7 +20,7 @@ private:
 struct cBDD9D7A5Owner_00946C2C
 {
 	uint8_t pad00[0x10];
-	cRZRandom_00946C2C *random;              // +0x10
+	cRZRandom *random;              // +0x10
 };
 struct cBDD9D7A5Data_00946C2C
 {

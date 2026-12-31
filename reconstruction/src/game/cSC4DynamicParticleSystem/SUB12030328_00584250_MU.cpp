@@ -1,22 +1,22 @@
 //@@block 00584250
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
+#include "gzcom.h"
 #pragma intrinsic(sqrt)
 void *FUN_0090cf54_00584250(unsigned);
 inline void *operator new(unsigned, void *p) { return p; }
 template <class T> struct W_prmw_00584250 { T v; W_prmw_00584250() {} W_prmw_00584250(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00584250 &operator=(T x) { v = x; return *this; } };
-struct cIGZUnknown { virtual void QI_00584250(); virtual void AddRef(); virtual void Release(); };
-struct Vec3_00584250 { float x, y, z; Vec3_00584250() {} Vec3_00584250(float a, float b, float c) : x(a), y(b), z(c) {} Vec3_00584250(const Vec3_00584250& o) : x(o.x), y(o.y), z(o.z) {} Vec3_00584250& operator=(const Vec3_00584250& o) { x = o.x; y = o.y; z = o.z; return *this; } __forceinline void Zero() { x = 0; y = 0; z = 0; } };
+inline void Zero(cS3DVector3 &v) { v.x = 0; v.y = 0; v.z = 0; }
 struct R3_00584250 { W_prmw_00584250<float> x, y, z; };
 struct M3_58_00584250 { R3_00584250 r[3]; __forceinline void Identity() { r[1].x = 0.0f; r[2].x = 0.0f; r[0].x = 1.0f; r[1].y = 1.0f; r[0].y = 0.0f; r[2].y = 0.0f; r[2].z = 1.0f; r[0].z = 0.0f; r[1].z = 0.0f; } };
 struct cS3DTransform_00584250 {
-    unsigned char ver, flags; M3_58_00584250 m; Vec3_00584250 t; W_prmw_00584250<float> s;
+    unsigned char ver, flags; M3_58_00584250 m; cS3DVector3 t; W_prmw_00584250<float> s;
     __forceinline void SetTranslation(const float& v_x, const float& v_y, const float& v_z) {
         if (flags) {
             m.Identity(); s = 1.0f;
-            t.Zero();
+            Zero(t);
             flags = 0; ver++;
         }
-        t = Vec3_00584250(v_x, v_y, v_z);
+        t = cS3DVector3(v_x, v_y, v_z);
         flags |= 1; ver++;
     }
 };

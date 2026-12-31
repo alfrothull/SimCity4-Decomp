@@ -1,7 +1,7 @@
 # COMDATs of src/game/cSC4DispatchManager/SUB12270056_0046AA20_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
-R ??$__find@PAPAVcISC4PylonOccupant_0046AA20@@PAV1@@_STL@@YAPAPAVcISC4PylonOccupant_0046AA20@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
-R ?push_back@?$vector@PAVcISC4PylonOccupant_0046AA20@@V?$allocator@PAVcISC4PylonOccupant_0046AA20@@@_STL@@@_STL@@QAEXABQAVcISC4PylonOccupant_0046AA20@@@Z
+R ??$__find@PAPAVcISC4PylonOccupant@@PAV1@@_STL@@YAPAPAVcISC4PylonOccupant@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+R ?push_back@?$vector@PAVcISC4PylonOccupant@@V?$allocator@PAVcISC4PylonOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4PylonOccupant@@@Z
 R __real@3f800000
 R __real@00000000
 R __real@4f800000

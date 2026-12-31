@@ -2,51 +2,33 @@
 // Writes the animated copy of every vertex buffer: positions moved by the warp waves,
 // scrolled texture coordinates and an alpha that depends on the direction of the normal.
 #include <vector>
-
-struct cS3DVector3_005AC200
-{
-	float x, y, z;
-
-	cS3DVector3_005AC200() {}
-	cS3DVector3_005AC200(const cS3DVector3_005AC200 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005AC200 &operator=(const cS3DVector3_005AC200 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 
 // two-argument form: the operand order of the three products is that of two arguments, not of this and one argument
-inline float Dot_005AC200(const cS3DVector3_005AC200 &a, const cS3DVector3_005AC200 &b)
+inline float Dot_005AC200(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-struct cS3DVector2_005AC200
-{
-	float x, y;
-
-	cS3DVector2_005AC200(float ax, float ay) : x(ax), y(ay) {}
-	cS3DVector2_005AC200(const cS3DVector2_005AC200 &o) : x(o.x), y(o.y) {}
-	cS3DVector2_005AC200 &operator=(const cS3DVector2_005AC200 &o) { x = o.x; y = o.y; return *this; }
-	cS3DVector2_005AC200 operator+(const cS3DVector2_005AC200 &o) const { return cS3DVector2_005AC200(x + o.x, y + o.y); }
-	cS3DVector2_005AC200 operator*(float factor) const { return cS3DVector2_005AC200(x * factor, y * factor); }
-};
-
 struct tWarpWave_005AC200
 {
 	float frequency;
-	cS3DVector3_005AC200 phase;
-	cS3DVector3_005AC200 amplitude;
+	cS3DVector3 phase;
+	cS3DVector3 amplitude;
 };
 
 struct tSourceVertex_005AC200
 {
-	cS3DVector3_005AC200 position;
-	cS3DVector2_005AC200 uv;
+	cS3DVector3 position;
+	cS3DVector2 uv;
 };
 
 struct tWarpedVertex_005AC200
 {
-	cS3DVector3_005AC200 position;
+	cS3DVector3 position;
 	unsigned char color[4];                                     // +0x0c, [3] is alpha
-	cS3DVector2_005AC200 uv;                                             // +0x10
+	cS3DVector2 uv;                                             // +0x10
 };
 
 struct tVertexBuffer_005AC200
@@ -70,13 +52,13 @@ struct tEffectsModelDescription_005AC200
 	unsigned char pad_0x000[0x108];
 	std::vector<tWarpWave_005AC200> warpWaves;                           // +0x108
 	float speed;                                                // +0x114
-	cS3DVector2_005AC200 uvScroll;                                       // +0x118
-	cS3DVector3_005AC200 alphaDirection;                                 // +0x120
+	cS3DVector2 uvScroll;                                       // +0x118
+	cS3DVector3 alphaDirection;                                 // +0x120
 	std::vector<float> alphaCurve;                              // +0x12c
 };
 
 unsigned int GDPackStandardVertexFormat_005AC200(unsigned int index);                                   // 0x8D01F0
-void ApplyWarp_005AC200(float time, const std::vector<tWarpWave_005AC200> &waves, cS3DVector3_005AC200 *position);        // 0x5AC070
+void ApplyWarp_005AC200(float time, const std::vector<tWarpWave_005AC200> &waves, cS3DVector3 *position);        // 0x5AC070
 
 inline int FloorToInt_005AC200(float value)
 {
@@ -125,7 +107,7 @@ private:
 	unsigned int field_0x08;
 	std::vector<tVertexBuffer_005AC200 *> mSourceBuffers;                // +0x0c
 	unsigned char pad_0x18[0x24 - 0x18];
-	std::vector<std::vector<cS3DVector3_005AC200> > mNormals;            // +0x24
+	std::vector<std::vector<cS3DVector3> > mNormals;            // +0x24
 	unsigned char pad_0x30[0x40 - 0x30];
 	const tEffectsModelDescription_005AC200 *mDescription;               // +0x40
 };
@@ -137,7 +119,7 @@ void cSC4EffectsModelProcessor_005AC200::DeformModel(float time)
 		CreateVertexNormals_005AC200();
 
 	// texture scroll, kept within one block of eight tiles
-	cS3DVector2_005AC200 offset = mDescription->uvScroll * (time * mDescription->speed);
+	cS3DVector2 offset = mDescription->uvScroll * (time * mDescription->speed);
 	offset.x -= FloorToInt_005AC200(offset.x * 0.125f) * 8;
 	offset.y -= FloorToInt_005AC200(offset.y * 0.125f) * 8;
 

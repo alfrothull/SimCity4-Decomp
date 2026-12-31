@@ -1,8 +1,10 @@
 #include <map>
 #include <vector>
 #include "cIGZVariant.h"
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
+#include "SC4Point.h"
+#include "cISC4Demand.h"
+#include "cISC4DemandSimulator.h"
+#include "cISCPropertyHolder.h"
 
 // The game's STLport takes the fill value of resize by reference (0x5BE170 and 0x5ABD50 receive a pointer).
 template <class T> struct cGameVector_006B78B0 : std::vector<T>
@@ -20,22 +22,16 @@ template <class T> struct cGameVector_006B78B0 : std::vector<T>
 void *operator new(size_t size);                                      // 0x005E55E0
 void operator delete(void *memory);                                   // 0x005E5620
 
-struct cS3DVector2_006B78B0
-{
-	float x, y;
-	cS3DVector2_006B78B0(float newX, float newY) : x(newX), y(newY) {}
-	cS3DVector2_006B78B0(const cS3DVector2_006B78B0 &other) : x(other.x), y(other.y) {}
-};
-typedef std::vector<cS3DVector2_006B78B0> tCurvePoints_006B78B0;
+typedef std::vector<SC4Point<float> > tCurvePoints_006B78B0;
 
-class cISCProperty_006B78B0;
+class cISCProperty;
 
 class cSC4ResponseCurve_006B78B0
 {
 public:
 	cSC4ResponseCurve_006B78B0();                                              // 0x007D0410
 	uint32_t SetResponseCurveData(const tCurvePoints_006B78B0 &newPoints);     // 0x005F4480
-	uint32_t SetResponseCurveData(cISCProperty_006B78B0 *property);            // 0x005F4620
+	uint32_t SetResponseCurveData(cISCProperty *property);            // 0x005F4620
 private:
 	tCurvePoints_006B78B0 points;
 	int i0x0c;
@@ -48,42 +44,20 @@ struct SC4Percentage_006B78B0
 	SC4Percentage_006B78B0(float newValue) : value(newValue) {}
 };
 
-class cISCProperty_006B78B0
+class cISCProperty
 {
 public:
 	virtual void vfn_0x00_006B78B0(); virtual void vfn_0x04_006B78B0(); virtual void vfn_0x08_006B78B0(); virtual void vfn_0x0c_006B78B0(); virtual void vfn_0x10_006B78B0();
 	virtual cIGZVariant *GetPropertyValue();                          // +0x14
 };
 
-class cISCPropertyHolder_006B78B0
-{
-public:
-	virtual void vfn_0x00_006B78B0(); virtual void vfn_0x04_006B78B0(); virtual void vfn_0x08_006B78B0(); virtual void vfn_0x0c_006B78B0(); virtual void vfn_0x10_006B78B0(); virtual void vfn_0x14_006B78B0();
-	virtual void vfn_0x18_006B78B0(); virtual void vfn_0x1c_006B78B0(); virtual void vfn_0x20_006B78B0();
-	virtual cISCProperty_006B78B0 *GetProperty(uint32_t id);                   // +0x24
-};
+extern cISC4DemandSimulator *DAT_00b43d74_006B78B0;
 
-class cISC4Demand_006B78B0
-{
-public:
-	virtual void vfn_0x00_006B78B0();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
-class cISC4DemandSimulator_006B78B0
-{
-public:
-	virtual void vfn_0x00_006B78B0(); virtual void vfn_0x04_006B78B0(); virtual void vfn_0x08_006B78B0(); virtual void vfn_0x0c_006B78B0(); virtual void vfn_0x10_006B78B0(); virtual void vfn_0x14_006B78B0();
-	virtual cISC4Demand_006B78B0 *GetDemand(uint32_t id, uint32_t flags);   // +0x18
-};
-extern cISC4DemandSimulator_006B78B0 *DAT_00b43d74_006B78B0;
-
-bool GetPropertyValue(cISCPropertyHolder_006B78B0 *properties, uint32_t id, uint32_t &value);           // 0x005FD480
-bool GetPropertyValue(cISCPropertyHolder_006B78B0 *properties, uint32_t id, uint8_t &value);            // 0x005FD3C0
-bool GetPropertyValue(cISCPropertyHolder_006B78B0 *properties, uint32_t id, bool &value);               // 0x005FD390
-bool GetPropertyValue(cISCPropertyHolder_006B78B0 *properties, uint32_t id, int &value);                // 0x005FD450
-bool GetPropertyValue(cISCPropertyHolder_006B78B0 *properties, uint32_t id, std::vector<int> &values);  // 0x005FFC00
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);           // 0x005FD480
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint8_t &value);            // 0x005FD3C0
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, bool &value);               // 0x005FD390
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, int &value);                // 0x005FD450
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, std::vector<int> &values);  // 0x005FFC00
 
 class cSC4GrowthDeveloper_006B78B0
 {
@@ -94,8 +68,8 @@ public:
 
 private:
 	int pad_0x04[(0x30 - 0x04) / 4];
-	cISCPropertyHolder_006B78B0 *mProperties;                                  // +0x30
-	cISC4Demand_006B78B0 *m0x34;
+	cISCPropertyHolder *mProperties;                                  // +0x30
+	cISC4Demand *m0x34;
 	uint32_t m0x38;
 	uint32_t m0x3c;
 	int m0x40;
@@ -141,7 +115,7 @@ private:
 // The property holds the curve; without it the curve is dropped.
 #define READ_CURVE_006B78B0(id, curve) \
 	{ \
-		cISCProperty_006B78B0 *property = mProperties->GetProperty(id); \
+		cISCProperty *property = mProperties->GetProperty(id); \
 		if (property) \
 		{ \
 			if (!curve) \
@@ -188,7 +162,7 @@ void cSC4GrowthDeveloper_006B78B0::ReadSimulatorTunableValues()
 	if (GetPropertyValue(mProperties, 0x87cd6332, value0x87cd6332))
 		m0x38 = value0x87cd6332;
 
-	cISCProperty_006B78B0 *property = mProperties->GetProperty(0x87cd6333);
+	cISCProperty *property = mProperties->GetProperty(0x87cd6333);
 	if (property)
 	{
 		const uint8_t *values = property->GetPropertyValue()->RefUint8();
@@ -233,7 +207,7 @@ void cSC4GrowthDeveloper_006B78B0::ReadSimulatorTunableValues()
 	uint32_t curveID = 0x87cd6360;
 	for (int i = 0; i < curveCount; ++i)
 	{
-		cISCProperty_006B78B0 *property = mProperties->GetProperty(++curveID);
+		cISCProperty *property = mProperties->GetProperty(++curveID);
 		if (property)
 		{
 			mCurves0xa0[i].SetResponseCurveData(property);
@@ -241,7 +215,7 @@ void cSC4GrowthDeveloper_006B78B0::ReadSimulatorTunableValues()
 		else
 		{
 			tCurvePoints_006B78B0 points;
-			points.push_back(cS3DVector2_006B78B0(0.0f, 0.0f));
+			points.push_back(SC4Point<float>(0.0f, 0.0f));
 			mCurves0xa0[i].SetResponseCurveData(points);
 		}
 	}

@@ -4,37 +4,14 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cRZTimer.h"
+#include "cIGZCmdLine.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4App.h"
 
-class cIGZCmdLine_00452360 : public cIGZUnknown
-{
-public:
-	virtual int argc_00452360() const = 0;
-	virtual const char *argv_00452360(int index) const = 0;
-	virtual bool GetCommandLineText_00452360(cIGZString &out) const = 0;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual int FindSubString_00452360(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const = 0;                      // +0x28
-	virtual int GetIndexOfSwitch_00452360(char option, int startIndex) const = 0;                                          // +0x30
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const = 0;                                         // +0x24
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const = 0;     // +0x20
-	virtual int GetIndexOfSwitch_00452360(const cIGZString &searchTerm, int startIndex) const = 0;                         // +0x2C
-	virtual bool InsertArgument_00452360(const cIGZString &arg, int index) = 0;
-	virtual bool EraseArgument_00452360(int index) = 0;
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00452360(); virtual void vfn_0x10_00452360();
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **service);   // +0x14
-	virtual void vfn_0x18_00452360(); virtual void vfn_0x1C_00452360(); virtual void vfn_0x20_00452360(); virtual void vfn_0x24_00452360();
-	virtual void vfn_0x28_00452360(); virtual void vfn_0x2C_00452360(); virtual void vfn_0x30_00452360(); virtual void vfn_0x34_00452360();
-	virtual void vfn_0x38_00452360(); virtual void vfn_0x3C_00452360(); virtual void vfn_0x40_00452360(); virtual void vfn_0x44_00452360();
-	virtual void vfn_0x48_00452360(); virtual void vfn_0x4C_00452360(); virtual void vfn_0x50_00452360();
-	virtual cIGZCmdLine_00452360 *CommandLine();   // +0x54
-	virtual void vfn_0x58_00452360(); virtual void vfn_0x5C_00452360(); virtual void vfn_0x60_00452360(); virtual void vfn_0x64_00452360();
-	virtual void vfn_0x68_00452360(); virtual void vfn_0x6C_00452360(); virtual void vfn_0x70_00452360();
-	virtual void SetDebugLevel(int level);   // +0x74
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 template <class T, uint32_t iid, uint32_t srvid>
@@ -105,8 +82,6 @@ public:
 };
 cIGZInstallationInfo_00452360 *RZGetInstallationInfo_00452360();   // 0x00913D4E
 
-class cIGZMessageTarget_00452360 : public cIGZUnknown { public: virtual bool DoMessage(class cGZMessage &message) = 0; };
-class cIGZMessageTarget2_00452360 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2_00452360 *message) = 0; };
 class cIGZWinMessageTarget_00452360 : public cIGZUnknown { public: virtual bool DoMessage(void *window, class cGZMessage &message) = 0; };
 
 class cFileVersionInfo_00452360
@@ -118,41 +93,14 @@ public:
 private:
 	char pad_0x00[0x24];
 };
-class cRZTimer_00452360
-{
-public:
-	cRZTimer_00452360(int mode);           // 0x0088FEDF
-	~cRZTimer_00452360();                  // 0x00A6D837
-	uint32_t GetElapsedTime();    // 0x00890198
-private:
-	char pad_0x00[0x18];
-};
 class cRZCrashReporter_00452360
 {
 public:
 	void SetDirectory(const cRZString &directory);   // 0x0091EFF9
-	void AddTarget(cIGZMessageTarget2_00452360 *target);      // 0x0091E137
+	void AddTarget(cIGZMessageTarget2 *target);      // 0x0091E137
 	bool HasFiles();                                 // 0x0091F8B9
 private:
 	char pad_0x000[0x130];
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *p;
 };
 class cSC4DrawOptions_00452360 : public cIGZUnknown
 {
@@ -190,27 +138,6 @@ bool RZSetEnvironmentVariable_00452360(const char *name, const char *value);    
 extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA_00452360(uint32_t action, uint32_t parameter, void *data, uint32_t flags);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetVersion_00452360();
 
-class cISC4App_00452360 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00452360(); virtual void vfn_0x10_00452360(); virtual void vfn_0x14_00452360(); virtual void vfn_0x18_00452360();
-	virtual void vfn_0x1C_00452360(); virtual void vfn_0x20_00452360(); virtual void vfn_0x24_00452360(); virtual void vfn_0x28_00452360();
-	virtual void vfn_0x2C_00452360(); virtual void vfn_0x30_00452360(); virtual void vfn_0x34_00452360(); virtual void vfn_0x38_00452360();
-	virtual void vfn_0x3C_00452360(); virtual void vfn_0x40_00452360(); virtual void vfn_0x44_00452360(); virtual void vfn_0x48_00452360();
-	virtual void vfn_0x4C_00452360(); virtual void vfn_0x50_00452360(); virtual void vfn_0x54_00452360(); virtual void vfn_0x58_00452360();
-	virtual void vfn_0x5C_00452360(); virtual void vfn_0x60_00452360(); virtual void vfn_0x64_00452360(); virtual void vfn_0x68_00452360();
-	virtual void vfn_0x6C_00452360(); virtual void vfn_0x70_00452360(); virtual void vfn_0x74_00452360(); virtual void vfn_0x78_00452360();
-	virtual void vfn_0x7C_00452360(); virtual void vfn_0x80_00452360(); virtual void vfn_0x84_00452360(); virtual void vfn_0x88_00452360();
-	virtual void vfn_0x8C_00452360(); virtual void vfn_0x90_00452360(); virtual void vfn_0x94_00452360(); virtual void vfn_0x98_00452360();
-	virtual void vfn_0x9C_00452360(); virtual void vfn_0xA0_00452360(); virtual void vfn_0xA4_00452360(); virtual void vfn_0xA8_00452360();
-	virtual void vfn_0xAC_00452360(); virtual void vfn_0xB0_00452360(); virtual void vfn_0xB4_00452360(); virtual void vfn_0xB8_00452360();
-	virtual void vfn_0xBC_00452360(); virtual void vfn_0xC0_00452360(); virtual void vfn_0xC4_00452360(); virtual void vfn_0xC8_00452360();
-	virtual void vfn_0xCC_00452360(); virtual void vfn_0xD0_00452360(); virtual void vfn_0xD4_00452360(); virtual void vfn_0xD8_00452360();
-	virtual void vfn_0xDC_00452360(); virtual void vfn_0xE0_00452360(); virtual void vfn_0xE4_00452360(); virtual void vfn_0xE8_00452360();
-	virtual void vfn_0xEC_00452360(); virtual void vfn_0xF0_00452360(); virtual void vfn_0xF4_00452360(); virtual void vfn_0xF8_00452360();
-	virtual void vfn_0xFC_00452360(); virtual void vfn_0x100_00452360();
-	virtual void GetExceptionReportsDirectory_00452360(cRZString &directory);   // +0x104
-};
 class cSC4AppBase10_00452360 { public: virtual void vfn_0x00_00452360(); };
 class cSC4AppBase14_00452360 { public: virtual void vfn_0x00_00452360(); private: char pad_0x04[0x14]; };
 class cGZApp_00452360
@@ -220,7 +147,7 @@ public:
 	virtual void vfn_0x10_00452360(); virtual void vfn_0x14_00452360();
 	virtual bool PreFrameWorkInit();   // +0x18
 };
-class cSC4App_00452360 : public cIGZMessageTarget_00452360, public cIGZMessageTarget2_00452360, public cIGZWinMessageTarget_00452360, public cISC4App_00452360, public cSC4AppBase10_00452360,
+class cSC4App_00452360 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget_00452360, public cISC4App, public cSC4AppBase10_00452360,
 	public cSC4AppBase14_00452360, public cGZApp_00452360
 {
 public:
@@ -288,7 +215,7 @@ bool cSC4App_00452360::PreFrameWorkInit()
 	SC4GetUserDirectory_00452360(mUserDirectory, true);
 
 	cRZString crashReportDirectory;
-	GetExceptionReportsDirectory_00452360(crashReportDirectory);
+	GetExceptionReportsDirectory(crashReportDirectory);
 	mCrashReporter.SetDirectory(crashReportDirectory);
 	mCrashReporter.AddTarget(this);
 	mpDrawOptions = new cSC4DrawOptions_00452360;
@@ -304,7 +231,7 @@ bool cSC4App_00452360::PreFrameWorkInit()
 		if (RZGetFramework()->CommandLine()->IsSwitchPresent(cRZString("Restart")))
 		{
 			// started by a copy that is about to end: wait for it
-			cRZTimer_00452360 timer(5);
+			cRZTimer timer(5);
 			while (timer.GetElapsedTime() < 30)
 			{
 				if (mInstanceLock.TryLock() != 0)
@@ -399,7 +326,7 @@ bool cSC4App_00452360::PreFrameWorkInit()
 
 	cRZString value;
 	cRZString option;
-	cIGZCmdLine_00452360 *commandLine = RZGetFramework()->CommandLine();
+	cIGZCmdLine *commandLine = RZGetFramework()->CommandLine();
 	option = "GZLog";
 	if (commandLine->IsSwitchPresent(option, value, true))
 	{

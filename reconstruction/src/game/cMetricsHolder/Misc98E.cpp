@@ -1,3 +1,4 @@
+#include "cIGZFramework.h"
 // Misc small members around 0x98ED00 (names inferred)
 typedef unsigned int u32;
 
@@ -5,7 +6,6 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cIGZFramework : Fill<5> { virtual void a5(u32, u32, void *) = 0; };
 cIGZFramework *RZGetFramework();
 struct IImg : Fill<9> { virtual void s9() = 0; };
 struct cImgSvcPtr
@@ -14,7 +14,7 @@ struct cImgSvcPtr
 	{
 		cIGZFramework *fw = RZGetFramework();
 		if (fw)
-			fw->a5(0xeb2ea3cb, 0x4b2ea3b3, &p);
+			fw->GetSystemService(0xeb2ea3cb, 0x4b2ea3b3, reinterpret_cast<void **>(&p));
 	}
 	~cImgSvcPtr();
 	IImg *p;

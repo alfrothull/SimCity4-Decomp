@@ -3,9 +3,9 @@
 #include <hash_map>
 #include <list>
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
+#include "cISC4City.h"
+#include "cISC4TrafficSimulator.h"
+#include "cISCPropertyHolder.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -60,13 +60,6 @@ struct cS3DVector3_005736A0
 inline cS3DVector3_005736A0 operator*(const cS3DVector3_005736A0 &v, float scale) { return cS3DVector3_005736A0(v.x * scale, v.y * scale, v.z * scale); }
 inline cS3DVector3_005736A0 operator-(const cS3DVector3_005736A0 &a, const cS3DVector3_005736A0 &b) { return cS3DVector3_005736A0(a.x - b.x, a.y - b.y, a.z - b.z); }
 
-class cISCPropertyHolder_005736A0
-{
-public:
-	virtual void vfn_0x00_005736A0(); virtual void vfn_0x04_005736A0(); virtual void vfn_0x08_005736A0();
-	virtual bool HasProperty(uint32_t id);   // +0x0C
-};
-
 class cISC4Occupant_005736A0
 {
 public:
@@ -74,7 +67,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_005736A0(); virtual void vfn_0x10_005736A0(); virtual void vfn_0x14_005736A0();
-	virtual cISCPropertyHolder_005736A0 *AsPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_005736A0();
 	virtual void GetPosition_005736A0(cS3DVector3_005736A0 *position);   // +0x20
 	virtual void vfn_0x24_005736A0(); virtual void vfn_0x28_005736A0();
@@ -200,52 +193,7 @@ struct cOccupantHash_005736A0
 typedef std::hash_map<cRZAutoRefCount<cISC4Occupant_005736A0>, cFerryStation_005736A0, cOccupantHash_005736A0> cFerryStationMap_005736A0;
 typedef std::hash_map<cRZAutoRefCount<cISC4Occupant_005736A0>, cRZAutoRefCount<cSC4Watercraft_005736A0>, cOccupantHash_005736A0> cHarborMap_005736A0;
 
-class cISC4TrafficSimulator_005736A0
-{
-public:
-	virtual void vfn_0x00_005736A0(); virtual void vfn_0x04_005736A0(); virtual void vfn_0x08_005736A0(); virtual void vfn_0x0C_005736A0();
-	virtual void vfn_0x10_005736A0(); virtual void vfn_0x14_005736A0(); virtual void vfn_0x18_005736A0(); virtual void vfn_0x1C_005736A0();
-	virtual void vfn_0x20_005736A0(); virtual void vfn_0x24_005736A0(); virtual void vfn_0x28_005736A0(); virtual void vfn_0x2C_005736A0();
-	virtual void vfn_0x30_005736A0(); virtual void vfn_0x34_005736A0(); virtual void vfn_0x38_005736A0(); virtual void vfn_0x3C_005736A0();
-	virtual void vfn_0x40_005736A0(); virtual void vfn_0x44_005736A0(); virtual void vfn_0x48_005736A0(); virtual void vfn_0x4C_005736A0();
-	virtual void vfn_0x50_005736A0(); virtual void vfn_0x54_005736A0(); virtual void vfn_0x58_005736A0(); virtual void vfn_0x5C_005736A0();
-	virtual void vfn_0x60_005736A0(); virtual void vfn_0x64_005736A0(); virtual void vfn_0x68_005736A0(); virtual void vfn_0x6C_005736A0();
-	virtual void vfn_0x70_005736A0(); virtual void vfn_0x74_005736A0(); virtual void vfn_0x78_005736A0();
-	virtual void GetFerryRoutesInUse(std::list<cFerryTrip_005736A0> &trips);   // +0x7C
-};
-
-class cISC4City_005736A0
-{
-public:
-	virtual void vfn_0x00_005736A0(); virtual void vfn_0x04_005736A0(); virtual void vfn_0x08_005736A0(); virtual void vfn_0x0C_005736A0();
-	virtual void vfn_0x10_005736A0(); virtual void vfn_0x14_005736A0(); virtual void vfn_0x18_005736A0(); virtual void vfn_0x1C_005736A0();
-	virtual void vfn_0x20_005736A0(); virtual void vfn_0x24_005736A0(); virtual void vfn_0x28_005736A0(); virtual void vfn_0x2C_005736A0();
-	virtual void vfn_0x30_005736A0(); virtual void vfn_0x34_005736A0(); virtual void vfn_0x38_005736A0(); virtual void vfn_0x3C_005736A0();
-	virtual void vfn_0x40_005736A0(); virtual void vfn_0x44_005736A0(); virtual void vfn_0x48_005736A0(); virtual void vfn_0x4C_005736A0();
-	virtual void vfn_0x50_005736A0(); virtual void vfn_0x54_005736A0(); virtual void vfn_0x58_005736A0(); virtual void vfn_0x5C_005736A0();
-	virtual void vfn_0x60_005736A0(); virtual void vfn_0x64_005736A0(); virtual void vfn_0x68_005736A0(); virtual void vfn_0x6C_005736A0();
-	virtual void vfn_0x70_005736A0(); virtual void vfn_0x74_005736A0(); virtual void vfn_0x78_005736A0(); virtual void vfn_0x7C_005736A0();
-	virtual void vfn_0x80_005736A0(); virtual void vfn_0x84_005736A0(); virtual void vfn_0x88_005736A0(); virtual void vfn_0x8C();
-	virtual void vfn_0x90_005736A0(); virtual void vfn_0x94_005736A0(); virtual void vfn_0x98_005736A0(); virtual void vfn_0x9C_005736A0();
-	virtual void vfn_0xA0_005736A0(); virtual void vfn_0xA4_005736A0(); virtual void vfn_0xA8_005736A0(); virtual void vfn_0xAC_005736A0();
-	virtual void vfn_0xB0_005736A0(); virtual void vfn_0xB4_005736A0(); virtual void vfn_0xB8_005736A0(); virtual void vfn_0xBC_005736A0();
-	virtual void vfn_0xC0_005736A0(); virtual void vfn_0xC4_005736A0(); virtual void vfn_0xC8_005736A0(); virtual void vfn_0xCC_005736A0();
-	virtual void vfn_0xD0_005736A0(); virtual void vfn_0xD4_005736A0(); virtual void vfn_0xD8_005736A0(); virtual void vfn_0xDC_005736A0();
-	virtual void vfn_0xE0_005736A0(); virtual void vfn_0xE4_005736A0(); virtual void vfn_0xE8_005736A0(); virtual void vfn_0xEC_005736A0();
-	virtual void vfn_0xF0_005736A0(); virtual void vfn_0xF4_005736A0(); virtual void vfn_0xF8_005736A0(); virtual void vfn_0xFC_005736A0();
-	virtual void vfn_0x100_005736A0(); virtual void vfn_0x104_005736A0(); virtual void vfn_0x108_005736A0(); virtual void vfn_0x10C_005736A0();
-	virtual void vfn_0x110_005736A0();
-	virtual cISC4TrafficSimulator_005736A0 *GetTrafficSimulator();   // +0x114
-	virtual void vfn_0x118_005736A0(); virtual void vfn_0x11C_005736A0(); virtual void vfn_0x120_005736A0(); virtual void vfn_0x124_005736A0();
-	virtual void vfn_0x128_005736A0(); virtual void vfn_0x12C_005736A0(); virtual void vfn_0x130_005736A0(); virtual void vfn_0x134_005736A0();
-	virtual void vfn_0x138_005736A0(); virtual void vfn_0x13C_005736A0(); virtual void vfn_0x140_005736A0(); virtual void vfn_0x144_005736A0();
-	virtual void vfn_0x148_005736A0(); virtual void vfn_0x14C_005736A0(); virtual void vfn_0x150_005736A0(); virtual void vfn_0x154_005736A0();
-	virtual void vfn_0x158_005736A0(); virtual void vfn_0x15C_005736A0(); virtual void vfn_0x160_005736A0(); virtual void vfn_0x164_005736A0();
-	virtual void vfn_0x168_005736A0(); virtual void vfn_0x16C_005736A0(); virtual void vfn_0x170_005736A0(); virtual void vfn_0x174_005736A0();
-	virtual void vfn_0x178_005736A0(); virtual void vfn_0x17C_005736A0(); virtual void vfn_0x180_005736A0();
-	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
-};
-extern cISC4City_005736A0 *DAT_00b43cec_005736A0;
+extern cISC4City *DAT_00b43cec_005736A0;
 
 class cISTETerrain_005736A0
 {
@@ -376,8 +324,8 @@ protected:
 					{
 						++cells;
 						cS3DVector3_005736A0 position, nextPosition;
-						DAT_00b43cec_005736A0->CellCenterToPosition(cell.x, cell.z, &position.x, &position.z);
-						DAT_00b43cec_005736A0->CellCenterToPosition(nextCell.x, nextCell.z, &nextPosition.x, &nextPosition.z);
+						DAT_00b43cec_005736A0->CellCenterToPosition(cell.x, cell.z, position.x, position.z);
+						DAT_00b43cec_005736A0->CellCenterToPosition(nextCell.x, nextCell.z, nextPosition.x, nextPosition.z);
 						cS3DVector3_005736A0 direction = nextPosition - position;
 						position.y = DAT_00b43cf4_005736A0->GetSeaLevel();
 						nextPosition.y = DAT_00b43cf4_005736A0->GetSeaLevel();
@@ -408,7 +356,6 @@ protected:
 extern bool DAT_00b21b9c_005736A0;
 static float DAT_00b22ad0 = 0.0f, DAT_00b22ad4 = 0.0f;   // (time since the last launch and the last clean-up)
 extern float DAT_00b0a184, DAT_00b0a188_005736A0;   // (their intervals)
-
 
 #pragma code_seg(".text$005736A0")
 void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapsed)
@@ -500,7 +447,7 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 	{
 		ferryTripsChanged = false;
 		std::list<cFerryTrip_005736A0> currentTrips;
-		DAT_00b43cec_005736A0->GetTrafficSimulator()->GetFerryRoutesInUse(currentTrips);
+		DAT_00b43cec_005736A0->GetTrafficSimulator()->GetFerryRoutesInUse(reinterpret_cast<std::list<FerryRouteInfo> &>(currentTrips));
 
 		// update known trips, add new ones
 		for (std::list<cFerryTrip_005736A0>::iterator current = currentTrips.begin(); current != currentTrips.end(); ++current)

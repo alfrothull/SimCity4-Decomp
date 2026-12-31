@@ -1,18 +1,9 @@
 //@@block 00490C70
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-struct cS3DVector3_00490C70
-{
-	float x, y, z;
-	cS3DVector3_00490C70() {}
-};
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual void AddRef();
-	virtual void Release();
-};
+#include "cS3DVector3.h"
+#include "cISCPropertyHolder.h"
+#include "gzcom.h"
+
 struct tDrawFlags_00490C70 { uint8_t flags; uint32_t values[4]; };             // 0x14 bytes; TODO(layout): only the flag byte is known
 struct cISC4ModelInstance_00490C70
 {
@@ -23,17 +14,12 @@ struct cISC4ModelInstance_00490C70
 	virtual void GetDrawFlags(tDrawFlags_00490C70 &drawFlags);                 // +0x3c
 	virtual void SetDrawFlags(const tDrawFlags_00490C70 &drawFlags);           // +0x40
 };
-struct cISCPropertyHolder_00490C70
-{
-	virtual void vfn_0x00_00490C70(); virtual void vfn_0x04_00490C70(); virtual void vfn_0x08_00490C70();
-	virtual bool HasProperty(uint32_t id);                            // +0x0c
-};
 struct cISC4Occupant_00490C70 : cIGZUnknown
 {
 	virtual void vfn_0x0c_00490C70(); virtual void vfn_0x10_00490C70(); virtual void vfn_0x14_00490C70();
-	virtual cISCPropertyHolder_00490C70 *AsPropertyHolder();                   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();                   // +0x18
 	virtual void vfn_0x1c_00490C70();
-	virtual void GetPosition(cS3DVector3_00490C70 &position);                  // +0x20
+	virtual void GetPosition(cS3DVector3 &position);                  // +0x20
 };
 struct cISC4City_00490C70
 {
@@ -53,12 +39,12 @@ struct cISC4City_00490C70
 struct tModelKey_00490C70 { uint32_t type, group, instance; };
 void GetZoomAndRotation_00490C70(cISC4Occupant_00490C70 *occupant, int *variation, int *state);                       // 0x00496670
 void GetModelIds_00490C70(std::vector<uint32_t> *instances, std::vector<float> *offsets, cISC4Occupant_00490C70 *occupant, int zoom, int rotation, int state, bool flag, int variation, uint32_t *type, uint32_t *group);   // 0x00497120
-bool GetPropertyValue_00490C70(cISCPropertyHolder_00490C70 *properties, uint32_t id, bool &value);                    // 0x005FD3C0
+bool GetPropertyValue_00490C70(cISCPropertyHolder *properties, uint32_t id, bool &value);                    // 0x005FD3C0
 class cSC4ModelMaker_00490C70
 {
 public:
 	bool LoadModelsCommon(cISC4Occupant_00490C70 *occupant, int zoom, int rotation, uint32_t purpose);
-	cISC4ModelInstance_00490C70 *LoadModel_00490C70(cISC4Occupant_00490C70 *occupant, tModelKey_00490C70 *key, int rotation, int state, bool flag, cS3DVector3_00490C70 *position, const float *offset);   // 0x004902E0; offset: x, y, z or null
+	cISC4ModelInstance_00490C70 *LoadModel_00490C70(cISC4Occupant_00490C70 *occupant, tModelKey_00490C70 *key, int rotation, int state, bool flag, cS3DVector3 *position, const float *offset);   // 0x004902E0; offset: x, y, z or null
 	char pad_0x00[0x6c];
 	cISC4City_00490C70 *city;                  // +0x6c
 };
@@ -66,12 +52,12 @@ public:
 bool cSC4ModelMaker_00490C70::LoadModelsCommon(cISC4Occupant_00490C70 *occupant, int zoom, int rotation, uint32_t purpose)
 {
 	bool result = false;
-	cISCPropertyHolder_00490C70 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	bool flag = properties->HasProperty(0xe83a081d);
 	int state = 0;
 	tModelKey_00490C70 key = {0, 0, 0};
 	int variation = 0;
-	cS3DVector3_00490C70 position;
+	cS3DVector3 position;
 	occupant->GetPosition(position);
 	if (purpose == 0x68fd0c69)
 		position.y += 0.2f;

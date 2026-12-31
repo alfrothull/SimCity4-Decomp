@@ -1,26 +1,7 @@
 // Copies the pixel spans of an RGB555 image into an RGB565 surface; pixels of the key colour are skipped.
-struct Surface_008416F0
-{
-    char *bits;
-    int pitch;
-    unsigned width, height;
-    int field_0x10, field_0x14;
-};
+#include "GZDrawSoftRender.h"
 
 // packed end points of a horizontal run: x in the low, y in the high half
-struct Span_008416F0
-{
-    unsigned start, end;
-};
-
-struct BlitParams_008416F0
-{
-    unsigned x, y;
-    int stepX, stepY;
-    int field_0x10;
-    unsigned color;
-    unsigned colorKey;
-};
 
 struct Channels_008416F0
 {
@@ -60,21 +41,23 @@ inline unsigned Convert555To565_008416F0(unsigned color)
 }
 
 // codegen-only: the surface by value; known only from the bytes
-inline char *GetRow_008416F0(Surface_008416F0 surface, unsigned y)
+inline char *GetRow_008416F0(cGZBufferSurfaceDesc surface, unsigned y)
 {
-    return surface.bits + surface.pitch * y;
+    return surface.bits + surface.stride * y;
 }
 
 #pragma code_seg(".text$008416F0")
-void __cdecl FUN_008416F0(const Span_008416F0 *spans, int spanCount, Surface_008416F0 dstSurface, Surface_008416F0 srcSurface, BlitParams_008416F0 params)
+void __cdecl FUN_008416F0(const unsigned *spans, int spanCount, cGZBufferSurfaceDesc dstSurface, cGZBufferSurfaceDesc srcSurface, cSpanImageInfo params)
 {
     do {
-        const Span_008416F0 span = *spans++;
-        const unsigned x = span.start & 0xffff;
-        const unsigned y = span.start >> 16;
+        const unsigned spanStart = spans[0];
+        const unsigned spanEnd = spans[1];
+        spans += 2;
+        const unsigned x = spanStart & 0xffff;
+        const unsigned y = spanStart >> 16;
         unsigned short *dst = (unsigned short *)GetRow_008416F0(dstSurface, y) + x;
         const unsigned short *src = (const unsigned short *)GetRow_008416F0(srcSurface, y) + x;
-        for (unsigned length = span.end - span.start; length; --length) {
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             const unsigned color = *src;
             if ((color & 0x7fff) != params.colorKey) {
                 *dst = (unsigned short)Convert555To565_008416F0(color);

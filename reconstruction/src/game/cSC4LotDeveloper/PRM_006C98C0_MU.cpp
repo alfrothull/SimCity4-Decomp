@@ -1,24 +1,24 @@
 //@@block 006C98C0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct V3_006C98C0 { float x, y, z; };
-struct Xf_006C98C0 { V4 V4 V1 V1 virtual void s10(V3_006C98C0 *, V3_006C98C0 *); };
+struct Xf_006C98C0 { V4 V4 V1 V1 virtual void s10(cS3DVector3 *, cS3DVector3 *); };
 struct Sub_006C98C0 { V1 V1 V1 virtual Xf_006C98C0 *s3(); };
 struct Inner_006C98C0 { V4 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V4 V1 V1 virtual void s26(unsigned); V16 V16 V4 V1 virtual void vpadn1_0_006C98C0(); virtual void vpadn1_1_006C98C0(); virtual void vpadn1_2_006C98C0(); virtual void vpadn1_3_006C98C0(); virtual void vpadn1_4_006C98C0(); virtual void vpadn1_5_006C98C0(); virtual void vpadn1_6_006C98C0(); virtual void vpadn1_7_006C98C0(); virtual void vpadn1_8_006C98C0(); virtual unsigned *s73(); };
 struct Prop_006C98C0 { V4 V1 virtual Inner_006C98C0 *s5(); };
 struct Props_006C98C0 { V4 V4 V1 virtual Prop_006C98C0 *s9(unsigned); V1 V1 V1 virtual void s13(unsigned, int, int); };
 struct B9_006C98C0 { V16 V4 V4 virtual int s24(); };
-struct Occ_006C98C0 { V1 V1 V1 virtual Props_006C98C0 *s3(); V4  V1 virtual B9_006C98C0 *s9(); V4 V1 virtual void s15(V3_006C98C0 *); V16 V16 virtual Sub_006C98C0 *s48(); };
+struct Occ_006C98C0 { V1 V1 V1 virtual Props_006C98C0 *s3(); V4  V1 virtual B9_006C98C0 *s9(); V4 V1 virtual void s15(cS3DVector3 *); V16 V16 virtual Sub_006C98C0 *s48(); };
 struct Msg_006C98C0 { V4 V1 V1 virtual Msg_006C98C0 *s6(); V4 V1 virtual void s12(int); virtual void s13(unsigned, unsigned, int); };
-struct PMgr_006C98C0 { V16 V4 V4 V1 V1 virtual Msg_006C98C0 *s26(int, V3_006C98C0 *, int); };
+struct PMgr_006C98C0 { V16 V4 V4 V1 V1 virtual Msg_006C98C0 *s26(int, cS3DVector3 *, int); };
 struct Cfg_006C98C0 { char pad_0xad[0x10]; int m10; };
 extern Cfg_006C98C0 *DAT_00b43dd8_006C98C0;
 extern "C" char FUN_005f98c0_006C98C0(unsigned, int, int, int, int, Occ_006C98C0 *);
 struct LD_006C98C0 {
-    V16 V16 V4 V4 virtual void s40_006C98C0(Occ_006C98C0 *, V3_006C98C0 *, int *);
+    V16 V16 V4 V4 virtual void s40_006C98C0(Occ_006C98C0 *, cS3DVector3 *, int *);
     char pad_0xad[0x2c];
     PMgr_006C98C0 *m30;
     char FUN_006c9780_006C98C0(Occ_006C98C0 *, unsigned);
@@ -60,7 +60,7 @@ void LD_006C98C0::F(Occ_006C98C0 *occ, int arg2, unsigned level)
         FUN_006c9780_006C98C0(occ, cur);
     }
     r->s26(level);
-    V3_006C98C0 v14, v20, v2c;
+    cS3DVector3 v14, v20, v2c;
     v14.y = ((a && b && c)
         ? (s40_006C98C0(occ, &v14, &c), occ->s48()->s3()->s10(&v2c, &v20), v20.y)
         : (occ->s15(&v14), v14.y)) + 3.0f;

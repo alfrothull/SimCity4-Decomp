@@ -1,6 +1,7 @@
-// @place 0083DFB0 ?Fill_0083DFB0@@YGXPAIHPAUSurf_0083DFB0@@II@Z
-struct Surf_0083DFB0 { char* base; int pitch; };
-void __stdcall Fill_0083DFB0(unsigned* spans, int n, Surf_0083DFB0* dst, unsigned color, unsigned alpha)
+// @place 0083DFB0 ?Fill_0083DFB0@@YGXPAIHPAUcGZBufferSurfaceDesc@@II@Z
+#include "GZDrawSoftRender.h"
+
+void __stdcall Fill_0083DFB0(unsigned* spans, int n, cGZBufferSurfaceDesc* dst, unsigned color, unsigned alpha)
 {
     int a = ((alpha >> 24) * 0x818180) >> 26;
     unsigned srb = color & 0xf81f;
@@ -10,7 +11,7 @@ void __stdcall Fill_0083DFB0(unsigned* spans, int n, Surf_0083DFB0* dst, unsigne
         unsigned e = spans[1];
         spans += 2;
         int i = s - e;
-        unsigned short* end = (unsigned short*)(dst->base + (s >> 16) * dst->pitch) + ((s & 0xffff) - i);
+        unsigned short* end = (unsigned short*)(dst->bits + (s >> 16) * dst->stride) + ((s & 0xffff) - i);
         for (; i; i++) {
             unsigned dv = end[i];
             unsigned drb = dv & 0xf81f;

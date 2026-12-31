@@ -1,95 +1,32 @@
 #include "cRZString.h"
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-typedef int int32_t;
+#include "cIGZPersistResourceManager.h"
+#include "cIGZWinGrid.h"
+#include "cIGZWinMgr.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
 #include <string>
 #include "cRZRect.h"
 
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
-class cIGZWinGrid_0066A590 : public cIGZUnknown {      // iid 0xDAA6B9BE, slots as in the integrated cGZWinGrid
-public:
-	virtual void vfn_0x0c_0066A590(); virtual void vfn_0x10_0066A590(); virtual void vfn_0x14_0066A590(); virtual void vfn_0x18_0066A590();
-	virtual void vfn_0x1c_0066A590(); virtual void vfn_0x20_0066A590(); virtual void vfn_0x24_0066A590(); virtual void vfn_0x28_0066A590();
-	virtual void vfn_0x2c_0066A590(); virtual void vfn_0x30_0066A590(); virtual void vfn_0x34_0066A590(); virtual void vfn_0x38_0066A590();
-	virtual void vfn_0x3c_0066A590(); virtual void vfn_0x40_0066A590(); virtual void vfn_0x44_0066A590(); virtual void vfn_0x48_0066A590();
-	virtual void vfn_0x4c_0066A590(); virtual void vfn_0x50_0066A590(); virtual void vfn_0x54_0066A590(); virtual void vfn_0x58_0066A590();
-	virtual void vfn_0x5c_0066A590(); virtual void vfn_0x60_0066A590(); virtual void vfn_0x64_0066A590(); virtual void vfn_0x68_0066A590();
-	virtual void vfn_0x6c_0066A590(); virtual void vfn_0x70_0066A590(); virtual void vfn_0x74_0066A590(); virtual void vfn_0x78_0066A590();
-	virtual void vfn_0x7c_0066A590(); virtual void vfn_0x80_0066A590(); virtual void vfn_0x84_0066A590(); virtual void vfn_0x88_0066A590();
-	virtual void vfn_0x8c_0066A590(); virtual void vfn_0x90_0066A590(); virtual void vfn_0x94_0066A590(); virtual void vfn_0x98_0066A590();
-	virtual void vfn_0x9c_0066A590(); virtual void vfn_0xa0_0066A590(); virtual void vfn_0xa4_0066A590();
-	virtual bool Slot42(int32_t *column, int32_t *row);           // +0xa8
-	virtual void vfn_0xac_0066A590(); virtual void vfn_0xb0_0066A590(); virtual void vfn_0xb4_0066A590(); virtual void vfn_0xb8_0066A590();
-	virtual void vfn_0xbc_0066A590(); virtual void vfn_0xc0_0066A590(); virtual void vfn_0xc4_0066A590();
-	virtual bool Slot50(cRZRect *out);                            // +0xc8
-	virtual void vfn_0xcc_0066A590(); virtual void vfn_0xd0_0066A590(); virtual void vfn_0xd4_0066A590(); virtual void vfn_0xd8_0066A590();
-	virtual void vfn_0xdc_0066A590(); virtual void vfn_0xe0_0066A590(); virtual void vfn_0xe4_0066A590(); virtual void vfn_0xe8_0066A590();
-	virtual void vfn_0xec_0066A590(); virtual void vfn_0xf0_0066A590(); virtual void vfn_0xf4_0066A590(); virtual void vfn_0xf8_0066A590();
-	virtual void vfn_0xfc_0066A590(); virtual void vfn_0x100_0066A590(); virtual void vfn_0x104_0066A590(); virtual void vfn_0x108_0066A590();
-	virtual void vfn_0x10c_0066A590(); virtual void vfn_0x110_0066A590(); virtual void vfn_0x114_0066A590(); virtual void vfn_0x118_0066A590();
-	virtual void vfn_0x11c_0066A590(); virtual void vfn_0x120_0066A590(); virtual void vfn_0x124_0066A590(); virtual void vfn_0x128_0066A590();
-	virtual void vfn_0x12c_0066A590(); virtual void vfn_0x130_0066A590(); virtual void vfn_0x134_0066A590(); virtual void vfn_0x138_0066A590();
-	virtual void vfn_0x13c_0066A590(); virtual void vfn_0x140_0066A590(); virtual void vfn_0x144_0066A590(); virtual void vfn_0x148_0066A590();
-	virtual void vfn_0x14c_0066A590(); virtual void vfn_0x150_0066A590(); virtual void vfn_0x154_0066A590(); virtual void vfn_0x158_0066A590();
-	virtual void vfn_0x15c_0066A590(); virtual void vfn_0x160_0066A590(); virtual void vfn_0x164_0066A590(); virtual void vfn_0x168_0066A590();
-	virtual void vfn_0x16c_0066A590(); virtual void vfn_0x170_0066A590(); virtual void vfn_0x174_0066A590(); virtual void vfn_0x178_0066A590();
-	virtual void vfn_0x17c_0066A590(); virtual void vfn_0x180_0066A590(); virtual void vfn_0x184_0066A590(); virtual void vfn_0x188_0066A590();
-	virtual void vfn_0x18c_0066A590(); virtual void vfn_0x190_0066A590(); virtual void vfn_0x194_0066A590(); virtual void vfn_0x198_0066A590();
-	virtual void vfn_0x19c_0066A590(); virtual void vfn_0x1a0_0066A590(); virtual void vfn_0x1a4_0066A590(); virtual void vfn_0x1a8_0066A590();
-	virtual void vfn_0x1ac_0066A590(); virtual void vfn_0x1b0_0066A590(); virtual void vfn_0x1b4_0066A590(); virtual void vfn_0x1b8_0066A590();
-	virtual void vfn_0x1bc_0066A590(); virtual void vfn_0x1c0_0066A590(); virtual void vfn_0x1c4_0066A590(); virtual void vfn_0x1c8_0066A590();
-	virtual void vfn_0x1cc_0066A590(); virtual void vfn_0x1d0_0066A590(); virtual void vfn_0x1d4_0066A590(); virtual void vfn_0x1d8_0066A590();
-	virtual void vfn_0x1dc_0066A590();
-	virtual int32_t GetCellExtraData(int32_t column, int32_t row);   // +0x1e0
-};
-class cISCProperty_0066A590 : public cIGZUnknown {
-public:
-	virtual uint32_t GetPropertyID();                             // +0x0c
-};
 class cISCPropertyList_0066A590 : public cIGZUnknown {
 public:
 	virtual uint32_t GetPropertyCount();                          // +0x0c
-	virtual bool GetProperty(uint32_t index, uint32_t iid, cISCProperty_0066A590 **property);   // +0x10
-};
-class cISCPropertyHolder_0066A590 : public cIGZUnknown {
-public:
-	virtual void vfn_0x0c_0066A590();
-	virtual bool GetPropertyList(cISCPropertyList_0066A590 **list);        // +0x10
+	virtual bool GetProperty(uint32_t index, uint32_t iid, cISCProperty **property);   // +0x10
 };
 class cISCResCohort_0066A590 : public cIGZUnknown {
 public:
 	virtual void vfn_0x0c_0066A590(); virtual void vfn_0x10_0066A590(); virtual void vfn_0x14_0066A590(); virtual void vfn_0x18_0066A590();
-	virtual cISCPropertyHolder_0066A590 *AsPropertyHolder();               // +0x1c
+	virtual cISCPropertyHolder *AsPropertyHolder();               // +0x1c
 	virtual bool HasLocalProperty(uint32_t id);                   // +0x20
 };
-class cISCResExemplar_0066A590 : public cIGZUnknown {
+class cISCResExemplar : public cIGZUnknown {
 public:
 	virtual void vfn_0x0c_0066A590(); virtual void vfn_0x10_0066A590(); virtual void vfn_0x14_0066A590(); virtual void vfn_0x18_0066A590();
 	virtual void vfn_0x1c_0066A590(); virtual void vfn_0x20_0066A590();
-	virtual cISCPropertyHolder_0066A590 *AsPropertyHolder();               // +0x24
+	virtual cISCPropertyHolder *AsPropertyHolder();               // +0x24
 	virtual bool HasLocalProperty(uint32_t id);                   // +0x28
 };
-class cIGZPersistResourceManager_0066A590 : public cIGZUnknown {
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t a, void *b);   // +0x0c
-};
-extern cIGZPersistResourceManager_0066A590 *DAT_00b43ca8_0066A590;
-class cIGZWinMgr : public cIGZUnknown {
-public:
-	virtual void vfn_0x0c_0066A590(); virtual void vfn_0x10_0066A590(); virtual void vfn_0x14_0066A590(); virtual void vfn_0x18_0066A590();
-	virtual void vfn_0x1c_0066A590(); virtual void vfn_0x20_0066A590(); virtual void vfn_0x24_0066A590(); virtual void vfn_0x28_0066A590();
-	virtual void vfn_0x2c_0066A590(); virtual void vfn_0x30_0066A590(); virtual void vfn_0x34_0066A590(); virtual void vfn_0x38_0066A590();
-	virtual void vfn_0x3c_0066A590(); virtual void vfn_0x40_0066A590(); virtual void vfn_0x44_0066A590(); virtual void vfn_0x48_0066A590();
-	virtual void vfn_0x4c_0066A590(); virtual void vfn_0x50_0066A590(); virtual void vfn_0x54_0066A590(); virtual void vfn_0x58_0066A590();
-	virtual void vfn_0x5c_0066A590(); virtual void vfn_0x60_0066A590(); virtual void vfn_0x64_0066A590(); virtual void vfn_0x68_0066A590();
-	virtual void vfn_0x6c_0066A590(); virtual void vfn_0x70_0066A590(); virtual void vfn_0x74_0066A590(); virtual void vfn_0x78_0066A590();
-	virtual void vfn_0x7c_0066A590(); virtual void vfn_0x80_0066A590(); virtual void vfn_0x84_0066A590(); virtual void vfn_0x88_0066A590();
-	virtual void vfn_0x8c_0066A590(); virtual void vfn_0x90_0066A590(); virtual void vfn_0x94_0066A590(); virtual void vfn_0x98_0066A590();
-	virtual void vfn_0x9c_0066A590(); virtual void vfn_0xa0_0066A590(); virtual void vfn_0xa4_0066A590(); virtual void vfn_0xa8_0066A590();
-	virtual void vfn_0xac_0066A590();
-	virtual void GZMsgBox(const cIGZString &text, const cIGZString &title, int a, int b, int c);   // +0xb0
-};
+extern cIGZPersistResourceManager *DAT_00b43ca8_0066A590;
 class cSCExemplarResourceView_0066A590 {
 public:
 	virtual void vfn_0x00_0066A590(); virtual void vfn_0x04_0066A590(); virtual void vfn_0x08_0066A590(); virtual void vfn_0x0c_0066A590();
@@ -135,7 +72,7 @@ public:
 	virtual void updateView_0066A590(bool redraw);                            // +0x26c
 	void editProperty();
 private:
-	bool editProperty(cISCProperty_0066A590 *property);                    // 0x006692E0
+	bool editProperty(cISCProperty *property);                    // 0x006692E0
 	cIGZWinMgr *mWinMgr;                                          // +0x04
 	uint8_t pad_0x08[0xe8 - 0x08];
 	uint32_t mResourceType;                                       // +0xe8
@@ -148,21 +85,21 @@ private:
 void cSCExemplarResourceView_0066A590::editProperty()
 {
 	cIGZUnknown *child = GetChildWindowFromID(0x3a0f0f21);
-	cIGZPersistResourceManager_0066A590 *resourceManager = DAT_00b43ca8_0066A590;
-	cISCResExemplar_0066A590 *exemplar = 0;
+	cIGZPersistResourceManager *resourceManager = DAT_00b43ca8_0066A590;
+	cISCResExemplar *exemplar = 0;
 	cISCResCohort_0066A590 *cohort = 0;
 	bool changed = false;
 	int32_t column = -1;
 	int32_t row = -1;
 	if (!child)
 		return;
-	cIGZWinGrid_0066A590 *grid;
+	cIGZWinGrid *grid;
 	if (child->QueryInterface(0xdaa6b9be, (void **)&grid))
 	{
 		cRZRect range;
-		grid->Slot42(&column, &row);
-		grid->Slot50(&range);
-		row = grid->GetCellExtraData(0, row);
+		grid->GetSelection(column, row);
+		grid->GetCellUsedRange(range);
+		row = reinterpret_cast<int32_t>(grid->GetCellExtraData(0, row));
 		grid->Release();
 	}
 	if (row < 0)
@@ -175,17 +112,17 @@ void cSCExemplarResourceView_0066A590::editProperty()
 		found = resourceManager->GetResource(mKey, 0xa52160f5, (void **)&cohort, 0, 0);
 	if (!found)
 		return;
-	cISCPropertyHolder_0066A590 *holder;
+	cISCPropertyHolder *holder;
 	if (isExemplar)
 		holder = exemplar->AsPropertyHolder();
 	else
 		holder = cohort->AsPropertyHolder();
 	cISCPropertyList_0066A590 *properties;
-	if (holder->GetPropertyList(&properties))
+	if (holder->GetPropertyList(reinterpret_cast<cIGZUnknownList **>(&properties)))
 	{
 		if ((uint32_t)row < properties->GetPropertyCount())
 		{
-			cISCProperty_0066A590 *property;
+			cISCProperty *property;
 			if (properties->GetProperty(row, 0x452160ec, &property))
 			{
 				bool isLocal;

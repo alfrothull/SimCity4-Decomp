@@ -1,20 +1,9 @@
 // Fills spans of a 15-bit (5-5-5) surface with a colour gradient, blended by the gradient's alpha.
 // Spans come in pairs of positions, x in the low and y in the high half.
-struct Surface_008312D0
-{
-	char *base;     // +0x00
-	int pitch;      // +0x04
-};
-
-struct Gradient_008312D0     // colour plane: value at the origin, step per column, step per row (16.16); blue first, as in a 0xAARRGGBB colour
-{
-	int blue, green, red, alpha;                    // +0x00
-	int bluePerX, greenPerX, redPerX, alphaPerX;    // +0x10
-	int bluePerY, greenPerY, redPerY, alphaPerY;    // +0x20
-};
+#include "GZDrawSoftRender.h"
 
 #pragma code_seg(".text$008312D0")
-void __stdcall FillGradientSpans555_008312D0(unsigned int *spans, int count, Surface_008312D0 *surface, Gradient_008312D0 *gradient)
+void __stdcall FillGradientSpans555_008312D0(unsigned int *spans, int count, cGZBufferSurfaceDesc *surface, nGZDrawSoftRender::cGradientInfo *gradient)
 {
 	int blueStep = gradient->bluePerX >> 3;
 	int greenStep = gradient->greenPerX << 2;
@@ -27,7 +16,7 @@ void __stdcall FillGradientSpans555_008312D0(unsigned int *spans, int count, Sur
 		spans += 2;
 		unsigned int x = start & 0xffff;
 		unsigned int y = start >> 16;
-		unsigned short *pixel = (unsigned short *)(surface->base + y * surface->pitch) + x;
+		unsigned short *pixel = (unsigned short *)(surface->bits + y * surface->stride) + x;
 		unsigned int blue = (unsigned int)(gradient->bluePerY * y + gradient->bluePerX * x + gradient->blue) >> 3;
 		unsigned int green = (gradient->greenPerY * y + gradient->greenPerX * x + gradient->green) << 2;
 		unsigned int red = (gradient->redPerY * y + gradient->redPerX * x + gradient->red) << 7;

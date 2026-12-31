@@ -1,17 +1,7 @@
-extern const float DAT_00b227cc_0051BB60;    // the "unset" component of this translation unit
+#include "cS3DVector3.h"
+#include "cISC4Automaton.h"
 
-struct cS3DVector3_0051BB60
-{
-	float x, y, z;
-	cS3DVector3_0051BB60() : x(DAT_00b227cc_0051BB60), y(DAT_00b227cc_0051BB60), z(DAT_00b227cc_0051BB60) {}
-	cS3DVector3_0051BB60(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_0051BB60(const cS3DVector3_0051BB60 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_0051BB60 &operator=(const cS3DVector3_0051BB60 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_0051BB60 &operator+=(const cS3DVector3_0051BB60 &other) { x += other.x; y += other.y; z += other.z; return *this; }
-	cS3DVector3_0051BB60 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
-};
-inline cS3DVector3_0051BB60 operator+(const cS3DVector3_0051BB60 &a, const cS3DVector3_0051BB60 &b) { return cS3DVector3_0051BB60(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_0051BB60 operator*(const cS3DVector3_0051BB60 &a, float scale) { return cS3DVector3_0051BB60(a.x * scale, a.y * scale, a.z * scale); }
+extern const float DAT_00b227cc_0051BB60;    // the "unset" component of this translation unit
 
 inline float Max(float a, float b) { return a > b ? a : b; }
 
@@ -20,8 +10,8 @@ class cISC4Occupant_0051BB60;
 struct tControllerQInfo_0051BB60
 {
 	int pad_0x00[2];
-	cS3DVector3_0051BB60 position;     // +0x08
-	cS3DVector3_0051BB60 direction;    // +0x14
+	cS3DVector3 position;     // +0x08
+	cS3DVector3 direction;    // +0x14
 	bool valid;               // +0x20
 	void InitQueuePoint(cISC4Occupant_0051BB60 *occupant);                                     // 0x00516070
 };
@@ -54,35 +44,16 @@ public:
 };
 extern cISC4City_0051BB60 *DAT_00b43cec_0051BB60;
 
-class cISC4AutomataSource_0051BB60
-{
-public:
-	V4 V4 V1 V1 V1
-	virtual void GetPosition(cS3DVector3_0051BB60 &position);                                  // +0x2c
-	V4 V1
-	virtual float vfn_0x44();                                                         // +0x44, a factor on the queue direction
-};
-class cISC4Automaton_0051BB60
-{
-public:
-	V4 V4 V1 V1
-	virtual void SetDestination(const cS3DVector3_0051BB60 &position);                            // +0x28
-	V1 V1
-	virtual void Remove(int state);                                                 // +0x34
-	V16 V16 V1 V1
-	virtual cISC4AutomataSource_0051BB60 *vfn_0xc0();                                          // +0xc0
-};
-
 class cSC4AutomataController_0051BB60
 {
 public:
-	bool HandleStateTick(cISC4Automaton_0051BB60 *automaton, int state, float time);
+	bool HandleStateTick(cISC4Automaton *automaton, int state, float time);
 	int pad_0x00[3];
 	cISC4Occupant_0051BB60 *occupant;    // +0x0c
 };
 
 #pragma code_seg(".text$0051BB60")
-bool cSC4AutomataController_0051BB60::HandleStateTick(cISC4Automaton_0051BB60 *automaton, int state, float)
+bool cSC4AutomataController_0051BB60::HandleStateTick(cISC4Automaton *automaton, int state, float)
 {
 	if (state == 4)
 	{
@@ -91,16 +62,16 @@ bool cSC4AutomataController_0051BB60::HandleStateTick(cISC4Automaton_0051BB60 *a
 		queue->InitQueuePoint(occupant);
 		if (queue->valid)
 		{
-			cISC4AutomataSource_0051BB60 *source = automaton->vfn_0xc0();
-			cS3DVector3_0051BB60 position;
+			cISC4Automaton *source = automaton->GetLeader();
+			cS3DVector3 position(DAT_00b227cc_0051BB60);
 			if (!source)
 			{
 				position = queue->position;
 			}
 			else
 			{
-				source->GetPosition(position);
-				position += queue->direction * Max(source->vfn_0x44(), 1.0f);
+				source->GetDestination(position);
+				position += queue->direction * Max(source->GetRadius(), 1.0f);
 			}
 			position.y = DAT_00b43cec_0051BB60->GetTrafficNetwork()->GetRoadAltitude(position.x, position.z);
 			automaton->SetDestination(position);

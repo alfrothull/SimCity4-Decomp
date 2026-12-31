@@ -8,39 +8,9 @@
 #include "cRZRect.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWinProc.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : pointer(0) {}
-    ~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-    cRZAutoRefCount &operator=(T *source)
-    {
-        if (source != pointer)
-        {
-            T *old = pointer;
-            if (source)
-                source->AddRef();
-            pointer = source;
-            if (old)
-                old->Release();
-        }
-        return *this;
-    }
-    T *operator->() const { return pointer; }
-    operator T *() const { return pointer; }
-    void **AsPPVoid()
-    {
-        if (pointer)
-        {
-            T *old = pointer;
-            pointer = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void **>(&pointer);
-    }
-    T *pointer;
-};
 class cIGZWin : public cIGZUnknown
 {
 public:
@@ -113,15 +83,14 @@ public:
 	virtual cIGZFontStyle_0052CC50 *GetFontStyle(uint32_t id);            // +0x14
 };
 cIGZFontService_0052CC50 *RZGetFontService_0052CC50();                             // 0x913C72
-class cIGZWinProc_0052CC50 : public cIGZUnknown {};
-class cSC4SituationUIImageWinProc_0052CC50 : public cIGZWinProc_0052CC50
+class cSC4SituationUIImageWinProc_0052CC50 : public cIGZWinProc
 {
 public:
 	cSC4SituationUIImageWinProc_0052CC50(int advisor);                    // 0x0054A5F0
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50();
+	virtual bool DoWinProcMessage(cIGZWin *pWin, cGZMessage &pMsg); virtual bool DoWinMsg(cIGZWin *pWin, uint32_t dwMessageID, uint32_t data1, uint32_t data2, uint32_t data3); virtual void vfn_0x14_0052CC50();
 	virtual void Enable(bool enabled);                       // +0x18
 	virtual void vfn_0x1c_0052CC50(); virtual void vfn_0x20();
 	virtual void ForceMood(int mood);                              // +0x24

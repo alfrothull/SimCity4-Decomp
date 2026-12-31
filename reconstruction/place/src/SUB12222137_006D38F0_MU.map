@@ -10,8 +10,8 @@ R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ??_7cIGZString@@6B@
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
-R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D38F0@@@@V?$ListAlloc_006D38F0@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D38F0@@@@@@@_STL@@QAEXXZ
-R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_006D38F0@@@@V?$ListAlloc_006D38F0@V?$cRZAutoRefCount@VcISC4RegionalCity_006D38F0@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$ListAlloc_006D38F0@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@V?$ListAlloc_006D38F0@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@@@@_STL@@QAEXXZ
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@

@@ -1,27 +1,15 @@
 #include <math.h>
 #pragma intrinsic(sqrt, acos)
+#include "cS3DVector3.h"
+
 extern const float DAT_00b098f4;                      // 1.0f
 extern const float DAT_00b09930;                      // the heading tolerance
-struct cS3DVector3
+inline void Normalize(cS3DVector3 &v)
 {
-	float x, y, z;
-	cS3DVector3() {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	float &operator[](int i) { return (&x)[i]; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-	void Normalize()
-	{
-		float inv = DAT_00b098f4 / Length();
-		x *= inv;
-		y *= inv;
-		z *= inv;
-	}
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-};
-inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
-{
-	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+	float inv = DAT_00b098f4 / v.Length();
+	v.x *= inv;
+	v.y *= inv;
+	v.z *= inv;
 }
 inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
 inline void Approach(float &value, float target, float limit) { value += Clamp(target - value, -limit, limit); }
@@ -46,11 +34,11 @@ void cSC4Airplane::AI_Taxi(const cS3DVector3 &point, float dt)
 	cS3DVector3 target = point - position;
 	float distance = target.Length();
 	target[1] = 0.0f;
-	target.Normalize();
+	Normalize(target);
 	float speed = velocity.Length();
 	cS3DVector3 heading(forward.x, 0.0f, forward.z);
-	heading.Normalize();
-	cS3DVector3 turn = Cross(target, heading);
+	Normalize(heading);
+	cS3DVector3 turn = target.Cross(heading);
 	float angle = acosf(Clamp(heading.Dot(target), -1.0f, 1.0f));
 	Approach(rollRate, Clamp(turn.y, -0.2f, 0.2f), dt * maxRollAcceleration);
 	float cruise = distance * 0.02f - speed * 0.1f;

@@ -1,10 +1,10 @@
 //@@block 005D77A0
 #include <math.h>
-struct P2_5D77A0_005D77A0 { float x, y; };
+#include "cS3DVector2.h"
 #pragma code_seg(".text$005D77A0")
-void G409_005D77A0_005D77A0(const P2_5D77A0_005D77A0 *c, const P2_5D77A0_005D77A0 *p, float a, P2_5D77A0_005D77A0 *out)
+void G409_005D77A0_005D77A0(const cS3DVector2 *c, const cS3DVector2 *p, float a, cS3DVector2 *out)
 {
-    P2_5D77A0_005D77A0 d;
+    cS3DVector2 d;
     d.x = p->x - c->x;
     d.y = p->y - c->y;
     float co = cos(a);

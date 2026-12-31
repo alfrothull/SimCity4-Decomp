@@ -5,23 +5,19 @@
 #include <map>
 #include <string>
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004CF2B0 {
-	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004CF2B0 { cIGZAllocatorService_004CF2B0 *p; ~AllocHold_004CF2B0(); };   // 0x411870
-extern cIGZAllocatorService_004CF2B0 *gListAllocService_004CF2B0;   // 0xB207E4
+struct AllocHold_004CF2B0 { cIGZAllocatorService *p; ~AllocHold_004CF2B0(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_004CF2B0;   // 0xB207E4
 
 template <class T> class ListAlloc_004CF2B0
 {
@@ -35,7 +31,7 @@ public:
 	template <class U> ListAlloc_004CF2B0(const ListAlloc_004CF2B0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004CF2B0 *Service_004CF2B0()
+	static cIGZAllocatorService *Service_004CF2B0()
 	{
 		if (gListAllocService_004CF2B0 == 0)
 		{
@@ -57,63 +53,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_004CF2B0<T> &, const ListAlloc_004CF2B0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_004CF2B0<T> &, const ListAlloc_004CF2B0<U> &) { return false; }
 
-struct cSC4CellRect_004CF2B0 { int left, top, right, bottom; };
-struct cS3DVector3_004CF2B0 { float x, y, z; };
-
-class cISCPropertyHolder_004CF2B0;
-class cISC4Occupant_004CF2B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
-	virtual cISCPropertyHolder_004CF2B0 *AsPropertyHolder_004CF2B0();   // +0x18
-	virtual uint32_t GetType_004CF2B0();   // +0x1c
-	virtual void GetPosition_004CF2B0(cS3DVector3_004CF2B0 &position);   // +0x20
-};
-class cISC4BuildingOccupant_004CF2B0 : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant_004CF2B0 *AsOccupant_004CF2B0();   // +0x0c
-};
-class cISC4LotConfiguration_004CF2B0 : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetID();   // +0x0c
-	virtual void GetName_004CF2B0(cRZString &name);   // +0x10
-};
-class cISC4Lot_004CF2B0 : public cIGZUnknown
-{
-public:
-	virtual int GetID();   // +0x0c
-	virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0();
-	virtual cISC4LotConfiguration_004CF2B0 *GetLotConfiguration_004CF2B0();   // +0x24
-	virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0();
-	virtual void GetBoundingRect_004CF2B0(cSC4CellRect_004CF2B0 &bounds);   // +0x38
-	virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0();
-	virtual void GetLocation_004CF2B0(int &x, int &z);   // +0x54
-	virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0(); virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0();
-	virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0(); virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0(); virtual void vfn_0x84_004CF2B0();
-	virtual void vfn_0x88_004CF2B0(); virtual void vfn_0x8c_004CF2B0(); virtual void vfn_0x90_004CF2B0(); virtual void vfn_0x94_004CF2B0(); virtual void vfn_0x98_004CF2B0(); virtual void vfn_0x9c_004CF2B0();
-	virtual void vfn_0xa0_004CF2B0(); virtual void vfn_0xa4_004CF2B0(); virtual void vfn_0xa8_004CF2B0(); virtual void vfn_0xac_004CF2B0(); virtual void vfn_0xb0_004CF2B0(); virtual void vfn_0xb4_004CF2B0();
-	virtual void vfn_0xb8_004CF2B0(); virtual void vfn_0xbc_004CF2B0();
-	virtual cISC4BuildingOccupant_004CF2B0 *GetBuilding_004CF2B0();   // +0xc0
-	virtual void vfn_0xc4_004CF2B0(); virtual void vfn_0xc8_004CF2B0(); virtual void vfn_0xcc_004CF2B0();
-	virtual uint16_t GetAvailableCapacity(int developer, int flag);   // +0xd0
-	virtual void vfn_0xd4_004CF2B0(); virtual void vfn_0xd8_004CF2B0(); virtual void vfn_0xdc_004CF2B0(); virtual void vfn_0xe0_004CF2B0(); virtual void vfn_0xe4_004CF2B0(); virtual void vfn_0xe8_004CF2B0();
-	virtual int vfn_0xec_004CF2B0();   // +0xec
-	virtual void vfn_0xf0_004CF2B0(); virtual void vfn_0xf4_004CF2B0();
-	virtual void GetOccupancyByType(std::map<uint32_t, float> &shares);   // +0xf8
-};
-class cISC4LotManager_004CF2B0
-{
-public:
-	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
-	virtual cISC4Lot_004CF2B0 *GetLot(int x, int z, bool create);   // +0x18
-	virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0();
-	virtual void vfn_0x34_004CF2B0();
-	virtual cISC4Lot_004CF2B0 *GetOccupantLot_004CF2B0(cISC4Occupant_004CF2B0 *occupant);   // +0x38
-};
-
-extern cISC4LotManager_004CF2B0 *DAT_00b43d08_004CF2B0;
+extern cISC4LotManager *DAT_00b43d08_004CF2B0;
 
 // 0x004C4C90 (integrated, GM1239_004C4C90_M.cpp)
 #pragma code_seg()
@@ -155,11 +95,11 @@ extern cISC4DeveloperManager_004CF2B0 *gDeveloperManager_004CF2B0;
 // (this body compiles to the bytes of 0x004CF2B0)
 void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 {
-	cISC4Lot_004CF2B0 *lot = DAT_00b43d08_004CF2B0->GetLot(x, z, false);
+	cISC4Lot *lot = DAT_00b43d08_004CF2B0->GetLot(x, z, false);
 	if (lot)
 	{
 		std::map<uint32_t, float> shares;
-		lot->GetOccupancyByType(shares);
+		lot->GetOccupancyByType(reinterpret_cast<std::map<uint32_t , SC4Percentage> &>(shares));
 		for (std::map<uint32_t, float>::iterator it = shares.begin(); it != shares.end(); ++it)
 		{
 			uint32_t purpose = it->first;

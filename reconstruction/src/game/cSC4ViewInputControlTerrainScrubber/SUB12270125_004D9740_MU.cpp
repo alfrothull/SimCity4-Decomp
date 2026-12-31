@@ -1,33 +1,13 @@
 #include <list>
-class cRZTimer_004D9740
-{
-public:
-	unsigned GetElapsedTime();
-	int mode;
-	int pad;
-	unsigned __int64 start;
-	unsigned __int64 elapsed;
-};
-class cSpinTimer : public cRZTimer_004D9740
-{
-public:
-	void Start();
-};
+#include "cRZTimer.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4View3DWin.h"
 struct cS3DVector2_004D9740
 {
 	float x, z;
 };
 // pushed by AddStrokeSegment (0x004D9A30): time stamp and the two end points
 struct sStrokeSegment_004D9740 { unsigned time; cS3DVector2_004D9740 from, to; };
-struct cISC4View3DWin_004D9740 {
-	virtual void v00_004D9740(); virtual void v01_004D9740(); virtual void v02_004D9740(); virtual void v03_004D9740(); virtual void v04_004D9740(); virtual void v05_004D9740(); virtual void v06_004D9740(); virtual void v07_004D9740();
-	virtual void v08_004D9740(); virtual void v09_004D9740(); virtual void v10_004D9740(); virtual void v11_004D9740(); virtual void v12_004D9740(); virtual void v13_004D9740(); virtual void v14_004D9740(); virtual void v15_004D9740();
-	virtual void v16_004D9740(); virtual void v17_004D9740(); virtual void v18_004D9740(); virtual void v19_004D9740(); virtual void v20_004D9740(); virtual void v21_004D9740(); virtual void v22_004D9740(); virtual void v23_004D9740();
-	virtual void v24_004D9740(); virtual void v25_004D9740(); virtual void v26_004D9740(); virtual void v27_004D9740(); virtual void v28_004D9740(); virtual void v29_004D9740(); virtual void v30_004D9740(); virtual void v31_004D9740();
-	virtual void v32_004D9740(); virtual void v33_004D9740(); virtual void v34_004D9740(); virtual void v35_004D9740(); virtual void v36_004D9740(); virtual void v37_004D9740(); virtual void v38_004D9740(); virtual void v39_004D9740();
-	virtual void v40_004D9740(); virtual void v41_004D9740();
-	virtual void SetCostIndicator(int, int);       // +0xa8
-};
 struct cISC4TerrainTool_004D9740 {
 	virtual void v00_004D9740(); virtual void v01_004D9740(); virtual void v02_004D9740(); virtual void v03_004D9740(); virtual void v04_004D9740(); virtual void v05_004D9740(); virtual void v06_004D9740(); virtual void v07_004D9740();
 	virtual void v08_004D9740(); virtual void v09_004D9740(); virtual void v10_004D9740(); virtual void v11_004D9740(); virtual void v12_004D9740(); virtual void v13_004D9740(); virtual void v14_004D9740(); virtual void v15_004D9740();
@@ -41,14 +21,10 @@ struct cISC4TerrainTool_004D9740 {
 	virtual void v58_004D9740(); virtual void v59_004D9740(); virtual void v60_004D9740(); virtual void v61_004D9740();
 	virtual __int64 GetCost(int);          // +0xf8
 };
-struct cISC4BudgetSimulator_004D9740 {
-	virtual void v00_004D9740(); virtual void v01_004D9740(); virtual void v02_004D9740(); virtual void v03_004D9740(); virtual void v04_004D9740(); virtual void v05_004D9740(); virtual void v06_004D9740(); virtual void v07_004D9740();
-	virtual bool WithdrawFunds(__int64);           // +0x20
-};
-extern cISC4BudgetSimulator_004D9740* gBudgetSimulator_004D9740;
+extern cISC4BudgetSimulator* gBudgetSimulator_004D9740;
 struct cSC4ViewInputControlTerrainScrubber_004D9740 {
 	char pad0[0x1c];
-	cISC4View3DWin_004D9740* view;          // +0x1c
+	cISC4View3DWin* view;          // +0x1c
 	char pad20[0xc];
 	int id;                   // +0x2c
 	char pad30[0x2c];
@@ -63,10 +39,10 @@ struct cSC4ViewInputControlTerrainScrubber_004D9740 {
 	bool free;                // +0xb4
 	char padb5[3];
 	__int64 total;            // +0xb8
-	cSpinTimer spin;          // +0xc0
+	cRZTimer spin;          // +0xc0
 	bool first;               // +0xd8
 	char padd9[0x108 - 0xd9];
-	cRZTimer_004D9740 timer;           // +0x108
+	cRZTimer timer;           // +0x108
 	char pad120[8];
 	std::list<sStrokeSegment_004D9740> acts; // +0x128
 	void Update_004D9740();
@@ -107,13 +83,13 @@ void cSC4ViewInputControlTerrainScrubber_004D9740::ProcessDelayedActions(bool fl
 				factor = 2.0f;
 			scale *= factor;
 		}
-		spin.Start();
+		spin.Restart();
 		from = act.from;
 		to = act.to;
 		pending = true;
 		if (!free)
 		{
-			cISC4BudgetSimulator_004D9740* budget = gBudgetSimulator_004D9740;
+			cISC4BudgetSimulator* budget = gBudgetSimulator_004D9740;
 			__int64 cost = RoundToInt_004D9740((float)terrain->GetCost(id) * scale);
 			view->SetCostIndicator((int)total + (int)cost, (int)cost);
 			if (budget->WithdrawFunds(cost))

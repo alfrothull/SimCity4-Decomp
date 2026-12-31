@@ -1,12 +1,11 @@
 #include <stddef.h>
 #include <vector>
 #include <map>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cIGZDate.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4Simulator.h"
 
-struct cIGZDate_006C3100 { virtual void vfn_0x00_006C3100(); virtual void vfn_0x04_006C3100(); virtual void vfn_0x08_006C3100(); virtual void vfn_0x0c_006C3100(); virtual void vfn_0x10_006C3100(); virtual void vfn_0x14_006C3100(); virtual void vfn_0x18_006C3100(); virtual void vfn_0x1c_006C3100(); virtual void vfn_0x20_006C3100(); virtual void vfn_0x24_006C3100(); virtual void vfn_0x28_006C3100(); virtual void vfn_0x2c_006C3100(); virtual void vfn_0x30_006C3100(); virtual void vfn_0x34_006C3100(); virtual void vfn_0x38_006C3100(); virtual void vfn_0x3c_006C3100(); virtual void vfn_0x40_006C3100(); virtual void vfn_0x44_006C3100(); virtual void vfn_0x48_006C3100(); virtual void vfn_0x4c_006C3100(); virtual void vfn_0x50_006C3100(); virtual void vfn_0x54_006C3100(); virtual void vfn_0x58_006C3100(); virtual void vfn_0x5c_006C3100(); virtual void vfn_0x60_006C3100(); virtual void vfn_0x64_006C3100(); virtual uint32_t DayNumber(); };                      // +0x68
-struct cISC4Simulator_006C3100 { virtual void vfn_0x00_006C3100(); virtual void vfn_0x04_006C3100(); virtual void vfn_0x08_006C3100(); virtual void vfn_0x0c_006C3100(); virtual void vfn_0x10_006C3100(); virtual void vfn_0x14_006C3100(); virtual void vfn_0x18_006C3100(); virtual cIGZDate_006C3100 *GetSimDate(); };              // +0x1c
 typedef std::map<unsigned long, uint16_t> CapacityMap_006C3100;
 struct sBuildingInfo_006C3100
 {
@@ -24,13 +23,15 @@ struct cISC4BuildingDevelopment_006C3100
 	virtual void vfn_0xa0_006C3100(); virtual void vfn_0xa4_006C3100(); virtual void vfn_0xa8_006C3100(); virtual void vfn_0xac_006C3100(); virtual void vfn_0xb0_006C3100(); virtual void vfn_0xb4_006C3100(); virtual void vfn_0xb8_006C3100(); virtual void vfn_0xbc_006C3100(); virtual void vfn_0xc0_006C3100(); virtual void vfn_0xc4_006C3100(); virtual void vfn_0xc8_006C3100();
 	virtual void StateChanged(uint16_t growthStage);                     // +0xcc
 };
-struct cIGZMessage2_006C3100 { virtual bool QueryInterface(uint32_t iid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 class cSC4Lot_006C3100;
-struct cRZMessage2Standard_006C3100 : cIGZMessage2_006C3100
+struct cRZMessage2Standard_006C3100 : cIGZMessage2
 {
-	virtual void vfn_0x0c_006C3100(); virtual void vfn_0x10_006C3100();
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool Create(uint32_t dwTypeIID, void **ppUnknown) const; virtual uint32_t GetType() const;
 	virtual void SetType(uint32_t type);    // +0x14
-	virtual void vfn_0x18_006C3100(); virtual void vfn_0x1c_006C3100(); virtual void vfn_0x20_006C3100(); virtual void vfn_0x24_006C3100(); virtual void vfn_0x28_006C3100();
+	virtual bool operator==(const cIGZMessage2 &msgOther) const; virtual bool operator<(const cIGZMessage2 &msgOther) const; virtual void vfn_0x20_006C3100(); virtual void vfn_0x24_006C3100(); virtual void vfn_0x28_006C3100();
 	virtual void SetData1(uint32_t value);  // +0x2c
 	virtual void vfn_0x30_006C3100(); virtual void vfn_0x34_006C3100(); virtual void vfn_0x38_006C3100(); virtual void vfn_0x3c_006C3100();
 	virtual void SetData2(uint32_t value);  // +0x40
@@ -45,10 +46,9 @@ struct cRZMessage2Standard_006C3100 : cIGZMessage2_006C3100
 	void *operator new(size_t size);        // 0x9133DA
 	void operator delete(void *p);
 };
-struct cIGZMessageServer2_006C3100 { virtual void vfn_0x00_006C3100(); virtual void vfn_0x04_006C3100(); virtual void vfn_0x08_006C3100(); virtual void vfn_0x0c_006C3100(); virtual bool MessagePost(cIGZMessage2_006C3100 *message, int a); };   // +0x10
-extern cISC4Simulator_006C3100 *gSimulator_006C3100;                         // 0xB43D5C
+extern cISC4Simulator *gSimulator_006C3100;                         // 0xB43D5C
 extern cISC4BuildingDevelopment_006C3100 *gBuildingDevelopment_006C3100;     // 0xB43D68
-extern cIGZMessageServer2_006C3100 *gMessageServer_006C3100;                 // 0xB43CCC
+extern cIGZMessageServer2 *gMessageServer_006C3100;                 // 0xB43CCC
 
 // Free-list pool of fixed-size blocks (0xB0D3AC for lots).
 struct sPoolNode_006C3100 { int field_0x00, field_0x04; void *freeBlock; int blocksInUse; };

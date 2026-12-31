@@ -3,8 +3,7 @@
 // means the one after the last used.
 #include <map>
 #include <climits>
-
-typedef int int32_t;
+#include "cIGZBuffer.h"
 
 // As integrated RZSparseMatrix.cpp. Only the body of InsertCell is needed here: with it cl knows that the address
 // of the cell pointer does not escape and stores the pointer late.
@@ -119,14 +118,6 @@ template<class T> bool cRZSparseMatrix_009AEB66<T>::InsertCell(int col, int row,
 	}
 	return true;
 }
-
-class cIGZBuffer
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
 
 struct cGridCellPool_009AEB66 { void *Allocate(); };   // 0x005A6290
 extern cGridCellPool_009AEB66 gGridCellPool_009AEB66;   // 0x00B17C0C

@@ -6,53 +6,28 @@
 #include <vector>
 #include "gzcom.h"
 #include "cIGZWin.h"
-
-class cISCPropertyHolder_006F2FF0 : public cIGZUnknown
-{
-public:
-	virtual bool HasProperty(uint32_t id) = 0;   // +0x0c
-};
-
-class cISC4Occupant_006F2FF0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006F2FF0() = 0;
-	virtual void vfn_0x10_006F2FF0() = 0;
-	virtual void vfn_0x14_006F2FF0() = 0;
-	virtual cISCPropertyHolder_006F2FF0 *AsPropertyHolder() = 0;   // +0x18
-};
-
-class cISC4PropOccupant_006F2FF0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006F2FF0() = 0;
-	virtual void vfn_0x10_006F2FF0() = 0;
-	virtual void vfn_0x14_006F2FF0() = 0;
-	virtual void vfn_0x18_006F2FF0() = 0;
-	virtual uint32_t GetPropType() = 0;          // +0x1c
-};
+#include "cISC4Occupant.h"
+#include "cISC4PropOccupant.h"
+#include "cISC4View3DWin.h"
+#include "cISCPropertyHolder.h"
 
 // (city situation tests, id 0xfa47b3f9; name as in the matched 0x006F3B70)
-class cISC4View3DWin_006F2FF0 : public cIGZUnknown
-{
-};
-
 extern cIGZWin *DAT_00b43dc8_006F2FF0;
 
-bool GetPropertyValue_006F2FF0(cISCPropertyHolder_006F2FF0 *properties, uint32_t id, uint8_t &value);         // 0x005FD3C0
-bool GetPropertyValue_006F2FF0(cISCPropertyHolder_006F2FF0 *properties, uint32_t id, unsigned long &value);   // 0x005FD480
+bool GetPropertyValue_006F2FF0(cISCPropertyHolder *properties, uint32_t id, uint8_t &value);         // 0x005FD3C0
+bool GetPropertyValue_006F2FF0(cISCPropertyHolder *properties, uint32_t id, unsigned long &value);   // 0x005FD480
 
-typedef std::list<cISC4PropOccupant_006F2FF0 *> PropList_006F2FF0;
+typedef std::list<cISC4PropOccupant *> PropList_006F2FF0;
 typedef std::hash_map<unsigned long, PropList_006F2FF0> PropMap_006F2FF0;
 
 class cSC4PropDeveloper_006F2FF0
 {
 public:
-	void HandleRemoveOccupant(cISC4Occupant_006F2FF0 *occupant);
+	void HandleRemoveOccupant(cISC4Occupant *occupant);
 
 private:
 	uint8_t pad_0x000[0xa20];
-	std::vector<cISC4PropOccupant_006F2FF0 *> switchedProps;   // +0xa20
+	std::vector<cISC4PropOccupant *> switchedProps;   // +0xa20
 	uint8_t pad_0xa2c[0xa48 - 0xa2c];
 	PropMap_006F2FF0 conditionalProps;                         // +0xa48
 	PropList_006F2FF0 datedProps;                              // +0xa5c
@@ -63,7 +38,7 @@ private:
 };
 
 #pragma code_seg(".text$006F2FF0")
-void cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant(cISC4Occupant_006F2FF0 *occupant)
+void cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant(cISC4Occupant *occupant)
 {
 	if (occupant->AsPropertyHolder()->HasProperty(0x29244db))
 		return;
@@ -71,10 +46,10 @@ void cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant(cISC4Occupant_006F2FF0 *oc
 	uint8_t switched;
 	if (GetPropertyValue_006F2FF0(occupant->AsPropertyHolder(), 0x49c9c93c, switched) && switched == 1)
 	{
-		cISC4PropOccupant_006F2FF0 *switchedProp;
+		cISC4PropOccupant *switchedProp;
 		if (occupant->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&switchedProp)))
 		{
-			for (std::vector<cISC4PropOccupant_006F2FF0 *>::iterator it = switchedProps.begin(); it != switchedProps.end(); ++it)
+			for (std::vector<cISC4PropOccupant *>::iterator it = switchedProps.begin(); it != switchedProps.end(); ++it)
 			{
 				if (*it == switchedProp)
 				{
@@ -87,14 +62,14 @@ void cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant(cISC4Occupant_006F2FF0 *oc
 		}
 	}
 
-	cISC4PropOccupant_006F2FF0 *prop = 0;
+	cISC4PropOccupant *prop = 0;
 	if (occupant->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&prop)))
 	{
 
 		unsigned long conditionID;
 		if (GetPropertyValue_006F2FF0(occupant->AsPropertyHolder(), 0x6a3fcc37, conditionID) && conditionID != 0)
 		{
-			cISC4View3DWin_006F2FF0 *conditions = 0;
+			cISC4View3DWin *conditions = 0;
 			if (DAT_00b43dc8_006F2FF0 && DAT_00b43dc8_006F2FF0->QueryInterface(0xfa47b3f9, reinterpret_cast<void **>(&conditions)))
 			{
 				PropMap_006F2FF0::iterator entry = conditionalProps.find(conditionID);
@@ -114,7 +89,7 @@ void cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant(cISC4Occupant_006F2FF0 *oc
 			}
 		}
 
-		cISCPropertyHolder_006F2FF0 *properties = occupant->AsPropertyHolder();
+		cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 		if (properties->HasProperty(0x4a149631))
 		{
 			PropList_006F2FF0::iterator it = std::find(timedProps.begin(), timedProps.end(), prop);

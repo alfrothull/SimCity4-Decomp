@@ -1,50 +1,11 @@
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
+#include "cISC4Occupant.h"
+#include "cISC4ZoneManager.h"
 
 // The text of cRZAutoRefCount.h, but operator= reads the old pointer after the test (with the header: 2 rows).
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 // cISC4LotBaseTextureOccupant::LotBaseTextureSpecification, one tile of a lot base texture.
 struct LotBaseTextureSpecification_006BA470
@@ -72,45 +33,10 @@ struct LotBaseTextureSpecification_006BA470
 	uint8_t frame;  // 0xff: a random frame
 };
 
-class cISC4Occupant_006BA470 : public cIGZUnknown
-{
-public:
-	virtual bool Init();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1C();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2C();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void PostOccupantMessage(uint32_t message, uint32_t data);
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4C();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5C();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6C();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7C();
-	virtual bool IsFlagSet(int flag);
-};
-
 class cISC4LotBaseTextureOccupant_006BA470 : public cIGZUnknown
 {
 public:
-	virtual cISC4Occupant_006BA470 *AsOccupant();
+	virtual cISC4Occupant *AsOccupant();
 	virtual void vfn_0x10();
 	virtual void SetUsage(int32_t usage);
 	virtual void vfn_0x18();
@@ -131,35 +57,9 @@ private:
 	uint8_t pad_0x04[0x5C];
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);
-};
 cIGZCOM *GZCOM();  // 0x0090DDF1
 
-class cISC4ZoneManager_006BA470
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0C();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1C();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2C();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3C();
-	virtual uint8_t GetZoneDisplayAlpha() const;  // +0x40
-};
-extern cISC4ZoneManager_006BA470 *gSC4ZoneManager_006BA470;  // 0x00B43D14
+extern cISC4ZoneManager *gSC4ZoneManager_006BA470;  // 0x00B43D14
 
 class cISC4OccupantManager_006BA470
 {
@@ -184,11 +84,11 @@ public:
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual void vfn_0x50(cISC4Occupant_006BA470 *occupant, int flags);
+	virtual void vfn_0x50(cISC4Occupant *occupant, int flags);
 	virtual void vfn_0x54();
 	virtual void vfn_0x58();
 	virtual void vfn_0x5C();
-	virtual void vfn_0x60(cISC4Occupant_006BA470 *occupant, int flags);
+	virtual void vfn_0x60(cISC4Occupant *occupant, int flags);
 };
 
 class cSC4LandfillZone_006BA470
@@ -205,7 +105,7 @@ private:
 #pragma code_seg(".text$006BA470")
 void cSC4LandfillZone_006BA470::SetEmptyCellTexture(uint8_t cellX, uint8_t cellZ)
 {
-	cISC4ZoneManager_006BA470 *zoneManager = gSC4ZoneManager_006BA470;
+	cISC4ZoneManager *zoneManager = gSC4ZoneManager_006BA470;
 	LotBaseTextureSpecification_006BA470 texture;
 	texture.textureID = 0x1005;
 	texture.frame = 0;
@@ -220,7 +120,7 @@ void cSC4LandfillZone_006BA470::SetEmptyCellTexture(uint8_t cellX, uint8_t cellZ
 	baseTexture->AsOccupant()->Init();
 	baseTexture->SetUsage(1);
 	baseTexture->SetTextureSpecification(&texture, 1, 0);
-	cISC4Occupant_006BA470 *occupant = baseTexture->AsOccupant();
+	cISC4Occupant *occupant = baseTexture->AsOccupant();
 	if (occupant->IsFlagSet(1))
 	{
 		mOccupantManager->vfn_0x60(occupant, 0);

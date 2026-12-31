@@ -13,16 +13,14 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZCOM.h"
+#include "cIGZIStream.h"
+#include "cIGZPersistResource.h"
 
-class cIGZSerializable_00983A4F;
 class cIGZPersistResource2_00983A4F;
 class cIGZPersistReader_00983A4F;
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -30,26 +28,6 @@ class cIGZPersistSerializable2_00983A4F : public cIGZUnknown
 {
 public:
 	virtual bool Read(cIGZPersistReader_00983A4F *reader) = 0;
-};
-
-class cIGZIStream_00983A4F : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8_00983A4F(int8_t &out) = 0;
-	virtual bool GetUint8_00983A4F(uint8_t &out) = 0;
-	virtual bool GetSint16_00983A4F(int16_t &out) = 0;
-	virtual bool GetUint16_00983A4F(uint16_t &out) = 0;
-	virtual bool GetSint32_00983A4F(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64_00983A4F(int64_t &out) = 0;
-	virtual bool GetUint64_00983A4F(uint64_t &out) = 0;
-	virtual bool GetFloat32_00983A4F(float &out) = 0;
-	virtual bool GetFloat64_00983A4F(double &out) = 0;
-	virtual bool GetRZCharStr_00983A4F(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr_00983A4F(cIGZString &out) = 0;
-	virtual bool GetGZSerializable_00983A4F(cIGZSerializable_00983A4F &out) = 0;
-	virtual bool GetVoid_00983A4F(void *buffer, uint32_t size) = 0;
 };
 
 struct cGZPersistTypeInfo_00983A4F
@@ -62,7 +40,7 @@ struct cGZPersistTypeInfo_00983A4F
 class cIGZPersistReader_00983A4F : public cIGZUnknown
 {
 public:
-	virtual void ReadRoot(cIGZPersistResource2_00983A4F *resource, cIGZIStream_00983A4F *stream) = 0;
+	virtual void ReadRoot(cIGZPersistResource2_00983A4F *resource, cIGZIStream *stream) = 0;
 	virtual bool ReadBool_00983A4F(char const *name) = 0;
 	virtual int8_t ReadSint8_00983A4F(char const *name) = 0;
 	virtual uint8_t ReadUint8_00983A4F(char const *name) = 0;
@@ -86,24 +64,11 @@ public:
 	virtual void ReadObject_00983A4F(char const *name, uint32_t iid, void **out) = 0;
 	virtual void ReadObjectRef_00983A4F(char const *name, uint32_t iid, void **out) = 0;
 	virtual cGZPersistTypeInfo_00983A4F ReadTypeInfo_00983A4F() = 0;
-	virtual cIGZIStream_00983A4F *InputStream_00983A4F() = 0;
+	virtual cIGZIStream *InputStream_00983A4F() = 0;
 };
 
 class cIGZPersistSerializableReferent_00983A4F : public cIGZPersistSerializable2_00983A4F
 {
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cIGZPersistResource_00983A4F : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() const = 0;
 };
 
 class cIGZPersistResource2_00983A4F : public cIGZPersistSerializableReferent_00983A4F
@@ -113,7 +78,7 @@ public:
 	virtual void Slot5_00983A4F() = 0;
 	virtual void Slot6_00983A4F() = 0;
 	virtual void Slot7_00983A4F() = 0;
-	virtual cIGZPersistResource_00983A4F *Resource() = 0;   // +0x20 (inferred)
+	virtual cIGZPersistResource *Resource() = 0;   // +0x20 (inferred)
 };
 
 // (inferred) the resource manager, as far as ReadRoot() uses it
@@ -125,29 +90,19 @@ public:
 	virtual void S5_00983A4F() = 0;
 	virtual void S6_00983A4F() = 0;
 	virtual void S7_00983A4F() = 0;
-	virtual bool RegisterResource(const cGZPersistResourceKey &key, cIGZPersistResource_00983A4F &resource) = 0;
+	virtual bool RegisterResource(const cGZPersistResourceKey &key, cIGZPersistResource &resource) = 0;
 	virtual bool UnregisterResource(const cGZPersistResourceKey &key) = 0;
 	virtual bool HasRegisteredResource(const cGZPersistResourceKey &key) = 0;
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 // one entry of the stack of resources being read
 struct cResInfo139_00983A4F
 {
 	std::vector<cRZAutoRefCount<cIGZPersistResource2_00983A4F> > deps;                  // +0x00
 	std::vector<cRZAutoRefCount<cIGZPersistSerializableReferent_00983A4F> > objs;       // +0x0C
-	cRZAutoRefCount<cIGZIStream_00983A4F> stream;                                       // +0x18
-	cResInfo139_00983A4F(cIGZIStream_00983A4F *s);   // 0x009831C8
+	cRZAutoRefCount<cIGZIStream> stream;                                       // +0x18
+	cResInfo139_00983A4F(cIGZIStream *s);   // 0x009831C8
 };
 
 extern "C" void __cdecl RZStringSprintf_00983A4F(cRZString *string, const char *format, ...);   // 0x0090F574
@@ -165,7 +120,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual void ReadRoot(cIGZPersistResource2_00983A4F *resource, cIGZIStream_00983A4F *stream);
+	virtual void ReadRoot(cIGZPersistResource2_00983A4F *resource, cIGZIStream *stream);
 	virtual bool ReadBool_00983A4F(char const *name);
 	virtual int8_t ReadSint8_00983A4F(char const *name);
 	virtual uint8_t ReadUint8_00983A4F(char const *name);
@@ -189,7 +144,7 @@ public:
 	virtual void ReadObject_00983A4F(char const *name, uint32_t iid, void **out);
 	virtual void ReadObjectRef_00983A4F(char const *name, uint32_t iid, void **out);
 	virtual cGZPersistTypeInfo_00983A4F ReadTypeInfo_00983A4F();
-	virtual cIGZIStream_00983A4F *InputStream_00983A4F();
+	virtual cIGZIStream *InputStream_00983A4F();
 
 protected:
 	int32_t refCount;                      // +0x04
@@ -197,7 +152,7 @@ protected:
 };
 
 #pragma code_seg(".text$00983A4F")
-void cGZPersistBinaryReader_00983A4F::ReadRoot(cIGZPersistResource2_00983A4F *resource, cIGZIStream_00983A4F *stream)
+void cGZPersistBinaryReader_00983A4F::ReadRoot(cIGZPersistResource2_00983A4F *resource, cIGZIStream *stream)
 {
 	resources.push(cResInfo139_00983A4F(stream));
 	cRZSysServPtrGame<cIGZPersistResourceManager139_00983A4F, 0x656B8EFC, 0x056B906E> mgr;
@@ -208,8 +163,8 @@ void cGZPersistBinaryReader_00983A4F::ReadRoot(cIGZPersistResource2_00983A4F *re
 	InputStream_00983A4F()->GetUint32(count);
 	for (uint32_t i = 0; i < count; i++)
 	{
-		cGZPersistResourceKey key = { 0, 0, 0 };
-		cIGZIStream_00983A4F *in = InputStream_00983A4F();
+		cGZPersistResourceKey key(0, 0, 0);
+		cIGZIStream *in = InputStream_00983A4F();
 		in->GetUint32(key.group);
 		in->GetUint32(key.instance);
 		in->GetUint32(key.type);

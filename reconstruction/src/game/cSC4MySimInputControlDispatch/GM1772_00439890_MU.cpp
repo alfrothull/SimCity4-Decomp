@@ -1,38 +1,13 @@
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4PylonOccupant.h"
+#include "cISC4View3DWin.h"
+#include "cISTETerrain.h"
+#include "gzcom.h"
 #define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-typedef unsigned int uint32_t;
 
-struct cS3DVector3 { float x, y, z; };
-
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(uint32_t riid, void **object);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-};
-class cISC4Occupant
-{
-public:
-    V4(0) V4(1)
-    virtual void GetPosition(cS3DVector3 *position);
-    virtual void SetPosition(const cS3DVector3 &position);
-};
-class cISC4PylonOccupant : public cIGZUnknown
-{
-public:
-    virtual cISC4Occupant *AsOccupant();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int GetUIState();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void SetDispatchState(int state);
-    virtual int GetDispatchState();
-    virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void SetDragState(bool dragged);
-    virtual bool GetDragState();
-    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual cIGZUnknown *GetPylonOwner();          // name inferred from SetPylonOwner in the slot before it
-};
 class cISC4PickedObject : public cIGZUnknown
 {
 public:
@@ -45,25 +20,6 @@ public:
     V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
     virtual void vfn_0x100();
     virtual bool Pick(int x, int y, int filter, cISC4PickedObject **object);
-};
-class cISC4View3DWin
-{
-public:
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8)
-    virtual bool PickTerrain(int x, int y, cS3DVector3 *position, int flags);
-};
-class cISTETerrain
-{
-public:
-    V4(0) V4(1) V4(2) virtual void vfn_0x30();
-    virtual float GetAltitude(float x, float z);
-};
-class cISC4City
-{
-public:
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
-    V4(10) V4(11) V4(12) V4(13) V4(14)
-    virtual cISTETerrain *GetTerrain();
 };
 class cSC4Advisor
 {
@@ -92,7 +48,7 @@ public:
     bool IsRunning();                              // 0x0088FEFB
     uint32_t GetElapsedTime();                     // 0x00890198
     void Reset();                                  // 0x0088FF0A
-    void Start();                                  // 0x0089058F
+    void Restart();                                  // 0x0089058F
 private:
     char pad_0x00[0x18];
 };
@@ -171,10 +127,10 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
                 mTimer.Reset();
             }
             else
-                mTimer.Start();
+                mTimer.Restart();
         }
         else
-            mTimer.Start();
+            mTimer.Restart();
 
         cS3DVector3 position;
         if (!heldPylon)
@@ -182,12 +138,12 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
             if (!PickOccupant(x, y, &occupant.p))
             {
                 heldPylon = mMySim->CreateHeldSim();
-                if (mView->PickTerrain(x, y, &position, 0))
+                if (mView->PickTerrain(x, y, reinterpret_cast<float *>(&position), 0))
                 {
                     position.y = gCity->GetTerrain()->GetAltitude(position.x, position.z);
                     if (mMySim->CanDropAt(position.x, position.z))
                     {
-                        heldPylon->AsOccupant()->SetPosition(position);
+                        heldPylon->AsOccupant()->SetPosition(reinterpret_cast<const cS3DVector3 *>(&position));
                         mMySim->SetSelected(true);
                     }
                 }
@@ -200,10 +156,10 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
             {
                 x += mOffsetX;
                 y += mOffsetY;
-                if (mView->PickTerrain(x, y, &position, 0))
+                if (mView->PickTerrain(x, y, reinterpret_cast<float *>(&position), 0))
                 {
                     position.y = gCity->GetTerrain()->GetAltitude(position.x, position.z);
-                    heldPylon->AsOccupant()->SetPosition(position);
+                    heldPylon->AsOccupant()->SetPosition(reinterpret_cast<const cS3DVector3 *>(&position));
                 }
             }
             else
@@ -247,15 +203,6 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
 // merge-vas: 00439980
 
 //@@block 00439C90
-class cISC4Occupant_00439C90 : public cIGZUnknown
-{
-public:
-    virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int GetType();
-    V4(2) V4(3) V4(4)
-    virtual cIGZUnknown *GetOrCreatePlaceableObject();
-};
 class cISC4ModelInstance_00439C90
 {
 public:
@@ -304,8 +251,8 @@ public:
     V4(0) V4(1)
     virtual void SetCursor(uint32_t cursorID);
     bool OnMouseMove(int x, int y, uint32_t modifiers);
-    bool PickOccupant(int x, int y, cISC4Occupant_00439C90 **occupant);   // 0x00439890
-    void SetHoverOccupant(cISC4Occupant_00439C90 *occupant);              // 0x00439660
+    bool PickOccupant(int x, int y, cISC4Occupant **occupant);   // 0x00439890
+    void SetHoverOccupant(cISC4Occupant *occupant);              // 0x00439660
 private:
     char pad_0x04[0x18];
     cISC43DRender_00439C90 *mRenderer;                      // +0x1c
@@ -328,7 +275,7 @@ bool cSC4MySimInputControlDispatch_00439C90::OnMouseMove(int x, int y, uint32_t 
     if (mRenderer)
     {
         cRZAutoRefCount<cISC4HeldSim_00439C90> heldSim(mMySimManager->GetHeldSim());
-        cRZAutoRefCount<cISC4Occupant_00439C90> occupant;
+        cRZAutoRefCount<cISC4Occupant> occupant;
         if (heldSim)
         {
             if (heldSim->IsHeld())

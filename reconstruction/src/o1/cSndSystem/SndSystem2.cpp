@@ -16,6 +16,10 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "cIGZMessage2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSystemService.h"
 
 class cRZCriticalSection
 {
@@ -26,51 +30,6 @@ public:
 	virtual uint32_t Unlock();
 private:
 	void *platformData;
-};
-
-class cRZTimer
-{
-public:
-	cRZTimer(int units);
-	~cRZTimer();
-	void Start();                  // 0x0089058F
-	uint32_t GetElapsedTime();     // 0x00890198
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t typeIID, void **out) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message) = 0;
 };
 
 // the interface of a sound's parameter block (obtained from cISnd5B523BA4)

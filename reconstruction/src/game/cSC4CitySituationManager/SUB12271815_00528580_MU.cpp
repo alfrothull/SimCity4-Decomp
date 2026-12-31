@@ -1,13 +1,12 @@
 // cSC4CitySituationManager::SetTarget: moves the arrow, the area effect and the callbacks from the old target to the new one.
 // __forceinline below is codegen-only: each mark was removed alone in this final source and the match was lost (the binary expands all of them).
 #include <math.h>
+#include "cIGZFramework.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4Automaton.h"
+#include "gzcom.h"
 #pragma intrinsic(sqrt, sin, cos)
 
-struct cIGZUnknown {
-	virtual bool QueryInterface(unsigned iid, void **out);
-	virtual unsigned AddRef();
-	virtual unsigned Release();
-};
 template <class T> struct cRZAutoRefCount {
 	T *object;
 	cRZAutoRefCount() : object(0) {}
@@ -30,87 +29,66 @@ template <class T> struct cRZAutoRefCount {
 
 extern float gZeroF_00528580;                  // 0xB227E0
 extern float gOne_00528580;                    // 0xB09B00, 1.0f
-struct cS3DVector3_00528580 {
+struct cS3DVector3 {
 	float x, y, z;
-	cS3DVector3_00528580() : x(gZeroF_00528580), y(gZeroF_00528580), z(gZeroF_00528580) {}
-	cS3DVector3_00528580(float a, float b, float c) : x(a), y(b), z(c) {}
-	cS3DVector3_00528580(const cS3DVector3_00528580 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00528580 &operator=(const cS3DVector3_00528580 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00528580 operator-(const cS3DVector3_00528580 &o) const { return cS3DVector3_00528580(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_00528580 operator+(const cS3DVector3_00528580 &o) const { return cS3DVector3_00528580(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_00528580 operator*(float k) const { return cS3DVector3_00528580(x * k, y * k, z * k); }
-	__forceinline cS3DVector3_00528580 &operator*=(float k) { x *= k; y *= k; z *= k; return *this; }
+	cS3DVector3() : x(gZeroF_00528580), y(gZeroF_00528580), z(gZeroF_00528580) {}
+	cS3DVector3(float a, float b, float c) : x(a), y(b), z(c) {}
+	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
+	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
+	cS3DVector3 operator*(float k) const { return cS3DVector3(x * k, y * k, z * k); }
+	__forceinline cS3DVector3 &operator*=(float k) { x *= k; y *= k; z *= k; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	float operator[](int i) const { return (&x)[i]; }
 	__forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 };
 // rows, columns and RotateY as in the matched 0046B8F0; cosine and sine as in the matched 005AE6E0 and 005989D0
 struct cS3DMatrix3_00528580 {
-	cS3DVector3_00528580 rows[3];
+	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3_00528580() {}
 	cS3DMatrix3_00528580 &operator=(const cS3DMatrix3_00528580 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
 	void SetIdentity()
 	{
-		SetColumn(0, cS3DVector3_00528580(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3_00528580(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3_00528580(0.0f, 0.0f, 1.0f));
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	cS3DVector3_00528580 Column(int i) const { return cS3DVector3_00528580(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn(int i, const cS3DVector3_00528580 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	cS3DVector3 Column(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	__forceinline void RotateY(float angle)
 	{
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
-		cS3DVector3_00528580 side = Column(0);
-		cS3DVector3_00528580 front = Column(2);
+		cS3DVector3 side = Column(0);
+		cS3DVector3 front = Column(2);
 		SetColumn(0, side * cosine - front * sine);
 		SetColumn(2, side * sine + front * cosine);
 	}
 };
-namespace nS3D { void AlignZToDirWithYUp(const cS3DVector3_00528580 &direction, cS3DMatrix3_00528580 &rotation); }   // 0x80B830
+namespace nS3D { void AlignZToDirWithYUp(const cS3DVector3 &direction, cS3DMatrix3_00528580 &rotation); }   // 0x80B830
 
 enum { kPositionChanged = 1, kRotationChanged = 4 };
 struct cS3DTransform_00528580 {
 	unsigned char changeCount;        // +0x00
 	unsigned char changeFlags;        // +0x01
 	cS3DMatrix3_00528580 rotation;             // +0x04
-	cS3DVector3_00528580 position;             // +0x28
+	cS3DVector3 position;             // +0x28
 	float scale;                      // +0x34
-	__forceinline cS3DTransform_00528580() { rotation.SetIdentity(); scale = 1.0f; position = cS3DVector3_00528580(0.0f, 0.0f, 0.0f); changeFlags = 0; changeCount = 0; }
+	__forceinline cS3DTransform_00528580() { rotation.SetIdentity(); scale = 1.0f; position = cS3DVector3(0.0f, 0.0f, 0.0f); changeFlags = 0; changeCount = 0; }
 	__forceinline void SetRotation(const cS3DMatrix3_00528580 &r) { rotation = r; changeFlags |= kRotationChanged; ++changeCount; }
 	__forceinline void RotateY(float angle) { rotation.RotateY(angle); changeFlags |= kRotationChanged; ++changeCount; }
-	__forceinline void SetPosition(const cS3DVector3_00528580 &p) { position = p; changeFlags |= kPositionChanged; ++changeCount; }
+	__forceinline void SetPosition(const cS3DVector3 &p) { position = p; changeFlags |= kPositionChanged; ++changeCount; }
 };
 struct tRect_00528580 { int left, top, right, bottom; };
 
 struct cISC4Occupant_00528580 : cIGZUnknown {
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void GetPosition(cS3DVector3_00528580 *out);            // +0x20
+	virtual void GetPosition(cS3DVector3 *out);            // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsOccupantGroup(unsigned long group) const;// +0x58
-};
-struct cIGZMessageTarget2_00528580;
-struct cISC4Automaton_00528580 : cIGZUnknown {
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void GetPosition(cS3DVector3_00528580 *out);
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void SetAutomataFlag(unsigned long flag, bool on);              // +0x78
-	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void AddCallback(cIGZMessageTarget2_00528580 *listener);      // +0x9c
-	virtual void RemoveCallback(cIGZMessageTarget2_00528580 *listener);   // +0xa0
-	virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
-	virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8();
-	virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
-	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0();
-	virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104();
-	virtual void vfn_0x108(); virtual void vfn_0x10c();
-	virtual void RegisterInGameDataRegistry();             // +0x110
 };
 struct cISC4VisualEffect_00528580 : cIGZUnknown {
 	virtual void Start(int mode);                          // +0x0c
@@ -122,10 +100,6 @@ struct cISC4EffectsManager_00528580 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_00528580 **effect);   // +0x1c
-};
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(unsigned clsid, unsigned iid, void **out);   // +0x14
 };
 cIGZFramework *RZGetFramework();                         // 0x8793EC
 struct ServiceHold_00528580 {
@@ -179,15 +153,13 @@ extern const char *gArrowEffectName_00528580;              // 0xB09AF8
 extern const char *gAreaEffectName_00528580;               // 0xB09AF0
 extern const char gListenerName_00528580[];            // 0xA80BF0
 
-// TODO(layout): the other bases (tables at +0, +8, +12 and +16) are not declared
-struct cIGZMessageTarget2_00528580 { virtual void vfn_0x00(); };
 struct cSituationBase_00528580 { virtual void vfn_0x00(); };
-struct cSC4CitySituationManager_00528580 : cSituationBase_00528580, cIGZMessageTarget2_00528580 {
+struct cSC4CitySituationManager_00528580 : cSituationBase_00528580, cIGZMessageTarget2 {
 	char pad_0x008[0xa2c - 0x008];
 	cSC4DispatchVehicleView_00528580 *view;                       // +0xa2c
 	int indicatorId;                          // +0xa30
 	char pad_0xa34[0xa4c - 0xa34];
-	cISC4Automaton_00528580 *activeAutomaton;          // +0xa4c
+	cISC4Automaton *activeAutomaton;          // +0xa4c
 	cRZAutoRefCount<cISC4Occupant_00528580> target;    // +0xa50
 	cRZAutoRefCount<cISC4VisualEffect_00528580> areaEffect;   // +0xa54
 	cRZAutoRefCount<GridCells_00528580> targetCells;                 // +0xa58
@@ -219,9 +191,9 @@ struct cSC4CitySituationManager_00528580 : cSituationBase_00528580, cIGZMessageT
 		return true;
 	}
 };
-inline cISC4Automaton_00528580 *AsAutomaton_00528580(cISC4Occupant_00528580 *occupant)
+inline cISC4Automaton *AsAutomaton_00528580(cISC4Occupant_00528580 *occupant)
 {
-	cISC4Automaton_00528580 *automaton = 0;
+	cISC4Automaton *automaton = 0;
 	if (occupant && occupant->QueryInterface(0xa9b40f05, (void **)&automaton))
 		automaton->Release();
 	return automaton;
@@ -232,7 +204,7 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 	if (newTarget == target)
 		return;
 	cISC4EffectsManager_00528580 *effects = gEffectsManager_00528580;
-	cRZAutoRefCount<cISC4Automaton_00528580> automaton;
+	cRZAutoRefCount<cISC4Automaton> automaton;
 	if (target) {
 		if (view)
 			view->UntrackOccupant(indicatorId, true);
@@ -265,12 +237,12 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 			view->FlashIndicator(indicatorId, true, 1.0f);
 		}
 		if (effects && effects->CreateVisualEffect(gArrowEffectName_00528580, arrowEffect.AsPP())) {
-			cS3DVector3_00528580 position;
-			cS3DVector3_00528580 targetPosition;
+			cS3DVector3 position;
+			cS3DVector3 targetPosition;
 			target->GetPosition(&targetPosition);
 			if (activeAutomaton) {
-				activeAutomaton->GetPosition(&position);
-				cS3DVector3_00528580 direction = targetPosition - position;
+				activeAutomaton->GetPosition(position);
+				cS3DVector3 direction = targetPosition - position;
 				float length = direction.Length();
 				if (length > 0.001f) {
 					direction *= gOne_00528580 / length;
@@ -301,7 +273,7 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 		if (target->IsOccupantGroup(0x1406)) {
 			cISC4LandfillDeveloper_00528580 *landfillDeveloper = gLandfillDeveloper_00528580;
 			if (landfillDeveloper) {
-				cS3DVector3_00528580 position;
+				cS3DVector3 position;
 				target->GetPosition(&position);
 				int cellX, cellZ;
 				gCity_00528580->PositionToCell(position.x, position.z, cellX, cellZ);

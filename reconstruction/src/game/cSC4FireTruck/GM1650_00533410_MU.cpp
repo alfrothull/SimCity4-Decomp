@@ -1,4 +1,5 @@
 //@@block 00533410
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,13 +8,12 @@
 #define V64 V16 V16 V16 V16
 struct Nd_00533410 { Nd_00533410 *next; Nd_00533410 *prev; };
 struct LS_00533410 { Nd_00533410 *head; void FUN_00413fe0(); };
-struct V3_00533410 { float x, y, z; };
-struct V3c_00533410 : V3_00533410 { __forceinline V3c_00533410(const float &a, const float &b, const float &c) { x = a; y = b; z = c; } };
+struct V3c_00533410 : cS3DVector3 { __forceinline V3c_00533410(const float &a, const float &b, const float &c) { x = a; y = b; z = c; } };
 struct X { V1 V1 virtual void f8(); V4 V4 V4 V1 virtual int f40(); };
 struct Cnt { virtual void qi(unsigned, void *); V1 virtual void f8(); V4 V4 virtual X *f2c(); };
 struct Ob_00533410 { virtual void qi(unsigned, void *); };
 struct Tbl_00533410 { V4 V1 V1 V1 virtual Ob_00533410 *f1c(unsigned); };
-struct Mgr_00533410 { V1 virtual void f4(); virtual void f8(); V16 V16 V1 virtual char f90(LS_00533410 *, V3_00533410 *, V3_00533410 *, int, int); V4 V4 V1 V1 V1 virtual void fc0(LS_00533410 *); };
+struct Mgr_00533410 { V1 virtual void f4(); virtual void f8(); V16 V16 V1 virtual char f90(LS_00533410 *, cS3DVector3 *, cS3DVector3 *, int, int); V4 V4 V1 V1 V1 virtual void fc0(LS_00533410 *); };
 struct Sim_00533410 { V16 V16 V1 V1 virtual Mgr_00533410 *f88(); V16 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V4 V1 V1 virtual Tbl_00533410 *f120(); };
 struct Al_00533410 { V1 V1 V1 virtual Nd_00533410 *fc(unsigned); };
 struct Fac_00533410 { V4 V1 virtual void f14(unsigned, unsigned, void *); };
@@ -23,7 +23,7 @@ extern float DAT_00b22818_00533410;
 extern Al_00533410 *DAT_00b207e4_00533410;
 Fac_00533410 *__cdecl FUN_008793ec_00533410();
 struct S533_00533410 {
-    V4 V1 V1 V1 virtual void f1c(V3_00533410 *);
+    V4 V1 V1 V1 virtual void f1c(cS3DVector3 *);
     V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V64 V64 V1 virtual float f304_00533410();
     void F(int *a, int *b);
 };
@@ -70,7 +70,7 @@ void S533_00533410::F(int *a, int *b)
     list.head = n;
     float r = f304_00533410();
     f1c(&pos);
-    V3_00533410 mn, mx;
+    cS3DVector3 mn, mx;
     mn.x = pos.x - r;
     *(int *)&mn.y = 0xff7fffff;
     *(int *)&mx.y = 0x7f7fffff;

@@ -2,9 +2,8 @@
 // asks for a way back as well, the second path finder is set up from the first one and run after it.
 // Returns the result of the path finder: 0 no path, 2 not finished yet.
 #include <vector>
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
 struct cSC4Rect
 {
@@ -61,22 +60,6 @@ public:
 	uint8_t parkingDirection;                       // +0xf2
 };
 
-class cISC4Lot
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBoundingRect(cSC4Rect &rect);   // +0x38
-};
-class cISC4LotManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, bool unknown);   // +0x18
-};
 extern cISC4LotManager *gLotManager;                // 0xB43D08
 
 struct tTrip
@@ -241,7 +224,7 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			cISC4LotManager *lotManager = gLotManager;
 			cISC4Lot *lot = lotManager->GetLot(finder->startX, finder->startZ, false);
 			if (lot)
-				lot->GetBoundingRect(returnFinder->goal);
+				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(returnFinder->goal));
 		}
 		else
 		{

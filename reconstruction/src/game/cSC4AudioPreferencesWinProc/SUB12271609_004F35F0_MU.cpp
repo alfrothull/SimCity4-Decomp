@@ -8,6 +8,10 @@
 #include <vector>
 #include <list>
 #include "cRZString.h"
+#include "cIGZWinSlider.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZWin.h"
+#include "cISC4App.h"
 
 class cSLString_004F2140 : public cRZString
 {
@@ -17,10 +21,10 @@ private:
 	uint32_t mKey[3];
 };
 
-class cRZMessage2Standard_004F2140 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_004F2140();                         // 0x009134D6
+	cIGZMessage2();                         // 0x009134D6
 	static void *operator new(unsigned int size);  // 0x009133DA
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
@@ -28,8 +32,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType_004F2140() const;
 	virtual void SetType(uint32_t type);           // +0x14
-	virtual bool OpEq_004F2140(const cRZMessage2Standard_004F2140 &other) const;
-	virtual bool OpLess_004F2140(const cRZMessage2Standard_004F2140 &other) const;
+	virtual bool OpEq_004F2140(const cIGZMessage2 &other) const;
+	virtual bool OpLess_004F2140(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1_004F2140() const;
 	virtual uint32_t GetData1_004F2140() const;
 	virtual void *GetVoid1_004F2140() const;
@@ -47,20 +51,7 @@ public:
 	char pad_0x04[0x2c - 4];
 };
 
-class cIGZMessageServer2_004F2140 : public cIGZUnknown
-{
-public:
-	virtual bool AddNotification_004F2140(void *target, uint32_t type) = 0;
-	virtual bool MessagePost(cRZMessage2Standard_004F2140 *message, int flags) = 0;   // +0x10
-};
-extern cIGZMessageServer2_004F2140 *gMessageServer_004F2140;   // 0x00B43CCC
-
-class cIGZWinSlider : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004F2140() = 0;
-	virtual int GetValue() = 0;   // +0x10
-};
+extern cIGZMessageServer2 *gMessageServer_004F2140;   // 0x00B43CCC
 
 class cIGZWinBtn_004F2140 : public cIGZUnknown
 {
@@ -73,13 +64,6 @@ public:
 	virtual void SetFlag(int state, int value) = 0;     // +0x110
 };
 
-class cIGZWin : public cIGZUnknown
-{
-public:
-	SLOT_004F2140(0x0c) SLOT4_004F2140(0x1) SLOT4_004F2140(0x2) SLOT4_004F2140(0x3) SLOT4_004F2140(0x4) SLOT4_004F2140(0x5) SLOT4_004F2140(0x6) SLOT4_004F2140(0x7) SLOT4_004F2140(0x8) SLOT_004F2140(0x90)
-	virtual bool GetChildAsRecursive(uint32_t childID, uint32_t iid, void **outPtr) = 0;   // +0x94
-};
-
 class cSoundPlayer_004F2140 : public cIGZUnknown
 {
 public:
@@ -88,13 +72,7 @@ public:
 };
 extern cSoundPlayer_004F2140 *gSoundPlayer_004F2140;   // 0x00B43CB8
 
-class cISC4App_004F2140 : public cIGZUnknown
-{
-public:
-	SLOT_004F2140(0x0c) SLOT4_004F2140(0x1) SLOT4_004F2140(0x2) SLOT4_004F2140(0x3) SLOT_004F2140(0x40)
-	virtual void SavePreferences() = 0;   // +0x44
-};
-extern cISC4App_004F2140 *gApp_004F2140;   // 0x00B43C94
+extern cISC4App *gApp_004F2140;   // 0x00B43C94
 
 class cIGZFrameWork_004F2140 : public cIGZUnknown
 {
@@ -226,7 +204,7 @@ inline void UpdateExclusionList_004F2140(int playlist)
 				info->excludedSongs.push_back(title_004F2140);
 			}
 		}
-		cRZMessage2Standard_004F2140 *message = new cRZMessage2Standard_004F2140();
+		cIGZMessage2 *message = new cIGZMessage2();
 		message->AddRef();
 		message->SetType(0xa611b34);
 		switch (playlist)
@@ -420,7 +398,7 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 		cRZString title_004F2140(cSLString_004F2140(0x8a635d24, info->songs[row].titleID, true));
 		cRZString *path = new cRZString(info->directory + title_004F2140);
 		path->AddRef();
-		cRZMessage2Standard_004F2140 *message = new cRZMessage2Standard_004F2140();
+		cIGZMessage2 *message = new cIGZMessage2();
 		message->AddRef();
 		message->SetType(0xaa611b6e);
 		message->SetVoid1(path);
@@ -442,8 +420,8 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 	case 0xea5509e3:
 	{
 		UpdatePreferences_004F2140(&mSavedSettings);
-		cIGZMessageServer2_004F2140 *server = gMessageServer_004F2140;   // loaded before the message is allocated
-		cRZAutoRefCount<cRZMessage2Standard_004F2140> message(new cRZMessage2Standard_004F2140());
+		cIGZMessageServer2 *server = gMessageServer_004F2140;   // loaded before the message is allocated
+		cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
 		message->SetType(0x231bbf91);
 		server->MessagePost(message, 0);
 		EndDialog_004F2140();
@@ -465,7 +443,7 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 		break;
 	case 0xea5509e4:
 	{
-		cRZAutoRefCount<cISC4App_004F2140> app(gApp_004F2140);
+		cRZAutoRefCount<cISC4App> app(gApp_004F2140);
 		if (app)
 		{
 			app->SavePreferences();
@@ -480,8 +458,8 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 			if (radio->GetCurrentSong(song) && !IsSongEnabled_004F2140(&song))
 				SendPlaylistMessage_004F2140(0x2a611b51, 0, 0);
 		}
-		cIGZMessageServer2_004F2140 *server = gMessageServer_004F2140;   // loaded before the message is allocated
-		cRZAutoRefCount<cRZMessage2Standard_004F2140> message(new cRZMessage2Standard_004F2140());
+		cIGZMessageServer2 *server = gMessageServer_004F2140;   // loaded before the message is allocated
+		cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
 		message->SetType(0x231bbf91);
 		server->MessagePost(message, 0);
 		EndDialog_004F2140();

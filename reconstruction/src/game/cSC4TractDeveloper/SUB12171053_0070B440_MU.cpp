@@ -1,4 +1,5 @@
 #include <list>
+#include "cRZAutoRefCount.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -11,14 +12,6 @@ struct Map_0070B440 {
     int *head;
     It *find(It*, IRef_0070B440**);
     void erase(It);
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *p;
 };
 typedef std::list< cRZAutoRefCount<IRef_0070B440> > LList_0070B440;
 struct BInfo_0070B440 { int a; int b; unsigned short w; };

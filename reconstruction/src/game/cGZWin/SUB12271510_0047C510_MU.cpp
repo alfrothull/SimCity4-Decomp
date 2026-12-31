@@ -1,34 +1,7 @@
 // cSC4WinLotConfigurationEditor_0047C510::Shutdown
 #include <vector>
 #include "gzcom.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			if (q)
-				q->AddRef();
-			T *old = p;
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
+#include "cRZAutoRefCount.h"
 
 class cISC4DialogPanel_0047C510 : public cIGZUnknown
 {

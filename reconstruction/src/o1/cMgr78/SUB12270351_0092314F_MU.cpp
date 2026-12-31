@@ -4,30 +4,7 @@
 #include "cIGZString.h"
 #include <map>
 #include <utility>
-
-class cIGZCriticalSection78_0092314F
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-};
-
-class cRZCriticalSection78_0092314F : public cIGZCriticalSection78_0092314F
-{
-public:
-	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection78_0092314F &ref);   // 0x0048C9F0
-	~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection78_0092314F &criticalSection;
-};
+#include "cRZCriticalSection.h"
 
 class cIGZClipboard78_0092314F
 {
@@ -93,7 +70,7 @@ public:
 	uint32_t refCount;      // +0x24
 	ClipboardMap_0092314F clips;          // +0x28
 	uint8_t csbuf[8];       // +0x34
-	cRZCriticalSection78_0092314F &CS_0092314F() { return *(cRZCriticalSection78_0092314F *)csbuf; }
+	cRZCriticalSection &CS_0092314F() { return *(cRZCriticalSection *)csbuf; }
 	cMgr78_0092314F *Ctor_0092314F();         // 0x00923272
 	void Dtor_0092314F();            // 0x00923035
 	cMgr78_0092314F *SDel_0092314F(unsigned flags);   // 0x009232C0

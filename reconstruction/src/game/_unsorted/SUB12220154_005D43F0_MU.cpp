@@ -1,6 +1,9 @@
 // 005D43F0: registers an object under its record type and instance in the save-game object store
 #include <map>
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZSerializable.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -42,31 +45,15 @@ public:
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_005D43F0(n) virtual void vfn_0x##n();
-#define SLOT4_005D43F0(n) SLOT_005D43F0(n##0) SLOT_005D43F0(n##4) SLOT_005D43F0(n##8) SLOT_005D43F0(n##c)
 
-class cIGZSerializable_005D43F0 : public cIGZUnknown {};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
-class cIGZPersistDBSegment_005D43F0
-{
-public:
-	SLOT4_005D43F0(0) SLOT4_005D43F0(1) SLOT4_005D43F0(2) SLOT4_005D43F0(3) SLOT_005D43F0(40) SLOT_005D43F0(44) SLOT_005D43F0(48)
-	virtual bool TestForRecord(const cGZPersistResourceKey &key);     // +0x4c
-	SLOT4_005D43F0(5) SLOT_005D43F0(60) SLOT_005D43F0(64) SLOT_005D43F0(68)
-	virtual bool DeleteRecord(const cGZPersistResourceKey &key);   // +0x6c
-};
 class cDBSegmentOwner_005D43F0
 {
 public:
 	SLOT_005D43F0(00) SLOT_005D43F0(04) SLOT_005D43F0(08)
-	virtual cIGZPersistDBSegment_005D43F0 *GetDBSegment();                  // +0x0c
+	virtual cIGZPersistDBSegment *GetDBSegment();                  // +0x0c
 };
 
-typedef std::map<uint32_t, cRZAutoRefCount<cIGZSerializable_005D43F0> > tObjectMap_005D43F0;
+typedef std::map<uint32_t, cRZAutoRefCount<cIGZSerializable> > tObjectMap_005D43F0;
 struct tObjectGroup_005D43F0
 {
 	uint32_t field_0x00;
@@ -78,7 +65,7 @@ typedef std::map<uint32_t, tObjectGroup_005D43F0> tObjectGroupMap_005D43F0;
 class cSC4ObjectStore_005D43F0   // TODO(layout): the class name is not known
 {
 public:
-	bool AddObject(cIGZSerializable_005D43F0 *object, uint32_t instance, uint32_t type);
+	bool AddObject(cIGZSerializable *object, uint32_t instance, uint32_t type);
 
 	char pad_0x00[0xc];
 	bool mirrorObjects;                                            // +0x0c
@@ -90,7 +77,7 @@ public:
 	cDBSegmentOwner_005D43F0 *segmentOwner;                                 // +0x34
 };
 #pragma code_seg(".text$005D43F0")
-bool cSC4ObjectStore_005D43F0::AddObject(cIGZSerializable_005D43F0 *object, uint32_t instance, uint32_t type)
+bool cSC4ObjectStore_005D43F0::AddObject(cIGZSerializable *object, uint32_t instance, uint32_t type)
 {
 	tObjectGroupMap_005D43F0::iterator group = groups.find(type);
 	if (group == groups.end())

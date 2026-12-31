@@ -2,46 +2,15 @@
 // because cl keeps ecx over the calls only when it has seen their bodies.
 #include <list>
 #include <map>
+#include "cIGZDate.h"
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 extern const double DAT_00a80990_00476160;
 
-class cIGZDate_00476160
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual unsigned int DayNumber() const;
-};
-
 class cRZDate_00476160
 {
 public:
-	cRZDate_00476160(const cIGZDate_00476160 &date);
+	cRZDate_00476160(const cIGZDate &date);
 	void *vtable;
 	unsigned int day;
 };
@@ -54,7 +23,7 @@ typedef std::map<unsigned long, tHistory_00476160> tHistoryMap_00476160;
 // The history points between two dates.
 struct cHistoryRange_00476160
 {
-	cHistoryRange_00476160(tHistoryList_00476160 *history, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, bool expand);   // 0x00475B00
+	cHistoryRange_00476160(tHistoryList_00476160 *history, const cIGZDate &from, const cIGZDate &to, bool expand);   // 0x00475B00
 
 	tHistoryList_00476160::iterator first;
 	tHistoryList_00476160::iterator last;
@@ -65,7 +34,7 @@ struct cHistoryRange_00476160
 // The linear regression over such a range.
 struct cHistoryRegression_00476160 : public cHistoryRange_00476160
 {
-	cHistoryRegression_00476160(tHistoryList_00476160 *history, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, bool expand)
+	cHistoryRegression_00476160(tHistoryList_00476160 *history, const cIGZDate &from, const cIGZDate &to, bool expand)
 		: cHistoryRange_00476160(history, from, to, expand), count(0)
 	{
 		if (first != points->end())
@@ -84,7 +53,6 @@ struct cHistoryRegression_00476160 : public cHistoryRange_00476160
 
 	bool Evaluate(float &slope, float &value);   // 0x00475CC0
 
-
 	__int64 count;
 	double daySum;
 	double valueSum;
@@ -98,9 +66,9 @@ struct cHistoryRegression_00476160 : public cHistoryRange_00476160
 class cSC4HistoryWarehouse
 {
 public:
-	bool GetCount(unsigned long id, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, float &count);
-	bool GetTrend(unsigned long id, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, float &slope, float &value);
-	bool GetPoint(unsigned long id, const cIGZDate_00476160 &date, float &value);
+	bool GetCount(unsigned long id, const cIGZDate &from, const cIGZDate &to, float &count);
+	bool GetTrend(unsigned long id, const cIGZDate &from, const cIGZDate &to, float &slope, float &value);
+	bool GetPoint(unsigned long id, const cIGZDate &date, float &value);
 
 	char pad_0x00[0x0c];
 	tHistoryMap_00476160 histories;
@@ -162,7 +130,7 @@ void cHistoryRegression_00476160::ComputeCorrelation()
 #pragma code_seg()
 
 #pragma code_seg(".text$00475B00")
-cHistoryRange_00476160::cHistoryRange_00476160(tHistoryList_00476160 *history, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, bool expand)
+cHistoryRange_00476160::cHistoryRange_00476160(tHistoryList_00476160 *history, const cIGZDate &from, const cIGZDate &to, bool expand)
 {
 	points = history;
 	bool foundLo = false;
@@ -259,7 +227,7 @@ bool cHistoryRegression_00476160::Evaluate(float &slope, float &value)
 #pragma code_seg()
 
 #pragma code_seg(".text$00476160")
-bool cSC4HistoryWarehouse::GetCount(unsigned long id, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, float &count)
+bool cSC4HistoryWarehouse::GetCount(unsigned long id, const cIGZDate &from, const cIGZDate &to, float &count)
 {
 	tHistoryMap_00476160::iterator it = histories.find(id);
 	if (it == histories.end())
@@ -271,7 +239,7 @@ bool cSC4HistoryWarehouse::GetCount(unsigned long id, const cIGZDate_00476160 &f
 #pragma code_seg()
 
 #pragma code_seg(".text$004761F0")
-bool cSC4HistoryWarehouse::GetTrend(unsigned long id, const cIGZDate_00476160 &from, const cIGZDate_00476160 &to, float &slope, float &value)
+bool cSC4HistoryWarehouse::GetTrend(unsigned long id, const cIGZDate &from, const cIGZDate &to, float &slope, float &value)
 {
 	tHistoryMap_00476160::iterator it = histories.find(id);
 	if (it == histories.end())
@@ -282,7 +250,7 @@ bool cSC4HistoryWarehouse::GetTrend(unsigned long id, const cIGZDate_00476160 &f
 #pragma code_seg()
 
 #pragma code_seg(".text$00476490")
-bool cSC4HistoryWarehouse::GetPoint(unsigned long id, const cIGZDate_00476160 &date, float &value)
+bool cSC4HistoryWarehouse::GetPoint(unsigned long id, const cIGZDate &date, float &value)
 {
 	tHistoryMap_00476160::iterator it = histories.find(id);
 	if (it == histories.end())

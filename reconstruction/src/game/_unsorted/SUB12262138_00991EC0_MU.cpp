@@ -2,6 +2,7 @@
 // (0x88 bytes, constructor 0x00991DA0, vtables 0x00ADB418 / 0x00ADB400 / 0x00ADB388).
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "models/RZSysServPtr.h"
 
 struct cGZRect_00991EC0
 {
@@ -55,18 +56,6 @@ public:
 };
 cICOMLib_00991EC0 *GZCOM();   // 0x0090DDF1
 
-// (the game-code copies of the constructor and the destructor are called)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 typedef cRZSysServPtrGame<cIGZWinSurfaceFactory, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 class cRZRefCount

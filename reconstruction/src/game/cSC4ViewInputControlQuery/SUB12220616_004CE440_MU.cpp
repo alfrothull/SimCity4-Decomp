@@ -8,6 +8,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4LotConfiguration.h"
 
 class cISC4BuildingOccupantInfo_004CDF80
 {
@@ -37,16 +38,9 @@ public:
 	virtual void vfn_0x14_004CDF80();
 	virtual int GetPurposeType();                                // +0x18
 };
-class cISC4LotConfiguration_004CDF80
-{
-public:
-	virtual void vfn_0x00_004CDF80(); virtual void vfn_0x04_004CDF80(); virtual void vfn_0x08_004CDF80(); virtual void vfn_0x0c_004CDF80(); virtual void vfn_0x10_004CDF80();
-	virtual void vfn_0x14_004CDF80(); virtual void vfn_0x18_004CDF80();
-	virtual void GetSize(int &width, int &depth);                // +0x1C
-};
 struct sLotSizeLess_004CDF80
 {
-	bool operator()(const cISC4LotConfiguration_004CDF80 *a, const cISC4LotConfiguration_004CDF80 *b) const;
+	bool operator()(const cISC4LotConfiguration *a, const cISC4LotConfiguration *b) const;
 };
 struct sBuildCandidate_004CDF80
 {
@@ -64,7 +58,7 @@ struct sBuildCandidate_004CDF80
 struct sBuildAttempt_004CDF80
 {
 	bool notFussy;                                               // +0x00
-	std::set<cISC4LotConfiguration_004CDF80 *, sLotSizeLess_004CDF80> lotSizes;    // +0x04
+	std::set<cISC4LotConfiguration *, sLotSizeLess_004CDF80> lotSizes;    // +0x04
 	std::vector<sBuildCandidate_004CDF80 *> candidates;                   // +0x10
 	int field_0x1c;
 	uint32_t buildingType;                                       // +0x20
@@ -345,10 +339,10 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 			DebugPrintf_004CDF80("|   \n");
 			DebugPrintf_004CDF80("|   Build attempt (%s):\n", attempt->notFussy ? "not fussy" : "fussy");
 			DebugPrintf_004CDF80("|     Lot sizes:");
-			for (std::set<cISC4LotConfiguration_004CDF80 *, sLotSizeLess_004CDF80>::const_iterator size = attempt->lotSizes.begin(); size != attempt->lotSizes.end(); ++size)
+			for (std::set<cISC4LotConfiguration *, sLotSizeLess_004CDF80>::const_iterator size = attempt->lotSizes.begin(); size != attempt->lotSizes.end(); ++size)
 			{
 				int width, depth;
-				(*size)->GetSize(width, depth);
+				(*size)->GetSize(reinterpret_cast<uint32_t &>(width), reinterpret_cast<uint32_t &>(depth));
 				DebugPrintf_004CDF80(" %dx%d", width, depth);
 			}
 			DebugPrintf_004CDF80("\n");

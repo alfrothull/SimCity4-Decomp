@@ -1,11 +1,10 @@
 #include <set>
+#include "cIGZCommandServer.h"
 struct MiscIdLess_005C7F40 { bool operator()(unsigned long a, unsigned long b) const { return a < b; } };
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct cIGZMessageServer2_005C7F40 { V1 V1 virtual void Release(); V1 V1 V1 virtual bool RemoveNotification(void* target, unsigned long id); };
-struct cIGZCommandServer_005C7F40 { V4 V4 V1 virtual bool UnregisterCommand(unsigned long id); };
 struct cRZAutoMsg2Notification_005C7F40 { char pad_0xad[0xc]; void RemoveAllNotifications(void* target, cIGZMessageServer2_005C7F40* srv); };
 struct cGZMiscCommandSystemSupport_005C7F40 {
     void* vt;
@@ -13,7 +12,7 @@ struct cGZMiscCommandSystemSupport_005C7F40 {
     bool init;
     char pad_0xad9[3];
     cRZAutoMsg2Notification_005C7F40 notif;
-    cIGZCommandServer_005C7F40* cmds;
+    cIGZCommandServer* cmds;
     cIGZMessageServer2_005C7F40* msgs;
     std::set<unsigned long, MiscIdLess_005C7F40> ids;
     bool Shutdown();

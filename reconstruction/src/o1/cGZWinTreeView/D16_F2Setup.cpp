@@ -8,13 +8,13 @@
 #include <algorithm>
 #include <vector>
 #include <math.h>
-#include "models/GZWinF2.h"
+#include "cGZWinF2.h"
 
 // the surface with its unnamed slots: Fill = slot 18, SetEffect = slot 23
 class d16Surf : public cIGZUnknown
 {
 public:
-	virtual bool Create(int32_t width, int32_t height, cGZPixelFormat format) = 0;   // 3
+	virtual bool Create(int32_t width, int32_t height, cGZBufferColorType format) = 0;   // 3
 	virtual void s4() = 0; virtual void s5() = 0;
 	virtual bool Lock(uint32_t flags) = 0;     // 6
 	virtual void Unlock(uint32_t flags) = 0;   // 7
@@ -71,13 +71,13 @@ void cGZWinF2::Setup0888()
 	{
 		if (gfx->CreateSurface(&surface))
 		{
-			if (surface->Create(count, count, cGZPixelFormat(1)) && surface->Lock(0x8001))
+			if (surface->Create(count, count, cGZBufferColorType(1)) && surface->Lock(0x8001))
 			{
 				surface->Fill(blue, 0);
 				surface->Unlock(0x8001);
 			}
 			cRZRect rc(0, 0, 0, 0);
-			SetSlotObj(0, (cIGZSizedF2 *)surface, &rc);
+			SetSlotObj(0, (cIGZBuffer *)surface, &rc);
 			surface->Release();
 			surface = 0;
 		}
@@ -86,13 +86,13 @@ void cGZWinF2::Setup0888()
 	{
 		if (gfx->CreateSurface(&surface))
 		{
-			if (surface->Create(count, count, cGZPixelFormat(1)) && surface->Lock(0x8001))
+			if (surface->Create(count, count, cGZBufferColorType(1)) && surface->Lock(0x8001))
 			{
 				surface->Fill(red, 0);
 				surface->Unlock(0x8001);
 			}
 			cRZRect rc(0, 0, 0, 0);
-			SetSlotObj(1, (cIGZSizedF2 *)surface, &rc);
+			SetSlotObj(1, (cIGZBuffer *)surface, &rc);
 			surface->Release();
 			surface = 0;
 		}
@@ -101,7 +101,7 @@ void cGZWinF2::Setup0888()
 	{
 		if (gfx->CreateSurface(&surface))
 		{
-			if (surface->Create(count, count, cGZPixelFormat(1)))
+			if (surface->Create(count, count, cGZBufferColorType(1)))
 			{
 				surface->SetEffect(effect);
 				if (surface->Lock(0x8001))
@@ -112,7 +112,7 @@ void cGZWinF2::Setup0888()
 				d16Tri(surface, 0, 0, (float)count * 0.5f, (float)count, (float)count, 0, blue);
 			}
 			cRZRect rc(0, 0, 0, 0);
-			SetSlotObj(2, (cIGZSizedF2 *)surface, &rc);
+			SetSlotObj(2, (cIGZBuffer *)surface, &rc);
 			surface->Release();
 			surface = 0;
 		}
@@ -121,7 +121,7 @@ void cGZWinF2::Setup0888()
 	{
 		if (gfx->CreateSurface(&surface))
 		{
-			if (surface->Create(count, count, cGZPixelFormat(1)))
+			if (surface->Create(count, count, cGZBufferColorType(1)))
 			{
 				surface->SetEffect(effect);
 				if (surface->Lock(0x8001))
@@ -132,7 +132,7 @@ void cGZWinF2::Setup0888()
 				d16Tri(surface, 0, 0, (float)count * 0.5f, (float)count, (float)count, 0, red);
 			}
 			cRZRect rc(0, 0, 0, 0);
-			SetSlotObj(3, (cIGZSizedF2 *)surface, &rc);
+			SetSlotObj(3, (cIGZBuffer *)surface, &rc);
 			surface->Release();
 			surface = 0;
 		}

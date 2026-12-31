@@ -11,20 +11,10 @@
 // section (0x00B634AC) guards most methods. All names below are inferred.
 #include <list>
 #include "cRZString.h"
+#include "cRZRandom.h"
 
 class cRZTimer;
 class cBDDA72DDFader;
-
-class cRZRandom
-{
-public:
-	cRZRandom(uint32_t seed);   // 0x00913A5C
-	void Seed(uint32_t seed);   // 0x00913667
-	uint32_t RandomUint32Uniform(uint32_t limit);   // 0x009136B1
-	uint32_t RandomUint32();                        // 0x00913696
-private:
-	uint32_t state[6];
-};
 
 struct cBDDA72DDPos
 {
@@ -328,7 +318,7 @@ inline int32_t RandomIndex(int32_t random, bool secondByte, int32_t count)
 #pragma code_seg(".text$00947220")
 bool cClass3C1CF59E::GetCellToSubtract(int32_t &outX, int32_t &outY)
 {
-	int32_t start = random->RandomUint32();
+	int32_t start = random->RandomUint32Uniform();
 	int32_t firstColumn = RandomIndex(start, true, data->width);
 	int32_t firstRow = RandomIndex(start, false, data->height);
 	for (outX = firstColumn; outX < data->width; outX++)
@@ -388,7 +378,7 @@ bool cClass3C1CF59E::GetCellToSubtract(int32_t &outX, int32_t &outY)
 	}
 	if (count == 0)
 		return false;
-	uint32_t pick = random->RandomUint32() % count;
+	uint32_t pick = random->RandomUint32Uniform() % count;
 	outX = xs[pick];
 	outY = ys[pick];
 	return true;

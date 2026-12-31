@@ -10,51 +10,16 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4City.h"
+#include "cISC4NetworkLotManager.h"
 
-class cIGZMessageTarget2_00610120 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message) = 0;
-};
-class cIGZSerializable_00610120 : public cIGZUnknown
-{
-public:
-	virtual bool Write(void *stream) = 0;
-	virtual bool Read(void *stream) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-class cIGZMessageServer2_00610120 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00610120(); virtual void vfn_0x10();
-	virtual void AddNotification(cIGZMessageTarget2_00610120 *target, uint32_t messageID);   // +0x14
-};
-extern cIGZMessageServer2_00610120 *gMessageServer_00610120;                       // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_00610120;                       // 0x00B43CCC
 
-class cISC4City_00610120
-{
-public:
-	virtual void vfn_0x00_00610120(); virtual void vfn_0x04_00610120(); virtual void vfn_0x08_00610120(); virtual void vfn_0x0c_00610120(); virtual void vfn_0x10(); virtual void vfn_0x14_00610120();
-	virtual void vfn_0x18_00610120(); virtual void vfn_0x1c_00610120(); virtual void vfn_0x20_00610120(); virtual void vfn_0x24_00610120(); virtual void vfn_0x28_00610120(); virtual void vfn_0x2c_00610120();
-	virtual void vfn_0x30_00610120(); virtual void vfn_0x34_00610120(); virtual void vfn_0x38_00610120(); virtual void vfn_0x3c_00610120(); virtual void vfn_0x40_00610120(); virtual void vfn_0x44_00610120();
-	virtual void vfn_0x48_00610120(); virtual void vfn_0x4c_00610120(); virtual void vfn_0x50_00610120(); virtual void vfn_0x54_00610120(); virtual void vfn_0x58_00610120(); virtual void vfn_0x5c_00610120();
-	virtual void vfn_0x60_00610120(); virtual void vfn_0x64_00610120(); virtual void vfn_0x68_00610120(); virtual void vfn_0x6c_00610120(); virtual void vfn_0x70_00610120(); virtual void vfn_0x74_00610120();
-	virtual void vfn_0x78_00610120(); virtual void vfn_0x7c_00610120(); virtual void vfn_0x80_00610120(); virtual void vfn_0x84_00610120(); virtual void vfn_0x88_00610120(); virtual void vfn_0x8c_00610120();
-	virtual void vfn_0x90_00610120(); virtual void vfn_0x94_00610120(); virtual void vfn_0x98_00610120(); virtual void vfn_0x9c_00610120(); virtual void vfn_0xa0_00610120(); virtual void vfn_0xa4_00610120();
-	virtual void vfn_0xa8_00610120(); virtual void vfn_0xac_00610120(); virtual void vfn_0xb0_00610120(); virtual void vfn_0xb4_00610120(); virtual void vfn_0xb8_00610120(); virtual void vfn_0xbc_00610120();
-	virtual void vfn_0xc0_00610120(); virtual void vfn_0xc4_00610120(); virtual void vfn_0xc8_00610120(); virtual void vfn_0xcc_00610120(); virtual void vfn_0xd0_00610120(); virtual void vfn_0xd4_00610120();
-	virtual void vfn_0xd8_00610120(); virtual void vfn_0xdc_00610120(); virtual void vfn_0xe0_00610120(); virtual void vfn_0xe4_00610120(); virtual void vfn_0xe8_00610120(); virtual void vfn_0xec_00610120();
-	virtual void vfn_0xf0_00610120(); virtual void vfn_0xf4_00610120(); virtual void vfn_0xf8_00610120(); virtual void vfn_0xfc_00610120(); virtual void vfn_0x100_00610120(); virtual void vfn_0x104_00610120();
-	virtual void vfn_0x108_00610120(); virtual void vfn_0x10c_00610120(); virtual void vfn_0x110_00610120(); virtual void vfn_0x114_00610120(); virtual void vfn_0x118_00610120(); virtual void vfn_0x11c_00610120();
-	virtual void vfn_0x120_00610120(); virtual void vfn_0x124_00610120(); virtual void vfn_0x128_00610120(); virtual void vfn_0x12c_00610120(); virtual void vfn_0x130_00610120(); virtual void vfn_0x134_00610120();
-	virtual void vfn_0x138_00610120(); virtual void vfn_0x13c_00610120(); virtual void vfn_0x140_00610120(); virtual void vfn_0x144_00610120(); virtual void vfn_0x148_00610120(); virtual void vfn_0x14c_00610120();
-	virtual void vfn_0x150_00610120(); virtual void vfn_0x154_00610120(); virtual void vfn_0x158_00610120(); virtual void vfn_0x15c_00610120(); virtual void vfn_0x160_00610120(); virtual void vfn_0x164_00610120();
-	virtual void vfn_0x168_00610120(); virtual void vfn_0x16c_00610120(); virtual void vfn_0x170_00610120();
-	virtual int32_t CellCountX();                             // +0x174
-	virtual int32_t CellCountZ();                             // +0x178
-};
-extern cISC4City_00610120 *gCity_00610120;                                         // 0x00B43CEC
-inline cISC4City_00610120 *City_00610120() { return gCity_00610120; }
+extern cISC4City *gCity_00610120;                                         // 0x00B43CEC
+inline cISC4City *City_00610120() { return gCity_00610120; }
 
 class cNetworkLotPiece_00610120 : public cIGZUnknown                      // neutral name, the class is not known
 {
@@ -104,13 +69,7 @@ public:
 	cSC4CellRect_00610120 mBounds;                                        // +0x10
 };
 
-class cISC4NetworkLotManager_00610120 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;                                     // +0x0c
-	virtual bool Shutdown() = 0;
-};
-class cSC4NetworkLotManager_00610120 : public cISC4NetworkLotManager_00610120, public cIGZMessageTarget2_00610120, public cIGZSerializable_00610120
+class cSC4NetworkLotManager_00610120 : public cISC4NetworkLotManager, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	virtual bool Init();

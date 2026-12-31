@@ -1,17 +1,7 @@
 // flags: o1
+#include "gzcom.h"
 // cGZWinGrid_009ACA52 slot 93 (cGZWinGrid_009ACA52::SetCellAlignment by the class tables): the two alignment bytes of one
 // cell's format; the cell and its format are made on first use.
-typedef int int32_t;
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 // (a row/column/cell format: the font first; 0x24 bytes)
 struct cGridFormatBase_009ACA52

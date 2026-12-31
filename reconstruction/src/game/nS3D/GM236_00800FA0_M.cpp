@@ -1,6 +1,6 @@
-struct V3G236_00800FA0 { float x,y,z; void Set(float a,float b,float c){x=a;y=b;z=c;} };
+#include "cS3DVector3.h"
 #pragma code_seg(".text$00800FA0")
-void FUN_00800fa0(float *p, V3G236_00800FA0 *o)
+void FUN_00800fa0(float *p, cS3DVector3 *o)
 {
   o[0].Set(p[0],p[1],p[2]);
   o[1].Set(p[3],p[1],p[2]);

@@ -1,7 +1,8 @@
 typedef unsigned short u16_00828C20;
 struct SS_00828C20_00828C20 { int a; unsigned *p; int pitch; };
-struct RGB_00828C20_00828C20 { unsigned r, g, b; };
-inline unsigned Conv_00828C20_00828C20(unsigned c) { RGB_00828C20_00828C20 p; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; return (p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000 | 0xffff0000; }
+#include "GZDrawSoftRender.h"
+
+inline unsigned Conv_00828C20_00828C20(unsigned c) { cPixelChannels p; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; return (p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000 | 0xffff0000; }
 #pragma code_seg(".text$00828C20")
 void FUN_00828C20_00828C20(int w, int h, u16_00828C20 *dst, int dp, int a5, int a6, int a7, SS_00828C20_00828C20 s0)
 {

@@ -5,8 +5,16 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRandom.h"
+#include "cRZDate.h"
+#include "cRZTimer.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer.h"
+#include "cIGZMessageTarget.h"
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
 
-class cIGZMessageTarget_0071E7E0;
 struct tLotCursor_0071E7E0;
 class cRefCounted_0071E7E0
 {
@@ -15,21 +23,9 @@ public:
 	virtual uint32_t AddRef();                       // +0x04
 	virtual uint32_t Release();                      // +0x08
 };
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
-	virtual void vfn_0x10_0071E7E0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out); // +0x14
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0071E7E0 {
-	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_0071E7E0 { cIGZAllocatorService_0071E7E0 *p; ~AllocHold_0071E7E0(); };   // 0x411870
-extern cIGZAllocatorService_0071E7E0 *gConnectionListAllocService_0071E7E0;   // 0xB207DC
+struct AllocHold_0071E7E0 { cIGZAllocatorService *p; ~AllocHold_0071E7E0(); };   // 0x411870
+extern cIGZAllocatorService *gConnectionListAllocService_0071E7E0;   // 0xB207DC
 template <class T> class ConnectionListAlloc_0071E7E0
 {
 public:
@@ -42,7 +38,7 @@ public:
 	template <class U> ConnectionListAlloc_0071E7E0(const ConnectionListAlloc_0071E7E0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0071E7E0 *Service_0071E7E0()
+	static cIGZAllocatorService *Service_0071E7E0()
 	{
 		if (gConnectionListAllocService_0071E7E0 == 0)
 		{
@@ -127,47 +123,7 @@ public:
 	virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0(); virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0();
 	virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0(); virtual void vfn_0x3c_0071E7E0();
 	virtual void vfn_0x40_0071E7E0(); virtual void vfn_0x44_0071E7E0(); virtual void vfn_0x48_0071E7E0();
-	virtual void AddTarget(cIGZMessageTarget_0071E7E0 *target, int phase, const cRZString &name, int priority); // +0x4c
-};
-class cIGZMessageServer_0071E7E0
-{
-public:
-	virtual void vfn_0x00_0071E7E0();
-	virtual uint32_t AddRef();                       // +0x04
-	virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0(); virtual void vfn_0x10_0071E7E0();
-	virtual void AddNotification(cIGZMessageTarget_0071E7E0 *target, uint32_t messageType); // +0x14
-};
-class cISC4City_0071E7E0
-{
-public:
-	virtual void vfn_0x00_0071E7E0();
-	virtual uint32_t AddRef();                       // +0x04
-	virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0(); virtual void vfn_0x10_0071E7E0(); virtual void vfn_0x14_0071E7E0();
-	virtual void vfn_0x18_0071E7E0(); virtual void vfn_0x1c_0071E7E0(); virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0();
-	virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0(); virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0();
-	virtual void vfn_0x38_0071E7E0(); virtual void vfn_0x3c_0071E7E0(); virtual void vfn_0x40_0071E7E0(); virtual void vfn_0x44_0071E7E0();
-	virtual void vfn_0x48_0071E7E0(); virtual void vfn_0x4c_0071E7E0(); virtual void vfn_0x50_0071E7E0(); virtual void vfn_0x54_0071E7E0();
-	virtual void vfn_0x58_0071E7E0(); virtual void vfn_0x5c_0071E7E0(); virtual void vfn_0x60_0071E7E0(); virtual void vfn_0x64_0071E7E0();
-	virtual void vfn_0x68_0071E7E0(); virtual void vfn_0x6c_0071E7E0(); virtual void vfn_0x70_0071E7E0(); virtual void vfn_0x74_0071E7E0();
-	virtual void vfn_0x78_0071E7E0(); virtual void vfn_0x7c_0071E7E0(); virtual void vfn_0x80_0071E7E0(); virtual void vfn_0x84_0071E7E0();
-	virtual void vfn_0x88_0071E7E0(); virtual void vfn_0x8c_0071E7E0(); virtual void vfn_0x90_0071E7E0(); virtual void vfn_0x94_0071E7E0();
-	virtual void vfn_0x98_0071E7E0(); virtual void vfn_0x9c_0071E7E0();
-	virtual cIGZUnknown *GetSimulator();             // +0xa0
-	virtual void vfn_0xa4_0071E7E0(); virtual void vfn_0xa8_0071E7E0(); virtual void vfn_0xac_0071E7E0(); virtual void vfn_0xb0_0071E7E0();
-	virtual void vfn_0xb4_0071E7E0(); virtual void vfn_0xb8_0071E7E0(); virtual void vfn_0xbc_0071E7E0(); virtual void vfn_0xc0_0071E7E0();
-	virtual void vfn_0xc4_0071E7E0(); virtual void vfn_0xc8_0071E7E0(); virtual void vfn_0xcc_0071E7E0(); virtual void vfn_0xd0_0071E7E0();
-	virtual void vfn_0xd4_0071E7E0(); virtual void vfn_0xd8_0071E7E0(); virtual void vfn_0xdc_0071E7E0(); virtual void vfn_0xe0_0071E7E0();
-	virtual void vfn_0xe4_0071E7E0(); virtual void vfn_0xe8_0071E7E0(); virtual void vfn_0xec_0071E7E0(); virtual void vfn_0xf0_0071E7E0();
-	virtual void vfn_0xf4_0071E7E0(); virtual void vfn_0xf8_0071E7E0(); virtual void vfn_0xfc_0071E7E0(); virtual void vfn_0x100_0071E7E0();
-	virtual void vfn_0x104_0071E7E0(); virtual void vfn_0x108_0071E7E0(); virtual void vfn_0x10c_0071E7E0(); virtual void vfn_0x110_0071E7E0();
-	virtual void vfn_0x114_0071E7E0(); virtual void vfn_0x118_0071E7E0(); virtual void vfn_0x11c_0071E7E0(); virtual void vfn_0x120_0071E7E0();
-	virtual void vfn_0x124_0071E7E0(); virtual void vfn_0x128_0071E7E0(); virtual void vfn_0x12c_0071E7E0(); virtual void vfn_0x130_0071E7E0();
-	virtual void vfn_0x134_0071E7E0(); virtual void vfn_0x138_0071E7E0(); virtual void vfn_0x13c_0071E7E0(); virtual void vfn_0x140_0071E7E0();
-	virtual void vfn_0x144_0071E7E0(); virtual void vfn_0x148_0071E7E0(); virtual void vfn_0x14c_0071E7E0(); virtual void vfn_0x150_0071E7E0();
-	virtual void vfn_0x154_0071E7E0(); virtual void vfn_0x158_0071E7E0(); virtual void vfn_0x15c_0071E7E0(); virtual void vfn_0x160_0071E7E0();
-	virtual void vfn_0x164_0071E7E0(); virtual void vfn_0x168_0071E7E0(); virtual void vfn_0x16c_0071E7E0(); virtual void vfn_0x170_0071E7E0();
-	virtual int CellCountX();                     // +0x174
-	virtual int CellCountZ();                     // +0x178
+	virtual void AddTarget(cIGZMessageTarget *target, int phase, const cRZString &name, int priority); // +0x4c
 };
 class cISC4OverlayLayer_0071E7E0
 {
@@ -205,15 +161,6 @@ public:
 	virtual void vfn_0x60_0071E7E0();
 	virtual cISC4Overlay_0071E7E0 *GetOverlay(uint32_t id, uint32_t iid); // +0x64
 };
-class cISC4LotManager_0071E7E0
-{
-public:
-	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
-	virtual void vfn_0x10_0071E7E0(); virtual void vfn_0x14_0071E7E0(); virtual void vfn_0x18_0071E7E0(); virtual void vfn_0x1c_0071E7E0();
-	virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0(); virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0();
-	virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0();
-	virtual tLotCursor_0071E7E0 *CreateCursor();              // +0x3c
-};
 class cISC4NeighborManager_0071E7E0
 {
 public:
@@ -224,32 +171,18 @@ public:
 	virtual void GetConnections(ConnectionList_0071E7E0 &result); // +0x40
 };
 extern cIGZSerialTargetManager_0071E7E0 *gSerialTargetManager_0071E7E0;   // 0xB43D5C
-extern cIGZMessageServer_0071E7E0 *gMessageServer_0071E7E0;           // 0xB43CCC
-extern cISC4City_0071E7E0 *gCity_0071E7E0;                            // 0xB43CEC
+extern cIGZMessageServer *gMessageServer_0071E7E0;           // 0xB43CCC
+extern cISC4City *gCity_0071E7E0;                            // 0xB43CEC
 extern cISC4OverlayManager_0071E7E0 *gOverlayManager_0071E7E0;        // 0xB43D64
-extern cISC4LotManager_0071E7E0 *gLotManager_0071E7E0;                // 0xB43D08
+extern cISC4LotManager *gLotManager_0071E7E0;                // 0xB43D08
 extern cISC4NeighborManager_0071E7E0 *gNeighborManager_0071E7E0;      // 0xB43D8C
 extern bool gTrafficClassesReady_0071E7E0;                   // 0xB4B2E4
 
-class cRZDate_0071E7E0
-{
-public:
-	cRZDate_0071E7E0(int month, int day, int year);          // 0x009130BE
-	void *vtable;
-	uint32_t date;
-};
 class cRZTime_0071E7E0
 {
 public:
-	cRZTime_0071E7E0(const cRZDate_0071E7E0 &date, int hour, int minute, int second);   // 0x00470010
+	cRZTime_0071E7E0(const cRZDate &date, int hour, int minute, int second);   // 0x00470010
 	uint32_t seconds;
-};
-class cRZRandomMT_0071E7E0
-{
-public:
-	cRZRandomMT_0071E7E0(uint32_t seed);                     // 0x00913B74
-private:
-	char pad_0x00[0x9c8];
 };
 // Seed from the clock. The binary reads the clock after the allocation of the generator succeeded (0x71F14B).
 inline uint32_t GetClockSeed_0071E7E0()
@@ -258,17 +191,9 @@ inline uint32_t GetClockSeed_0071E7E0()
 	time(&now);
 	tm *local = localtime(&now);
 	// The date is built before the time fields are read (0x71F17D, 0x71F182).
-	cRZDate_0071E7E0 date(local->tm_mon + 1, local->tm_mday, local->tm_year + 1900);
+	cRZDate date(local->tm_mon + 1, local->tm_mday, local->tm_year + 1900);
 	return cRZTime_0071E7E0(date, local->tm_hour, local->tm_min, local->tm_sec).seconds;
 }
-class cSC4SimTimer_0071E7E0
-{
-public:
-	void SetUnits(int units);                       // 0x00890181
-	void Start();                                   // 0x008905C4
-private:
-	char pad_0x00[0x18];
-};
 class cSC4PathHeuristic_0071E7E0 : public cRefCounted_0071E7E0 { public: cSC4PathHeuristic_0071E7E0(); private: char pad_0x04[0x14 - 4]; };   // 0x005FF100
 class cSC4WaterPathFinder_0071E7E0 : public cRefCounted_0071E7E0
 {
@@ -344,7 +269,7 @@ struct tConnectionCursor_0071E7E0                            // 0x10 bytes
 	void Restart()
 	{
 		if (!lots)
-			lots = gLotManager_0071E7E0->CreateCursor();
+			lots = reinterpret_cast<tLotCursor_0071E7E0 *>(gLotManager_0071E7E0->GetSafeLotIterator());
 		gNeighborManager_0071E7E0->GetConnections(connections);
 		lots->Restart();
 		current = connections.begin();
@@ -352,7 +277,6 @@ struct tConnectionCursor_0071E7E0                            // 0x10 bytes
 	}
 };
 
-class cIGZMessageTarget_0071E7E0 { public: virtual void vfn_0x00_0071E7E0(); };
 class cSC4TrafficSimulatorBase_0071E7E0
 {
 public:
@@ -364,7 +288,7 @@ public:
 	virtual void vfn_0x3c_0071E7E0(); virtual void vfn_0x40_0071E7E0(); virtual void vfn_0x44_0071E7E0(); virtual void vfn_0x48_0071E7E0();
 	virtual void SetMaxTripCapacity_0071E7E0(cSC4PathHeuristic_0071E7E0 *heuristic, int travelType, int layer);   // +0x4c
 };
-class cSC4TrafficSimulator_0071E7E0 : public cSC4TrafficSimulatorBase_0071E7E0, public cIGZMessageTarget_0071E7E0
+class cSC4TrafficSimulator_0071E7E0 : public cSC4TrafficSimulatorBase_0071E7E0, public cIGZMessageTarget
 {
 public:
 	bool Init();
@@ -373,8 +297,8 @@ private:
 	char pad_0x008[4];
 	bool mInitialized;                              // +0x00c
 	char pad_0x00d[0x14 - 0xd];
-	cISC4City_0071E7E0 *mCity;                               // +0x014
-	cIGZMessageServer_0071E7E0 *mMessageServer;
+	cISC4City *mCity;                               // +0x014
+	cIGZMessageServer *mMessageServer;
 	cIGZUnknown *mSimulator;
 	int mCellCountX, mCellCountZ;                   // +0x020
 	int mLastX, mLastZ;
@@ -395,7 +319,7 @@ private:
 	char pad_0x0c8[0x108 - 0xc8];
 	cRZAutoRefCount<cSC4WaterPathFinder_0071E7E0> mWaterPathFinder;   // +0x108
 	char pad_0x10c[0x148 - 0x10c];
-	cSC4SimTimer_0071E7E0 mTimer;                            // +0x148
+	cRZTimer mTimer;                            // +0x148
 	int field_0x160;
 	cGameVector_0071E7E0<cISC4SimGrid_0071E7E0 *> mVolumeGrids;       // +0x164, by travel type
 	cISC4SimGrid_0071E7E0 *mGrid_0x170;
@@ -405,7 +329,7 @@ private:
 	char pad_0x19c[0x1c0 - 0x19c];
 	int mTotals[3], mOldTotals[3], mNewTotals[3];   // +0x1c0
 	char pad_0x1e4[0x6fc - 0x1e4];
-	cRZRandomMT_0071E7E0 *mRandom;                           // +0x6fc
+	cRZRandomSuper *mRandom;                           // +0x6fc
 	cISC4SimGrid_0071E7E0 *mGrid_0x700;
 	cISC4SimGrid_0071E7E0 *mJunctionGrid;
 	char pad_0x708[0x724 - 0x708];
@@ -493,7 +417,7 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		mEdgeTraffic[3].assign(mCellCountX, noTraffic);
 		if (!mSimulator)
 		{
-			mSimulator = mCity->GetSimulator();
+			mSimulator = reinterpret_cast<cIGZUnknown *>(mCity->GetTrafficNetwork());
 			mSimulator->AddRef();
 		}
 		CREATE_GRID_0071E7E0(mGrid_0x30, cSC4SimGridUint8_0071E7E0, mCellSize, 0x89d5c3a2)
@@ -548,7 +472,7 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 			mCells_0071E7E0[cell] = noLinks;
 		if (!mRandom)
 		{
-			mRandom = new cRZRandomMT_0071E7E0(GetClockSeed_0071E7E0());
+			mRandom = new cRZRandomSuper(GetClockSeed_0071E7E0());
 		}
 
 		cISC4OverlayManager_0071E7E0 *overlays = gOverlayManager_0071E7E0;
@@ -610,7 +534,7 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		mCurrentFinders[0] = mFinders[0];
 		mCurrentFinders[1] = mFinders[1];
 		if (!mLotCursor)
-			mLotCursor = gLotManager_0071E7E0->CreateCursor();
+			mLotCursor = reinterpret_cast<tLotCursor_0071E7E0 *>(gLotManager_0071E7E0->GetSafeLotIterator());
 		if (!mBorderIterator)
 		{
 			mBorderIterator = new tCellIterator_0071E7E0;

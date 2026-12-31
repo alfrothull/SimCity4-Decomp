@@ -1,32 +1,15 @@
 // cSC4EffectsManager_0058E870: advances the running screen animation and draws it as a full-screen rectangle.
 // Class and member names as in 0x005908A0; the camera and driver members are inferred from their use.
 #include <vector>
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 
-struct cS3DVector3_0058E870
-{
-	float x, y, z;
-
-	cS3DVector3_0058E870() {}
-	cS3DVector3_0058E870(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_0058E870(const cS3DVector3_0058E870 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_0058E870 &operator=(const cS3DVector3_0058E870 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-inline cS3DVector3_0058E870 operator+(const cS3DVector3_0058E870 &a, const cS3DVector3_0058E870 &b) { return cS3DVector3_0058E870(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_0058E870 operator-(const cS3DVector3_0058E870 &a, const cS3DVector3_0058E870 &b) { return cS3DVector3_0058E870(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_0058E870 operator*(const cS3DVector3_0058E870 &v, float factor) { return cS3DVector3_0058E870(v.x * factor, v.y * factor, v.z * factor); }
-inline cS3DVector3_0058E870 operator*(float factor, const cS3DVector3_0058E870 &v) { return cS3DVector3_0058E870(factor * v.x, factor * v.y, factor * v.z); }
-struct cS3DVector2_0058E870
-{
-	float x, y;
-	cS3DVector2_0058E870() {}
-	cS3DVector2_0058E870(float ax, float ay) : x(ax), y(ay) {}
-	float LengthSquared() const { return x * x + y * y; }
-};
+inline cS3DVector3 operator*(float factor, const cS3DVector3 &v) { return cS3DVector3(factor * v.x, factor * v.y, factor * v.z); }
 struct cS3DVector4_0058E870
 {
 	float x, y, z, w;
 	cS3DVector4_0058E870() {}
-	cS3DVector4_0058E870(const cS3DVector3_0058E870 &v, float aw) : x(v.x), y(v.y), z(v.z), w(aw) {}
+	cS3DVector4_0058E870(const cS3DVector3 &v, float aw) : x(v.x), y(v.y), z(v.z), w(aw) {}
 };
 struct cIntRect_0058E870
 {
@@ -42,7 +25,7 @@ inline int FloorToInt_0058E870(float value)
 	return result;
 }
 // codegen-only: __forceinline, expanded in the original; with a plain inline it stays a call (0.348)
-__forceinline cS3DVector3_0058E870 Interpolate_0058E870(const cS3DVector3_0058E870 &a, const cS3DVector3_0058E870 &b, float t) { return (1.0f - t) * a + t * b; }
+__forceinline cS3DVector3 Interpolate_0058E870(const cS3DVector3 &a, const cS3DVector3 &b, float t) { return (1.0f - t) * a + t * b; }
 inline float Interpolate_0058E870(const float &a, const float &b, float t) { return (b - a) * t + a; }
 
 // value of an evenly spaced curve at a time between 0 and 1
@@ -62,7 +45,7 @@ template <class T> __forceinline T EvaluateCurve_0058E870(const std::vector<T> &
 
 struct cScreenAnimation_0058E870                                         // 0x1c bytes
 {
-	std::vector<cS3DVector3_0058E870> colors;                            // +0x00
+	std::vector<cS3DVector3> colors;                            // +0x00
 	std::vector<float> alphas;                                  // +0x0c
 	float duration;                                             // +0x18
 };
@@ -73,12 +56,12 @@ struct cS3DMaterialState_0058E870
 class cS3DCamera_0058E870
 {
 public:
-	cS3DVector3_0058E870 GetTarget() const { return target; }
+	cS3DVector3 GetTarget() const { return target; }
 
 	char pad_0x000[0x150];
 	float viewScale;                                            // +0x150
 	char pad_0x154[0x3dc - 0x154];
-	cS3DVector3_0058E870 target;                                         // +0x3dc
+	cS3DVector3 target;                                         // +0x3dc
 };
 class cIGZRenderTarget_0058E870
 {
@@ -109,7 +92,7 @@ public:
 	char pad_0x28[0x34 - 0x28];
 	cIGZRenderTarget_0058E870 *target;                                   // +0x34
 };
-extern const cS3DVector3_0058E870 gWhite_0058E870_0058E870;                       // 0x00B0A270 (1, 1, 1)
+extern const cS3DVector3 gWhite_0058E870_0058E870;                       // 0x00B0A270 (1, 1, 1)
 
 class cSC4EffectsManager_0058E870
 {
@@ -124,7 +107,7 @@ private:
 	float animationTime;                                        // +0xd44
 	float animationRate;                                        // +0xd48
 	bool animationPositioned;                                   // +0xd4c
-	cS3DVector2_0058E870 animationPosition;                              // +0xd50
+	cS3DVector2 animationPosition;                              // +0xd50
 	float animationRadius;                                      // +0xd58
 	cS3DMaterialState_0058E870 blendState;                               // +0xd5c
 	cS3DMaterialState_0058E870 subtractState;                            // +0xd64
@@ -140,12 +123,12 @@ void cSC4EffectsManager_0058E870::DrawScreenAnimation(SC4DrawContext_0058E870 *c
 		animationRate = 0.0f;
 		return;
 	}
-	cS3DVector3_0058E870 color = EvaluateCurve_0058E870(animation.colors, time);
+	cS3DVector3 color = EvaluateCurve_0058E870(animation.colors, time);
 	float alpha = EvaluateCurve_0058E870(animation.alphas, time);
 	if (animationPositioned)
 	{
-		cS3DVector3_0058E870 center = context->camera->GetTarget();
-		cS3DVector2_0058E870 offset(animationPosition.x - center.x, animationPosition.y - center.z);
+		cS3DVector3 center = context->camera->GetTarget();
+		cS3DVector2 offset(animationPosition.x - center.x, animationPosition.y - center.z);
 		float radius = context->camera->viewScale * animationRadius;
 		float falloff = 1.0f - offset.LengthSquared() / (radius * radius);
 		if (falloff < 0.0f)
@@ -167,7 +150,7 @@ void cSC4EffectsManager_0058E870::DrawScreenAnimation(SC4DrawContext_0058E870 *c
 	}
 	else
 	{
-		cS3DVector3_0058E870 difference = (color - gWhite_0058E870_0058E870) * alpha;
+		cS3DVector3 difference = (color - gWhite_0058E870_0058E870) * alpha;
 		fill.x = difference.x; fill.y = difference.y; fill.z = difference.z;
 		fill.w = -alpha;
 		context->SetRenderState(&subtractState);

@@ -6,6 +6,8 @@
 #include <list>
 #include <vector>
 #include "cIGZString.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
 
 // As cRZString.h, with the default constructor inline: the original expands it here.
 class cRZString : public cIGZString, public std::string
@@ -66,18 +68,9 @@ protected:
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
-struct cIGZFramework {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006FF520 {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_006FF520 { cIGZAllocatorService_006FF520 *p; ~AllocHold_006FF520(); };   // 0x411870
-extern cIGZAllocatorService_006FF520 *gOccupantListAllocService_006FF520;   // 0xB207E4
+struct AllocHold_006FF520 { cIGZAllocatorService *p; ~AllocHold_006FF520(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_006FF520;   // 0xB207E4
 
 template <class T> class ListAlloc_006FF520
 {
@@ -91,7 +84,7 @@ public:
 	template <class U> ListAlloc_006FF520(const ListAlloc_006FF520<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006FF520 *Service()
+	static cIGZAllocatorService *Service()
 	{
 		if (gOccupantListAllocService_006FF520 == 0)
 		{

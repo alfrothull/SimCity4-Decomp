@@ -1,22 +1,10 @@
 #include <math.h>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
 #pragma intrinsic(sqrt)
-#define SLOT_00665510(n) virtual void vfn_##n() = 0;
-#define SLOT4_00665510(n) SLOT_00665510(n##0) SLOT_00665510(n##4) SLOT_00665510(n##8) SLOT_00665510(n##c)
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
 struct cColorARGB_00665510 { float a, r, g, b; };
-class cIGZBuffer : public cIGZUnknown                 // slot names are guesses
-{
-public:
-	SLOT_00665510(0x0c) SLOT_00665510(0x10) SLOT_00665510(0x14)
-	virtual bool Lock(uint32_t flags) = 0;            // +0x18
-	virtual void Unlock(uint32_t flags) = 0;          // +0x1c
-	SLOT4_00665510(0x2) SLOT4_00665510(0x3) SLOT4_00665510(0x4) SLOT_00665510(0x50) SLOT_00665510(0x54)
-	virtual void SetPixel(int x, int y, uint32_t color) = 0;   // +0x58
-	SLOT_00665510(0x5c) SLOT4_00665510(0x6) SLOT_00665510(0x70) SLOT_00665510(0x74)
-	virtual uint32_t ConvertRGBValueToNative(uint8_t r, uint8_t g, uint8_t b) = 0;   // +0x78
-};
 void FillWithTransparencyGrid_00665510(cIGZBuffer *buffer, const cRZRect &area, uint32_t color);   // 0x00664C90
 class cGZWinColorPicker2_00665510                              // the window base classes are not declared
 {

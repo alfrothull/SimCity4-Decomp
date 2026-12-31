@@ -5,6 +5,13 @@
 #include <stddef.h>
 #include <new>
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4Occupant.h"
+#include "cISC4PropManager.h"
+#include "cISCPropertyHolder.h"
+#include "cISTETerrain.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,14 +21,6 @@
 #define V64 V16 V16 V16 V16
 
 // reference-holding pointer (copy adds a reference)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *p;
-};
 
 // GZ heap allocator of the game's STL containers; allocate() is out of line (00411B00)
 template <class T> class cGZAllocator_006D4860
@@ -45,24 +44,12 @@ public:
 template <class T, class U> inline bool operator==(const cGZAllocator_006D4860<T> &, const cGZAllocator_006D4860<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cGZAllocator_006D4860<T> &, const cGZAllocator_006D4860<U> &) { return false; }
 
-struct cS3DVector3_006D4860 { float x, y, z; };
-
 struct cISC4Occupant_006D4860;
-struct cISC4OccupantProperties_006D4860 { V4 V4 V4 V1 virtual void SetProperty(uint32_t id, int a, int b); };       // +0x34
-struct cISC4EffectNode_006D4860 {
-    V4 V1 V1 virtual cISC4OccupantProperties_006D4860 *GetProperties();                                            // +0x18
-    V1 V1 virtual void SetPosition(const cS3DVector3_006D4860 &pos);                                               // +0x24
-};
 struct cISC4EdgeEffect_006D4860 {
     V1 V1 virtual uint32_t Release();                                                                     // +0x8
-    virtual cISC4EffectNode_006D4860 *GetNode();                                                                   // +0xc
+    virtual cISC4Occupant *GetNode();                                                                   // +0xc
     V4 V1 V1 virtual void SetDirection(long dir);                                                         // +0x28
 };
-struct cISC4PropManager_006D4860 {
-    V4 V4 V4 V1 V1 V1 virtual bool CreateProp(uint32_t type, cISC4EdgeEffect_006D4860 **out);                    // +0x3c
-    V1 V1 V1 virtual void AddCityProp(cISC4EffectNode_006D4860 *node);                                                 // +0x4c
-};
-struct cISTETerrain_006D4860 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };                         // +0x34
 struct cISC4CityGrid_006D4860 {
     V64 V16 V4 V4 V4 V1 virtual long GetCellCountX();                                                     // +0x174
     V1 V1 V1 virtual void CellCenter(long x, long z, float *outX, float *outZ);                          // +0x184
@@ -85,10 +72,10 @@ struct cSC4NeighborConnection_006D4860 {
     void *operator new(unsigned size);                                                                    // 005E55E0
 };
 
-class cRZMessage2Standard_006D4860 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_006D4860();                    // 0x009134D6
+	cIGZMessage2();                    // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad_0x4[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -97,8 +84,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType() const;
 	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard_006D4860 &other) const;
-	virtual bool OpLess(const cRZMessage2Standard_006D4860 &other) const;
+	virtual bool OpEq(const cIGZMessage2 &other) const;
+	virtual bool OpLess(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1() const;
 	virtual uint32_t GetData1() const;
 	virtual void *GetVoid1() const;
@@ -114,16 +101,10 @@ public:
 	virtual void *GetVoid3() const;
 	virtual void SetData3(uint32_t data);                // +0x54
 };
-class cIGZMessageServer2_006D4860 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_006D4860 *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard_006D4860 *msg, bool pushFront) = 0;
-};
-extern cIGZMessageServer2_006D4860 *gMessageServer_006D4860;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_006D4860;   // 0x00B43CCC
 
-extern cISC4PropManager_006D4860 *DAT_00b43d10_006D4860;
-extern cISTETerrain_006D4860 *DAT_00b43cf4_006D4860;
+extern cISC4PropManager *DAT_00b43d10_006D4860;
+extern cISTETerrain *DAT_00b43cf4_006D4860;
 void __cdecl FUN_006ce820_006D4860(long x, long z, long *cityX, long *cityZ, long *unused);
 
 typedef std::list<cRZAutoRefCount<cSC4NeighborConnection_006D4860>, cGZAllocator_006D4860<cRZAutoRefCount<cSC4NeighborConnection_006D4860> > > ConnectionList_006D4860;
@@ -161,8 +142,8 @@ void cSC4NeighborsSimulator_006D4860::CreateConnection(long type, long x, long z
 
     if (type != 9)
     {
-        cISC4PropManager_006D4860 *effects = DAT_00b43d10_006D4860;
-        cS3DVector3_006D4860 pos;
+        cISC4PropManager *effects = DAT_00b43d10_006D4860;
+        cS3DVector3 pos;
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = 0.0f;
@@ -201,21 +182,21 @@ void cSC4NeighborsSimulator_006D4860::CreateConnection(long type, long x, long z
         }
 
         cISC4EdgeEffect_006D4860 *effect = 0;
-        if (effects->CreateProp(0x29f10000, &effect))
+        if (effects->CreateProp(0x29f10000, reinterpret_cast<cISC4PropOccupant *&>(effect)))
         {
-            effect->GetNode()->SetPosition(pos);
+            effect->GetNode()->SetPosition(reinterpret_cast<const cS3DVector3 *>(&pos));
             effect->SetDirection(dir);
-            cISC4OccupantProperties_006D4860 *props = effect->GetNode()->GetProperties();
-            props->SetProperty(0xcaa46595, 1, 0);
+            cISCPropertyHolder *props = effect->GetNode()->AsPropertyHolder();
+            props->AddProperty(0xcaa46595, 1, 0);
             switch (type)
             {
             case 5:
-                props->SetProperty(0xcaa45670, 1, 0);
-                props->SetProperty(0xcaa45672, 1, 0);
+                props->AddProperty(0xcaa45670, 1, 0);
+                props->AddProperty(0xcaa45672, 1, 0);
                 break;
             case 6:
-                props->SetProperty(0xcaa45670, 1, 0);
-                props->SetProperty(0xcaa45671, 1, 0);
+                props->AddProperty(0xcaa45670, 1, 0);
+                props->AddProperty(0xcaa45671, 1, 0);
                 break;
             }
             effects->AddCityProp(effect->GetNode());
@@ -223,7 +204,7 @@ void cSC4NeighborsSimulator_006D4860::CreateConnection(long type, long x, long z
         }
     }
 
-    cRZMessage2Standard_006D4860 *msg = new cRZMessage2Standard_006D4860;
+    cIGZMessage2 *msg = new cIGZMessage2;
     msg->AddRef();
     msg->SetType(0x8a0d15da);
     msg->SetData1(type);

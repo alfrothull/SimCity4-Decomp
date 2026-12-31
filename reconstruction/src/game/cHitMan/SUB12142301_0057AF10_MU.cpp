@@ -1,31 +1,22 @@
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_pad,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cIGZAllocatorService_0057AF10 {
-public:
-    V1 V1 V1
-    virtual void* Allocate(unsigned int size);          // 0x0c
-    virtual void Deallocate(void* p);                   // 0x10
-};
-
-class cIGZFramework {
-public:
-    V4 V1
-    virtual bool GetSystemService(unsigned int clsid, unsigned int iid, void** out); // 0x14
-};
 cIGZFramework* __cdecl RZGetFramework();
 
 struct cRZAllocatorRef_0057AF10 {
-    cIGZAllocatorService_0057AF10* mpService;
+    cIGZAllocatorService* mpService;
     ~cRZAllocatorRef_0057AF10();                                 // 00411870
 };
 
-extern cIGZAllocatorService_0057AF10* DAT_00b207e4_0057AF10;
+extern cIGZAllocatorService* DAT_00b207e4_0057AF10;
 
-__forceinline cIGZAllocatorService_0057AF10* GetAllocatorService_0057AF10()
+__forceinline cIGZAllocatorService* GetAllocatorService_0057AF10()
 {
     if (!DAT_00b207e4_0057AF10) {
         cRZAllocatorRef_0057AF10 ref;
@@ -38,21 +29,12 @@ __forceinline cIGZAllocatorService_0057AF10* GetAllocatorService_0057AF10()
     return DAT_00b207e4_0057AF10;
 }
 
-class cISCPropertyHolder_0057AF10;
-class cISC4Occupant_0057AF10 {
-public:
-    V1 V1
-    virtual int Release();                              // 0x08
-    V1 V1 V1
-    virtual cISCPropertyHolder_0057AF10* AsPropertyHolder();     // 0x18
-    V1
-    virtual bool GetPosition(float* pos);               // 0x20
-};
+class cISCPropertyHolder;
 
 struct OccupantNode_0057AF10 {
     OccupantNode_0057AF10* next;
     OccupantNode_0057AF10* prev;
-    cISC4Occupant_0057AF10* occupant;
+    cISC4Occupant* occupant;
 };
 
 struct OccupantList_0057AF10 {
@@ -83,7 +65,7 @@ struct cRZRandom_0057AF10 {
 };
 
 float __cdecl Distance2D_005D76A0_0057AF10(const float* a, const float* b);
-bool __cdecl GetPropertyValue_005FD480_0057AF10(cISCPropertyHolder_0057AF10* holder, unsigned int id, unsigned int& value);
+bool __cdecl GetPropertyValue_005FD480_0057AF10(cISCPropertyHolder* holder, unsigned int id, unsigned int& value);
 
 class cSC4DisasterInstanceFire_0057AF10;
 
@@ -91,7 +73,7 @@ class cSC4DisasterInstanceFire_0057AF10;
 class cSC4DisasterInstanceFireIface_0057AF10 {
 public:
     V4 V1 V1
-    virtual bool Ignite_0057AF10(cISC4Occupant_0057AF10* occupant, int a, int seed, bool b); // 0x18
+    virtual bool Ignite_0057AF10(cISC4Occupant* occupant, int a, int seed, bool b); // 0x18
     int pad_0x4[3];
     cRZRandom_0057AF10 mRandom;                                  // 0x10
     char pad_0x14[0x2c];
@@ -105,7 +87,7 @@ public:
 
 class cSC4DisasterInstanceFire_0057AF10 {
 public:
-    void AddToToastList(cISC4Occupant_0057AF10* occupant);       // 0057AB20
+    void AddToToastList(cISC4Occupant* occupant);       // 0057AB20
 };
 
 #pragma code_seg(".text$0057AF10")
@@ -143,9 +125,9 @@ bool cSC4DisasterInstanceFireIface_0057AF10::IgniteCellRadius(unsigned int x, un
     DAT_00b43d0c_0057AF10->GetOccupantsInCellRect(occupants, minCell, maxCell, mOccupantFilter, -1);
 
     for (OccupantNode_0057AF10* node = occupants.head->next; node != occupants.head; node = node->next) {
-        cISC4Occupant_0057AF10* occupant = node->occupant;
+        cISC4Occupant* occupant = node->occupant;
         float pos[3];
-        occupant->GetPosition(pos);
+        occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(pos));
         pos[1] = pos[2];
         float dist = Distance2D_005D76A0_0057AF10(pos, center);
         if (dist < innerDist) {

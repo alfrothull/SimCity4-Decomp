@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00607C30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -10,10 +11,9 @@ bool __cdecl GetPropertyValue_00607C30(cISCPropertyHolder_00607C30*, unsigned lo
 struct IObj18_00607C30 { V4 V1 V1 virtual cISCPropertyHolder_00607C30* GetPropertyHolder(); };
 struct INetOcc_00607C30 { V16 V16 V16 virtual IObj18_00607C30* fc0(); };
 __forceinline int GP607_00607C30(IObj18_00607C30* o, unsigned long id, int def) { cISCPropertyHolder_00607C30* ph = o->GetPropertyHolder(); if (ph) GetPropertyValue_00607C30(ph, id, def); return def; }
-struct cRZTimer__00607C30 { char d[0x1c]; unsigned GetElapsedTime(); };
 struct Crew_00607C30 {
     unsigned dur; int f4; INetOcc_00607C30* occ; char pad_0xc[0x14];
-    cRZTimer__00607C30 timer;
+    cRZTimer timer; char pad_after_timer[0x1C - 0x18];
     char a3c[8]; int f44; char pad_0x48[0xc]; bool f54; char pad_0x55[3]; INetOcc_00607C30* f58;
     char a5c[8]; int f64; char pad_0x68[0xc]; bool f74; char pad_0x75[0xb];
 };

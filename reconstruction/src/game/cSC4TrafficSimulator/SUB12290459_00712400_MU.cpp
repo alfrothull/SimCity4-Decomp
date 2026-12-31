@@ -15,13 +15,14 @@ public:
     virtual uint32_t Release();
     virtual bool Write(cIGZOStream& stream) const;   // 0x0c
 };
-class cS3DVector3_00712400 { public: float x, y, z; };
+
+typedef std::vector<uint8_t> ByteVector_00712400;   // written by 0x005DADA0: a byte count, then the bytes
 
 bool __cdecl SC4WriteGZSerializable_00712400(cIGZOStream& stream, const cIGZSerializable_00712400* object);
 cIGZOStream& __cdecl WriteBool_00712400(cIGZOStream& stream, bool value);
 cIGZOStream& __cdecl WriteRecordA_00712400(cIGZOStream& stream, const void* record);
 cIGZOStream& __cdecl WriteRecordB_00712400(cIGZOStream& stream, const void* record);
-cIGZOStream& __cdecl operator<<(cIGZOStream& stream, const cS3DVector3_00712400& v);
+cIGZOStream& __cdecl operator<<(cIGZOStream& stream, const ByteVector_00712400& bytes);
 
 class cTrafficMapEntry_00712400
 {
@@ -116,7 +117,7 @@ struct FerryLeg_00712400
     int16_t x;
     int16_t z;
     float time;
-    cS3DVector3_00712400 position;
+    ByteVector_00712400 position;
     uint16_t a;
     uint16_t b;
     uint16_t c;
@@ -130,8 +131,8 @@ struct FerryDock_00712400
     int16_t x1;
     int16_t z1;
     float time;
-    cS3DVector3_00712400 start;
-    cS3DVector3_00712400 end;
+    ByteVector_00712400 start;
+    ByteVector_00712400 end;
     uint16_t a;
     uint16_t b;
     uint16_t c;

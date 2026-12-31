@@ -1,6 +1,8 @@
 //@@block 005D5D70
 #include <string.h>
 #pragma intrinsic(memset)
+#include "cS3DVector3.h"
+
 extern float DAT_00b23030_005D5D70_005D5D70;
 struct VB_5D5D70_005D5D70_005D5D70 {
     virtual int s0_005D5D70_005D5D70(int, int) = 0; virtual int AddRef() = 0; virtual int Release() = 0; virtual int GetOwner_005D5D70_005D5D70() = 0;
@@ -14,14 +16,9 @@ struct Basic_5D5D70_005D5D70_005D5D70 : virtual VB_5D5D70_005D5D70_005D5D70 {
     virtual void b0_005D5D70_005D5D70();
     int b8, bc, b10, b14, b18, b1c, b20, b24, b28;
 };
-struct V3_5D5D70_005D5D70_005D5D70 {
-    float x, y, z;
-    V3_5D5D70_005D5D70_005D5D70() : x(DAT_00b23030_005D5D70_005D5D70), y(DAT_00b23030_005D5D70_005D5D70), z(DAT_00b23030_005D5D70_005D5D70) {}
-    void Set(float a, float b, float c) { x = a; y = b; z = c; }
-};
 struct Xf_5D5D70_005D5D70_005D5D70 {
-    V3_5D5D70_005D5D70_005D5D70 s, t;
-    Xf_5D5D70_005D5D70_005D5D70() { s.Set(1.0f, 1.0f, 1.0f); t.Set(0.0f, 0.0f, 0.0f); }
+    cS3DVector3 s, t;
+    Xf_5D5D70_005D5D70_005D5D70() : s(DAT_00b23030_005D5D70_005D5D70), t(DAT_00b23030_005D5D70_005D5D70) { s.Set(1.0f, 1.0f, 1.0f); t.Set(0.0f, 0.0f, 0.0f); }
 };
 struct D_5D5D70_005D5D70_005D5D70 : Basic_5D5D70_005D5D70_005D5D70 {
     bool m2c_005D5D70_005D5D70;

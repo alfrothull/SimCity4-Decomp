@@ -6,6 +6,8 @@
 // Scanline seed fill of a cIGZBuffer (passed by the caller 0x9B6AE5), one worker per pixel size, and the dispatcher on
 // the bits per pixel (0x8D9930-0x8DA4xx). Names of the functions and of the pixel classes inferred.
 #include <list>
+#include "cIGZBuffer.h"
+#include "gzcom.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -256,35 +258,12 @@ static void Fill32_008D9990(i32 x, i32 y, i32 w, i32 h, cPixels32_008D9990 pixel
 	}
 }
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(u32 iid, void **out);   // +0x00
-	virtual u32 AddRef();                               // +0x04
-	virtual u32 Release();                              // +0x08
-};
-class cIGZBuffer : public cIGZUnknown   // TODO(layout): only the slots used here
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual i32 Width();                                // +0x24
-	virtual i32 Height();                               // +0x28
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual i32 GetBitsPerPixel();                      // +0x40
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual void *GetBits();                            // +0x88
-	virtual i32 GetPitch();                             // +0x8c
-};
 
 #pragma code_seg(".text$008DA370")
 bool FloodFill_008D9990(cIGZBuffer *buffer, i32 x, i32 y, u32 color)
 {
-	void *bits = buffer->GetBits();
-	i32 pitch = buffer->GetPitch();
+	void *bits = buffer->GetColorSurfaceBits();
+	i32 pitch = buffer->GetColorSurfaceStride();
 	i32 w = buffer->Width();
 	i32 h = buffer->Height();
 	switch (buffer->GetBitsPerPixel())

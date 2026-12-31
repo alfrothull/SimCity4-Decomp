@@ -1,4 +1,6 @@
 #include <hash_map>
+#include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 
 struct cGlyphPos_0082A2F0_0082A010 { int x; int y; };
 typedef std::hash_map<unsigned long, cGlyphPos_0082A2F0_0082A010> cGlyphPosMap_0082A2F0_0082A010;
@@ -22,37 +24,14 @@ struct cIGZSurface_0082A010_0082A010 {
     virtual PixelFormat_0082A010_0082A010 GetPixelFormat();   // +0x3c
 };
 
-struct cIGZCOM_0082A010_0082A010 {
-    virtual bool QueryInterface(unsigned long, void**);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual bool GetClassObject(unsigned long clsid, unsigned long iid, void** out);
-};
-cIGZCOM_0082A010_0082A010* GZCOM();   // 0x0090DDF1
-
-template <class T> class cRZAutoRefCount_0082A010_0082A010
-{
-public:
-    T *operator->() const { return mpObject; }
-    void **AsPPVoid()
-    {
-        if (mpObject) {
-            T *old = mpObject;
-            mpObject = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void **>(&mpObject);
-    }
-private:
-    T *mpObject;
-};
+cIGZCOM* GZCOM();   // 0x0090DDF1
 
 struct cGlyphCache_0082A010_0082A010 {
     void *vtbl;
     int pad_0x04;
     unsigned long mSurfaceWidth;            // +0x08
     unsigned long mSurfaceHeight;           // +0x0c
-    cRZAutoRefCount_0082A010_0082A010<cIGZSurface_0082A010_0082A010> mSurface;  // +0x10
+    cRZAutoRefCount<cIGZSurface_0082A010_0082A010> mSurface;  // +0x10
     int mX;                                 // +0x14
     int mY;                                 // +0x18
     int mRowHeight;                         // +0x1c
@@ -65,7 +44,7 @@ struct cGlyphCache_0082A010_0082A010 {
 #pragma code_seg(".text$0082A010")
 void cGlyphCache_0082A010_0082A010::Reset()
 {
-    cIGZCOM_0082A010_0082A010* com = GZCOM();
+    cIGZCOM* com = GZCOM();
     if (com->GetClassObject(0xc470d325, 0x20732180, mSurface.AsPPVoid())) {
         mSurface->Init(mSurfaceWidth, mSurfaceHeight, PixelFormat_0082A010_0082A010(7, 0x10));
         unsigned long aBits, rBits, gBits, bBits;

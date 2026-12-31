@@ -3,14 +3,10 @@
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 #define SLOT_(n) virtual void vfn_##n() = 0;
 #define SLOT_0041F830(n) SLOT_(n)
 #define SLOT4_0041F830(n) SLOT_0041F830(n##0) SLOT_0041F830(n##4) SLOT_0041F830(n##8) SLOT_0041F830(n##c)
-class cGZMessage
-{
-public:
-	uint32_t type, data1, data2, data3;
-};
 class cIGZWinProc_0041F830;
 class cIGZWin : public cIGZUnknown                    // slot names are guesses
 {

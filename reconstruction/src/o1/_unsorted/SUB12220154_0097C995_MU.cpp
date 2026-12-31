@@ -5,90 +5,13 @@
 // the converter interface at +0x18 (vtable 0x00AD9484) and the buffer at +0x1C.
 #include <string.h>
 #include "gzcom.h"
-
-class cIGZString;
-class cIGZVariant;
+#include "cIGZPersistDBSerialRecord.h"
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBRecord_0097C995 : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey_0097C995() = 0;
-	virtual int GetAccessFlags_0097C995() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid_0097C995(void *data, uint32_t size) = 0;
-	virtual bool SetFieldVoid_0097C995(const void *data, uint32_t size) = 0;
-	virtual uint32_t GetSize_0097C995() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0097C995() = 0;
-	virtual bool SeekAbsolute_0097C995(uint32_t position) = 0;
-	virtual bool SeekRelative_0097C995(int32_t offset) = 0;
-};
-
-// (each pair is declared value first; MSVC lays overload groups out in reverse)
-class cIGZPersistDBSerialRecord_0097C995 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_0097C995 *AsIGZPersistDBRecord_0097C995() = 0;
-	virtual bool GetFieldUint8_0097C995(uint8_t &value) = 0;
-	virtual bool GetFieldUint8_0097C995(uint8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint8_0097C995(int8_t &value) = 0;
-	virtual bool GetFieldSint8_0097C995(int8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint16_0097C995(uint16_t &value) = 0;
-	virtual bool GetFieldUint16_0097C995(uint16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint16_0097C995(int16_t &value) = 0;
-	virtual bool GetFieldSint16_0097C995(int16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint32_0097C995(uint32_t &value) = 0;
-	virtual bool GetFieldUint32_0097C995(uint32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint32_0097C995(int32_t &value) = 0;
-	virtual bool GetFieldSint32_0097C995(int32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint64_0097C995(uint64_t &value) = 0;
-	virtual bool GetFieldUint64_0097C995(uint64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint64_0097C995(int64_t &value) = 0;
-	virtual bool GetFieldSint64_0097C995(int64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat32_0097C995(float &value) = 0;
-	virtual bool GetFieldFloat32_0097C995(float *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat64_0097C995(double &value) = 0;
-	virtual bool GetFieldFloat64_0097C995(double *values, uint32_t count) = 0;
-	virtual bool GetFieldString_0097C995(cIGZString &value) = 0;
-	virtual bool GetFieldResKey_0097C995(cGZPersistResourceKey &value) = 0;
-	virtual bool GetFieldVariant_0097C995(cIGZVariant **value) = 0;
-	virtual bool GetFieldVoid_0097C995(void *data, uint32_t size) = 0;
-	virtual bool SetFieldUint8_0097C995(uint8_t value) = 0;
-	virtual bool SetFieldUint8_0097C995(const uint8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint8_0097C995(int8_t value) = 0;
-	virtual bool SetFieldSint8_0097C995(const int8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint16_0097C995(uint16_t value) = 0;
-	virtual bool SetFieldUint16_0097C995(const uint16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint16_0097C995(int16_t value) = 0;
-	virtual bool SetFieldSint16_0097C995(const int16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint32_0097C995(uint32_t value) = 0;
-	virtual bool SetFieldUint32_0097C995(const uint32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint32_0097C995(int32_t value) = 0;
-	virtual bool SetFieldSint32_0097C995(const int32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint64_0097C995(uint64_t value) = 0;
-	virtual bool SetFieldUint64_0097C995(const uint64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint64_0097C995(int64_t value) = 0;
-	virtual bool SetFieldSint64_0097C995(const int64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat32_0097C995(float value) = 0;
-	virtual bool SetFieldFloat32_0097C995(const float *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat64_0097C995(double value) = 0;
-	virtual bool SetFieldFloat64_0097C995(const double *values, uint32_t count) = 0;
-	virtual bool SetFieldString_0097C995(const cIGZString &value) = 0;
-	virtual bool SetFieldResKey_0097C995(const cGZPersistResourceKey &value) = 0;
-	virtual bool SetFieldVariant_0097C995(const cIGZVariant *value) = 0;
-	virtual bool SetFieldVoid_0097C995(const void *data, uint32_t size) = 0;
-	virtual uint32_t GetSize_0097C995() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0097C995() = 0;
-	virtual bool SeekAbsolute_0097C995(uint32_t position) = 0;
-	virtual bool SeekRelative_0097C995(int32_t offset) = 0;
 };
 
 struct tFmt_0097C995
@@ -188,8 +111,8 @@ public:
 	virtual bool SetBuffer_0097C995(cIGZUnknown *b) = 0;                              // +0x0C
 	virtual bool GetBuffer_0097C995(void **out) = 0;                                  // +0x10
 	virtual bool QueryBuffer_0097C995(uint32_t iid, void **out) = 0;                  // +0x14
-	virtual bool Load(cIGZPersistDBSerialRecord_0097C995 *rec, const tFmt_0097C995 *fmt) = 0;  // +0x18
-	virtual bool Save(cIGZPersistDBSerialRecord_0097C995 *rec, uint32_t type) = 0;    // +0x1C
+	virtual bool Load(cIGZPersistDBSerialRecord *rec, const tFmt_0097C995 *fmt) = 0;  // +0x18
+	virtual bool Save(cIGZPersistDBSerialRecord *rec, uint32_t type) = 0;    // +0x1C
 };
 
 class cGZImageConv2_0097C995 : public cGZPersistResourceImpl_0097C995, public cIGZImgConv_0097C995
@@ -205,8 +128,8 @@ public:
 	virtual bool SetBuffer_0097C995(cIGZUnknown *b);                              // 0x0097DCCD
 	virtual bool GetBuffer_0097C995(void **out);                                  // 0x0097CFF1
 	virtual bool QueryBuffer_0097C995(uint32_t iid, void **out);                  // 0x0097D00B
-	virtual bool Load(cIGZPersistDBSerialRecord_0097C995 *rec, const tFmt_0097C995 *fmt);  // 0x0097D6D9
-	virtual bool Save(cIGZPersistDBSerialRecord_0097C995 *rec, uint32_t type);    // 0x0097D675
+	virtual bool Load(cIGZPersistDBSerialRecord *rec, const tFmt_0097C995 *fmt);  // 0x0097D6D9
+	virtual bool Save(cIGZPersistDBSerialRecord *rec, uint32_t type);    // 0x0097D675
 
 	bool CheckBih_0097C995(const tBih_0097C995 *h);                                       // 0x0097C6F4
 	bool Conv4_0097C995(const tBih_0097C995 *h, const uint8_t *src);                      // 0x0097C71A
@@ -215,13 +138,13 @@ public:
 	bool Conv24_0097C995(const tBih_0097C995 *h, const uint8_t *src);                     // 0x0097C8D8
 	bool Fill24(const tBih_0097C995 *h, const uint8_t *src);                     // 0x0097C995
 	bool Fill32_0097C995(const tBih_0097C995 *h, const uint8_t *src);                     // 0x0097CA19
-	bool LoadRaw32_0097C995(cIGZPersistDBSerialRecord_0097C995 *rec, const tHdr3_0097C995 *h, const tFmt_0097C995 *fmt);   // 0x0097CA88
-	bool SaveBmp_0097C995(cIGZPersistDBSerialRecord_0097C995 *rec);                       // 0x0097CB63
+	bool LoadRaw32_0097C995(cIGZPersistDBSerialRecord *rec, const tHdr3_0097C995 *h, const tFmt_0097C995 *fmt);   // 0x0097CA88
+	bool SaveBmp_0097C995(cIGZPersistDBSerialRecord *rec);                       // 0x0097CB63
 	bool ConvertRows_0097C995(const tBih_0097C995 *h, const uint8_t *src);                // 0x0097D01C
-	bool LoadBmp_0097C995(cIGZPersistDBSerialRecord_0097C995 *rec, const tFmt_0097C995 *fmt);      // 0x0097D0C5
-	bool LoadType1_0097C995(cIGZPersistDBSerialRecord_0097C995 *rec, const tHdr5_0097C995 *h, const tFmt_0097C995 *fmt);   // 0x0097D21F
-	bool LoadType2_0097C995(cIGZPersistDBSerialRecord_0097C995 *rec, const tHdr5_0097C995 *h, const tFmt_0097C995 *fmt);   // 0x0097D345
-	bool SaveType2_0097C995(cIGZPersistDBSerialRecord_0097C995 *rec);                     // 0x0097D4A8
+	bool LoadBmp_0097C995(cIGZPersistDBSerialRecord *rec, const tFmt_0097C995 *fmt);      // 0x0097D0C5
+	bool LoadType1_0097C995(cIGZPersistDBSerialRecord *rec, const tHdr5_0097C995 *h, const tFmt_0097C995 *fmt);   // 0x0097D21F
+	bool LoadType2_0097C995(cIGZPersistDBSerialRecord *rec, const tHdr5_0097C995 *h, const tFmt_0097C995 *fmt);   // 0x0097D345
+	bool SaveType2_0097C995(cIGZPersistDBSerialRecord *rec);                     // 0x0097D4A8
 
 protected:
 	tBuf_0097C995 *buf;        // +0x1C

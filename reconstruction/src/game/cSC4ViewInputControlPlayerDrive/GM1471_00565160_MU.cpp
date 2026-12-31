@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 00565160
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -32,7 +33,6 @@ struct Wnd_00565160 { V16 V16 V1 V1 virtual void f88(Av_00565160 *); };
 struct Trk_00565160 { int Track(void *, int, int, int); };
 struct Cy_00565160 { char p[0xf10]; unsigned char level; };
 struct Ci_00565160 { V16 V16 V4 V1 V1 virtual Cy_00565160 *f98(); };
-struct Timer_00565160 { void Stop(); void Reset(); };
 bool __cdecl SetWinVis_00565160(void *, unsigned, bool, bool);
 bool __cdecl GetProp_00565160(void *, unsigned, unsigned *);
 SL_00565160 *__cdecl AEMS_00565160();
@@ -108,7 +108,7 @@ void S::Run(Occ_00565160 *occ, int)
         if (tr)
             F_00565160(int, 0x38) = tr->Track(m30->f14(), 6, 0, 0);
         av->f9c(m28);
-        Timer_00565160 *ti = &F_00565160(Timer_00565160, 0x48);
+        cRZTimer *ti = &F_00565160(cRZTimer, 0x48);
         ti->Stop();
         ti->Reset();
         Pause_00565160(false);

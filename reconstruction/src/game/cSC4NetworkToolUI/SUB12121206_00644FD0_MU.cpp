@@ -1,14 +1,15 @@
 #include <algorithm>
 #include <string>
 #include <vector>
+#include "cS3DVector3.h"
+#include "cIGZWinMgr.h"
+#include "cISC4City.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct g868e_Vec3_00644FD0 { float x, y, z; };
-struct g868e_Camera_00644FD0 { void GetDirection(g868e_Vec3_00644FD0*); bool Ground(int x, int y, g868e_Vec3_00644FD0* out); };
+struct g868e_Camera_00644FD0 { void GetDirection(cS3DVector3*); bool Ground(int x, int y, cS3DVector3* out); };
 struct g868e_ViewPort_00644FD0 { V4 V4 virtual g868e_Camera_00644FD0* GetCamera(); };
 extern float g868e_init_00644FD0;
 struct sGridCell_00645F50 {
@@ -33,17 +34,15 @@ struct g868e_Src_00644FD0 {
     virtual int Get46();                                  // +0xb8
 };
 struct cSoundPlayer_00645F50 { V4 V4 V1 V1 V1 virtual void PlaySound(int category, int sound, int a, int b, int c); };   // +0x2c
-struct cISC4City_00645F50 { V64 V16 V16 V4 V4 V1 V1 virtual void vfn_0x1a8(); };
-struct cIGZWinMgr_00646AC0 { V16 V1 V1 V1 virtual void FlushInputMessageQueue(); };                                                    // +0x4c
-cIGZWinMgr_00646AC0 *__cdecl RZGetWinMgr_00646AC0();    // 0x913C46
+cIGZWinMgr *__cdecl RZGetWinMgr_00646AC0();    // 0x913C46
 struct cTerrainView_00645F50 { V4 V4 V1 V1 virtual bool ShowGrid(bool show); };                                       // +0x28
 cTerrainView_00645F50 *__cdecl GetTerrainView_00645F50();    // 0x602160
 unsigned int __cdecl GetTickTime_00645F50();                 // 0x932A45
 bool __cdecl IsKeyDownNow_00645F50(int key);                 // 0x891AE4
-extern cISC4City_00645F50 *DAT_00b43cec;
+extern cISC4City *DAT_00b43cec;
 extern int DAT_00aa9014[];
 extern int DAT_00aa907c[];
-struct g868e_View_00644FD0 { V4 virtual g868e_ViewPort_00644FD0* GetViewPort(); V16 V4 V4 V4 V1 V1 V1 virtual bool Pick(int x, int y, g868e_Vec3_00644FD0* out, int z); };
+struct g868e_View_00644FD0 { V4 virtual g868e_ViewPort_00644FD0* GetViewPort(); V16 V4 V4 V4 V1 V1 V1 virtual bool Pick(int x, int y, cS3DVector3* out, int z); };
 struct g868e_Grid_00644FD0 { V4 V1 V1 virtual float CellSize(); virtual int Width(); virtual int Height(); };
 extern g868e_Grid_00644FD0* g868e_grid_00644FD0;
 struct g868e_Tool_00644FD0 {
@@ -79,7 +78,7 @@ struct g868e_Tool_00644FD0 {
   bool UpdateAnchorPoint(int sx, int sy, sGridCell_00645F50 *cell, float* outH, bool clamp, float planeH, float minH, float maxH);
 };
 #pragma code_seg(".text$00644FD0")
-static bool GetViewportPointIntersectionWithPlane_00644FD0(g868e_View_00644FD0* view, g868e_Vec3_00644FD0* out, int x, int y, float h)
+static bool GetViewportPointIntersectionWithPlane_00644FD0(g868e_View_00644FD0* view, cS3DVector3* out, int x, int y, float h)
 {
     if (view == 0)
         return false;
@@ -90,7 +89,7 @@ static bool GetViewportPointIntersectionWithPlane_00644FD0(g868e_View_00644FD0* 
         else {
             g868e_Camera_00644FD0* cam = vp->GetCamera();
             if (cam) {
-        g868e_Vec3_00644FD0 a, b;
+        cS3DVector3 a, b;
         a.z = 0; a.x = 0; b.z = 0; b.y = 0; b.x = 0; a.y = 1.0f;
         cam->GetDirection(&b);
         cam->GetDirection(&a);
@@ -109,7 +108,7 @@ bool g868e_Tool_00644FD0::UpdateAnchorPoint(int sx, int sy, sGridCell_00645F50 *
 {
     if (!view)
         return false;
-    g868e_Vec3_00644FD0 pos;
+    cS3DVector3 pos;
     pos.x = g868e_init_00644FD0;
     pos.y = g868e_init_00644FD0;
     pos.z = g868e_init_00644FD0;
@@ -124,7 +123,7 @@ bool g868e_Tool_00644FD0::UpdateAnchorPoint(int sx, int sy, sGridCell_00645F50 *
                 h = maxH;
             else
                 goto done;
-            g868e_Vec3_00644FD0 t;
+            cS3DVector3 t;
             if (!GetViewportPointIntersectionWithPlane_00644FD0(view, &t, sx, sy, h))
                 return false;
             pos = t;
@@ -134,7 +133,7 @@ bool g868e_Tool_00644FD0::UpdateAnchorPoint(int sx, int sy, sGridCell_00645F50 *
     {
         if (!clamp)
             return false;
-        g868e_Vec3_00644FD0 t;
+        cS3DVector3 t;
         if (GetViewportPointIntersectionWithPlane_00644FD0(view, &t, sx, sy, planeH))
             pos = t;
         else
@@ -181,7 +180,7 @@ bool g868e_Tool_00644FD0::OnMouseDownL(int x, int y, unsigned int modifiers)
         field_0x64 = -1;
         field_0x70 = -1.0f;
         field_0x6c = 0;
-        DAT_00b43cec->vfn_0x1a8();
+        DAT_00b43cec->UIIncreaseLockCount();
         src->BeginPlacement();
         if (soundPlayer) {
             int sound = DAT_00aa9014[networkType];

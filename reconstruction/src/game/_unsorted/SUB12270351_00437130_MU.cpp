@@ -2,107 +2,17 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZIStream.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4Automaton.h"
+#include "cISC4MySim.h"
+#include "cISC4Occupant.h"
 
 // smart pointer with the copy operations that the location records use
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &src) : p(src.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &src)
-	{
-		if (this != &src)
-			*this = src.p;
-		return *this;
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (p != q)
-		{
-			if (q)
-				q->AddRef();
-			T *old = p;
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	// for an out-parameter: releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
 
-	T *p;
-};
-
-class cIGZOStream_00437130;
-class cIGZIStream_00437130 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_00437130(int8_t &v) = 0;
-	virtual bool GetUint8_00437130(uint8_t &v) = 0;
-	virtual bool GetSint16_00437130(int16_t &v) = 0;
-	virtual bool GetUint16_00437130(uint16_t &v) = 0;
-	virtual bool GetSint32_00437130(int32_t &v) = 0;     // 0x20
-	virtual bool GetUint32_00437130(uint32_t &v) = 0;
-	virtual bool GetSint64_00437130(int64_t &v) = 0;
-	virtual bool GetUint64_00437130(uint64_t &v) = 0;
-	virtual bool GetFloat32_00437130(float &v) = 0;
-	virtual bool GetFloat64_00437130(double &v) = 0;
-	virtual bool GetRZCharStr_00437130(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_00437130(cIGZString &s) = 0;   // 0x3c
-	virtual bool GetGZSerializable_00437130(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_00437130(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;                // 0x48
-};
-class cIGZSerializable_00437130 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_00437130 &out) = 0;
-	virtual bool Read(cIGZIStream_00437130 &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-class cIGZMessage2_00437130;
-class cIGZMessageTarget2_00437130 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_00437130 *message) = 0;
-};
-class cRZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	uint32_t refCount;   // 0x04
-};
-class cISC4Occupant_00437130 : public cIGZUnknown
-{
-};
-class cISC4MySim_00437130 : public cIGZUnknown
-{
-};
 class cISC4MySimVehicle_00437130 : public cIGZUnknown   // interface 0x681bd53a
 {
 };
@@ -136,7 +46,7 @@ struct cCell_00437130
 // where a commute starts or ends; copied member by member (0x00425890)
 struct cLocation_00437130
 {
-	cRZAutoRefCount<cISC4Occupant_00437130> occupant;   // 0x00
+	cRZAutoRefCount<cISC4Occupant> occupant;   // 0x00
 	float x;                                   // 0x04
 	float z;                                   // 0x08
 	cCell_00437130 cell;                                // 0x0c
@@ -152,22 +62,15 @@ struct cLocation_00437130
 		x = -16.0f;
 		z = -16.0f;
 	}
-	bool Read(cIGZIStream_00437130 &in);                // 0x00431590
+	bool Read(cIGZIStream &in);                // 0x00431590
 };
 
-class cISC4Automaton_00437130 : public cIGZUnknown   // interface 0xa9b40f05
-{
-public:
-	virtual void vfn_0x0c_00437130(); virtual void vfn_0x10_00437130(); virtual void vfn_0x14_00437130(); virtual void vfn_0x18_00437130(); virtual void vfn_0x1c_00437130(); virtual void vfn_0x20_00437130(); virtual void vfn_0x24_00437130(); virtual void vfn_0x28_00437130(); virtual void vfn_0x2c_00437130(); virtual void vfn_0x30_00437130(); virtual void vfn_0x34_00437130(); virtual void vfn_0x38_00437130(); virtual void vfn_0x3c_00437130(); virtual void vfn_0x40_00437130(); virtual void vfn_0x44_00437130(); virtual void vfn_0x48_00437130(); virtual void vfn_0x4c_00437130(); virtual void vfn_0x50_00437130(); virtual void vfn_0x54_00437130(); virtual void vfn_0x58_00437130(); virtual void vfn_0x5c_00437130(); virtual void vfn_0x60_00437130(); virtual void vfn_0x64_00437130(); virtual void vfn_0x68_00437130(); virtual void vfn_0x6c_00437130(); virtual void vfn_0x70_00437130(); virtual void vfn_0x74_00437130(); virtual void vfn_0x78_00437130(); 
-	virtual bool CheckAutomataFlag(uint32_t flag);   // +0x7c
-};
-
-class cSC4MySimDispatch_00437130 : public cRZUnknown, public cIGZMessageTarget2_00437130, public cIGZSerializable_00437130
+class cSC4MySimDispatch_00437130 : public cRZUnknown, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	enum eState_00437130 { kStateNone, kStateTravelling = 2 };   // read through an int32_t, so not an integer member; other values unknown
 
-	virtual bool Read(cIGZIStream_00437130 &in);
+	virtual bool Read(cIGZIStream &in);
 
 	void SendChange_00437130(uint32_t property, int32_t oldValue, int32_t newValue, int32_t extra);   // 0x00431A30
 	void FinishTrip_00437130();                               // 0x004320D0, name inferred
@@ -198,11 +101,11 @@ public:
 	cLocation_00437130 home;                                  // 0x84
 	cLocation_00437130 destination;                           // 0xac
 	cLocation_00437130 field_0xd4;
-	cRZAutoRefCount<cISC4Occupant_00437130> field_0xfc;
+	cRZAutoRefCount<cISC4Occupant> field_0xfc;
 	int32_t field_0x100;
 	cRZString field_0x104;
-	cRZAutoRefCount<cISC4Occupant_00437130> traveler;         // 0x118
-	cRZAutoRefCount<cISC4MySim_00437130> mySim;               // 0x11c
+	cRZAutoRefCount<cISC4Occupant> traveler;         // 0x118
+	cRZAutoRefCount<cISC4MySim> mySim;               // 0x11c
 	cRZAutoRefCount<cISC4MySimVehicle_00437130> vehicle;      // 0x120
 	void *picker;                                    // 0x124
 	std::deque<SwitchPathSegment_00437130> path;              // 0x128
@@ -237,7 +140,7 @@ bool cSC4MySimDispatch_00437130::GoTo(cLocation_00437130 &target)
 	{
 		locations.clear();
 		destination = location;
-		cRZAutoRefCount<cISC4Automaton_00437130> automaton;
+		cRZAutoRefCount<cISC4Automaton> automaton;
 		bool isMoving = traveler && traveler->QueryInterface(0xa9b40f05, reinterpret_cast<void **>(&automaton.p)) && automaton->CheckAutomataFlag(1);
 		if (!isMoving)
 		{

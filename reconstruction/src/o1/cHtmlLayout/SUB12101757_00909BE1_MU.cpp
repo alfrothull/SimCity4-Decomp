@@ -6,7 +6,6 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZRect.h"
-#include "cIGZFont.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
@@ -75,6 +74,60 @@ struct cRect2_00909BE1
 	char Width() const { return r - l; }
 };
 
+class cFontV_00909BE1
+{
+public:
+	virtual void s0_00909BE1();
+	virtual void s1();
+	virtual void s2();
+	virtual void s3_00909BE1();
+	virtual void s4_00909BE1();
+	virtual void s5_00909BE1();
+	virtual void s6_00909BE1();
+	virtual void s7_00909BE1();
+	virtual void s8_00909BE1();
+	virtual void s9_00909BE1();
+	virtual void s10_00909BE1();
+	virtual void s11_00909BE1();
+	virtual void s12_00909BE1();
+	virtual void s13_00909BE1();
+	virtual void s14_00909BE1();
+	virtual void s15_00909BE1();
+	virtual void s16_00909BE1();
+	virtual void s17_00909BE1();
+	virtual void s18_00909BE1();
+	virtual void s19_00909BE1();
+	virtual void s20_00909BE1();
+	virtual void s21_00909BE1();
+	virtual void s22_00909BE1();
+	virtual void s23_00909BE1();
+	virtual void s24_00909BE1();
+	virtual void s25_00909BE1();
+	virtual void s26_00909BE1();
+	virtual void s27_00909BE1();
+	virtual void s28_00909BE1();
+	virtual void s29_00909BE1();
+	virtual void s30_00909BE1();
+	virtual void s31_00909BE1();
+	virtual void s32_00909BE1();
+	virtual void s33_00909BE1();
+	virtual void s34_00909BE1();
+	virtual void s35_00909BE1();
+	virtual void s36_00909BE1();
+	virtual void s37_00909BE1();
+	virtual void s38_00909BE1();
+	virtual void s39_00909BE1();
+	virtual void s40_00909BE1();
+	virtual int MeasureFit(const char *s, int len, int width, int, int);   // +0xA4
+	virtual int MeasureBreak(const char *s, int len, int width, void *out);   // +0xA8
+	virtual void t43_00909BE1();
+	virtual void t44_00909BE1();
+	virtual void t45_00909BE1();
+	virtual void t46_00909BE1();
+	virtual void t47_00909BE1();
+	virtual int MeasureLen(const char *s, int len);   // +0xC0
+};
+
 class cHtmlLayout_00909BE1
 {
 public:
@@ -82,7 +135,7 @@ public:
 	int f0, f4;
 	std::string text;      // +8
 	int f14;
-	cIGZFont *font;          // +0x18
+	cFontV_00909BE1 *font;          // +0x18
 	int f1c;
 	bool pre;              // +0x20
 	int f24;
@@ -111,10 +164,10 @@ bool cHtmlLayout_00909BE1::Measure(int width, int *out, bool allowBreak)
         *out = 0;
         for (;;)
         {
-            fit = font->CalculateWordsToFitInWidth(p, remaining, width, 0, 0);
+            fit = font->MeasureFit(p, remaining, width, 0, 0);
             if (fit != 0)
             {
-                int w = font->GetStringWidth(p, fit);
+                int w = font->MeasureLen(p, fit);
                 *out = w;
                 if (w > width)
                     *out = width;
@@ -122,8 +175,8 @@ bool cHtmlLayout_00909BE1::Measure(int width, int *out, bool allowBreak)
             }
             if (!allowBreak)
                 break;
-            uint32_t bw;
-            fit = font->CalculateCharsToFitInWidth(p, remaining, width, &bw);
+            long bw;
+            fit = font->MeasureBreak(p, remaining, width, (int *)&bw);
             if (fit != 0)
             {
                 *out = std::min<int>(bw, width);

@@ -1,48 +1,25 @@
 //@@block 006FE0F0
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
-struct cS3DVector2_006FE0F0
-{
-	float x, y;
-	cS3DVector2_006FE0F0(float newX, float newY) : x(newX), y(newY) {}
-	cS3DVector2_006FE0F0(const cS3DVector2_006FE0F0 &other) : x(other.x), y(other.y) {}
-};
-typedef std::vector<cS3DVector2_006FE0F0> tCurvePoints_006FE0F0;
-class cISCProperty_006FE0F0;
+#include "SC4Point.h"
+#include "cISC4Ordinance.h"
+#include "cISC4OrdinanceSimulator.h"
+#include "cISCPropertyHolder.h"
+
+typedef std::vector<SC4Point<float> > tCurvePoints_006FE0F0;
+class cISCProperty;
 class cSC4ResponseCurve_006FE0F0
 {
 public:
 	cSC4ResponseCurve_006FE0F0();                                              // 0x007D0410
 	uint32_t SetResponseCurveData(const tCurvePoints_006FE0F0 &newPoints);     // 0x005F4480
-	uint32_t SetResponseCurveData(cISCProperty_006FE0F0 *property);            // 0x005F4620
+	uint32_t SetResponseCurveData(cISCProperty *property);            // 0x005F4620
 private:
 	tCurvePoints_006FE0F0 points;
 	int i0x0c;
 };
-struct cISCPropertyHolder_006FE0F0
-{
-	virtual void vfn_0x00_006FE0F0(); virtual void vfn_0x04_006FE0F0(); virtual void vfn_0x08_006FE0F0(); virtual void vfn_0x0c_006FE0F0(); virtual void vfn_0x10_006FE0F0();
-	virtual void vfn_0x14_006FE0F0(); virtual void vfn_0x18_006FE0F0(); virtual void vfn_0x1c_006FE0F0(); virtual void vfn_0x20_006FE0F0();
-	virtual cISCProperty_006FE0F0 *GetProperty(uint32_t id);                   // +0x24
-};
-struct cISC4Ordinance_006FE0F0
-{
-	virtual void vfn_0x00_006FE0F0(); virtual void vfn_0x04_006FE0F0(); virtual void vfn_0x08_006FE0F0(); virtual void vfn_0x0c_006FE0F0(); virtual void vfn_0x10_006FE0F0(); virtual void vfn_0x14_006FE0F0(); virtual void vfn_0x18_006FE0F0(); virtual void vfn_0x1c_006FE0F0();
-	virtual void vfn_0x20_006FE0F0(); virtual void vfn_0x24_006FE0F0(); virtual void vfn_0x28_006FE0F0(); virtual void vfn_0x2c_006FE0F0(); virtual void vfn_0x30_006FE0F0(); virtual void vfn_0x34_006FE0F0(); virtual void vfn_0x38_006FE0F0(); virtual void vfn_0x3c_006FE0F0();
-	virtual cISCPropertyHolder_006FE0F0 *GetMiscProperties();                   // +0x40
-};
-struct cISC4OrdinanceSimulator_006FE0F0
-{
-	virtual void vfn_0x00_006FE0F0(); virtual void vfn_0x04_006FE0F0(); virtual void vfn_0x08_006FE0F0(); virtual void vfn_0x0c_006FE0F0(); virtual void vfn_0x10_006FE0F0(); virtual void vfn_0x14_006FE0F0(); virtual void vfn_0x18_006FE0F0(); virtual void vfn_0x1c_006FE0F0();
-	virtual void vfn_0x20_006FE0F0(); virtual void vfn_0x24_006FE0F0(); virtual void vfn_0x28_006FE0F0(); virtual void vfn_0x2c_006FE0F0(); virtual void vfn_0x30_006FE0F0(); virtual void vfn_0x34_006FE0F0();
-	virtual uint32_t GetOrdinanceOnCount();                                // +0x38
-	virtual void GetOrdinanceOnArray(uint32_t *ids, uint32_t *count);        // +0x3c
-	virtual void vfn_0x40_006FE0F0(); virtual void vfn_0x44_006FE0F0(); virtual void vfn_0x48_006FE0F0(); virtual void vfn_0x4c_006FE0F0();
-	virtual cISC4Ordinance_006FE0F0 *GetOrdinanceByID(uint32_t id);            // +0x50
-};
-extern cISC4OrdinanceSimulator_006FE0F0 *gOrdinanceSimulator_006FE0F0;                  // 0x00B43D90
-bool GetPropertyValue_006FE0F0(cISCPropertyHolder_006FE0F0 *properties, uint32_t id, float &value);   // 0x005FD4F0
+extern cISC4OrdinanceSimulator *gOrdinanceSimulator_006FE0F0;                  // 0x00B43D90
+bool GetPropertyValue_006FE0F0(cISCPropertyHolder *properties, uint32_t id, float &value);   // 0x005FD4F0
 struct tOrdinanceEffect_006FE0F0
 {
 	float factor;                     // +0x00
@@ -93,25 +70,25 @@ public:
 #pragma code_seg(".text$006FE0F0")
 void cSC4ResidentialSimulator_006FE0F0::GetOrdinanceEffects(tEffectList_006FE0F0 *capacityEffects, tEffectList_006FE0F0 *fundingEffects)
 {
-	cISC4OrdinanceSimulator_006FE0F0 *simulator = gOrdinanceSimulator_006FE0F0;
+	cISC4OrdinanceSimulator *simulator = gOrdinanceSimulator_006FE0F0;
 	cActiveOrdinanceIds_006FE0F0 activeIds;
 	uint32_t count = simulator->GetOrdinanceOnCount();
 	uint32_t *ids = activeIds.Allocate(count);
 	tOrdinanceEffect_006FE0F0 capacityEffect;
 	tOrdinanceEffect_006FE0F0 fundingEffect;
 	tCurvePoints_006FE0F0 points;
-	points.push_back(cS3DVector2_006FE0F0(0.0f, 100.0f));
-	points.push_back(cS3DVector2_006FE0F0(100.0f, 100.0f));
-	simulator->GetOrdinanceOnArray(ids, &count);
+	points.push_back(SC4Point<float>(0.0f, 100.0f));
+	points.push_back(SC4Point<float>(100.0f, 100.0f));
+	simulator->GetOrdinanceOnArray(ids, count);
 	for (uint32_t i = 0; i < count; ++i)
 	{
-		cISC4Ordinance_006FE0F0 *ordinance = simulator->GetOrdinanceByID(ids[i]);
+		cISC4Ordinance *ordinance = simulator->GetOrdinanceByID(ids[i]);
 		if (ordinance && ordinance->GetMiscProperties())
 		{
 			float factor;
 			float percent;
 			bool anySet;
-			cISCProperty_006FE0F0 *property;
+			cISCProperty *property;
 			anySet = false;
 			fundingEffect.factor = 1.0f;
 			fundingEffect.curve0x04.SetResponseCurveData(points);

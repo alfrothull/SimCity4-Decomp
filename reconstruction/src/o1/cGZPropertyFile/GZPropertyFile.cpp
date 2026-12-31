@@ -8,13 +8,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
 
 struct cGZPropertyHeader
 {

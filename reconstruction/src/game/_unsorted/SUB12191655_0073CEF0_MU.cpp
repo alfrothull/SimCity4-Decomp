@@ -1,4 +1,5 @@
-struct Position { float x,y,z; };
+#include "cS3DVector3.h"
+
 struct CityGrid_0073CEF0 {
     virtual void v000_0073CEF0();
     virtual void v004_0073CEF0();
@@ -109,11 +110,11 @@ struct WaterBase_0073CEF0 {
     virtual bool v20_0073CEF0(int a, int b, int c, void* d) const;
 };
 struct cSTESurfaceWater_0073CEF0 : WaterBase_0073CEF0 {
-    bool IsNavigable(Position p, int flags, void* lot) const;
+    bool IsNavigable(cS3DVector3 p, int flags, void* lot) const;
 };
 extern CityGrid_0073CEF0 *DAT_00b43cec_0073CEF0;
 #pragma code_seg(".text$0073CEF0")
-bool cSTESurfaceWater_0073CEF0::IsNavigable(Position p, int flags, void* lot) const
+bool cSTESurfaceWater_0073CEF0::IsNavigable(cS3DVector3 p, int flags, void* lot) const
 {
     int column, row;
     DAT_00b43cec_0073CEF0->v17c(p.x, p.z, &column, &row);

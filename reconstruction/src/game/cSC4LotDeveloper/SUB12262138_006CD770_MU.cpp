@@ -1,7 +1,7 @@
 //@@block 006CD770
 #include <list>
-
-typedef unsigned int uint32_t;
+#include "cISC4LotManager.h"
+#include "cISC4Simulator.h"
 
 __int64 ReadTimeStamp_006CD770();	// rdtsc, expanded in the binary
 extern float DAT_00b0a83c_006CD770;	// processor ticks per millisecond
@@ -101,39 +101,7 @@ struct cLotCursor_006CD770
 	std::list<Lot_006C3B10_006CD770 *> *lots;
 };
 
-struct cISC4LotManager_006CD770
-{
-	virtual void vfn_0x00_006CD770();
-	virtual void vfn_0x04_006CD770();
-	virtual void vfn_0x08_006CD770();
-	virtual void vfn_0x0c_006CD770();
-	virtual void vfn_0x10_006CD770();
-	virtual void vfn_0x14_006CD770();
-	virtual void vfn_0x18_006CD770();
-	virtual void vfn_0x1c_006CD770();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24_006CD770();
-	virtual void vfn_0x28_006CD770();
-	virtual void vfn_0x2c_006CD770();
-	virtual void vfn_0x30_006CD770();
-	virtual void vfn_0x34_006CD770();
-	virtual void vfn_0x38_006CD770();
-	virtual cLotCursor_006CD770 *CreateLotCursor();
-	virtual int GetLotCount();
-};
-struct cISC4Simulator_006CD770
-{
-	virtual void vfn_0x00_006CD770();
-	virtual void vfn_0x04_006CD770();
-	virtual void vfn_0x08_006CD770();
-	virtual void vfn_0x0c_006CD770();
-	virtual void vfn_0x10_006CD770();
-	virtual void vfn_0x14_006CD770();
-	virtual void vfn_0x18_006CD770();
-	virtual void vfn_0x1c_006CD770();
-	virtual uint32_t vfn_0x20();
-};
-extern cISC4Simulator_006CD770 *DAT_00b43d5c_006CD770;
+extern cISC4Simulator *DAT_00b43d5c_006CD770;
 extern bool DAT_00b49ae9_006CD770;
 
 class cSC4LotDeveloper_006CD770
@@ -145,7 +113,7 @@ public:
 	enum { kStart = 0, kRunning = 1, kFinished = 3 };
 
 	char pad_0x00[0x24];
-	cISC4LotManager_006CD770 *mLotManager;
+	cISC4LotManager *mLotManager;
 	char pad_0x28[0x5d - 0x28];
 	bool mFlag_0x5d;	// 0x5d and 0x5e are requests for the next pass, copied to 0xb8 and 0xb9
 	bool mFlag_0x5e;
@@ -167,7 +135,7 @@ bool cSC4LotDeveloper_006CD770::DoDailySimulation()
 	case kStart:
 	case kFinished:
 		if (mCursor == 0)
-			mCursor = mLotManager->CreateLotCursor();
+			mCursor = reinterpret_cast<cLotCursor_006CD770 *>(mLotManager->GetSafeLotIterator());
 		else if (mCursor->lots != 0)
 			mCursor->position = mCursor->lots->begin();
 		if (mLotManager->GetLotCount() <= 0)
@@ -177,7 +145,7 @@ bool cSC4LotDeveloper_006CD770::DoDailySimulation()
 		mFlag_0xb9 = mFlag_0x5e;
 		mFlag_0x5e = false;
 		mFlag_0x5d = false;
-		mFlag_0xba = DAT_00b43d5c_006CD770->vfn_0x20() > mField_0x60;
+		mFlag_0xba = DAT_00b43d5c_006CD770->GetSimDateNumber() > mField_0x60;
 		mState = kRunning;
 		// fall through
 	case kRunning:

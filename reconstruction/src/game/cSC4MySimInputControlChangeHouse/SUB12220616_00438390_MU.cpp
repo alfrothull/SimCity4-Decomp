@@ -1,49 +1,17 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "cISC4App.h"
+#include "cISC4City.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_00438390(n) virtual void vfn_0x##n();
 #define SLOT4_00438390(n) SLOT_00438390(n##0) SLOT_00438390(n##4) SLOT_00438390(n##8) SLOT_00438390(n##c)
 
 // reference-counted interface pointer
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(T *object)       // also out of line at 0x5447B0
-	{
-		T *old = p;
-		if (object != old)
-		{
-			if (object)
-				object->AddRef();
-			p = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	void **AsPPVoid()                           // also out of line at 0x4F20A0
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return reinterpret_cast<void **>(&p);
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
 class cIGZBuffer;
 class cSLBuffer_00438390
 {
@@ -73,21 +41,6 @@ public:
 	SLOT_00438390(110) SLOT_00438390(114)
 	virtual void vfn_0x118();
 };
-class cIGZWin : public cIGZUnknown
-{
-public:
-	SLOT_00438390(c) SLOT4_00438390(1) SLOT_00438390(20) SLOT_00438390(24) SLOT_00438390(28)
-	virtual cIGZWin *GetParentWin();                                           // +0x2c
-	SLOT4_00438390(3) SLOT4_00438390(4) SLOT4_00438390(5) SLOT4_00438390(6) SLOT4_00438390(7) SLOT_00438390(80) SLOT_00438390(84) SLOT_00438390(88)
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);               // +0x8c
-	SLOT_00438390(90)
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);         // +0x94
-	SLOT_00438390(98) SLOT_00438390(9c) SLOT_00438390(a0)
-	virtual int GetW();                                                        // +0xa4
-	virtual int GetH();                                                        // +0xa8
-	SLOT_00438390(ac) SLOT4_00438390(b) SLOT4_00438390(c) SLOT4_00438390(d) SLOT4_00438390(e) SLOT4_00438390(f) SLOT4_00438390(10)
-	virtual void SetFlag(uint32_t flag, bool value);                           // +0x110
-};
 class cIGZWinOwner_00438390 : public cIGZUnknown      // window implementation with an embedded cIGZWin
 {
 public:
@@ -101,7 +54,7 @@ public:
 };
 cIGZService5A4_00438390 *RZGetService000005A4_00438390();                                            // 0x913C46
 bool CreateWindowFromKey_00438390(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id, uint32_t iid, void **object);   // 0x5F9480
-// (method names here and in cISC4App_00438390 are guesses from their use)
+// (method names here and in cISC4App are guesses from their use)
 class cSC4MySim_00438390
 {
 public:
@@ -117,22 +70,9 @@ public:
 	char pad_0x04[0xb4];
 	cSC4MySim_00438390 sim;                   // +0xb8
 };
-class cISC4MySimAgent_00438390 : public cIGZUnknown {};
-class cISC4City_00438390 : public cIGZUnknown
-{
-public:
-	SLOT_00438390(c) SLOT4_00438390(1) SLOT4_00438390(2) SLOT4_00438390(3) SLOT4_00438390(4) SLOT4_00438390(5) SLOT4_00438390(6) SLOT4_00438390(7) SLOT4_00438390(8) SLOT4_00438390(9) SLOT4_00438390(a) SLOT4_00438390(b) SLOT4_00438390(c) SLOT4_00438390(d) SLOT4_00438390(e) SLOT4_00438390(f) SLOT4_00438390(10)
-	SLOT_00438390(110) SLOT_00438390(114) SLOT_00438390(118)
-	virtual cISC4MySimAgent_00438390 *vfn_0x11c();
-};
-extern cISC4City_00438390 *gCity_00438390;                                                           // 0xB43CEC
-class cISC4App_00438390 : public cIGZUnknown
-{
-public:
-	SLOT_00438390(c) SLOT4_00438390(1) SLOT4_00438390(2) SLOT4_00438390(3) SLOT4_00438390(4) SLOT4_00438390(5) SLOT4_00438390(6) SLOT4_00438390(7) SLOT4_00438390(8) SLOT4_00438390(9) SLOT4_00438390(a) SLOT4_00438390(b) SLOT4_00438390(c) SLOT4_00438390(d) SLOT4_00438390(e) SLOT_00438390(f0)
-	virtual void GetMySimDirectory(cIGZString &path);                          // +0xf4
-};
-extern cISC4App_00438390 *gSC4App_00438390;                                                          // 0xB43C94
+class cISC4MySimAgentSimulator : public cIGZUnknown {};
+extern cISC4City *gCity_00438390;                                                           // 0xB43CEC
+extern cISC4App *gSC4App_00438390;                                                          // 0xB43C94
 
 class cSC4MySimInputControlChangeHouse_00438390
 {
@@ -145,7 +85,7 @@ public:
 	char pad_0x20[8];
 	cRZAutoRefCount<cSC4MySimOccupant_00438390> mySim;        // +0x28
 	char pad_0x2c[8];
-	cRZAutoRefCount<cISC4MySimAgent_00438390> agent;          // +0x34
+	cRZAutoRefCount<cISC4MySimAgentSimulator> agent;          // +0x34
 	char pad_0x38[4];
 	cRZAutoRefCount<cIGZWinOwner_00438390> window;            // +0x3c
 	cRZAutoRefCount<cIGZWin> pictureWindow;          // +0x40
@@ -158,7 +98,7 @@ bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 
 	if (Init())
 	{
 		mySim = occupant;
-		agent = gCity_00438390->vfn_0x11c();
+		agent = gCity_00438390->GetMySimAgentSimulator();
 		RZGetService000005A4_00438390()->vfn_0x94(view->AsWin());
 		if (!window)
 		{

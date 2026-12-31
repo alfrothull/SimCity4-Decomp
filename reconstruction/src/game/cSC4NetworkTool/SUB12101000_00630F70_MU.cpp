@@ -1,24 +1,9 @@
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
+
 extern "C" double acos(double);
 #pragma intrinsic(sqrt, acos)
 extern const float DAT_00b0a18c_00630F70;
-struct V3_00630F70 {
-    float x, y, z;
-    V3_00630F70() {}
-    V3_00630F70(float a, float b, float c) : x(a), y(b), z(c) {}
-    V3_00630F70(const V3_00630F70& o) : x(o.x), y(o.y), z(o.z) {}
-    V3_00630F70& operator=(const V3_00630F70& o) { x = o.x; y = o.y; z = o.z; return *this; }
-#ifdef NRVO
-    V3_00630F70 operator-(const V3_00630F70& o) const { V3_00630F70 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
-    V3_00630F70 operator*(float f) const { V3_00630F70 r; r.x = x * f; r.y = y * f; r.z = z * f; return r; }
-#else
-    V3_00630F70 operator-(const V3_00630F70& o) const { return V3_00630F70(x - o.x, y - o.y, z - o.z); }
-    V3_00630F70 operator*(float f) const { return V3_00630F70(x * f, y * f, z * f); }
-#endif
-    V3_00630F70 operator+(const V3_00630F70& o) const { return V3_00630F70(x + o.x, y + o.y, z + o.z); }
-    V3_00630F70& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-};
-typedef V3_00630F70 G7V_00630F70;
+typedef cS3DVector3 G7V_00630F70;
 extern const float DAT_00b0b55c_00630F70;
 void G7Call_00630F70(int a, int b, int c, G7V_00630F70 *p, G7V_00630F70 *q, int d, int e);
 #pragma code_seg(".text$00630F70")

@@ -1,35 +1,29 @@
 //@@block 005EE9C0
 #include <string>
 #include "cRZString.h"
-
+#include "cISC4VisualEffect.h"
 
 class cISCPropertyHolder_005EE9C0;
-class cISC4VisualEffect_005EE9C0 {
-public:
-    virtual unsigned long QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
 
 class cISC4VisualEffectManager_005EE9C0 {
 public:
     virtual void v0_005EE9C0(); virtual void v1_005EE9C0(); virtual void v2_005EE9C0(); virtual void v3(); virtual void v4(); virtual void v5_005EE9C0();
-    virtual bool CreateEffectByID(unsigned long type, unsigned long id, cISC4VisualEffect_005EE9C0 **out);   // +0x18
-    virtual bool CreateEffectByName(const char *name, cISC4VisualEffect_005EE9C0 **out);                       // +0x1c
+    virtual bool CreateEffectByID(unsigned long type, unsigned long id, cISC4VisualEffect **out);   // +0x18
+    virtual bool CreateEffectByName(const char *name, cISC4VisualEffect **out);                       // +0x1c
 };
 extern cISC4VisualEffectManager_005EE9C0 *gVisualEffectManager_005EE9C0;
 
 struct EffectRef_005EE9C0 {
-    cISC4VisualEffect_005EE9C0 *p;
+    cISC4VisualEffect *p;
     void Reset()
     {
         if (p) {
-            cISC4VisualEffect_005EE9C0 *t = p;
+            cISC4VisualEffect *t = p;
             p = 0;
             t->Release();
         }
     }
-    cISC4VisualEffect_005EE9C0 **AsPPObj() { Reset(); return &p; }
+    cISC4VisualEffect **AsPPObj() { Reset(); return &p; }
 };
 
 bool __cdecl GetPropertyValue_005EE9C0(cISCPropertyHolder_005EE9C0 *h, unsigned long id, cRZString &out);

@@ -1,7 +1,9 @@
 // cSC4ZoneDeveloper_00729F90 (00731F60): when a street is placed next to the end of another one, draws the piece that joins them.
 #include "cRZAutoRefCount.h"
-
-typedef unsigned int uint32_t;
+#include "cISC4NetworkOccupant.h"
+#include "cISC4NetworkTool.h"
+#include "cISC4Occupant.h"
+#include "gzcom.h"
 
 struct SC4CellRect_00729F90 { int left, top, right, bottom; };
 
@@ -14,105 +16,23 @@ enum
 	kNetworkDirtRoad = 11
 };
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
-class cISC4Occupant_00729F90 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00729F90();
-	virtual void vfn_0x10_00729F90();
-	virtual void vfn_0x14_00729F90();
-	virtual void vfn_0x18_00729F90();
-	virtual void vfn_0x1c_00729F90();
-	virtual void vfn_0x20_00729F90();
-	virtual void vfn_0x24_00729F90();
-	virtual void vfn_0x28_00729F90();
-	virtual void GetBoundingCityCells(SC4CellRect_00729F90 *cells);   // 0x2c
-};
-
-class cISC4NetworkOccupant_00729F90 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00729F90();
-	virtual void vfn_0x10_00729F90();
-	virtual void vfn_0x14_00729F90();
-	virtual void vfn_0x18_00729F90();
-	virtual void vfn_0x1c_00729F90();
-	virtual void vfn_0x20_00729F90();
-	virtual void vfn_0x24_00729F90();
-	virtual void vfn_0x28_00729F90();
-	virtual void vfn_0x2c_00729F90();
-	virtual void vfn_0x30_00729F90();
-	virtual void vfn_0x34_00729F90();
-	virtual void vfn_0x38_00729F90();
-	virtual void vfn_0x3c_00729F90();
-	virtual void vfn_0x40_00729F90();
-	virtual bool vfn_0x44();
-	virtual void vfn_0x48_00729F90();
-	virtual void vfn_0x4c_00729F90();
-	virtual void vfn_0x50_00729F90();
-	virtual void vfn_0x54_00729F90();
-	virtual bool IsOfType(int type);             // 0x58
-	virtual void vfn_0x5c_00729F90();
-	virtual void vfn_0x60_00729F90();
-	virtual void vfn_0x64_00729F90();
-	virtual void vfn_0x68_00729F90();
-	virtual void vfn_0x6c_00729F90();
-	virtual void vfn_0x70_00729F90();
-	virtual void vfn_0x74_00729F90();
-	virtual void vfn_0x78_00729F90();
-	virtual void vfn_0x7c_00729F90();
-	virtual void vfn_0x80_00729F90();
-	virtual void vfn_0x84_00729F90();
-	virtual void vfn_0x88_00729F90();
-	virtual void vfn_0x8c_00729F90();
-	virtual void vfn_0x90_00729F90();
-	virtual void vfn_0x94_00729F90();
-	virtual void vfn_0x98_00729F90();
-	virtual void vfn_0x9c_00729F90();
-	virtual void vfn_0xa0_00729F90();
-	virtual void vfn_0xa4_00729F90();
-	virtual void vfn_0xa8_00729F90();
-	virtual void vfn_0xac_00729F90();
-	virtual void vfn_0xb0_00729F90();
-	virtual void vfn_0xb4_00729F90();
-	virtual void vfn_0xb8_00729F90();
-	virtual bool ConnectsToNeighbor(int side, int type);      // 0xbc
-};
-
-class cISC4NetworkTool_00729F90 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00729F90();
-	virtual void vfn_0x10_00729F90();
-	virtual void vfn_0x14_00729F90();
-	virtual void vfn_0x18_00729F90();
-	virtual bool PlaceNetworkOccupants(int fromX, int fromY, int toX, int toY, int, int, int, int);   // 0x1c
-};
-
 extern bool DAT_00b4b391_00729F90;   // all four types join, not only streets and dirt roads
 
 class cSC4ZoneDeveloper_00729F90
 {
 public:
-	void ConnectStreets(cISC4Occupant_00729F90 *occupant);
-	cISC4NetworkOccupant_00729F90 *GetNetwork_00729F90(int x, int y, uint32_t types);   // 0x0072FCA0
+	void ConnectStreets(cISC4Occupant *occupant);
+	cISC4NetworkOccupant *GetNetwork_00729F90(int x, int y, uint32_t types);   // 0x0072FCA0
 
 private:
 	char pad_0x00[0x44];
-	cISC4NetworkTool_00729F90 *mDirtRoadTool;   // +0x44
-	cISC4NetworkTool_00729F90 *mStreetTool;     // +0x48
-	cISC4NetworkTool_00729F90 *mRoadTool;       // +0x4C
+	cISC4NetworkTool *mDirtRoadTool;   // +0x44
+	cISC4NetworkTool *mStreetTool;     // +0x48
+	cISC4NetworkTool *mRoadTool;       // +0x4C
 };
 
 #pragma code_seg(".text$00729F90")
-static __declspec(noinline) bool CanConnectTo_00729F90(cISC4NetworkOccupant_00729F90 *network)
+static __declspec(noinline) bool CanConnectTo_00729F90(cISC4NetworkOccupant *network)
 {
 	if (DAT_00b4b391_00729F90)
 		return network->IsOfType(kNetworkStreet) || network->IsOfType(kNetworkDirtRoad)
@@ -123,12 +43,12 @@ static __declspec(noinline) bool CanConnectTo_00729F90(cISC4NetworkOccupant_0072
 #pragma code_seg()
 
 #pragma code_seg(".text$00731F60")
-void cSC4ZoneDeveloper_00729F90::ConnectStreets(cISC4Occupant_00729F90 *occupant)
+void cSC4ZoneDeveloper_00729F90::ConnectStreets(cISC4Occupant *occupant)
 {
-	cRZAutoRefCount<cISC4NetworkOccupant_00729F90> network;
+	cRZAutoRefCount<cISC4NetworkOccupant> network;
 	if (occupant->QueryInterface(0xa821ef94, network.AsPPVoid()))
 	{
-		cISC4NetworkTool_00729F90 *tool;
+		cISC4NetworkTool *tool;
 		if (network->IsOfType(kNetworkRoad))
 			tool = mRoadTool;
 		else if (network->IsOfType(kNetworkOneWayRoad))
@@ -140,13 +60,13 @@ void cSC4ZoneDeveloper_00729F90::ConnectStreets(cISC4Occupant_00729F90 *occupant
 		else
 			tool = 0;
 
-		if (tool && !network->vfn_0x44())
+		if (tool && !network->IsImmovable())
 		{
 			SC4CellRect_00729F90 cells;
-			occupant->GetBoundingCityCells(&cells);
+			occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 			int x = cells.left;
 			int y = cells.top;
-			cISC4NetworkOccupant_00729F90 *neighbour;
+			cISC4NetworkOccupant *neighbour;
 
 			// west: join a neighbour that has one open end only, if that end points to this cell
 			--x;

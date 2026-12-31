@@ -1,14 +1,8 @@
+#include "gzcom.h"
 template <int N> struct Idx_00440220 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00440220<N>) = 0; };
 template <> struct Fill<0> {};
 
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned iid, void **out) = 0;
-    virtual unsigned AddRef() = 0;
-    virtual unsigned Release() = 0;
-};
 class cIView_00440220 : public cIGZUnknown
 {
 public:

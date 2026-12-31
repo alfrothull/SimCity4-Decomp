@@ -4,26 +4,7 @@
 #include "gzcom.h"
 #include "cRZUnknown.h"
 #include "cRZString.h"
-
-struct cISC4Advice_00774070
-{
-    virtual int QueryInterface(unsigned long, void **);
-    virtual int AddRef();
-    virtual int Release();
-    virtual void vfn_0x0c_00774070();
-    virtual void vfn_0x10_00774070();
-    virtual void vfn_0x14();
-    virtual void vfn_0x18();
-    virtual int GetPriority();
-    virtual void vfn_0x20_00774070();
-    virtual void vfn_0x24_00774070();
-    virtual void vfn_0x28_00774070();
-    virtual void vfn_0x2c_00774070();
-    virtual void vfn_0x30_00774070();
-    virtual void vfn_0x34_00774070();
-    virtual void vfn_0x38_00774070();
-    virtual bool CheckFlags(int);
-};
+#include "cISC4Advice.h"
 
 // the flipper control of the ticker window; its interface is not identified
 struct cNewsTickerFlipper_00774070
@@ -78,7 +59,7 @@ template <class T> struct cRZAutoRefCount
     T *operator->() const { return p; }
 };
 
-typedef cRZAutoRefCount<cISC4Advice_00774070> AdviceRef_00774070;
+typedef cRZAutoRefCount<cISC4Advice> AdviceRef_00774070;
 
 class cSC4NewsTickerWinProc_00774070
 {
@@ -93,7 +74,7 @@ public:
     int changed;
     int needsShow;
 
-    void SetFlipperMessage_00774070(cISC4Advice_00774070 *);
+    void SetFlipperMessage_00774070(cISC4Advice *);
     void DoFlipperMessage();
 };
 

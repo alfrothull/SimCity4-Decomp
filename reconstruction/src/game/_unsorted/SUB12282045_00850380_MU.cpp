@@ -1,8 +1,5 @@
 // Copies the pixel spans of a tiled ARGB8888 image into an ARGB4444 surface, blended with a constant alpha; the alpha of the source is ignored.
-struct Span_00850380 { unsigned start, end; };
-struct Surface_00850380 { char *base; int pitch; unsigned width, height; int field_0x10, field_0x14; };
-struct BlitParams_00850380 { unsigned x, y; int dx, dy; int field_0x10; unsigned color; unsigned key; };
-struct Channels_00850380 { unsigned a, r, g, b; };
+#include "GZDrawSoftRender.h"
 
 inline unsigned Blend4444_00850380(unsigned d, unsigned s, int alpha)
 {
@@ -11,7 +8,7 @@ inline unsigned Blend4444_00850380(unsigned d, unsigned s, int alpha)
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
 
-__forceinline void Unpack8888To4444_00850380(Channels_00850380 &p, unsigned c)
+__forceinline void Unpack8888To4444_00850380(cPixelChannels &p, unsigned c)
 {
     p.a = (c >> 16) & 0xf000;
     p.r = (c >> 12) & 0xf00;
@@ -19,7 +16,7 @@ __forceinline void Unpack8888To4444_00850380(Channels_00850380 &p, unsigned c)
     p.b = (c >> 4) & 0xf;
 }
 
-__forceinline unsigned Pack4444_00850380(Channels_00850380 &p)
+__forceinline unsigned Pack4444_00850380(cPixelChannels &p)
 {
     p.r &= 0xf00;                  // the pixel is collected in p.r
     p.r += p.a & 0xfffff000;
@@ -30,25 +27,26 @@ __forceinline unsigned Pack4444_00850380(Channels_00850380 &p)
 
 inline unsigned Convert8888To4444_00850380(unsigned c)
 {
-    Channels_00850380 p;
+    cPixelChannels p;
     Unpack8888To4444_00850380(p, c);
     return Pack4444_00850380(p);
 }
 
 #pragma code_seg(".text$00850380")
-void __cdecl FUN_00850380(Span_00850380 *spans, int count, Surface_00850380 dst, Surface_00850380 src, BlitParams_00850380 p)
+void __cdecl FUN_00850380(const unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     unsigned alpha = p.color >> 28;
     do {
-        Span_00850380 span = *spans;
-        spans++;
-        unsigned x = span.start & 0xffff;
-        unsigned y = span.start >> 16;
-        unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;
-        unsigned sx = (x + p.x) % src.width;
-        unsigned *row = (unsigned *)(src.base + (y + p.y) % src.height * src.pitch);
+        unsigned spanStart = spans[0];
+        unsigned spanEnd = spans[1];
+        spans += 2;
+        unsigned x = spanStart & 0xffff;
+        unsigned y = spanStart >> 16;
+        unsigned short *d = (unsigned short *)(dst.bits + y * dst.stride) + x;
+        unsigned sx = (x + p.u) % src.width;
+        unsigned *row = (unsigned *)(src.bits + (y + p.v) % src.height * src.stride);
         unsigned *sp = row + sx;
-        for (unsigned length = span.end - span.start; length; --length) {
+        for (unsigned length = spanEnd - spanStart; length; --length) {
             unsigned dv = *d;
             *d = (unsigned short)Blend4444_00850380(dv, Convert8888To4444_00850380(*sp), alpha);
             d++;

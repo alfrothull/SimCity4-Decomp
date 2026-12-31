@@ -6,18 +6,14 @@
 // loading front ends of the family with the target size at +4/+8.
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistResourceFactory.h"
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
 };
 
 class cIGZPersistResource : public cIGZUnknown
@@ -40,22 +36,13 @@ private:
 	void *data;
 };
 
-class cIGZPersistResourceFactory : public cIGZUnknown
-{
-public:
-	virtual bool CreateInstance(uint32_t type, uint32_t iid, void **outPtr, uint32_t n3, cIGZUnknown *ptr2) = 0;
-	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t iid, void **outPtr, int32_t n2, cIGZUnknown *ptr2) = 0;
-	virtual bool Read(cIGZPersistResource &resource, cIGZPersistDBRecord &record) = 0;
-	virtual bool Write(const cIGZPersistResource &resource, cIGZPersistDBRecord &record) = 0;
-};
-
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {
 public:
 	cGZPersistResourceFactory();         // 0x0097564D
 	virtual ~cGZPersistResourceFactory();   // 0x00975428
 
-	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t iid, void **outPtr, int32_t n2, cIGZUnknown *ptr2);
+	virtual bool CreateInstance(cIGZPersistDBRecord &record, uint32_t riid, void **ppvObj, uint32_t unknown1, cIGZUnknown *unknown2);
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -140,8 +127,6 @@ public:
 	uint32_t field8;                 // +8
 	cGZPersistResourceKey key;       // +0xC
 };
-
-class cIGZPersistDBSerialRecord;
 
 class cGZSCImageConv : public cGZPersistResourceImpl, public cIGZConvHolder
 {

@@ -4,6 +4,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZIStream.h"
 
 // ---- typed values (as SndValue.cpp, with a value constructor) ----
 class cSndValue_009409E0
@@ -99,24 +100,6 @@ private:
 	cRZAutoRefCount<cIGZString> value;   // +0x04
 };
 
-class cIGZIStream_009409E0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_009409E0() = 0;
-	virtual void vfn_0x10_009409E0() = 0;
-	virtual bool GetUint8(uint8_t &value) = 0;     // +0x14
-	virtual void vfn_0x18_009409E0() = 0;
-	virtual bool GetUint16(uint16_t &value) = 0;   // +0x1C
-	virtual void vfn_0x20_009409E0() = 0;
-	virtual bool GetUint32(uint32_t &value) = 0;   // +0x24
-	virtual void vfn_0x28_009409E0() = 0;
-	virtual void vfn_0x2c_009409E0() = 0;
-	virtual bool GetFloat32(float &value) = 0;     // +0x30
-	virtual void vfn_0x34_009409E0() = 0;
-	virtual void vfn_0x38_009409E0() = 0;
-	virtual bool GetGZStr(cIGZString &value) = 0;   // +0x3C
-};
-
 class cISndPropertyMap_009409E0 : public cIGZUnknown
 {
 public:
@@ -126,7 +109,7 @@ public:
 class cSndPropertyMapSerializer_009409E0 : public cIGZUnknown
 {
 public:
-	virtual bool Load(cIGZIStream_009409E0 *stream, cISndPropertyMap_009409E0 *map);
+	virtual bool Load(cIGZIStream *stream, cISndPropertyMap_009409E0 *map);
 
 private:
 	uint32_t refCount;   // +0x04
@@ -134,7 +117,7 @@ private:
 };
 
 #pragma code_seg(".text$009409E0")
-bool cSndPropertyMapSerializer_009409E0::Load(cIGZIStream_009409E0 *stream, cISndPropertyMap_009409E0 *map)
+bool cSndPropertyMapSerializer_009409E0::Load(cIGZIStream *stream, cISndPropertyMap_009409E0 *map)
 {
 	uint32_t signature, count;
 	uint32_t key;

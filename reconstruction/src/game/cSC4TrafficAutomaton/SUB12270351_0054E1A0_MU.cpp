@@ -1,3 +1,4 @@
+#include "cISC4City.h"
 //@@block 0054E1A0
 // cSC4TrafficAutomaton_0054E1A0::UpdateCollision: stops the automaton behind a blocked tile or vehicle, lets it go again when the way is free.
 #define VP_(a, b) a##b
@@ -9,7 +10,7 @@
 class cSC4TrafficAutomaton_0054E1A0;
 class cISC4NetworkOccupant_0054E1A0;
 
-class cISC4TrafficNetwork_0054E1A0
+class cISC4TrafficNetwork
 {
 public:
 	V16 V16 V1
@@ -17,13 +18,7 @@ public:
 	virtual int CheckIntersection(cISC4NetworkOccupant_0054E1A0 *network, cSC4TrafficAutomaton_0054E1A0 *automaton, unsigned int pathKey, float &distance);   // +0x84
 };
 
-class cISC4City_0054E1A0
-{
-public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_0054E1A0 *GetTrafficNetwork();                         // +0xa0
-};
-extern cISC4City_0054E1A0 *DAT_00b43cec_0054E1A0;
+extern cISC4City *DAT_00b43cec_0054E1A0;
 extern float DAT_00b21c74_0054E1A0;
 
 class cISC4PathInfo_0054E1A0
@@ -78,7 +73,7 @@ public:
 #pragma code_seg(".text$0054E1A0")
 void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
 {
-	cISC4TrafficNetwork_0054E1A0 *manager = DAT_00b43cec_0054E1A0->GetTrafficNetwork();
+	cISC4TrafficNetwork *manager = DAT_00b43cec_0054E1A0->GetTrafficNetwork();
 	if (CheckAutomataFlag(8))
 	{
 		if (blocker && blocker->CheckAutomataFlag(1))

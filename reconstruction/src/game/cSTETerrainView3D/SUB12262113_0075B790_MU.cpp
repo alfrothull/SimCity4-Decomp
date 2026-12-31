@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include "SC4DrawContext.h"
 
 struct cSpan_0075B790
 {
@@ -60,14 +61,6 @@ struct cSTETerrain_0075B790
 	char pad_0x00[0x6c];
 	cTerrainVertex_0075B790 *vertices;                           // +0x6c
 };
-class SC4DrawContext_0075B790
-{
-public:
-	void SetTexture(void *texture, unsigned int stage);                     // 0x7D4070
-	void SetVertexBuffer_0075B790(int format, int count, void *vertices);            // 0x7D2970
-	void SetIndexBuffer_0075B790(int count, unsigned short *indices);                // 0x7D2980
-	void DrawPrimsIndexed_0075B790(int primitiveType, int start, int count);         // 0x7D29C0
-};
 class cSTEVertBufExtn_0075B790
 {
 public:
@@ -76,7 +69,7 @@ public:
 	void DrawSpan(int row, int first, int last);        // 0x75CB50
 };
 extern int gTextureDetail_0075B790;                              // 0xB4C70C
-extern void ****gTexturesByDetail_0075B790[];                    // 0xB4C670
+extern int ***gTexturesByDetail_0075B790[];                    // 0xB4C670
 extern int gVertexCountX_0075B790;                               // 0xB4C74C
 extern cSurfaceVertex_0075B790 *gSurfaceVertices_0075B790;                // 0xB4C758
 extern int gRowIndexCount_0075B790;                              // 0xB4C700
@@ -88,8 +81,8 @@ extern std::list<cTextureSpans_0075B790> *gTextureSpansOfRow_0075B790;    // 0xB
 class cSTETerrainView3D_0075B790
 {
 public:
-	void DrawTerrainSurfaceRows_0075B790(SC4DrawContext_0075B790 *context, const tRowVector_0075B790 &rows);
-	void DrawTerrainSurfaceRowsWithVertBufExtension(SC4DrawContext_0075B790 *context, cSTEVertBufExtn_0075B790 *vertexBuffer, const tRowVector_0075B790 &rows);
+	void DrawTerrainSurfaceRows_0075B790(SC4DrawContext *context, const tRowVector_0075B790 &rows);
+	void DrawTerrainSurfaceRowsWithVertBufExtension(SC4DrawContext *context, cSTEVertBufExtn_0075B790 *vertexBuffer, const tRowVector_0075B790 &rows);
 private:
 	// codegen-only: in-class copies (noinline not needed) of 0x75B010 and 0x75B1D0 (not byte-verified). Their bodies are visible to the
 	// caller in the binary: it keeps rowSpans.begin() in a register across calls although the vector is passed by reference.
@@ -149,12 +142,12 @@ private:
 			}
 		}
 	}
-	static void *GetTexture(unsigned long texture) { return (*gTexturesByDetail_0075B790[gTextureDetail_0075B790][texture & 0xffff0fff])[(texture >> 12) & 0xf]; }
+	static int GetTexture(unsigned long texture) { return (*gTexturesByDetail_0075B790[gTextureDetail_0075B790][texture & 0xffff0fff])[(texture >> 12) & 0xf]; }
 	char pad_0x00[0x20];
 	cSTETerrain_0075B790 *terrain;                               // +0x20
 };
 #pragma code_seg(".text$0075B790")
-void cSTETerrainView3D_0075B790::DrawTerrainSurfaceRowsWithVertBufExtension(SC4DrawContext_0075B790 *context, cSTEVertBufExtn_0075B790 *vertexBuffer, const tRowVector_0075B790 &rows)
+void cSTETerrainView3D_0075B790::DrawTerrainSurfaceRowsWithVertBufExtension(SC4DrawContext *context, cSTEVertBufExtn_0075B790 *vertexBuffer, const tRowVector_0075B790 &rows)
 {
 	tTextureSet_0075B790 drawnTextures;
 	const cTerrainVertex_0075B790 *vertices = terrain->vertices;

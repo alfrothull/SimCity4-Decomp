@@ -4,6 +4,7 @@
 // inferred; declarations shared with F170_gimexpix.cpp and GimexCodec.cpp).
 #include <string.h>
 #include <vector>
+#include "cRZFile.h"
 
 struct GRect_0090BD07 { int left, top, right, bottom; };
 struct GSurfInfo_0090BD07
@@ -72,12 +73,6 @@ struct GBmpDesc_0090BD07
 	int gBits;
 	int bBits;
 	char pad_0x448[0x2a70 - 0x448];
-};
-
-// byte buffer whose one-argument resize is a call in the binary
-struct tRZFileBuffer : public std::vector<char>
-{
-	void ResizeNotInline(unsigned n);   // 0x00478AA0
 };
 
 class cClassA2FFB5D3_0090BD07

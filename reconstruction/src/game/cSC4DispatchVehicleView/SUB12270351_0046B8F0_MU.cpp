@@ -5,45 +5,33 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos)
+#include "cS3DVector3.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
 extern float DAT_00b21600_0046B8F0;                             // 0x00B21600, fill value of an unset vector component
-
-struct cS3DVector3_0046B8F0
-{
-	float x, y, z;
-	cS3DVector3_0046B8F0() : x(DAT_00b21600_0046B8F0), y(DAT_00b21600_0046B8F0), z(DAT_00b21600_0046B8F0) {}
-	cS3DVector3_0046B8F0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0046B8F0(const cS3DVector3_0046B8F0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_0046B8F0 &operator=(const cS3DVector3_0046B8F0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_0046B8F0 operator+(const cS3DVector3_0046B8F0 &o) const { return cS3DVector3_0046B8F0(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_0046B8F0 operator-(const cS3DVector3_0046B8F0 &o) const { return cS3DVector3_0046B8F0(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_0046B8F0 operator*(float f) const { return cS3DVector3_0046B8F0(x * f, y * f, z * f); }
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-};
 
 // cS3DMatrix3_0046B8F0 as in 0055E550, cS3DTransform_0046B8F0 as in 0058F720
 // codegen-only: __forceinline on the two constructors and RotateY, taken over from there (cl leaves calls to the plain
 // members there; plain forms tested here too: worse)
 struct cS3DMatrix3_0046B8F0
 {
-	cS3DVector3_0046B8F0 rows[3];
+	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3_0046B8F0() {}
 	void SetIdentity()
 	{
-		SetColumn_0046B8F0(0, cS3DVector3_0046B8F0(1.0f, 0.0f, 0.0f));
-		SetColumn_0046B8F0(1, cS3DVector3_0046B8F0(0.0f, 1.0f, 0.0f));
-		SetColumn_0046B8F0(2, cS3DVector3_0046B8F0(0.0f, 0.0f, 1.0f));
+		SetColumn_0046B8F0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn_0046B8F0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn_0046B8F0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	cS3DVector3_0046B8F0 Column_0046B8F0(int i) const { return cS3DVector3_0046B8F0(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn_0046B8F0(int i, const cS3DVector3_0046B8F0 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	cS3DVector3 Column_0046B8F0(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
+	void SetColumn_0046B8F0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	__forceinline void RotateY(float angle)
 	{
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
-		cS3DVector3_0046B8F0 side = Column_0046B8F0(0);
-		cS3DVector3_0046B8F0 front = Column_0046B8F0(2);
+		cS3DVector3 side = Column_0046B8F0(0);
+		cS3DVector3 front = Column_0046B8F0(2);
 		SetColumn_0046B8F0(0, side * cosine - front * sine);
 		SetColumn_0046B8F0(2, side * sine + front * cosine);
 	}
@@ -53,7 +41,7 @@ struct cS3DTransform_0046B8F0
 	unsigned char changeCount_0046B8F0;
 	unsigned char changeFlags_0046B8F0;      // 1: moved, 2: scaled, 4: rotated
 	cS3DMatrix3_0046B8F0 rotation;           // +0x04
-	cS3DVector3_0046B8F0 position;           // +0x28
+	cS3DVector3 position;           // +0x28
 	float scale;                    // +0x34
 	__forceinline cS3DTransform_0046B8F0() : changeCount_0046B8F0(0), changeFlags_0046B8F0(0) { SetIdentity(); }
 	void SetIdentity()
@@ -69,7 +57,7 @@ struct cS3DTransform_0046B8F0
 		changeFlags_0046B8F0 &= ~1;
 		changeCount_0046B8F0++;
 	}
-	void SetPosition(const cS3DVector3_0046B8F0 &place)
+	void SetPosition(const cS3DVector3 &place)
 	{
 		position = place;
 		changeFlags_0046B8F0 |= 1;
@@ -134,40 +122,10 @@ class cISC4AutomataGroup_0046B8F0
 public:
 	tPlayerDriveParams_0046B8F0 *GetPlayerDriveParams();           // 0x0046B4A0
 };
-struct tDriveState_0046B8F0
+struct tAutomataState
 {
 	char pad_0x00[0x60];
 	uint32_t timeLeft;                                    // +0x60
-};
-class cISC4Automaton_0046B8F0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_0046B8F0(); virtual void vfn_0x10_0046B8F0(); virtual void vfn_0x14_0046B8F0(); virtual void vfn_0x18_0046B8F0();
-	virtual void vfn_0x1c_0046B8F0(); virtual void vfn_0x20_0046B8F0(); virtual void vfn_0x24_0046B8F0(); virtual void vfn_0x28_0046B8F0();
-	virtual void vfn_0x2c_0046B8F0(); virtual void vfn_0x30_0046B8F0(); virtual void vfn_0x34_0046B8F0(); virtual void vfn_0x38_0046B8F0();
-	virtual void vfn_0x3c(); virtual void vfn_0x40_0046B8F0(); virtual void vfn_0x44_0046B8F0(); virtual void vfn_0x48_0046B8F0();
-	virtual void vfn_0x4c_0046B8F0(); virtual void vfn_0x50_0046B8F0(); virtual void vfn_0x54_0046B8F0(); virtual void vfn_0x58_0046B8F0();
-	virtual void vfn_0x5c_0046B8F0(); virtual void vfn_0x60_0046B8F0(); virtual void vfn_0x64_0046B8F0(); virtual void vfn_0x68_0046B8F0();
-	virtual void vfn_0x6c_0046B8F0(); virtual void vfn_0x70_0046B8F0(); virtual void vfn_0x74_0046B8F0(); virtual void vfn_0x78_0046B8F0();
-	virtual bool CheckAutomataFlag(uint32_t flag);   // +0x7c
-	virtual void vfn_0x80_0046B8F0(); virtual void vfn_0x84_0046B8F0(); virtual void vfn_0x88_0046B8F0(); virtual void vfn_0x8c_0046B8F0();
-	virtual void vfn_0x90_0046B8F0(); virtual void vfn_0x94_0046B8F0(); virtual void vfn_0x98_0046B8F0(); virtual void vfn_0x9c_0046B8F0();
-	virtual void vfn_0xa0_0046B8F0(); virtual void vfn_0xa4_0046B8F0(); virtual void vfn_0xa8_0046B8F0(); virtual void vfn_0xac_0046B8F0();
-	virtual void vfn_0xb0_0046B8F0(); virtual void vfn_0xb4_0046B8F0(); virtual void vfn_0xb8_0046B8F0(); virtual void vfn_0xbc_0046B8F0();
-	virtual void vfn_0xc0_0046B8F0(); virtual void vfn_0xc4_0046B8F0(); virtual void vfn_0xc8_0046B8F0(); virtual void vfn_0xcc_0046B8F0();
-	virtual void vfn_0xd0_0046B8F0(); virtual void vfn_0xd4_0046B8F0(); virtual void vfn_0xd8_0046B8F0(); virtual void vfn_0xdc_0046B8F0();
-	virtual tDriveState_0046B8F0 *GetState();   // +0xe0
-	virtual void vfn_0xe4_0046B8F0(); virtual void vfn_0xe8_0046B8F0(); virtual void vfn_0xec_0046B8F0(); virtual void vfn_0xf0_0046B8F0();
-	virtual void vfn_0xf4_0046B8F0(); virtual void vfn_0xf8_0046B8F0(); virtual void vfn_0xfc_0046B8F0(); virtual void vfn_0x100_0046B8F0();
-	virtual void vfn_0x104_0046B8F0(); virtual void vfn_0x108_0046B8F0();
-	virtual cISC4AutomataGroup_0046B8F0 *GetAutomataGroup();   // +0x10c
-};
-class cISC4Occupant_0046B8F0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_0046B8F0(); virtual void vfn_0x10_0046B8F0(); virtual void vfn_0x14_0046B8F0(); virtual void vfn_0x18_0046B8F0();
-	virtual void vfn_0x1c_0046B8F0();
-	virtual void GetPosition(cS3DVector3_0046B8F0 &position);   // +0x20
 };
 
 class cS3DModelProcessor_0046B8F0
@@ -187,7 +145,7 @@ extern float DAT_00b07f6c_0046B8F0;                                // degrees
 struct cDispatchMarker_0046B8F0   // as in 0046F240, only the members used here
 {
 	char pad_0x00[8];
-	cISC4Occupant_0046B8F0 *occupant;                              // +0x08
+	cISC4Occupant *occupant;                              // +0x08
 	char pad_0x0c[0xc8];
 	float height;                                         // +0xd4
 	char pad_0xd8[0x20];
@@ -214,12 +172,12 @@ void cSC4DispatchVehicleView_0046B8F0::Update3DModelIndicator(int visible, cDisp
 	if (!marker->model)
 		return;
 	cISC4ModelInstance_0046B8F0 *instance = marker->model->GetInstance();
-	cISC4Automaton_0046B8F0 *automaton = 0;
+	cISC4Automaton *automaton = 0;
 	float timeLeft = 0.0f;
 	if (marker->occupant->QueryInterface(0xa9b40f05, (void **)&automaton) && automaton)
 	{
-		tDriveState_0046B8F0 *driveState = automaton->GetState();
-		cISC4AutomataGroup_0046B8F0 *groupTemplate = automaton->GetAutomataGroup();
+		tAutomataState *driveState = automaton->GetState();
+		cISC4AutomataGroup_0046B8F0 *groupTemplate = reinterpret_cast<cISC4AutomataGroup_0046B8F0 *>(automaton->GetAutomataGroup());
 		if (driveState && groupTemplate)
 		{
 			tPlayerDriveParams_0046B8F0 *params = groupTemplate->GetPlayerDriveParams();
@@ -232,8 +190,8 @@ void cSC4DispatchVehicleView_0046B8F0::Update3DModelIndicator(int visible, cDisp
 	if (marker->ShowsTimeLeft())
 	{
 		cModelDrawState_0046B8F0 state;
-		cS3DVector3_0046B8F0 color = cS3DVector3_0046B8F0(0.921875f, 0.0546875f, 0.05859375f) * timeLeft
-			+ cS3DVector3_0046B8F0(0.12890625f, 0.89453125f, 0.09765625f) * (1.0f - timeLeft);
+		cS3DVector3 color = cS3DVector3(0.921875f, 0.0546875f, 0.05859375f) * timeLeft
+			+ cS3DVector3(0.12890625f, 0.89453125f, 0.09765625f) * (1.0f - timeLeft);
 		instance->GetDrawState(state);
 		state.red = color.x;
 		state.green = color.y;
@@ -244,8 +202,8 @@ void cSC4DispatchVehicleView_0046B8F0::Update3DModelIndicator(int visible, cDisp
 	if (marker->modelProcessor)
 		marker->modelProcessor->LightModel(DAT_00b43ddc_0046B8F0, 0);
 
-	cS3DVector3_0046B8F0 position;
-	marker->occupant->GetPosition(position);
+	cS3DVector3 position(DAT_00b21600_0046B8F0);
+	marker->occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
 	int zoom, rotation;
 	DAT_00b43dd8_0046B8F0->GetZoomAndRotation(zoom, rotation);
 	marker->model->SetZoomAndRotation(zoom, rotation);

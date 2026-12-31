@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include <string.h>
+#include "cRZCriticalSection.h"
 
 template <int N> struct SlotIdx_00876A7B {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx_00876A7B<N>) = 0; };
@@ -15,25 +16,6 @@ IFACE_00876A7B(S42v, 42, void, ());
 IFACE_00876A7B(S8v, 8, void, ());
 IFACE_00876A7B(S3b, 3, bool, ());
 IFACE_00876A7B(S9b, 9, bool, ());
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
 
 struct IComBase_00876A7B
 {
@@ -91,9 +73,6 @@ struct SV3b_00876A7B
 	bool M6B22_00876A7B();
 	bool M6BB1_00876A7B(bool f, int vol);
 };
-
-
-
 
 #pragma code_seg(".text$00876A7B")
 bool SV3b_00876A7B::M6A7B()

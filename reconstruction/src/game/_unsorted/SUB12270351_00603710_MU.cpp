@@ -1,19 +1,4 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct cIGZWin {
-    V4 V4 V1 V1 V1
-    virtual cIGZWin* GetParentWin();                // +0x2c
-    V16 V4 V4 V4 V1
-    virtual long GetW();                            // +0xa4
-    virtual long GetH();                            // +0xa8
-    V4 V4 V4 V1
-    virtual bool GZWinMoveTo(long x, long y);       // +0xe0
-    V4 V1 V1
-    virtual unsigned long GetID();                  // +0xfc
-};
+#include "cIGZWin.h"
 struct cSLWinLocationSaver_00603710_00603710 {
     virtual int QueryInterface();
     virtual int AddRef();

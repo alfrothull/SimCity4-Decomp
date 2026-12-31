@@ -1,8 +1,9 @@
 #include <vector>
+#include "cS3DVector3.h"
+
 struct Key6E_006E44B0 { unsigned t; unsigned g; unsigned i; };
-struct RCD_6E44B0_006E44B0 { float x, y, z; };
 struct Curve6E_006E44B0 {
-    std::vector<RCD_6E44B0_006E44B0> d;
+    std::vector<cS3DVector3> d;
     int c;
     Curve6E_006E44B0();
     char SetData(Key6E_006E44B0* k, unsigned id);

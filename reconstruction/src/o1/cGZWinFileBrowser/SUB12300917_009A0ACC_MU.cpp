@@ -12,14 +12,10 @@
 
 #include <string>
 #include "cRZString.h"
-
-struct cGZMessage
-{
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cIGZWinGrid.h"
+#include "cIGZWinMessageFilter.h"
 
 // (a packed colour, opaque white unless set)
 struct cRZColor32
@@ -28,41 +24,6 @@ struct cRZColor32
 	operator uint32_t() const { return value; }
 	cRZColor32 &operator=(uint32_t v) { value = v; return *this; }
 	uint32_t value;
-};
-
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
-	cRZRect *Unknown798090(cRZRect *out, const cRZRect *origin) const;   // 0x00798090
-
-	int32_t left, top, right, bottom;
 };
 
 class cIGZKeyboard;
@@ -82,12 +43,6 @@ struct cGZWinChildList
 
 	std::list<cIGZWin *> children;
 	int32_t lockCount;
-};
-
-class cIGZWinMessageFilter : public cIGZUnknown
-{
-public:
-	virtual bool FilterMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
 };
 
 class cIGZWinSurface;
@@ -842,12 +797,6 @@ template <> struct cUnusedSlots<0> {};
 struct cIGZWinControl : cUnusedSlots<5>
 {
 	virtual cIGZWin *AsIGZWin() = 0;                                        // slot 5
-};
-struct cIGZWinGrid : cUnusedSlots<42>
-{
-	virtual bool GetSelection(int32_t &column, int32_t &row) = 0;           // slot 42
-	virtual void Unused43() = 0; virtual void Unused44() = 0; virtual void Unused45() = 0;
-	virtual bool ClearSelection() = 0;                                      // slot 46
 };
 struct cIGZWinFilterCombo : cUnusedSlots<30>
 {

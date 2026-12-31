@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 007977D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -28,7 +29,6 @@ struct RStr {
         if (start != 0) FUN_0090cf63(start);
     }
 };
-struct Timer { char FUN_0088fefb(); void FUN_0089058f(); };
 struct Win {
     V16 V16 V4 V4 V4 V1 virtual void GetText(void*);
     V16 V4 V1 V1 virtual void SetFlag(int,int);
@@ -63,7 +63,7 @@ char Rec::Start()
     Factory* fac;
     SV* sv;
 
-    if (((Timer*)((char*)this + 0x1f0))->FUN_0088fefb())
+    if (((cRZTimer*)((char*)this + 0x1f0))->IsTimerRunning())
         goto out;
     if (f_0x14c != 0) {
     if (f_0x17c != f_0x180) {
@@ -93,7 +93,7 @@ char Rec::Start()
     f_0x208 = f_0x1d0;
     FUN_00794700((char*)this + 0x1d4);
     if (FUN_00794ed0()) {
-    ((Timer*)((char*)this + 0x1f0))->FUN_0089058f();
+    ((cRZTimer*)((char*)this + 0x1f0))->Restart();
     w = f_0x128->Get();
     w->SetCaption(t.FUN_00408480("Stop"));
     t.kill();

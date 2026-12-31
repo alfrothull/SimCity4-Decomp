@@ -1,4 +1,5 @@
 //@@block 0049CC60
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,13 +7,12 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-struct Vec3_85_0049CC60 { float x, y, z; };
 struct Pt85_0049CC60 { float x, z; };
 struct Xf85_0049CC60 {
     unsigned char ver;
     unsigned char flags;
     float m[9];
-    Vec3_85_0049CC60 pos;
+    cS3DVector3 pos;
     float scale;
     __forceinline Xf85_0049CC60()
     {
@@ -47,7 +47,7 @@ void __cdecl PlaceOcc85_0049CC60(unsigned id, const Pt85_0049CC60* pt, float yof
     {
         Xf85_0049CC60 t;
         {
-            Vec3_85_0049CC60 p;
+            cS3DVector3 p;
             p.x = pt->x;
             p.z = pt->z;
             p.y = b->S13(p.x, p.z) + yoff;

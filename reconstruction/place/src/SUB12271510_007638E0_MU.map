@@ -2,10 +2,10 @@
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
-R ??_7cIGZWinProc_007638E0@@6B@
+R ??_7cIGZWinProc@@6B@
 R ??_7cIGZMessageTarget_007638E0@@6B@
 R ??_7cScriptWindowProc_007638E0@@6BcIGZMessageTarget_007638E0@@@
-R ??_7cScriptWindowProc_007638E0@@6BcIGZWinProc_007638E0@@@
+R ??_7cScriptWindowProc_007638E0@@6BcIGZWinProc@@@
 R ??_7cScriptWindowProc_007638E0@@6BcRZUnknown@@@
 R ??_GcScriptWindowProc_007638E0@@UAEPAXI@Z
 R ?QueryInterface@cScriptWindowProc_007638E0@@W7AE_NIPAPAX@Z

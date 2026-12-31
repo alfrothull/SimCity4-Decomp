@@ -7,21 +7,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cIGZString.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(cGZPersistResourceKey const &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-	}
-	bool operator==(cGZPersistResourceKey const &other) const;   // 0x00431180
-
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "cIGZCOM.h"
+#include "cIGZPersistResource.h"
 
 struct ResourceKeyHash
 {
@@ -31,12 +20,6 @@ struct ResourceKeyHash
 class cIGZPersistResourceKeyList;
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistDBRecord;
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() const = 0;
-};
 
 typedef std::hash_map<cGZPersistResourceKey, cIGZPersistResource *, ResourceKeyHash> tMap;
 
@@ -89,34 +72,6 @@ public:
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
 };
 
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
-
 class cGZPersistDBSegment : public cIGZPersistDBSegment
 {
 public:
@@ -162,12 +117,6 @@ protected:
 	cRZCriticalSection criticalSection;   // +0x08
 };
 
-// stand-ins used by Open (all inferred)
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 struct tKeyList   // key list object (clsid 0x656B8F2D, interface 0x656B8F12)
@@ -249,7 +198,6 @@ public:
 	virtual void Register(const cGZPersistResourceKey &k, cIGZPersistResource *r) = 0;
 	virtual void Unregister(const cGZPersistResourceKey &k, uint32_t unused) = 0;
 };
-
 
 class cPersistMgr : public cGZPersistDBSegment, public cIPersistMgr
 {

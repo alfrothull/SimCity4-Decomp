@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4WatercraftManager/SUB12262113_00575170_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
-R ??4cOccupantRef_00575170@@QAEAAV0@PAVcISC4Occupant_00575170@@@Z
+R ??4cOccupantRef_00575170@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z

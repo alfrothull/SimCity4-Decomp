@@ -15,33 +15,12 @@
 #include <algorithm>
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-	cGZPersistResourceKey(uint32_t type, uint32_t group, uint32_t instance) : type(type), group(group), instance(instance) {}
-	cGZPersistResourceKey(const cGZPersistResourceKey &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-	}
-	cGZPersistResourceKey &operator=(const cGZPersistResourceKey &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-		return *this;
-	}
-	friend bool operator==(const cGZPersistResourceKey &left, const cGZPersistResourceKey &right)
-	{
-		return left.type == right.type && left.group == right.group && left.instance == right.instance;
-	}
-
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "cIGZCOM.h"
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistResource.h"
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -85,69 +64,7 @@ protected:
 	bool running;              // +0x18
 };
 
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-class cIGZString;
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual int GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-};
-
-class cIGZPersistResource : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual bool SetKey(const cGZPersistResourceKey &key) = 0;
-	virtual uint32_t GetType() = 0;
-	virtual uint32_t GetGroup() = 0;
-	virtual uint32_t GetInstance() = 0;
-};
 
 class cIGZPersistResourceFactory : public cIGZUnknown
 {
@@ -177,39 +94,6 @@ class cIGZPersistResourceKeyFilter : public cIGZUnknown
 {
 public:
 	virtual bool IsKeyIncluded(const cGZPersistResourceKey &key) = 0;
-};
-
-// slots as the segment base vtable (0x00AD8728) has them
-class cIGZPersistDBSegment : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Init(uint32_t segmentID, const cIGZString *path, bool allowOpen) = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Open(bool readable, bool writable) = 0;
-	virtual bool IsOpen() = 0;
-	virtual bool Close() = 0;
-	virtual bool Flush() = 0;
-	virtual void GetPath(cIGZString &path) = 0;
-	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual bool Lock() = 0;
-	virtual bool Unlock() = 0;
-	virtual uint32_t GetSegmentID() = 0;
-	virtual bool SetSegmentID(const uint32_t &id) = 0;
-	virtual uint32_t GetRecordCount(cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList &list) = 0;
-	virtual bool TestForRecord(const cGZPersistResourceKey &key) = 0;
-	virtual int32_t GetRecordSize(const cGZPersistResourceKey &key) = 0;
-	virtual bool OpenRecord(const cGZPersistResourceKey &key, cIGZPersistDBRecord **out, uint32_t flags) = 0;
-	virtual bool CreateNewRecord(const cGZPersistResourceKey &key, cIGZPersistDBRecord **out) = 0;
-	virtual bool CloseRecord(cIGZPersistDBRecord *record) = 0;
-	virtual bool CloseRecord(cIGZPersistDBRecord **record) = 0;
-	virtual bool AbortRecord(cIGZPersistDBRecord *record) = 0;
-	virtual bool AbortRecord(cIGZPersistDBRecord **record) = 0;
-	virtual bool DeleteRecord(const cGZPersistResourceKey &key) = 0;
-	virtual uint32_t ReadRecord(const cGZPersistResourceKey &key, void *data, uint32_t &length) = 0;
-	virtual bool WriteRecord(const cGZPersistResourceKey &key, void *data, uint32_t length) = 0;
 };
 
 class cGZPersistResourceKeyFilter : public cIGZPersistResourceKeyFilter
@@ -270,7 +154,6 @@ protected:
 	ResourceKeyDeque keys;   // +0x18
 };
 
-
 class cIGZPersistCacheStrategy : public cIGZUnknown
 {
 public:
@@ -291,7 +174,6 @@ public:
 	virtual bool ForceGarbageCollection() = 0;
 	virtual void FlushCache() = 0;
 };
-
 
 class cIGZPersistResourceManager : public cIGZUnknown
 {

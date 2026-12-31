@@ -1,7 +1,6 @@
 // span loop: 16-bit 565 destination blended (alpha = result >> 27) with 16-bit 5-6-5 texture expanded to 8888 * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_00842700 { int bits; int stride; int w, h, f4, f5; };
+#include "GZDrawSoftRender.h"
 
 __forceinline unsigned Pack565_00842700(unsigned c)
 {
@@ -16,7 +15,7 @@ __forceinline unsigned Blend565_00842700(unsigned d, unsigned s, unsigned a)
 __forceinline unsigned Expand_00842700(unsigned v) { unsigned g = (v & 0x7e0) << 5; unsigned t = ((g + (g >> 6)) & 0xff00) + (((((v & 0xf800) + 0xff0000) << 5) + (v & 0x1f)) * 8); return t + ((t >> 5) & 0x70007); }
 
 #pragma code_seg(".text$00842700")
-extern "C" void __cdecl FUN_00842700_00842700(unsigned *spans, int count, SpanSurface_00842700 dst, SpanSurface_00842700 src,
+extern "C" void __cdecl FUN_00842700_00842700(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
                                      int, int, int, int, int, unsigned color)
 {
     do {

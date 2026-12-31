@@ -1,12 +1,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cISC4NetworkOccupant.h"
 
-struct cS3DVector3_0055F930
-{
-	float x, y, z;
-};
-typedef std::vector<cS3DVector3_0055F930> cPathPoints_0055F930;
+typedef std::vector<cS3DVector3> cPathPoints_0055F930;
 typedef std::vector<unsigned long> cPathKeys_0055F930;
 
 class cISC4PathInfo_0055F930
@@ -18,58 +16,7 @@ public:
 	virtual const cPathPoints_0055F930 *GetPath(unsigned long pathKey, float *length);   // 0x0c
 	virtual void vfn_0x10_0055F930();
 	virtual void vfn_0x14_0055F930();
-	virtual cPathKeys_0055F930 GetPathsNearStartPoint(int pathType, const cS3DVector3_0055F930 &position, uint8_t from, uint8_t to, float radius);   // 0x18
-};
-class cISC4NetworkOccupant_0055F930 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0055F930();
-	virtual void vfn_0x10_0055F930();
-	virtual void vfn_0x14_0055F930();
-	virtual void vfn_0x18_0055F930();
-	virtual void vfn_0x1c_0055F930();
-	virtual void vfn_0x20_0055F930();
-	virtual void vfn_0x24_0055F930();
-	virtual void vfn_0x28_0055F930();
-	virtual void vfn_0x2c_0055F930();
-	virtual void vfn_0x30_0055F930();
-	virtual void vfn_0x34_0055F930();
-	virtual void vfn_0x38_0055F930();
-	virtual void vfn_0x3c_0055F930();
-	virtual void vfn_0x40_0055F930();
-	virtual void vfn_0x44_0055F930();
-	virtual void vfn_0x48_0055F930();
-	virtual void vfn_0x4c_0055F930();
-	virtual void vfn_0x50_0055F930();
-	virtual void vfn_0x54_0055F930();
-	virtual void vfn_0x58_0055F930();
-	virtual void vfn_0x5c_0055F930();
-	virtual void vfn_0x60_0055F930();
-	virtual void vfn_0x64_0055F930();
-	virtual void vfn_0x68_0055F930();
-	virtual void vfn_0x6c_0055F930();
-	virtual void vfn_0x70_0055F930();
-	virtual void vfn_0x74_0055F930();
-	virtual void vfn_0x78_0055F930();
-	virtual void vfn_0x7c_0055F930();
-	virtual void vfn_0x80_0055F930();
-	virtual void vfn_0x84_0055F930();
-	virtual void vfn_0x88_0055F930();
-	virtual void vfn_0x8c_0055F930();
-	virtual void vfn_0x90_0055F930();
-	virtual void vfn_0x94_0055F930();
-	virtual void vfn_0x98_0055F930();
-	virtual void vfn_0x9c_0055F930();
-	virtual void vfn_0xa0_0055F930();
-	virtual void vfn_0xa4_0055F930();
-	virtual void vfn_0xa8_0055F930();
-	virtual void vfn_0xac_0055F930();
-	virtual void vfn_0xb0_0055F930();
-	virtual void vfn_0xb4_0055F930();
-	virtual void vfn_0xb8_0055F930();
-	virtual void vfn_0xbc_0055F930();
-	virtual void vfn_0xc0_0055F930();
-	virtual cISC4PathInfo_0055F930 *GetPathInfo();   // 0xc4
+	virtual cPathKeys_0055F930 GetPathsNearStartPoint(int pathType, const cS3DVector3 &position, uint8_t from, uint8_t to, float radius);   // 0x18
 };
 class cISC4TrafficNetwork_0055F930
 {
@@ -89,7 +36,7 @@ public:
 	virtual void vfn_0x30_0055F930();
 	virtual void vfn_0x34_0055F930();
 	virtual void vfn_0x38_0055F930();
-	virtual cISC4NetworkOccupant_0055F930 **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant_0055F930 *occupant, uint8_t side, bool, int pathType);   // 0x3c
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t side, bool, int pathType);   // 0x3c
 };
 extern cISC4TrafficNetwork_0055F930 *DAT_00b43d54_0055F930;
 class cSC4Vehicle_0055F930
@@ -227,7 +174,7 @@ public:
 	virtual void vfn_0x204_0055F930();
 	virtual void vfn_0x208_0055F930();
 	virtual void vfn_0x20c_0055F930();
-	virtual void SetPath(cISC4NetworkOccupant_0055F930 *newOccupant, unsigned long newPathKey, const cPathPoints_0055F930 *newPath, bool keepPosition);   // 0x210
+	virtual void SetPath(cISC4NetworkOccupant *newOccupant, unsigned long newPathKey, const cPathPoints_0055F930 *newPath, bool keepPosition);   // 0x210
 	virtual void vfn_0x214_0055F930();
 	virtual void vfn_0x218_0055F930();
 	virtual void vfn_0x21c_0055F930();
@@ -266,30 +213,30 @@ public:
 	virtual void vfn_0x2a0_0055F930();
 	virtual void vfn_0x2a4_0055F930();
 	virtual void vfn_0x2a8_0055F930();
-	virtual void GetEdgeFromVector_0055F930(cISC4NetworkOccupant_0055F930 *occupant, const cS3DVector3_0055F930 &vector, uint8_t &edge, bool);   // 0x2ac
+	virtual void GetEdgeFromVector_0055F930(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, uint8_t &edge, bool);   // 0x2ac
 
-	bool ChooseNewPlayerDriveDestination(const cS3DVector3_0055F930 &target);
+	bool ChooseNewPlayerDriveDestination(const cS3DVector3 &target);
 
 	char pad_0x004[0x1ec - 0x04];
-	cRZAutoRefCount<cISC4NetworkOccupant_0055F930> occupant;   // 0x1ec
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // 0x1ec
 	cISC4PathInfo_0055F930 *pathInfo;                          // 0x1f0
 	unsigned long pathKey;                            // 0x1f4, the low byte is the side where the path ends
 	char pad_0x1f8[0x264 - 0x1f8];
-	cS3DVector3_0055F930 front;                                // 0x264
+	cS3DVector3 front;                                // 0x264
 };
 #pragma code_seg(".text$0055F930")
 // goes on to the cell at the end of the path, on a path that leaves it towards `target` or else on any path
-bool cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination(const cS3DVector3_0055F930 &target)
+bool cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination(const cS3DVector3 &target)
 {
 	cISC4TrafficNetwork_0055F930 *network = DAT_00b43d54_0055F930;
 	bool entered = false;
 	uint8_t side = (uint8_t)pathKey;
 	uint8_t opposite = (side + 2) % 4;
-	cISC4NetworkOccupant_0055F930 **neighbor = network->GetTileInfoAtNeighborEdge(occupant, side, false, 1);
+	cISC4NetworkOccupant **neighbor = network->GetTileInfoAtNeighborEdge(occupant, side, false, 1);
 	if (neighbor)
 	{
-		cISC4NetworkOccupant_0055F930 *next = *neighbor;
-		cISC4PathInfo_0055F930 *paths = next->GetPathInfo();
+		cISC4NetworkOccupant *next = *neighbor;
+		cISC4PathInfo_0055F930 *paths = reinterpret_cast<cISC4PathInfo_0055F930 *>(next->GetPathInfo());
 		unsigned long nextKey = 0;
 		uint8_t exitEdge;
 		GetEdgeFromVector_0055F930(next, target, exitEdge, true);

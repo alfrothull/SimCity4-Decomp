@@ -1,5 +1,6 @@
 //@@block 005329B0
 #include <deque>
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +8,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int u32_005329B0;
-struct V3_9B0_005329B0 { float x, y, z; V3_9B0_005329B0& operator=(const V3_9B0_005329B0& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct IUnk9B0_005329B0 { virtual int QI_005329B0(u32_005329B0, void**); virtual int AddRef(); virtual int Release(); };
 struct IOcc9B0_005329B0 { V4 V4 V1 virtual bool HasFlag(u32_005329B0); };
 struct ONode9B0_005329B0 { IOcc9B0_005329B0* occ; char pad_0xad[0x50]; ONode9B0_005329B0* next; };
@@ -23,14 +23,14 @@ struct Veh9B0_005329B0 {
   char pad_u1[0x228];
   std::deque<Cell9B0_005329B0> route;
   char pad_u2[0x64];
-  V3_9B0_005329B0 pos;
+  cS3DVector3 pos;
   IUnk9B0_005329B0* obj;
-  void BaseSet_005329B0(V3_9B0_005329B0*, IUnk9B0_005329B0*);
-  void AppendRoute_005329B0(u32_005329B0, u32_005329B0, V3_9B0_005329B0*);
-  void HandleDispatched(V3_9B0_005329B0* p, IUnk9B0_005329B0* o);
+  void BaseSet_005329B0(cS3DVector3*, IUnk9B0_005329B0*);
+  void AppendRoute_005329B0(u32_005329B0, u32_005329B0, cS3DVector3*);
+  void HandleDispatched(cS3DVector3* p, IUnk9B0_005329B0* o);
 };
 #pragma code_seg(".text$005329B0")
-void Veh9B0_005329B0::HandleDispatched(V3_9B0_005329B0* p, IUnk9B0_005329B0* o)
+void Veh9B0_005329B0::HandleDispatched(cS3DVector3* p, IUnk9B0_005329B0* o)
 {
     BaseSet_005329B0(p, o);
     pos = *p;

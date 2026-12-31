@@ -1,6 +1,8 @@
 //@@block 006E56E0
 #include <string.h>
 #pragma intrinsic(memset)
+#include "SC4Point.h"
+
 extern float DAT_00b49bc4_006E56E0;
 #include <list>
 #include <vector>
@@ -21,8 +23,7 @@ public:
 };
 struct Occupant56_006E56E0;
 typedef std::list<Occupant56_006E56E0 *, GameAlloc56_006E56E0<Occupant56_006E56E0 *> > List56_006E56E0;
-struct Point56_006E56E0 { float x, y; };
-struct Curve56_006E56E0 { std::vector<Point56_006E56E0> points; int pad_0x0c; Curve56_006E56E0(); };   // 0x7D0410
+struct Curve56_006E56E0 { std::vector<SC4Point<float> > points; int pad_0x0c; Curve56_006E56E0(); };   // 0x7D0410
 struct Pair56_006E56E0 { float a, b; };
 struct __declspec(novtable) I0_56_006E56E0 { virtual void s0_006E56E0(); };
 struct B4_56_006E56E0 { virtual void m0_006E56E0(); B4_56_006E56E0() {} };

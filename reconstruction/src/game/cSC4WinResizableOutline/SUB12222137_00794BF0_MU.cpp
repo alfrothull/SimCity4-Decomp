@@ -5,22 +5,8 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cIGZBuffer.h"
 #include "cIGZFont.h"
-
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_00794BF0(); virtual void vfn_0x04_00794BF0(); virtual void vfn_0x08_00794BF0(); virtual void vfn_0x0C_00794BF0();
-	virtual void vfn_0x10_00794BF0(); virtual void vfn_0x14_00794BF0();
-	virtual bool Lock(uint32_t flags);   // +0x18
-	virtual void Unlock(uint32_t flags);   // +0x1C
-	virtual void vfn_0x20_00794BF0(); virtual void vfn_0x24_00794BF0(); virtual void vfn_0x28_00794BF0(); virtual void vfn_0x2C_00794BF0();
-	virtual void vfn_0x30_00794BF0(); virtual void vfn_0x34_00794BF0(); virtual void vfn_0x38_00794BF0(); virtual void vfn_0x3C_00794BF0();
-	virtual void vfn_0x40_00794BF0(); virtual void vfn_0x44_00794BF0(); virtual void vfn_0x48_00794BF0(); virtual void vfn_0x4C_00794BF0();
-	virtual void vfn_0x50_00794BF0(); virtual void vfn_0x54_00794BF0(); virtual void vfn_0x58_00794BF0(); virtual void vfn_0x5C_00794BF0();
-	virtual void vfn_0x60_00794BF0(); virtual void vfn_0x64_00794BF0(); virtual void vfn_0x68_00794BF0(); virtual void vfn_0x6C_00794BF0();
-	virtual void DrawLine(int x1, int y1, int x2, int y2, uint32_t color, int width);   // +0x70
-};
 
 class cSC4WinResizableOutline_00794BF0
 {
@@ -69,7 +55,7 @@ bool cSC4WinResizableOutline_00794BF0::GZPaint()
 		text.Sprintf("%u x %u", mArea.Width() - 2, mArea.Height() - 2);
 		int oldMode = mFont->GetAntialiasing();
 		mFont->SetAntialiasing(1);
-		mFont->DrawTextLine(mBuffer, 8, 8, text.data(), text.size(), color, 0x8000000, 0, 0);
+		mFont->DrawTextLine(mBuffer, 8, 8, const_cast<char *>(text.data()), text.size(), color, 0x8000000, 0, 0);
 		mFont->SetAntialiasing(oldMode);
 	}
 	return true;

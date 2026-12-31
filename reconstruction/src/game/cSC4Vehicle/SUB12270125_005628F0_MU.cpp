@@ -2,17 +2,9 @@
 #include <string.h>
 #include <deque>
 #pragma intrinsic(memset)
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
 
-struct cS3DVector3_005628F0
-{
-	float x, y, z;
-	cS3DVector3_005628F0(const cS3DVector3_005628F0 &o) : x(o.x), y(o.y), z(o.z) {}
-};
-class cRZRandomMT_005628F0
-{
-public:
-	int RandRange(int low, int high);   // 0x00913A14
-};
 // Value that moves towards a target over time.
 struct cSmoothedValue_005628F0
 {
@@ -42,7 +34,7 @@ struct cPropertyBase1_005628F0 { virtual void f4_005628F0(); int field_0x4; unsi
 struct cAutomatonInterface5_005628F0 { virtual void f5_005628F0(); };
 struct cSC4TrafficAutomaton_005628F0 : cAutomatonInterface0_005628F0, cAutomatonInterface1_005628F0, cAutomatonInterface2_005628F0, cPropertyBase0_005628F0, cPropertyBase1_005628F0, cAutomatonInterface5_005628F0
 {
-	cSC4TrafficAutomaton_005628F0(int automatonType, cS3DVector3_005628F0 position);   // 0x005544D0
+	cSC4TrafficAutomaton_005628F0(int automatonType, cS3DVector3 position);   // 0x005544D0
 	virtual void f0_005628F0(); virtual void f1(); virtual void f2(); virtual void f3_005628F0(); virtual void f4_005628F0(); virtual void f5_005628F0();
 	char pad_0x3c[0x44];
 	float hoursPerStep;                 // +0x80
@@ -53,8 +45,8 @@ struct cSC4TrafficAutomaton_005628F0 : cAutomatonInterface0_005628F0, cAutomaton
 
 struct cPathStep_005628F0 { int first, second; };
 class cS3DModelInstance_005628F0;
-extern const cS3DVector3_005628F0 gZeroVector_00B09A04_005628F0;
-extern cRZRandomMT_005628F0 gRandom_00B21D78_005628F0;
+extern const cS3DVector3 gZeroVector_00B09A04_005628F0;
+extern cRZRandomSuper gRandom_00B21D78_005628F0;
 extern int gVehicleTimeLow_00B21BCC, gVehicleTimeHigh_00B21BD0_005628F0;
 
 struct cSC4Vehicle_005628F0 : cSC4TrafficAutomaton_005628F0
@@ -63,18 +55,18 @@ struct cSC4Vehicle_005628F0 : cSC4TrafficAutomaton_005628F0
 	int field_0x258_005628F0;
 	int field_0x25c_005628F0;
 	int field_0x260_005628F0;
-	cS3DVector3_005628F0 vector_0x264_005628F0;
-	cS3DVector3_005628F0 vector_0x270_005628F0;
+	cS3DVector3 vector_0x264_005628F0;
+	cS3DVector3 vector_0x270_005628F0;
 	std::deque<cPathStep_005628F0> path;         // +0x27c
 	cS3DModelInstance_005628F0 *models[2][2];    // +0x2a4, both indices used at 0x0055DD50
 	unsigned char currentModel_005628F0;         // +0x2b4
 
-	cSC4Vehicle_005628F0(int automatonType, cS3DVector3_005628F0 position);
+	cSC4Vehicle_005628F0(int automatonType, cS3DVector3 position);
 	virtual void f0_005628F0(); virtual void f1(); virtual void f2(); virtual void f3_005628F0(); virtual void f4_005628F0(); virtual void f5_005628F0();
 };
 
 #pragma code_seg(".text$005628F0")
-cSC4Vehicle_005628F0::cSC4Vehicle_005628F0(int automatonType, cS3DVector3_005628F0 position)
+cSC4Vehicle_005628F0::cSC4Vehicle_005628F0(int automatonType, cS3DVector3 position)
 	: cSC4TrafficAutomaton_005628F0(automatonType, position), field_0x254_005628F0(0), field_0x258_005628F0(0), field_0x25c_005628F0(0), field_0x260_005628F0(0),
 	  vector_0x264_005628F0(gZeroVector_00B09A04_005628F0), vector_0x270_005628F0(gZeroVector_00B09A04_005628F0), currentModel_005628F0(0)
 {
@@ -82,7 +74,7 @@ cSC4Vehicle_005628F0::cSC4Vehicle_005628F0(int automatonType, cS3DVector3_005628
 	for (int i = 0; i < 2; ++i)
 		for (int j = 0; j < 2; ++j)
 			models[i][j] = 0;
-	hoursPerStep = (float)gRandom_00B21D78_005628F0.RandRange(gVehicleTimeLow_00B21BCC, gVehicleTimeHigh_00B21BD0_005628F0) * 0.00027777781f;
+	hoursPerStep = (float)gRandom_00B21D78_005628F0.RandomSint32RangeUniform(gVehicleTimeLow_00B21BCC, gVehicleTimeHigh_00B21BD0_005628F0) * 0.00027777781f;
 	currentSpeed.SetTarget(hoursPerStep);
 }
 #pragma code_seg()

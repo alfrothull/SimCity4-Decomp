@@ -1,7 +1,5 @@
 #include "sc4_mmx.h"
-
-struct Surf_00849500 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_00849500 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
+#include "GZDrawSoftRender.h"
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -12,7 +10,6 @@ inline unsigned G8_00849500(unsigned g) { return (g + (g >> 6)) & 0xff00; }
 #define RGB565X(v) (G8_00849500(((v) & 0x7e0) << 5) + (((((v) & 0xf800) + 0xff0000) << 5) + ((v) & 0x1f)) * 8)
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
-struct ARGB_00849500 { unsigned a, r, g, b; };
 __forceinline unsigned To565_00849500(unsigned m)
 {
     return ((m & 0xfc00) * 8 + (m & 0xf800f8) * 0x21) >> 8;
@@ -39,24 +36,24 @@ __forceinline unsigned Blend4444_00849500(unsigned d, unsigned s, int a)
     unsigned rb = ((s & 0xf0f) - (d & 0xf0f)) * a + ((d & 0xffffff0f) << 4) + 0x808;
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
-__forceinline void Unpack4444_00849500(ARGB_00849500 &p, unsigned c) { p.a = (c >> 16) & 0xf000; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; }
-__forceinline unsigned Pack4444_00849500(ARGB_00849500 &p) { p.r &= 0xf00; p.r += p.a & 0xfffff000; p.r += p.b & 0xf; p.r += p.g & 0xf0; return p.r | 0xffff0000; }
-__forceinline unsigned Pack4444N_00849500(ARGB_00849500 &p) { p.r = (p.r & 0xf00) + (p.g & 0xf0); p.r += p.b & 0xf; p.a &= 0xf000; p.r += p.a; return p.r | 0xffff0000; }
-#define BODY unsigned v = row[sx >> 16]; if ((v & 0xfff) != p.c) { unsigned t = RGB4444X(v); unsigned m = MulColor(EXPAND4(t), p.alpha); int al = m >> 28; ARGB_00849500 q; Unpack4444_00849500(q, m); *d = (unsigned short)Blend4444_00849500(*d, Pack4444_00849500(q), al); }
+__forceinline void Unpack4444_00849500(cPixelChannels &p, unsigned c) { p.a = (c >> 16) & 0xf000; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; }
+__forceinline unsigned Pack4444_00849500(cPixelChannels &p) { p.r &= 0xf00; p.r += p.a & 0xfffff000; p.r += p.b & 0xf; p.r += p.g & 0xf0; return p.r | 0xffff0000; }
+__forceinline unsigned Pack4444N_00849500(cPixelChannels &p) { p.r = (p.r & 0xf00) + (p.g & 0xf0); p.r += p.b & 0xf; p.a &= 0xf000; p.r += p.a; return p.r | 0xffff0000; }
+#define BODY unsigned v = row[sx >> 16]; if ((v & 0xfff) != p.colorKey) { unsigned t = RGB4444X(v); unsigned m = MulColor(EXPAND4(t), p.color); int al = m >> 28; cPixelChannels q; Unpack4444_00849500(q, m); *d = (unsigned short)Blend4444_00849500(*d, Pack4444_00849500(q), al); }
 #pragma code_seg(".text$00849500")
-extern "C" void __cdecl FUN_00849500_00849500(unsigned* spans, int n, Surf_00849500 dst, Surf_00849500 src, Par_00849500 p)
+extern "C" void __cdecl FUN_00849500_00849500(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src, cSpanImageInfo p)
 {
     do {
         unsigned s = spans[0];
         unsigned e = spans[1];
         spans += 2;
         unsigned x = s & 0xffff; unsigned y = s >> 16;
-        unsigned short* d = (unsigned short*)(dst.base + y * dst.pitch) + x;
-        unsigned short* row = (unsigned short*)(src.base + ((y * p.a3 + p.y) >> 16) * src.pitch); unsigned sx = x * p.a2 + p.x;
+        unsigned short* d = (unsigned short*)(dst.bits + y * dst.stride) + x;
+        unsigned short* row = (unsigned short*)(src.bits + ((y * p.dv + p.v) >> 16) * src.stride); unsigned sx = x * p.du + p.u;
         for (unsigned len = e - s; len; --len) {
             BODY
             d++;
-            sx += p.a2;
+            sx += p.du;
         }
     } while (--n);
     SC4_EMMS();

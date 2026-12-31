@@ -1,5 +1,6 @@
+#include "cISC4LineItem.h"
+#include "cISC4Occupant.h"
 #define V1_6D52_006D5200(a) virtual void a();
-class cISC4Occupant;
 struct Sa_6D52_006D5200 { V1_6D52_006D5200(s0) V1_6D52_006D5200(s1) V1_6D52_006D5200(s2) V1_6D52_006D5200(s3) V1_6D52_006D5200(s4) virtual int Create(unsigned c, unsigned i, void *out); };
 struct Sb_6D52_006D5200 { V1_6D52_006D5200(a0) V1_6D52_006D5200(a1) V1_6D52_006D5200(a2) virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold_6D52_006D5200 { Sb_6D52_006D5200 *p; void F_00411870_006D5200(); };
@@ -11,31 +12,6 @@ struct Nd_6D52_006D5200 { Nd_6D52_006D5200 *next, *prev; cISC4Occupant *val; };
 struct OccupantList_006D5200 { Nd_6D52_006D5200 *h; void remove(cISC4Occupant * const &v); };
 
 class cISCPropertyHolder;
-class cISC4Occupant
-{
-public:
-	virtual bool QueryInterface(unsigned long id, void **out);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
-	virtual unsigned long GetType();                  // +0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool IsOccupantGroup(unsigned long group);   // +0x58
-};
-class cISC4LineItem
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual __int64 GetSecondaryInfoField() const;       // +0x20
-	virtual void SetSecondaryInfoField(__int64 value);   // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void AddToFullExpenses(__int64 amount);      // +0x34
-};
 struct SC4Percentage
 {
 	float value;

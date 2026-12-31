@@ -81,9 +81,9 @@ S ??_C@_0BE@BFOKGLIG@g_city_r_population?$AA@ .rdata$00A81BCC
 S ??_C@_0BB@PLFBLHJ@l_mayor_rating_h?$AA@ .rdata$00A81BE0
 S ??_C@_0BB@GLNJNOHN@l_mayor_rating_l?$AA@ .rdata$00A81BF4
 S ??_C@_0BA@MKIIHLPM@ga_mayor_rating?$AA@ .rdata$00A81C08
-R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@$E?gConnectionListAllocator_00412530@@3PAVcIGZAllocatorService_00412530@@A@@@_STL@@QAEXXZ
-R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@$E?gCityListAllocator_00412530@@3PAVcIGZAllocatorService_00412530@@A@@@_STL@@QAEXXZ
-R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@$E?gConnectionListAllocator_00412530@@3PAVcIGZAllocatorService_00412530@@A@@@_STL@@QAE@XZ
-R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@$E?gCityListAllocator_00412530@@3PAVcIGZAllocatorService_00412530@@A@@@_STL@@QAE@XZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@$E?gConnectionListAllocator_00412530@@3PAVcIGZAllocatorService@@A@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@$E?gCityListAllocator_00412530@@3PAVcIGZAllocatorService@@A@@@_STL@@QAEXXZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4NeighborConnection_00412530@@@@$E?gConnectionListAllocator_00412530@@3PAVcIGZAllocatorService@@A@@@_STL@@QAE@XZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@V?$ListAlloc_00412530@V?$cRZAutoRefCount@VcISC4RegionalCity_00412530@@@@$E?gCityListAllocator_00412530@@3PAVcIGZAllocatorService@@A@@@_STL@@QAE@XZ
 R __real@42c80000
 R __real@41f0000000000000

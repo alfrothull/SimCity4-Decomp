@@ -7,6 +7,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "models/RZSysServPtr.h"
 
 class cIGZFile : public cIGZUnknown
 {
@@ -92,17 +93,6 @@ protected:
 	bool flag38;                    // +0x38
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 
 unsigned long RZStringToULong_00936707(const char *text);   // 0x0090FE93
 

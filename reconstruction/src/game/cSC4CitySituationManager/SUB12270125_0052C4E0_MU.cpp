@@ -2,9 +2,9 @@
 #include <hash_map>
 #include <hash_set>
 #include <list>
-
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
+#include "cISC4EffectsManager.h"
 
 struct cSC4Cell_0052C4E0
 {
@@ -42,54 +42,6 @@ public:
 };
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 typedef std::hash_set<cSC4Cell_0052C4E0, tCellHash_0052C4E0> tCellSet_0052C4E0;
 typedef std::hash_map<cSC4Cell_0052C4E0, cRZAutoRefCount<cISTETerrainDecal_0052C4E0>, tCellHash_0052C4E0> tCellDecalMap_0052C4E0;
@@ -141,120 +93,9 @@ public:
 	virtual const SC4Rect_0052C4E0<uint16_t> *GetTargetArea() = 0;
 	virtual const tCellList_0052C4E0 &GetTargetCells() = 0;
 };
-class cISC4City_0052C4E0
-{
-public:
-	virtual void vfn_0x00_0052C4E0() = 0;
-	virtual void vfn_0x04_0052C4E0() = 0;
-	virtual void vfn_0x08_0052C4E0() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10_0052C4E0() = 0;
-	virtual void vfn_0x14_0052C4E0() = 0;
-	virtual void vfn_0x18_0052C4E0() = 0;
-	virtual void vfn_0x1c_0052C4E0() = 0;
-	virtual void vfn_0x20_0052C4E0() = 0;
-	virtual void vfn_0x24_0052C4E0() = 0;
-	virtual void vfn_0x28_0052C4E0() = 0;
-	virtual void vfn_0x2c_0052C4E0() = 0;
-	virtual void vfn_0x30() = 0;
-	virtual void vfn_0x34_0052C4E0() = 0;
-	virtual void vfn_0x38_0052C4E0() = 0;
-	virtual void vfn_0x3c_0052C4E0() = 0;
-	virtual void vfn_0x40_0052C4E0() = 0;
-	virtual void vfn_0x44_0052C4E0() = 0;
-	virtual void vfn_0x48_0052C4E0() = 0;
-	virtual void vfn_0x4c_0052C4E0() = 0;
-	virtual void vfn_0x50_0052C4E0() = 0;
-	virtual void vfn_0x54_0052C4E0() = 0;
-	virtual void vfn_0x58_0052C4E0() = 0;
-	virtual void vfn_0x5c_0052C4E0() = 0;
-	virtual void vfn_0x60_0052C4E0() = 0;
-	virtual void vfn_0x64_0052C4E0() = 0;
-	virtual void vfn_0x68_0052C4E0() = 0;
-	virtual void vfn_0x6c_0052C4E0() = 0;
-	virtual void vfn_0x70_0052C4E0() = 0;
-	virtual void vfn_0x74_0052C4E0() = 0;
-	virtual void vfn_0x78_0052C4E0() = 0;
-	virtual void vfn_0x7c_0052C4E0() = 0;
-	virtual void vfn_0x80_0052C4E0() = 0;
-	virtual void vfn_0x84_0052C4E0() = 0;
-	virtual void vfn_0x88_0052C4E0() = 0;
-	virtual void vfn_0x8c_0052C4E0() = 0;
-	virtual void vfn_0x90_0052C4E0() = 0;
-	virtual void vfn_0x94_0052C4E0() = 0;
-	virtual void vfn_0x98_0052C4E0() = 0;
-	virtual void vfn_0x9c_0052C4E0() = 0;
-	virtual void vfn_0xa0_0052C4E0() = 0;
-	virtual void vfn_0xa4_0052C4E0() = 0;
-	virtual void vfn_0xa8_0052C4E0() = 0;
-	virtual void vfn_0xac_0052C4E0() = 0;
-	virtual void vfn_0xb0_0052C4E0() = 0;
-	virtual void vfn_0xb4_0052C4E0() = 0;
-	virtual void vfn_0xb8_0052C4E0() = 0;
-	virtual void vfn_0xbc_0052C4E0() = 0;
-	virtual void vfn_0xc0_0052C4E0() = 0;
-	virtual void vfn_0xc4_0052C4E0() = 0;
-	virtual void vfn_0xc8_0052C4E0() = 0;
-	virtual void vfn_0xcc_0052C4E0() = 0;
-	virtual void vfn_0xd0_0052C4E0() = 0;
-	virtual void vfn_0xd4_0052C4E0() = 0;
-	virtual void vfn_0xd8_0052C4E0() = 0;
-	virtual void vfn_0xdc_0052C4E0() = 0;
-	virtual void vfn_0xe0_0052C4E0() = 0;
-	virtual void vfn_0xe4_0052C4E0() = 0;
-	virtual void vfn_0xe8_0052C4E0() = 0;
-	virtual void vfn_0xec_0052C4E0() = 0;
-	virtual void vfn_0xf0_0052C4E0() = 0;
-	virtual void vfn_0xf4_0052C4E0() = 0;
-	virtual void vfn_0xf8_0052C4E0() = 0;
-	virtual void vfn_0xfc_0052C4E0() = 0;
-	virtual void vfn_0x100_0052C4E0() = 0;
-	virtual void vfn_0x104_0052C4E0() = 0;
-	virtual void vfn_0x108_0052C4E0() = 0;
-	virtual void vfn_0x10c_0052C4E0() = 0;
-	virtual void vfn_0x110_0052C4E0() = 0;
-	virtual void vfn_0x114_0052C4E0() = 0;
-	virtual void vfn_0x118_0052C4E0() = 0;
-	virtual void vfn_0x11c_0052C4E0() = 0;
-	virtual void vfn_0x120_0052C4E0() = 0;
-	virtual void vfn_0x124_0052C4E0() = 0;
-	virtual void vfn_0x128_0052C4E0() = 0;
-	virtual void vfn_0x12c_0052C4E0() = 0;
-	virtual void vfn_0x130_0052C4E0() = 0;
-	virtual void vfn_0x134_0052C4E0() = 0;
-	virtual void vfn_0x138_0052C4E0() = 0;
-	virtual void vfn_0x13c_0052C4E0() = 0;
-	virtual void vfn_0x140_0052C4E0() = 0;
-	virtual void vfn_0x144_0052C4E0() = 0;
-	virtual void vfn_0x148_0052C4E0() = 0;
-	virtual void vfn_0x14c_0052C4E0() = 0;
-	virtual void vfn_0x150_0052C4E0() = 0;
-	virtual void vfn_0x154_0052C4E0() = 0;
-	virtual void vfn_0x158_0052C4E0() = 0;
-	virtual void vfn_0x15c_0052C4E0() = 0;
-	virtual void vfn_0x160_0052C4E0() = 0;
-	virtual void vfn_0x164_0052C4E0() = 0;
-	virtual void vfn_0x168_0052C4E0() = 0;
-	virtual void vfn_0x16c_0052C4E0() = 0;
-	virtual void vfn_0x170_0052C4E0() = 0;
-	virtual int CellCountX() = 0;
-	virtual int CellCountZ() = 0;
-};
-class cISC4EffectsManager_0052C4E0
-{
-public:
-	virtual void vfn_0x00_0052C4E0() = 0;
-	virtual void vfn_0x04_0052C4E0() = 0;
-	virtual void vfn_0x08_0052C4E0() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10_0052C4E0() = 0;
-	virtual void vfn_0x14_0052C4E0() = 0;
-	virtual void vfn_0x18_0052C4E0() = 0;
-	virtual bool CreateVisualEffect(uint32_t textureId, void **decal) = 0;
-};
 
-extern cISC4City_0052C4E0 *gCity_0052C4E0;                  // 0x00B43CEC
-extern cISC4EffectsManager_0052C4E0 *gEffectsManager_0052C4E0;      // 0x00B43D1C
+extern cISC4City *gCity_0052C4E0;                  // 0x00B43CEC
+extern cISC4EffectsManager *gEffectsManager_0052C4E0;      // 0x00B43D1C
 extern uint32_t gTargetDecalId_0052C4E0;           // 0x00B09AE0
 extern uint32_t gAreaTargetDecalId_0052C4E0;       // 0x00B09AE8
 
@@ -328,7 +169,7 @@ bool cSC4CitySituationManager_0052C4E0::RebuildTargetCoverage()
 		treatedCellCount = 0;
 		if (coverageCellCount > 0)
 		{
-			cISC4EffectsManager_0052C4E0 *factory = gEffectsManager_0052C4E0;
+			cISC4EffectsManager *factory = gEffectsManager_0052C4E0;
 			if (factory)
 			{
 				cRZAutoRefCount<cISTETerrainDecal_0052C4E0> decal;
@@ -343,7 +184,7 @@ bool cSC4CitySituationManager_0052C4E0::RebuildTargetCoverage()
 					bounds.top = std::min<int>(bounds.top, it->z);
 					bounds.bottom = std::min<int>(bounds.bottom, it->z);   // the original takes the minimum here too
 					uint32_t textureId = situation->GetTargetType() == 6 ? gAreaTargetDecalId_0052C4E0 : gTargetDecalId_0052C4E0;
-					if (factory->CreateVisualEffect(textureId, decal.AsPPVoid()))
+					if (factory->CreateVisualEffect(reinterpret_cast<const char *>(textureId), reinterpret_cast<cISC4VisualEffect **>(decal.AsPPVoid())))
 					{
 						SC4Rect_0052C4E0<int> cellArea;
 						cellArea.left = it->x;

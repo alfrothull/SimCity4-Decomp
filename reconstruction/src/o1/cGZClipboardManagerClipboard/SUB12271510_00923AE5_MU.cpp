@@ -3,20 +3,7 @@
 #include <map>
 #include "gzcom.h"
 #include "cIGZString.h"
-
-class cIGZCriticalSection78_00923AE5
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-};
-
-class cRZCriticalSection78_00923AE5 : public cIGZCriticalSection78_00923AE5
-{
-public:
-	void *data;
-};
+#include "cRZCriticalSection.h"
 
 struct cClipData89_00923AE5
 {
@@ -64,7 +51,7 @@ public:
 	uint32_t changeCount;   // +0x14
 	cWin78_00923AE5 *win;            // +0x18
 	ClipDataMap_00923AE5 data;         // +0x1C (type -> data)
-	cRZCriticalSection78_00923AE5 criticalSection;   // +0x28
+	cRZCriticalSection criticalSection;   // +0x28
 	void PostChange2_00923AE5(uint32_t t);   // 0x009226C9
 };
 

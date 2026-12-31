@@ -2,31 +2,24 @@
 #include <vector>
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
+#include "cISC4NetworkOccupant.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cS3DVector3_00552520 {
-    float x, y, z;
-    cS3DVector3_00552520() {}
-    cS3DVector3_00552520(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    cS3DVector3_00552520(const cS3DVector3_00552520 &o) : x(o.x), y(o.y), z(o.z) {}
-    float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-};
-inline cS3DVector3_00552520 operator-(const cS3DVector3_00552520 &a, const cS3DVector3_00552520 &b) { return cS3DVector3_00552520(a.x - b.x, a.y - b.y, a.z - b.z); }
-struct PathEntry_00552520 { std::vector<cS3DVector3_00552520> points; float length; };
+struct PathEntry_00552520 { std::vector<cS3DVector3> points; float length; };
 struct cISC4PathInfo_00552520 {
     V1 V1 V1
     virtual PathEntry_00552520 *GetPath(unsigned long key, float *length);                            // +0x0c 0053DD30
     V1 V1
     virtual std::vector<unsigned long> GetPathsNearStartPoint(int pathType,                  // +0x18 0053E150
-        const cS3DVector3_00552520 &point, unsigned char entry, unsigned char exit, float radius);
+        const cS3DVector3 &point, unsigned char entry, unsigned char exit, float radius);
 };
-struct cISC4NetworkOccupant_00552520 { V16 V16 V16 V1 virtual cISC4PathInfo_00552520 *GetPathInfo(); };        // +0xc4
 struct tLookaheadNode_00552520 {
-    cISC4NetworkOccupant_00552520 *occupant;
+    cISC4NetworkOccupant *occupant;
     unsigned char exitEdge;     // +4
     unsigned char entryEdge;    // +5
     unsigned char unused_0x6;
@@ -34,26 +27,26 @@ struct tLookaheadNode_00552520 {
     int field_0x8;
 };
 typedef std::deque<tLookaheadNode_00552520> TrafficPath_00552520;
-struct cISC4TrafficNetwork_00552520 { V16 V4 V4 V1 V1 V1 virtual unsigned short GetAutomataCountForLane(cISC4NetworkOccupant_00552520 *occupant, unsigned long key); }; // +0x6c
+struct cISC4TrafficNetwork_00552520 { V16 V4 V4 V1 V1 V1 virtual unsigned short GetAutomataCountForLane(cISC4NetworkOccupant *occupant, unsigned long key); }; // +0x6c
 extern cISC4TrafficNetwork_00552520 *DAT_00b43d54_00552520;
 extern float g_crowdingWeight_b21d2c_00552520;
 struct cSC4TrafficAutomaton_00552520 {
     V16 V4 V4 V4 V1 V1 V1
     virtual bool CheckAutomataFlag_00552520(int flag);                                                // +0x7c
     V64 V64 V4 V4 V1
-    virtual bool ChooseBestPath(TrafficPath_00552520::iterator step, const cS3DVector3_00552520 &point,        // +0x2a4
+    virtual bool ChooseBestPath(TrafficPath_00552520::iterator step, const cS3DVector3 &point,        // +0x2a4
         unsigned long &bestKey, float &bestDistance);
     char pad_0x004[0x200];
     TrafficPath_00552520 path;                                                                        // +0x204
 };
 #pragma code_seg(".text$00552520")
-bool cSC4TrafficAutomaton_00552520::ChooseBestPath(TrafficPath_00552520::iterator step, const cS3DVector3_00552520 &point, unsigned long &bestKey, float &bestDistance)
+bool cSC4TrafficAutomaton_00552520::ChooseBestPath(TrafficPath_00552520::iterator step, const cS3DVector3 &point, unsigned long &bestKey, float &bestDistance)
 {
     int pathType = step->pathType & 0xf;
     unsigned char entry = step->entryEdge;
     bool found = false;
     unsigned char exit = step->exitEdge;
-    cISC4PathInfo_00552520 *paths = step->occupant->GetPathInfo();
+    cISC4PathInfo_00552520 *paths = reinterpret_cast<cISC4PathInfo_00552520 *>(step->occupant->GetPathInfo());
     float radius = CheckAutomataFlag_00552520(0x40) ? 32.0f : 4.0f;
     std::vector<unsigned long> keys = paths->GetPathsNearStartPoint(pathType, point, entry, exit, radius);
     if (keys.begin() != keys.end())
@@ -62,7 +55,7 @@ bool cSC4TrafficAutomaton_00552520::ChooseBestPath(TrafficPath_00552520::iterato
         {
             unsigned long key = keys[0];
             bestKey = key;
-            cS3DVector3_00552520 offset = paths->GetPath(key, 0)->points.front() - point;
+            cS3DVector3 offset = paths->GetPath(key, 0)->points.front() - point;
             bestDistance = (float)sqrt(offset.x * offset.x + offset.z * offset.z + offset.y * offset.y);
             found = true;
         }
@@ -85,7 +78,7 @@ bool cSC4TrafficAutomaton_00552520::ChooseBestPath(TrafficPath_00552520::iterato
                     distance += nextDistance;
                 }
                 cISC4TrafficNetwork_00552520 *network = DAT_00b43d54_00552520;
-                cISC4NetworkOccupant_00552520 *occupant = step->occupant;
+                cISC4NetworkOccupant *occupant = step->occupant;
                 float cost = network->GetAutomataCountForLane(occupant, key) * g_crowdingWeight_b21d2c_00552520 + distance;
                 if (cost >= 0.0f && cost < bestDistance)
                 {

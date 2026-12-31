@@ -4,6 +4,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZGraphicSystem2.h"
 
 // pixel format of a surface, returned by value (8 bytes, hidden pointer)
 struct cPixelFormat_00990FF0
@@ -41,16 +42,10 @@ public:
 };
 
 // texture manager: only slot 61 is used here
-class cIGZTextureManager_00990FF0 : public cSlotsTo_00990FF0<58, cIGZUnknown>
+class cIGZGDriver : public cSlotsTo_00990FF0<58, cIGZUnknown>
 {
 public:
 	virtual void UploadTexture(uint32_t texture, uint32_t level, int32_t x, int32_t y, int32_t width, int32_t height, uint32_t format, uint32_t type, int32_t rowLength, const void *pixels) = 0;   // +0xF4
-};
-
-class cIGZGraphicSystem2_00990FF0 : public cIGZUnknown
-{
-public:
-	virtual cIGZTextureManager_00990FF0 *GetGDriver() = 0;   // +0x0C
 };
 
 cIGZUnknown *RZGetFrameworkService_00990FF0();   // 0x00913C1A
@@ -75,7 +70,6 @@ public:
 void Blit1555_00990FF0(void *dst, int32_t dstPitch, const void *src, int32_t srcPitch, int32_t width, int32_t height, uint32_t mask);   // 0x008D0820
 void Blit4444_00990FF0(void *dst, int32_t dstPitch, const void *src, int32_t srcPitch, int32_t width, int32_t height, uint32_t mask);   // 0x008D0860
 void Blit8888_00990FF0(void *dst, int32_t dstPitch, const void *src, int32_t srcPitch, int32_t width, int32_t height, uint32_t mask);   // 0x008D08A0
-
 
 class cGZBufferSimGLCache_00990FF0
 {
@@ -111,7 +105,7 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 	if (IsDirty_00990FF0())
 	{
 		cIGZUnknown *framework = RZGetFrameworkService_00990FF0();
-		cRZAutoRefCount<cIGZGraphicSystem2_00990FF0> service;
+		cRZAutoRefCount<cIGZGraphicSystem2> service;
 		int32_t format = buffer->GetFormat().format;
 		uint32_t glFormat, glType;
 		switch (format)
@@ -135,7 +129,7 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 		int32_t bytesPerPixel = buffer->GetBytesPerPixel();
 		if (framework->QueryInterface(0xC47B747C, service.AsPPVoid()))
 		{
-			cIGZTextureManager_00990FF0 *manager = service->GetGDriver();
+			cIGZGDriver *manager = service->GetGDriver();
 			if (buffer->HasTransparency())
 			{
 				int32_t count = grid.GetCount();

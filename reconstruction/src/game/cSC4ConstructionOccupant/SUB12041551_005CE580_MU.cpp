@@ -1,16 +1,16 @@
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct G1002e_V3_005CE580 { float x, y, z; };
 struct G1002e_V2_005CE580 { float x, z; G1002e_V2_005CE580() {} };
 struct G1002e_Rng_005CE580 { double RandomDoubleRangeUniform(double, double); };
 extern G1002e_Rng_005CE580 g1002_b22fb0_005CE580;
 G1002e_V2_005CE580 __cdecl G1002e_RandDir2_005CE580(G1002e_Rng_005CE580*);
 struct G1002e_Key_005CE580 { unsigned type, group, inst; };
-struct G1002e_Auto_005CE580 { V1 virtual void AddRef(); V4 V4 V4 virtual void SetDir(G1002e_V3_005CE580*); V4 V4 V4 V1 V1 V1 virtual void SetFlags(int, int); };
-struct G1002e_Mgr_005CE580 { V4 V4 V4 V1 V1 V1 virtual G1002e_Auto_005CE580* Create(int, G1002e_V3_005CE580*, int, G1002e_Key_005CE580*, int, int, int); };
+struct G1002e_Auto_005CE580 { V1 virtual void AddRef(); V4 V4 V4 virtual void SetDir(cS3DVector3*); V4 V4 V4 V1 V1 V1 virtual void SetFlags(int, int); };
+struct G1002e_Mgr_005CE580 { V4 V4 V4 V1 V1 V1 virtual G1002e_Auto_005CE580* Create(int, cS3DVector3*, int, G1002e_Key_005CE580*, int, int, int); };
 struct G1002e_Svc_005CE580 { V16 V16 V4 V4 V4 virtual G1002e_Mgr_005CE580* GetMgr(); };
 struct G1002e_Ter_005CE580 { V4 V4 V4 V1 virtual float GetH(float, float); };
 extern G1002e_Svc_005CE580* g1002_b43cec_005CE580;
@@ -28,7 +28,7 @@ struct G1002e_Occ_005CE580 {
 void G1002e_Occ_005CE580::CreateAutomata(float* r, unsigned char kind, unsigned inst)
 {
     G1002e_Mgr_005CE580* mgr = g1002_b43cec_005CE580->GetMgr();
-    G1002e_V3_005CE580 c;
+    cS3DVector3 c;
     {
         float rc[6];
         rc[0] = (float)g1002_b22fb0_005CE580.RandomDoubleRangeUniform(r[0] + 0.5f, r[3] - 0.5f - 1.0f);
@@ -54,7 +54,7 @@ void G1002e_Occ_005CE580::CreateAutomata(float* r, unsigned char kind, unsigned 
     if (a != 0)
     {
         a->SetFlags(2, 0);
-        G1002e_V3_005CE580 dir;
+        cS3DVector3 dir;
         dir.x = 0.0f;
         dir.y = 0.0f;
         dir.z = 0.0f;

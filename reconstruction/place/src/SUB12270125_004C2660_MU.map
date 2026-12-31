@@ -5,8 +5,8 @@ S __real@3fc90fd0 .rdata$00A90918
 S __real@3f7fff58 .rdata$00A9091C
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R __real@3f800000
-R ??$__copy@PAV?$cRZAutoRefCount@VcISC4VisualEffect_004C2660@@@@PAV1@H@_STL@@YAPAV?$cRZAutoRefCount@VcISC4VisualEffect_004C2660@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
-R ?erase@?$vector@V?$cRZAutoRefCount@VcISC4VisualEffect_004C2660@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4VisualEffect_004C2660@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcISC4VisualEffect_004C2660@@@@PAV3@0@Z
+R ??$__copy@PAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@PAV1@H@_STL@@YAPAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?erase@?$vector@V?$cRZAutoRefCount@VcISC4VisualEffect@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4VisualEffect@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@PAV3@0@Z
 R __real@40c00000
 R __real@3f000000
 R __real@4f800000

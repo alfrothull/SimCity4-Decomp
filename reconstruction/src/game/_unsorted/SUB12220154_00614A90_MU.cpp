@@ -1,19 +1,14 @@
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-struct cS3DVector3_00614A90
-{
-	float x, y, z;
-	cS3DVector3_00614A90() {}
-	cS3DVector3_00614A90(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_00614A90 &operator=(const cS3DVector3_00614A90 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min_00614A90(float a, float b) { return a < b ? a : b; }
 // codegen-only: __forceinline on Reset and AddPoints, because cl calls them when they are plain inline.
 struct cS3DBox_00614A90
 {
-	cS3DVector3_00614A90 low, high;
-	__forceinline void Reset() { low = cS3DVector3_00614A90(1.0f, 1.0f, 1.0f); high = cS3DVector3_00614A90(0.0f, 0.0f, 0.0f); }
+	cS3DVector3 low, high;
+	__forceinline void Reset() { low = cS3DVector3(1.0f, 1.0f, 1.0f); high = cS3DVector3(0.0f, 0.0f, 0.0f); }
 	bool IsEmpty_00614A90() const { return low.x > high.x; }
 	__forceinline void AddPoints(const char *points, uint32_t count, uint32_t stride)
 	{

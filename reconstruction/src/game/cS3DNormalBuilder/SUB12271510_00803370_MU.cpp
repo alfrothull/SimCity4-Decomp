@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <math.h>
 #pragma intrinsic(sqrt)
+#include "cRZAutoRefCount.h"
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
@@ -60,16 +61,6 @@ struct cS3DVector3_00803370
 	}
 	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	static float kOne;                                           // 0xB0E378, 1.0f
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &source) : pointer(source.pointer) { if (pointer) pointer->AddRef(); }
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	T *operator->() const { return pointer; }
-	operator T *() const { return pointer; }
-	T *pointer;
 };
 class cS3DVertexBuffer_00803370                                           // as in 008038D0
 {

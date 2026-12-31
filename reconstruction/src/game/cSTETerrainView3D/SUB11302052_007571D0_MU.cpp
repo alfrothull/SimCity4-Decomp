@@ -1,8 +1,5 @@
 #include <list>
-struct cGZPersistResourceKey {
-    unsigned type, group, instance;
-    cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {}
-};
+#include "cGZPersistResourceKey.h"
 struct cIResLoader_007571D0 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual bool Load(const cGZPersistResourceKey& key, void** out);

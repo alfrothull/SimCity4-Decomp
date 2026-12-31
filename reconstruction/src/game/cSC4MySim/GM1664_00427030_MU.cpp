@@ -7,6 +7,7 @@
 // cISC4MySim header order ties them; FnXXXXXX are unidentified members of the full object.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
 #define F_00427030(T, o) (*(T *)((char *)this + (o)))
 #define FM(m, T, o) (*(T *)((char *)(m) + (o)))
 
@@ -87,12 +88,11 @@ struct MP_00427030 : M
 	void Fn427770_00427030(int a, int b, int c, int d, int e);
 };
 
-struct V3_7030_00427030 { float x, y, z; __forceinline V3_7030_00427030() {} __forceinline V3_7030_00427030(const V3_7030_00427030 &o) : x(o.x), y(o.y), z(o.z) {} __forceinline V3_7030_00427030 &operator=(const V3_7030_00427030 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct SFx_00427030
 {
 	bool a, b;
 	float m[9];
-	V3_7030_00427030 pos;
+	cS3DVector3 pos;
 	float scale; };
 
 #pragma code_seg(".text$00427030")
@@ -102,7 +102,7 @@ void MP_00427030::StartGhostEffect()
     F_00427030(cRZAutoRefCount<FxI_00427030>, 0x18c) = 0;
     if (mgr->CreateEffect("MySimGhost", F_00427030(cRZAutoRefCount<FxI_00427030>, 0x18c).AsPPVoid()))
     {
-        V3_7030_00427030 p = F_00427030(V3_7030_00427030, 0xd0);
+        cS3DVector3 p = F_00427030(cS3DVector3, 0xd0);
         SFx_00427030 fx;
         fx.pos = p;
         fx.m[0] = 1.0f;

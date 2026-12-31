@@ -1,15 +1,5 @@
 // cSC4ParticlesEffect_005B7030: puts the emitter box (+0x200, copied from the description at 0x005B7C90) on one of the four edges of the effect area.
-struct cS3DVector3_005B7030
-{
-	float x, y, z;
-
-	cS3DVector3_005B7030() {}
-	cS3DVector3_005B7030(const cS3DVector3_005B7030 &other) : x(other.x), y(other.y), z(other.z) {}
-
-	// the binary reads mExtent again after each store through these
-	float &operator[](int index) { return (&x)[index]; }
-	const float &operator[](int index) const { return (&x)[index]; }
-};
+#include "cS3DVector3.h"
 
 struct tEffectFlags_005B7030
 {
@@ -21,7 +11,7 @@ struct tEffectFlags_005B7030
 struct tEffectSource_005B7030
 {
 	unsigned char pad_0x00[8];
-	cS3DVector3_005B7030 direction;               // +0x08
+	cS3DVector3 direction;               // +0x08
 };
 
 class cSC4ParticlesEffect_005B7030
@@ -37,8 +27,8 @@ private:
 	unsigned char pad_0x1ec[8];
 	float mExtent[2];                    // +0x1f4: x and z size
 	unsigned char pad_0x1fc[4];
-	cS3DVector3_005B7030 mEmitterMin;             // +0x200
-	cS3DVector3_005B7030 mEmitterMax;             // +0x20c
+	cS3DVector3 mEmitterMin;             // +0x200
+	cS3DVector3 mEmitterMax;             // +0x20c
 };
 
 #pragma code_seg(".text$005B7030")
@@ -46,7 +36,7 @@ void cSC4ParticlesEffect_005B7030::SetEmitterEdge(int edge)
 {
 	if (mFlags->RotateWithDirection())
 	{
-		cS3DVector3_005B7030 direction = mSource->direction;
+		cS3DVector3 direction = mSource->direction;
 		int turn;
 		if (direction.x > direction.z)
 			turn = direction.x > 0.0f ? 3 : 2;

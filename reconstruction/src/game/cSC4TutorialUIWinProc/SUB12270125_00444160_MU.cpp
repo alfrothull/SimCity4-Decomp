@@ -3,6 +3,8 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZVariant.h"
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZWinGen.h"
 
 struct cGZWinMessage_00444160
 {
@@ -11,10 +13,10 @@ struct cGZWinMessage_00444160
 	uint32_t data;
 };
 
-class cRZMessage2Standard_00444160 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard_00444160();                         // 0x009134D6
+	cIGZMessage2();                         // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
@@ -26,12 +28,7 @@ public:
 private:
 	char pad_0x04[0x2C - 4];
 };
-class cIGZMessageServer2_00444160 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_00444160 *message);   // +0x0C
-};
-extern cIGZMessageServer2_00444160 *gMessageServer2_00444160;   // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer2_00444160;   // 0x00B43CCC
 class cISC4Simulator_00444160 : public cIGZUnknown
 {
 public:
@@ -58,11 +55,6 @@ public:
 	virtual void SetText(cRZString *text);   // +0x64
 };
 class cIGZWin;
-class cIGZWinGen_00444160 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // +0x0C
-};
 class cIGZWinMgr : public cIGZUnknown
 {
 public:
@@ -135,7 +127,7 @@ public:
 	void ShowExitDialog_00444160();              // 0x00441EE0
 private:
 	char pad_0x0C[4];
-	cRZAutoRefCount<cIGZWinGen_00444160> mpWindow;      // +0x10
+	cRZAutoRefCount<cIGZWinGen> mpWindow;      // +0x10
 	cRZAutoRefCount<cISC4HTMLText_00444160> mpTextWindow;  // +0x14
 	char pad_0x18[0x24 - 0x18];
 	cRZAutoRefCount<cIGZWin> mpExitDialog;  // +0x24
@@ -194,7 +186,7 @@ bool cSC4TutorialUIWinProc_00444160::DoWinProcMessage(cIGZWin *window, cGZWinMes
 							if (message->data == 0x6AAEEC41)
 							{
 								task->vfn_0x40();
-								cRZAutoRefCount<cRZMessage2Standard_00444160> notification_00444160(new cRZMessage2Standard_00444160);
+								cRZAutoRefCount<cIGZMessage2> notification_00444160(new cIGZMessage2);
 								notification_00444160->SetType(0xAA3840E6);
 								notification_00444160->SetData1(!mFlag_0x3B);
 								gMessageServer2_00444160->MessageSend(notification_00444160);

@@ -17,6 +17,9 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "cRZTimer.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -25,18 +28,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -58,12 +49,6 @@ public:
 // FIRST base (cIGZWinGrid at +0, cGZWin at +4, own members from +0xDC). cGZWin
 // overrides are compiled with `this` at +4. Interface slots are numbered; the
 // ones the code makes clear carry the Mac symbol names (inferred).
-
-class cIGZFont : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-};
 
 class cIGZCtlA : public cIGZUnknown
 {
@@ -1485,15 +1470,6 @@ public:
 	virtual bool GetMatrixData(void **matrix) = 0;   // 140
 	virtual bool Slot141(int32_t index) = 0;   // 141
 };
-// (the time since the last click)
-struct cGridClickTimer_009A5FC4
-{
-	bool IsRunning();        // 0x0088FEFB
-	uint32_t GetElapsed();   // 0x00890198
-	void Reset();            // 0x0088FF0A
-	void Start();            // 0x0089058F
-	uint32_t storage[6];
-};
 // (the selected cells: a list of points)
 struct cGridSelectionNode_009A5FC4
 {
@@ -1722,7 +1698,7 @@ protected:
 	cIGZUnknown * bitmap164;   // +0x164
 	cIGZUnknown * buffer168;   // +0x168
 	uint8_t pad16C[4];
-	cGridClickTimer_009A5FC4 clickTimer;   // +0x170
+	cRZTimer clickTimer;   // +0x170
 	int32_t extraKind;   // +0x188
 	int32_t selectionRuleA;   // +0x18C
 	int32_t selectionRuleB;   // +0x190
@@ -1901,18 +1877,18 @@ bool cGZWinGrid_009A5FC4::GZOnMouseDownL(int32_t x, int32_t z, uint32_t modifier
 	}
 
 	bool doubleClick = false;
-	if (clickTimer.IsRunning())
+	if (clickTimer.IsTimerRunning())
 	{
-		if (clickTimer.GetElapsed() < 500)
+		if (clickTimer.GetElapsedTime() < 500)
 		{
 			doubleClick = true;
 			clickTimer.Reset();
 		}
 		else
-			clickTimer.Start();
+			clickTimer.Restart();
 	}
 	else
-		clickTimer.Start();
+		clickTimer.Restart();
 
 	int32_t hitType;
 	cRZPoint cell;

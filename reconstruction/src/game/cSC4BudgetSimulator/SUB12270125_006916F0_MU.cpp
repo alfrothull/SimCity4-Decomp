@@ -1,18 +1,9 @@
 // cSC4BudgetSimulator_006916F0::IssueBond (0x006916F0): takes out a loan, rounded down to whole bond increments.
 #include <list>
+#include "cIGZSerializable.h"
+#include "cISC4Simulator.h"
 
-typedef int int32_t;
-typedef unsigned int uint32_t;
-typedef __int64 int64_t;
-
-class cISC4Simulator_006916F0
-{
-public:
-	virtual void vfn_0x00_006916F0(); virtual void vfn_0x04_006916F0(); virtual void vfn_0x08_006916F0(); virtual void vfn_0x0c_006916F0(); virtual void vfn_0x10_006916F0();
-	virtual void vfn_0x14_006916F0();
-	virtual void GetSimDate(int32_t *year, int32_t *month, int32_t *day, int32_t *hour, int32_t *minute);   // +0x18
-};
-extern cISC4Simulator_006916F0 *DAT_00b43d5c_006916F0;
+extern cISC4Simulator *DAT_00b43d5c_006916F0;
 
 struct cBond_006916F0
 {
@@ -26,12 +17,6 @@ struct cBond_006916F0
 	int64_t principal;
 };
 
-class cIGZSerializable_006916F0
-{
-public:
-	virtual void vfn_0x00_006916F0(); virtual void vfn_0x04_006916F0(); virtual void vfn_0x08_006916F0(); virtual void vfn_0x0c_006916F0(); virtual void vfn_0x10_006916F0();
-	virtual void vfn_0x14_006916F0();
-};
 class cISC4BudgetSimulator_006916F0
 {
 public:
@@ -50,7 +35,7 @@ public:
 	virtual int64_t GetMonthlyPaymentForLoan_006916F0(int64_t amount);       // +0xC0
 	virtual int32_t GetFullCostOfLoan_006916F0(int64_t amount);              // +0xC4
 };
-class cSC4BudgetSimulator_006916F0 : public cISC4BudgetSimulator_006916F0, public cIGZSerializable_006916F0
+class cSC4BudgetSimulator_006916F0 : public cISC4BudgetSimulator_006916F0, public cIGZSerializable
 {
 public:
 	bool IssueBond(uint32_t amount);
@@ -91,7 +76,7 @@ bool cSC4BudgetSimulator_006916F0::IssueBond(uint32_t amount)
 				bond.amount = amount;
 				bond.fullCost = fullCost;
 				int32_t year, month;
-				DAT_00b43d5c_006916F0->GetSimDate(&year, &month, 0, 0, 0);
+				DAT_00b43d5c_006916F0->GetSimDate(reinterpret_cast<uint32_t *>(&year), reinterpret_cast<uint32_t *>(&month), 0, 0, 0);
 				bond.year = mLoanTimeInMonths / 12 + year;
 				bond.month = month + mLoanTimeInMonths % 12;
 				if (bond.month > 12)

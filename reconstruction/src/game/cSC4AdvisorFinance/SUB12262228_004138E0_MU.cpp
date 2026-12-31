@@ -11,35 +11,13 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cIGZOStream.h"
-
-class cIGZIStream_004138E0;
-
-class cIGZIStream_004138E0 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_004138E0(int8_t &v) = 0;
-	virtual bool GetUint8_004138E0(uint8_t &v) = 0;
-	virtual bool GetSint16_004138E0(int16_t &v) = 0;
-	virtual bool GetUint16_004138E0(uint16_t &v) = 0;
-	virtual bool GetSint32_004138E0(int32_t &v) = 0;
-	virtual bool GetUint32_004138E0(uint32_t &v) = 0;
-	virtual bool GetSint64_004138E0(int64_t &v) = 0;
-	virtual bool GetUint64_004138E0(uint64_t &v) = 0;
-	virtual bool GetFloat32_004138E0(float &v) = 0;
-	virtual bool GetFloat64_004138E0(double &v) = 0;
-	virtual bool GetRZCharStr_004138E0(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_004138E0(cIGZString &s) = 0;
-	virtual bool GetGZSerializable_004138E0(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_004138E0(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
+#include "cIGZIStream.h"
 
 class cIGZSerializable_004138E0 : public cIGZUnknown
 {
 public:
 	virtual bool Write(cIGZOStream &out) = 0;
-	virtual bool Read(cIGZIStream_004138E0 &in) = 0;
+	virtual bool Read(cIGZIStream &in) = 0;
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
@@ -282,7 +260,7 @@ public:
 	virtual bool RetireAdvice_004138E0(cISC4Advice_004138E0 *advice);
 
 	virtual bool Write(cIGZOStream &out);
-	virtual bool Read(cIGZIStream_004138E0 &in);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
 	virtual bool DoMessage(cIGZMessage2_004138E0 *msg);

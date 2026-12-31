@@ -6,21 +6,8 @@
 #include "gzcom.h"
 #include <string.h>
 #include "cRZUnknown.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(uint32_t tickCount) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
+#include "cRZTimer.h"
+#include "cIGZSystemService.h"
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknown
 {
@@ -40,7 +27,7 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t unknown1);
 	virtual int32_t GetServiceTickPriority();
 
 protected:
@@ -81,8 +68,6 @@ public:
 private:
 	void *platformData;
 };
-
-struct cSpinTimer { cSpinTimer(int mode); ~cSpinTimer(); char b[0x18]; };   // 0x0088FEDF, 0x00A6D837
 
 class cGfxMsgInfo : public cIGZUnknown
 {
@@ -506,8 +491,8 @@ public:
 	uint8_t pad10d[0x110 - 0x10d];
 	int32_t m110;
 	uint8_t pad114[0x118 - 0x114];
-	cSpinTimer timerA;   // +0x118
-	cSpinTimer timerB;   // +0x130
+	cRZTimer timerA;   // +0x118
+	cRZTimer timerB;   // +0x130
 	int32_t m148, m14c, m150, m154;
 	std::vector<float> v158;   // +0x158
 	bool m164;
@@ -515,7 +500,6 @@ public:
 	uint8_t pad16c[0x170 - 0x16c];
 
 };
-
 
 #pragma code_seg(".text$0098E400")
 static int Score98E400(int a, int b)

@@ -1,4 +1,5 @@
 //@@block 006B1200
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +7,6 @@
 #define V16 V4 V4 V4 V4
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-struct V3_8_006B1200 { float x, y, z; };
 struct Info8_006B1200 { int pad[3]; char flag; };
 struct MN8_006B1200 { int pad[5]; Info8_006B1200* val; };
 struct Map8_006B1200 { MN8_006B1200* header; MN8_006B1200** find(MN8_006B1200** out, unsigned* key); };
@@ -15,7 +15,7 @@ struct Ter8_006B1200 { V16 V4 V4 V4 V1 virtual float GetSea(); };
 struct Hgt8_006B1200 { V16 V1 V1 virtual float Height(float x, float z, int f); };
 struct Ntf8_006B1200 { V16 V4 V4 virtual void Notify(void* o, int f); };
 struct Typ8_006B1200 { V4 virtual unsigned GetType(); };
-struct Occ8_006B1200 { V4 V4 virtual void GetPos(V3_8_006B1200* p); virtual void SetPos(V3_8_006B1200* p); };
+struct Occ8_006B1200 { V4 V4 virtual void GetPos(cS3DVector3* p); virtual void SetPos(cS3DVector3* p); };
 struct Self8_006B1200 { char pad[0x14]; Ntf8_006B1200* ntf; int p18, p1c; Ter8_006B1200* ter; Hgt8_006B1200* hgt; void Adjust(Occ8_006B1200* o, Typ8_006B1200* t); };
 #pragma code_seg(".text$006B1200")
 void Self8_006B1200::Adjust(Occ8_006B1200* o, Typ8_006B1200* t)
@@ -35,7 +35,7 @@ void Self8_006B1200::Adjust(Occ8_006B1200* o, Typ8_006B1200* t)
     {
         info = 0;
     }
-    V3_8_006B1200 pos;
+    cS3DVector3 pos;
     o->GetPos(&pos);
     float h = hgt->Height(pos.x, pos.z, 0);
     if (!info->flag && h < sea)

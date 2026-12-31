@@ -1,16 +1,4 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct cIGZOStream_00725E80 {
-    V1 V1 V1 V1 V1 V1 V1
-    virtual bool SetUint16(unsigned short);
-    virtual bool SetSint32(long);
-    virtual bool SetUint32(unsigned long);
-    V1 V1
-    virtual bool SetFloat32(float);
-    V1 V1 V1 V1 V1
-    virtual bool GetError();
-};
+#include "cIGZOStream.h"
 struct WA_00725E80_00725E80 { int a, b, c; };
 struct WB_00725E80_00725E80 { int a, b, c; };
 struct WC_00725E80_00725E80 { int a, b, c, d; };
@@ -18,12 +6,12 @@ struct WD_00725E80_00725E80 { char d[0x30]; };
 struct WE_00725E80_00725E80 { int a, b; };
 struct WF_00725E80_00725E80 { char d[0x18]; };
 struct WV_00725E80_00725E80 { WC_00725E80_00725E80 *b, *e, *c; int size() const { return e - b; } WC_00725E80_00725E80& operator[](int i) { return b[i]; } };
-cIGZOStream_00725E80& operator<<(cIGZOStream_00725E80&, const WA_00725E80_00725E80&);
-cIGZOStream_00725E80& operator<<(cIGZOStream_00725E80&, const WB_00725E80_00725E80&);
-cIGZOStream_00725E80& operator<<(cIGZOStream_00725E80&, const WC_00725E80_00725E80&);
-cIGZOStream_00725E80& operator<<(cIGZOStream_00725E80&, const WD_00725E80_00725E80&);
-cIGZOStream_00725E80& operator<<(cIGZOStream_00725E80&, const WE_00725E80_00725E80&);
-cIGZOStream_00725E80& operator<<(cIGZOStream_00725E80&, const WF_00725E80_00725E80&);
+cIGZOStream& operator<<(cIGZOStream&, const WA_00725E80_00725E80&);
+cIGZOStream& operator<<(cIGZOStream&, const WB_00725E80_00725E80&);
+cIGZOStream& operator<<(cIGZOStream&, const WC_00725E80_00725E80&);
+cIGZOStream& operator<<(cIGZOStream&, const WD_00725E80_00725E80&);
+cIGZOStream& operator<<(cIGZOStream&, const WE_00725E80_00725E80&);
+cIGZOStream& operator<<(cIGZOStream&, const WF_00725E80_00725E80&);
 struct cSC4WeatherSimulator_00725E80_00725E80 {
     char pad_0xad[0x20];
     long i20, i24;
@@ -47,10 +35,10 @@ struct cSC4WeatherSimulator_00725E80_00725E80 {
     WE_00725E80_00725E80 e134;
     WF_00725E80_00725E80 f13c;
     long i154;
-    bool Write(cIGZOStream_00725E80 &s);
+    bool Write(cIGZOStream &s);
 };
 #pragma code_seg(".text$00725E80")
-bool cSC4WeatherSimulator_00725E80_00725E80::Write(cIGZOStream_00725E80 &s)
+bool cSC4WeatherSimulator_00725E80_00725E80::Write(cIGZOStream &s)
 {
     s.SetUint16(2);
     s.SetSint32(i20);

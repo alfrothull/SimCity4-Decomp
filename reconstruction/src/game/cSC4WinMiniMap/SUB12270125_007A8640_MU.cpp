@@ -1,5 +1,9 @@
 // cSC4WinMiniMap_007A8640::Update (cISC4WinMiniMap_007A8640 interface at +0xd8, vtable 00AB838C slot 9):
 // `this` arrives as the interface subobject; members are those of the full window.
+#include "cRZAutoRefCount.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,8 +13,6 @@
 
 struct cS3DCamera_007A8640 { char pad_0x0[0x10c]; int m10c; };
 struct cISC43DRender_007A8640 { V16 virtual cS3DCamera_007A8640 *GetCameraControl(); };                        // +0x40
-struct cISC4City_007A8640 { V64 V16 V4 V4 V4 V1 virtual long CellCountX(); virtual long CellCountZ(); };  // +0x174, +0x178
-struct cISC4Occupant_007A8640 { V1 V1 virtual void Release(); };
 struct cSC4MiniMapFilter_007A8640 {
     int fa, fb;
     V1 virtual void AddRef();
@@ -19,7 +21,7 @@ struct cSC4MiniMapFilter_007A8640 {
     void *operator new(unsigned size);                                                 // 005E55E0
 };
 struct cISC4OccupantManager_007A8640 {
-    V16 V16 virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_007A8640 **out, long x, long z, cSC4MiniMapFilter_007A8640 *filter);  // +0x80
+    V16 V16 virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant **out, long x, long z, cSC4MiniMapFilter_007A8640 *filter);  // +0x80
 };
 struct cIGZTexture_007A8640 {
     V4 V1 V1
@@ -30,13 +32,7 @@ struct cIGZTexture_007A8640 {
     virtual unsigned long GetStride();                                                 // +0x8c
 };
 
-template <class T> struct cRZAutoRefCount {
-    T *ptr;
-    cRZAutoRefCount(T *p) : ptr(p) { if (ptr) ptr->AddRef(); }
-    ~cRZAutoRefCount() { if (ptr) ptr->Release(); }
-    operator T *() const { return ptr; }
-};
-extern "C" cISC4City_007A8640 *DAT_00b43cec_007A8640;
+extern "C" cISC4City *DAT_00b43cec_007A8640;
 extern "C" cISC43DRender_007A8640 *DAT_00b43dd0_007A8640;
 extern "C" cISC4OccupantManager_007A8640 *DAT_00b43d0c_007A8640;
 extern "C" void FUN_007a66f0_007A8640(int a, void *pixels, unsigned long pitch, int width, int camera);
@@ -52,11 +48,10 @@ struct cISC4WinMiniMap_007A8640 {
     V4 V4 V1
     virtual void Update();                                                             // +0x24
 };
-struct cIGZMessageTarget2_007A8640 { V1 };
 
 struct OccupantTarget_007A8640 { unsigned long *pixels; unsigned shift; int stride; };
 
-struct cSC4WinMiniMap_007A8640 : cSC4WinMiniMapBase_007A8640, cISC4WinMiniMap_007A8640, cIGZMessageTarget2_007A8640 {
+struct cSC4WinMiniMap_007A8640 : cSC4WinMiniMapBase_007A8640, cISC4WinMiniMap_007A8640, cIGZMessageTarget2 {
     int flags;                  // 0xe0
     int width;                  // 0xe4
     int rowCells;               // 0xe8
@@ -91,7 +86,7 @@ void cSC4WinMiniMap_007A8640::Update()
     }
     if (buffer && needsUpdate)
     {
-        cISC4City_007A8640 *city = DAT_00b43cec_007A8640;
+        cISC4City *city = DAT_00b43cec_007A8640;
         long sizeX = city->CellCountX();
         long sizeZ = city->CellCountZ();
         if (texture && (flags & 8))
@@ -128,7 +123,7 @@ void cSC4WinMiniMap_007A8640::Update()
                         unsigned long occupied = seen + seen;
                         if (!(*word & seen))
                         {
-                            cISC4Occupant_007A8640 *occupant;
+                            cISC4Occupant *occupant;
                             *word = ~occupied & *word;
                             if (occupants->GetFirstOccupantByStandardCityCell(&occupant, x, z, filter))
                             {

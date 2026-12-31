@@ -1,22 +1,14 @@
 #include <list>
 #include <new>
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
 
-struct cIGZFramework
-{
-	virtual void vfn_0x00_006522F0(); virtual void vfn_0x04_006522F0(); virtual void vfn_0x08_006522F0(); virtual void vfn_0x0c_006522F0(); virtual void vfn_0x10_006522F0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);   // +0x14
-};
 cIGZFramework *RZGetFramework();                                      // 0x008793EC
-struct cIGZAllocatorService_006522F0
-{
-	virtual void vfn_0x00_006522F0(); virtual void vfn_0x04_006522F0(); virtual void vfn_0x08_006522F0();
-	virtual void *Allocate(uint32_t size);                               // +0x0c
-	virtual void Deallocate(void *memory);                                  // +0x10
-};
-struct AllocatorServiceHolder_006522F0 { cIGZAllocatorService_006522F0 *service; ~AllocatorServiceHolder_006522F0(); };   // 0x00411870
-extern cIGZAllocatorService_006522F0 *gListAllocatorService_006522F0;                   // 0x00B207E4
+struct AllocatorServiceHolder_006522F0 { cIGZAllocatorService *service; ~AllocatorServiceHolder_006522F0(); };   // 0x00411870
+extern cIGZAllocatorService *gListAllocatorService_006522F0;                   // 0x00B207E4
 
 // Allocator of the game's occupant lists: takes the nodes from the framework's allocator service.
 template <class T> class cServiceAllocator_006522F0
@@ -29,7 +21,7 @@ public:
 	cServiceAllocator_006522F0() {}
 	cServiceAllocator_006522F0(const cServiceAllocator_006522F0 &) {}
 	template <class U> cServiceAllocator_006522F0(const cServiceAllocator_006522F0<U> &) {}
-	static cIGZAllocatorService_006522F0 *Service_006522F0()
+	static cIGZAllocatorService *Service_006522F0()
 	{
 		if (gListAllocatorService_006522F0 == 0)
 		{
@@ -52,19 +44,9 @@ template <class T, class U> inline bool operator!=(const cServiceAllocator_00652
 
 struct tCell_006522F0 { int x, z; };
 struct SC4Rect_006522F0 { int left, top, right, bottom; };
-struct cS3DVector3_006522F0 { float x, y, z; };
 typedef std::vector<tCell_006522F0> tCellPath_006522F0;
 
-class cISC4Occupant_006522F0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_006522F0(); virtual void vfn_0x10_006522F0(); virtual void vfn_0x14_006522F0(); virtual void vfn_0x18_006522F0(); virtual void vfn_0x1c_006522F0();
-	virtual void GetPosition(cS3DVector3_006522F0 *position);                  // +0x20
-};
-typedef std::list<cISC4Occupant_006522F0 *, cServiceAllocator_006522F0<cISC4Occupant_006522F0 *> > tOccupantList_006522F0;
+typedef std::list<cISC4Occupant *, cServiceAllocator_006522F0<cISC4Occupant *> > tOccupantList_006522F0;
 
 class cISC4PowerPole_006522F0
 {
@@ -83,12 +65,12 @@ public:
 protected:
 	uint32_t mRefCount;
 };
-class cSC4PowerPoleOccupant_006522F0 : public cISC4PowerPole_006522F0, public cISC4Occupant_006522F0
+class cSC4PowerPoleOccupant_006522F0 : public cISC4PowerPole_006522F0, public cISC4Occupant
 {
 public:
 	using cISC4PowerPole_006522F0::Release;
 	void RemoveConnection(cSC4PowerPoleOccupant_006522F0 *other, int flags);   // 0x0064DA00
-	cISC4Occupant_006522F0 *AsOccupant() { return this; }
+	cISC4Occupant *AsOccupant() { return this; }
 };
 
 class cISC4PowerLine_006522F0
@@ -111,7 +93,7 @@ public:
 	virtual void vfn_0x48_006522F0();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x4c
 	virtual void vfn_0x50_006522F0();
-	virtual void UpdateOccupant(cISC4Occupant_006522F0 *occupant, int flags, int unknown);   // +0x54
+	virtual void UpdateOccupant(cISC4Occupant *occupant, int flags, int unknown);   // +0x54
 	virtual void vfn_0x58_006522F0(); virtual void vfn_0x5c_006522F0(); virtual void vfn_0x60_006522F0(); virtual void vfn_0x64_006522F0(); virtual void vfn_0x68_006522F0(); virtual void vfn_0x6c_006522F0();
 	virtual void vfn_0x70_006522F0(); virtual void vfn_0x74_006522F0(); virtual void vfn_0x78_006522F0(); virtual void vfn_0x7c_006522F0(); virtual void vfn_0x80_006522F0(); virtual void vfn_0x84_006522F0();
 	virtual void vfn_0x88_006522F0(); virtual void vfn_0x8c_006522F0(); virtual void vfn_0x90_006522F0(); virtual void vfn_0x94_006522F0(); virtual void vfn_0x98_006522F0(); virtual void vfn_0x9c_006522F0();
@@ -153,11 +135,11 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect_006522F0 area, uint3
 
 	for (tOccupantList_006522F0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
 	{
-		cISC4Occupant_006522F0 *occupant = *it;
+		cISC4Occupant *occupant = *it;
 		cSC4PowerPoleOccupant_006522F0 *pole = 0;
 		if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 		{
-			cS3DVector3_006522F0 position;
+			cS3DVector3 position;
 			occupant->GetPosition(&position);
 			int cellX, cellZ;
 			DAT_00b43d0c_006522F0->PositionToCell(position.x, position.z, &cellX, &cellZ);

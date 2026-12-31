@@ -1,13 +1,13 @@
 //@@block 006F5B40
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct PSV3 { float x, y, z; };
 struct PSV2 { float x, z; };
-struct PSStation { V4 V4 virtual void GetPos(PSV3* out); };
+struct PSStation { V4 V4 virtual void GetPos(cS3DVector3* out); };
 struct PSX { V16 V4 V4 V4 virtual bool Ok(); };
 struct PSMgr { V4 V4 V4 V1 V1 virtual PSX* Find(PSStation* s); };
 extern PSMgr* DAT_00b43d08;
@@ -37,7 +37,7 @@ PSStation* cSC4ProtectionSimulator::DispatchFromNearestStation(float x, float z,
         if (flag) {
             PSX* px = DAT_00b43d08->Find(s);
             if (px == 0 || px->Ok()) {
-                PSV3 p3;
+                cS3DVector3 p3;
                 s->GetPos(&p3);
                 PSV2 p2;
                 p2.x = p3.x;

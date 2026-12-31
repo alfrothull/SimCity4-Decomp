@@ -17,17 +17,13 @@
 #include "cRZAutoRefCount.h"
 #include "sc4_asm.h"
 #include "cIGZVariant.h"
-#include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZFile.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZSerializable.h"
 
 class cIGZIStream;
 class cIGZOStream;
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &stream) = 0;
-	virtual bool Read(cIGZIStream &stream) = 0;
-};
 
 class cIGZOStream : public cIGZUnknown
 {
@@ -148,17 +144,6 @@ protected:
 	bool useLittleEndian;
 	cRZAutoRefCount<cIGZVariant> userData;
 };
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-	cGZPersistResourceKey() {}
-	cGZPersistResourceKey(const cGZPersistResourceKey &k) : type(k.type), group(k.group), instance(k.instance) {}
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown {};
 
 class cIGZPersistDBRecord : public cIGZUnknown
 {
@@ -338,40 +323,6 @@ protected:
 	bool useLittleEndian;   // +0x3C
 };
 
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags) = 0;
-	virtual bool IsOpen() const = 0;
-	virtual bool Close() = 0;
-	virtual int32_t Position() = 0;
-	virtual int32_t Length() = 0;
-	virtual bool SetLength(uint32_t length) = 0;
-	virtual int32_t SeekToBegin() = 0;
-	virtual int32_t SeekToEnd() = 0;
-	virtual int32_t SeekToRelativePosition(int32_t offset) = 0;
-	virtual int32_t SeekToPosition(int32_t position) = 0;
-	virtual int32_t Seek(int32_t offset, int32_t mode) = 0;
-	virtual bool Read(void *data, uint32_t byteCount) = 0;
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount) = 0;
-	virtual bool Write(const void *data, uint32_t byteCount) = 0;
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount) = 0;
-	virtual bool Flush() = 0;
-	virtual bool Remove() = 0;
-	virtual bool Rename(const cIGZString &newName) = 0;
-	virtual bool Exists() = 0;
-	virtual bool Copy(const cIGZString &srcName, bool overwrite) = 0;
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual const cIGZString &GetPath() const = 0;
-	virtual const char *GetPathCStr() const = 0;
-	virtual void SetPath(const cIGZString &path) = 0;
-	virtual void SetPath(const char *path) = 0;
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags) = 0;
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize) = 0;
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-};
-
 // cRZFile stand-in (only its constructor and destructor are bound here)
 class f104File : public cIGZFile
 {
@@ -383,14 +334,14 @@ public:
 	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
 	virtual bool IsOpen() const;
 	virtual bool Close();
-	virtual int32_t Position();
-	virtual int32_t Length();
+	virtual uint32_t Position();
+	virtual uint32_t Length();
 	virtual bool SetLength(uint32_t length);
-	virtual int32_t SeekToBegin();
-	virtual int32_t SeekToEnd();
-	virtual int32_t SeekToRelativePosition(int32_t offset);
-	virtual int32_t SeekToPosition(int32_t position);
-	virtual int32_t Seek(int32_t offset, int32_t mode);
+	virtual uint32_t SeekToBegin();
+	virtual uint32_t SeekToEnd();
+	virtual uint32_t SeekToRelativePosition(int32_t offset);
+	virtual uint32_t SeekToPosition(int32_t position);
+	virtual uint32_t Seek(int32_t offset, int32_t mode);
 	virtual bool Read(void *data, uint32_t byteCount);
 	virtual bool ReadWithCount(void *data, uint32_t &byteCount);
 	virtual bool Write(const void *data, uint32_t byteCount);

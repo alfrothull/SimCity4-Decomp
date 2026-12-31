@@ -1,6 +1,7 @@
 #include <math.h>
 #include <algorithm>
 #pragma intrinsic(sqrt)
+#include "cS3DVector3.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,17 +10,7 @@
 
 extern const float DAT_00b0a22c_005860A0;    // 1.0f
 
-struct cS3DVector3_005860A0
-{
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3_005860A0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_005860A0(const cS3DVector3_005860A0 &o) : x(o.x), y(o.y), z(o.z) {}
-	float Length() const { return (float)sqrt((*this)[0] * (*this)[0] + (*this)[1] * (*this)[1] + (*this)[2] * (*this)[2]); }
-	cS3DVector3_005860A0 &operator*=(float f) { (*this)[0] *= f; (*this)[1] *= f; (*this)[2] *= f; return *this; }
-	void Normalize() { *this *= DAT_00b0a22c_005860A0 / Length(); }
-};
+inline void Normalize(cS3DVector3 &v) { v *= DAT_00b0a22c_005860A0 / v.Length(); }
 
 // Rounds down through the bit pattern of the float.
 inline int FloorToInt_005860A0(float value)
@@ -45,7 +36,7 @@ class cSC4EffectMap_005860A0
 public:
 	V4 V1 V1 V1
 	virtual float GetValue(int map, int x, int z);      // +0x1c
-	cS3DVector3_005860A0 GetNormal(int map, float x, float z);
+	cS3DVector3 GetNormal(int map, float x, float z);
 
 	char pad_0x4[0x20 - 4];
 	unsigned int mLastX;                 // +0x20
@@ -55,7 +46,7 @@ public:
 };
 
 #pragma code_seg(".text$005860A0")
-cS3DVector3_005860A0 cSC4EffectMap_005860A0::GetNormal(int map, float x, float z)
+cS3DVector3 cSC4EffectMap_005860A0::GetNormal(int map, float x, float z)
 {
 	float mapX = x * mCellsPerMeter;
 	float mapZ = z * mCellsPerMeter;
@@ -89,11 +80,11 @@ cS3DVector3_005860A0 cSC4EffectMap_005860A0::GetNormal(int map, float x, float z
 	float slopeX2 = InterpolateSlope_005860A0(h02, h12, h22, h32, fractionX);
 	float slopeX = Lerp_005860A0(slopeX1, slopeX2, fractionZ);
 
-	cS3DVector3_005860A0 normal(-slopeX, 1.0f, -slopeZ);
+	cS3DVector3 normal(-slopeX, 1.0f, -slopeZ);
 	float halfScale = mCellsPerMeter * 0.5;
 	normal[0] *= halfScale;
 	normal[2] *= halfScale;
-	normal.Normalize();
+	Normalize(normal);
 	return normal;
 }
 #pragma code_seg()

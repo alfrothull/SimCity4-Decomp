@@ -1,17 +1,10 @@
 // flags: o1
 // cGZWinPanel_009C2BA6::GZPaint: background by style (edge bitmap, stretched bitmap, fill colour), then the caption of style 0
 #include "cRZRect.h"
-#include "cIGZFont.h"
 #include "cIGZString.h"
+#include "cIGZBuffer.h"
+#include "cIGZFont.h"
 
-typedef unsigned int uint32_t;
-struct cIGZBuffer
-{
-	virtual void b00_009C2BA6(); virtual void b04_009C2BA6(); virtual void b08_009C2BA6(); virtual void b0c_009C2BA6();
-	virtual void b10_009C2BA6(); virtual void b14_009C2BA6(); virtual void b18_009C2BA6(); virtual void b1c_009C2BA6();
-	virtual void b20_009C2BA6(); virtual void b24_009C2BA6(); virtual void b28_009C2BA6(); virtual void b2c_009C2BA6();
-	virtual const cRZRect *GetBufferArea();
-};
 struct cIGZCanvas_009C2BA6
 {
 	virtual void c00_009C2BA6(); virtual void c04_009C2BA6(); virtual void c08_009C2BA6(); virtual void c0c_009C2BA6();
@@ -29,7 +22,6 @@ struct cIGZCanvas_009C2BA6
 	virtual void c90_009C2BA6(); virtual void c94_009C2BA6();
 	virtual void Blit(cIGZBuffer *buffer, const cRZRect *source, const cRZRect *target);
 };
-
 extern int gPanelH_009C2BA6;   // 0x00B17C38
 extern cRZRect gPanelBlt_009C2BA6;   // 0x00B17C24
 void __cdecl RZDrawBltEdgeP_009C2BA6(cIGZCanvas_009C2BA6 *draw, cIGZBuffer *bmp, cRZRect *r0, cRZRect *r1, bool b);   // 0x008D8800
@@ -84,7 +76,7 @@ bool cGZWinPanel_009C2BA6::GZPaint()
 	if (style == 0 && GetCaption()->Strlen())
 	{
 		cRZRect rc(0, (gPanelH_009C2BA6 - font->CharHeight(0, 0)) / 2, GetW(), gPanelH_009C2BA6);
-		return font->DrawTextParagraph(buf, rc, GetCaption()->Data(), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
+		return font->DrawTextParagraph(buf, rc, const_cast<char *>(GetCaption()->Data()), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
 	}
 	return true;
 }

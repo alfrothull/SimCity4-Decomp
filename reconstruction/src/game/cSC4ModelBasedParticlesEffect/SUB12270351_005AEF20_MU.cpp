@@ -6,52 +6,26 @@
 #include <math.h>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-struct cS3DVector3_005AEF20
-{
-	float x, y, z;
-};
+#include "cS3DVector3.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
+#include "gzcom.h"
 
 struct cS3DTransform_005AEF20
 {
 	uint8_t changeCount;
 	uint8_t flags;
-	cS3DVector3_005AEF20 rotation[3];                                    // +0x04
-	cS3DVector3_005AEF20 position;                                       // +0x28
+	cS3DVector3 rotation[3];                                    // +0x04
+	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
 };
 
 #define SLOT_005AEF20(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4_005AEF20(n) SLOT_005AEF20(n##0) SLOT_005AEF20(n##4) SLOT_005AEF20(n##8) SLOT_005AEF20(n##c)
-class cISC4VisualEffect_005AEF20 : public cIGZUnknown
-{
-public:
-	virtual void Start(int mode);                               // +0x0c
-	virtual void Stop_005AEF20(int mode);                                // +0x10
-	SLOT_005AEF20(14) SLOT_005AEF20(18) SLOT_005AEF20(1c) SLOT_005AEF20(20) SLOT_005AEF20(24) SLOT_005AEF20(28) SLOT_005AEF20(2c) SLOT_005AEF20(30)
-	virtual void SetVoidParams(uint8_t id, const int *values, int count);   // +0x34
-};
 
-class cISC4EffectsManager_005AEF20 : public cIGZUnknown
-{
-public:
-	SLOT_005AEF20(0c) SLOT_005AEF20(10) SLOT_005AEF20(14) SLOT_005AEF20(18)
-	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_005AEF20 **effect);   // +0x1c
-};
-extern cISC4EffectsManager_005AEF20 *DAT_00b43d1c_005AEF20;
+extern cISC4EffectsManager *DAT_00b43d1c_005AEF20;
 // by value: the binary holds the pointer in a register while it builds the name (also in 0x005AF390)
-inline cISC4EffectsManager_005AEF20 *GetEffectsManager_005AEF20() { return DAT_00b43d1c_005AEF20; }
+inline cISC4EffectsManager *GetEffectsManager_005AEF20() { return DAT_00b43d1c_005AEF20; }
 
 extern float DAT_00b0a5a4_005AEF20;                                     // turns for one radian
 
@@ -90,7 +64,7 @@ struct tModelParticle_005AEF20
 
 	bool active;
 	uint8_t pad_0x01[0x44 - 0x01];
-	cRZAutoRefCount<cISC4VisualEffect_005AEF20> effect;                  // +0x44
+	cRZAutoRefCount<cISC4VisualEffect> effect;                  // +0x44
 	int field_0x48;
 	int field_0x4c;
 	float heading;                                              // +0x50, in turns
@@ -155,10 +129,10 @@ tModelParticle_005AEF20 *cSC4ModelBasedParticlesEffect_005AEF20::CreateParticle(
 			particle->heading = static_cast<float>(atan2(-mEmitterTransform.rotation[2].x, mEmitterTransform.rotation[0].x)) * DAT_00b0a5a4_005AEF20;
 		if (!mDescription->childEffectName.empty()
 			&& GetEffectsManager_005AEF20()->CreateVisualEffect((mDescription->childEffectName + "_slave").c_str(),
-				reinterpret_cast<cISC4VisualEffect_005AEF20 **>(particle->effect.AsPPVoid())))
+				reinterpret_cast<cISC4VisualEffect **>(particle->effect.AsPPVoid())))
 		{
 			if (mHasEffectParam)
-				particle->effect->SetVoidParams(0xd, &mEffectParam, 1);
+				particle->effect->SetVoidParams(0xd, reinterpret_cast<void **>(&mEffectParam), 1);
 			particle->effect->Start(mStartMode);
 		}
 	}

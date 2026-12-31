@@ -1,7 +1,7 @@
 // flags: o1
-struct cIGZUnknown_92D185_0092D185 { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
+#include "gzcom.h"
 struct AutoRef_92D185_0092D185 {
-    cIGZUnknown_92D185_0092D185 *p;
+    cIGZUnknown *p;
     AutoRef_92D185_0092D185(const AutoRef_92D185_0092D185 &o);
 };
 struct Pair_92D185_0092D185 {

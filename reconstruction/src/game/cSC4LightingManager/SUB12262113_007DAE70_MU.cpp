@@ -5,6 +5,8 @@
 #include <vector>
 #include <algorithm>
 #include <new>
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 
 // The game's STLport takes the fill value of resize by reference (0x464130
@@ -14,11 +16,6 @@ struct cFloatVector_007DAE70_007DAE70 : public std::vector<float>
 	void resize(size_type count, const float &fill);
 };
 
-struct cS3DVector3_007DAE70_007DAE70
-{
-	cS3DVector3_007DAE70_007DAE70(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	float x, y, z;
-};
 struct cGZRect_007DAE70_007DAE70
 {
 	int left, top, right, bottom;
@@ -40,7 +37,7 @@ public:
 	void FindHillShadows();
 
 	char pad_0x000[0xd8];
-	cS3DVector3_007DAE70_007DAE70 lightDirection;   // +0xd8
+	cS3DVector3 lightDirection;   // +0xd8
 	char pad_0x0e4[0x134 - 0xe4];
 	float rowCount;                        // +0x134
 	float columnCount;                     // +0x138
@@ -58,7 +55,7 @@ public:
 void cSC4LightingManager_007DAE70_007DAE70::FindHillShadows()
 {
 	cGZRect_007DAE70_007DAE70 changed = { -1, -1, 0, 0 };
-	cS3DVector3_007DAE70_007DAE70 direction_007DAE70(lightDirection.x, lightDirection.y, lightDirection.z);
+	cS3DVector3 direction_007DAE70(lightDirection.x, lightDirection.y, lightDirection.z);
 	if (direction_007DAE70.x < 0.0f)
 		return;
 	uint32_t columns = (int)columnCount;

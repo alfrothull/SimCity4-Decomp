@@ -1,12 +1,7 @@
 //@@block 00535180
+#include "cS3DVector3.h"
+
 extern const float g_one_b09b34_00535180;
-struct DVec_00535180
-{
-    float x, y, z;
-    DVec_00535180() {}
-    DVec_00535180(float a, float b, float c) : x(a), y(b), z(c) {}
-    DVec_00535180 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-};
 struct DXf_00535180 { unsigned char b0, b1; char pad[2]; float m[9]; float t[3]; float s; };
 struct DModel_00535180 { char p[0x24]; DXf_00535180 xf; };
 struct DDesc_00535180 { char p0[0xc]; float maxRoll; char p10[4]; float maxPitch; char p18[4]; float k1c; char p20[4]; float k24; };
@@ -23,9 +18,9 @@ void DHeli_00535180::AI_ControlMaintainPositionXZ(float dt)
 {
     DBody_00535180* state = body;
     float* current = controls;
-    DVec_00535180 velocity_00535180(state->vx * 0.3f, 0.0f, state->vz * 0.3f);
+    cS3DVector3 velocity_00535180(state->vx * 0.3f, 0.0f, state->vz * 0.3f);
     DXf_00535180& xf = state->model->xf;
-    DVec_00535180 local(velocity_00535180.x * xf.m[0] + velocity_00535180.y * xf.m[3] + velocity_00535180.z * xf.m[6],
+    cS3DVector3 local(velocity_00535180.x * xf.m[0] + velocity_00535180.y * xf.m[3] + velocity_00535180.z * xf.m[6],
         velocity_00535180.x * xf.m[1] + velocity_00535180.y * xf.m[4] + velocity_00535180.z * xf.m[7],
         velocity_00535180.x * xf.m[2] + velocity_00535180.y * xf.m[5] + velocity_00535180.z * xf.m[8]);
     float inv = g_one_b09b34_00535180 / xf.s;

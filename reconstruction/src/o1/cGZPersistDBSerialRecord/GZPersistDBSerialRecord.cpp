@@ -11,6 +11,7 @@
 #include "sc4_asm.h"
 #include "cIGZString.h"
 #include "cIGZVariant.h"
+#include "cGZPersistResourceKey.h"
 
 class cIGZIStream;
 class cIGZOStream;
@@ -142,13 +143,6 @@ protected:
 	uint32_t refCount;
 	bool useLittleEndian;
 	cRZAutoRefCount<cIGZVariant> userData;
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
 };
 
 class cIGZPersistDBSegment;

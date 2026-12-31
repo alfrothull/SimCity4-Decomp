@@ -4,31 +4,14 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include <string.h>
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
 template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
 
 struct IComBase
 {
@@ -58,23 +41,6 @@ IFACE(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
 struct sWaveFmt { uint16_t tag, channels; uint32_t rate, avgBytes; uint16_t align, bits; uint16_t cb; };
 IFACE(S16b, 16, bool, ());
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-private:
-	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
-};
 class cRZThread
 {
 public:
@@ -186,14 +152,14 @@ bool SV::M630C(int a, int b, int c, bool flag)
 			((S21i *)this)->m(b);
 		return true;
 	}
-	cSpinTimer timer(4);
+	cRZTimer timer(4);
 	int step = (b - a) / 10;
 	unsigned n = (unsigned)c / 10;
 	((S21i *)this)->m(a);
 	int cnt = 10;
 	do
 	{
-		timer.Start();
+		timer.Restart();
 		while (timer.GetElapsedTime() < n)
 			cRZThread::SleepCurrentThread(0);
 		a += step;

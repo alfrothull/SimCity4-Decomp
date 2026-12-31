@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 struct G230R_O_0057BF10 {
   virtual void G230R_O_0();
   virtual void AddRef();
@@ -39,14 +40,13 @@ struct G230R_L_0057BF10 { virtual void a0(); virtual void a1(); virtual void a2(
 struct G230R_M_0057BF10 { G230R_O_0057BF10 *Ctor_009134D6(); };
 void *__cdecl G230R_New_009133DA(unsigned n);
 extern G230R_L_0057BF10 *DAT_00b43ccc;
-struct G230R_T_0057BF10 { unsigned GetT_00890198(); };
 struct G230R_D_0057BF10 {
     void Fn_0057A720();
     void Fn_0057A0D0();
     void Fn_0057BEA0();
 };
 struct G230R_S_0057BF10 {
-    char pad_0xad[0x28]; G230R_T_0057BF10 t; char pad_0x29[0x78 - 0x29];
+    char pad_0xad[0x28]; cRZTimer t; char pad_0x29[0x78 - 0x29 - 0x17];
     int f78;
     char pad_0x7c[0xc0 - 0x7c];
     unsigned fc0;
@@ -63,7 +63,7 @@ void G230R_S_0057BF10::Update_0057BF10()
     d->Fn_0057A720();
     d->Fn_0057A0D0();
     if (*fd8 != (int)fd8) {
-        unsigned now = t.GetT_00890198();
+        unsigned now = t.GetElapsedTime();
         if (fc0 == 0) fc0 = now;
         if (now >= fc0) {
             d->Fn_0057BEA0();

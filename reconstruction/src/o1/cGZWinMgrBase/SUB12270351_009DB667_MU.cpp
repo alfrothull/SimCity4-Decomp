@@ -15,18 +15,14 @@
 #include <hash_set>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-#include "models/RZCriticalSection.h"
+#include "cRZCriticalSection.h"
 #include "cRZRect.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
-
-struct cGZMessage
-{
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
+#include "cGZMessage.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZBuffer.h"
+#include "cIGZCOM.h"
 
 // (a packed colour, opaque white unless set)
 struct cRZColor32
@@ -179,7 +175,6 @@ public:
 };
 
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-class cIGZBuffer;
 
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -204,18 +199,6 @@ public:
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 class cIGZWinSurfaceFactory : public cIGZUnknown
 {
@@ -275,22 +258,6 @@ public:
 };
 
 cIGZDrawService *RZGetDrawService();   // 0x00913C72
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-};
 
 class cIGZWin : public cIGZUnknown
 {
@@ -715,12 +682,6 @@ public:
 	cIGZWin *p;
 };
 
-// (the same reference copy without the destructor: the code releases by hand)
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 // (the message box window object: the interface sits 0xDC into it)

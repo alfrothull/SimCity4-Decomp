@@ -20,37 +20,12 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
-
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
+#include "cIGZWinSlider.h"
+#include "cIGZFont.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinOptGrp.h"
+#include "cIGZWinScrollbar.h"
+#include "cIGZWinSpinner.h"
 
 // ---- a panel window (name inferred): a cGZWin (+0) with an interface at +0xD8
 // that creates controls through the control manager (RZGetFontService_0079BC10(), 0x913C72)
@@ -65,23 +40,16 @@ template <class T> __forceinline void SafeReleaseP_0079BC10(T **pp)
 	}
 }
 
-class cIGZFont_0079BC10 : public cIGZUnknown {};
-
 class cIGZWinCtl_0079BC10 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
 };
 class cIGZWinBMP_0079BC10 : public cIGZWinCtl_0079BC10 {};
-class cIGZWinBtn_0079BC10 : public cIGZWinCtl_0079BC10 {};
-class cIGZWinSlider : public cIGZWinCtl_0079BC10 {};
-class cIGZWinScrollbar_0079BC10 : public cIGZWinCtl_0079BC10 {};
-class cIGZWinSpinner_0079BC10 : public cIGZWinCtl_0079BC10 {};
-class cIGZWinOptGrp_0079BC10 : public cIGZWinCtl_0079BC10 {};
 class cIGZWinLineInput_0079BC10 : public cIGZWinCtl_0079BC10
 {
 public:
-	virtual bool SetFont_0079BC10(cIGZFont_0079BC10 *font) = 0;   // slot 4
+	virtual bool SetFont_0079BC10(cIGZFont *font) = 0;   // slot 4
 };
 class cIGZWinLabel_0079BC10 : public cIGZWinCtl_0079BC10
 {
@@ -93,7 +61,7 @@ public:
 	virtual void S14_0079BC10() = 0; virtual void S15_0079BC10() = 0;
 	virtual bool SetBackgroundOpaque_0079BC10(bool value) = 0;   // slot 16
 	virtual void S17_0079BC10() = 0;
-	virtual bool SetFont_0079BC10(cIGZFont_0079BC10 *font) = 0;   // slot 18
+	virtual bool SetFont_0079BC10(cIGZFont *font) = 0;   // slot 18
 	virtual void S19() = 0; virtual void S20() = 0;
 	virtual bool SetAlignment_0079BC10(uint32_t alignment) = 0;   // slot 21
 };
@@ -104,20 +72,20 @@ class cIGZFontService_0079BC10 : public cIGZUnknown
 public:
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
-	virtual cIGZFont_0079BC10 *SystemFont_0079BC10(int32_t id) = 0;   // slot 5
-	virtual void SetSystemFont_0079BC10(int32_t id, cIGZFont_0079BC10 *font) = 0;
+	virtual cIGZFont *SystemFont_0079BC10(int32_t id) = 0;   // slot 5
+	virtual void SetSystemFont_0079BC10(int32_t id, cIGZFont *font) = 0;
 	virtual cIGZBuffer *SystemBMP_0079BC10(int32_t id) = 0;   // slot 7
 	virtual void SetSystemBMP_0079BC10(int32_t id, cIGZBuffer *buffer) = 0;
-	virtual cIGZWinBtn_0079BC10 *CreateButton5_0079BC10(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;   // 9
-	virtual cIGZWinBtn_0079BC10 *CreateButton6_0079BC10(uint32_t style, uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinBtn_0079BC10 *CreateToggleButton_0079BC10(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinBtn_0079BC10 *CreateRadioCheck_0079BC10(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
+	virtual cIGZWinBtn *CreateButton5_0079BC10(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;   // 9
+	virtual cIGZWinBtn *CreateButton6_0079BC10(uint32_t style, uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
+	virtual cIGZWinBtn *CreateToggleButton_0079BC10(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
+	virtual cIGZWinBtn *CreateRadioCheck_0079BC10(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
 	virtual cIGZWinLabel_0079BC10 *CreateLabel_0079BC10(uint32_t id, cIGZString const &caption) = 0;   // 13
-	virtual cIGZWinOptGrp_0079BC10 *CreateOptGrp_0079BC10(uint32_t id, cIGZString const &caption, const cRZRect *area) = 0;
+	virtual cIGZWinOptGrp *CreateOptGrp_0079BC10(uint32_t id, cIGZString const &caption, const cRZRect *area) = 0;
 	virtual cIGZWinBMP_0079BC10 *CreateWinBMP_0079BC10(uint32_t id, cIGZBuffer *buffer, bool updateSize) = 0;   // 15
 	virtual cIGZWinSlider *CreateSlider_0079BC10(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
-	virtual cIGZWinScrollbar_0079BC10 *CreateScrollbar_0079BC10(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
-	virtual cIGZWinSpinner_0079BC10 *CreateSpinner_0079BC10(uint32_t id, int32_t type, int32_t minValue, int32_t maxValue, int32_t step, int32_t value) = 0;
+	virtual cIGZWinScrollbar *CreateScrollbar_0079BC10(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
+	virtual cIGZWinSpinner *CreateSpinner_0079BC10(uint32_t id, int32_t type, int32_t minValue, int32_t maxValue, int32_t step, int32_t value) = 0;
 	virtual cIGZWinLineInput_0079BC10 *CreateLineInput_0079BC10(uint32_t id, bool editable) = 0;   // 19
 	virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0; virtual void S23() = 0;
 	virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0; virtual void S27() = 0;
@@ -143,7 +111,7 @@ public:
 	virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26();
 	virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30_0079BC10(); virtual void S31_0079BC10(); virtual void S32();
 	virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37_0079BC10();
-	virtual void SetFont_0079BC10(cIGZFont_0079BC10 *font);   // slot 38
+	virtual void SetFont_0079BC10(cIGZFont *font);   // slot 38
 };
 class cClass00000598_0079BC10 : public cGZWin, public cIGZWinEditLike_0079BC10
 {
@@ -157,7 +125,7 @@ class cIGZWinIface0B_0079BC10 : public cIGZUnk_0079BC10
 public:
 	virtual void S3(); virtual void S4(); virtual void S5_0079BC10(); virtual void S6_0079BC10(); virtual void S7_0079BC10(); virtual void S8();
 	virtual void S9_0079BC10(); virtual void S10_0079BC10();
-	virtual void SetFont_0079BC10(cIGZFont_0079BC10 *font);   // slot 11
+	virtual void SetFont_0079BC10(cIGZFont *font);   // slot 11
 };
 class cClass0000059B_0079BC10 : public cGZWin, public cIGZWinIface0B_0079BC10
 {
@@ -177,7 +145,7 @@ class cIGZWinIface09_0079BC10 : public cIGZUnk_0079BC10
 {
 public:
 	virtual void S3(); virtual void S4(); virtual void S5_0079BC10(); virtual void S6_0079BC10(); virtual void S7_0079BC10(); virtual void S8();
-	virtual void SetFont_0079BC10(cIGZFont_0079BC10 *font);   // slot 9
+	virtual void SetFont_0079BC10(cIGZFont *font);   // slot 9
 	virtual void S10_0079BC10(); virtual void S11_0079BC10(); virtual void S12(); virtual void S13_0079BC10(); virtual void S14_0079BC10(); virtual void S15_0079BC10();
 	virtual void S16(); virtual void S17_0079BC10(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21();
 	virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
@@ -274,8 +242,8 @@ public:
 	virtual void SetCallback(PanelCallback callback, void *context);
 
 protected:
-	cIGZFont_0079BC10 *font1;       // +0xDC
-	cIGZFont_0079BC10 *font2;       // +0xE0
+	cIGZFont *font1;       // +0xDC
+	cIGZFont *font2;       // +0xE0
 	bool flagE4;
 	cIGZBuffer *bmp;       // +0xE8
 	bool flagEC;

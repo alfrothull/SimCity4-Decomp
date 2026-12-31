@@ -1,8 +1,4 @@
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned long iid, void** out) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
+#include "gzcom.h"
 struct cIStream : cIGZUnknown {
     virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
     virtual int GetA(); virtual int GetB();

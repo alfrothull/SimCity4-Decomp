@@ -10,7 +10,7 @@ R __real@3fe0000000000000
 R ?ApplyFakePerspective@cSC4ModelBasedParticlesEffect_005ADD50@@AAE_NMPBUSC4ViewUtilities_005ADD50@@PAUcSC4MBParticle_005ADD50@@AAUcS3DVector3_005ADD50@@AAM@Z
 R ??_C@_0BB@KIBLNMGM@camera_collision?$AA@
 R __real@4f800000
-R ?ProcessModelParticle@cSC4ModelBasedParticlesEffect_005ADD50@@AAEXPAUcSC4MBParticle_005ADD50@@MMAAUcS3DVector3_005ADD50@@AAUcS3DTransform_005ADD50@@@Z
+R ?ProcessModelParticle@cSC4ModelBasedParticlesEffect_005ADD50@@AAEXPAUcSC4MBParticle_005ADD50@@MMAAUcS3DVector3_005ADD50@@AAUcS3DTransform@@@Z
 R __real@40c90fdb
 R __real@3d888889
 R __real@447a0000

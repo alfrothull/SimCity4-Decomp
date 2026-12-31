@@ -6,67 +6,12 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-struct cS3DVector3_004C0680
-{
-	float x, y, z;
-	cS3DVector3_004C0680 &operator=(const cS3DVector3_004C0680 &other)
-	{
-		x = other.x;
-		y = other.y;
-		z = other.z;
-		return *this;
-	}
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 class cISCPropertyHolder_004C0680;
 
 // An object of a lot configuration.
@@ -75,7 +20,7 @@ struct cISC4LotConfigurationObject_004C0680
 	uint8_t type;
 	uint8_t flags;
 	uint8_t orientation;
-	cS3DVector3_004C0680 position;             // +0x04
+	cS3DVector3 position;             // +0x04
 	char pad_0x10[0x18];
 	std::vector<uint32_t> buildings;  // +0x28
 };
@@ -312,7 +257,7 @@ struct cPreviewMaterialValue_004C0680
 struct cPreviewProp_004C0680
 {
 	uint8_t orientation;
-	cS3DVector3_004C0680 position;
+	cS3DVector3 position;
 	cISC4PreviewOccupant_004C0680 *occupant;
 };
 extern cISC4PropManager_004C0680 *DAT_00b43d10_004C0680;
@@ -353,7 +298,7 @@ private:
 	cRZAutoRefCount<cSC4Material_004C0680> mFootprint;             // +0x100
 	float mFootprintSize;                                 // +0x104
 	uint8_t mBuildingOrientation;                         // +0x108
-	cS3DVector3_004C0680 mBuildingPosition;                        // +0x10C
+	cS3DVector3 mBuildingPosition;                        // +0x10C
 	char pad_0x118[4];
 	float mStrength;                                      // +0x11C
 	float mRadius;                                        // +0x120

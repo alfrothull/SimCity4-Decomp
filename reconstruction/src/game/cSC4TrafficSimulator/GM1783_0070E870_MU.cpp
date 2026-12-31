@@ -1,4 +1,5 @@
 //@@block 0070E870
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,9 +9,8 @@ struct Grid7_0070E870 { V4 V1 V1 V1 virtual short At(int,int); };
 struct Mgr15_0070E870 { V4 V4 V4 V1 V1 V1 virtual Grid7_0070E870* GetGrid(); };
 struct Sim32_0070E870 { V16 V16 virtual Mgr15_0070E870* Get(int); };
 extern Sim32_0070E870* DAT_00b43d68_0070E870;
-struct V3_70E870_0070E870 { float x, y, z; };
 struct I3_70E870_0070E870 { int a, b, c; };
-struct C70E870_0070E870 { char pad_0xad[0xce8]; V3_70E870_0070E870 m; float Calc(int x,int z); };
+struct C70E870_0070E870 { char pad_0xad[0xce8]; cS3DVector3 m; float Calc(int x,int z); };
 #pragma code_seg(".text$0070E870")
 float C70E870_0070E870::Calc(int x,int z)
 {

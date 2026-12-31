@@ -1,4 +1,7 @@
-typedef unsigned int uint32_t;
+#include "cIGZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4Demolition.h"
+#include "cISC4Lot.h"
 #include "cRZRect.h"
 
 class cRZCellMapBool_0072E6A0
@@ -94,41 +97,60 @@ public:
 	int step;                 // +0x0c
 	cRZRect area;             // +0x10
 };
-struct cIGZMessage2Standard_0072E6A0
+struct cRZMessage2Standard_0072E6A0 : cIGZMessage2Standard
 {
-	virtual void vfn_0x00_0072E6A0(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0();
-	virtual void SetType(uint32_t type);   // +0x14
-	virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0();
-	virtual void SetData1(int value);      // +0x2c
-};
-struct cRZMessage2Standard_0072E6A0 : cIGZMessage2Standard_0072E6A0
-{
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool Create(uint32_t dwTypeIID, void **ppUnknown) const;
+	virtual uint32_t GetType() const;
+	virtual void SetType(uint32_t dwType);
+	virtual bool operator==(const cIGZMessage2 &msgOther) const;
+	virtual bool operator<(const cIGZMessage2 &msgOther) const;
+	virtual bool GetHasData1() const;
+	virtual void *GetData1() const;
+	virtual void *GetVoid1() const;
+	virtual void SetData1(void *ulData);
+	virtual void SetVoid1(void *pData);
+	virtual bool GetHasData2() const;
+	virtual void *GetData2() const;
+	virtual void *GetVoid2() const;
+	virtual void SetData2(void *ulData);
+	virtual void SetVoid2(void *pData);
+	virtual bool GetHasData3() const;
+	virtual void *GetData3() const;
+	virtual void *GetVoid3() const;
+	virtual void SetData3(void *ulData);
+	virtual void SetVoid3(void *pData);
+	virtual bool GetHasData4() const;
+	virtual void *GetData4() const;
+	virtual void *GetVoid4() const;
+	virtual void SetData4(void *ulData);
+	virtual void SetVoid4(void *pData);
+	virtual bool GetHasString() const;
+	virtual bool GetString(uint32_t dwMaxLen, void **ppStringOut) const;
+	virtual void SetString(cIGZString *pString);
+	virtual bool GetHasIGZUnknown() const;
+	virtual cIGZUnknown *GetIGZUnknown() const;
+	virtual void SetIGZUnknown(cIGZUnknown *pObj);
+	virtual bool GetHasExtra() const;
+	virtual bool GetExtra(uint32_t dwLen, void **ppOut) const;
+	virtual void SetExtra(cIGZSerializable *pSerializable);
 	static void *operator new(unsigned int size);   // 0x9133DA
 	cRZMessage2Standard_0072E6A0();                          // 0x9134D6
 	char pad_0x4[0x28];
 };
-struct cIGZMessageServer2_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void MessagePost(cIGZMessage2Standard_0072E6A0 *message, int flag); };   // +0x10
-struct cISC4Lot_0072E6A0
-{
-	virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0(); virtual void vfn_0x2c_0072E6A0(); virtual void vfn_0x30_0072E6A0(); virtual void vfn_0x34_0072E6A0();
-	virtual void GetBoundingRect(cRZRect &rect);   // +0x38
-	virtual void vfn_0x3c_0072E6A0(); virtual void vfn_0x40_0072E6A0(); virtual void vfn_0x44_0072E6A0(); virtual void vfn_0x48_0072E6A0(); virtual void vfn_0x4c_0072E6A0(); virtual void vfn_0x50_0072E6A0(); virtual void vfn_0x54_0072E6A0(); virtual void vfn_0x58_0072E6A0();
-	virtual int GetFacing();
-	virtual void vfn_0x60_0072E6A0(); virtual void vfn_0x64_0072E6A0(); virtual void vfn_0x68_0072E6A0(); virtual void vfn_0x6c_0072E6A0(); virtual void vfn_0x70_0072E6A0(); virtual void vfn_0x74_0072E6A0(); virtual void vfn_0x78_0072E6A0();
-	virtual int GetZoneType();
-};
 struct OccupantFilter_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0(); virtual void vfn_0x2c_0072E6A0(); virtual void vfn_0x30_0072E6A0(); virtual bool Accepts(int kind); };                    // +0x34
-struct OccupantRemover_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0(); virtual void vfn_0x2c_0072E6A0(); virtual void vfn_0x30_0072E6A0(); virtual void vfn_0x34_0072E6A0(); virtual void vfn_0x38_0072E6A0(); virtual void vfn_0x3c_0072E6A0(); virtual void vfn_0x40_0072E6A0(); virtual void vfn_0x44_0072E6A0(); virtual void vfn_0x48_0072E6A0(); virtual void vfn_0x4c_0072E6A0(); virtual void vfn_0x50_0072E6A0(); virtual void vfn_0x54_0072E6A0(); virtual void vfn_0x58_0072E6A0(); virtual void vfn_0x5c_0072E6A0(); virtual void RemoveOccupant(cISC4Lot_0072E6A0 *lot); };   // +0x60
-struct cISC4Demolition_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void DemolishRegion(int, cSC4CellRegion_0072E6A0 *region, int, int, int, int, int, int, int, int, int); };   // +0x18
-extern cISC4Demolition_0072E6A0 *gDemolition_0072E6A0;   // 0xB43D00
-struct OccupantColumn_0072E6A0 { cISC4Lot_0072E6A0 **cells; int pad_0x4; int pad_0x8; };   // TODO(layout): one std::vector per column
+struct OccupantRemover_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0(); virtual void vfn_0x2c_0072E6A0(); virtual void vfn_0x30_0072E6A0(); virtual void vfn_0x34_0072E6A0(); virtual void vfn_0x38_0072E6A0(); virtual void vfn_0x3c_0072E6A0(); virtual void vfn_0x40_0072E6A0(); virtual void vfn_0x44_0072E6A0(); virtual void vfn_0x48_0072E6A0(); virtual void vfn_0x4c_0072E6A0(); virtual void vfn_0x50_0072E6A0(); virtual void vfn_0x54_0072E6A0(); virtual void vfn_0x58_0072E6A0(); virtual void vfn_0x5c_0072E6A0(); virtual void RemoveOccupant(cISC4Lot *lot); };   // +0x60
+extern cISC4Demolition *gDemolition_0072E6A0;   // 0xB43D00
+struct OccupantColumn_0072E6A0 { cISC4Lot **cells; int pad_0x4; int pad_0x8; };   // TODO(layout): one std::vector per column
 struct cSC4OccupantGrid_0072E6A0
 {
 	virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0();
 	virtual bool TestCell_0072E6A0(int x, int z, int mask);   // +0x20
 	OccupantRemover_0072E6A0 remover;                          // +0x04
 	char pad_0x8[0x10];
-	cIGZMessageServer2_0072E6A0 *messageServer;                // +0x18
+	cIGZMessageServer2 *messageServer;                // +0x18
 	char pad_0x1c[0x24];
 	OccupantFilter_0072E6A0 *filter;                           // +0x40
 	char pad_0x44[0x10];
@@ -141,10 +163,10 @@ struct cSC4OccupantGrid_0072E6A0
 #pragma code_seg(".text$0072E6A0")
 void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, bool mark)
 {
-	cIGZMessage2Standard_0072E6A0 *message = new cRZMessage2Standard_0072E6A0;
+	cIGZMessage2Standard *message = new cRZMessage2Standard_0072E6A0;
 	message->AddRef();
 	message->SetType(0x49d968c4);
-	message->SetData1(1);
+	message->SetData1(reinterpret_cast<void *>(1));
 	messageServer->MessagePost(message, 0);
 	message->Release();
 
@@ -158,11 +180,11 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, boo
 	{
 		if (!region->Contains(x, z))
 			continue;
-		cISC4Lot_0072E6A0 *lot = columns[x].cells[z];
+		cISC4Lot *lot = columns[x].cells[z];
 		if (lot)
 		{
 			cRZRect rect;
-			lot->GetBoundingRect(rect);
+			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(rect));
 			int type = lot->GetFacing();
 			currentKind = lot->GetZoneType();
 			if (filter->Accepts(currentKind) || currentKind == 11 || currentKind == 12)
@@ -179,7 +201,7 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, boo
 		}
 	}
 	if (marked)
-		gDemolition_0072E6A0->DemolishRegion(1, &markedCells_0072E6A0, 1, 1, 0, 0, 0, 0, 0, 0, 0);
+		gDemolition_0072E6A0->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(markedCells_0072E6A0), 1, 1, 0, 0, 0, 0, 0, 0, 0);
 
 	message = new cRZMessage2Standard_0072E6A0;
 	message->AddRef();

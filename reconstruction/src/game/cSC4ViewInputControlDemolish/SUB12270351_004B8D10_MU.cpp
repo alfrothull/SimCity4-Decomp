@@ -1,27 +1,27 @@
+#include "cS3DVector3.h"
+#include "cISC4View3DWin.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cS3DVector3_004B8D10 { float x, y, z; };
 struct Rect_004B8D10 { int x0, y0, x1, y1; };
 struct Occ_004B8D10 {
     virtual bool QueryInterface(unsigned riid, void **ppv);
     V1
     virtual void Release();
     V4 V1
-    virtual void GetPosition(cS3DVector3_004B8D10 *position);
+    virtual void GetPosition(cS3DVector3 *position);
     V1 V1
     virtual void Set(Rect_004B8D10*);
 };
 struct IFoo_004B8D10 { V1 V1 virtual void Release(); V4 V1 virtual void Get(int*, int*); };
-struct Picker_004B8D10 { V16 V16 V4 virtual bool PickTerrain(int x, int y, cS3DVector3_004B8D10 &position, bool); };   // slot 0x90
+struct Picker_004B8D10 { V16 V16 V4 virtual bool PickTerrain(int x, int y, cS3DVector3 &position, bool); };   // slot 0x90
 struct G43cf4_004B8D10 { V64 V16 V1 V1 V1 virtual bool vfn_0x14c(); };
 struct View_004B8D10 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void PositionToCell(float x, float z, int &cellX, int &cellZ); };   // slot 0x17c
 struct XX_004B8D10 { V1 V1 V1 virtual int V3(); };
 struct Zone_004B8D10 { V1 V1 virtual void Release(); virtual bool V3(int); };
-struct cISC4View3DWin_004B8D10 { V16 V1 V1 virtual void V18(Zone_004B8D10**); };
 struct LotO_004B8D10 {
     V4 V4 V4 V1 V1
     virtual void V14(Rect_004B8D10*);
@@ -32,7 +32,7 @@ struct LotO_004B8D10 {
 };
 struct Grid_004B8D10 { V4 V1 V1 virtual LotO_004B8D10* V6(int, int, int); };
 extern G43cf4_004B8D10* g_b43cf4_004B8D10;
-extern cISC4View3DWin_004B8D10* g_b43dc4_004B8D10;
+extern cISC4View3DWin* g_b43dc4_004B8D10;
 struct Ctl_004B8D10 {
     char pad_0x00[0x1c]; Picker_004B8D10* f1c; char pad_0x20[0xc]; View_004B8D10* f2c; char pad_0x30[8]; Grid_004B8D10* f38;
     char pad_0x3c[0x34]; Occ_004B8D10* f70;
@@ -50,7 +50,7 @@ bool Ctl_004B8D10::DoLotPick(int x, int z, Rect_004B8D10* out)
         t->Release();
     }
     Pick_004B8D10(x, z, &f70);
-    cS3DVector3_004B8D10 position;
+    cS3DVector3 position;
     if (f70)
         f70->GetPosition(&position);
     else {
@@ -63,7 +63,7 @@ bool Ctl_004B8D10::DoLotPick(int x, int z, Rect_004B8D10* out)
     f2c->PositionToCell(position.x, position.z, a, b);
     LotO_004B8D10 *lot = f38->V6(a, b, 0);
     Zone_004B8D10 *zn = 0;
-    g_b43dc4_004B8D10->V18(&zn);
+    g_b43dc4_004B8D10->GetCurrentViewFilterInfo(reinterpret_cast<cSC4ViewFilterInformation &>(zn));
     Zone_004B8D10 *zp = zn;
     if (lot && lot->V39()) {
         XX_004B8D10 *t = lot->V48();

@@ -1,30 +1,8 @@
 #include <set>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-// Interfaces: slot numbers from the asm, names after what the function does with the results.
-struct cISC4Lot_007097E0
-{
-	V16 V1 V1
-	virtual float GetSlope();                                                            // +0x48
-	V1 V1
-	virtual void GetLocation(int *x, int *z);                                           // +0x54
-	virtual void GetSize(unsigned char *width, unsigned char *depth);             // +0x58
-	virtual int GetFacing();                                                            // +0x5c
-};
-struct cISC4LotConfiguration_007097E0
-{
-	V4 V1 V1 V1
-	virtual void GetSize(unsigned *width, unsigned *depth);                       // +0x1c
-	virtual float GetMaximumSlope();                                                         // +0x20
-	virtual float GetMinimumSlope();                                                         // +0x24
-	V1
-	virtual unsigned char GetGrowthStage();                                                   // +0x2c
-};
-struct cISC4ZoneManager_007097E0 { V4 V4 V4 virtual int GetZoneType(int x, int z); };               // +0x30
+#include "cISC4Lot.h"
+#include "cISC4LotConfiguration.h"
+#include "cISC4ZoneManager.h"
 struct cDeveloperStatistics_007097E0 { char pad_0x0[0x14]; int wrongDimensions; int wrongZone; char pad_0x1c[0x28 - 0x1c]; int wrongSize; char pad_0x2c[0x6c - 0x2c]; int accepted; };
 struct cStatisticsHolder_007097E0 { char pad_0x0[0x30]; cDeveloperStatistics_007097E0 *statistics; };
 struct cCandidateLot_007097E0
@@ -35,12 +13,12 @@ struct cCandidateLot_007097E0
 bool __cdecl IsStageAllowed_007097E0(int stage, int zone);       // 0x00695340
 cCandidateLot_007097E0 *__cdecl NewCandidateLot_007097E0();               // 0x00707D90
 void __cdecl FreeCandidateLot_007097E0(cCandidateLot_007097E0 *candidate); // 0x00707320
-typedef std::set<cISC4Lot_007097E0 *> LotSet_007097E0;
-typedef std::set<cISC4LotConfiguration_007097E0 *> ConfigurationSet_007097E0;
+typedef std::set<cISC4Lot *> LotSet_007097E0;
+typedef std::set<cISC4LotConfiguration *> ConfigurationSet_007097E0;
 struct cTractDeveloper_007097E0
 {
 	char pad_0x0[0x3c];
-	cISC4ZoneManager_007097E0 *zoneManager;                   // +0x3c
+	cISC4ZoneManager *zoneManager;                   // +0x3c
 	char pad_0x40[0xcc - 0x40];
 	LotSet_007097E0 lots;                                     // +0xcc
 	ConfigurationSet_007097E0 configurations;                 // +0xd8
@@ -50,7 +28,7 @@ struct cTractDeveloper_007097E0
 	int ListCandidateLots_Aggregation();
 	void PrepareCandidate_007097E0(cCandidateLot_007097E0 *candidate);     // 0x00705040
 	bool IsCandidateAllowed_007097E0(cCandidateLot_007097E0 *candidate);   // 0x00708700
-	int TestCandidate_007097E0(cISC4LotConfiguration_007097E0 *configuration, cCandidateLot_007097E0 *candidate, int flags);   // 0x00706500
+	int TestCandidate_007097E0(cISC4LotConfiguration *configuration, cCandidateLot_007097E0 *candidate, int flags);   // 0x00706500
 };
 #pragma code_seg(".text$007097E0")
 int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
@@ -58,17 +36,17 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 	int result = 0;
 	for (LotSet_007097E0::iterator it = lots.begin(); it != lots.end(); ++it)
 	{
-		cISC4Lot_007097E0 *lot = *it;
+		cISC4Lot *lot = *it;
 		unsigned char width, depth;
 		int x, z;
-		lot->GetSize(&width, &depth);
-		lot->GetLocation(&x, &z);
+		lot->GetSize(width, depth);
+		lot->GetLocation(x, z);
 		float size = lot->GetSlope();
 		for (ConfigurationSet_007097E0::iterator it2 = configurations.begin(); it2 != configurations.end(); ++it2)
 		{
-			cISC4LotConfiguration_007097E0 *configuration = *it2;
+			cISC4LotConfiguration *configuration = *it2;
 			unsigned newWidth, newDepth;
-			configuration->GetSize(&newWidth, &newDepth);
+			configuration->GetSize(newWidth, newDepth);
 			if (width <= newWidth && depth <= newDepth && (width != newWidth || depth != newDepth))
 			{
 				int stage = configuration->GetGrowthStage();
@@ -102,7 +80,7 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 						candidate->width = (unsigned char)newWidth;
 						candidate->depth = (unsigned char)newDepth;
 						candidate->facing = lot->GetFacing();
-						lot->GetLocation(&candidate->x, &candidate->z);
+						lot->GetLocation(candidate->x, candidate->z);
 						PrepareCandidate_007097E0(candidate);
 						if (!IsCandidateAllowed_007097E0(candidate) || TestCandidate_007097E0(configuration, candidate, 0) != 0x1b)
 						{
@@ -125,7 +103,7 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 						second->facing = lot->GetFacing();
 						int *secondZ = &second->z;
 						int *secondX = &second->x;
-						lot->GetLocation(secondX, secondZ);
+						lot->GetLocation(*secondX, *secondZ);
 						int extra = newWidth - width;
 						if (extra > 0)
 						{

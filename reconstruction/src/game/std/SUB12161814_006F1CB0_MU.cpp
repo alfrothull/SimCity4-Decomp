@@ -1,4 +1,5 @@
 #include <vector>
+#include "cRZRandom.h"
 struct cISC4Occupant6f_006F1CB0 {
     virtual void vfn_0x00_006F1CB0(); virtual void vfn_0x04_006F1CB0(); virtual void vfn_0x08_006F1CB0(); virtual void vfn_0x0c_006F1CB0();
     virtual void vfn_0x10_006F1CB0(); virtual void vfn_0x14_006F1CB0(); virtual void vfn_0x18_006F1CB0(); virtual void vfn_0x1c_006F1CB0();
@@ -51,9 +52,8 @@ struct cTypeTable6f_006F1CB0 {
     virtual void vfn_0x30_006F1CB0();
     virtual sTypeInfo6f_006F1CB0 *GetTypeInfo(unsigned id);
 };
-class cRZRandomMT_006F1CB0 { public: unsigned RandInt(unsigned n); };
 extern cOccGrid6f_006F1CB0 *DAT_00b43d08_006F1CB0; extern cZoneMgr6f_006F1CB0 *DAT_00b43d14_006F1CB0; extern cCellSim6f_006F1CB0 *DAT_00b43cec_006F1CB0; extern cTypeTable6f_006F1CB0 *DAT_00b43d10_006F1CB0;
-extern cRZRandomMT_006F1CB0 DAT_00b4a5c0_006F1CB0;
+extern cRZRandomSuper DAT_00b4a5c0_006F1CB0;
 #pragma code_seg(".text$006F1CB0")
 unsigned __stdcall Pick6f_006F1CB0(std::vector<unsigned> &ids, int x, int z)
 {
@@ -79,7 +79,7 @@ unsigned __stdcall Pick6f_006F1CB0(std::vector<unsigned> &ids, int x, int z)
         }
     }
     if (count)
-        return matches[DAT_00b4a5c0_006F1CB0.RandInt(count)];
+        return matches[DAT_00b4a5c0_006F1CB0.RandomUint32Uniform(count)];
     return 0;
 }
 #pragma code_seg()

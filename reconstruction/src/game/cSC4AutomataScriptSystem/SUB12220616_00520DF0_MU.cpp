@@ -1,6 +1,7 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 #include <list>
 #include <vector>
@@ -61,13 +62,6 @@ bool PushField_00520DF0(cIGZLua5Thread_00520DF0 *thread, const char *name, int i
 bool GetStrings_00520DF0(cIGZLua5Thread_00520DF0 *thread, std::vector<cRZString> &strings, int index);       // 0x5FCE90
 extern "C" unsigned long __cdecl strtoul(const char *text, char **end, int base);          // 0x9F038B
 extern const char *gGroupHandleKey_00520DF0;                                                        // 0xB09A44, "__group_handle"
-template <class T> class cRZAutoRefCount
-{
-public:
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	T *p;
-};
 class cISC4AutomataController_00520DF0;
 struct ModelKey_00520DF0 { uint32_t type, group, instance; };
 typedef std::list<cISC4AutomataController_00520DF0 *> ControllerList_00520DF0;

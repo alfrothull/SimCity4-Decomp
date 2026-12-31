@@ -1,9 +1,9 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZWinMgr.h"
 
-class cSC4WinLotConfigurationEditor;
+class cIGZWin;
 
 struct cRect
 {
@@ -102,7 +102,7 @@ public:
 	virtual void vfn_0xe8();
 	virtual void vfn_0xec();
 	virtual void vfn_0xf0();
-	virtual void GetCursorPosition(cSC4WinLotConfigurationEditor *window, int *x, int *y); // 0xf4
+	virtual void GetCursorPosition(cIGZWin *window, int *x, int *y); // 0xf4
 };
 class cISC4ViewHolder
 {
@@ -112,53 +112,11 @@ public:
 	virtual void vfn_0x08();
 	virtual cISC4View *GetView();
 };
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88();
-	virtual void vfn_0x8c();
-	virtual void vfn_0x90();
-	virtual void GZSetFocus(cSC4WinLotConfigurationEditor *window); // 0x94
-};
 
 extern const char *DAT_00b0943c[];   // names of the lot object types
-int FUN_005f9f10(cSC4WinLotConfigurationEditor *window, int x, int y, const std::vector<cRZString> &items, cRZString *title, int flags);   // shows a pop-up menu
+int FUN_005f9f10(cIGZWin *window, int x, int y, const std::vector<cRZString> &items, cRZString *title, int flags);   // shows a pop-up menu
 
-class cSC4WinLotConfigurationEditor
+class cIGZWin
 {
 public:
 	void GetObjectRect(const cLotObject *object, cRect *area);
@@ -192,7 +150,7 @@ public:
 // The body has to be visible: cl then sees that the call leaves x alone and keeps x in a register
 // over it, as the binary does. This is the integrated function at 0x0047B310 on this file's classes.
 #pragma code_seg(".text$0047B310")
-void cSC4WinLotConfigurationEditor::GetObjectRect(const cLotObject *object, cRect *area)
+void cIGZWin::GetObjectRect(const cLotObject *object, cRect *area)
 {
 	LotToWindow(cFloatRect(object->minimum.x, object->minimum.z, object->maximum.x, object->maximum.z), area);
 }
@@ -200,7 +158,7 @@ void cSC4WinLotConfigurationEditor::GetObjectRect(const cLotObject *object, cRec
 #pragma code_seg(".text$00483DC0")
 // what lies under a point of the window: 100 + index for an object, 3 for a grid line, 2 for the
 // resize edges, 1 for the rest of the lot and 0 for nothing
-int cSC4WinLotConfigurationEditor::DoHitTest(int x, int y, uint32_t flags, cLotObject **hitObject)
+int cIGZWin::DoHitTest(int x, int y, uint32_t flags, cLotObject **hitObject)
 {
 	*hitObject = 0;
 	cLotObject *selected = mSelectedObject;

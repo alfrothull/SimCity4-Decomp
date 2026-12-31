@@ -8,6 +8,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 class cIGZCriticalSection
 {
@@ -60,19 +61,6 @@ public:
 	virtual void Slot16();
 private:
 	void *data;
-};
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);   // 0x00949ADE (out of line)
-	T *p;
 };
 
 class cThreadServiceState

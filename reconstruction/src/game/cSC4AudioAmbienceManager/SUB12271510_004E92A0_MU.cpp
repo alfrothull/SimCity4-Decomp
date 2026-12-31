@@ -1,6 +1,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include <vector>
+#include "cISC4City.h"
 
 struct cS3DVector3_004E92A0
 {
@@ -65,17 +66,7 @@ public:
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);  // +0x4C
 };
 
-class cISC4City_004E92A0
-{
-public:
-	VFN4_004E92A0(0x00) VFN4_004E92A0(0x01) VFN4_004E92A0(0x02) VFN4_004E92A0(0x03) VFN4_004E92A0(0x04) VFN4_004E92A0(0x05) VFN4_004E92A0(0x06) VFN4_004E92A0(0x07)
-	VFN4_004E92A0(0x08) VFN4_004E92A0(0x09) VFN4_004E92A0(0x0A) VFN4_004E92A0(0x0B) VFN4_004E92A0(0x0C) VFN4_004E92A0(0x0D) VFN4_004E92A0(0x0E) VFN4_004E92A0(0x0F)
-	VFN4_004E92A0(0x10) VFN4_004E92A0(0x11) VFN4_004E92A0(0x12) VFN4_004E92A0(0x13) VFN4_004E92A0(0x14) VFN4_004E92A0(0x15) VFN4_004E92A0(0x16)
-	VFN_004E92A0(0x170)
-	virtual int CellCountX();  // +0x174
-	virtual int CellCountZ();  // +0x178
-};
-extern cISC4City_004E92A0 *DAT_00b43cec_004E92A0;
+extern cISC4City *DAT_00b43cec_004E92A0;
 
 struct SC4ViewUtilities_004E92A0
 {

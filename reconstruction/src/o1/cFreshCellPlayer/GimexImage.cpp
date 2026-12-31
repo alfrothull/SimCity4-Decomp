@@ -6,12 +6,8 @@
 // serialises access through a global critical section (0x00B625A4).
 #include <new>
 #include "gzcom.h"
+#include "cIGZCOM.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 // the image object held by the classes

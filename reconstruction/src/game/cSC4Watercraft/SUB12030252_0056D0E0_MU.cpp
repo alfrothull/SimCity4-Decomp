@@ -1,4 +1,4 @@
-struct cIGZUnknown { virtual int QueryInterface(unsigned, void **); virtual int AddRef(); virtual int Release(); };
+#include "gzcom.h"
 struct cIEffect_0056D0E0 : cIGZUnknown { virtual void e3_0056D0E0(); virtual void Stop(int); };
 struct cISound_0056D0E0 : cIGZUnknown { virtual void s3_0056D0E0(); virtual void s4_0056D0E0(); virtual void s5_0056D0E0(); virtual void s6_0056D0E0(); virtual void s7_0056D0E0();
     virtual void s8_0056D0E0(); virtual void s9_0056D0E0(); virtual void s10_0056D0E0(); virtual void s11_0056D0E0(); virtual void s12_0056D0E0(); virtual void s13_0056D0E0(); virtual void s14_0056D0E0(); virtual void s15_0056D0E0();

@@ -2,17 +2,7 @@
 // cGZWWWSystem::DoFTPJobUpdateMessage (Mac name): looks up the job whose id
 // matches the message and forwards its value and the message rectangle.
 #include "gzcom.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
 
 struct sJobRect_008F6C47 { int a, b, c; };
 struct sJobEntry_008F6C47 { char pad_0x0[0x3c]; int id; char pad_0x40[8]; void *value; };

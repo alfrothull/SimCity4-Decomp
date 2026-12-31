@@ -2,15 +2,8 @@
 #include <algorithm>
 #include "gzcom.h"
 #pragma intrinsic(sqrt, sin, cos)
+#include "cS3DVector3.h"
 
-struct cS3DVector3_007CBE40
-{
-	float x, y, z;
-	cS3DVector3_007CBE40() {}
-	cS3DVector3_007CBE40(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_007CBE40 &operator=(const cS3DVector3_007CBE40 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-};
 class cS3DCamera_007CBE40
 {
 public:
@@ -37,7 +30,7 @@ public:
 	float nearPlane, farPlane;         // +0x124
 	int viewWidth, viewHeight;         // +0x12c
 	float unitsPerPixel, pixelsPerUnit; // +0x134
-	cS3DVector3_007CBE40 cameraOffset;          // +0x13c
+	cS3DVector3 cameraOffset;          // +0x13c
 	char pad_0x148[0x10];
 	float citySizeX, citySizeZ;        // +0x158
 };
@@ -64,7 +57,7 @@ void cSC4CameraControl_007CBE40::UpdateCameraParams()
 	float halfWidth = viewWidth * scale * 0.5;
 	float halfHeight = viewHeight * scale * 0.5;
 	camera->SetOrtho(-halfWidth, halfWidth, -halfHeight, halfHeight, nearDistance, farDistance);
-	cS3DVector3_007CBE40 offset;
+	cS3DVector3 offset;
 	offset.x = cos(yaw) * distance;
 	offset.y = sin(pitch) * slant;
 	offset.z = sin(yaw) * distance;

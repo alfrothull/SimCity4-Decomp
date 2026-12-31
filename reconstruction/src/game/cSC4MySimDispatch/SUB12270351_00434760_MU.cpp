@@ -2,96 +2,17 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZIStream.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
+#include "cISC4MySim.h"
+#include "cISC4Occupant.h"
 
 // smart pointer with the copy operations that the location records use
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &src) : p(src.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	// for an out-parameter: releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
 
-	T *p;
-};
-
-class cIGZOStream_00434760;
-class cIGZIStream_00434760 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_00434760(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16_00434760(int16_t &v) = 0;
-	virtual bool GetUint16_00434760(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;     // 0x20
-	virtual bool GetUint32_00434760(uint32_t &v) = 0;
-	virtual bool GetSint64_00434760(int64_t &v) = 0;
-	virtual bool GetUint64_00434760(uint64_t &v) = 0;
-	virtual bool GetFloat32_00434760(float &v) = 0;
-	virtual bool GetFloat64_00434760(double &v) = 0;
-	virtual bool GetRZCharStr_00434760(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;   // 0x3c
-	virtual bool GetGZSerializable_00434760(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_00434760(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;                // 0x48
-};
-class cIGZSerializable_00434760 : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_00434760 &out) = 0;
-	virtual bool Read(cIGZIStream_00434760 &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-class cIGZMessage2_00434760;
-class cIGZMessageTarget2_00434760 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_00434760 *message) = 0;
-};
-class cIGZMessageServer2_00434760 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00434760() = 0;
-	virtual void vfn_0x10_00434760() = 0;
-	virtual bool AddNotification(cIGZMessageTarget2_00434760 *target, uint32_t type) = 0;      // 0x14
-	virtual bool RemoveNotification_00434760(cIGZMessageTarget2_00434760 *target, uint32_t type) = 0;   // 0x18
-};
-class cRZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	uint32_t refCount;   // 0x04
-};
-class cISC4Occupant_00434760 : public cIGZUnknown
-{
-};
-class cISC4MySim_00434760 : public cIGZUnknown
-{
-};
 class cISC4MySimVehicle_00434760 : public cIGZUnknown   // interface 0x681bd53a
 {
 };
@@ -118,7 +39,7 @@ struct cModelOffset_00434760
 // where a commute starts or ends; copied member by member (0x00425890)
 struct cLocation_00434760
 {
-	cRZAutoRefCount<cISC4Occupant_00434760> occupant;   // 0x00
+	cRZAutoRefCount<cISC4Occupant> occupant;   // 0x00
 	float x;                                   // 0x04
 	float z;                                   // 0x08
 	int32_t cellX;                             // 0x0c
@@ -136,21 +57,21 @@ struct cLocation_00434760
 		x = -16.0f;
 		z = -16.0f;
 	}
-	bool Read(cIGZIStream_00434760 &in);                // 0x00431590
+	bool Read(cIGZIStream &in);                // 0x00431590
 };
 
-bool __cdecl ReadBool_00434760(cIGZIStream_00434760 &in, bool &value);                                           // 0x005D9FA0
-bool __cdecl ReadGZSerializable_00434760(cIGZIStream_00434760 &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
-bool __cdecl ReadModelKey_00434760(cIGZIStream_00434760 &in, cModelKey_00434760 &key);                                    // 0x005DA070
+bool __cdecl ReadBool_00434760(cIGZIStream &in, bool &value);                                           // 0x005D9FA0
+bool __cdecl ReadGZSerializable_00434760(cIGZIStream &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
+bool __cdecl ReadModelKey_00434760(cIGZIStream &in, cModelKey_00434760 &key);                                    // 0x005DA070
 
-extern cIGZMessageServer2_00434760 *DAT_00b43ccc_00434760;
+extern cIGZMessageServer2 *DAT_00b43ccc_00434760;
 
-class cSC4MySimDispatch_00434760 : public cRZUnknown, public cIGZMessageTarget2_00434760, public cIGZSerializable_00434760
+class cSC4MySimDispatch_00434760 : public cRZUnknown, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	enum eState_00434760 { kStateNone };   // read through an int32_t, so not an integer member; other values unknown
 
-	virtual bool Read(cIGZIStream_00434760 &in);
+	virtual bool Read(cIGZIStream &in);
 
 	bool field_0x10;
 	int32_t field_0x14;
@@ -175,11 +96,11 @@ public:
 	cLocation_00434760 home;                                  // 0x84
 	cLocation_00434760 field_0xac;
 	cLocation_00434760 field_0xd4;
-	cRZAutoRefCount<cISC4Occupant_00434760> field_0xfc;
+	cRZAutoRefCount<cISC4Occupant> field_0xfc;
 	int32_t field_0x100;
 	cRZString field_0x104;
-	cRZAutoRefCount<cISC4Occupant_00434760> field_0x118;
-	cRZAutoRefCount<cISC4MySim_00434760> mySim;               // 0x11c
+	cRZAutoRefCount<cISC4Occupant> field_0x118;
+	cRZAutoRefCount<cISC4MySim> mySim;               // 0x11c
 	cRZAutoRefCount<cISC4MySimVehicle_00434760> vehicle;      // 0x120
 	void *picker;                                    // 0x124
 	std::deque<SwitchPathSegment_00434760> path;              // 0x128
@@ -190,7 +111,7 @@ public:
 };
 #pragma code_seg(".text$00434760")
 // loads the dispatch state; false when the stream has failed
-bool cSC4MySimDispatch_00434760::Read(cIGZIStream_00434760 &in)
+bool cSC4MySimDispatch_00434760::Read(cIGZIStream &in)
 {
 	int32_t version = 0;
 	in.GetSint32(version);

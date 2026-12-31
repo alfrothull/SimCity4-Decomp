@@ -1,5 +1,6 @@
 //@@block 0057A310
 #include <vector>
+#include "cRZTimer.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -16,7 +17,6 @@ extern IRefF_0057A310* g_b43d00_0057A310;
 extern IMsgF_0057A310* g_b43ccc_0057A310;
 extern void* g_b2163c_0057A310;
 extern void* g_b21638_0057A310;
-struct RZTimer_0057A310 { void SetUnits(int u); bool Restart(); };
 struct OFBase1_0057A310 { virtual void f0_0057A310(); virtual void AddRef(); virtual void Release(); };
 struct OFBase2_0057A310 { virtual void g0_0057A310(); };
 struct OccFilter_0057A310 : OFBase1_0057A310, OFBase2_0057A310 { int x8; OccFilter_0057A310(); };
@@ -26,7 +26,7 @@ struct ISimSub_0057A310 { V4 virtual void Run(); virtual bool Init(); };
 struct IFireB_0057A310 { virtual void c0_0057A310(); };
 struct IFireMsg_0057A310 { virtual void d0_0057A310(); };
 struct FireFull_0057A310 : FireBase0_0057A310, ISimSub_0057A310, IFireB_0057A310, IFireMsg_0057A310 {
-    IRefF_0057A310* p14; char pad18[0x18]; RZTimer_0057A310 timer; char pad31[0x17];
+    IRefF_0057A310* p14; char pad18[0x18]; cRZTimer timer; 
     IdFilter_0057A310* filter; int a4c; int a50; char pad54[0x30]; char m84[0x10]; char m94[0x31]; bool inited;
     void ReadTunableValues_0057A310();
     bool Init();

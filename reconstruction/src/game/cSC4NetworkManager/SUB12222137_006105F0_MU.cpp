@@ -2,6 +2,9 @@
 #include <list>
 #include <algorithm>
 #include "gzcom.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
 
 struct tCellPoint_006105F0
 {
@@ -12,35 +15,7 @@ struct sCellRect_006105F0
 	tCellPoint_006105F0 first, last;
 };
 
-class cISC4NetworkOccupant_006105F0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006105F0(); virtual void vfn_0x10_006105F0(); virtual void vfn_0x14(); virtual void vfn_0x18_006105F0();
-	virtual void vfn_0x1C_006105F0();
-	virtual bool HasNetworkFlag(uint32_t flags);   // +0x20
-	virtual void vfn_0x24_006105F0(); virtual void vfn_0x28_006105F0(); virtual void vfn_0x2C_006105F0(); virtual void vfn_0x30_006105F0();
-	virtual void vfn_0x34_006105F0(); virtual void vfn_0x38_006105F0(); virtual void vfn_0x3C_006105F0(); virtual void vfn_0x40_006105F0();
-	virtual void vfn_0x44_006105F0(); virtual void vfn_0x48_006105F0(); virtual void vfn_0x4C_006105F0(); virtual void vfn_0x50_006105F0();
-	virtual void vfn_0x54_006105F0();
-	virtual bool IsOfType(int32_t type);   // +0x58
-	virtual void vfn_0x5C_006105F0(); virtual void vfn_0x60_006105F0(); virtual void vfn_0x64_006105F0(); virtual void vfn_0x68_006105F0();
-	virtual void vfn_0x6C_006105F0(); virtual void vfn_0x70(); virtual void vfn_0x74_006105F0(); virtual void vfn_0x78_006105F0();
-	virtual void vfn_0x7C_006105F0(); virtual void vfn_0x80_006105F0(); virtual void vfn_0x84_006105F0(); virtual void vfn_0x88_006105F0();
-	virtual void vfn_0x8C_006105F0(); virtual void vfn_0x90_006105F0(); virtual void vfn_0x94_006105F0(); virtual void vfn_0x98_006105F0();
-	virtual void vfn_0x9C_006105F0(); virtual void vfn_0xA0_006105F0(); virtual void vfn_0xA4_006105F0(); virtual void vfn_0xA8_006105F0();
-	virtual void vfn_0xAC_006105F0(); virtual void vfn_0xB0_006105F0(); virtual void vfn_0xB4_006105F0(); virtual void vfn_0xB8_006105F0();
-	virtual void vfn_0xBC_006105F0(); virtual void vfn_0xC0(); virtual void vfn_0xC4_006105F0(); virtual void vfn_0xC8_006105F0();
-	virtual void vfn_0xCC_006105F0(); virtual void vfn_0xD0_006105F0(); virtual void vfn_0xD4_006105F0(); virtual void vfn_0xD8_006105F0();
-	virtual void vfn_0xDC_006105F0();
-	virtual float GetAltitude(float x, float z);   // +0xE0
-	virtual void vfn_0xE4_006105F0(); virtual void vfn_0xE8_006105F0();
-	virtual void GetOccupiedCell(int32_t &x, int32_t &z);   // +0xEC
-};
-class cISC4Occupant_006105F0 : public cIGZUnknown
-{
-public:
-};
-class cSC4NetworkOccupant_006105F0 : public cISC4NetworkOccupant_006105F0, public cISC4Occupant_006105F0
+class cSC4NetworkOccupant_006105F0 : public cISC4NetworkOccupant, public cISC4Occupant
 {
 };
 class cISTETerrain_006105F0
@@ -57,7 +32,7 @@ extern cISTETerrain_006105F0 *DAT_00b43cf4_006105F0;
 // True when the occupant's surface lies below the terrain, or more than 0.01 above it, at a corner of the cell.
 // static noinline: the binary passes the cell in ecx/eax and the objects in edi/esi (only caller: 0x00613950)
 #pragma code_seg(".text$006105F0")
-static __declspec(noinline) bool IsAboveOrBelowTerrain_006105F0(int cellX, int cellZ, cISC4NetworkOccupant_006105F0 *occupant, cISTETerrain_006105F0 *terrain)
+static __declspec(noinline) bool IsAboveOrBelowTerrain_006105F0(int cellX, int cellZ, cISC4NetworkOccupant *occupant, cISTETerrain_006105F0 *terrain)
 {
 	float left = (float)(cellX * 16);
 	float top = (float)(cellZ * 16);
@@ -105,11 +80,11 @@ public:
 	struct Node_006105F0
 	{
 		Node_006105F0 *next, *prev;
-		cISC4Occupant_006105F0 *value;
+		cISC4Occupant *value;
 	};
 	cSC4OccupantList_006105F0();                                  // 0x00414270
 	~cSC4OccupantList_006105F0();                                 // 0x00413FE0
-	void push_back(cISC4Occupant_006105F0 *const &occupant);      // 0x00467B50
+	void push_back(cISC4Occupant *const &occupant);      // 0x00467B50
 	Node_006105F0 *begin() const { return mHead->next; }
 	Node_006105F0 *end() const { return mHead; }
 private:
@@ -127,8 +102,8 @@ public:
 	uint8_t pad_0x04[8];
 	uint32_t mTypeMask;                     // +0x0C
 };
-typedef bool (*OccupantCallback)(cISC4Occupant_006105F0 *occupant, void *data);
-bool RefreshOccupant_006105F0(cISC4Occupant_006105F0 *occupant, void *data);   // 0x00610BB0
+typedef bool (*OccupantCallback)(cISC4Occupant *occupant, void *data);
+bool RefreshOccupant_006105F0(cISC4Occupant *occupant, void *data);   // 0x00610BB0
 
 class cISC4OccupantManager_006105F0 : public cIGZUnknown
 {
@@ -150,37 +125,7 @@ public:
 	virtual void vfn_0xC0(cSC4OccupantList_006105F0 &occupants);   // +0xC0
 };
 extern cISC4OccupantManager_006105F0 *gOccupantManager_006105F0;   // 0x00B43D0C
-class cISC4City_006105F0
-{
-public:
-	virtual void vfn_0x00_006105F0(); virtual void vfn_0x04_006105F0(); virtual void vfn_0x08_006105F0(); virtual void vfn_0x0C_006105F0();
-	virtual void vfn_0x10_006105F0(); virtual void vfn_0x14(); virtual void vfn_0x18_006105F0(); virtual void vfn_0x1C_006105F0();
-	virtual void vfn_0x20_006105F0(); virtual void vfn_0x24_006105F0(); virtual void vfn_0x28_006105F0(); virtual void vfn_0x2C_006105F0();
-	virtual void vfn_0x30_006105F0(); virtual void vfn_0x34_006105F0(); virtual void vfn_0x38_006105F0(); virtual void vfn_0x3C_006105F0();
-	virtual void vfn_0x40_006105F0(); virtual void vfn_0x44_006105F0(); virtual void vfn_0x48_006105F0(); virtual void vfn_0x4C_006105F0();
-	virtual void vfn_0x50_006105F0(); virtual void vfn_0x54_006105F0(); virtual void vfn_0x58_006105F0(); virtual void vfn_0x5C_006105F0();
-	virtual void vfn_0x60_006105F0(); virtual void vfn_0x64_006105F0(); virtual void vfn_0x68_006105F0(); virtual void vfn_0x6C_006105F0();
-	virtual void vfn_0x70(); virtual void vfn_0x74_006105F0(); virtual void vfn_0x78_006105F0(); virtual void vfn_0x7C_006105F0();
-	virtual void vfn_0x80_006105F0(); virtual void vfn_0x84_006105F0(); virtual void vfn_0x88_006105F0(); virtual void vfn_0x8C_006105F0();
-	virtual void vfn_0x90_006105F0(); virtual void vfn_0x94_006105F0(); virtual void vfn_0x98_006105F0(); virtual void vfn_0x9C_006105F0();
-	virtual void vfn_0xA0_006105F0(); virtual void vfn_0xA4_006105F0(); virtual void vfn_0xA8_006105F0(); virtual void vfn_0xAC_006105F0();
-	virtual void vfn_0xB0_006105F0(); virtual void vfn_0xB4_006105F0(); virtual void vfn_0xB8_006105F0(); virtual void vfn_0xBC_006105F0();
-	virtual void vfn_0xC0(); virtual void vfn_0xC4_006105F0(); virtual void vfn_0xC8_006105F0(); virtual void vfn_0xCC_006105F0();
-	virtual void vfn_0xD0_006105F0(); virtual void vfn_0xD4_006105F0(); virtual void vfn_0xD8_006105F0(); virtual void vfn_0xDC_006105F0();
-	virtual void vfn_0xE0_006105F0(); virtual void vfn_0xE4_006105F0(); virtual void vfn_0xE8_006105F0(); virtual void vfn_0xEC_006105F0();
-	virtual void vfn_0xF0_006105F0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC_006105F0();
-	virtual void vfn_0x100_006105F0(); virtual void vfn_0x104_006105F0(); virtual void vfn_0x108_006105F0(); virtual void vfn_0x10C_006105F0();
-	virtual void vfn_0x110_006105F0(); virtual void vfn_0x114_006105F0(); virtual void vfn_0x118_006105F0(); virtual void vfn_0x11C_006105F0();
-	virtual void vfn_0x120_006105F0(); virtual void vfn_0x124_006105F0(); virtual void vfn_0x128_006105F0(); virtual void vfn_0x12C_006105F0();
-	virtual void vfn_0x130_006105F0(); virtual void vfn_0x134_006105F0(); virtual void vfn_0x138_006105F0(); virtual void vfn_0x13C_006105F0();
-	virtual void vfn_0x140_006105F0(); virtual void vfn_0x144_006105F0(); virtual void vfn_0x148_006105F0(); virtual void vfn_0x14C_006105F0();
-	virtual void vfn_0x150_006105F0(); virtual void vfn_0x154_006105F0(); virtual void vfn_0x158_006105F0(); virtual void vfn_0x15C_006105F0();
-	virtual void vfn_0x160_006105F0(); virtual void vfn_0x164_006105F0(); virtual void vfn_0x168_006105F0(); virtual void vfn_0x16C_006105F0();
-	virtual void vfn_0x170_006105F0();
-	virtual int32_t CellCountX();   // +0x174
-	virtual int32_t CellCountZ();   // +0x178
-};
-extern cISC4City_006105F0 *gCity_006105F0;   // 0x00B43CEC
+extern cISC4City *gCity_006105F0;   // 0x00B43CEC
 class cIGZUnknownService_00B43DBC_006105F0
 {
 public:
@@ -203,7 +148,7 @@ public:
 	virtual uint32_t Release();
 	virtual void Init();   // +0x0C
 	virtual void Shutdown();     // +0x10
-	void UpdateLots(std::vector<tCellPoint_006105F0> cells, std::list<cISC4NetworkOccupant_006105F0 *> &occupants, int32_t type);   // 0x006588D0
+	void UpdateLots(std::vector<tCellPoint_006105F0> cells, std::list<cISC4NetworkOccupant *> &occupants, int32_t type);   // 0x006588D0
 };
 class cISC4NetworkLotManagers_006105F0
 {
@@ -366,12 +311,12 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 				cSC4OccupantList_006105F0::Node_006105F0 *end = occupants.end();
 				for (cSC4OccupantList_006105F0::Node_006105F0 *node = occupants.begin(); node != end; node = node->next)
 				{
-					cISC4Occupant_006105F0 *occupant = node->value;
+					cISC4Occupant *occupant = node->value;
 					cSC4NetworkOccupant_006105F0 *network = static_cast<cSC4NetworkOccupant_006105F0 *>(occupant);
 					if (message->GetData4() != 4 && (message->GetData4() == 3 || (!network->IsOfType(4) && !network->IsOfType(7))))
 					{
 						tCellPoint_006105F0 cell;
-						network->GetOccupiedCell(cell.x, cell.z);
+						network->GetOccupiedCell(reinterpret_cast<uint32_t &>(cell.x), reinterpret_cast<uint32_t &>(cell.z));
 						if (IsAboveOrBelowTerrain_006105F0(cell.x, cell.z, network, DAT_00b43cf4_006105F0)
 							&& (message->GetData4() != 6 || !network->HasNetworkFlag(0x80000)))
 						{
@@ -406,17 +351,17 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 				if (occupantManager_006105F0->GetOccupants(occupants, firstCell, lastCell, filter, -1))
 				{
 					cSC4OccupantList_006105F0::Node_006105F0 *end = occupants.end();
-					std::list<cISC4NetworkOccupant_006105F0 *> type4Occupants;
-					std::list<cISC4NetworkOccupant_006105F0 *> type7Occupants;
+					std::list<cISC4NetworkOccupant *> type4Occupants;
+					std::list<cISC4NetworkOccupant *> type7Occupants;
 					for (cSC4OccupantList_006105F0::Node_006105F0 *node = occupants.begin(); node != end; node = node->next)
 					{
-						cISC4NetworkOccupant_006105F0 *network = static_cast<cSC4NetworkOccupant_006105F0 *>(node->value);
+						cISC4NetworkOccupant *network = static_cast<cSC4NetworkOccupant_006105F0 *>(node->value);
 						for (int32_t type = 0; type < 13; type++)
 						{
 							if (network->IsOfType(type))
 							{
 								tCellPoint_006105F0 cell;
-								network->GetOccupiedCell(cell.x, cell.z);
+								network->GetOccupiedCell(reinterpret_cast<uint32_t &>(cell.x), reinterpret_cast<uint32_t &>(cell.z));
 								cellsByType[type].push_back(cell);
 								if (type == 4)
 								{

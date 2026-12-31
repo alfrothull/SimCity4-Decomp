@@ -3,65 +3,19 @@
 #include <new>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4BudgetSimulator.h"
 
 // cRZAutoRefCount.h with an operator=(T *) that reads the old pointer only after the compare (as in 00563970); with the
 // form of the shared header the registers of both station loops change.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
 
-	T *p;
-};
-
-struct cIGZFramework {
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00416030 {
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00416030 { cIGZAllocatorService_00416030 *p; ~AllocHold_00416030(); };   // 0x411870
-extern cIGZAllocatorService_00416030 *gOccupantListAllocService_00416030;   // 0xB207E4
+struct AllocHold_00416030 { cIGZAllocatorService *p; ~AllocHold_00416030(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_00416030;   // 0xB207E4
 
 template <class T> class ListAlloc_00416030
 {
@@ -75,7 +29,7 @@ public:
 	template <class U> ListAlloc_00416030(const ListAlloc_00416030<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00416030 *Service_00416030()
+	static cIGZAllocatorService *Service_00416030()
 	{
 		if (gOccupantListAllocService_00416030 == 0)
 		{
@@ -97,37 +51,19 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_00416030<T> &, const ListAlloc_00416030<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_00416030<T> &, const ListAlloc_00416030<U> &) { return false; }
 
-class cISC4AdviceSubject_00416030 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030();
-	virtual void SetObject(cIGZUnknown *object);   // +0x1c
-};
-class cIGZCOM
-{
-public:
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0c
-};
 cIGZCOM *GZCOM();                                    // 0x90DDF1
 class cISC4GlobalVariables_00416030
 {
 public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030();
 	virtual void SetGlobal(const char *name, double value);   // +0x34
-	virtual void SetLocal(const char *name, double value, cISC4AdviceSubject_00416030 *context);   // +0x38
+	virtual void SetLocal(const char *name, double value, cISC4AdviceSubject *context);   // +0x38
 };
-class cISC4DepartmentBudget_00416030
+class cISC4DepartmentBudget
 {
 public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030();
 	virtual const float &GetFundingPercentage();   // +0x28
-};
-class cISC4BudgetSimulator_00416030
-{
-public:
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030(); virtual void vfn_0x38_00416030(); virtual void vfn_0x3c_00416030(); virtual void vfn_0x40_00416030(); virtual void vfn_0x44_00416030(); virtual void vfn_0x48_00416030(); virtual void vfn_0x4c_00416030(); virtual void vfn_0x50_00416030(); virtual void vfn_0x54_00416030(); virtual void vfn_0x58_00416030(); virtual void vfn_0x5c_00416030(); virtual void vfn_0x60_00416030(); virtual void vfn_0x64_00416030(); virtual void vfn_0x68_00416030(); virtual void vfn_0x6c_00416030();
-	virtual cISC4DepartmentBudget_00416030 *GetDepartmentBudget(uint32_t id);   // +0x70
 };
 class cISC4FlammabilitySimulator_00416030
 {
@@ -189,7 +125,7 @@ public:
 extern cISC4GlobalVariables_00416030 *gGlobalVariables_00416030;        // 0xB207C0
 extern cISC4LotManager_00416030 *gLotManager_00416030;                  // 0xB43D08
 extern cISC4OccupantManager_00416030 *gOccupantManager_00416030;        // 0xB43D0C
-extern cISC4BudgetSimulator_00416030 *gBudgetSimulator_00416030;        // 0xB43D64
+extern cISC4BudgetSimulator *gBudgetSimulator_00416030;        // 0xB43D64
 extern cISC4FireProtectionSimulator_00416030 *gFireProtectionSimulator_00416030;            // 0xB43D78
 extern cISC4FlammabilitySimulator_00416030 *gFlammabilitySimulator_00416030;   // 0xB43D7C
 extern cISC4PoliceSimulator_00416030 *gPoliceSimulator_00416030;        // 0xB43D98
@@ -206,7 +142,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 	cISC4OccupantManager_00416030 *occupantManager = gOccupantManager_00416030;
 	cISC4GlobalVariables_00416030 *variables = gGlobalVariables_00416030;
 	cRZAutoRefCount<cIGZUnknown> object;
-	cRZAutoRefCount<cISC4AdviceSubject_00416030> context;
+	cRZAutoRefCount<cISC4AdviceSubject> context;
 
 	variables->SetGlobal("g_fire_funding_p", gBudgetSimulator_00416030->GetDepartmentBudget(0x28f55a9f)->GetFundingPercentage() * 100.0f);
 	variables->SetGlobal("g_fire_station_count", gFireProtectionSimulator_00416030->GetFireStationCount());

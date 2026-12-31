@@ -34,20 +34,16 @@ Use the Bash tool; Python is `venv/Scripts/python.exe`.
   The smaller pieces can be included alone: `models/RZString.h`,
   `models/GZGeometry.h`, `models/RZVariant.h`, `models/RZSysServPtr.h`.
   Further models:
-  - `models/GZWinF2.h`: cGZWinF2 list/tree window, cIGZWinF2,
-    cItemF2/cItemInfoF2/cAddArgF2, the pool-allocated child id list,
-    cIGZWinScrollbarX; includes GZWinCore.h.
-  - `models/GZWinItems.h`: cGZWinItems + cIGZItemsI at +0xD8, Layout = slot
-    9; cIVoiceI is a placeholder name, the +0xF0 object is a surface with
-    GetWidth 9 / GetHeight 10. Includes GZWinCore.h.
-  - `models/GZWinListBox.h`: cGZWinListBox, cIGZWinListBox, cLBItem/cLBNode;
-    core slot 6 is GetWinMgr (cast the result to cIGZWinNotify where the list
-    box notifies through it). Includes GZWinCore.h.
-  - `models/RZCriticalSection.h`: cIGZCriticalSection, cRZCriticalSection,
-    cRZCriticalSectionHolder.
-  - `models/GZPersistResourceKey.h`: plain aggregate; keep your own if your
-    code needs a user copy ctor/operator=.
-  - `models/RZFile.h`: cIGZFile, cRZFile; uses reconstruction/include/cRZString.h, so
+  - `cGZWinF2.h`, `cGZWinItems.h`, `cGZWinListBox.h`, `cGZWinScrollbar.h` (with
+    cGZWinSlider): over `cGZWin.h`, not over the models. The object at +0xF0 of
+    cGZWinItems is a surface with GetWidth 9 / GetHeight 10.
+    `models/GZWinF2.h` is only for the one source and the one draft in `dec/`
+    that still include it.
+  - `cRZCriticalSection.h`: cIGZCriticalSection, cRZCriticalSection,
+    cRZCriticalSectionHolder. `cRZTimer.h`: cRZTimer.
+  - `cGZPersistResourceKey.h`: with copy constructor and operator=; keep your
+    own if your code needs it without them.
+  - `cRZFile.h`: cIGZFile, cRZFile, tRZFileBuffer; uses cRZString.h, so
     NOT together with GZWinCore.h/RZString.h.
   Details in the core models: cIGZWinDraw::Draw39 takes five arguments
   (bitmap, src, dst, int, int); FillPolygon(floatCount, float *pts,

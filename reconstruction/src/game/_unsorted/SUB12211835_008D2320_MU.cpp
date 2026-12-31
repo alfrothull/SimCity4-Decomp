@@ -5,6 +5,8 @@
 // reconstruction/include/GLDriver.h).
 #include <vector>
 #include "gzcom.h"
+#include "cIGZBuffer.h"
+#include "cIGZFramework.h"
 
 struct sGDMode   // (reconstruction/include/GLDriver.h)
 {
@@ -84,31 +86,6 @@ public:
 	virtual void GetVideoModeInfo(sGDMode &mode) = 0;   // slot 64
 };
 
-// the snapshot image (only the pixel read is used here)
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_008D2320() = 0;
-	virtual void vfn_0x10_008D2320() = 0;
-	virtual void vfn_0x14_008D2320() = 0;
-	virtual void vfn_0x18_008D2320() = 0;
-	virtual void vfn_0x1c_008D2320() = 0;
-	virtual void vfn_0x20_008D2320() = 0;
-	virtual void vfn_0x24_008D2320() = 0;
-	virtual void vfn_0x28_008D2320() = 0;
-	virtual void vfn_0x2c_008D2320() = 0;
-	virtual void vfn_0x30() = 0;
-	virtual void vfn_0x34_008D2320() = 0;
-	virtual void vfn_0x38_008D2320() = 0;
-	virtual void vfn_0x3c_008D2320() = 0;
-	virtual void vfn_0x40_008D2320() = 0;
-	virtual void vfn_0x44_008D2320() = 0;
-	virtual void vfn_0x48_008D2320() = 0;
-	virtual void vfn_0x4c_008D2320() = 0;
-	virtual void vfn_0x50_008D2320() = 0;
-	virtual uint32_t GetPixel(int32_t x, int32_t y) = 0;   // slot 21
-};
-
 // interface ID 0xE69BFE2A (this driver's version returns the image)
 class cIGZGSnapshotExtension : public cIGZUnknown
 {
@@ -132,13 +109,6 @@ public:
 	virtual void vfn_0x30() = 0;   // slot 12
 };
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_008D2320() = 0;
-	virtual void vfn_0x10_008D2320() = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **outPtr) = 0;   // slot 5
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // (a service pointer whose constructor is expanded inline here; destructor 0x004495C0)

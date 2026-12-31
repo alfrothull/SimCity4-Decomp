@@ -3,6 +3,7 @@
 #include <deque>
 #include <algorithm>
 #include <math.h>
+#include "SC4DrawContext.h"
 #pragma intrinsic(sqrt)
 
 typedef unsigned int uint32_t;
@@ -41,15 +42,7 @@ struct tVertex_007DD0D0                                       // 0x18 bytes
 };
 struct tTexture_007DD0D0
 {
-	void **handle;
-};
-class SC4DrawContext_007DD0D0
-{
-public:
-	void SetRenderState(const void *state);                                    // 0x007D4530
-	void SetTexture(void *texture, uint32_t stage);                            // 0x007D4070
-	void SetTexWrapModes(int u, int v, uint32_t stage);                         // 0x007D41E0
-	void DrawPrims(int type, int format, uint32_t count, const void *vertices);   // 0x007D2990
+	int *handle;
 };
 struct tPath_007DD0D0
 {
@@ -65,8 +58,8 @@ struct tPath_007DD0D0
 class cSC4PathView_007DD0D0
 {
 public:
-	void DrawPath(SC4DrawContext_007DD0D0 *context, tPath_007DD0D0 *path);
-	bool DrawArrowhead(SC4DrawContext_007DD0D0 *context, cS3DVector3_007DD0D0 &tip, const cS3DVector3_007DD0D0 &from, uint32_t color);   // 0x007DD0D0
+	void DrawPath(SC4DrawContext *context, tPath_007DD0D0 *path);
+	bool DrawArrowhead(SC4DrawContext *context, cS3DVector3_007DD0D0 &tip, const cS3DVector3_007DD0D0 &from, uint32_t color);   // 0x007DD0D0
 	void CalcButtEnds(const cS3DVector3_007DD0D0 &from, const cS3DVector3_007DD0D0 &to, cS3DVector3_007DD0D0 &left, cS3DVector3_007DD0D0 &right);       // 0x007DCE60
 	void CalcMiterJoint(const cS3DVector3_007DD0D0 &before, const cS3DVector3_007DD0D0 &from, const cS3DVector3_007DD0D0 &to,
 		cS3DVector3_007DD0D0 &left, cS3DVector3_007DD0D0 &right);                                // 0x007DCF20
@@ -74,8 +67,8 @@ public:
 	char pad_0x00[0x10];
 	float halfWidth;                                 // +0x10
 	char pad_0x14[8];
-	int plainState[2];                               // +0x1c
-	int texturedState[2];                            // +0x24
+	cSC4PackedRenderState plainState;                            // +0x1c
+	cSC4PackedRenderState texturedState;                         // +0x24
 };
 
 
@@ -128,7 +121,7 @@ inline void cSC4PathView_007DD0D0::CalcMiterJoint(const cS3DVector3_007DD0D0 &be
 }
 
 #pragma code_seg(".text$007DD0D0")
-bool cSC4PathView_007DD0D0::DrawArrowhead(SC4DrawContext_007DD0D0 *context, cS3DVector3_007DD0D0 &tip, const cS3DVector3_007DD0D0 &from, uint32_t color)
+bool cSC4PathView_007DD0D0::DrawArrowhead(SC4DrawContext *context, cS3DVector3_007DD0D0 &tip, const cS3DVector3_007DD0D0 &from, uint32_t color)
 {
 	float length = (float)sqrt((from - tip).LengthSquared());
 	float size = std::min((float)(halfWidth * 4.5), length - halfWidth);
@@ -154,7 +147,7 @@ bool cSC4PathView_007DD0D0::DrawArrowhead(SC4DrawContext_007DD0D0 *context, cS3D
 }
 #pragma code_seg()
 #pragma code_seg(".text$007DD410")
-void cSC4PathView_007DD0D0::DrawPath(SC4DrawContext_007DD0D0 *context, tPath_007DD0D0 *path)
+void cSC4PathView_007DD0D0::DrawPath(SC4DrawContext *context, tPath_007DD0D0 *path)
 {
 	uint32_t color = path->color;
 	uint32_t vertexCount = path->points.size() * 2;

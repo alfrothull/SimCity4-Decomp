@@ -1,5 +1,5 @@
 # COMDATs of src/o1/cRZCrashReporterX/SUB12271752_0091EB1B_MU.cpp placed at their original addresses (tools/check.py)
-S .rdata~2 .rdata$00ACF568
+S .rdata~4 .rdata$00ACF568
 R ??1?$allocator@D@_STL@@QAE@XZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ

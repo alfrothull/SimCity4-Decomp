@@ -39,6 +39,6 @@ R ?push_back@?$vector@VcGZPlayListEntry_008D64E3@@V?$allocator@VcGZPlayListEntry
 R ??_C@_01IHBHIGKO@?0?$AA@
 R ??_C@_01JLIPDDHJ@?3?$AA@
 N ?Read@cRZFile@@UAE_NPAXI@Z ?Read@cRZFile@@UAE_NPAXI@Z$F
-N ?Length@cRZFile@@UAEHXZ ?Length@cRZFile@@UAEHXZ$F
+N ?Length@cRZFile@@UAEIXZ ?Length@cRZFile@@UAEHXZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
 N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F

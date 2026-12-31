@@ -2,6 +2,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
 
 class cIGZExceptionBase
 {
@@ -97,12 +98,6 @@ struct cCoordinate
 };
 extern const cCoordinate kUnsetCoordinate;                  // 0x00B479B0 (never written in the binary: 0)
 float ArgumentToFloat(const cRZString &argument);           // 0x0067BBA0
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 #pragma code_seg(".text$0067C060")
 // up to three numbers; a missing one keeps the default

@@ -2,36 +2,13 @@
 #include <deque>
 #include <vector>
 #include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
 
 // copy of cRZAutoRefCount.h with the copy constructor (AddRef) the path entries need
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
 
 // default fill value of an unset vector component
 extern float gUnsetComponent;   // 0x00B22818
-
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(gUnsetComponent), y(gUnsetComponent), z(gUnsetComponent) {}
-};
 
 #define SLOT4(a, b, c, d) virtual void vfn_##a(); virtual void vfn_##b(); virtual void vfn_##c(); virtual void vfn_##d();
 
@@ -125,7 +102,7 @@ bool cSC4FireTruck::ChooseNewDestination()
 		&& field_0x22c.empty() && !pathEntries.empty() && vfn_0x248())
 	{
 		sPathEntry last(pathEntries.back());
-		cS3DVector3 position;
+		cS3DVector3 position(gUnsetComponent);
 		cISC4PathTarget *target = last.occupant->vfn_0xc4();
 		if (target && target->vfn_0x54(1, vfn_0x23c(), position, 0))
 		{

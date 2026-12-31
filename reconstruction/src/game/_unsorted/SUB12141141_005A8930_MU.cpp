@@ -1,23 +1,20 @@
 //@@block 005A8930
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
-struct G35L_V3_005A8930 { float x, y, z;
-    G35L_V3_005A8930() {}
-    G35L_V3_005A8930(float a, float b, float c) : x(a), y(b), z(c) {}
-    G35L_V3_005A8930 &operator=(const G35L_V3_005A8930 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    G35L_V3_005A8930 operator-(const G35L_V3_005A8930& o) const { return G35L_V3_005A8930(x - o.x, y - o.y, z - o.z); } };
-struct G35L_P_005A8930 { unsigned char alive; char pad[3]; float age; float life; G35L_V3_005A8930 pos; float m18; G35L_V3_005A8930 vel; float m28, m2c, m30, m34; G35L_V3_005A8930 m38; bool Init(); };
+#include "cS3DVector3.h"
+
+struct G35L_P_005A8930 { unsigned char alive; char pad[3]; float age; float life; cS3DVector3 pos; float m18; cS3DVector3 vel; float m28, m2c, m30, m34; cS3DVector3 m38; bool Init(); };
 struct G35L_Pool_005A8930 { int a, b, c; G35L_P_005A8930* free; void Grow(); };
 extern G35L_Pool_005A8930 g35l_pool_005A8930; extern float g35l_def_005A8930;
 struct G35L_Rnd_005A8930 { double Range(double lo, double hi); };
 extern G35L_Rnd_005A8930 g35l_rnd_005A8930;
 struct G35L_FR_005A8930 { float lo, hi; float Rand() const { float l = lo, h = hi; return (float)g35l_rnd_005A8930.Range(l, h); } };
 #pragma code_seg(".text$005A8930")
-struct G35L_VR_005A8930 { G35L_V3_005A8930 lo, hi;
-    __forceinline G35L_V3_005A8930 Rand() const { G35L_V3_005A8930 r; float l, h; l = lo.x; h = hi.x; r.x = (float)g35l_rnd_005A8930.Range(l, h); l = lo.y; h = hi.y; r.y = (float)g35l_rnd_005A8930.Range(l, h); l = lo.z; h = hi.z; return G35L_V3_005A8930(r.x, r.y, (float)g35l_rnd_005A8930.Range(l, h)); } };
-struct G35L_D_005A8930 { char p0[0xc]; float lifeLo, lifeHi; char p1[0x30 - 0x14]; G35L_VR_005A8930 vel; G35L_FR_005A8930 spd; char p2[0x68 - 0x50]; float m68, m6c, m70; char p3[0xf0 - 0x74]; float mf0; G35L_V3_005A8930 ctr; };
-struct G35L_E_005A8930 { char p0[0x24]; G35L_D_005A8930* d; char p1[0x1c8 - 0x28]; float m1c8; G35L_P_005A8930* Emit(const G35L_V3_005A8930* pos); };
-G35L_P_005A8930* G35L_E_005A8930::Emit(const G35L_V3_005A8930* pos)
+struct G35L_VR_005A8930 { cS3DVector3 lo, hi;
+    __forceinline cS3DVector3 Rand() const { cS3DVector3 r; float l, h; l = lo.x; h = hi.x; r.x = (float)g35l_rnd_005A8930.Range(l, h); l = lo.y; h = hi.y; r.y = (float)g35l_rnd_005A8930.Range(l, h); l = lo.z; h = hi.z; return cS3DVector3(r.x, r.y, (float)g35l_rnd_005A8930.Range(l, h)); } };
+struct G35L_D_005A8930 { char p0[0xc]; float lifeLo, lifeHi; char p1[0x30 - 0x14]; G35L_VR_005A8930 vel; G35L_FR_005A8930 spd; char p2[0x68 - 0x50]; float m68, m6c, m70; char p3[0xf0 - 0x74]; float mf0; cS3DVector3 ctr; };
+struct G35L_E_005A8930 { char p0[0x24]; G35L_D_005A8930* d; char p1[0x1c8 - 0x28]; float m1c8; G35L_P_005A8930* Emit(const cS3DVector3* pos); };
+G35L_P_005A8930* G35L_E_005A8930::Emit(const cS3DVector3* pos)
 {
     G35L_P_005A8930* p = g35l_pool_005A8930.free;
     if (!p)
@@ -51,13 +48,13 @@ G35L_P_005A8930* G35L_E_005A8930::Emit(const G35L_V3_005A8930* pos)
     G35L_D_005A8930* e = d;
     if (e->mf0 > 0.0f)
     {
-        G35L_V3_005A8930 dv;
+        cS3DVector3 dv;
         dv = p->pos - e->ctr;
         float m2 = dv.z * dv.z + dv.y * dv.y + dv.x * dv.x;
         if (!(m2 < 0.0f || fabs(m2) < 0.0001f))
         {
             float k = e->mf0 / sqrt(m2);
-            G35L_V3_005A8930 a;
+            cS3DVector3 a;
             a.x = dv.x * k;
             a.y = dv.y * k;
             a.z = dv.z * k;

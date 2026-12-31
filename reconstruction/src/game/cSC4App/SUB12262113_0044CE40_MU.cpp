@@ -6,41 +6,32 @@
 
 #include <vector>
 #include "cRZString.h"
-class cIGZCmdLine_0044CE40 : public cIGZUnknown
+#include "cIGZCheatCodeManager.h"
+#include "cIGZCmdLine.h"
+#include "cIGZFramework.h"
+#include "cIGZLanguageManager.h"
+#include "cISC4App.h"
+#include "cISC4City.h"
+#include "cISC4Simulator.h"
+class cRZCmdLine_0044CE40 : public cIGZCmdLine
 {
 public:
-	virtual int argc() const = 0;
-	virtual const char *argv_0044CE40(int index) const = 0;
-	virtual bool GetCommandLineText_0044CE40(cIGZString &out) const = 0;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual int FindSubString_0044CE40(const cIGZString &searchTerm, bool caseSensitive) const = 0;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch_0044CE40(char option, int startIndex) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const = 0;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const = 0;
-	virtual int GetIndexOfSwitch_0044CE40(const cIGZString &searchTerm, int startIndex) const = 0;
-	virtual bool InsertArgument_0044CE40(const cIGZString &arg, int index) = 0;
-	virtual bool EraseArgument(int index) = 0;
-};
-class cRZCmdLine_0044CE40 : public cIGZCmdLine_0044CE40
-{
-public:
-	cRZCmdLine_0044CE40(const cIGZCmdLine_0044CE40 &src);   // 0x00914A30
+	cRZCmdLine_0044CE40(const cIGZCmdLine &src);   // 0x00914A30
 	virtual ~cRZCmdLine_0044CE40();                // 0x00419490
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual int argc() const;
-	virtual const char *argv_0044CE40(int index) const;
-	virtual bool GetCommandLineText_0044CE40(cIGZString &out) const;
+	virtual uint32_t argc() const;
+	virtual const char *const argv(int32_t index) const;
+	virtual bool GetCommandLineText(cIGZString &value) const;
 	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const;
-	virtual int FindSubString_0044CE40(const cIGZString &searchTerm, bool caseSensitive) const;
+	virtual int32_t FindSubString(const cIGZString &value, bool caseSensitive) const;
 	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const;
-	virtual int GetIndexOfSwitch_0044CE40(char option, int startIndex) const;
+	virtual int32_t GetIndexOfSwitch(char argument, int32_t startIndex) const;
 	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const;
 	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const;
-	virtual int GetIndexOfSwitch_0044CE40(const cIGZString &searchTerm, int startIndex) const;
-	virtual bool InsertArgument_0044CE40(const cIGZString &arg, int index);
+	virtual int32_t GetIndexOfSwitch(const cIGZString &argument, int32_t startIndex) const;
+	virtual bool InsertArgument(const cIGZString &argument, int32_t index);
 	virtual bool EraseArgument(int index);
 	virtual const cRZString &operator[](int index) const;
 private:
@@ -49,29 +40,9 @@ private:
 	cRZString fullText;
 	cRZString emptyStr;
 };
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
-	virtual void vfn_0x24_0044CE40(); virtual void vfn_0x28_0044CE40(); virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40();
-	virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40(); virtual void vfn_0x44_0044CE40(); virtual void vfn_0x48_0044CE40(); virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40();
-	virtual cIGZCmdLine_0044CE40 *CommandLine();   // +0x54
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cIGZLanguageManager_0044CE40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40();
-	virtual void SetCurrentLanguage(uint32_t language);   // +0x20
-	virtual bool CanSwitchToLanguage(uint32_t language);   // +0x24
-	virtual uint32_t GetCurrentSystemLanguage();   // +0x28
-	virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40(); virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40();
-	virtual void vfn_0x44_0044CE40();
-	virtual bool GetLanguageIDFromLanguageEnglishName(const cIGZString &name, uint32_t &language);   // +0x48
-	virtual bool GetLanguageIDFromLanguageLocalName(const cIGZString &name, uint32_t &language);   // +0x4C
-};
-cIGZLanguageManager_0044CE40 *RZGetLanguageManager_0044CE40();                       // 0x00913D7A
+cIGZLanguageManager *RZGetLanguageManager_0044CE40();                       // 0x00913D7A
 bool SC4GetSystemLanguage_0044CE40(uint32_t *language, uint32_t *region);   // 0x005FAEF0
 
 class cIGZCursorTypeControl_0044CE40 : public cIGZUnknown
@@ -106,53 +77,6 @@ public:
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
-class cISC4View3D_0044CE40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
-	virtual void vfn_0x24_0044CE40(); virtual void vfn_0x28_0044CE40(); virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40();
-	virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40(); virtual void vfn_0x44_0044CE40(); virtual void vfn_0x48_0044CE40(); virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40();
-	virtual void vfn_0x54_0044CE40(); virtual void vfn_0x58_0044CE40(); virtual void vfn_0x5C_0044CE40(); virtual void vfn_0x60_0044CE40(); virtual void vfn_0x64_0044CE40(); virtual void vfn_0x68_0044CE40();
-	virtual void vfn_0x6C_0044CE40(); virtual void vfn_0x70_0044CE40(); virtual void vfn_0x74_0044CE40(); virtual void vfn_0x78_0044CE40();
-	virtual void SetScrollSpeed(int speed);   // +0x7C
-};
-class cISC4ViewWindow_0044CE40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
-	virtual void vfn_0x24_0044CE40(); virtual void vfn_0x28_0044CE40(); virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40();
-	virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40(); virtual void vfn_0x44_0044CE40(); virtual void vfn_0x48_0044CE40(); virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40();
-	virtual void vfn_0x54_0044CE40(); virtual void vfn_0x58_0044CE40(); virtual void vfn_0x5C_0044CE40(); virtual void vfn_0x60_0044CE40(); virtual void vfn_0x64_0044CE40(); virtual void vfn_0x68_0044CE40();
-	virtual void vfn_0x6C_0044CE40(); virtual void vfn_0x70_0044CE40(); virtual void vfn_0x74_0044CE40(); virtual void vfn_0x78_0044CE40(); virtual void vfn_0x7C_0044CE40(); virtual void vfn_0x80_0044CE40();
-	virtual void vfn_0x84_0044CE40(); virtual void vfn_0x88_0044CE40(); virtual void vfn_0x8C_0044CE40(); virtual void vfn_0x90_0044CE40(); virtual void vfn_0x94_0044CE40(); virtual void vfn_0x98_0044CE40();
-	virtual void vfn_0x9C_0044CE40(); virtual void vfn_0xA0_0044CE40(); virtual void vfn_0xA4_0044CE40(); virtual void vfn_0xA8_0044CE40(); virtual void vfn_0xAC_0044CE40(); virtual void vfn_0xB0_0044CE40();
-	virtual void vfn_0xB4_0044CE40(); virtual void vfn_0xB8_0044CE40(); virtual void vfn_0xBC_0044CE40(); virtual void vfn_0xC0_0044CE40(); virtual void vfn_0xC4_0044CE40();
-	virtual cISC4View3D_0044CE40 *GetView3D();   // +0xC8
-};
-class cISC4CheatManager_0044CE40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
-	virtual void vfn_0x24_0044CE40(); virtual void vfn_0x28_0044CE40(); virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40();
-	virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40(); virtual void vfn_0x44_0044CE40(); virtual void vfn_0x48_0044CE40(); virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40();
-	virtual void vfn_0x54_0044CE40();
-	virtual void RunCheat(const cIGZString &text, uint32_t &result);   // +0x58
-};
-class cISC4App_0044CE40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
-	virtual void vfn_0x24_0044CE40(); virtual void vfn_0x28_0044CE40(); virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40();
-	virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40(); virtual void vfn_0x44_0044CE40();
-	virtual void EnableFullGamePauseOnAppFocusLoss_0044CE40(bool enable);   // +0x48
-	virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40(); virtual void vfn_0x54_0044CE40(); virtual void vfn_0x58_0044CE40(); virtual void vfn_0x5C_0044CE40(); virtual void vfn_0x60_0044CE40();
-	virtual void vfn_0x64_0044CE40(); virtual void vfn_0x68_0044CE40(); virtual void vfn_0x6C_0044CE40(); virtual void vfn_0x70_0044CE40(); virtual void vfn_0x74_0044CE40(); virtual void vfn_0x78_0044CE40();
-	virtual void vfn_0x7C_0044CE40(); virtual void vfn_0x80_0044CE40();
-	virtual cISC4CheatManager_0044CE40 *GetCheatCodeManager_0044CE40();   // +0x84
-	virtual void vfn_0x88_0044CE40(); virtual void vfn_0x8C_0044CE40(); virtual void vfn_0x90_0044CE40();
-	virtual cISC4ViewWindow_0044CE40 *GetCity_0044CE40();   // +0x94
-};
-
 struct cSC4Preferences_0044CE40
 {
 	char pad_0x000[0x470];
@@ -175,7 +99,7 @@ struct cSC4Preferences_0044CE40
 class cSC4AppBase00_0044CE40 { public: virtual void vfn_0x00_0044CE40(); };
 class cSC4AppBase04_0044CE40 { public: virtual void vfn_0x00_0044CE40(); };
 class cSC4AppBase08_0044CE40 { public: virtual void vfn_0x00_0044CE40(); };
-class cSC4App_0044CE40 : public cSC4AppBase00_0044CE40, public cSC4AppBase04_0044CE40, public cSC4AppBase08_0044CE40, public cISC4App_0044CE40
+class cSC4App_0044CE40 : public cSC4AppBase00_0044CE40, public cSC4AppBase04_0044CE40, public cSC4AppBase08_0044CE40, public cISC4App
 {
 public:
 	void DoPreferencesChanged(bool applySystemSettings);
@@ -189,11 +113,11 @@ private:
 #pragma code_seg(".text$0044CE40")
 void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 {
-	EnableFullGamePauseOnAppFocusLoss_0044CE40(mpPreferences->mSoundEnabled != 0);
+	EnableFullGamePauseOnAppFocusLoss(mpPreferences->mSoundEnabled != 0);
 	if (applySystemSettings)
 	{
 		mpPreferences->mFlag_0x4EB = false;
-		cIGZLanguageManager_0044CE40 *languageManager = RZGetLanguageManager_0044CE40();
+		cIGZLanguageManager *languageManager = RZGetLanguageManager_0044CE40();
 		if (languageManager)
 		{
 			uint32_t language = 1;
@@ -273,10 +197,10 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 		}
 	}
 
-	cISC4ViewWindow_0044CE40 *viewWindow = GetCity_0044CE40();
+	cISC4City *viewWindow = GetCity();
 	if (viewWindow)
 	{
-		cISC4View3D_0044CE40 *view = viewWindow->GetView3D();
+		cISC4Simulator *view = viewWindow->GetSimulator();
 		if (view)
 		{
 			int speeds[8] = { 5, 10, 15, 20, 30, 45, 60, 80 };
@@ -285,11 +209,11 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 				index = 0;
 			else if (index >= 8)
 				index = 7;
-			view->SetScrollSpeed(speeds[index]);
+			view->SetMaxMillisecondsPerTick(speeds[index]);
 		}
 	}
 
-	cISC4CheatManager_0044CE40 *cheatManager = GetCheatCodeManager_0044CE40();
+	cIGZCheatCodeManager *cheatManager = GetCheatCodeManager();
 	if (cheatManager)
 	{
 		cRZCmdLine_0044CE40 commandLine_0044CE40(*RZGetFramework()->CommandLine());
@@ -298,7 +222,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 		while (commandLine_0044CE40.IsSwitchPresent(cheatSwitch_0044CE40, cheatText, true))
 		{
 			uint32_t result;
-			cheatManager->RunCheat(cheatText, result);
+			cheatManager->DoDefaultCheatCodeProcessing(cheatText, result);
 			// drop this switch so that the next one is found
 			for (int i = 0, count = commandLine_0044CE40.argc(); i < count; i++)
 			{

@@ -1,6 +1,6 @@
+#include "cRZTimer.h"
 extern char PTR_FUN_00a9023c_004BAAB0;
 extern char PTR_FUN_00a90224_004BAAB0;
-struct cIGZUnknown { virtual int QueryInterface(unsigned, void**); virtual int AddRef(); virtual int Release(); };
 struct cIView_004BAAB0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void SetRotation(int r); };
@@ -16,7 +16,6 @@ extern cIApp_004BAAB0* DAT_00b43cec_004BAAB0;
 extern cIMsgServer_004BAAB0* DAT_00b43ccc_004BAAB0;
 void* G20NewArray_004BAAB0(unsigned n);
 inline void* operator new(unsigned, void* p) { return p; }
-struct cPair5_004BAAB0 { int a, b; void Init(unsigned n); };
 struct cCursorObj_004BAAB0 {
     int a, b, c;
     void Base5ea080_004BAAB0();
@@ -24,7 +23,7 @@ struct cCursorObj_004BAAB0 {
 };
 struct cSC4ViewInputControlCityScroll_004BAAB0 {
     void* vt; char initialized; char pad_u1[7]; unsigned mc; unsigned m10; char pad_0x14[0x28 - 0x14];
-    char target[4]; int rotation; char pad_0x30[0x40 - 0x30]; cPair5_004BAAB0 m40; char pad_0x48[0x58 - 0x48]; unsigned m58;
+    char target[4]; int rotation; char pad_0x30[0x40 - 0x30]; cRZTimer m40; unsigned m58;
     char pad_0x5c[0x74 - 0x5c]; char m74; char pad_0x75[3]; cIGZUnknown* m78;
     bool M5fb1d0_004BAAB0();
     void M4ba8b0_004BAAB0();
@@ -50,7 +49,7 @@ bool cSC4ViewInputControlCityScroll_004BAAB0::Init()
         }
         m58 = m10;
         DAT_00b43cec_004BAAB0->GetView()->SetRotation(rotation);
-        m40.Init(4);
+        m40.SetUnits(4);
         M5fb1d0_004BAAB0();
         cIMsgServer_004BAAB0* ms = DAT_00b43ccc_004BAAB0;
         if (ms)

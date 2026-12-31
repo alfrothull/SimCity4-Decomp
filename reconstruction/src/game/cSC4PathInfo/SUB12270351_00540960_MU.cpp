@@ -1,18 +1,11 @@
 // flags: /O2 /G6
 #include <hash_map>
 #include <vector>
-
-struct cS3DVector3_00540960
-{
-	float x, y, z;
-
-	cS3DVector3_00540960() {}
-	cS3DVector3_00540960(const cS3DVector3_00540960 &other) : x(other.x), y(other.y), z(other.z) {}
-};
+#include "cS3DVector3.h"
 
 struct cSC4Path_00540960
 {
-	std::vector<cS3DVector3_00540960> points;
+	std::vector<cS3DVector3> points;
 	int length;
 	bool flag;
 };

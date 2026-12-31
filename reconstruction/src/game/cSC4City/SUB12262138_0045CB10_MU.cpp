@@ -2,39 +2,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZIStream.h"
+#include "cIGZLanguageManager.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	~cRZAutoRefCount();
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
-
-class cIGZIStream_0045CB10
-{
-public:
-	virtual void vfn_0x00_0045CB10();
-	virtual void vfn_0x04_0045CB10();
-	virtual void vfn_0x08_0045CB10();
-	virtual void vfn_0x0c_0045CB10();
-	virtual void vfn_0x10_0045CB10();
-	virtual bool GetUint8(uint8_t &value);   // 0x14
-	virtual void vfn_0x18_0045CB10();
-	virtual bool GetUint16(uint16_t &value);   // 0x1c
-	virtual bool GetSint32(int32_t &value);   // 0x20
-	virtual bool GetUint32(uint32_t &value);   // 0x24
-	virtual void vfn_0x28_0045CB10();
-	virtual void vfn_0x2c_0045CB10();
-	virtual bool GetFloat32(float &value);   // 0x30
-	virtual void vfn_0x34_0045CB10();
-	virtual void vfn_0x38_0045CB10();
-	virtual bool GetGZStr(cIGZString &value);   // 0x3c
-	virtual void vfn_0x40_0045CB10();
-	virtual void vfn_0x44_0045CB10();
-	virtual bool GetError();   // 0x48
-};
 class cIGZPersistDBRecord_0045CB10
 {
 public:
@@ -85,19 +56,7 @@ public:
 	virtual void SetData(const void *data, uint32_t size);   // 0x30
 };
 extern cISC4DataSink_0045CB10 *gDataSink_0045CB10;   // 0x00B43CAC
-class cIGZLanguageManager_0045CB10
-{
-public:
-	virtual void vfn_0x00_0045CB10();
-	virtual void vfn_0x04_0045CB10();
-	virtual void vfn_0x08_0045CB10();
-	virtual void vfn_0x0c_0045CB10();
-	virtual void vfn_0x10_0045CB10();
-	virtual void vfn_0x14_0045CB10();
-	virtual void vfn_0x18_0045CB10();
-	virtual uint32_t GetCurrentLanguage();   // 0x1c
-};
-cIGZLanguageManager_0045CB10 *RZGetLanguageManager_0045CB10();   // 0x00913D7A
+cIGZLanguageManager *RZGetLanguageManager_0045CB10();   // 0x00913D7A
 
 // The game's resize functions pass the fill value by reference; the resize of this build's STLport takes it
 // by value. Their bodies are visible here because data's begin pointer stays in ebp over the calls after
@@ -118,7 +77,7 @@ public:
 class cSC4AutoLoadRecord_0045CB10
 {
 public:
-	cSC4AutoLoadRecord_0045CB10(cIGZIStream_0045CB10 *stream, uint32_t clsid, uint32_t instance, uint32_t flags);   // 0x005D9AA0
+	cSC4AutoLoadRecord_0045CB10(cIGZIStream *stream, uint32_t clsid, uint32_t instance, uint32_t flags);   // 0x005D9AA0
 	virtual ~cSC4AutoLoadRecord_0045CB10();   // 0x005D9490
 	cRZAutoRefCount<cIGZUnknown> mSegment;            // 0x04
 	cRZAutoRefCount<cIGZPersistDBRecord_0045CB10> mRecord;     // 0x08
@@ -128,13 +87,13 @@ public:
 class cSCPropertyHolder_0045CB10
 {
 public:
-	bool Read(cIGZIStream_0045CB10 *stream);   // 0x005FF280
+	bool Read(cIGZIStream *stream);   // 0x005FF280
 	char pad_0x00[0x18];
 };
 
 void LoadLocalizedString_0045CB10(cRZString *text, uint32_t group, uint32_t instance, int flags);   // 0x00603040
-bool LoadSerializedObject_0045CB10(cIGZIStream_0045CB10 *stream, uint32_t id, cIGZUnknown **object, int flags);   // 0x005D9730
-class cIGZPersistDBSegment_0045CB10 *GetSegment_0045CB10(cIGZIStream_0045CB10 *stream);   // 0x0045BA70
+bool LoadSerializedObject_0045CB10(cIGZIStream *stream, uint32_t id, cIGZUnknown **object, int flags);   // 0x005D9730
+class cIGZPersistDBSegment_0045CB10 *GetSegment_0045CB10(cIGZIStream *stream);   // 0x0045BA70
 bool ReadLocalizedString_0045CB10(cIGZPersistDBSegment_0045CB10 *segment, uint32_t group, uint32_t language, cRZString *text);   // 0x005DBE20
 
 class cISC4City_0045CB10 : public cIGZUnknown
@@ -161,7 +120,7 @@ class cIGZSerializable_0045CB10 : public cIGZUnknown
 {
 public:
 	virtual bool Write(class cIGZOStream_0045CB10 *stream) = 0;
-	virtual bool Read(cIGZIStream_0045CB10 *stream) = 0;
+	virtual bool Read(cIGZIStream *stream) = 0;
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
@@ -170,7 +129,7 @@ public:
 class cSC4City_0045CB10 : public cISC4City_0045CB10, public cIGZSerializable_0045CB10
 {
 public:
-	virtual bool Read(cIGZIStream_0045CB10 *stream);
+	virtual bool Read(cIGZIStream *stream);
 private:
 	void ReadSnapshots_0045CB10(cIGZPersistDBSegment_0045CB10 *segment);   // 0x0045A850
 
@@ -267,7 +226,7 @@ private:
 };
 
 #pragma code_seg(".text$0045CB10")
-bool cSC4City_0045CB10::Read(cIGZIStream_0045CB10 *stream)
+bool cSC4City_0045CB10::Read(cIGZIStream *stream)
 {
 	field_0x24 = true;
 	bool success = false;

@@ -1,6 +1,5 @@
 #include <vector>
-
-
+#include "cRZRandom.h"
 
 //@@block 005912B0
 struct sFloatValue_005912B0;
@@ -42,7 +41,6 @@ struct HashTab_005912B0
     HashTab_005912B0() : count(0) { InitBuckets_005912B0(100); }
     void InitBuckets_005912B0(int n);                                // 0x829BC0
 };
-struct cRZRandomB_005912B0 { char pad_0x0[0x9c8]; cRZRandomB_005912B0(unsigned seed); };   // 0x913B74
 struct sFloatValue_005912B0 { float v; };
 struct V3f_005912B0
 {
@@ -92,7 +90,7 @@ struct cSC4EffectsManager_005912B0 : IEffectsManager_005912B0, IEffectsDraw_0059
     char m1b4_005912B0;
     int m1b8_005912B0;
     int m1bc_005912B0;
-    cRZRandomB_005912B0 m1c0_005912B0;
+    cRZRandomSuper m1c0_005912B0;
     RefPtr_005912B0 mB88;
     char mb8c_005912B0;
     int mb90_005912B0;

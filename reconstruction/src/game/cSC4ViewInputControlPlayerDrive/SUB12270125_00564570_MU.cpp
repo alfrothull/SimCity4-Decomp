@@ -3,15 +3,9 @@
 #include "cRZAutoRefCount.h"
 #include <string>
 #include "cIGZVariant.h"
+#include "cGZPersistResourceKey.h"
 
 #define V4_00564570(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
-// +0x00 type, +0x04 group, +0x08 instance
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 
 class cISCProperty_00564570
 {

@@ -36,9 +36,6 @@ S ??_7cGZMessageServer2@@6B@ .rdata$00AD1BF4
 S ?bAlreadyHere@?1??DoDelayedNotificationAdditionsAndRemovals@cGZMessageServer2@@IAEXXZ@4_NA .bss$00B629F2
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
-R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
-R ??_7cRZCriticalSectionHolder@@6B@
-R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@ABV0@@Z
 R ??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z

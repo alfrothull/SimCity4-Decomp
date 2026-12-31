@@ -1,79 +1,17 @@
+#include "cGZPersistResourceKey.h"
 // cSC4ModelBasedParticlesEffect_005AC610::SetModel(unsigned int) (vtable 0x00AA0C58, slot 21)
 // Loads the particle model by its instance ID, then sets up its geometry for the effect's blend mode.
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZPersistResourceManager.h"
 
 // cRZAutoRefCount.h of the repo plus the copy constructor, which GetGeometrySource_005AC610() needs
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
-
-struct cGZPersistResourceKey
-{
-	unsigned int type, group, instance;
-
-	cGZPersistResourceKey(unsigned int t, unsigned int g, unsigned int i) : type(t), group(g), instance(i) {}
-};
-
-struct cS3DVector3_005AC610
-{
-	float x, y, z;
-
-	cS3DVector3_005AC610() {}
-	cS3DVector3_005AC610(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 struct cS3DBox3_005AC610
 {
-	cS3DVector3_005AC610 min, max;
+	cS3DVector3 min, max;
 
 	cS3DBox3_005AC610() : min(1.0f, 1.0f, 1.0f), max(0.0f, 0.0f, 0.0f) {}
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **out);
-	virtual int AddRef();
-	virtual int Release();
 };
 
 class cISC4Model_005AC610 : public cIGZUnknown
@@ -103,12 +41,7 @@ public:
 	virtual bool CreateInstance(int index, void **instance);    // +0x10
 };
 
-class cIGZPersistResourceManager_005AC610 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, unsigned int iid, void **out, int, int);   // +0x0c
-};
-extern cIGZPersistResourceManager_005AC610 *DAT_00b43ca8_005AC610;
+extern cIGZPersistResourceManager *DAT_00b43ca8_005AC610;
 
 struct tGeometryItem_005AC610
 {
@@ -185,7 +118,7 @@ void cSC4ModelBasedParticlesEffect_005AC610::SetModel(unsigned int modelID)
 
 			cS3DBox3_005AC610 box;
 			mModel->GetBoundingBox(&box);
-			cS3DVector3_005AC610 size;
+			cS3DVector3 size;
 			size.x = box.max.x - box.min.x;
 			size.y = box.max.y - box.min.y;
 			size.z = box.max.z - box.min.z;

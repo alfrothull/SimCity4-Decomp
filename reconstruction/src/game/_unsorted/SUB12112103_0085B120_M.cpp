@@ -1,10 +1,9 @@
 // @place 0085B120 _FUN_0085B120
 // span loop: 32-bit destination = 32-bit texture * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
+#include "GZDrawSoftRender.h"
 
-struct SpanSurface { int bits; int stride; int w, h, f4, f5; };
-
-extern "C" void __cdecl FUN_0085B120(unsigned *spans, int count, SpanSurface dst, SpanSurface src,
+extern "C" void __cdecl FUN_0085B120(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
                                      int, int, int, int, int, unsigned color)
 {
     do {

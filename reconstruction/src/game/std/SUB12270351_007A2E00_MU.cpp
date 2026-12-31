@@ -1,6 +1,7 @@
 #include <vector>
 #include <numeric>
 #include <algorithm>
+#include "cISC4Lot.h"
 
 // The game's STLport takes the fill value of resize by reference (0x461120
 // receives a pointer); the shared header takes it by value.
@@ -78,21 +79,8 @@ struct cMarkedCells_007A2E00_007A2E00
 
 extern cISC4City_007A2E00_007A2E00 *gCity_007A2E00_007A2E00;                        // 0xB43CEC
 
-
-struct cISC4Lot_007A2E00_007A2E00
-{
-	virtual void vfn_0x00_007A2E00_007A2E00(); virtual void vfn_0x04_007A2E00_007A2E00(); virtual void vfn_0x08_007A2E00_007A2E00(); virtual void vfn_0x0c_007A2E00_007A2E00(); virtual void vfn_0x10_007A2E00_007A2E00();
-	virtual void vfn_0x14_007A2E00_007A2E00(); virtual void vfn_0x18_007A2E00_007A2E00(); virtual void vfn_0x1c_007A2E00_007A2E00(); virtual void vfn_0x20_007A2E00_007A2E00(); virtual void vfn_0x24_007A2E00_007A2E00();
-	virtual void vfn_0x28_007A2E00_007A2E00(); virtual void vfn_0x2c_007A2E00_007A2E00(); virtual void vfn_0x30_007A2E00_007A2E00(); virtual void vfn_0x34_007A2E00_007A2E00();
-	virtual void GetBoundingRect(tRect_007A2E00_007A2E00 *out);             // +0x38
-	virtual void vfn_0x3c_007A2E00_007A2E00(); virtual void vfn_0x40_007A2E00_007A2E00(); virtual void vfn_0x44_007A2E00_007A2E00(); virtual void vfn_0x48_007A2E00_007A2E00(); virtual void vfn_0x4c_007A2E00_007A2E00();
-	virtual void vfn_0x50_007A2E00_007A2E00(); virtual void vfn_0x54_007A2E00_007A2E00(); virtual void vfn_0x58_007A2E00_007A2E00(); virtual void vfn_0x5c_007A2E00_007A2E00(); virtual void vfn_0x60_007A2E00_007A2E00();
-	virtual void vfn_0x64_007A2E00_007A2E00(); virtual void vfn_0x68_007A2E00_007A2E00(); virtual void vfn_0x6c_007A2E00_007A2E00(); virtual void vfn_0x70_007A2E00_007A2E00(); virtual void vfn_0x74_007A2E00_007A2E00();
-	virtual void vfn_0x78_007A2E00_007A2E00();
-	virtual int GetZoneType();
-};
 struct cOccupantIterator_007A2E00_007A2E00;
-struct tOccupantNode_007A2E00_007A2E00 { tOccupantNode_007A2E00_007A2E00 *next, *previous; cISC4Lot_007A2E00_007A2E00 *occupant; };
+struct tOccupantNode_007A2E00_007A2E00 { tOccupantNode_007A2E00_007A2E00 *next, *previous; cISC4Lot *occupant; };
 struct tIteratorNode_007A2E00_007A2E00 { tIteratorNode_007A2E00_007A2E00 *next, *previous; cOccupantIterator_007A2E00_007A2E00 *iterator; };
 struct cOccupantList_007A2E00_007A2E00 { tOccupantNode_007A2E00_007A2E00 *head; tIteratorNode_007A2E00_007A2E00 *iterators; };
 struct cOccupantIterator_007A2E00_007A2E00
@@ -167,7 +155,6 @@ inline __declspec(noinline) void ResampleGrid_007A2E00_007A2E00(cUint8Grid_007A2
 	}
 }
 
-
 inline __declspec(noinline) void QuantizeGrid_007A2E00_007A2E00(cUint8Grid_007A2E00_007A2E00 *target, cUint8Grid_007A2E00_007A2E00 *source, int base, int kindMask)   // 0x79FEF0
 {
 	cISC4City_007A2E00_007A2E00 *terrain = gCity_007A2E00_007A2E00;
@@ -178,11 +165,11 @@ inline __declspec(noinline) void QuantizeGrid_007A2E00_007A2E00(cUint8Grid_007A2
 	{
 		tOccupantNode_007A2E00_007A2E00 *node = iterator->current;
 		iterator->current = node->next;
-		cISC4Lot_007A2E00_007A2E00 *occupant = node->occupant;
+		cISC4Lot *occupant = node->occupant;
 		if (((1 << occupant->GetZoneType()) & kindMask) == 0)
 			continue;
 		tRect_007A2E00_007A2E00 cells;
-		occupant->GetBoundingRect(&cells);
+		occupant->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 		int area = (cells.bottom - cells.top + 1) * (cells.right - cells.left + 1);
 		int sum = 0;
 		for (int x = cells.left; x <= cells.right; ++x)
@@ -306,9 +293,6 @@ inline __declspec(noinline) void FindMarkedCells_007A2E00_007A2E00(cUint8Grid_00
 		}
 	}
 }
-
-
-
 
 struct cSC4WinMapView_007A2E00_007A2E00
 {

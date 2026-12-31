@@ -1,23 +1,14 @@
 // cSC4TrafficAutomaton_005504E0: walks along its path points (member names inferred).
 #include <math.h>
 #include <vector>
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 
 extern float DAT_00b2293c_005504E0;   // default fill value of an unset vector component
 extern const float gOne_005504E0;     // 0x00B0A07C
 
-struct cS3DVector3_005504E0
-{
-	float x, y, z;
-	cS3DVector3_005504E0() : x(DAT_00b2293c_005504E0), y(DAT_00b2293c_005504E0), z(DAT_00b2293c_005504E0) {}
-	cS3DVector3_005504E0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_005504E0 &operator=(const cS3DVector3_005504E0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005504E0 operator-(const cS3DVector3_005504E0 &o) const { return cS3DVector3_005504E0(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_005504E0 operator*(float f) const { return cS3DVector3_005504E0(x * f, y * f, z * f); }
-	cS3DVector3_005504E0 &operator+=(const cS3DVector3_005504E0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize() { float scale = gOne_005504E0 / Length(); x *= scale; y *= scale; z *= scale; }
-};
+inline void Normalize(cS3DVector3 &v) { float scale = gOne_005504E0 / v.Length(); v.x *= scale; v.y *= scale; v.z *= scale; }
 
 class cSC4TrafficAutomaton_005504E0
 {
@@ -62,19 +53,19 @@ public:
 	virtual void vfn_0x250_005504E0(); virtual void vfn_0x254_005504E0(); virtual void vfn_0x258_005504E0(); virtual void vfn_0x25c_005504E0();
 	virtual void vfn_0x260_005504E0(); virtual void vfn_0x264_005504E0(); virtual void vfn_0x268_005504E0(); virtual void vfn_0x26c_005504E0();
 	virtual void vfn_0x270_005504E0();
-	virtual void OffsetPathPoint_005504E0(cS3DVector3_005504E0 *point);   // +0x274
-	bool InterpolateAlongPath(float distance, const cS3DVector3_005504E0 &start, cS3DVector3_005504E0 &position, int *index, const std::vector<cS3DVector3_005504E0> *path, float *remaining);
+	virtual void OffsetPathPoint_005504E0(cS3DVector3 *point);   // +0x274
+	bool InterpolateAlongPath(float distance, const cS3DVector3 &start, cS3DVector3 &position, int *index, const std::vector<cS3DVector3> *path, float *remaining);
 	char pad_0x4[0x1f4];
-	const std::vector<cS3DVector3_005504E0> *mpPath;   // +0x1f8
+	const std::vector<cS3DVector3> *mpPath;   // +0x1f8
 	int mPathIndex;						  // +0x1fc
 };
 
 #pragma code_seg(".text$005504E0")
-bool cSC4TrafficAutomaton_005504E0::InterpolateAlongPath(float distance, const cS3DVector3_005504E0 &start, cS3DVector3_005504E0 &position, int *index,
-	const std::vector<cS3DVector3_005504E0> *path, float *remaining)
+bool cSC4TrafficAutomaton_005504E0::InterpolateAlongPath(float distance, const cS3DVector3 &start, cS3DVector3 &position, int *index,
+	const std::vector<cS3DVector3> *path, float *remaining)
 {
 	bool isMoving = false;
-	cS3DVector3_005504E0 target;
+	cS3DVector3 target(DAT_00b2293c_005504E0);
 	if (remaining)
 		*remaining = 0.0f;
 	if (!path)
@@ -101,11 +92,11 @@ bool cSC4TrafficAutomaton_005504E0::InterpolateAlongPath(float distance, const c
 	{
 		target = (*path)[*index + 1];
 		OffsetPathPoint_005504E0(&target);
-		cS3DVector3_005504E0 direction;
+		cS3DVector3 direction(DAT_00b2293c_005504E0);
 		direction = target - position;
 		float length = direction.Length();
 		if (length > 1e-05f)
-			direction.Normalize();
+			Normalize(direction);
 		if (length >= distance)
 		{
 			isMoving = true;

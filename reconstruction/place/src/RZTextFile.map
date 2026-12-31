@@ -11,3 +11,5 @@ R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
+N ?SeekToBegin@cRZFile@@UAEIXZ ?SeekToBegin@cRZFile@@UAEIXZ$D
+N ?SeekToPosition@cRZFile@@UAEIH@Z ?SeekToPosition@cRZFile@@UAEIH@Z$D

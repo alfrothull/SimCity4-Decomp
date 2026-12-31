@@ -1,5 +1,6 @@
 #include <list>
 #include <vector>
+#include "cISC4Lot.h"
 
 template <class T> struct SC4Rect_00711610 { T left, top, right, bottom; };
 
@@ -18,7 +19,7 @@ struct TrafficTrip_00711610                                  // list node payloa
 };
 typedef std::list<TrafficTrip_00711610> TrafficTripList_00711610;
 
-class cISC4TrafficSource_00711610
+class cISC4TrafficSource
 {
 public:
 	virtual bool QueryInterface(unsigned long iid, void **object);
@@ -27,16 +28,6 @@ public:
 	virtual TrafficTripList_00711610 *GetTripDataList();                                    // +0x0c
 	virtual void UpdateTrafficVolume();                                             // +0x10
 	virtual SC4Rect_00711610<long> GetRect();                                        // +0x14
-};
-
-class cISC4Lot_00711610
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **object);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual void *AsPropertyHolder_00711610();                                       // +0x0c
-	virtual cISC4TrafficSource_00711610 *AsTrafficSource();                          // +0x10
 };
 
 class cISC4PathFinder_00711610
@@ -67,7 +58,7 @@ public:
 class cSC4TrafficSimulator_00711610
 {
 public:
-	bool SetupPathFinderForLot(cISC4PathFinder_00711610 *pathFinder, cISC4Lot_00711610 *lot);
+	bool SetupPathFinderForLot(cISC4PathFinder_00711610 *pathFinder, cISC4Lot *lot);
 
 private:
 	char pad_0x000[0xc54];
@@ -77,12 +68,12 @@ private:
 };
 
 #pragma code_seg(".text$00711610")
-bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_00711610 *pathFinder, cISC4Lot_00711610 *lot)
+bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_00711610 *pathFinder, cISC4Lot *lot)
 {
 	if (!pathFinder || !lot)
 		return false;
 
-	cISC4TrafficSource_00711610 *source = lot->AsTrafficSource();
+	cISC4TrafficSource *source = lot->AsTrafficSource();
 	TrafficTripList_00711610 *trips = source->GetTripDataList();
 	if (trips->empty())
 	{

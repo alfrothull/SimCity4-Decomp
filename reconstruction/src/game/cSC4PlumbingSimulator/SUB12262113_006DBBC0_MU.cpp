@@ -1,24 +1,13 @@
 // cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged: a building was added or removed. Updates the water consumption, the
 // budget line item of the building, and the list of water producers with their flags in the cell map.
 #include <list>
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "cISC4BudgetSimulator.h"
+#include "gzcom.h"
 
 extern float DAT_00b49b48_006DBBC0;	// default coordinate
-struct cS3DVector3_006DBBC0
-{
-	cS3DVector3_006DBBC0() { x = DAT_00b49b48_006DBBC0; y = DAT_00b49b48_006DBBC0; z = DAT_00b49b48_006DBBC0; }
-	float x, y, z;
-};
 struct cRect_006DBBC0 { int left, top, right, bottom; };
 
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 struct cIGZVariant : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
@@ -40,7 +29,7 @@ struct cISCProperty_006DBBC0 : cIGZUnknown
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0();
 	virtual cIGZVariant *GetPropertyValue();
 };
-struct cISCPropertyHolder_006DBBC0 : cIGZUnknown
+struct cISCPropertyHolder : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
 	virtual cISCProperty_006DBBC0 *GetProperty(uint32_t id);
@@ -48,9 +37,9 @@ struct cISCPropertyHolder_006DBBC0 : cIGZUnknown
 struct cISC4Occupant_006DBBC0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0();
-	virtual cISCPropertyHolder_006DBBC0 *AsPropertyHolder();
+	virtual cISCPropertyHolder *AsPropertyHolder();
 	virtual void vfn_0x1c_006DBBC0();
-	virtual void GetPosition(cS3DVector3_006DBBC0 *position);
+	virtual void GetPosition(cS3DVector3 *position);
 };
 struct cISC4BuildingOccupant_006DBBC0 : cIGZUnknown
 {
@@ -74,7 +63,7 @@ struct cISC4LineItem_006DBBC0 : cIGZUnknown
 	virtual void vfn_0x38_006DBBC0(); virtual void vfn_0x3c_006DBBC0(); virtual void vfn_0x40_006DBBC0(); virtual void vfn_0x44_006DBBC0();
 	virtual void vfn_0x48(int a, int b);
 };
-struct cISC4DepartmentBudget_006DBBC0 : cIGZUnknown
+struct cISC4DepartmentBudget : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
 	virtual void vfn_0x24_006DBBC0(); virtual void vfn_0x28_006DBBC0(); virtual void vfn_0x2c_006DBBC0(); virtual void vfn_0x30_006DBBC0(); virtual void vfn_0x34_006DBBC0(); virtual void vfn_0x38_006DBBC0();
@@ -83,7 +72,7 @@ struct cISC4DepartmentBudget_006DBBC0 : cIGZUnknown
 	virtual void vfn_0x4c_006DBBC0();
 	virtual cISC4LineItem_006DBBC0 *GetLineItem(uint32_t id);
 };
-struct cBudgetPurpose_006DBBC0
+struct BudgetItem
 {
 	uint32_t department;
 	uint32_t lineItem;
@@ -91,21 +80,6 @@ struct cBudgetPurpose_006DBBC0
 	__int64 amount;
 	int index;
 	int field_0x1c;
-};
-struct cISC4BudgetSimulator_006DBBC0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
-	virtual void vfn_0x24_006DBBC0(); virtual void vfn_0x28_006DBBC0(); virtual void vfn_0x2c_006DBBC0(); virtual void vfn_0x30_006DBBC0(); virtual void vfn_0x34_006DBBC0(); virtual void vfn_0x38_006DBBC0();
-	virtual void vfn_0x3c_006DBBC0(); virtual void vfn_0x40_006DBBC0(); virtual void vfn_0x44_006DBBC0(); virtual void vfn_0x48(); virtual void vfn_0x4c_006DBBC0(); virtual void vfn_0x50_006DBBC0();
-	virtual void vfn_0x54_006DBBC0(); virtual void vfn_0x58_006DBBC0(); virtual void vfn_0x5c_006DBBC0(); virtual void vfn_0x60_006DBBC0(); virtual void vfn_0x64_006DBBC0(); virtual void vfn_0x68_006DBBC0();
-	virtual void vfn_0x6c_006DBBC0();
-	virtual cISC4DepartmentBudget_006DBBC0 *GetDepartmentBudget(uint32_t id);
-	virtual void vfn_0x74_006DBBC0(); virtual void vfn_0x78_006DBBC0(); virtual void vfn_0x7c_006DBBC0(); virtual void vfn_0x80_006DBBC0(); virtual void vfn_0x84_006DBBC0(); virtual void vfn_0x88_006DBBC0();
-	virtual void vfn_0x8c_006DBBC0(); virtual void vfn_0x90_006DBBC0(); virtual void vfn_0x94_006DBBC0(); virtual void vfn_0x98_006DBBC0(); virtual void vfn_0x9c_006DBBC0(); virtual void vfn_0xa0_006DBBC0();
-	virtual void vfn_0xa4_006DBBC0(); virtual void vfn_0xa8_006DBBC0(); virtual void vfn_0xac_006DBBC0(); virtual void vfn_0xb0_006DBBC0(); virtual void vfn_0xb4_006DBBC0(); virtual void vfn_0xb8_006DBBC0();
-	virtual void vfn_0xbc_006DBBC0(); virtual void vfn_0xc0_006DBBC0(); virtual void vfn_0xc4_006DBBC0(); virtual void vfn_0xc8_006DBBC0();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006DBBC0 *properties, uint32_t propertyId, cBudgetPurpose_006DBBC0 *purpose);
-	virtual void ChangeBudgetItemLine(cISCPropertyHolder_006DBBC0 *properties, int index, uint32_t lineItem);
 };
 struct cISC4Lot_006DBBC0 : cIGZUnknown
 {
@@ -118,13 +92,13 @@ struct cISC4LotManager_006DBBC0 : cIGZUnknown
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0();
 	virtual cISC4Lot_006DBBC0 *GetLot(int x, int z, bool flag);
 };
-extern cISC4BudgetSimulator_006DBBC0 *DAT_00b43d64_006DBBC0;
+extern cISC4BudgetSimulator *DAT_00b43d64_006DBBC0;
 extern cISC4LotManager_006DBBC0 *DAT_00b43d08_006DBBC0;
 extern float DAT_00b49b44_006DBBC0;
 
-bool GetPropertyValue(cISCPropertyHolder_006DBBC0 *properties, uint32_t id, int *value);	// 0x5FD450
-void AddPropertyValue_006DBBC0(cISCPropertyHolder_006DBBC0 *properties, uint32_t id, __int64 value);	// 0x5FE450
-void AddPropertyValue_006DBBC0(cISCPropertyHolder_006DBBC0 *properties, uint32_t id, int value);	// 0x5FE4F0
+bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, int *value);	// 0x5FD450
+void AddPropertyValue_006DBBC0(cISCPropertyHolder *properties, uint32_t id, __int64 value);	// 0x5FE450
+void AddPropertyValue_006DBBC0(cISCPropertyHolder *properties, uint32_t id, int value);	// 0x5FE4F0
 
 class cSC4PlumbingSimulator_006DBBC0
 {
@@ -162,11 +136,11 @@ public:
 #pragma code_seg(".text$006DBBC0")
 void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant_006DBBC0 *occupant, bool added)
 {
-	cS3DVector3_006DBBC0 position;
+	cS3DVector3 position(DAT_00b49b48_006DBBC0);
 	occupant->GetPosition(&position);
 	int cellX, cellZ;
 	mTerrain->PositionToCell(position.x, position.z, &cellX, &cellZ);
-	cISCPropertyHolder_006DBBC0 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	uint8_t *cell = mCellFlags + mCellCountX * cellZ + cellX;
 	int consumption = 0;
 	if (GetPropertyValue(properties, 0xc8ed2d84, &consumption))
@@ -186,12 +160,12 @@ void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant_006DBBC0 *o
 	if (!occupant->QueryInterface(0x87dda3a9, (void **)&building))
 		return;
 
-	cISC4BudgetSimulator_006DBBC0 *budget = DAT_00b43d64_006DBBC0;
-	cBudgetPurpose_006DBBC0 purpose;
+	cISC4BudgetSimulator *budget = DAT_00b43d64_006DBBC0;
+	BudgetItem purpose;
 	purpose.field_0x1c = 0;
-	if (budget->GetBudgetItemForPurpose(properties, 0xca58c9d5, &purpose))
+	if (budget->GetBudgetItemForPurpose(properties, 0xca58c9d5, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(purpose)))
 	{
-		cISC4DepartmentBudget_006DBBC0 *department = budget->GetDepartmentBudget(purpose.department);
+		cISC4DepartmentBudget *department = budget->GetDepartmentBudget(purpose.department);
 		if (purpose.lineItem == 0)
 		{
 			purpose.lineItem = building->GetBuildingType();

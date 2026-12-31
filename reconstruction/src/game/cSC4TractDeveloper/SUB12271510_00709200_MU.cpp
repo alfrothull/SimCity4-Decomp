@@ -2,6 +2,8 @@
 #include <new>
 #include <stdlib.h>
 #include "cRZRect.h"
+#include "cISC4LotDeveloper.h"
+#include "cISC4LotManager.h"
 #define SLOT_00709200(n) virtual void vfn_0x##n();
 #define SLOT4_00709200(n) SLOT_00709200(n##0) SLOT_00709200(n##4) SLOT_00709200(n##8) SLOT_00709200(n##c)
 
@@ -40,7 +42,7 @@ public:
 	SLOT_00709200(24) SLOT_00709200(28) SLOT_00709200(2c) SLOT_00709200(30)
 	virtual cSimGrid_00709200 *GetGrid();                        // +0x34
 };
-class cISC4Lot_00709200
+class cISC4Lot
 {
 public:
 	SLOT4_00709200(0) SLOT4_00709200(1) SLOT4_00709200(2) SLOT4_00709200(3) SLOT4_00709200(4) SLOT4_00709200(5) SLOT4_00709200(6) SLOT4_00709200(7) SLOT_00709200(80)
@@ -54,8 +56,6 @@ public:
 	virtual unsigned short Decline(int reason);         // +0xc8
 };
 struct cBuildingInfo_00709200 { int purpose; };
-class cISC4LotManager_00709200 { public: SLOT4_00709200(0) SLOT_00709200(10) SLOT_00709200(14) virtual cISC4Lot_00709200 *GetLot(int x, int z, bool originOnly); };   // +0x18
-class cISC4LotDeveloper_00709200 { public: SLOT4_00709200(0) SLOT4_00709200(1) virtual void AbandonBuilding(cISC4Lot_00709200 *lot, int change); };   // +0x20
 class cISC4BuildingDevelopmentSimulator_00709200
 {
 public:
@@ -70,8 +70,8 @@ public:
 	char pad_0x00[0x1c];
 	cISC4BuildingDevelopmentSimulator_00709200 *buildingSimulator;   // +0x1c
 	char pad_0x20[8];
-	cISC4LotDeveloper_00709200 *lotDeveloper;                    // +0x28
-	cISC4LotManager_00709200 *lotManager;                        // +0x2c
+	cISC4LotDeveloper *lotDeveloper;                    // +0x28
+	cISC4LotManager *lotManager;                        // +0x2c
 };
 // The original has a function-local `static cRandomIterator_00709200 iterator;`. It is spelled out here (guard,
 // constructor, atexit), as in the matched 00707FB0, because the build binds the compiler's name _$E2 for
@@ -96,7 +96,7 @@ int cSC4TractDeveloper_00709200::Decline(const cISC4BuildingDevelopmentSimulator
 	iterator.Reset(true);
 	for (int cellX, cellZ; iterator.GetNext(cellX, cellZ);)
 	{
-		cISC4Lot_00709200 *lot = lotManager->GetLot(cellX, cellZ, false);
+		cISC4Lot *lot = lotManager->GetLot(cellX, cellZ, false);
 		if (lot && lot->GetState() == 3 && lot->GetDaysSinceLastStateChange() >= 60)
 		{
 			unsigned int buildingType = lot->GetBuildingType(0);

@@ -1,7 +1,8 @@
-struct G175_V3_007C1E10 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G175_A_007C1E10 {
 	char pad_0xad[0x10]; int idx; char pad_0x14[0x28 - 0x14]; int w; int h;
-	void Conv(G175_V3_007C1E10 *v);
+	void Conv(cS3DVector3 *v);
 };
 struct G175_T_007C1E10 {
 	char pad_0xad[0x114]; G175_A_007C1E10 *a;
@@ -11,7 +12,7 @@ struct G175_T_007C1E10 {
 #pragma code_seg(".text$007C1E10")
 void G175_T_007C1E10::F(float *out)
 {
-	G175_V3_007C1E10 p0, p1;
+	cS3DVector3 p0, p1;
 	p0.x = 0.0f; p0.y = 0.0f; p0.z = 0.0f;
 	p1.x = (float)a->w;
 	p1.y = (float)a->h;

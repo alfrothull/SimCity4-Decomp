@@ -1,21 +1,14 @@
 #include <vector>
 #include <numeric>
-#define SLOT_007A00B0(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4_007A00B0(n) SLOT_007A00B0(n##0) SLOT_007A00B0(n##4) SLOT_007A00B0(n##8) SLOT_007A00B0(n##c)
+#include "cISC4City.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 struct CellRect_007A00B0 { int left, top, right, bottom; };
-class cISC4Lot_007A00B0
-{
-public:
-	SLOT4_007A00B0(0) SLOT4_007A00B0(1) SLOT4_007A00B0(2) SLOT_007A00B0(30) SLOT_007A00B0(34)
-	virtual void GetBoundingRect(CellRect_007A00B0 *bounds);   // +0x38
-	SLOT_007A00B0(3c) SLOT4_007A00B0(4) SLOT4_007A00B0(5) SLOT4_007A00B0(6) SLOT_007A00B0(70) SLOT_007A00B0(74) SLOT_007A00B0(78)
-	virtual int GetZoneType();                      // +0x7c
-};
 
 void RZSTLFree_007A00B0(void *p);                  // 0x90CF63
 
 // A list that keeps track of the iterators that walk it, so that they survive a removal.
-struct OccupantNode_007A00B0 { OccupantNode_007A00B0 *next, *prev; cISC4Lot_007A00B0 *occupant; };
+struct OccupantNode_007A00B0 { OccupantNode_007A00B0 *next, *prev; cISC4Lot *occupant; };
 class cOccupantIterator_007A00B0;
 struct IteratorNode_007A00B0 { IteratorNode_007A00B0 *next, *prev; cOccupantIterator_007A00B0 *iterator; };
 struct cTrackedOccupantList_007A00B0
@@ -26,7 +19,7 @@ struct cTrackedOccupantList_007A00B0
 class cOccupantIterator_007A00B0
 {
 public:
-	bool GetNext(cISC4Lot_007A00B0 *&occupant)
+	bool GetNext(cISC4Lot *&occupant)
 	{
 		if (!mList || mCurrent == mList->mOccupants)
 			return false;
@@ -59,21 +52,8 @@ private:
 	OccupantNode_007A00B0 *mCurrent;
 	cTrackedOccupantList_007A00B0 *mList;
 };
-class cISC4LotManager_007A00B0
-{
-public:
-	SLOT4_007A00B0(0) SLOT4_007A00B0(1) SLOT4_007A00B0(2) SLOT_007A00B0(30) SLOT_007A00B0(34) SLOT_007A00B0(38)
-	virtual cOccupantIterator_007A00B0 *CreateIterator();    // +0x3c
-};
-class cISC4City_007A00B0
-{
-public:
-	SLOT4_007A00B0(0) SLOT4_007A00B0(1) SLOT4_007A00B0(2) SLOT4_007A00B0(3) SLOT4_007A00B0(4) SLOT4_007A00B0(5) SLOT4_007A00B0(6) SLOT4_007A00B0(7) SLOT4_007A00B0(8) SLOT4_007A00B0(9) SLOT4_007A00B0(a) SLOT4_007A00B0(b)
-	SLOT4_007A00B0(c) SLOT4_007A00B0(d) SLOT4_007A00B0(e) SLOT4_007A00B0(f) SLOT4_007A00B0(10) SLOT4_007A00B0(11) SLOT4_007A00B0(12) SLOT4_007A00B0(13) SLOT4_007A00B0(14) SLOT4_007A00B0(15) SLOT4_007A00B0(16)
-	SLOT_007A00B0(170) SLOT_007A00B0(174) SLOT_007A00B0(178)
-};
-extern cISC4City_007A00B0 *DAT_00b43cec_007A00B0;
-extern cISC4LotManager_007A00B0 *DAT_00b43d08_007A00B0;
+extern cISC4City *DAT_00b43cec_007A00B0;
+extern cISC4LotManager *DAT_00b43d08_007A00B0;
 typedef std::vector<std::vector<char> > ByteGrid_007A00B0;
 
 #pragma code_seg(".text$007A00B0")
@@ -81,17 +61,17 @@ typedef std::vector<std::vector<char> > ByteGrid_007A00B0;
 // and paints the result (relative to zeroValue) over the occupant's cells.
 void PaintOccupantAverages_007A00B0(ByteGrid_007A00B0 &colors, const ByteGrid_007A00B0 &values, int zeroValue, unsigned int typeMask)
 {
-	cISC4City_007A00B0 *city = DAT_00b43cec_007A00B0;
-	city->vfn_0x174();
-	city->vfn_0x178();
-	cOccupantIterator_007A00B0 *iterator = DAT_00b43d08_007A00B0->CreateIterator();
-	cISC4Lot_007A00B0 *occupant;
+	cISC4City *city = DAT_00b43cec_007A00B0;
+	city->CellCountX();
+	city->CellCountZ();
+	cOccupantIterator_007A00B0 *iterator = reinterpret_cast<cOccupantIterator_007A00B0 *>(DAT_00b43d08_007A00B0->GetSafeLotIterator());
+	cISC4Lot *occupant;
 	while (iterator->GetNext(occupant))
 	{
 		if ((1 << occupant->GetZoneType()) & typeMask)
 		{
 			CellRect_007A00B0 bounds;
-			occupant->GetBoundingRect(&bounds);
+			occupant->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			int cellCount = (bounds.right - bounds.left + 1) * (bounds.bottom - bounds.top + 1);
 			int sum = 0;
 			for (int x = bounds.left; x <= bounds.right; ++x)

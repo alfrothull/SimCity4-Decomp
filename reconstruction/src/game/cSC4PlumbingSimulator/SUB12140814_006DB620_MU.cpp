@@ -1,16 +1,6 @@
 #include <list>
 #include <algorithm>
-struct cIGZIStream_006DB620 {
-    virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release();
-    virtual bool Skip(unsigned);
-    virtual bool GetSint8_006DB620(char&);
-    virtual bool GetUint8(unsigned char&);
-    virtual bool GetSint16_006DB620(short&);
-    virtual bool GetUint16(unsigned short&);
-    virtual bool GetSint32(long&);
-    virtual bool GetUint32(unsigned long&);
-    virtual bool GetSint64(__int64&);
-};
+#include "cIGZIStream.h"
 struct IRef_006DB620 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct D689_006DB620 { long x[9]; float x24; bool x28; IRef_006DB620* x2c; };
 struct Rect689_006DB620 {
@@ -32,13 +22,13 @@ struct RC689_006DB620 : RCB689_006DB620 {
             b = 2;
     }
 };
-bool __cdecl ReadSerializable_006DB620(cIGZIStream_006DB620*, unsigned, void*, int);
+bool __cdecl ReadSerializable_006DB620(cIGZIStream*, unsigned, void*, int);
 void* __cdecl G20NewArray_006DB620(unsigned);
 inline void* RC689_006DB620::operator new(unsigned n) { return G20NewArray_006DB620(n); }
-bool __cdecl ReadRect_006DB620(cIGZIStream_006DB620*, RC689_006DB620*);
+bool __cdecl ReadRect_006DB620(cIGZIStream*, RC689_006DB620*);
 template <class T> __forceinline void Alloc689_006DB620(T*& p, unsigned n) { if (!p) p = (T*)G20NewArray_006DB620(n * sizeof(T)); }
-struct Owner689_006DB620 { virtual void vfn_0x0(); int x4; void ReadEntry(cIGZIStream_006DB620*, D689_006DB620*); };
-struct Serializable_006DB620 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual bool Read(cIGZIStream_006DB620* s) = 0; };
+struct Owner689_006DB620 { virtual void vfn_0x0(); int x4; void ReadEntry(cIGZIStream*, D689_006DB620*); };
+struct Serializable_006DB620 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual bool Read(cIGZIStream* s) = 0; };
 // the names of the members give their offset from the second base class
 struct C689_006DB620 : Owner689_006DB620, Serializable_006DB620 {
     char _a[1]; bool x5; char _b[0x28 - 6]; long x28, x2c; char _c[0x80 - 0x30];
@@ -47,10 +37,10 @@ struct C689_006DB620 : Owner689_006DB620, Serializable_006DB620 {
     std::list<D689_006DB620> xb4; unsigned long xb8; char _e[0x108 - 0xbc];
     __int64 x108, x110, x118, x120, x128; char _p130[8]; D689_006DB620* x138; RC689_006DB620* x13c; __int64 x140; char _f[0x168 - 0x148];
     std::list<long> x168; unsigned long x16c, x170, x174; char _g[0x190 - 0x178]; unsigned long x190;
-    virtual bool Read(cIGZIStream_006DB620* s);
+    virtual bool Read(cIGZIStream* s);
 };
 #pragma code_seg(".text$006DB620")
-bool C689_006DB620::Read(cIGZIStream_006DB620* s)
+bool C689_006DB620::Read(cIGZIStream* s)
 {
     unsigned short ver;
     D689_006DB620 d;
@@ -60,8 +50,8 @@ bool C689_006DB620::Read(cIGZIStream_006DB620* s)
         return false;
     ReadSerializable_006DB620(s, 0xc9bd939a, &x28, 0);
     ReadSerializable_006DB620(s, 0xc9bd939a, &x2c, 0);
-    s->GetUint32(x84);
-    s->GetUint32(x88);
+    s->GetUint32(reinterpret_cast<uint32_t &>(x84));
+    s->GetUint32(reinterpret_cast<uint32_t &>(x88));
     {
         long h = x88, w = x84;
         long n;
@@ -73,12 +63,12 @@ bool C689_006DB620::Read(cIGZIStream_006DB620* s)
         x80 = (unsigned char*)G20NewArray_006DB620(x84 * x88);
     for (unsigned long i = 0; i < x84 * x88; i++)
         s->GetUint8(x80[i]);
-    s->GetSint32(x94);
-    s->GetUint32(x98);
+    s->GetSint32(reinterpret_cast<int &>(x94));
+    s->GetUint32(reinterpret_cast<uint32_t &>(x98));
     s->GetSint64(x140);
     unsigned long count;
-    s->GetUint32(count);
-    s->GetUint32(x190);
+    s->GetUint32(reinterpret_cast<uint32_t &>(count));
+    s->GetUint32(reinterpret_cast<uint32_t &>(x190));
     while (count--)
     {
         d.x24 = 0;
@@ -109,9 +99,9 @@ bool C689_006DB620::Read(cIGZIStream_006DB620* s)
     x13c = new RC689_006DB620;
     ReadRect_006DB620(s, x13c);
     s->GetSint64(x128);
-    s->GetUint32(x16c);
-    s->GetUint32(x170);
-    s->GetUint32(x174);
+    s->GetUint32(reinterpret_cast<uint32_t &>(x16c));
+    s->GetUint32(reinterpret_cast<uint32_t &>(x170));
+    s->GetUint32(reinterpret_cast<uint32_t &>(x174));
     for (unsigned long n = x16c; n != 0; n--)
     {
         long v;

@@ -1,25 +1,13 @@
 //@@block 0060E810
 #include <vector>
 #include <hash_map>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cISCPropertyHolder.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC4NetworkLotConfiguration.h"
 
-struct cGZPersistResourceKey {
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
-struct cIGZPersistDBSegment_0060E810 {
-	virtual void vfn_0x00_0060E810();
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-};
-struct cIGZPersistResource_0060E810 {                     // interface 0x456B8F1D
-	virtual void vfn_0x00_0060E810();
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-	virtual void vfn_0x0c_0060E810();
-	virtual void SetKey(const cGZPersistResourceKey *key); // +0x10
-};
 struct cISCPropertyHolder_0060E810 {
 	virtual bool QueryInterface(uint32_t iid, void **out); // +0x00
 	virtual uint32_t AddRef();                          // +0x04
@@ -42,24 +30,8 @@ struct cSCResExemplar_0060E810 : cISCResExemplar_0060E810 {
 	cSCResExemplar_0060E810();                                   // 0x67CC50
 	char pad_0x04[0x40 - 0x04];
 };
-struct cIGZPersistResourceManager_0060E810 {
-	virtual void vfn_0x00_0060E810(); virtual void vfn_0x04_0060E810(); virtual void vfn_0x08_0060E810();
-	virtual bool GetResource(const cGZPersistResourceKey *key, uint32_t iid, void **out, int a, int b); // +0x0c
-	virtual void vfn_0x10_0060E810(); virtual void vfn_0x14_0060E810(); virtual void vfn_0x18_0060E810(); virtual void vfn_0x1c_0060E810(); virtual void vfn_0x20_0060E810(); virtual void vfn_0x24_0060E810();
-	virtual void vfn_0x28_0060E810(); virtual void vfn_0x2c_0060E810(); virtual void vfn_0x30_0060E810();
-	virtual bool SaveResource(cIGZPersistResource_0060E810 *resource, const cGZPersistResourceKey *key, cIGZPersistDBSegment_0060E810 *segment); // +0x34
-};
-struct cISC4NetworkLotConfiguration_0060E810 {
-	virtual void vfn_0x00_0060E810();
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-	virtual void vfn_0x0c_0060E810();
-	virtual uint32_t GetID();                           // +0x10
-	virtual void vfn_0x14_0060E810();
-	virtual uint32_t GetNetworkPieceId();                   // +0x18
-};
 struct tLotObject_0060E810 { uint32_t words[13]; };
-struct cSC4NetworkLotConfiguration_0060E810 : cISC4NetworkLotConfiguration_0060E810 {
+struct cSC4NetworkLotConfiguration_0060E810 : cISC4NetworkLotConfiguration {
 	std::vector<tLotObject_0060E810> objects;                    // +0x04
 	uint32_t i0x10;
 	int i0x14[5];                                       // TODO(layout): only the start (+0x14) is passed on here
@@ -77,7 +49,7 @@ void SetPropertyFrom_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t 
 void SetSint32Property_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, int value);                 // 0x5FE4F0
 void SetUint8ArrayProperty_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, const std::vector<signed char> *values);   // 0x5FE610
 void WriteLotObjects_0060E810(cISCPropertyHolder_0060E810 *properties, const std::vector<tLotObject_0060E810> *objects);   // 0x4783A0
-extern cIGZPersistResourceManager_0060E810 *gResourceManager_0060E810;    // 0xB43CA8
+extern cIGZPersistResourceManager *gResourceManager_0060E810;    // 0xB43CA8
 
 typedef std::vector<cSC4NetworkLotConfiguration_0060E810 *> tConfigurationList_0060E810;
 typedef std::hash_map<uint32_t, tConfigurationList_0060E810> tConfigurationMap_0060E810;
@@ -85,15 +57,15 @@ typedef std::hash_map<uint32_t, tConfigurationList_0060E810> tConfigurationMap_0
 struct cSC4NetworkLotManager_0060E810 {
 	char pad_0x00[0x20];
 	tConfigurationMap_0060E810 configurations;                   // +0x20
-	bool WriteLotConfiguration(cISC4NetworkLotConfiguration_0060E810 *lotConfiguration, cIGZPersistDBSegment_0060E810 *segment);
+	bool WriteLotConfiguration(cISC4NetworkLotConfiguration *lotConfiguration, cIGZPersistDBSegment *segment);
 };
 #pragma code_seg(".text$0060E810")
-bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfiguration_0060E810 *lotConfiguration, cIGZPersistDBSegment_0060E810 *segment)
+bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfiguration *lotConfiguration, cIGZPersistDBSegment *segment)
 {
 	bool written = false;
 	segment->AddRef();
 	lotConfiguration->AddRef();
-	cIGZPersistResourceManager_0060E810 *resources = gResourceManager_0060E810;
+	cIGZPersistResourceManager *resources = gResourceManager_0060E810;
 	int count;
 	if (resources)
 	{
@@ -101,7 +73,7 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 		cGZPersistResourceKey key(0x6534284a, 0x89ac5643, configuration->GetID());
 		cISCPropertyHolder_0060E810 *properties;
 		cISCResExemplar_0060E810 *existing = 0;
-		if (resources->GetResource(&key, 0xa52160f5, (void **)&existing, 0, 0))
+		if (resources->GetResource(key, 0xa52160f5, (void **)&existing, 0, 0))
 			properties = existing->AsISCPropertyHolder();
 		else
 		{
@@ -147,11 +119,11 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 		SetUint8Property_0060E810(properties, 0xec3bd470, configuration->b0x64);
 		SetUint8Property_0060E810(properties, 0xcc3e4755, configuration->b0x65);
 		WriteLotObjects_0060E810(properties, &configuration->objects);
-		cIGZPersistResource_0060E810 *resource;
+		cIGZPersistResource *resource;
 		if (properties->QueryInterface(0x456b8f1d, (void **)&resource))
 		{
-			resource->SetKey(&key);
-			written = resources->SaveResource(resource, &key, segment);
+			resource->SetKey(key);
+			written = resources->SaveResource(resource, key, segment);
 			resource->Release();
 			if (written)
 			{

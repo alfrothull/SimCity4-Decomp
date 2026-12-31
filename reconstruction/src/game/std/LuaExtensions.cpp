@@ -10,44 +10,12 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cS3DVector3.h"
+#include "cISCLua.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
 struct lua_State;
-
-class cISCLua : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual int GetTop() = 0;                              // +0x18
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0;
-	virtual int Type(int index) = 0;                       // +0x30
-	virtual void S13() = 0;
-	virtual bool IsNumber(int index) = 0;                  // +0x38
-	virtual void S15() = 0; virtual void S16() = 0;
-	virtual int S17(int index) = 0;                        // +0x44
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual double ToNumber(int index) = 0;                // +0x5c
-	virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual int S27(int index) = 0;                        // +0x6c
-	virtual class cISC4AdviceSubjectI *S28(int index) = 0; // +0x70
-	virtual void S29() = 0;
-	virtual void PushNil() = 0;                            // +0x78
-	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0; virtual void S38() = 0;
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
-	virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
-	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
-	virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0; virtual void S66() = 0;
-	virtual void S67() = 0; virtual void S68() = 0;
-	virtual void PushUserData(cIGZString *s, int ref) = 0;   // +0x114
-	virtual void S70() = 0; virtual void S71() = 0; virtual void S72() = 0;
-	virtual bool S73(int index) = 0;                       // +0x124
-};
 
 class cISC4AdviceSubjectI : public cIGZUnknown
 {
@@ -100,12 +68,6 @@ public:
 extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
 
 extern float gInvalidFloat;             // 0x00B207C8
-class cS3DVector3
-{
-public:
-	cS3DVector3() { x = gInvalidFloat; y = gInvalidFloat; z = gInvalidFloat; }
-	float x, y, z;
-};
 
 class cSC4CameraControl
 {
@@ -443,11 +405,11 @@ int __cdecl LUAExtension_window_query(lua_State *L)
 	sLuaRef lua(L);
 	cSC4AdvisorSystemI *sys = gAdvisorSystem;
 	sys->GetContextAdvice();
-	if (lua->GetTop() != 0 && lua->Type(-1) == 7 && lua->S27(-1) != 0)
+	if (lua->GetTop() != 0 && lua->Type(-1) == 7 && lua->ToUserData(-1) != 0)
 	{
-		if (lua->S17(-1) == sys->S22(0))
+		if (lua->Tag(-1) == sys->S22(0))
 		{
-			cISC4AdviceSubjectI *subj = lua->S28(-1);
+			cISC4AdviceSubjectI *subj = reinterpret_cast<cISC4AdviceSubjectI *>(lua->ToUserTag(-1));
 			if (subj && subj->GetObject())
 			{
 				cRZAutoRefCount<cISC4Location> loc;

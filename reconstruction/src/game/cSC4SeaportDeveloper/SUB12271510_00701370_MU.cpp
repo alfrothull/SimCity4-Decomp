@@ -1,4 +1,7 @@
 #include <vector>
+#include "cISC4City.h"
+#include "cISC4Lot.h"
+#include "cISTETerrain.h"
 
 template <class T> struct SC4Rect_00701370
 {
@@ -9,32 +12,7 @@ template <class T> struct SC4Rect_00701370
 #define SLOT_00701370(n) virtual void vfn_0x##n();
 #define SLOT4_00701370(n) SLOT_00701370(n##0) SLOT_00701370(n##4) SLOT_00701370(n##8) SLOT_00701370(n##c)
 
-class cISC4City_00701370
-{
-public:
-	SLOT4_00701370(0) SLOT4_00701370(1) SLOT4_00701370(2) SLOT4_00701370(3) SLOT4_00701370(4) SLOT4_00701370(5) SLOT4_00701370(6) SLOT4_00701370(7) SLOT4_00701370(8) SLOT4_00701370(9) SLOT4_00701370(a) SLOT4_00701370(b)
-	SLOT4_00701370(c) SLOT4_00701370(d) SLOT4_00701370(e) SLOT4_00701370(f) SLOT4_00701370(10) SLOT4_00701370(11) SLOT4_00701370(12) SLOT4_00701370(13) SLOT4_00701370(14) SLOT4_00701370(15) SLOT4_00701370(16) SLOT4_00701370(17) SLOT_00701370(180)
-	virtual void CellCenterToPosition(long cellX, long cellZ, float &x, float &z);   // +0x184
-};
-class cISTETerrain_00701370
-{
-public:
-	SLOT_00701370(00)
-	virtual void AddRef();                               // +0x04
-	virtual void Release();                                 // +0x08
-	SLOT_00701370(0c) SLOT4_00701370(1) SLOT4_00701370(2) SLOT4_00701370(3) SLOT4_00701370(4) SLOT4_00701370(5) SLOT4_00701370(6) SLOT4_00701370(7) SLOT4_00701370(8) SLOT4_00701370(9) SLOT4_00701370(a) SLOT4_00701370(b)
-	SLOT_00701370(c0) SLOT_00701370(c4) SLOT_00701370(c8)
-	virtual void SetAltitudeAtVertex(int x, int z, float altitude);    // +0xcc
-};
-extern cISTETerrain_00701370 *gTerrain_00701370;              // 0xB43CF4
-class cISC4Lot_00701370
-{
-public:
-	SLOT4_00701370(0) SLOT4_00701370(1) SLOT4_00701370(2) SLOT_00701370(30) SLOT_00701370(34)
-	virtual void GetBoundingRect(SC4Rect_00701370<long> &area);                // +0x38
-	SLOT_00701370(3c) SLOT4_00701370(4) SLOT_00701370(50) SLOT_00701370(54) SLOT_00701370(58)
-	virtual int GetFacing();                       // +0x5c
-};
+extern cISTETerrain *gTerrain_00701370;              // 0xB43CF4
 typedef std::vector<std::vector<float> > tCellAltitudes_00701370;
 struct cPortLotLayout_00701370
 {
@@ -44,7 +22,7 @@ struct cPortLotLayout_00701370
 class cPortLot_00701370
 {
 public:
-	cISC4Lot_00701370 *GetLot();                                 // 0x6E91C0
+	cISC4Lot *GetLot();                                 // 0x6E91C0
 	int field_0x00;
 	int growthStage;
 	cPortLotLayout_00701370 *layout;                             // +0x08
@@ -61,7 +39,7 @@ class cSC4SeaportDeveloper_00701370 : public cSC4PortDeveloperBase_00701370, pub
 public:
 	virtual void OnNewLotCreated(cPortLot_00701370 &portLot);
 	char pad_0x08[0x2c - 8];
-	cISC4City_00701370 *city;                              // +0x2c
+	cISC4City *city;                              // +0x2c
 	char pad_0x30[0x64 - 0x30];
 	bool lotsChanged;                                   // +0x64
 };
@@ -72,11 +50,11 @@ void cSC4SeaportDeveloper_00701370::OnNewLotCreated(cPortLot_00701370 &portLot)
 	lotsChanged = true;
 	if (portLot.layout->cellAltitudes.empty())
 		return;
-	cISTETerrain_00701370 *terrain = gTerrain_00701370;
+	cISTETerrain *terrain = gTerrain_00701370;
 	terrain->AddRef();
-	cISC4Lot_00701370 *lot = portLot.GetLot();
+	cISC4Lot *lot = portLot.GetLot();
 	SC4Rect_00701370<long> area;
-	lot->GetBoundingRect(area);
+	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(area));
 	if (!portLot.layout->cellAltitudes.empty())
 	{
 		if (area.Width() * area.Height() == portLot.layout->cellAltitudes[0].size() * portLot.layout->cellAltitudes.size())

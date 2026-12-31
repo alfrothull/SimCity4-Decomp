@@ -2,32 +2,13 @@
 // automaton of one of the target groups.
 #include <vector>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cS3DVector3.h"
+#include "cIGZFramework.h"
+#include "cISC4AutomataManager.h"
+#include "cISC4Automaton.h"
 
 extern float gZeroF_0052B200;                                 // 0x00B227E0
-struct cS3DVector3_0052B200
-{
-	float x, y, z;
-	cS3DVector3_0052B200() : x(gZeroF_0052B200), y(gZeroF_0052B200), z(gZeroF_0052B200) {}
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_0052B200(); virtual void vfn_0x04_0052B200(); virtual void vfn_0x08_0052B200(); virtual void vfn_0x0c_0052B200(); virtual void vfn_0x10_0052B200();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();
 class cISC4GameDataRegistry_0052B200;
 // the Lua state of the simulation, slot names from the class table 0x00AC4148
@@ -73,24 +54,8 @@ public:
 private:
 	cISC4GameDataRegistry_0052B200 *registry;
 };
-class cIGZMessageTarget2_0052B200;
-class cISC4Occupant_0052B200 : public cIGZUnknown {};
-class cISC4Automaton_0052B200 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052B200(); virtual void vfn_0x10_0052B200();
-	virtual cISC4Occupant_0052B200 *AsOccupant();             // +0x14
-};
-class cISC4AutomataManager_0052B200 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052B200(); virtual void vfn_0x10_0052B200(); virtual void vfn_0x14_0052B200(); virtual void vfn_0x18_0052B200(); virtual void vfn_0x1c_0052B200(); virtual void vfn_0x20_0052B200();
-	virtual void vfn_0x24_0052B200(); virtual void vfn_0x28_0052B200(); virtual void vfn_0x2c_0052B200(); virtual void vfn_0x30_0052B200(); virtual void vfn_0x34_0052B200(); virtual void vfn_0x38_0052B200();
-	virtual cISC4Automaton_0052B200 *CreateAutomaton(uint32_t group, const cS3DVector3_0052B200 &position, uint32_t flags, const cGZPersistResourceKey &model,
-		cIGZMessageTarget2_0052B200 *target, unsigned char opacity, const cS3DVector3_0052B200 *orientation);   // +0x3c
-	virtual bool GetRandomCreationPoint(uint32_t group, const cS3DVector3_0052B200 &center, float minDistance, float maxDistance, cS3DVector3_0052B200 &point,
-		uint32_t flags, cS3DVector3_0052B200 *orientation);   // +0x40
-};
+class cIGZMessageTarget2;
+class cISC4Occupant : public cIGZUnknown {};
 class cISC4CitySituationAdvice_0052B200 : public cIGZUnknown
 {
 public:
@@ -110,7 +75,7 @@ class cPositionSource_0052B200 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0052B200(); virtual void vfn_0x10_0052B200(); virtual void vfn_0x14_0052B200(); virtual void vfn_0x18_0052B200();
-	virtual bool GetPosition(cS3DVector3_0052B200 *position); // +0x1c
+	virtual bool GetPosition(cS3DVector3 *position); // +0x1c
 };
 
 // The game's STL takes resize's fill value by reference (0x006BDF10, body as in the matched 0x00484850); this build's STLport takes it by value.
@@ -131,11 +96,11 @@ public:
 class cSC4CitySituationManager_0052B200
 {
 public:
-	cISC4Occupant_0052B200 *CreateTarget(bool makeCurrent);
+	cISC4Occupant *CreateTarget(bool makeCurrent);
 	// 0x00524F00 (integrated, same bytes here). Inside the class, so that this file does not define it a second time.
-	cISC4Occupant_0052B200 *CallTargetScriptFunction_0052B200(int script, const std::vector<uint32_t> &groups)
+	cISC4Occupant *CallTargetScriptFunction_0052B200(int script, const std::vector<uint32_t> &groups)
 	{
-		cRZAutoRefCount<cISC4Occupant_0052B200> result;
+		cRZAutoRefCount<cISC4Occupant> result;
 		if (advice)
 		{
 			long top = lua->GetTop();
@@ -177,13 +142,13 @@ public:
 				groups = advice->GetTargetGroups();
 		}
 	}
-	void SetTarget_0052B200(cISC4Occupant_0052B200 *target);                                          // 0x00528580
+	void SetTarget_0052B200(cISC4Occupant *target);                                          // 0x00528580
 
 	char pad_0x000[0x24];
 	cRZAutoRefCount<cISCLua_0052B200> lua;                    // +0x24
 	char pad_0x028[0x9f4 - 0x28];
 	cRZAutoRefCount<cISC4CitySituationAdvice_0052B200> advice;           // +0x9f4
-	std::vector<cISC4AutomataManager_0052B200 *> automataManagers;       // +0x9f8
+	std::vector<cISC4AutomataManager *> automataManagers;       // +0x9f8
 	char pad_0xa04[0xa4c - 0xa04];
 	cRZAutoRefCount<cPositionSource_0052B200> positionSource;            // +0xa4c
 	char pad_0xa50[0xa60 - 0xa50];
@@ -197,9 +162,9 @@ public:
 // local vector; with one of them only declared, 12 instructions differ.
 //@@block 0052B200
 #pragma code_seg(".text$0052B200")
-cISC4Occupant_0052B200 *cSC4CitySituationManager_0052B200::CreateTarget(bool makeCurrent)
+cISC4Occupant *cSC4CitySituationManager_0052B200::CreateTarget(bool makeCurrent)
 {
-	cRZAutoRefCount<cISC4Occupant_0052B200> target;
+	cRZAutoRefCount<cISC4Occupant> target;
 	if (!advice || !positionSource)
 		return 0;
 	cGroupVector_0052B200 groups;
@@ -208,13 +173,13 @@ cISC4Occupant_0052B200 *cSC4CitySituationManager_0052B200::CreateTarget(bool mak
 		target = CallTargetScriptFunction_0052B200(targetScript, groups);
 	if (!target)
 	{
-		cRZAutoRefCount<cISC4Automaton_0052B200> automaton;
-		for (std::vector<cISC4AutomataManager_0052B200 *>::iterator it = automataManagers.begin(); it != automataManagers.end() && !automaton; ++it)
+		cRZAutoRefCount<cISC4Automaton> automaton;
+		for (std::vector<cISC4AutomataManager *>::iterator it = automataManagers.begin(); it != automataManagers.end() && !automaton; ++it)
 		{
-			cRZAutoRefCount<cISC4AutomataManager_0052B200> manager_0052B200(*it);
-			cS3DVector3_0052B200 center;
+			cRZAutoRefCount<cISC4AutomataManager> manager_0052B200(*it);
+			cS3DVector3 center(gZeroF_0052B200);
 			positionSource->GetPosition(&center);
-			cS3DVector3_0052B200 point;
+			cS3DVector3 point(gZeroF_0052B200);
 			for (std::vector<uint32_t>::iterator groupIt = groups.begin(); groupIt != groups.end() && !automaton; ++groupIt)
 			{
 				uint32_t group = *groupIt;

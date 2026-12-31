@@ -5,19 +5,10 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "cRZRandom.h"
 
 //@@block 00429890
-struct cRZRandom_00429890
-{
-	cRZRandom_00429890(uint32_t seed);   // 0x00913A5C
-	char pad_0x0[0x18];
-};
-struct cSpinTimer
-{
-	cSpinTimer(int units);      // 0x0088FEDF
-	void Restart();             // 0x008905C4
-	char pad_0x0[0x18];
-};
 class cSC4MySim_00429890;
 class cSimHelper_00429890
 {
@@ -84,7 +75,7 @@ public:
 	int m17c_00429890;
 	int m180_00429890;
 	std::vector<int> m184;
-	cRZRandom_00429890 m190_00429890;
+	cRZRandom m190_00429890;
 	int m1a8[6];
 	int m1c0[6];
 	char m1d8_00429890;
@@ -109,11 +100,11 @@ public:
 	std::vector<int> m24c;
 	std::vector<int> m258;
 	int m264_00429890;
-	cSpinTimer m268_00429890;
-	cSpinTimer m280_00429890;
+	cRZTimer m268_00429890;
+	cRZTimer m280_00429890;
 	int m298_00429890;
 	int m29c_00429890;
-	cSpinTimer m2a0_00429890;
+	cRZTimer m2a0_00429890;
 };
 #pragma code_seg(".text$00429890")
 cSC4MySim_00429890::cSC4MySim_00429890()
@@ -161,7 +152,7 @@ cSC4MySim_00429890::cSC4MySim_00429890()
 		m1c0[i] = 0;
 	}
 	m20c = new cSimHelper_00429890(this);
-	m2a0_00429890.Restart();
+	m2a0_00429890.Start();
 }
 #pragma code_seg()
 

@@ -1,7 +1,7 @@
 // @place 00473320 ?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z
 
 // cGZMessageServer_00473320: the framework's cGZMessage dispatcher (vtables 0x00AD1D20,
-// 0x00AD1D08 and, for its cIGZMessageServer_00473320 base at +0x1C, 0x00AD1CD8). Like
+// 0x00AD1D08 and, for its cIGZMessageServer base at +0x1C, 0x00AD1CD8). Like
 // cGZMessageServer2 but for plain cGZMessage values; it holds its targets by
 // raw pointers, adding and releasing references by hand. Layout and method
 // set follow Scion; methods Scion's sources reproduce exactly are linked from
@@ -11,6 +11,9 @@
 #include <hash_map>
 #include <algorithm>
 #include "cRZUnknown.h"
+#include "cRZCriticalSection.h"
+#include "cIGZMessageServer.h"
+#include "cIGZSystemService.h"
 
 struct cGZMessage
 {
@@ -25,43 +28,10 @@ struct cGZMessage
 	void *data3;
 };
 
-class cIGZMessageTarget_00473320 : public cIGZUnknown
+class cIGZMessageTarget : public cIGZUnknown
 {
 public:
 	virtual bool DoMessage(cGZMessage const &msg) = 0;
-};
-
-class cIGZSystemService;
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-
-private:
-	void *data;
 };
 
 // (only its size and the methods used here)
@@ -106,21 +76,6 @@ private:
 	uint8_t data[0x1C - 4];
 };
 
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_00473320() = 0;
-	virtual void SetServiceID_00473320(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_00473320() = 0;
-	virtual bool IsServiceRunning_00473320() = 0;
-	virtual void SetServiceRunning_00473320(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_00473320(uint32_t tickCount) = 0;
-	virtual bool OnIdle_00473320(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_00473320() = 0;
-};
-
 class cRZSystemService_00473320 : public cIGZSystemService, public cRZUnknown
 {
 public:
@@ -131,16 +86,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual uint32_t GetServiceID_00473320();
-	virtual void SetServiceID_00473320(uint32_t id);
-	virtual int32_t GetServicePriority_00473320();
-	virtual bool IsServiceRunning_00473320();
-	virtual void SetServiceRunning_00473320(bool running);
+	virtual uint32_t GetServiceID();
+	virtual void SetServiceID(uint32_t dwServiceId);
+	virtual int32_t GetServicePriority();
+	virtual bool IsServiceRunning();
+	virtual void SetServiceRunning(bool bRunning);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_00473320(uint32_t tickCount);
-	virtual bool OnIdle_00473320(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_00473320();
+	virtual bool OnTick(uint32_t unknown1);
+	virtual bool OnIdle(uint32_t unknown1);
+	virtual int32_t GetServiceTickPriority();
 
 protected:
 	uint32_t serviceId;
@@ -149,21 +104,7 @@ protected:
 	bool running;
 };
 
-class cIGZMessageServer_00473320 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cGZMessage const &msg) = 0;
-	virtual bool MessagePost_00473320(cGZMessage const &msg, bool pushFront) = 0;
-	virtual bool AddNotification_00473320(cIGZMessageTarget_00473320 *target, uint32_t msgType_00473320) = 0;
-	virtual bool RemoveNotification_00473320(cIGZMessageTarget_00473320 *target, uint32_t msgType_00473320) = 0;
-	virtual void GeneralMessagePostToTarget_00473320(cGZMessage const &msg, cIGZMessageTarget_00473320 *target) = 0;
-	virtual void CancelGeneralMessagePostsToTarget_00473320(cIGZMessageTarget_00473320 *target) = 0;
-	virtual bool OnTick_00473320(uint32_t tickCount) = 0;
-	virtual int32_t GetMessageQueueSize_00473320() = 0;
-	virtual void SetAlwaysClearQueueOnTick_00473320(bool clearOnTick) = 0;
-};
-
-class cGZMessageServer_00473320 : public cRZSystemService_00473320, public cIGZMessageServer_00473320
+class cGZMessageServer_00473320 : public cRZSystemService_00473320, public cIGZMessageServer
 {
 public:
 	cGZMessageServer_00473320();
@@ -178,10 +119,10 @@ public:
 
 	virtual bool MessageSend(cGZMessage const &msg);
 	virtual bool MessagePost_00473320(cGZMessage const &msg, bool pushFront);
-	virtual bool AddNotification_00473320(cIGZMessageTarget_00473320 *target, uint32_t msgType_00473320);
-	virtual bool RemoveNotification_00473320(cIGZMessageTarget_00473320 *target, uint32_t msgType_00473320);
-	virtual void GeneralMessagePostToTarget_00473320(cGZMessage const &msg, cIGZMessageTarget_00473320 *target);
-	virtual void CancelGeneralMessagePostsToTarget_00473320(cIGZMessageTarget_00473320 *target);
+	virtual bool AddNotification_00473320(cIGZMessageTarget *target, uint32_t msgType_00473320);
+	virtual bool RemoveNotification_00473320(cIGZMessageTarget *target, uint32_t msgType_00473320);
+	virtual void GeneralMessagePostToTarget_00473320(cGZMessage const &msg, cIGZMessageTarget *target);
+	virtual void CancelGeneralMessagePostsToTarget_00473320(cIGZMessageTarget *target);
 	virtual bool OnTick_00473320(uint32_t tickCount);
 	virtual int32_t GetMessageQueueSize_00473320();
 	virtual void SetAlwaysClearQueueOnTick_00473320(bool clearOnTick);
@@ -189,20 +130,20 @@ public:
 protected:
 	struct DelayedNotificationInfo_00473320
 	{
-		DelayedNotificationInfo_00473320(bool isAddition_00473320, cIGZMessageTarget_00473320 *target, uint32_t msgType_00473320) :
+		DelayedNotificationInfo_00473320(bool isAddition_00473320, cIGZMessageTarget *target, uint32_t msgType_00473320) :
 			isAddition_00473320(isAddition_00473320), target(target), msgType_00473320(msgType_00473320) {}
 
 		bool isAddition_00473320;
-		cIGZMessageTarget_00473320 *target;
+		cIGZMessageTarget *target;
 		uint32_t msgType_00473320;
 	};
 
 	struct GeneralMessageTargetInfo_00473320
 	{
 		GeneralMessageTargetInfo_00473320() : target(NULL), msg(0) {}
-		GeneralMessageTargetInfo_00473320(cIGZMessageTarget_00473320 *target, cGZMessage const &msg) : target(target), msg(msg) {}
+		GeneralMessageTargetInfo_00473320(cIGZMessageTarget *target, cGZMessage const &msg) : target(target), msg(msg) {}
 
-		cIGZMessageTarget_00473320 *target;
+		cIGZMessageTarget *target;
 		cGZMessage msg;
 	};
 
@@ -210,7 +151,7 @@ protected:
 	void DoDelayedNotificationAdditionsAndRemovalsImmediately_00473320();
 	void SendGeneralMessages_00473320();
 
-	typedef std::list<cIGZMessageTarget_00473320 *> MessageTargetList_00473320;
+	typedef std::list<cIGZMessageTarget *> MessageTargetList_00473320;
 	typedef std::list<DelayedNotificationInfo_00473320> DelayedNotificationList_00473320;
 	// (a hash functor of its own: the original has two copies of this map's
 	// _M_find, and these methods call the one at 0x0058EFE0, not the
@@ -244,8 +185,8 @@ public:
 
 bool cSC4MessageServer_00473320::MessageSend(cGZMessage const &msg)
 {
-	cIGZMessageTarget_00473320 *targets[384];
-	cIGZMessageTarget_00473320 **next = targets;
+	cIGZMessageTarget *targets[384];
+	cIGZMessageTarget **next = targets;
 	notificationLock.Lock();
 	DoDelayedNotificationAdditionsAndRemovalsImmediately_00473320();
 	pendingNotificationOps++;
@@ -258,7 +199,7 @@ bool cSC4MessageServer_00473320::MessageSend(cGZMessage const &msg)
 			MessageTargetList_00473320 *list = it->second;
 			for (MessageTargetList_00473320::iterator lt = list->begin(); lt != list->end(); ++lt, next++)
 			{
-				cIGZMessageTarget_00473320 *target = *lt;
+				cIGZMessageTarget *target = *lt;
 				*next = target;
 				target->AddRef();
 			}

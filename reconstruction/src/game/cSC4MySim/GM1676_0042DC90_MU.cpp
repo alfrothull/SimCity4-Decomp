@@ -1,3 +1,4 @@
+#include "cRZTimer.h"
 //@@block 0042DC90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -12,11 +13,10 @@ struct SP836k_0042DC90 { WM836k_0042DC90 *p; void Dtor_004177f0_0042DC90();
     __forceinline SP836k_0042DC90() { p = 0; Fw836k_0042DC90 *fw = RZGetFramework_008793ec_0042DC90(); if (fw) fw->M14(0xa417445e, 0x5a4, &p); }
     __forceinline ~SP836k_0042DC90() { Dtor_004177f0_0042DC90(); } };
 struct B8_836k_0042DC90 { V64 V4 virtual void M110(); };
-struct Tm836k_0042DC90 { char IsTimerRunning_0088fefb(); unsigned GetElapsedTime_00890198(); void Stop_008905f0(); };
 struct T248_836k_0042DC90 { V16 virtual char M40(); };
 struct This836k_0042DC90 {
 	char pad_u1[0x5c]; int f5c; char pad_0x60[0x58]; char fb8[8]; int fc0; char pad_0xc4[0x1c]; int fe0, fe4; char pad_0xe8[0x14]; int ffc; char pad_0x100[0x58];
-	char f158; char pad_0x159[7]; char f160; char pad_0x161[0xe7]; T248_836k_0042DC90 *f248; char pad_0x24c[0x18]; int f264; Tm836k_0042DC90 f268;
+	char f158; char pad_0x159[7]; char f160; char pad_0x161[0xe7]; T248_836k_0042DC90 *f248; char pad_0x24c[0x18]; int f264; cRZTimer f268;
 	char FindNewJob_00425a30_0042DC90(); char CheckCommute_0042d9e0_0042DC90(); void simulate_balloons_00428590_0042DC90(int); void AdvSimDay_0040f460_0042DC90();
 	void UpdateTrip_00427770_0042DC90(int, int, int, int, int); char DispatchPylon_00426480_0042DC90();
 	void simulate_day();
@@ -47,16 +47,16 @@ void This836k_0042DC90::simulate_day()
         int a_9 = -1;
         UpdateTrip_00427770_0042DC90(a_9, -1, -1, -1, 0);
     }
-    if (f248 && f268.IsTimerRunning_0088fefb())
+    if (f248 && f268.IsTimerRunning())
     {
         if (f248->M40())
         {
-            f268.Stop_008905f0();
+            f268.Stop();
         }
-        else if (f268.GetElapsedTime_00890198() > 5)
+        else if (f268.GetElapsedTime() > 5)
         {
             DispatchPylon_00426480_0042DC90();
-            f268.Stop_008905f0();
+            f268.Stop();
         }
     }
 }

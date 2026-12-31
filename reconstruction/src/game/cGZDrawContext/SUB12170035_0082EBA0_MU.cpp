@@ -1,9 +1,9 @@
+#include "cS3DVector2.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Pt_0082EBA0_0082EBA0 { float x, y; };
 struct FloatVec_0082EBA0_0082EBA0 {
     float* begin; float* end; float* cap;
     void Resize(unsigned int n, const float& fill);
@@ -13,10 +13,10 @@ struct Drawer_0082EBA0_0082EBA0 {
     V16 V16 V4 V4 V4 V1 virtual void DrawPrims_0082EBA0(char prim, float* verts, unsigned int count);
     char pad_0x04[0xa0 - 4];
     FloatVec_0082EBA0_0082EBA0 verts;
-    void DrawPointQuads(const Pt_0082EBA0_0082EBA0* pts, int count);
+    void DrawPointQuads(const cS3DVector2* pts, int count);
 };
 #pragma code_seg(".text$0082EBA0")
-void Drawer_0082EBA0_0082EBA0::DrawPointQuads(const Pt_0082EBA0_0082EBA0* pts, int count)
+void Drawer_0082EBA0_0082EBA0::DrawPointQuads(const cS3DVector2* pts, int count)
 {
     verts.Resize(count * 8, 0.0f);
     float* out = verts.begin;

@@ -1,33 +1,27 @@
 #include <vector>
 #include <math.h>
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
+
 struct G1700Exc_0059B680_0059B680 { char b[0x1c]; };
 struct G1700A_0059B680_0059B680 { char d[0x14]; };
 typedef std::vector<G1700A_0059B680_0059B680> G1700Args_0059B680_0059B680;
 extern float G1700One_00B0A508_0059B680;
-struct G1700V3_0059B680_0059B680 {
-	float x, y, z;
-	G1700V3_0059B680_0059B680() {}
-	G1700V3_0059B680_0059B680(float a, float b, float c) : x(a), y(b), z(c) {}
-	G1700V3_0059B680_0059B680 &operator=(const G1700V3_0059B680_0059B680 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	G1700V3_0059B680_0059B680 Normalized() const { return *this * (G1700One_00B0A508_0059B680 / Length()); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	G1700V3_0059B680_0059B680 operator*(float s) const { return G1700V3_0059B680_0059B680(x * s, y * s, z * s); }
-};
-struct G1700V2_0059B680_0059B680 { float x, y; G1700V2_0059B680_0059B680() {} G1700V2_0059B680_0059B680 &operator=(const G1700V2_0059B680_0059B680 &o) { x = o.x; y = o.y; return *this; } };
-struct G1700W_0059B680_0059B680 { float freq; G1700V3_0059B680_0059B680 amp; G1700V3_0059B680_0059B680 dir; G1700W_0059B680_0059B680 *Ctor_0059BAD0(); };
+inline cS3DVector3 Normalized(const cS3DVector3 &v) { return v * (G1700One_00B0A508_0059B680 / v.Length()); }
+struct G1700W_0059B680_0059B680 { float freq; cS3DVector3 amp; cS3DVector3 dir; G1700W_0059B680_0059B680 *Ctor_0059BAD0(); };
 struct G1700WV_0059B680_0059B680 { G1700W_0059B680_0059B680 *b, *e, *eos; void push_back(const G1700W_0059B680_0059B680 *x); };
 struct G1700Blk_0059B680_0059B680 {
 	char pad_u1[0xf8]; unsigned flags; char pad_0xfc[0x1f4 - 0xfc];
-	float screw; G1700WV_0059B680_0059B680 wiggles; float uvScale; G1700V2_0059B680_0059B680 uv;
-	G1700V3_0059B680_0059B680 alphaDir; std::vector<float> alpha;
+	float screw; G1700WV_0059B680_0059B680 wiggles; float uvScale; cS3DVector2 uv;
+	cS3DVector3 alphaDir; std::vector<float> alpha;
 };
 struct G1700FV_0059B680_0059B680 { float *Erase_00464180(float *f, float *l); };
 extern std::vector<unsigned> G1700Idx_00B22D2C_0059B680;
 char __cdecl G1700Find_0067A7D0_0059B680(std::vector<unsigned> *idx, G1700Args_0059B680_0059B680 *args, const char *name, int n);
 float __cdecl G1700F_0067BBA0_0059B680(G1700A_0059B680_0059B680 *a);
 float __cdecl G1700FR_00597BF0_0059B680(G1700A_0059B680_0059B680 *a, float lo, float hi);
-G1700V3_0059B680_0059B680 __cdecl G1700V3_0067C060_0059B680(G1700A_0059B680_0059B680 *a);
-G1700V2_0059B680_0059B680 __cdecl G1700V2_0067BF90_0059B680(G1700A_0059B680_0059B680 *a);
+cS3DVector3 __cdecl G1700V3_0067C060_0059B680(G1700A_0059B680_0059B680 *a);
+cS3DVector2 __cdecl G1700V2_0067BF90_0059B680(G1700A_0059B680_0059B680 *a);
 void __cdecl G1700Err_0067A250_0059B680(G1700Exc_0059B680_0059B680 *, const char *fmt, ...);
 extern char G1700TI_00B024F4_0059B680[];
 void __declspec(noreturn) __stdcall G1700Throw_009EF84F_0059B680(void *, void *);
@@ -86,7 +80,7 @@ void G1700Cmd_0059B680_0059B680::Parse(G1700Args_0059B680_0059B680 *args, G1700B
 		blk->flags |= 0x100;
 	}
 	if (G1700Find_0067A7D0_0059B680(&G1700Idx_00B22D2C_0059B680, args, "alpha", 2)) {
-		blk->alphaDir = G1700V3_0067C060_0059B680(&(*args)[G1700Idx_00B22D2C_0059B680[0]]).Normalized();
+		blk->alphaDir = Normalized(G1700V3_0067C060_0059B680(&(*args)[G1700Idx_00B22D2C_0059B680[0]]));
 		std::vector<float> &al = blk->alpha;
 		((G1700FV_0059B680_0059B680 *)&al)->Erase_00464180(al.begin(), al.end());
 		for (unsigned i = 1; i < G1700Idx_00B22D2C_0059B680.size(); i++) {

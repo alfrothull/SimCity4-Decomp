@@ -1,34 +1,12 @@
 //@@block 00624210
+#include "cRZAutoRefCount.h"
+
 typedef unsigned int uint32_t;
 struct cIGZUnknown
 {
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual void AddRef();
 	virtual void Release();
-};
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : pointer(0) {}
-	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
-	cRZAutoRefCount &operator=(T *object)
-	{
-		if (object != pointer)
-		{
-			T *old = pointer;
-			if (object)
-				object->AddRef();
-			pointer = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	void **AsPPVoid() { return reinterpret_cast<void **>(&pointer); }
-	operator T *() const { return pointer; }
-	T *operator->() const { return pointer; }
-private:
-	T *pointer;
 };
 struct cISC4NetworkOccupant_00624210 : cIGZUnknown
 {

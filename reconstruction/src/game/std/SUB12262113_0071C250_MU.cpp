@@ -5,9 +5,9 @@
 #include <set>
 #include <vector>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "gzcom.h"
 
 void *RZSTLAlloc_0071C250(unsigned size);                    // 0x0090CF54
 void RZSTLFree_0071C250(void *p);                            // 0x0090CF63
@@ -44,26 +44,12 @@ namespace _STL
 template <> tPath_0071C250 &tPath_0071C250::operator=(const tPath_0071C250 &);   // 0x00461210
 }
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4Lot_0071C250 : public cIGZUnknown {};
-class cISC4LotManager_0071C250 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0071C250(); virtual void vfn_0x10_0071C250(); virtual void vfn_0x14_0071C250();
-	virtual cISC4Lot_0071C250 *GetLot(int x, int z, bool flag);   // +0x18
-};
-extern cISC4LotManager_0071C250 *gLotManager_0071C250;                // 0xB43D08
+extern cISC4LotManager *gLotManager_0071C250;                // 0xB43D08
 
 struct FerryRouteInfo_0071C250                               // 0x34 bytes
 {
-	cRZAutoRefCount<cISC4Lot_0071C250> firstLot;
-	cRZAutoRefCount<cISC4Lot_0071C250> secondLot;
+	cRZAutoRefCount<cISC4Lot> firstLot;
+	cRZAutoRefCount<cISC4Lot> secondLot;
 	uint32_t type;                                  // +0x08
 	uint16_t carsOut, carsBack;                     // +0x0c
 	uint16_t travellersOut, travellersBack;         // +0x10

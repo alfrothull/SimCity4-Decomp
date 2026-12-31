@@ -3,20 +3,12 @@
 #include <map>
 #include <vector>
 #include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
 
-struct cISC4NetworkOccupant_00634D70
-{
-#define SLOTS4_00634D70(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-	SLOTS4_00634D70(slot0) SLOTS4_00634D70(slot1) SLOTS4_00634D70(slot2) SLOTS4_00634D70(slot3) SLOTS4_00634D70(slot4)
-	virtual void vfn_0x50_00634D70(); virtual void vfn_0x54_00634D70(); virtual void vfn_0x58_00634D70();
-	virtual uint32_t PieceId();        // +0x5C
-	virtual void vfn_0x60_00634D70(); virtual void vfn_0x64_00634D70();
-	virtual uint8_t GetRotationAndFlip();        // +0x68
-};
 struct tCellInfo_00634D70
 {
 	char pad_0x00[0x0C];
-	cISC4NetworkOccupant_00634D70 *occupant;       // +0x0C
+	cISC4NetworkOccupant *occupant;       // +0x0C
 	char pad_0x10[0x53 - 0x10];
 	bool field_0x53;
 	char pad_0x54[2];

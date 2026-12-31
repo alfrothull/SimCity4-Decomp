@@ -1,10 +1,11 @@
 //@@block 00752E80
+#include "cS3DVector2.h"
+
 static float DAT_00b0d72c = 0.0625f; extern float DAT_00a84d2c, DAT_00ab4370, DAT_00ab4324_00752E80;
 extern int* DAT_00b4c6d8_00752E80;
 extern int* DAT_00b4c6d4_00752E80;
 extern unsigned DAT_00b4c74c_00752E80;
 extern unsigned DAT_00b4c750_00752E80;
-struct P2_1412_00752E80 { float x, y; };
 void __cdecl FUN_005d7420_00752E80(void*, void*, void*, void*, float*);
 __forceinline int RA_00752E80(float f) {
     float t = (f - DAT_00a84d2c) + DAT_00ab4370;
@@ -27,10 +28,10 @@ struct S7_00752E80 {
 void S7_00752E80::F(Arg0_00752E80* a)
 {
     char* cam = a->cam;
-    P2_1412_00752E80 org;
-    P2_1412_00752E80 dir;
-    P2_1412_00752E80 l18;
-    P2_1412_00752E80 l10;
+    cS3DVector2 org;
+    cS3DVector2 dir;
+    cS3DVector2 l18;
+    cS3DVector2 l10;
     org.x = 0.0f;
     dir.x = 1.0f;
     dir.y = 0.0f;

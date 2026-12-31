@@ -1,3 +1,5 @@
+#include "cS3DVector3.h"
+
 extern const float DAT_00abcfbc;
 #pragma code_seg(".text$007F65B0")
 float G113M_007F65B0(float a, float b, float c, float d)
@@ -12,7 +14,6 @@ float G113M_007F65B0(float a, float b, float c, float d)
 
 #pragma code_seg()
 
-struct G995n_V3_007F6550 { float x, y, z; };
 extern const float DAT_00abcfc0;
 #pragma code_seg(".text$007F6550")
 float __cdecl G995n_Min4_007F6550(float a, float b, float c, float d) {
@@ -32,20 +33,20 @@ struct G995n_VU_007F6550 {
     int width;               // +0x28
     int height;              // +0x2c
     char pad30[0x414 - 0x30];
-    G995n_V3_007F6550 centerMin;      // +0x414
-    G995n_V3_007F6550 centerMax;      // +0x420
-    G995n_V3_007F6550 rectMin;        // +0x42c
-    G995n_V3_007F6550 rectMax;        // +0x438
+    cS3DVector3 centerMin;      // +0x414
+    cS3DVector3 centerMax;      // +0x420
+    cS3DVector3 rectMin;        // +0x42c
+    cS3DVector3 rectMax;        // +0x438
     bool valid;              // +0x444
-    bool Isect(int x, int y, G995n_V3_007F6550* out);
-    void GetGroundPlaneVisibleAreaRectangle(G995n_V3_007F6550* o0, G995n_V3_007F6550* o1, G995n_V3_007F6550* o2, G995n_V3_007F6550* o3);
+    bool Isect(int x, int y, cS3DVector3* out);
+    void GetGroundPlaneVisibleAreaRectangle(cS3DVector3* o0, cS3DVector3* o1, cS3DVector3* o2, cS3DVector3* o3);
 };
 #pragma code_seg(".text$007F9B40")
-void G995n_VU_007F6550::GetGroundPlaneVisibleAreaRectangle(G995n_V3_007F6550* o0, G995n_V3_007F6550* o1, G995n_V3_007F6550* o2, G995n_V3_007F6550* o3)
+void G995n_VU_007F6550::GetGroundPlaneVisibleAreaRectangle(cS3DVector3* o0, cS3DVector3* o1, cS3DVector3* o2, cS3DVector3* o3)
 {
     if (!valid)
     {
-        G995n_V3_007F6550 v;
+        cS3DVector3 v;
         Isect(0, 0, &v);
         float x0 = v.x, z0 = v.z;
         Isect(width, 0, &v);

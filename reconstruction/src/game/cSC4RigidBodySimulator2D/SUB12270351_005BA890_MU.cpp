@@ -1,3 +1,5 @@
+#include "cRZRandom.h"
+
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 struct V2_005BA890 {
@@ -28,18 +30,8 @@ struct Body_005BA890 {
     float invInertia;   // +0x68
     float GetInvInertia() const { return invInertia; }
 };
-class cRZRandom_005BA890
-{
-public:
-    cRZRandom_005BA890(unsigned int startSeed);
-protected:
-    unsigned int integerSeed;
-    unsigned int doubleSeed;
-    int hasSavedGaussianNoise;
-    double savedGaussianNoise;
-};
 V2_005BA890 __cdecl FUN_005ba180_005BA890(Body_005BA890 *a, Body_005BA890 *b, V2_005BA890 *p);
-V2_005BA890 __cdecl FUN_0080b680_005BA890(cRZRandom_005BA890 *rng_005BA890);
+V2_005BA890 __cdecl FUN_0080b680_005BA890(cRZRandom *rng_005BA890);
 #pragma code_seg(".text$005BA890")
 void __cdecl FUN_005ba890_005BA890(Body_005BA890 *a, Body_005BA890 *b, V2_005BA890 *n, V2_005BA890 *p, V2_005BA890 *v)
 {
@@ -69,7 +61,7 @@ void __cdecl FUN_005ba890_005BA890(Body_005BA890 *a, Body_005BA890 *b, V2_005BA8
     {
         if (dist == 0.0f)
         {
-            cRZRandom_005BA890 rng_005BA890(-1);
+            cRZRandom rng_005BA890(-1);
             d = FUN_0080b680_005BA890(&rng_005BA890);
         }
         V2_005BA890 push = d;

@@ -3,9 +3,9 @@
 #define SLOT(a, b) SLOT_(a, b)
 #define S1 virtual void SLOT(slot_, __COUNTER__)();
 #define S4 S1 S1 S1 S1
-#define S16 S4 S4 S4 S4
 
 #include "cRZRect.h"
+#include "cISC4City.h"
 
 // codegen-only: body from the integrated source (GM168_0048ED90_M.cpp), visible and inline as in 005863D0 (not byte-verified here).
 // Without it cl reads the fields of "area" back in another order.
@@ -82,13 +82,6 @@ public:
 	float field_0x10;
 	float field_0x14;
 };
-class cISC4City_005BD0F0
-{
-public:
-	S16 S16 S16 S16 S16 S4 S4 S4 S1
-	virtual int CellCountX();       // +0x174
-	virtual int CellCountZ();       // +0x178
-};
 class cISC4Demolition_005BD0F0
 {
 public:
@@ -96,7 +89,7 @@ public:
 	virtual void DemolishRegion(bool demolish, cCellRegion_005BD0F0 &region, int privilege, unsigned int flags, bool showEffects,
 		cDemolitionCallback_005BD0F0 *callback, void *position, int a, int b, int c, int d);   // +0x18
 };
-extern cISC4City_005BD0F0 *gCity_00B43CEC_005BD0F0;
+extern cISC4City *gCity_00B43CEC_005BD0F0;
 extern cISC4Demolition_005BD0F0 *gDemolition_00B43D00_005BD0F0;
 
 class cDemolitionEffect_005BD0F0
@@ -120,7 +113,7 @@ void cDemolitionEffect_005BD0F0::Demolish()
 	area.top -= radius;
 	area.right += radius;
 	area.bottom += radius;
-	cISC4City_005BD0F0 *city = gCity_00B43CEC_005BD0F0;
+	cISC4City *city = gCity_00B43CEC_005BD0F0;
 	int lastZ = city->CellCountZ() - 1;
 	cRZRect bounds;
 	bounds.left = 0;

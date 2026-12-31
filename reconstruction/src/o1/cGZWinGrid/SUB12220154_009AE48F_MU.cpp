@@ -20,6 +20,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -28,18 +30,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -61,12 +51,6 @@ public:
 // FIRST base (cIGZWinGrid_009AE48F at +0, cGZWin at +4, own members from +0xDC). cGZWin
 // overrides are compiled with `this` at +4. Interface slots are numbered; the
 // ones the code makes clear carry the Mac symbol names (inferred).
-
-class cIGZFont_009AE48F : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-};
 
 class cIGZCtlA_009AE48F : public cIGZUnknown
 {
@@ -96,8 +80,8 @@ public:
 	virtual void ClearFlag_009AE48F(uint32_t flag) = 0;   // 12
 	virtual bool IsFlagSet_009AE48F(uint32_t flag) = 0;   // 13
 	virtual uint32_t GetFlags_009AE48F() = 0;   // 14
-	virtual void SetDefaultFont_009AE48F(cIGZFont_009AE48F *font) = 0;   // 15
-	virtual cIGZFont_009AE48F * GetDefaultFont_009AE48F() = 0;   // 16
+	virtual void SetDefaultFont_009AE48F(cIGZFont *font) = 0;   // 15
+	virtual cIGZFont * GetDefaultFont_009AE48F() = 0;   // 16
 	virtual bool SetDefaultFontColor_009AE48F(uint32_t color, uint32_t index) = 0;   // 17
 	virtual bool GetDefaultFontColor_009AE48F(uint32_t *color, uint32_t index) = 0;   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count) = 0;   // 19
@@ -252,8 +236,8 @@ public:
 	virtual void ClearFlag_009AE48F(uint32_t flag);   // 12
 	virtual bool IsFlagSet_009AE48F(uint32_t flag);   // 13
 	virtual uint32_t GetFlags_009AE48F();   // 14
-	virtual void SetDefaultFont_009AE48F(cIGZFont_009AE48F *font);   // 15
-	virtual cIGZFont_009AE48F * GetDefaultFont_009AE48F();   // 16
+	virtual void SetDefaultFont_009AE48F(cIGZFont *font);   // 15
+	virtual cIGZFont * GetDefaultFont_009AE48F();   // 16
 	virtual bool SetDefaultFontColor_009AE48F(uint32_t color, uint32_t index);   // 17
 	virtual bool GetDefaultFontColor_009AE48F(uint32_t *color, uint32_t index);   // 18
 	virtual bool Slot19(int32_t value, uint32_t index, int32_t first, int32_t count);   // 19
@@ -436,7 +420,7 @@ protected:
 	uint8_t pad19C[72];
 	uint32_t matrixData;   // +0x1E4
 	uint8_t pad1E8[32];
-	cIGZFont_009AE48F * defaultFont;   // +0x208
+	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
 	uint8_t pad224[68];
 	cIGZUnknown * extraObject;   // +0x268

@@ -3,13 +3,7 @@
 #include <map>
 #include <vector>
 #include "models/RZString.h"
-class cIGZIStream_00623020
-{
-public:
-	virtual void vfn_0x00_00623020();
-	virtual void vfn_0x04_00623020();
-	virtual void Release();                           // +0x08
-};
+#include "cIGZIStream.h"
 class cSC4FileTokenizer_00623020
 {
 public:
@@ -31,7 +25,7 @@ public:
 		}
 	}
 	bool isOpen;
-	cIGZIStream_00623020 *stream;                              // +0x04
+	cIGZIStream *stream;                              // +0x04
 	bool field_0x08;
 	cRZString line;                                   // +0x0c
 	cRZString token;                                  // +0x20

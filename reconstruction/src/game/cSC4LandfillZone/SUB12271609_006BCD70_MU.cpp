@@ -1,7 +1,10 @@
 // cSC4LandfillZone_006BCD70::PopulateZone: drops cells that are no longer landfill zone or hold a network, clears the others.
 #include "cRZRect.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4ZoneManager.h"
 
-typedef unsigned int uint32_t;
 #define SLOT_006BCD70(n) virtual void vfn_0x##n();
 #define SLOT4_006BCD70(n) SLOT_006BCD70(n##0) SLOT_006BCD70(n##4) SLOT_006BCD70(n##8) SLOT_006BCD70(n##c)
 // one bit for each cell
@@ -41,39 +44,14 @@ public:
 	cRZRect mBounds;
 	cRZCellMapBool_006BCD70 mCells;   // +0x10
 };
-class cISC4Occupant_006BCD70
-{
-public:
-	SLOT_006BCD70(0)
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4OccupantManager_006BCD70
-{
-public:
-	SLOT4_006BCD70(0) SLOT4_006BCD70(1) SLOT4_006BCD70(2) SLOT4_006BCD70(3) SLOT4_006BCD70(4) SLOT4_006BCD70(5) SLOT4_006BCD70(6) SLOT4_006BCD70(7) SLOT_006BCD70(80)
-	virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_006BCD70 **occupant, int x, int z, uint32_t type);   // +0x84
-};
-class cISC4ZoneManager_006BCD70
-{
-public:
-	SLOT4_006BCD70(0) SLOT4_006BCD70(1) SLOT4_006BCD70(2)
-	virtual int GetZoneType(int x, int z);   // +0x30
-};
 class cISC4NetworkOccupant_006BCD70;
-class cISC4TrafficNetwork_006BCD70
+class cISC4TrafficNetwork
 {
 public:
 	SLOT4_006BCD70(0) SLOT4_006BCD70(1)
 	virtual cISC4NetworkOccupant_006BCD70 *FindNetworkTile(int x, int z, uint32_t networkFlags, bool flag);   // +0x20
 };
-class cISC4City_006BCD70
-{
-public:
-	SLOT4_006BCD70(0) SLOT4_006BCD70(1) SLOT4_006BCD70(2) SLOT4_006BCD70(3) SLOT4_006BCD70(4) SLOT4_006BCD70(5) SLOT4_006BCD70(6) SLOT4_006BCD70(7) SLOT4_006BCD70(8) SLOT4_006BCD70(9)
-	virtual cISC4TrafficNetwork_006BCD70 *GetTrafficNetwork();   // +0xa0
-};
-extern cISC4City_006BCD70 *DAT_00b43cec_006BCD70;
+extern cISC4City *DAT_00b43cec_006BCD70;
 class cSC4LandfillZone_006BCD70
 {
 public:
@@ -83,8 +61,8 @@ public:
 	void InvalidateSurroundingHeaps_006BCD70(int x, int z);    // 0x006BA5C0
 	bool HasOccupant_006BCD70(int x, int z, uint32_t type)
 	{
-		cISC4Occupant_006BCD70 *occupant = 0;
-		if (mOccupantManager->GetFirstOccupantByStandardCityCell(&occupant, x, z, type))
+		cISC4Occupant *occupant = 0;
+		if (mOccupantManager->GetFirstOccupantByStandardCityCell(occupant, x, z, type))
 		{
 			occupant->Release();
 			return true;
@@ -94,8 +72,8 @@ public:
 	char pad_0x00[0x0c];
 	cSC4CellRegion_006BCD70 *mRegion;                  // +0x0c
 	char pad_0x10[0x58];
-	cISC4OccupantManager_006BCD70 *mOccupantManager;   // +0x68
-	cISC4ZoneManager_006BCD70 *mZoneManager;           // +0x6c
+	cISC4OccupantManager *mOccupantManager;   // +0x68
+	cISC4ZoneManager *mZoneManager;           // +0x6c
 };
 #pragma code_seg(".text$006BCD70")
 void cSC4LandfillZone_006BCD70::PopulateZone()

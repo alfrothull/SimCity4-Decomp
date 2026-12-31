@@ -1,14 +1,10 @@
 #include <stddef.h>
 #include "cRZRect.h"
+#include "cGZPersistResourceKey.h"
 #define SLOT_007EAEB0(n) virtual void vfn_##n();
 #define SLOT4_007EAEB0(n) SLOT_007EAEB0(n##0) SLOT_007EAEB0(n##4) SLOT_007EAEB0(n##8) SLOT_007EAEB0(n##c)
 typedef unsigned int uint32_t;
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
 class cIGZBuffer;
 class cSLBuffer_007EAEB0   // (layout as in the integrated constructor at 0x00602B00)
 {

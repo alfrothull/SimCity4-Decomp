@@ -1,13 +1,11 @@
 #include "gzcom.h"
-struct cVector2_00728C40
-{
-	float x, y;
-	cVector2_00728C40(float x_, float y_) : x(x_), y(y_) {}
-};
+#include "cRZRandom.h"
+#include "cS3DVector2.h"
+
 struct cWind_00728C40
 {
 	float speed_00728C40;
-	cVector2_00728C40 direction_00728C40;
+	cS3DVector2 direction_00728C40;
 	cWind_00728C40(float speed_, float x, float y) : speed_00728C40(speed_), direction_00728C40(x, y) {}
 };
 struct cWeatherSettings_00728C40                                    // values at +0x4c to +0x70 of the simulator
@@ -28,7 +26,6 @@ struct cWeatherSettings_00728C40                                    // values at
 		field_0x6c = 0.5f;
 	}
 };
-class cRZRandom_00728C40 { public: cRZRandom_00728C40(uint32_t seed); char pad_0x00[0x18]; };   // 0x913A5C
 class cISC4WeatherSimulator_00728C40 : public cIGZUnknown { public: virtual void vfn_0x0c_00728C40() = 0; };
 class cWeatherInterface_0x04_00728C40 : public cIGZUnknown { public: virtual bool vfn_0x0c_1_00728C40(void *) = 0; };
 class cIGZMessageTarget2_00728C40 : public cIGZUnknown { public: virtual bool DoMessage(void *message) = 0; };
@@ -71,7 +68,7 @@ public:
 	cWind_00728C40 wind_00728C40;                                         // +0x124
 	cWind_00728C40 monthStartWind_00728C40;                               // +0x130
 	cWind_00728C40 monthEndWind_00728C40;                                 // +0x13c
-	cRZRandom_00728C40 random;                                   // +0x148
+	cRZRandom random;                                   // +0x148
 	int windMonth_00728C40;                                      // +0x160
 	float field_0x164_00728C40;
 };

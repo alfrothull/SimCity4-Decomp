@@ -3,6 +3,8 @@
 #include <vector>
 #include <math.h>
 #include "gzcom.h"
+#include "cISC43DRender.h"
+#include "cISC4PropOccupant.h"
 #pragma intrinsic(sin, cos, atan2)
 
 struct cS3DVector3_005F5FB0
@@ -183,7 +185,7 @@ struct cSignpostLineRef_005F5FB0
 	cISC4SignpostLine_005F5FB0 *line;
 };
 
-class cS3DModelInstanceBase_005F5FB0
+class cIS3DModelInstance
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT(0x30)
@@ -202,27 +204,19 @@ public:
 	virtual void vfn_0x60(cISC4Occupant_005F5FB0 *occupant, int);
 };
 extern cISC4OccupantManager_005F5FB0 *DAT_00b43d0c_005F5FB0;
-class cISC43DRender_005F5FB0
-{
-public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT(0x70) SLOT(0x74)
-	virtual void MoveModel(cS3DModelInstanceBase_005F5FB0 *model);
-	virtual void ChangeModel(cS3DModelInstanceBase_005F5FB0 *model, long);
-};
-extern cISC43DRender_005F5FB0 *DAT_00b43dd0_005F5FB0;
+extern cISC43DRender *DAT_00b43dd0_005F5FB0;
 
 // bases laid out as in the constructor 005F5510
 class cISC4SignpostOccupant_005F5FB0 { public: SLOT(0x00) };
-class cISC4PropOccupant_005F5FB0 { public: SLOT(0x00) };
 class cPropInterface1_005F5FB0 { public: SLOT(0x00) };
-class cSC4PropOccupant_005F5FB0 : public cISC4PropOccupant_005F5FB0, public cPropInterface1_005F5FB0, public cISC4Occupant_005F5FB0
+class cSC4PropOccupant_005F5FB0 : public cISC4PropOccupant, public cPropInterface1_005F5FB0, public cISC4Occupant_005F5FB0
 {
 public:
 	char pad_0x0c[0x3c - 0x0c];
 	cS3DBox_005F5FB0 mBoundingBox;                                 // +0x3c
 	char pad_0x54[0x68 - 0x54];
 };
-class cS3DModelInstanceBasic_005F5FB0 : public virtual cS3DModelInstanceBase_005F5FB0
+class cS3DModelInstanceBasic_005F5FB0 : public virtual cIS3DModelInstance
 {
 public:
 	virtual void vfn_own_0x00();
@@ -396,7 +390,7 @@ void cSC4SignpostOccupant_005F5FB0::RebuildModel()
 		DAT_00b43d0c_005F5FB0->vfn_0x60(this, 0);
 	if (IsFlagSet(2))
 	{
-		cISC43DRender_005F5FB0 *render = DAT_00b43dd0_005F5FB0;
+		cISC43DRender *render = DAT_00b43dd0_005F5FB0;
 		render->MoveModel(this);
 		render->ChangeModel(this, 3);
 	}

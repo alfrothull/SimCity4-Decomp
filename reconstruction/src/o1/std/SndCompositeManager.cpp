@@ -12,6 +12,9 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cRZTimer.h"
+#include "cRZRandom.h"
+#include "cIGZCOM.h"
 
 #pragma intrinsic(memset)
 
@@ -71,12 +74,6 @@ public:
 
 cIService913C9E *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 template <class T> class cRZAutoRefCountW3
@@ -132,32 +129,6 @@ public:
 		return (void **)&p;
 	}
 	T *p;
-};
-
-// the clock at +0xE8 (0x0088FEDF constructor, 0x0088FF0A, 0x0089058F, 0x00890198)
-class cRZTimer
-{
-public:
-	cRZTimer(int units);
-	~cRZTimer();
-	void Reset();
-	void Start();
-	uint32_t GetElapsedTime();
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
-
-class cRZRandom
-{
-public:
-	cRZRandom(uint32_t seed);
-	void Seed(uint32_t seed);   // 0x00913667
-	uint32_t RandomUint32Uniform(uint32_t limit);   // 0x009136B1
-private:
-	uint32_t state[6];
 };
 
 // what the inner object of a cell implements
@@ -504,7 +475,7 @@ bool cClassBDDA72DD::Start()
 	{
 		service->AddTarget(static_cast<cIBDDA72DDTarget *>(this), 0xFA);
 		timer.Reset();
-		timer.Start();
+		timer.Restart();
 		lastTime = startTime = timer.GetElapsedTime();
 		started = true;
 	}
@@ -762,7 +733,7 @@ void cClassBDDA72DD::OnTick(uint32_t)
 			}
 		}
 		timer.Reset();
-		timer.Start();
+		timer.Restart();
 		lastTime = 0;
 	}
 

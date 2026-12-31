@@ -5,13 +5,11 @@
 #include <math.h>
 #include <stddef.h>
 #include "gzcom.h"
-
-class cGZPersistResourceKey
-{
-public:
-	cGZPersistResourceKey(uint32_t aType, uint32_t aGroup, uint32_t aInstance) : type(aType), group(aGroup), instance(aInstance) {}
-	uint32_t type, group, instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC4City.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
 
 struct tCurvePoint_00716AE0
 {
@@ -22,59 +20,17 @@ struct tCurvePoint_00716AE0
 };
 typedef std::vector<tCurvePoint_00716AE0> tCurvePoints_00716AE0;
 
-class cISCProperty_00716AE0;
-class cISCPropertyHolder_00716AE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual cISCProperty_00716AE0 *GetProperty(uint32_t id);                        // +0x24
-};
+class cISCProperty;
 
-class cISCResExemplar_00716AE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder_00716AE0 *AsISCPropertyHolder();                     // +0x1c
-};
+extern cIGZPersistResourceManager *gResourceManager_00716AE0;                       // 0x00B43CA8
 
-class cIGZPersistResourceManager_00716AE0 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t, void *);   // +0x0c
-};
-extern cIGZPersistResourceManager_00716AE0 *gResourceManager_00716AE0;                       // 0x00B43CA8
-
-class cISC4City_00716AE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
-	virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0();
-	virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4();
-	virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8();
-	virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
-	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120();
-	virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134();
-	virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148();
-	virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c();
-	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
-	virtual float CellWidthX() const;                                      // +0x16c
-};
-extern cISC4City_00716AE0 *gCity_00716AE0;                                                   // 0x00B43CEC
+extern cISC4City *gCity_00716AE0;                                                   // 0x00B43CEC
 
 class cSC4ResponseCurve_00716AE0
 {
 public:
 	uint32_t SetResponseCurveData(const tCurvePoints_00716AE0 &points);             // 0x005F4480
-	bool SetResponseCurveData(cISCProperty_00716AE0 *property);                     // 0x005F4620
+	bool SetResponseCurveData(cISCProperty *property);                     // 0x005F4620
 	bool LoadFromExemplar(const cGZPersistResourceKey &key, uint32_t id);  // 0x005F4700
 	void GetResponseCurveData(tCurvePoints_00716AE0 &points);                       // 0x005F4760
 private:
@@ -82,11 +38,11 @@ private:
 	int mType;
 };
 
-bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, float &value);                // 0x005FD4F0
-bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, uint32_t &value);             // 0x005FD480
-bool GetPropertyPercent_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, float &value);              // 0x005FDAC0, any number type, stored times 0.01f
-bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, std::vector<float> &values);  // 0x005FFCC0
-bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, std::vector<bool> &values);   // 0x005FF000
+bool GetPropertyValue_00716AE0(cISCPropertyHolder *properties, uint32_t id, float &value);                // 0x005FD4F0
+bool GetPropertyValue_00716AE0(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);             // 0x005FD480
+bool GetPropertyPercent_00716AE0(cISCPropertyHolder *properties, uint32_t id, float &value);              // 0x005FDAC0, any number type, stored times 0.01f
+bool GetPropertyValue_00716AE0(cISCPropertyHolder *properties, uint32_t id, std::vector<float> &values);  // 0x005FFCC0
+bool GetPropertyValue_00716AE0(cISCPropertyHolder *properties, uint32_t id, std::vector<bool> &values);   // 0x005FF000
 
 extern float gInverseTravelSpeed[9][13];                                   // 0x00B4B110, per travel type and network
 extern bool gFlags_00B4B100_00716AE0[9];
@@ -150,11 +106,11 @@ SC4_OFFSET_CHECK_00716AE0(mAccidentInterval, 0xd54);
 #pragma code_seg(".text$00716AE0")
 void cSC4TrafficSimulator_00716AE0::ReadSimulatorTunableValues()
 {
-	cISCResExemplar_00716AE0 *exemplar;
+	cISCResExemplar *exemplar;
 	cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0xc9133286);
 	if (!gResourceManager_00716AE0->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
 		return;
-	cISCPropertyHolder_00716AE0 *properties = exemplar->AsISCPropertyHolder();
+	cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 	GetPropertyValue_00716AE0(properties, 0x491332e6, mTunable_0x974);
 	std::vector<float> speeds;
 	for (int i = 0; i < 9; ++i)
@@ -168,7 +124,7 @@ void cSC4TrafficSimulator_00716AE0::ReadSimulatorTunableValues()
 				{
 					// km/h to cells per minute
 					// the city as a local, as in the matched 007A79B0
-					cISC4City_00716AE0 *city = gCity_00716AE0;
+					cISC4City *city = gCity_00716AE0;
 					float speed = speeds[j] * 16.666666f / city->CellWidthX();
 					mTravelSpeed[i][j] = speed;
 					gInverseTravelSpeed[i][j] = 1.0f / speed;
@@ -299,7 +255,7 @@ void cSC4TrafficSimulator_00716AE0::ReadSimulatorTunableValues()
 		for (; k < 3; ++k)
 			mTunables_0xce8[k] = 1.0f;
 	}
-	cISCProperty_00716AE0 *property = properties->GetProperty(0xca5f7821);
+	cISCProperty *property = properties->GetProperty(0xca5f7821);
 	if (property)
 	{
 		mCurve_0xd10.SetResponseCurveData(property);

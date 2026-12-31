@@ -1,4 +1,5 @@
-struct G133_005448D0V_005448D0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 struct G133_005448D0 {
   virtual void d0();
   virtual void d1();
@@ -16,7 +17,7 @@ struct G133_005448D0 {
   virtual void d13();
   virtual void d14();
   virtual void d15();
-  virtual void F40(G133_005448D0V_005448D0 *a, G133_005448D0V_005448D0 *b);
+  virtual void F40(cS3DVector3 *a, cS3DVector3 *b);
   virtual void d17();
   virtual void d18();
   virtual void d19();
@@ -37,19 +38,19 @@ struct G133_005448D0 {
   virtual void d34();
   virtual void d35();
   virtual void F90(int a, float b);
-  char pad_0x4[0x40-4]; G133_005448D0V_005448D0 pos; char pad_0x4c[0x80-0x4c]; int f80; char pad_0x84[0x254-0x84]; int f254;
-  bool Handle(const G133_005448D0V_005448D0 *v, int flag);
+  char pad_0x4[0x40-4]; cS3DVector3 pos; char pad_0x4c[0x80-0x4c]; int f80; char pad_0x84[0x254-0x84]; int f254;
+  bool Handle(const cS3DVector3 *v, int flag);
 };
 #pragma code_seg(".text$005448D0")
-bool G133_005448D0::Handle(const G133_005448D0V_005448D0 *v, int flag)
+bool G133_005448D0::Handle(const cS3DVector3 *v, int flag)
 {
     if (F7C(0x4000)) return false;
     f254 = (flag == 0) + 1;
     F90(f80, 1.0f);
-    G133_005448D0V_005448D0 d;
+    cS3DVector3 d;
     d.x = v->x - pos.x;
     d.y = 0.0f;
-    G133_005448D0V_005448D0 *p = &pos;
+    cS3DVector3 *p = &pos;
     d.z = v->z - p->z;
     F40(p, &d);
     return true;

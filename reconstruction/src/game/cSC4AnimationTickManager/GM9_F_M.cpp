@@ -1,6 +1,6 @@
-struct tTimer { void Start(); void Stop(); };    // 0x0089058F, 0x0088FF0A
+#include "cRZTimer.h"
 struct cSC4AnimationTickManager {
-	char pad_0xad[0x8d]; bool autoStep; char pad_0xad2[2]; int stepInterval; char pad_0xad3[4]; tTimer timer;
+	char pad_0xad[0x8d]; bool autoStep; char pad_0xad2[2]; int stepInterval; char pad_0xad3[4]; cRZTimer timer;
 	void EnableAutoStep(bool en, int interval);
 };
 
@@ -11,9 +11,9 @@ void cSC4AnimationTickManager::EnableAutoStep(bool en, int interval)
 	if (autoStep != en) {
 		autoStep = en;
 		if (en)
-			timer.Start();
+			timer.Restart();
 		else
-			timer.Stop();
+			timer.Reset();
 	}
 }
 #pragma code_seg()

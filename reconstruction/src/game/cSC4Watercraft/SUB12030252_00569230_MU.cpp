@@ -1,14 +1,15 @@
 // frm1 NM 00569230: frame before/after/orig 0xb0/0x48/0x48; diff 14 -> 22; rules junk_all+tail8_Xf833e+tail4_Xf833e
 //@@block 00569230
+#include "cS3DVector3.h"
+
 typedef unsigned int u32_00569230;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct V3_833e_00569230 { float x, y, z; V3_833e_00569230(){} V3_833e_00569230(const V3_833e_00569230& o):x(o.x),y(o.y),z(o.z){} };
 struct Xf833e_00569230 {
-    unsigned char b0, b1; float m[9]; V3_833e_00569230 t; float s;
+    unsigned char b0, b1; float m[9]; cS3DVector3 t; float s;
     __forceinline Xf833e_00569230() { Identity_00569230(); }
     __forceinline void Identity_00569230() {
         m[0] = 1.0f; m[3] = 0.0f; m[6] = 0.0f;
@@ -38,7 +39,7 @@ struct IAuto833e_00569230 {
     V4 V1 virtual int GetState();                      // slot 59
     char pad_0xad04[0x280]; ARef833e_00569230 m284;
 };
-struct IWM833e_00569230 { IAuto833e_00569230 *Look(V3_833e_00569230 pos, IAuto833e_00569230 *excl); };   // 0x00568C10
+struct IWM833e_00569230 { IAuto833e_00569230 *Look(cS3DVector3 pos, IAuto833e_00569230 *excl); };   // 0x00568C10
 struct IMgr833e_00569230 { V16 V16 V4 V4 V4 V1 V1 virtual IWM833e_00569230 *GetWM(); };   // slot 46
 extern IMgr833e_00569230 *gMgr833e_00569230;   // 0x00B43CEC
 struct Craft833e_00569230 { void LoadDriveParameters(); };   // 0x00567310
@@ -65,7 +66,7 @@ int Wc833e_00569230::DoMessage(IMsg833e_00569230 *msg)
                     inf->GetXf(&x);
                     if (x.b1 & 1)
                     {
-                        V3_833e_00569230 pos = x.t;
+                        cS3DVector3 pos = x.t;
                         IWM833e_00569230 *wm = gMgr833e_00569230->GetWM();
                         if (wm)
                         {

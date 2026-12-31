@@ -1,4 +1,5 @@
 //@@block 0048FFF0
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -20,9 +21,8 @@ struct Mgr {
     V16 V4 V4 V1 V1 V1 virtual char s27(Inst*); V1 V1 virtual void s30(Inst*); virtual void s31(Inst*, int);
 };
 struct Alloc { int tag; void* p; char buf[0x28]; Inst** FUN_0048ee50(unsigned); };
-struct Vec3 { float x; float y; float z; };
 struct Box { float a; float b; float c; float d; float e; float f; };
-struct Xf { char ver; char flags; short pad; float m[9]; Vec3 pos; float s; };
+struct Xf { char ver; char flags; short pad; float m[9]; cS3DVector3 pos; float s; };
 extern const float DAT_00a81228;
 extern const float DAT_00a8eda0;
 void __cdecl FUN_005e5620(void*);
@@ -40,7 +40,7 @@ void MM::Do(Msg* msg)
         h->s9(f >= DAT_00a81228);
         if (count != 0) {
             Alloc al;
-            Vec3 cen; Vec3 pos; Box box; Xf xf;
+            cS3DVector3 cen; cS3DVector3 pos; Box box; Xf xf;
             al.tag = -1;
             al.p = 0;
             Inst** arr = al.FUN_0048ee50(count);

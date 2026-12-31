@@ -4,6 +4,8 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)
+#include "cRZRandom.h"
+#include "cISC4Occupant.h"
 
 extern const float DAT_00b0a00c_00545B10;    // 1.0f
 extern float DAT_00b228dc_00545B10;          // fill value of an unset vector component
@@ -52,16 +54,10 @@ struct cCrowdDestinations_00545B10
 	char pad_0x00[0x10];
 	std::vector<cCrowdDestination_00545B10> items;                       // +0x10
 };
-class cISC4Occupant_00545B10
-{
-public:
-	V4 V4 V1 V1 V1
-	virtual void GetBoundingCityCells(cS3DVector3_00545B10 &position);            // +0x2c
-};
 struct cCrowd_00545B10
 {
 	char pad_0x00[8];
-	cISC4Occupant_00545B10 *target;                                      // +0x08
+	cISC4Occupant *target;                                      // +0x08
 	char pad_0x0c[0x24 - 0x0c];
 	cCrowdDestinations_00545B10 *destinations;                           // +0x24
 };
@@ -78,12 +74,7 @@ public:
 	virtual cISTETerrain_00545B10 *GetTerrain();                         // +0xa0
 };
 extern cISC4City_00545B10 *DAT_00b43cec_00545B10;
-class cRZRandomMT_00545B10
-{
-public:
-	unsigned int RandInt(unsigned int limit);                   // 0x00913A06
-};
-extern cRZRandomMT_00545B10 DAT_00b21d78_00545B10;
+extern cRZRandomSuper DAT_00b21d78_00545B10;
 
 class cSC4Pedestrian_00545B10
 {
@@ -113,12 +104,12 @@ public:
 bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 {
 	cCrowd_00545B10 *crowd = GetState_00545B10();
-	cISC4Occupant_00545B10 *leader;    // read once and kept in ecx over the vector constructors
+	cISC4Occupant *leader;    // read once and kept in ecx over the vector constructors
 	if (!crowd || !(leader = crowd->target))
 		return false;
 	cS3DVector3_00545B10 target;
 	cS3DVector3_00545B10 newPosition_00545B10(position);
-	leader->GetBoundingCityCells(target);
+	leader->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(target));
 	cS3DVector3_00545B10 offset = target - position;
 	cS3DVector3_00545B10 direction = offset * (DAT_00b0a00c_00545B10 / offset.Length());
 	if (isPushed)
@@ -137,7 +128,7 @@ bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 		{
 			unsigned int count = crowd->destinations->items.size();
 			if (count > 1)
-				PlayAnimByName_00545B10(crowd->destinations->items[DAT_00b21d78_00545B10.RandInt(count)]);
+				PlayAnimByName_00545B10(crowd->destinations->items[DAT_00b21d78_00545B10.RandomUint32Uniform(count)]);
 		}
 	}
 	UpdateAnimation_00545B10();

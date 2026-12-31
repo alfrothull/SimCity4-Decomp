@@ -1,20 +1,11 @@
 #include "gzcom.h"
+#include "cRZDate.h"
 
 class cRZString;
 class cIGZString;
 class cRZTime_005EE230;
 
 // Class layouts and method order of reconstruction/src/o1/cGZDate_005EE230/GZDate.cpp.
-class cRZDate_005EE230
-{
-public:
-	virtual void NameOfDayString_005EE230(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString_005EE230(cRZString &out, uint32_t format) const;
-	virtual void DateString_005EE230(cRZString &out, uint32_t format) const;
-
-protected:
-	uint32_t dateCode;
-};
 
 class cIGZDate_005EE230 : public cIGZUnknown
 {
@@ -64,7 +55,7 @@ public:
 	virtual int LeapYear_005EE230(uint32_t year) = 0;
 };
 
-class cGZDate_005EE230 : public cRZDate_005EE230, public cIGZDate_005EE230
+class cGZDate_005EE230 : public cRZDate, public cIGZDate_005EE230
 {
 public:
 	cGZDate_005EE230(uint32_t dateCode);

@@ -8,41 +8,11 @@
 #include <time.h>
 #include <string>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZFile.h"
 
 extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 void RZBinaryToHex(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
 bool RZHexToBinary(const char *hex, uint32_t length, void *data);      // 0x0090FF33
-
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
-	virtual bool IsOpen() = 0;
-	virtual bool Close() = 0;
-	virtual void Unused06() = 0;   virtual void Unused07() = 0;
-	virtual void Unused08() = 0;   virtual void Unused09() = 0;
-	virtual void Unused10() = 0;   virtual void Unused11() = 0;
-	virtual void Unused12() = 0;   virtual void Unused13() = 0;
-	virtual void Unused14() = 0;   virtual void Unused15() = 0;
-	virtual void Unused16() = 0;   virtual void Unused17() = 0;
-	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool Exists() = 0;
-	virtual void Unused22() = 0;   virtual void Unused23() = 0;
-	virtual void Unused24() = 0;   virtual void Unused25() = 0;
-	virtual void Unused26() = 0;   virtual void Unused27() = 0;
-	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual void GetOpenModes(uint32_t *access, uint32_t *creation, uint32_t *sharing) = 0;
-};
-
-class cRZFile
-{
-public:
-	cRZFile();                            // 0x00918B96
-	cRZFile(const cIGZString &path);      // 0x00918C00
-private:
-	uint8_t data[0x80];
-};
 
 // +0x1C: the sections (12 bytes)
 class cRZIniFileSections

@@ -7,6 +7,10 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "cIGZVariant.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZMessage2.h"
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -229,13 +233,6 @@ __forceinline bool HasWord_004D5E30(const uint32_t *words, uint32_t count, uint3
 	return false;
 }
 
-// ---- cSC4ViewInputControlQuery::DoMessage (0x4D7160) needs the body of GetBuildingOccupantTipInfo
-// visible: cl then keeps the meter icon in a register across the call.
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cISC4Buffer;
 // an image buffer loaded from a resource key
 class cSLBuffer
@@ -248,18 +245,6 @@ public:
 	cRZString name;                                // +0x14
 	int format;                                    // +0x28
 	bool keep;                                     // +0x2c
-};
-class cIGZMessage2
-{
-public:
-	V4
-	virtual uint32_t GetType();                    // +0x10
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	V64 V2 V1
-	virtual void HideWindow();                        // +0x118
 };
 class cQueryTip   // TODO(layout): slot names
 {
@@ -299,12 +284,6 @@ class cIGZMessageServer
 public:
 	V32
 	virtual void Remove(uint32_t type, void *target, void *source);   // +0x80, TODO(layout): name
-};
-class cIGZWinMgr
-{
-public:
-	V32 V1
-	virtual void GetCursorScreenPosition(int &x, int &y);   // +0x84
 };
 cIGZWinMgr *RZGetWinMgr();                             // 0x913C46
 extern cISC4Simulator *gSimulator;                             // 0xB43D5C
@@ -367,6 +346,8 @@ public:
 	virtual bool DoMessage(cIGZMessage2 *message);
 };
 
+// ---- cSC4ViewInputControlQuery::DoMessage (0x4D7160) needs the body of GetBuildingOccupantTipInfo
+// visible: cl then keeps the meter icon in a register across the call.
 #pragma code_seg(".text$004D5E30")
 void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &title, cRZString &text, uint32_t &icon, uint32_t &meter, float &meterValue)
 {

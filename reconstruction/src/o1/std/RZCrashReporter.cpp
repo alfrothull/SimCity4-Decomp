@@ -7,6 +7,7 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
+#include "cRZDate.h"
 
 template class std::vector<cRZString>;
 
@@ -20,18 +21,6 @@ public:
 	uint32_t Hour() const;     // 0x00417870
 	uint32_t Minute() const;   // 0x004178B0
 	uint32_t mTime;
-};
-
-class cRZDate
-{
-public:
-	cRZDate();   // 0x0091307C
-	uint32_t Year() const;
-	uint32_t Month() const;
-	uint32_t DayOfMonth() const;
-	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
-	uint32_t dateCode;
 };
 
 // (a text file the reporter writes: the object at +0x64 of the reporter, 0xB4 bytes)

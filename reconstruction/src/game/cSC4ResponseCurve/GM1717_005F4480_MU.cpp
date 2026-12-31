@@ -1,8 +1,9 @@
 #include <vector>
 #include <math.h>
 #pragma intrinsic(fabs)
-struct g868i_Pt_005F4480 { float x, y; };
-typedef std::vector<g868i_Pt_005F4480> g868i_PVec_005F4480;
+#include "SC4Point.h"
+
+typedef std::vector<SC4Point<float> > g868i_PVec_005F4480;
 class cPropertyValue_005F4620   // TODO(layout): slot names
 {
 public:
@@ -143,7 +144,7 @@ bool g868i_Curve_005F4480::SetResponseCurveData(const g868i_PVec_005F4480& pts)
     int n = pts.size();
     for (int i = 0; i < n; ++i)
     {
-        const g868i_Pt_005F4480* p = &pts[i];
+        const SC4Point<float>* p = &pts[i];
         g868i_D_005F4480 d;
         d.x = p->x;
         d.y = p->y;
@@ -184,7 +185,7 @@ bool g868i_Curve_005F4480::SetResponseCurveData(cPropertyHolder_005F4620 *holder
         g868i_PVec_005F4480 points;
         for (int i = 0, count = value->GetCount() >> 1; i < count; ++i)
         {
-            g868i_Pt_005F4480 point;
+            SC4Point<float> point;
             point.x = data[i * 2];
             point.y = data[i * 2 + 1];
             points.push_back(point);

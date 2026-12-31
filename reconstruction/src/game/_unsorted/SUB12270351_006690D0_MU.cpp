@@ -1,42 +1,9 @@
 // Adds an object to a manager that keeps it by id together with an empty cRZUnknownList_006690D0. Slot 8 of the second base (vtable 0x00AAD9D8).
 #include <map>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 // cRZAutoRefCount.h with the copy assignment of the out-of-line instantiation at 0x0054DB10
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (this != &other)
-		{
-			T *old = p;
-			T *object = other.p;
-			if (object != old)
-			{
-				if (object)
-					object->AddRef();
-				p = object;
-				if (old)
-					old->Release();
-			}
-		}
-		return *this;
-	}
-
-	T *p;
-};
 
 class cIManagedObject_006690D0 : public cIGZUnknown
 {

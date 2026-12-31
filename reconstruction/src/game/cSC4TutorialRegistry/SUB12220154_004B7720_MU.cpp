@@ -4,7 +4,8 @@
 #include <map>
 #include <list>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
+#include "cISC4App.h"
 #include "cIGZLua5Thread.h"
 
 #include "cRZAutoRefCount.h"
@@ -26,11 +27,6 @@ struct cIGZScriptService_004B7720
 {
 	virtual void vfn_0x00_004B7720(); virtual void vfn_0x04_004B7720(); virtual void vfn_0x08_004B7720(); virtual void vfn_0x0c_004B7720(); virtual void vfn_0x10_004B7720();
 	virtual cIGZClassFactory_004B7720 *GetFactory();     // +0x14
-};
-struct cIGZFramework
-{
-	virtual void vfn_0x00_004B7720(); virtual void vfn_0x04_004B7720(); virtual void vfn_0x08_004B7720(); virtual void vfn_0x0c_004B7720(); virtual void vfn_0x10_004B7720();
-	virtual bool GetSystemService(uint32_t serviceId, uint32_t iid, void **out);  // +0x14
 };
 cIGZFramework *RZGetFramework();                    // 0x8793EC
 struct ScriptServiceHold_004B7720 { cIGZScriptService_004B7720 *p; ~ScriptServiceHold_004B7720(); };   // 0x4495C0
@@ -64,19 +60,12 @@ struct sTutorialEntry_004B7720
 typedef std::list<sTutorialEntry_004B7720> TutorialList_004B7720;
 typedef std::map<cRZString, TutorialList_004B7720> TutorialMap_004B7720;
 typedef std::map<long, cRZString> RegionDirMap_004B7720;
-struct sTutorialState_004B7720
+struct SC4Preferences
 {
 	char pad_0x0[0xf34];
 	int tutorialIds[256];                       // +0xf34
 };
-struct cISC4App_004B7720
-{
-	virtual void vfn_0x00_004B7720(); virtual void vfn_0x04_004B7720(); virtual void vfn_0x08_004B7720(); virtual void vfn_0x0c_004B7720(); virtual void vfn_0x10_004B7720(); virtual void vfn_0x14_004B7720(); virtual void vfn_0x18_004B7720(); virtual void vfn_0x1c_004B7720(); virtual void vfn_0x20_004B7720(); virtual void vfn_0x24_004B7720(); virtual void vfn_0x28_004B7720(); virtual void vfn_0x2c_004B7720(); virtual void vfn_0x30_004B7720(); virtual void vfn_0x34_004B7720(); virtual void vfn_0x38_004B7720(); virtual void vfn_0x3c_004B7720(); virtual void vfn_0x40_004B7720();
-	virtual void SavePreferences();             // +0x44
-	virtual void vfn_0x48_004B7720(); virtual void vfn_0x4c_004B7720(); virtual void vfn_0x50_004B7720(); virtual void vfn_0x54_004B7720(); virtual void vfn_0x58_004B7720(); virtual void vfn_0x5c_004B7720(); virtual void vfn_0x60_004B7720(); virtual void vfn_0x64_004B7720(); virtual void vfn_0x68_004B7720(); virtual void vfn_0x6c_004B7720(); virtual void vfn_0x70_004B7720(); virtual void vfn_0x74_004B7720(); virtual void vfn_0x78_004B7720(); virtual void vfn_0x7c_004B7720(); virtual void vfn_0x80_004B7720(); virtual void vfn_0x84_004B7720(); virtual void vfn_0x88_004B7720(); virtual void vfn_0x8c_004B7720(); virtual void vfn_0x90_004B7720(); virtual void vfn_0x94_004B7720();
-	virtual sTutorialState_004B7720 *GetPreferences();   // +0x98
-};
-extern cISC4App_004B7720 *gSC4App_004B7720;                           // 0xB43C94
+extern cISC4App *gSC4App_004B7720;                           // 0xB43C94
 struct cSC4TutorialRegistry_004B7720
 {
 	TutorialMap_004B7720 tutorials;                      // +0x00

@@ -1,22 +1,16 @@
-struct V3_007FBE90 {
-    float x, y, z;
-    V3_007FBE90() {}
-    V3_007FBE90 &operator=(const V3_007FBE90 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    V3_007FBE90(float a, float b, float c) : x(a), y(b), z(c) {}
-    V3_007FBE90 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-    V3_007FBE90 &operator+=(const V3_007FBE90 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-};
+#include "cS3DVector3.h"
+
 struct Xf_007FBE90 {
     char pad_0xad[0x38];
     float m[3][3];
-    V3_007FBE90 t;
+    cS3DVector3 t;
     float s;
-    void Apply(V3_007FBE90 &p);
+    void Apply(cS3DVector3 &p);
 };
 #pragma code_seg(".text$007FBE90")
-void Xf_007FBE90::Apply(V3_007FBE90 &p)
+void Xf_007FBE90::Apply(cS3DVector3 &p)
 {
-    p = V3_007FBE90(m[0][0] * p.x + (m[0][1] * p.y + m[0][2] * p.z),
+    p = cS3DVector3(m[0][0] * p.x + (m[0][1] * p.y + m[0][2] * p.z),
            m[1][0] * p.x + (m[1][1] * p.y + m[1][2] * p.z),
            m[2][0] * p.x + (m[2][1] * p.y + m[2][2] * p.z));
     float k = s; p.x *= k; p.y *= k; p.z *= k;

@@ -1,11 +1,11 @@
 //@@block 006E2110
 #include <vector>
+#include "SC4Point.h"
 #define PQ_(a,b) a##b
 #define PQ(a,b) PQ_(a,b)
 #define P1 virtual void PQ(pslot,__COUNTER__)();
 #define P4 P1 P1 P1 P1
 #define P16 P4 P4 P4 P4
-struct PPt_006E2110 { float x; float y; PPt_006E2110(float a, float b) : x(a), y(b) {} PPt_006E2110(const PPt_006E2110& o) : x(o.x), y(o.y) {} };
 struct PKey_006E2110 { unsigned t; unsigned g; unsigned i; };
 struct PVal_006E2110 { P4 virtual unsigned Count(); P16 P16 P16 P16 P16 P16 P4 P4 P1 P1 virtual float* Data(); };
 struct PProp_006E2110 { P4 P1 virtual PVal_006E2110* Value(); };
@@ -14,7 +14,7 @@ struct PObj_006E2110 { P1 P1 virtual void Release(); P4 virtual PHolder_006E2110
 struct PRes_006E2110 { P1 P1 P1 virtual char Find(PKey_006E2110*, unsigned, PObj_006E2110**, int, int); };
 struct PCurve_006E2110 {
     char d[0x10];
-    void SetData(const std::vector<PPt_006E2110>&);
+    void SetData(const std::vector<SC4Point<float> >&);
     char SetData(PKey_006E2110*, unsigned);
 };
 char FUN_005fdac0_006E2110(PHolder_006E2110*, unsigned, float*);
@@ -47,10 +47,10 @@ void PSim_006E2110::ReadTunables()
     m34 = 2;
     m38 = 0x28;
     mfc = 1.1f;
-    std::vector<PPt_006E2110> v;
-    v.push_back(PPt_006E2110(0.0f, 0.0f));
-    v.push_back(PPt_006E2110(100.0f, 100.0f));
-    v.push_back(PPt_006E2110(120.0f, 110.0f));
+    std::vector<SC4Point<float> > v;
+    v.push_back(SC4Point<float>(0.0f, 0.0f));
+    v.push_back(SC4Point<float>(100.0f, 100.0f));
+    v.push_back(SC4Point<float>(120.0f, 110.0f));
     m100.SetData(v);
     m110.SetData(v);
     m120 = 1.2f;
@@ -60,15 +60,15 @@ void PSim_006E2110::ReadTunables()
     m130 = 0.9f;
     m144 = 16;
     {
-        std::vector<PPt_006E2110> w;
-        w.push_back(PPt_006E2110(0.0f, 20.0f));
-        w.push_back(PPt_006E2110(100.0f, 100.0f));
+        std::vector<SC4Point<float> > w;
+        w.push_back(SC4Point<float>(0.0f, 20.0f));
+        w.push_back(SC4Point<float>(100.0f, 100.0f));
         m134.SetData(w);
     }
     {
-        std::vector<PPt_006E2110> w;
-        w.push_back(PPt_006E2110(0.0f, 20.0f));
-        w.push_back(PPt_006E2110(100.0f, 100.0f));
+        std::vector<SC4Point<float> > w;
+        w.push_back(SC4Point<float>(0.0f, 20.0f));
+        w.push_back(SC4Point<float>(100.0f, 100.0f));
         m148.SetData(w);
     }
     m160 = 0.5f;

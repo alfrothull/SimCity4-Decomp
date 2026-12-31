@@ -1,14 +1,10 @@
 //@@block 007C5000
-extern "C" double sqrt(double);
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 extern float DAT_00b4e1f8_007C5000_007C5000;
 extern const float DAT_00b0dc20_007C5000_007C5000;
 struct G225P_007C5000_007C5000_007C5000 { float x, y; G225P_007C5000_007C5000_007C5000(float a, float b) { x = a; y = b; } };
-struct G225V_007C5000_007C5000_007C5000 {
-    float x, y, z;
-    __forceinline G225V_007C5000_007C5000_007C5000() { x = DAT_00b4e1f8_007C5000_007C5000; y = DAT_00b4e1f8_007C5000_007C5000; z = DAT_00b4e1f8_007C5000_007C5000; }
-};
-struct Cam_007C5000_007C5000_007C5000 { bool GetEyeRay(G225P_007C5000_007C5000_007C5000* p, G225V_007C5000_007C5000_007C5000* org, G225V_007C5000_007C5000_007C5000* dir); };
+struct Cam_007C5000_007C5000_007C5000 { bool GetEyeRay(G225P_007C5000_007C5000_007C5000* p, cS3DVector3* org, cS3DVector3* dir); };
 struct G225_007C5000_007C5000_007C5000 {
     virtual void V0_007C5000_007C5000(){}
     virtual void V1_007C5000_007C5000(){}
@@ -71,7 +67,7 @@ struct G225_007C5000_007C5000_007C5000 {
     virtual void V58_007C5000_007C5000(){}
     virtual void V59_007C5000_007C5000(){}
     virtual void V60_007C5000_007C5000(){}
-    virtual bool Cb_007C5000_007C5000(G225V_007C5000_007C5000_007C5000*, G225V_007C5000_007C5000_007C5000*, int, int, int);
+    virtual bool Cb_007C5000_007C5000(cS3DVector3*, cS3DVector3*, int, int, int);
     char pad_0xad[0x82];
     Cam_007C5000_007C5000_007C5000* f88;
     char pad_0x8c[0x198 - 0x8c];
@@ -84,8 +80,8 @@ unsigned char G225_007C5000_007C5000_007C5000::Pick(int px, int py, int a, int b
     bool r = false;
     if (f88 != 0 && f198 != 0)
     {
-        G225V_007C5000_007C5000_007C5000 org;
-        G225V_007C5000_007C5000_007C5000 dir;
+        cS3DVector3 org(DAT_00b4e1f8_007C5000_007C5000);
+        cS3DVector3 dir(DAT_00b4e1f8_007C5000_007C5000);
         G225P_007C5000_007C5000_007C5000 p((float)px, (float)py);
         if (f88->GetEyeRay(&p, &org, &dir))
         {

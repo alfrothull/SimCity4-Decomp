@@ -1,5 +1,7 @@
 // cSC43DRender_007C7370 (007C7370): collects the models of the visible part of the model grid, sorts them front to back and draws them.
 #include <vector>
+#include "cS3DVector3.h"
+#include "SC4DrawContext.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -7,32 +9,10 @@ extern "C" double fabs(double);
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 
-struct cS3DVector3_007C7370
-{
-	cS3DVector3_007C7370() {}
-	cS3DVector3_007C7370(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_007C7370 operator+(const cS3DVector3_007C7370 &o) const { return cS3DVector3_007C7370(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_007C7370 operator-(const cS3DVector3_007C7370 &o) const { return cS3DVector3_007C7370(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_007C7370 operator*(float s) const { return cS3DVector3_007C7370(x * s, y * s, z * s); }
-
-	float x, y, z;
-};
-
 struct cScreenRect_007C7370 { float left, top, right, bottom; };
 struct cDepthPlane_007C7370 { float x, y, z, offset; };
 
 class cS3DViewUtilities_007C7370;
-
-class SC4DrawContext_007C7370
-{
-public:
-	void SetDepthOffset_007C7370(int offset);   // 0x007D4480
-
-	int pad_0x00;
-	uint32_t mPass;                    // +0x04
-	char pad_0x08[0x50 - 0x08];
-	int field_0x50;
-};
 
 class cIS3DModelInstance_007C7370
 {
@@ -49,7 +29,7 @@ public:
 	virtual void vfn_0x24_007C7370();
 	virtual void vfn_0x28_007C7370();
 	virtual void vfn_0x2c_007C7370();
-	virtual int Draw(SC4DrawContext_007C7370 *context, int overlay);   // 0x30, 2: needs another pass
+	virtual int Draw(SC4DrawContext *context, int overlay);   // 0x30, 2: needs another pass
 	virtual void vfn_0x34_007C7370();
 	virtual void vfn_0x38_007C7370();
 	virtual void vfn_0x3c_007C7370();
@@ -72,8 +52,8 @@ struct SC4QuadGridElement_007C7370
 	int mColumn, mRow;                 // +0x08, the first cell that holds the element
 	int pad_0x10[2];
 	cIS3DModelInstance_007C7370 *mModel;        // +0x18
-	cS3DVector3_007C7370 mBoundsMin;            // +0x1C
-	cS3DVector3_007C7370 mBoundsMax;            // +0x28
+	cS3DVector3 mBoundsMin;            // +0x1C
+	cS3DVector3 mBoundsMax;            // +0x28
 };
 
 struct SC4QuadGridQuadrant_007C7370
@@ -112,9 +92,9 @@ struct cModelDrawKey_007C7370
 inline void cModelDrawKey_007C7370::Set(SC4QuadGridElement_007C7370 *element, const cDepthPlane_007C7370 &plane)
 {
 	mModel = element->mModel;
-	cS3DVector3_007C7370 sum = element->mBoundsMin + element->mBoundsMax;
-	cS3DVector3_007C7370 center = sum * 0.5f;
-	cS3DVector3_007C7370 size = element->mBoundsMax - element->mBoundsMin;
+	cS3DVector3 sum = element->mBoundsMin + element->mBoundsMax;
+	cS3DVector3 center = sum * 0.5f;
+	cS3DVector3 size = element->mBoundsMax - element->mBoundsMin;
 	float extentX = (float)fabs(size.x * plane.x);
 	float extentY = (float)fabs(size.y * plane.y);
 	float depth = (extentY + extentX + (float)fabs(size.z * plane.z)) * 0.5f
@@ -136,7 +116,7 @@ private:
 	char pad_0x000[0x114];
 	cS3DViewUtilities_007C7370 *mViewUtilities;                // +0x114
 	void *mLightingManager;
-	SC4DrawContext_007C7370 *mDrawContext;                     // +0x11C
+	SC4DrawContext *mDrawContext;                     // +0x11C
 	SC4QuadGrid_007C7370 *mModelGrid;                          // +0x120
 	float mGridSize;
 	std::vector<SC4QuadGridElement_007C7370 *> mOverlayModels; // +0x128
@@ -193,7 +173,7 @@ void cSC43DRender_007C7370::DrawModels()
 		SortFrontToBack_007C7370(mDrawLists[0].begin(), count);
 
 	// draw the models again and again until none asks for another pass, 12 passes at most
-	mDrawContext->mPass = 0;
+	mDrawContext->pass = 0;
 	int current = 0;
 	do
 	{
@@ -206,9 +186,9 @@ void cSC43DRender_007C7370::DrawModels()
 		mDrawLists[current].clear();
 		current = 1 - current;
 		count = mDrawLists[current].size();
-		++mDrawContext->mPass;
+		++mDrawContext->pass;
 	}
-	while (count != 0 && mDrawContext->mPass < 12);
+	while (count != 0 && mDrawContext->pass < 12);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

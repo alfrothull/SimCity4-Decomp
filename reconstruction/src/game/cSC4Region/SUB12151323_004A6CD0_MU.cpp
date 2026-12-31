@@ -1,7 +1,8 @@
 //@@block 004A6CD0
 #include <string.h>
 #include <string>
-typedef unsigned int uint32_t;
+#include "cISC4App.h"
+#include "cISC4Nation.h"
 
 class __declspec(novtable) cIGZString
 {
@@ -60,17 +61,7 @@ private:
 std::string MakeDirectoryName_004A6CD0(const std::string *name, char separator);
 uint32_t HexToUint32_004A6CD0(const char *s);
 
-class cIGZDirectories_004A6CD0 { public: virtual void v0_004A6CD0(); virtual void v1_004A6CD0(); virtual void v2_004A6CD0(); virtual void v3(); virtual void v4(); virtual cIGZString *GetRegionsDir(); };
-class cISC4App_004A6CD0 {
-public:
-	virtual void a00_004A6CD0(); virtual void a01_004A6CD0(); virtual void a02_004A6CD0(); virtual void a03_004A6CD0(); virtual void a04_004A6CD0(); virtual void a05_004A6CD0(); virtual void a06_004A6CD0(); virtual void a07_004A6CD0();
-	virtual void a08_004A6CD0(); virtual void a09_004A6CD0(); virtual void a10_004A6CD0(); virtual void a11_004A6CD0(); virtual void a12_004A6CD0(); virtual void a13_004A6CD0(); virtual void a14_004A6CD0(); virtual void a15_004A6CD0();
-	virtual void a16_004A6CD0(); virtual void a17_004A6CD0(); virtual void a18_004A6CD0(); virtual void a19_004A6CD0(); virtual void a20_004A6CD0(); virtual void a21_004A6CD0(); virtual void a22_004A6CD0(); virtual void a23_004A6CD0();
-	virtual void a24_004A6CD0(); virtual void a25_004A6CD0(); virtual void a26_004A6CD0(); virtual void a27_004A6CD0(); virtual void a28_004A6CD0(); virtual void a29_004A6CD0(); virtual void a30_004A6CD0(); virtual void a31_004A6CD0();
-	virtual void a32_004A6CD0(); virtual void a33_004A6CD0();
-	virtual cIGZDirectories_004A6CD0 *GetNation();
-};
-extern cISC4App_004A6CD0 *g_App_004A6CD0;
+extern cISC4App *g_App_004A6CD0;
 extern const char *g_RegionIni_004A6CD0;
 extern const char *g_RegionalSettings_004A6CD0;
 extern const char *g_KeyName_004A6CD0;
@@ -91,7 +82,7 @@ private:
 #pragma code_seg(".text$004A6CD0")
 void cSC4Region_004A6CD0::LoadConfig()
 {
-	cIGZString *dir = g_App_004A6CD0->GetNation()->GetRegionsDir();
+	cIGZString *dir = g_App_004A6CD0->GetNation()->GetRegionDirectory();
 	cRZString path(dir->Data(), dir->Strlen());
 	path += MakeDirectoryName_004A6CD0(&mDirName, '\\');
 	path += g_RegionIni_004A6CD0;

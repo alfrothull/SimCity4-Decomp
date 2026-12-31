@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4PropDeveloper/SUB12270351_006F3410_MU.cpp placed at their original addresses (tools/check.py)
-S ??_7cSC4PropDeveloper_006F3410@@6BcIGZSerializable_006F3410@@@ .rdata$00AB29D0
-S ??_7cSC4PropDeveloper_006F3410@@6BcIGZMessageTarget2_006F3410@@@ .rdata$00AB29E8
+S ??_7cSC4PropDeveloper_006F3410@@6BcIGZSerializable@@@ .rdata$00AB29D0
+S ??_7cSC4PropDeveloper_006F3410@@6BcIGZMessageTarget2@@@ .rdata$00AB29E8
 S ??_7cSC4PropDeveloper_006F3410@@6BcISC4PropDeveloper_006F3410@@@ .rdata$00AB29F8
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
@@ -11,8 +11,8 @@ R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
 R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
 R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
 R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
-R ??_7cIGZMessageTarget2_006F3410@@6B@
-R ??_7cIGZSerializable_006F3410@@6B@
+R ??_7cIGZMessageTarget2@@6B@
+R ??_7cIGZSerializable@@6B@
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
 R ?clear@?$_List_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXXZ
 R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z

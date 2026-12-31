@@ -5,6 +5,9 @@
 #define SC4_MODEL_RZSTRING_H
 #include <string>
 #include "gzcom.h"
+#include "cIGZCOM.h"
+#include "cIGZFramework.h"
+#include "cIGZWinGrid.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -87,53 +90,6 @@ protected:
 };
 #include "models/GZWinCore.h"
 
-class cIGZWinGrid_00689E50 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00689E50(); virtual void vfn_0x10_00689E50();
-	virtual cIGZWin *AsIGZWin();   // +0x14
-	virtual void vfn_0x18_00689E50(); virtual void vfn_0x1C_00689E50(); virtual void vfn_0x20_00689E50(); virtual void vfn_0x24_00689E50();
-	virtual void SetOption(uint32_t option);   // +0x28
-	virtual void vfn_0x2C_00689E50(); virtual void vfn_0x30_00689E50(); virtual void vfn_0x34_00689E50(); virtual void vfn_0x38_00689E50();
-	virtual void vfn_0x3C_00689E50(); virtual void vfn_0x40_00689E50();
-	virtual void SetDefaultFontColor(uint32_t color, bool selected);   // +0x44
-	virtual void vfn_0x48_00689E50(); virtual void vfn_0x4C_00689E50(); virtual void vfn_0x50_00689E50(); virtual void vfn_0x54_00689E50();
-	virtual void vfn_0x58_00689E50(); virtual void vfn_0x5C_00689E50(); virtual void vfn_0x60_00689E50(); virtual void vfn_0x64_00689E50();
-	virtual void vfn_0x68_00689E50(); virtual void vfn_0x6C_00689E50(); virtual void vfn_0x70_00689E50(); virtual void vfn_0x74_00689E50();
-	virtual void vfn_0x78_00689E50(); virtual void vfn_0x7C_00689E50(); virtual void vfn_0x80_00689E50(); virtual void vfn_0x84_00689E50();
-	virtual void vfn_0x88_00689E50(); virtual void vfn_0x8C_00689E50(); virtual void vfn_0x90_00689E50(); virtual void vfn_0x94_00689E50();
-	virtual void vfn_0x98_00689E50();
-	virtual void SetSelectionRules(int32_t rows, int32_t columns);   // +0x9C
-	virtual void vfn_0xA0_00689E50(); virtual void vfn_0xA4_00689E50(); virtual void vfn_0xA8_00689E50(); virtual void vfn_0xAC_00689E50();
-	virtual void vfn_0xB0_00689E50(); virtual void vfn_0xB4_00689E50(); virtual void vfn_0xB8_00689E50(); virtual void vfn_0xBC_00689E50();
-	virtual void vfn_0xC0_00689E50(); virtual void vfn_0xC4_00689E50(); virtual void vfn_0xC8_00689E50(); virtual void vfn_0xCC_00689E50();
-	virtual void vfn_0xD0_00689E50(); virtual void vfn_0xD4_00689E50(); virtual void vfn_0xD8_00689E50(); virtual void vfn_0xDC_00689E50();
-	virtual void SetBackgroundColor(uint32_t color);   // +0xE0
-	virtual void vfn_0xE4_00689E50();
-	virtual void SetGridColors(uint32_t background, uint32_t text);   // +0xE8
-	virtual void vfn_0xEC_00689E50(); virtual void vfn_0xF0_00689E50(); virtual void vfn_0xF4_00689E50(); virtual void vfn_0xF8_00689E50();
-	virtual void vfn_0xFC_00689E50(); virtual void vfn_0x100_00689E50();
-	virtual void SetColumnWidth(int32_t first, int32_t count, int32_t width);   // +0x104
-	virtual void vfn_0x108_00689E50(); virtual void vfn_0x10C_00689E50(); virtual void vfn_0x110_00689E50();
-	virtual int32_t GetDefaultRowHeight();   // +0x114
-	virtual void vfn_0x118_00689E50(); virtual void vfn_0x11C_00689E50(); virtual void vfn_0x120_00689E50(); virtual void vfn_0x124_00689E50();
-	virtual void vfn_0x128_00689E50(); virtual void vfn_0x12C_00689E50();
-	virtual void SetHeaderSizes(int32_t width, int32_t height);   // +0x130
-	virtual void vfn_0x134_00689E50(); virtual void vfn_0x138_00689E50();
-	virtual void SetColumnHeading(int32_t column, const cIGZString &text);   // +0x13C
-	virtual void vfn_0x140_00689E50();
-	virtual void SetRowHeading(int32_t row, const cIGZString &text);   // +0x144
-	virtual void vfn_0x148_00689E50(); virtual void vfn_0x14C_00689E50(); virtual void vfn_0x150_00689E50(); virtual void vfn_0x154_00689E50();
-	virtual void vfn_0x158_00689E50(); virtual void vfn_0x15C_00689E50(); virtual void vfn_0x160_00689E50(); virtual void vfn_0x164_00689E50();
-	virtual void vfn_0x168_00689E50(); virtual void vfn_0x16C_00689E50(); virtual void vfn_0x170_00689E50(); virtual void vfn_0x174_00689E50();
-	virtual void vfn_0x178_00689E50(); virtual void vfn_0x17C_00689E50(); virtual void vfn_0x180_00689E50(); virtual void vfn_0x184_00689E50();
-	virtual void vfn_0x188_00689E50(); virtual void vfn_0x18C_00689E50(); virtual void vfn_0x190_00689E50(); virtual void vfn_0x194_00689E50();
-	virtual void vfn_0x198_00689E50(); virtual void vfn_0x19C_00689E50(); virtual void vfn_0x1A0_00689E50(); virtual void vfn_0x1A4_00689E50();
-	virtual void vfn_0x1A8_00689E50(); virtual void vfn_0x1AC_00689E50(); virtual void vfn_0x1B0_00689E50(); virtual void vfn_0x1B4_00689E50();
-	virtual void vfn_0x1B8_00689E50(); virtual void vfn_0x1BC_00689E50();
-	virtual void SetCellTextValue(int32_t column, int32_t row, const char *text, int32_t style, bool redraw, bool copyText);   // +0x1C0
-};
-
 // The value of the edited property (a variant): type, count and the typed array getters.
 class cIGZVariantArray_00689E50 : public cIGZUnknown
 {
@@ -179,19 +135,8 @@ public:
 	virtual float *RefFloat32();   // +0x1BC
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);   // +0x0c
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00689E50(); virtual void vfn_0x10_00689E50();
-	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **outPtr);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 class cGraphicsServicePtr_00689E50
@@ -235,7 +180,7 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 	cIGZVariantArray_00689E50 *values = GetValue();
 	int32_t rowCount = values->GetCount() / kColumnCount;
 
-	cRZAutoRefCount<cIGZWinGrid_00689E50> grid;
+	cRZAutoRefCount<cIGZWinGrid> grid;
 	if (GZCOM()->GetClassObject(0xdaa6b9bf, 0xdaa6b9be, grid.AsPPVoid()))
 	{
 		int32_t row, column;
@@ -248,9 +193,9 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 		uint32_t white = graphics->ConvertRGBValueToNative(0xff, 0xff, 0xff);
 		uint32_t gray = graphics->ConvertRGBValueToNative(0xe0, 0xe0, 0xe0);
 
-		grid->SetOption(8);
-		grid->SetOption(0x10);
-		grid->SetOption(1);
+		grid->SetFlag(8);
+		grid->SetFlag(0x10);
+		grid->SetFlag(1);
 		grid->SetDefaultFontColor(black, false);
 		grid->SetDefaultFontColor(white, true);
 		grid->SetGridColors(black, black);

@@ -1,7 +1,7 @@
 // Collects the cells and the terrain vertices around the network being placed (function and most member names inferred).
 #include <vector>
 #include <hash_set>
-typedef unsigned int uint32_t;
+#include "cISTETerrain.h"
 
 struct cPoint_00636AB0
 {
@@ -36,15 +36,6 @@ struct tRowSpan_00636AB0
 };
 extern tRowSpan_00636AB0 gRowSpans_00636AB0[];
 
-class cISTETerrain_00636AB0
-{
-public:
-	virtual void vfn_0x00_00636AB0(); virtual void vfn_0x04_00636AB0(); virtual void vfn_0x08_00636AB0(); virtual void vfn_0x0c_00636AB0();
-	virtual void vfn_0x10_00636AB0(); virtual void vfn_0x14_00636AB0(); virtual void vfn_0x18_00636AB0(); virtual void vfn_0x1c_00636AB0();
-	virtual void vfn_0x20_00636AB0();
-	virtual int GetVertIndex(int x, int z);      // +0x24
-};
-
 class cSC4NetworkTool_00636AB0
 {
 public:
@@ -54,7 +45,7 @@ private:
 	tNetworkCellInfo_00636AB0 *GetCellInfo_00636AB0(int cell);        // 0x633220
 
 	char pad_0x000[0x44];
-	cISTETerrain_00636AB0 *mTerrain;                         // +0x044
+	cISTETerrain *mTerrain;                         // +0x044
 	char pad_0x048[0x54 - 0x48];
 	std::vector<cSegment_00636AB0> mSegments;                // +0x054
 	std::vector<cPoint_00636AB0> mCells;                     // +0x060

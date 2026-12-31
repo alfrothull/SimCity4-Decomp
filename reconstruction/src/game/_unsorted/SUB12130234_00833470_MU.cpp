@@ -1,18 +1,16 @@
 // span loop: 16-bit 1555 destination = 16-bit 1-5-5-5 texture expanded to 8888 * colour (MMX kernel MulColor, sc4_mmx.h)
 #include "sc4_mmx.h"
-
-struct SpanSurface_00833470 { int bits; int stride; int w, h, f4, f5; };
+#include "GZDrawSoftRender.h"
 
 // 8888 -> 1555 through a component struct (unpack, then pack: both mask, as the original does)
-struct ARGB1555_00833470 { unsigned a, r, g, b; };
-__forceinline void Unpack1555_00833470(ARGB1555_00833470 &p, unsigned c)
+__forceinline void Unpack1555_00833470(cPixelChannels &p, unsigned c)
 {
     p.a = (c >> 16) & 0x8000;
     p.r = (c >> 9) & 0x7c00;
     p.g = (c >> 6) & 0x3e0;
     p.b = (c >> 3) & 0x1f;
 }
-__forceinline unsigned short Pack1555_00833470(const ARGB1555_00833470 &p)
+__forceinline unsigned short Pack1555_00833470(const cPixelChannels &p)
 {
     return (unsigned short)((p.a & 0x8000) + (p.r & 0x7c00) + (p.g & 0x3e0) + (p.b & 0x1f));
 }
@@ -20,7 +18,7 @@ __forceinline unsigned short Pack1555_00833470(const ARGB1555_00833470 &p)
 __forceinline unsigned Expand_00833470(unsigned v) { unsigned t = (-(int)((v >> 15) & 1) & 0xff000000) + (((v & 0x1f) + ((v & 0x3e0) + (v & 0x7c00) * 8) * 8) * 8); return t + ((t >> 5) & 0x70707); }
 
 #pragma code_seg(".text$00833470")
-extern "C" void __cdecl FUN_00833470_00833470(unsigned *spans, int count, SpanSurface_00833470 dst, SpanSurface_00833470 src,
+extern "C" void __cdecl FUN_00833470_00833470(unsigned *spans, int count, cGZBufferSurfaceDesc dst, cGZBufferSurfaceDesc src,
                                      int, int, int, int, int, unsigned color)
 {
     do {
@@ -32,7 +30,7 @@ extern "C" void __cdecl FUN_00833470_00833470(unsigned *spans, int count, SpanSu
         unsigned short *s = (unsigned short *)(src.bits + src.stride * y) + x;
         for (int n = b - a; n != 0; --n) {
             {
-                ARGB1555_00833470 p;
+                cPixelChannels p;
                 Unpack1555_00833470(p, MulColor(Expand_00833470(*s), color));
                 *d = Pack1555_00833470(p);
             }

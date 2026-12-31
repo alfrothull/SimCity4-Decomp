@@ -5,6 +5,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISCPropertyHolder.h"
 
 struct cSC4LotConfigurationObject_00478AC0
 {
@@ -22,30 +23,20 @@ struct cSC4LotConfigurationObject_00478AC0
 
 struct cSC4FenceSegmentPosition_00478AC0 { signed char x0, z0, x1, z1; };
 
-class cISCPropertyHolder_00478AC0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00478AC0(); virtual void vfn_0x10_00478AC0(); virtual void vfn_0x14_00478AC0(); virtual void vfn_0x18_00478AC0();
-	virtual void vfn_0x1C_00478AC0(); virtual void vfn_0x20_00478AC0(); virtual void vfn_0x24_00478AC0(); virtual void vfn_0x28_00478AC0();
-	virtual void vfn_0x2C_00478AC0(); virtual void vfn_0x30_00478AC0(); virtual void vfn_0x34_00478AC0(); virtual void vfn_0x38_00478AC0();
-	virtual void vfn_0x3C_00478AC0(); virtual void vfn_0x40_00478AC0(); virtual void vfn_0x44_00478AC0();
-	virtual void RemoveAllProperties(bool notify);   // +0x48
-};
-
 // cSCPropertyHelp: each one adds the property when the holder does not have it yet, then sets its value
-void SetPropertyUint8_00478AC0(cISCPropertyHolder_00478AC0 *holder, uint32_t property, uint8_t value);                             // 0x005FE2A0
-void SetPropertyUint32_00478AC0(cISCPropertyHolder_00478AC0 *holder, uint32_t property, uint32_t value);                           // 0x005FE3C0
-void SetPropertyFloat_00478AC0(cISCPropertyHolder_00478AC0 *holder, uint32_t property, float value);                               // 0x005FE4F0
-void SetPropertyString_00478AC0(cISCPropertyHolder_00478AC0 *holder, uint32_t property, const cIGZString &value);                  // 0x005FE580
-void SetPropertyUint8Array_00478AC0(cISCPropertyHolder_00478AC0 *holder, uint32_t property, const std::vector<signed char> &values);   // 0x005FE610
-void SetPropertyUint32Array_00478AC0(cISCPropertyHolder_00478AC0 *holder, uint32_t property, const std::vector<uint32_t> &values); // 0x005FE6B0
+void SetPropertyUint8_00478AC0(cISCPropertyHolder *holder, uint32_t property, uint8_t value);                             // 0x005FE2A0
+void SetPropertyUint32_00478AC0(cISCPropertyHolder *holder, uint32_t property, uint32_t value);                           // 0x005FE3C0
+void SetPropertyFloat_00478AC0(cISCPropertyHolder *holder, uint32_t property, float value);                               // 0x005FE4F0
+void SetPropertyString_00478AC0(cISCPropertyHolder *holder, uint32_t property, const cIGZString &value);                  // 0x005FE580
+void SetPropertyUint8Array_00478AC0(cISCPropertyHolder *holder, uint32_t property, const std::vector<signed char> &values);   // 0x005FE610
+void SetPropertyUint32Array_00478AC0(cISCPropertyHolder *holder, uint32_t property, const std::vector<uint32_t> &values); // 0x005FE6B0
 
-void ConvertObjectArrayToProperties_00478AC0(cISCPropertyHolder_00478AC0 *holder, std::vector<cSC4LotConfigurationObject_00478AC0> &objects);   // 0x004783A0
+void ConvertObjectArrayToProperties_00478AC0(cISCPropertyHolder *holder, std::vector<cSC4LotConfigurationObject_00478AC0> &objects);   // 0x004783A0
 
 class cSC4LotConfiguration_00478AC0
 {
 public:
-	bool SaveToPropertyHolder(cISCPropertyHolder_00478AC0 *holder);
+	bool SaveToPropertyHolder(cISCPropertyHolder *holder);
 
 private:
 	char pad_0x00[0x0C];
@@ -90,7 +81,7 @@ public:
 };
 
 #pragma code_seg(".text$00478AC0")
-bool cSC4LotConfiguration_00478AC0::SaveToPropertyHolder(cISCPropertyHolder_00478AC0 *holder)
+bool cSC4LotConfiguration_00478AC0::SaveToPropertyHolder(cISCPropertyHolder *holder)
 {
 	if (holder)
 	{

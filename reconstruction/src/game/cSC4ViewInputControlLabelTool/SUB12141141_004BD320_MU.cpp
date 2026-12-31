@@ -1,3 +1,4 @@
+#include "cS3DVector3.h"
 #define CC
 //@@block 004BD320
 #ifndef VP_
@@ -8,28 +9,23 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct A3V_004BD320 { float x, y, z; A3V_004BD320() {} A3V_004BD320(float a, float b, float c) : x(a), y(b), z(c) {} 
-#ifdef CC
-A3V_004BD320(const A3V_004BD320& o) : x(o.x), y(o.y), z(o.z) {}
-#endif
-};
 struct A3Terr_004BD320 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void ToCell(float x, float z, int* cx, int* cz); };
 struct A3Lots_004BD320 { V16 V16 V1 V1 virtual bool IsRoad(int cx, int cz); };
 struct A3Occ_004BD320 { V4 V4 virtual bool IsType(int t); virtual bool HasFlag(int f); };
 struct A3OccMgr_004BD320 { V4 V4 virtual A3Occ_004BD320* Get(int cx, int cz, int t, int f); };
-struct A3Xf_004BD320 { V4 V4 V1 virtual void SetPos(A3V_004BD320* p); };
-struct A3Decal_004BD320 { V1 V1 V1 virtual A3Xf_004BD320* GetXf(); V1 V1 virtual void SetScale(float s); V1 virtual void SetColor(A3V_004BD320 c); virtual void SetOrient(int o); };
+struct A3Xf_004BD320 { V4 V4 V1 virtual void SetPos(cS3DVector3* p); };
+struct A3Decal_004BD320 { V1 V1 V1 virtual A3Xf_004BD320* GetXf(); V1 V1 virtual void SetScale(float s); V1 virtual void SetColor(cS3DVector3 c); virtual void SetOrient(int o); };
 extern A3Terr_004BD320* A3_g_b43cec_004BD320;
 extern A3Lots_004BD320* A3_g_b43cf4_004BD320;
 extern A3OccMgr_004BD320* A3_g_b43d54_004BD320;
 struct A3Tool_004BD320 {
     char p0[0x40]; unsigned f40;
-    void FindAvenue_004BD320(A3V_004BD320* pos, int* orient);
-    void FindRoad_004BD320(A3V_004BD320* pos, int* orient);
-    void UpdateTextDecal(A3V_004BD320 pos, A3Decal_004BD320* decal);
+    void FindAvenue_004BD320(cS3DVector3* pos, int* orient);
+    void FindRoad_004BD320(cS3DVector3* pos, int* orient);
+    void UpdateTextDecal(cS3DVector3 pos, A3Decal_004BD320* decal);
 };
 #pragma code_seg(".text$004BD320")
-void A3Tool_004BD320::UpdateTextDecal(A3V_004BD320 pos, A3Decal_004BD320* decal)
+void A3Tool_004BD320::UpdateTextDecal(cS3DVector3 pos, A3Decal_004BD320* decal)
 {
     if (decal == 0)
         return;
@@ -39,7 +35,7 @@ void A3Tool_004BD320::UpdateTextDecal(A3V_004BD320 pos, A3Decal_004BD320* decal)
     A3Occ_004BD320* occ = A3_g_b43d54_004BD320->Get(cz, cx, 0x44b, 0);
     int o = f40;
     float scale = 2.0f;
-    A3V_004BD320 c;
+    cS3DVector3 c;
     if (road) { c.x = 0.5f; c.y = 0.5f; c.z = 1.0f; }
     else if (occ) {
         c.x = 1.0f; c.y = 230.0f / 255.0f; c.z = 0.0f;

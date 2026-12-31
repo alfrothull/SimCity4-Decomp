@@ -3,6 +3,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZUnknown.h"
+#include "SC4DrawContext.h"
 
 // a packed render state word and the mask of its valid bits (packed by 0x007D2B50)
 struct cSC4PackedRenderState_00620AD0
@@ -37,12 +38,10 @@ struct sTexCombiner_00620AD0                // 12 bytes, passed to 0x007D3030
 struct cUntexturedCell_00620AD0 { char data[0x68]; };   // nodes of 0x7c bytes
 struct cTexturedCell_00620AD0 { char data[0x6c]; };     // nodes of 0x80 bytes
 
-class SC4DrawContext_00620AD0;
-
 class cISC4ViewObject3D_00620AD0 : public cIGZUnknown
 {
 public:
-	virtual bool Update_00620AD0(SC4DrawContext_00620AD0 *context) = 0;   // 0x00620500 draws both cell maps
+	virtual bool Update_00620AD0(SC4DrawContext *context) = 0;   // 0x00620500 draws both cell maps
 	virtual bool vfn_0x10_00620AD0(int, int, int, int) = 0;
 };
 
@@ -53,7 +52,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Update_00620AD0(SC4DrawContext_00620AD0 *context);
+	virtual bool Update_00620AD0(SC4DrawContext *context);
 	virtual bool vfn_0x10_00620AD0(int, int, int, int);
 	virtual ~cSC4NetworkPreview_00620AD0();
 private:

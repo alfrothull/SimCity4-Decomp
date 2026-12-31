@@ -5,13 +5,9 @@
 #include <algorithm>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZFramework.h"
+#include "cIGZPersistResourceManager.h"
 
 class cIGZPersistResourceKeyList_005FBA20 : public cIGZUnknown
 {
@@ -22,23 +18,6 @@ public:
 	virtual cGZPersistResourceKey *GetKey(int32_t i);    // 0x28
 };
 
-class cIGZPersistResourceManager_005FBA20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_005FBA20(); virtual void vfn_0x10_005FBA20(); virtual void vfn_0x14_005FBA20(); virtual void vfn_0x18_005FBA20();
-	virtual void vfn_0x1c_005FBA20(); virtual void vfn_0x20_005FBA20(); virtual void vfn_0x24_005FBA20(); virtual void vfn_0x28_005FBA20();
-	virtual void vfn_0x2c_005FBA20(); virtual void vfn_0x30_005FBA20(); virtual void vfn_0x34_005FBA20(); virtual void vfn_0x38_005FBA20();
-	virtual void vfn_0x3c_005FBA20(); virtual void vfn_0x40_005FBA20(); virtual void vfn_0x44_005FBA20();
-	virtual void GetAvailableResourceListForType(cIGZPersistResourceKeyList_005FBA20 **list, uint32_t type);   // 0x48
-};
-
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_005FBA20(); virtual void vfn_0x04_005FBA20(); virtual void vfn_0x08_005FBA20(); virtual void vfn_0x0c_005FBA20();
-	virtual void vfn_0x10_005FBA20();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **service);   // 0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // system service pointer: constructor inline, destructor out of line
@@ -52,9 +31,9 @@ public:
 			framework->GetSystemService(0x056b906e, 0x656b8efc, (void **)&service);
 	}
 	~cResourceManagerPtr_005FBA20();   // 0x004495C0
-	operator cIGZPersistResourceManager_005FBA20 *() const { return service; }
+	operator cIGZPersistResourceManager *() const { return service; }
 private:
-	cIGZPersistResourceManager_005FBA20 *service;
+	cIGZPersistResourceManager *service;
 };
 
 class cIGZLuaScriptResource_005FBA20 : public cIGZUnknown
@@ -111,12 +90,12 @@ private:
 // package number (the "--#package:...#" line at the start of a script); returns the number of scripts run
 int LoadPackageScripts_005FBA20(cIGZLua_005FBA20 *lua, uint32_t group, int firstPackage)
 {
-	cIGZPersistResourceManager_005FBA20 *manager = cResourceManagerPtr_005FBA20();
+	cIGZPersistResourceManager *manager = cResourceManagerPtr_005FBA20();
 	int failed = 0;
 	lua->PushNumber(group);
 	lua->SetGlobal("current_resource_group_id_ca636e36");
 	cRZAutoRefCount<cIGZPersistResourceKeyList_005FBA20> keys;
-	manager->GetAvailableResourceListForType(&keys.p, 0xca63e2a3);
+	manager->GetAvailableResourceListForType(reinterpret_cast<cIGZPersistResourceKeyList **>(&keys.p), 0xca63e2a3);
 	std::map<int, int> packages;
 	for (int i = 0, count = keys->Size(); i < count; i++)
 	{

@@ -6,6 +6,7 @@
 // cISC4MySim header order ties them; FnXXXXXX are unidentified members of the full object.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZCOM.h"
 #define F(T, o) (*(T *)((char *)this + (o)))
 #define FM(m, T, o) (*(T *)((char *)(m) + (o)))
 
@@ -143,17 +144,11 @@ struct S : SB
 	uint32_t GetModelButtonBitmapID(bool pedestrian);
 };
 
-
 #include <list>
 #include <vector>
 #include <map>
 #include <math.h>
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
 cIGZCOM *GZCOM();
 
 struct SubjI : cIGZUnknown

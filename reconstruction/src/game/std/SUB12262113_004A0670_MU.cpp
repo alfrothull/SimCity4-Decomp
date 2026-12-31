@@ -4,20 +4,16 @@
 #include <vector>
 #include <deque>
 #include <new>
-typedef unsigned int uint32_t;
+#include "cRZCriticalSection.h"
+#include "cS3DVector3.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_0049D8B0(); virtual void vfn_0x04_0049D8B0(); virtual void vfn_0x08_0049D8B0(); virtual void vfn_0x0c_0049D8B0(); virtual void vfn_0x10_0049D8B0();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0049D8B0 {
-	virtual void vfn_0x00_0049D8B0(); virtual void vfn_0x04_0049D8B0(); virtual void vfn_0x08_0049D8B0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct cAllocatorHolder_0049D8B0 { cIGZAllocatorService_0049D8B0 *p; ~cAllocatorHolder_0049D8B0(); };   // 0x411870
-extern cIGZAllocatorService_0049D8B0 *DAT_00b207e4_0049D8B0;   // 0xB207E4
+struct cAllocatorHolder_0049D8B0 { cIGZAllocatorService *p; ~cAllocatorHolder_0049D8B0(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_0049D8B0;   // 0xB207E4
 
 template <class T> class ListAlloc_0049D8B0
 {
@@ -31,7 +27,7 @@ public:
 	template <class U> ListAlloc_0049D8B0(const ListAlloc_0049D8B0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0049D8B0 *Service_0049D8B0()
+	static cIGZAllocatorService *Service_0049D8B0()
 	{
 		if (DAT_00b207e4_0049D8B0 == 0)
 		{
@@ -53,37 +49,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_0049D8B0<T> &, const ListAlloc_0049D8B0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_0049D8B0<T> &, const ListAlloc_0049D8B0<U> &) { return false; }
 
-struct cS3DVector3_0049D8B0
-{
-	float x, y, z;
-	cS3DVector3_0049D8B0() {}
-	cS3DVector3_0049D8B0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0049D8B0(const cS3DVector3_0049D8B0 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_0049D8B0 &operator=(const cS3DVector3_0049D8B0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
-class cISC4Occupant_0049D8B0
-{
-public:
-	virtual void QueryInterface();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0049D8B0(); virtual void vfn_0x10_0049D8B0(); virtual void vfn_0x14_0049D8B0(); virtual void vfn_0x18_0049D8B0(); virtual void vfn_0x1c_0049D8B0();
-	virtual void vfn_0x20_0049D8B0(); virtual void vfn_0x24_0049D8B0();
-	virtual void GetBoundingBox(cS3DVector3_0049D8B0 &minimum, cS3DVector3_0049D8B0 &maximum);   // +0x28
-};
-class cISC4OccupantFilter_0049D8B0
-{
-public:
-	virtual void vfn_0x00_0049D8B0(); virtual void vfn_0x04_0049D8B0(); virtual void vfn_0x08_0049D8B0();
-	virtual bool IsOccupantIncluded(cISC4Occupant_0049D8B0 *occupant);   // +0x0c
-};
-class cRZCriticalSection
-{
-public:
-	virtual void vfn_0x00_0049D8B0();
-	virtual void Lock();
-	virtual void Unlock();
-};
 // scoped lock on a critical section
 class cRZCriticalSectionLock_0049D8B0
 {
@@ -97,7 +62,7 @@ private:
 
 // a cell lists its occupants; bit 0 is set when the occupant can only be met in this cell
 typedef std::list<uint32_t> OccupantCell_0049D8B0;
-typedef std::list<cISC4Occupant_0049D8B0 *, ListAlloc_0049D8B0<cISC4Occupant_0049D8B0 *> > OccupantList_0049D8B0;
+typedef std::list<cISC4Occupant *, ListAlloc_0049D8B0<cISC4Occupant *> > OccupantList_0049D8B0;
 
 // occupants already met during a walk over several cells
 class cVisitedOccupants_0049D8B0
@@ -106,7 +71,7 @@ public:
 	struct Entry_0049D8B0 { Entry_0049D8B0 *next; uint32_t key; };
 
 	cVisitedOccupants_0049D8B0();                          // 0x0049FA80
-	bool Insert(cISC4Occupant_0049D8B0 *occupant);                 // 0x004A03B0
+	bool Insert(cISC4Occupant *occupant);                 // 0x004A03B0
 	void Clear()
 	{
 		bucketCount = 0;
@@ -123,7 +88,7 @@ private:
 	std::deque<Entry_0049D8B0>::iterator freeEntry;                // +0x48
 };
 
-typedef bool (__cdecl *OccupantCallback)(cISC4Occupant_0049D8B0 *occupant, void *context);
+typedef bool (__cdecl *OccupantCallback)(cISC4Occupant *occupant, void *context);
 
 class cSC4OccupantManager_0049D8B0
 {
@@ -134,15 +99,14 @@ public:
 	virtual void vfn_0x30_0049D8B0(); virtual void vfn_0x34_0049D8B0(); virtual void vfn_0x38_0049D8B0();
 	virtual void PositionToWorldCell_0049D8B0(float x, float z, int *cellX, int *cellZ);   // +0x3c
 	void OrderCells_0049D8B0(int *x0, int *z0, int *x1, int *z1);  // 0x0049DF00
-	bool GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3_0049D8B0 *minimum, const cS3DVector3_0049D8B0 *maximum,
-		cISC4OccupantFilter_0049D8B0 *filter, uint32_t maxCount);
-	bool ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3_0049D8B0 *lo, const cS3DVector3_0049D8B0 *hi, cISC4OccupantFilter_0049D8B0 *filter);
+	bool GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3 *minimum, const cS3DVector3 *maximum,
+		cISC4OccupantFilter *filter, uint32_t maxCount);
+	bool ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3 *lo, const cS3DVector3 *hi, cISC4OccupantFilter *filter);
 private:
 	char pad_0x04[8];
 	bool mInitialized;                                    // +0x0c
 	char pad_0x0d[7];
 	cRZCriticalSection mLock;                             // +0x14
-	char pad_0x18[4];
 	float mCityWidth, mCityDepth;                         // +0x1c
 	char pad_0x24[0x14];
 	std::vector<std::vector<OccupantCell_0049D8B0 *> > mCells;     // +0x38
@@ -151,7 +115,7 @@ private:
 
 // open-interval overlap test of an occupant's bounds with the query box
 #pragma code_seg(".text$0049D8B0")
-static bool BoxesOverlap_0049D8B0(const cS3DVector3_0049D8B0 &occupantMin, const cS3DVector3_0049D8B0 &occupantMax, const cS3DVector3_0049D8B0 &boxMin, const cS3DVector3_0049D8B0 &boxMax)
+static bool BoxesOverlap_0049D8B0(const cS3DVector3 &occupantMin, const cS3DVector3 &occupantMax, const cS3DVector3 &boxMin, const cS3DVector3 &boxMax)
 {
 	if (occupantMin.x >= boxMax.x || boxMin.x >= occupantMax.x || occupantMin.y >= boxMax.y || boxMin.y >= occupantMax.y
 		|| occupantMin.z >= boxMax.z || boxMin.z >= occupantMax.z)
@@ -161,8 +125,8 @@ static bool BoxesOverlap_0049D8B0(const cS3DVector3_0049D8B0 &occupantMin, const
 #pragma code_seg()
 
 #pragma code_seg(".text$004A0670")
-bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3_0049D8B0 *minimum, const cS3DVector3_0049D8B0 *maximum,
-	cISC4OccupantFilter_0049D8B0 *filter, uint32_t maxCount)
+bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3 *minimum, const cS3DVector3 *maximum,
+	cISC4OccupantFilter *filter, uint32_t maxCount)
 {
 	bool result = false;
 	cRZCriticalSectionLock_0049D8B0 lock(&mLock);
@@ -172,7 +136,7 @@ bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occu
 		if (maxCount == 0)
 			return false;
 
-		cS3DVector3_0049D8B0 boxMin, boxMax;
+		cS3DVector3 boxMin, boxMax;
 		if (minimum)
 			boxMin = *minimum;
 		else
@@ -194,7 +158,7 @@ bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occu
 		PositionToWorldCell_0049D8B0(boxMin.x, boxMin.z, &x0, &z0);
 		PositionToWorldCell_0049D8B0(boxMax.x, boxMax.z, &x1, &z1);
 		OrderCells_0049D8B0(&x0, &z0, &x1, &z1);
-		cS3DVector3_0049D8B0 occupantMin, occupantMax;
+		cS3DVector3 occupantMin, occupantMax;
 		if (x0 == x1 && z0 == z1)
 		{
 			OccupantCell_0049D8B0 *cell = mCells[x0][z0];
@@ -202,10 +166,10 @@ bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occu
 			{
 				for (OccupantCell_0049D8B0::iterator it = cell->begin(), last = cell->end(); it != last; ++it)
 				{
-					cISC4Occupant_0049D8B0 *occupant = reinterpret_cast<cISC4Occupant_0049D8B0 *>(*it & ~1u);
+					cISC4Occupant *occupant = reinterpret_cast<cISC4Occupant *>(*it & ~1u);
 					if (filter && !filter->IsOccupantIncluded(occupant))
 						continue;
-					occupant->GetBoundingBox(occupantMin, occupantMax);
+					occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&occupantMin), reinterpret_cast<cS3DVector3 *>(&occupantMax));
 					if (!BoxesOverlap_0049D8B0(occupantMin, occupantMax, boxMin, boxMax))
 						continue;
 					occupant->AddRef();
@@ -229,14 +193,14 @@ bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occu
 						{
 							uint32_t entry = *it;
 							bool isNew = entry & 1;
-							cISC4Occupant_0049D8B0 *occupant = reinterpret_cast<cISC4Occupant_0049D8B0 *>(entry & ~1u);
+							cISC4Occupant *occupant = reinterpret_cast<cISC4Occupant *>(entry & ~1u);
 							if (!isNew)
 								isNew = mVisited.Insert(occupant);
 							if (!isNew)
 								continue;
 							if (filter && !filter->IsOccupantIncluded(occupant))
 								continue;
-							occupant->GetBoundingBox(occupantMin, occupantMax);
+							occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&occupantMin), reinterpret_cast<cS3DVector3 *>(&occupantMax));
 							if (!BoxesOverlap_0049D8B0(occupantMin, occupantMax, boxMin, boxMax))
 								continue;
 							occupant->AddRef();
@@ -259,13 +223,13 @@ done:
 #pragma code_seg(".text$004A0D70")
 // Calls the callback for every occupant that the filter (if there is one) accepts and whose bounds overlap the box, until it
 // returns false. Always returns true.
-bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3_0049D8B0 *lo, const cS3DVector3_0049D8B0 *hi, cISC4OccupantFilter_0049D8B0 *filter)
+bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3 *lo, const cS3DVector3 *hi, cISC4OccupantFilter *filter)
 {
 	if (mInitialized)
 	{
-		cS3DVector3_0049D8B0 boxLo;
+		cS3DVector3 boxLo;
 		boxLo = *lo;
-		cS3DVector3_0049D8B0 boxHi;
+		cS3DVector3 boxHi;
 		boxHi = *hi;
 		int x0, z0, x1, z1;
 		PositionToWorldCell_0049D8B0(boxLo.x, boxLo.z, &x0, &z0);
@@ -283,12 +247,12 @@ bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callbac
 				OccupantCell_0049D8B0::iterator end = cell->end();
 				for (OccupantCell_0049D8B0::iterator it = cell->begin(); it != end;)
 				{
-					cISC4Occupant_0049D8B0 *occupant = reinterpret_cast<cISC4Occupant_0049D8B0 *>(*it++ & ~1u);
+					cISC4Occupant *occupant = reinterpret_cast<cISC4Occupant *>(*it++ & ~1u);
 					if (filter && !filter->IsOccupantIncluded(occupant))
 						continue;
-					cS3DVector3_0049D8B0 occLo;
-					cS3DVector3_0049D8B0 occHi;
-					occupant->GetBoundingBox(occLo, occHi);
+					cS3DVector3 occLo;
+					cS3DVector3 occHi;
+					occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&occLo), reinterpret_cast<cS3DVector3 *>(&occHi));
 					if (!BoxesOverlap_0049D8B0(occLo, occHi, boxLo, boxHi))
 						continue;
 					occupant->AddRef();
@@ -298,7 +262,7 @@ bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callbac
 			mLock.Unlock();
 			for (OccupantList_0049D8B0::iterator f = found.begin(); f != found.end(); ++f)
 			{
-				cISC4Occupant_0049D8B0 *occupant = *f;
+				cISC4Occupant *occupant = *f;
 				if (keepGoing && !callback(occupant, context))
 					keepGoing = false;
 				occupant->Release();
@@ -322,16 +286,16 @@ bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callbac
 						{
 							uint32_t entry = *it++;
 							bool isNew = entry & 1;
-							cISC4Occupant_0049D8B0 *occupant = reinterpret_cast<cISC4Occupant_0049D8B0 *>(entry & ~1u);
+							cISC4Occupant *occupant = reinterpret_cast<cISC4Occupant *>(entry & ~1u);
 							if (!isNew)
 								isNew = visited.Insert(occupant);
 							if (!isNew)
 								continue;
 							if (filter && !filter->IsOccupantIncluded(occupant))
 								continue;
-							cS3DVector3_0049D8B0 occLo;
-							cS3DVector3_0049D8B0 occHi;
-							occupant->GetBoundingBox(occLo, occHi);
+							cS3DVector3 occLo;
+							cS3DVector3 occHi;
+							occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&occLo), reinterpret_cast<cS3DVector3 *>(&occHi));
 							if (!BoxesOverlap_0049D8B0(occLo, occHi, boxLo, boxHi))
 								continue;
 							occupant->AddRef();
@@ -341,7 +305,7 @@ bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callbac
 					mLock.Unlock();
 					for (OccupantList_0049D8B0::iterator f = found.begin(); f != found.end(); ++f)
 					{
-						cISC4Occupant_0049D8B0 *occupant = *f;
+						cISC4Occupant *occupant = *f;
 						if (keepGoing && !callback(occupant, context))
 							keepGoing = false;
 						occupant->Release();

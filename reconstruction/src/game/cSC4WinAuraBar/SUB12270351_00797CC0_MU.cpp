@@ -1,19 +1,6 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-class cIGZBuffer
-{
-public:
-    virtual bool QueryInterface(unsigned int riid, void **object);    // +0x0
-    virtual unsigned int AddRef();    // +0x4
-    virtual unsigned int Release();    // +0x8
-    virtual void vfn_0xc_00797CC0(); virtual void vfn_0x10_00797CC0(); virtual void vfn_0x14_00797CC0();
-    virtual bool Lock(unsigned int flags);    // +0x18
-    virtual void Unlock(unsigned int flags);    // +0x1c
-    virtual void vfn_0x20_00797CC0(); virtual void vfn_0x24_00797CC0(); virtual void vfn_0x28_00797CC0(); virtual void vfn_0x2c_00797CC0();
-    virtual const cRZRect *GetBufferArea();    // +0x30
-    virtual void vfn_0x34_00797CC0(); virtual void vfn_0x38_00797CC0(); virtual void vfn_0x3c_00797CC0(); virtual void vfn_0x40_00797CC0(); virtual void vfn_0x44_00797CC0();
-    virtual void Fill(unsigned int color, const cRZRect *area);    // +0x48
-};
+#include "cIGZBuffer.h"
 void RZDrawBltTiled_00797CC0(cIGZBuffer *target, cIGZBuffer *image, const cRZRect *source, const cRZRect *dest,
     const cRZRect *clip, int offsetX, int offsetY);   // 0x8D8BC0
 class cGZWin

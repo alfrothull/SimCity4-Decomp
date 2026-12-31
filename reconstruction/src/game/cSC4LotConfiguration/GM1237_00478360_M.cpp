@@ -1,11 +1,6 @@
-extern int gDefault_00478360;   // 0x00B21670
+#include "cS3DVector2.h"
 
-struct tVector2_00478360
-{
-	void Set(float newX, float newY) { x = newX; y = newY; }
-	float x;
-	float y;
-};
+extern int gDefault_00478360;   // 0x00B21670
 
 struct tBounds_00478360
 {
@@ -14,8 +9,8 @@ struct tBounds_00478360
 		second.Set(0, 0);
 		first.Set(0, 0);
 	}
-	tVector2_00478360 first;
-	tVector2_00478360 second;
+	cS3DVector2 first;
+	cS3DVector2 second;
 };
 
 class cObject_00478360

@@ -4,34 +4,21 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
+#include "cS3DMatrix3.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4App.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4VisualEffect.h"
 #define SLOT_00594120(n) virtual void vfn_##n();
 #define SLOT4_00594120(n) SLOT_00594120(n##0) SLOT_00594120(n##4) SLOT_00594120(n##8) SLOT_00594120(n##c)
-struct cS3DVector3_00594120
-{
-	float x, y, z;
-	cS3DVector3_00594120();                                    // 0x00409670
-	cS3DVector3_00594120(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	cS3DVector3_00594120(const cS3DVector3_00594120 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00594120 &operator=(const cS3DVector3_00594120 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-struct cS3DMatrix3_00594120
-{
-	float m[3][3];
-	void SetIdentity()
-	{
-		m[0][0] = 1.0f; m[1][0] = 0.0f; m[2][0] = 0.0f;
-		m[0][1] = 0.0f; m[1][1] = 1.0f; m[2][1] = 0.0f;
-		m[0][2] = 0.0f; m[1][2] = 0.0f; m[2][2] = 1.0f;
-	}
-};
-struct cS3DTransform_00594120
+struct cS3DTransform
 {
 	uint8_t serial_00594120;                                   // +0x00, change counter
 	bool valid;                                       // +0x01
-	cS3DMatrix3_00594120 rotation;                             // +0x04
+	cS3DMatrix3 rotation;                             // +0x04
 	struct { float x, y, z; } position;               // +0x28
 	float scale;                                      // +0x34
-	cS3DTransform_00594120() : serial_00594120(0)
+	cS3DTransform() : serial_00594120(0)
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -45,28 +32,9 @@ struct cS3DTransform_00594120
 		++serial_00594120;
 	}
 };
-class cISC4VisualEffect_00594120 : public cIGZUnknown
-{
-public:
-	virtual void Start(int transition);               // +0x0c
-	SLOT4_00594120(0x1)
-	virtual void SetSourceTransform(const cS3DTransform_00594120 &transform);   // +0x20
-};
-class cISC4EffectsManager_00594120
-{
-public:
-	SLOT4_00594120(0x0) SLOT_00594120(0x10) SLOT_00594120(0x14) SLOT_00594120(0x18)
-	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_00594120 **effect);   // +0x1c
-};
-extern cISC4EffectsManager_00594120 *g_b43d1c_00594120;
-inline cISC4EffectsManager_00594120 *GetEffectsManager_00594120() { return g_b43d1c_00594120; }   // as in 0x005AEF20
-class cISC4App_00594120
-{
-public:
-	SLOT4_00594120(0x0) SLOT4_00594120(0x1) SLOT4_00594120(0x2) SLOT4_00594120(0x3) SLOT4_00594120(0x4) SLOT_00594120(0x50)
-	virtual bool GetDebugFunctionalityEnabled() const;   // +0x54
-};
-extern cISC4App_00594120 *g_b43c94_00594120;
+extern cISC4EffectsManager *g_b43d1c_00594120;
+inline cISC4EffectsManager *GetEffectsManager_00594120() { return g_b43d1c_00594120; }   // as in 0x005AEF20
+extern cISC4App *g_b43c94_00594120;
 class cISC4Occupant_00594120;
 typedef bool (*OccupantCallback)(cISC4Occupant_00594120 *occupant, void *context);
 class cISC4OccupantManager_00594120
@@ -76,10 +44,10 @@ public:
 	virtual void IterateOccupants(OccupantCallback callback, void *context, int, int, int);   // +0xb4, the name is a guess
 };
 extern cISC4OccupantManager_00594120 *g_b43d0c_00594120;
-struct SC4ViewUtilities_00594120 { void ViewportPositionToRay(int x, int y, cS3DVector3_00594120 &origin, cS3DVector3_00594120 &direction); };   // 0x007F9080
+struct SC4ViewUtilities_00594120 { void ViewportPositionToRay(int x, int y, cS3DVector3 &origin, cS3DVector3 &direction); };   // 0x007F9080
 extern SC4ViewUtilities_00594120 *g_b43dd8_00594120;
 bool RemoveOccupantCallback_00594120(cISC4Occupant_00594120 *occupant, void *context);   // 0x0058F140, calls DoOccupantRemoved_00594120
-class cIGZMessage2_00594120 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	SLOT_00594120(0x0c)
@@ -107,18 +75,17 @@ public:
 	SLOT4_00594120(0x0) SLOT_00594120(0x10)
 	virtual bool IsActive();                          // +0x14
 	SLOT_00594120(0x18) SLOT_00594120(0x1c) SLOT_00594120(0x20) SLOT_00594120(0x24) SLOT_00594120(0x28)
-	virtual void Pick(int flags, const cS3DVector3_00594120 *ray, int count);   // +0x2c
+	virtual void Pick(int flags, const cS3DVector3 *ray, int count);   // +0x2c
 };
 struct cViewState_00594120 { int zoom, rotation; };            // sent before and after the view changes, the type name is a guess
 struct cCellPoint_00594120 { int x, z; };
 class cISC4EffectsManagerBase_00594120 : public cIGZUnknown {};   // the bases are cut down to their order
 class cEffectsBase4_00594120 : public cIGZUnknown {};
-class cIGZMessageTarget2_00594120 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2_00594120 *message) = 0; };
-class cSC4EffectsManager_00594120 : public cISC4EffectsManagerBase_00594120, public cEffectsBase4_00594120, public cIGZMessageTarget2_00594120
+class cSC4EffectsManager_00594120 : public cISC4EffectsManagerBase_00594120, public cEffectsBase4_00594120, public cIGZMessageTarget2
 {
 public:
-	virtual bool DoMessage(cIGZMessage2_00594120 *message);
-	cS3DVector3_00594120 SurfacePointTo3D_00594120(const cCellPoint_00594120 &point);   // 0x0058DE30
+	virtual bool DoMessage(cIGZMessage2 *message);
+	cS3DVector3 SurfacePointTo3D_00594120(const cCellPoint_00594120 &point);   // 0x0058DE30
 	bool DoEffectCheat_00594120(cRZCmdLine_00594120 &arguments);        // 0x00592A10
 	bool DoSnowCheat_00594120(cRZCmdLine_00594120 &arguments);          // 0x0058F160
 	void DoRenderPropertiesChanged_00594120();                 // 0x00593E10
@@ -149,7 +116,7 @@ public:
 	cCellPoint_00594120 messagePosition;                       // +0xde4
 };
 #pragma code_seg(".text$00594120")
-bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2_00594120 *message)
+bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2 *message)
 {
 	uint32_t type = message->GetType();
 	if (!messageEffects.empty())
@@ -157,11 +124,11 @@ bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2_00594120 *message)
 		std::hash_map<uint32_t, uint32_t>::iterator it = messageEffects.find(type);
 		if (it != messageEffects.end())
 		{
-			cRZAutoRefCount<cISC4VisualEffect_00594120> effect;
-			if (GetEffectsManager_00594120()->CreateVisualEffect(effectNames[it->second].text.c_str(), reinterpret_cast<cISC4VisualEffect_00594120 **>(effect.AsPPVoid())))
+			cRZAutoRefCount<cISC4VisualEffect> effect;
+			if (GetEffectsManager_00594120()->CreateVisualEffect(effectNames[it->second].text.c_str(), reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid())))
 			{
-				cS3DVector3_00594120 position = SurfacePointTo3D_00594120(messagePosition);
-				cS3DTransform_00594120 transform;
+				cS3DVector3 position = SurfacePointTo3D_00594120(messagePosition);
+				cS3DTransform transform;
 				transform.SetPosition(position.x, position.y + 4.0f, position.z);
 				effect->SetSourceTransform(transform);
 				effect->Start(0);
@@ -205,7 +172,7 @@ bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2_00594120 *message)
 	{
 		int x = message->GetData1();
 		int y = message->GetData2();
-		cS3DVector3_00594120 ray[2];
+		cS3DVector3 ray[2];
 		g_b43dd8_00594120->ViewportPositionToRay(x, y, ray[0], ray[1]);
 		for (uint32_t i = 0; i < activeSelectors.size(); ++i)
 		{

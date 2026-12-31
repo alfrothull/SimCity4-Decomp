@@ -9,11 +9,9 @@
 #include <algorithm>
 #include <math.h>
 #include "cRZAutoRefCount.h"
+#include "cISC4VisualEffect.h"
+#include "SC4DrawContext.h"
 #pragma intrinsic(sin, cos)
-
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
 
 extern float DAT_00b0a57c_005A77F0;                                     // 1.0f, the w of a vector made from three components
 extern float DAT_00b22d40_005A77F0;                                     // fill value of an unset vector component (see 0x5A6340)
@@ -184,7 +182,6 @@ public:
 	float twist;                                                // +0x104, angle around the emitter for each unit of height
 };
 
-class SC4DrawContext_005A77F0;
 class cSC4PrimitivePool_005A77F0                                         // 0x40 bytes
 {
 public:
@@ -218,20 +215,15 @@ public:
 	virtual void Reset();                                       // +0x2c, after a failure
 };
 
-class cISC4VisualEffect_005A77F0
-{
-public:
-	virtual void vfn_0x00_005A77F0();
-};
 class cIParticleHandler_005A77F0
 {
 public:
 	virtual void vfn_0x00_005A77F0();
 };
-class cSC4GeometrySourcedParticlesEffect_005A77F0 : public cISC4VisualEffect_005A77F0, public cIParticleHandler_005A77F0
+class cSC4GeometrySourcedParticlesEffect_005A77F0 : public cISC4VisualEffect, public cIParticleHandler_005A77F0
 {
 public:
-	void RenderActiveParticlesVB(SC4DrawContext_005A77F0 *context);
+	void RenderActiveParticlesVB(SC4DrawContext *context);
 
 private:
 	uint8_t pad_0x008[0x14 - 8];
@@ -254,7 +246,7 @@ private:
 };
 
 #pragma code_seg(".text$005A77F0")
-void cSC4GeometrySourcedParticlesEffect_005A77F0::RenderActiveParticlesVB(SC4DrawContext_005A77F0 *context)
+void cSC4GeometrySourcedParticlesEffect_005A77F0::RenderActiveParticlesVB(SC4DrawContext *context)
 {
 	uint32_t remaining = mActiveCount;
 	uint32_t capacity = mVertexBuffer->GetVertexCapacity(0) / 4;

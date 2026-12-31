@@ -1,18 +1,7 @@
 // flags: o1
 // cGZWinGrid_009AB8FE::ClearCellFormat: releases the font of a cell format, frees the format, and removes the cell when it has no value.
 #include <map>
-typedef int int32_t;
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef short int16_t;
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
+#include "gzcom.h"
 
 // (a row/column/cell format: the font first; 0x24 bytes)
 struct cGridFormatBase_009AB8FE

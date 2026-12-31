@@ -1,43 +1,12 @@
 #include <algorithm>
 #include <vector>
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISCPropertyHolder.h"
 
 void *GZNew(unsigned int size);   // 0x005E55E0
 
-class cISC4Occupant : public cIGZUnknown
-{
-public:
-	virtual bool Init();   // 0x0c
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual bool IsFlagSet(int manager);   // 0x80
-};
 class cISC4OccupantUsage : public cIGZUnknown
 {
 public:
@@ -62,41 +31,6 @@ public:
 	virtual void vfn_0x54();
 	virtual void vfn_0x58();
 	virtual void SetUsage(int usage);   // 0x5c
-};
-class cISC4OccupantManager : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual bool InsertOccupant(cISC4Occupant *occupant, int flags);   // 0x50
-};
-class cISCPropertyHolder : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual bool GetProperty(uint32_t id, int kind, void **property);   // 0x18
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual bool AddProperty(uint32_t id, cIGZUnknown *property, int flags);   // 0x2c
 };
 class cISC4PropertySource : public cIGZUnknown
 {

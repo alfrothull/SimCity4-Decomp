@@ -5,8 +5,10 @@
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficSimulator.h"
 #pragma intrinsic(sqrt)
-typedef unsigned int uint32_t;
 
 extern const float DAT_00b0a090_005588D0;    // 1.0f
 extern float DAT_00b22964_005588D0;          // fill value of an unset vector component
@@ -45,11 +47,11 @@ __forceinline float Min_005588D0(float a, float b) { return a < b ? a : b; }
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cRZMessage2Standard_005588D0
+class cIGZMessage2
 {
 public:
 	static void *operator new(size_t size);                                 // 0x009133DA
-	cRZMessage2Standard_005588D0();                                                  // 0x009134D6
+	cIGZMessage2();                                                  // 0x009134D6
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -62,33 +64,15 @@ public:
 private:
 	char pad_0x04[0x2c - 4];
 };
-class cIGZMessageServer2_005588D0
-{
-public:
-	V4
-	virtual void MessagePost(cRZMessage2Standard_005588D0 *message, uint32_t flags); // +0x10
-};
-extern cIGZMessageServer2_005588D0 *DAT_00b43ccc_005588D0;
+extern cIGZMessageServer2 *DAT_00b43ccc_005588D0;
 
-class cISC4TrafficSimulator_005588D0
-{
-public:
-	V16 V1
-	virtual bool CheckRailAccident(int x, int z);                                  // +0x44
-};
-extern cISC4TrafficSimulator_005588D0 *DAT_00b43da8_005588D0;
+extern cISC4TrafficSimulator *DAT_00b43da8_005588D0;
 
 class cSC4PathInfo_005588D0
 {
 public:
 	V16 V1 V1 V1
 	virtual void SnapPointToPath(cS3DVector3_005588D0 &position, const cPathPoints_005588D0 *path);   // +0x4c
-};
-class cISC4NetworkOccupant_005588D0
-{
-public:
-	V16 V16 V16 V4 V4 V1 V1 V1
-	virtual void GetOccupiedCell(int *x, int *z);                                   // +0xec
 };
 
 class cISC4Occupant_005588D0
@@ -113,7 +97,7 @@ public:
 	virtual void SetAutomataFlag(int flag, int on);                                     // +0x78
 	virtual bool CheckAutomataFlag_005588D0(int flag);                                             // +0x7c
 	V64 V16 V16 V1 V1 V1
-	virtual bool StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t pathKey, bool fromStart);   // +0x20c
+	virtual bool StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart);   // +0x20c
 	V1
 	virtual bool InterpolateAlongPath_005588D0(float distance, const cS3DVector3_005588D0 &from, cS3DVector3_005588D0 &to, int &segment,
 		cPathPoints_005588D0 *path, float &remaining);                                   // +0x214
@@ -127,7 +111,7 @@ public:
 class cSC4Vehicle_005588D0 : public cSC4AutomatonBase_005588D0, public cISC4Occupant_005588D0
 {
 public:
-	virtual bool StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t pathKey, bool fromStart);   // 0x0054E920
+	virtual bool StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart);   // 0x0054E920
 
 	char pad_0x008[0x4c - 8];
 	cS3DVector3_005588D0 destination;            // +0x4c
@@ -149,23 +133,23 @@ public:
 class cSC4Train_005588D0 : public cSC4Vehicle_005588D0
 {
 public:
-	virtual bool StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t pathKey, bool fromStart);
+	virtual bool StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart);
 };
 
 #pragma code_seg(".text$005588D0")
-bool cSC4Train_005588D0::StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t pathKey, bool fromStart)
+bool cSC4Train_005588D0::StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart)
 {
 	int x, z;
-	tile->GetOccupiedCell(&x, &z);
+	tile->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
 	if (DAT_00b43da8_005588D0->CheckRailAccident(x, z))
 	{
 		// a statement of its own: the binary calls the getter before it pushes any argument
 		cAccidentCreator_005588D0 *creator = GetTrafficAutomataManager_005588D0();
 		creator->CreateAccident(AsOccupant_005588D0(), 2, 20000);
-		cIGZMessageServer2_005588D0 *server = DAT_00b43ccc_005588D0;
+		cIGZMessageServer2 *server = DAT_00b43ccc_005588D0;
 		if (server)
 		{
-			cRZAutoRefCount<cRZMessage2Standard_005588D0> message(new cRZMessage2Standard_005588D0());
+			cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
 			message->SetType(0x0c05e4cd);
 			message->SetData1(x);
 			message->SetData2(z);

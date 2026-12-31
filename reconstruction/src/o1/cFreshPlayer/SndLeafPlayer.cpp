@@ -15,6 +15,14 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
+#include "cRZCriticalSection.h"
+#include "cRZTimer.h"
+#include "cRZRandom.h"
+#include "cIGZDBSerialRecordAsIGZFile.h"
+#include "cIGZPersistDBRecord.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistDBSerialRecord.h"
+#include "cIGZPersistResourceManager.h"
 
 #pragma intrinsic(memset)
 
@@ -81,56 +89,6 @@ public:
 	T *operator->() const { return p; }
 	operator T *() const { return p; }
 	T *p;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();      // 0x00930B35
-	virtual uint32_t Unlock();    // 0x00930B6D
-	uint32_t GetLockCount();      // 0x00930B2E
-private:
-	void *platformData;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-// the clock (0x0088FEDF constructor, 0x0088FF0A, 0x0089058F, 0x00890198)
-class cRZTimer
-{
-public:
-	cRZTimer(int units);
-	~cRZTimer();
-	void Reset();
-	void Start();
-	void Stop();                // 0x008905F0
-	void Restart();             // 0x008905C4
-	uint32_t GetElapsedTime();
-private:
-	int units;
-	int pad04;
-	uint32_t start[2];
-	uint32_t total[2];
-};
-
-class cRZRandom
-{
-public:
-	cRZRandom(uint32_t seed);   // 0x00913A5C
-	void Seed(uint32_t seed);   // 0x00913667
-	uint32_t RandomUint32Uniform(uint32_t limit);   // 0x009136B1
-	uint32_t RandomUint32();                        // 0x00913696
-private:
-	uint32_t state[6];
 };
 
 class cClass3C1CF59E;
@@ -273,10 +231,10 @@ public:
 	uint8_t pad2E[0x2E];
 };
 
-struct cBDDA72DDTriple
+struct cGZPersistResourceKey
 {
-	cBDDA72DDTriple() : a(0), b(0), c(0) {}
-	cBDDA72DDTriple &operator=(const cBDDA72DDTriple &o)
+	cGZPersistResourceKey() : a(0), b(0), c(0) {}
+	cGZPersistResourceKey &operator=(const cGZPersistResourceKey &o)
 	{
 		a = o.a;
 		b = o.b;
@@ -286,24 +244,10 @@ struct cBDDA72DDTriple
 	int32_t a, b, c;
 };
 
-class cIGZPersistDBRecord;
-
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
 	virtual bool Close() = 0;
-};
-
-class cIGZDBSerialRecordAsIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool SetDBSerialRecord(cIGZPersistDBSerialRecord *record) = 0;
-	virtual cIGZPersistDBSerialRecord *GetDBSerialRecord() = 0;
-	virtual cIGZFile *AsIGZFile() = 0;
 };
 
 class cGZDBSerialRecordAsIGZFile : public cIGZDBSerialRecordAsIGZFile, public cIGZFile
@@ -323,69 +267,6 @@ protected:
 	cIGZPersistDBSerialRecord *record;
 };
 
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual bool OpenRecord(const cBDDA72DDTriple &key, cIGZPersistDBRecord **record, uint32_t mode) = 0;   // +0x54
-};
-
-class cIGZPersistResourceManager : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void Unused31() = 0;
-	virtual bool FindDBSegment(const cBDDA72DDTriple &key, cIGZPersistDBSegment **segment) = 0;   // +0x80
-};
-
 // the resource manager service pointer (constructor 0x004496C0, destructor 0x004495C0)
 class cResManPtrW3
 {
@@ -401,7 +282,7 @@ private:
 class cIDC1CF595 : public cIGZUnknown
 {
 public:
-	virtual bool LoadFromId(const cBDDA72DDTriple &key) = 0;
+	virtual bool LoadFromId(const cGZPersistResourceKey &key) = 0;
 	virtual bool Init() = 0;
 	virtual bool Load(const cIGZString &path, uint32_t key) = 0;
 	virtual cClass5C1CF5A3 *GetData(uint32_t key) = 0;
@@ -432,8 +313,8 @@ public:
 	virtual bool SetMode40B8(uint32_t mode) = 0;
 	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag) = 0;
 	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c) = 0;
-	virtual void SetTriple(const cBDDA72DDTriple &value) = 0;
-	virtual const cBDDA72DDTriple &GetTriple() = 0;
+	virtual void SetTriple(const cGZPersistResourceKey &value) = 0;
+	virtual const cGZPersistResourceKey &GetTriple() = 0;
 	virtual void SetObject4140(cIGZUnknown *object) = 0;
 };
 
@@ -452,7 +333,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual bool LoadFromId(const cBDDA72DDTriple &key);
+	virtual bool LoadFromId(const cGZPersistResourceKey &key);
 	virtual bool Init();
 	virtual bool Load(const cIGZString &path, uint32_t key);
 	virtual cClass5C1CF5A3 *GetData(uint32_t key);
@@ -483,8 +364,8 @@ public:
 	virtual bool SetMode40B8(uint32_t mode);
 	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag);
 	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c);
-	virtual void SetTriple(const cBDDA72DDTriple &value);
-	virtual const cBDDA72DDTriple &GetTriple();
+	virtual void SetTriple(const cGZPersistResourceKey &value);
+	virtual const cGZPersistResourceKey &GetTriple();
 	virtual void SetObject4140(cIGZUnknown *object);
 
 	virtual void OnTick(uint32_t);
@@ -578,7 +459,7 @@ protected:
 	int32_t gridA[3][3];                    // +0x40C8
 	int32_t gridB[3][3];                    // +0x40EC
 	int32_t gridC[3][3];                    // +0x4110
-	cBDDA72DDTriple triple;                 // +0x4134
+	cGZPersistResourceKey triple;                 // +0x4134
 	cRZAutoRefCountW3<cIGZUnknown> object4140;   // +0x4140
 };
 
@@ -780,7 +661,7 @@ int32_t cClass3C1CF59E::FadeTime(int32_t value)
 #pragma code_seg(".text$0094761C")
 void cClass3C1CF59E::FadeStep()
 {
-	if (sLock.GetLockCount())
+	if (sLock.IsLocked())
 		return;
 	cRZCriticalSectionHolder lock(sLock);
 	if (fading)
@@ -1109,7 +990,7 @@ bool cClass3C1CF59E::Start()
 			value40 = value44;
 			UpdateCounts();
 			timer = new cRZTimer(4);
-			timer->Restart();
+			timer->Start();
 			SetY(data->x);
 			SetX(data->y);
 			started = true;
@@ -1208,7 +1089,7 @@ bool cClass3C1CF59E::SetValue24(uint32_t value)
 		return true;
 	value24 = value;
 	timer->Stop();
-	timer->Start();
+	timer->Restart();
 	value40 = value44 + value3C;
 	timer->GetElapsedTime();
 	int32_t v = value40;
@@ -1316,13 +1197,13 @@ void cClass3C1CF59E::SetFlag4090(bool flag)
 }
 
 #pragma code_seg(".text$00948BDD")
-void cClass3C1CF59E::SetTriple(const cBDDA72DDTriple &value)
+void cClass3C1CF59E::SetTriple(const cGZPersistResourceKey &value)
 {
 	triple = value;
 }
 
 #pragma code_seg(".text$00948BFA")
-const cBDDA72DDTriple &cClass3C1CF59E::GetTriple()
+const cGZPersistResourceKey &cClass3C1CF59E::GetTriple()
 {
 	return triple;
 }
@@ -1445,7 +1326,7 @@ int32_t cClass3C1CF59E::RateCell(int32_t cellX, int32_t cellY, int32_t type)
 }
 
 #pragma code_seg(".text$00947C38")
-bool cClass3C1CF59E::LoadFromId(const cBDDA72DDTriple &key)
+bool cClass3C1CF59E::LoadFromId(const cGZPersistResourceKey &key)
 {
 	bool result = false;
 	SetTriple(key);

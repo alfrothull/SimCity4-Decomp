@@ -1,10 +1,11 @@
 //@@block 005AC890
+#include "cS3DVector3.h"
+
 struct Unk_5AC890_005AC890 {
     virtual bool QueryInterface(unsigned long iid, void **out);
     virtual int AddRef();
     virtual int Release();
 };
-struct V3_5AC890_005AC890 { float x, y, z; };
 struct Box_5AC890_005AC890 {
     float mn[3];
     float mx[3];
@@ -60,7 +61,7 @@ void Holder_5AC890_005AC890::SetModel(Model_5AC890_005AC890 *m)
     y = GetY_5AC890_005AC890(m);
     Box_5AC890_005AC890 box;
     model.p->GetBounds(&box);
-    V3_5AC890_005AC890 d;
+    cS3DVector3 d;
     d.x = box.mx[0] - box.mn[0];
     d.y = box.mx[1] - box.mn[1];
     d.z = box.mx[2] - box.mn[2];

@@ -1,10 +1,4 @@
-struct cIGZMessage2_004E1680 {
-    virtual int QueryInterface(unsigned int, void**);
-    virtual int AddRef();
-    virtual int Release();
-    virtual int Create(unsigned int, void**);
-    virtual unsigned int GetType();
-};
+#include "cIGZMessage2.h"
 
 struct cSimClock_004E1680 {
     char pad_0xad[0xc];
@@ -21,7 +15,7 @@ void SetMasterVolume_004E1680(int volume);
 
 class cSC4SoundPlayer_004E1680 {
 public:
-    bool HandleSpeedChange(cIGZMessage2_004E1680* msg);
+    bool HandleSpeedChange(cIGZMessage2* msg);
 
     char pad_0xad0[0x108];
     float mBaseGain;
@@ -34,7 +28,7 @@ public:
 };
 
 #pragma code_seg(".text$004E1680")
-bool cSC4SoundPlayer_004E1680::HandleSpeedChange(cIGZMessage2_004E1680* msg)
+bool cSC4SoundPlayer_004E1680::HandleSpeedChange(cIGZMessage2* msg)
 {
     if (msg->GetType() != 0xa6b79602)
         return false;

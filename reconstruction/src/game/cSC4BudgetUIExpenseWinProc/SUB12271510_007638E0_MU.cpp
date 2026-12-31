@@ -3,14 +3,10 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZUnknown.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZWinGen.h"
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
-
-class cIGZWinProc_007638E0 : public cIGZUnknown
+class cIGZWinProc : public cIGZUnknown
 {
 public:
 	virtual bool DoWinProcMessage_007638E0(void *window, void *message);        // 0x0062C980 in the base table
@@ -23,19 +19,9 @@ public:
 	virtual bool DoMessage(void *message) = 0;
 };
 
-class cIGZWinGen_007638E0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007638E0();
-	virtual void vfn_0x10_007638E0();
-	virtual void vfn_0x14_007638E0();
-	virtual void vfn_0x18_007638E0();
-	virtual void SetWinProc(cIGZWinProc_007638E0 *proc);                        // +0x1c
-};
+bool SC4CreateWindowFromScript_007638E0(const cGZPersistResourceKey &key, cIGZWinGen *parent, uint32_t flags, uint32_t iid, void **window);   // 0x005F9480
 
-bool SC4CreateWindowFromScript_007638E0(const cGZPersistResourceKey &key, cIGZWinGen_007638E0 *parent, uint32_t flags, uint32_t iid, void **window);   // 0x005F9480
-
-class cScriptWindowProc_007638E0 : public cRZUnknown, public cIGZWinProc_007638E0, public cIGZMessageTarget_007638E0
+class cScriptWindowProc_007638E0 : public cRZUnknown, public cIGZWinProc, public cIGZMessageTarget_007638E0
 {
 public:
 	cScriptWindowProc_007638E0();
@@ -46,7 +32,7 @@ public:
 	virtual bool DoWinProcMessage_007638E0(void *window, void *message);
 	virtual bool DoMessage(void *message);
 private:
-	cRZAutoRefCount<cIGZWinGen_007638E0> mWindow;      // +0x10
+	cRZAutoRefCount<cIGZWinGen> mWindow;      // +0x10
 	cRZAutoRefCount<cIGZUnknown> mObject;  // +0x14
 	bool field_0x18_007638E0;
 	int field_0x1c;                        // not set here

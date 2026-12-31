@@ -4,8 +4,11 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cISC4AdviceSubject_00417AF0;
+#include "cRZDate.h"
+#include "cIGZLanguageManager.h"
+#include "cIGZLanguageUtility.h"
+#include "cISC4Advice.h"
+#include "cISC4AdviceSubject.h"
 
 // The advice scripts' Lua state.
 class cISCLua_00417AF0
@@ -43,32 +46,6 @@ public:
 	virtual bool IsUserData(int index);   // +0x124
 };
 
-class cISC4AdviceSubject_00417AF0
-{
-public:
-	virtual void vfn_0x00_00417AF0(); virtual void vfn_0x04_00417AF0(); virtual void vfn_0x08_00417AF0(); virtual void vfn_0x0C_00417AF0();
-	virtual void vfn_0x10_00417AF0(); virtual void vfn_0x14_00417AF0(); virtual void vfn_0x18_00417AF0(); virtual void vfn_0x1C_00417AF0();
-	virtual void vfn_0x20_00417AF0();
-	virtual uint32_t GetData1();   // +0x24
-	virtual void vfn_0x28_00417AF0();
-	virtual uint32_t GetData2();   // +0x2C
-};
-
-class cISC4Advice_00417AF0
-{
-public:
-	virtual void vfn_0x00_00417AF0(); virtual void vfn_0x04_00417AF0(); virtual void vfn_0x08_00417AF0(); virtual void vfn_0x0C_00417AF0();
-	virtual void vfn_0x10_00417AF0(); virtual void vfn_0x14_00417AF0(); virtual void vfn_0x18_00417AF0(); virtual void vfn_0x1C_00417AF0();
-	virtual void vfn_0x20_00417AF0(); virtual void vfn_0x24_00417AF0(); virtual void vfn_0x28_00417AF0();
-	virtual uint32_t GetAdvisorID();   // +0x2C
-	virtual void vfn_0x30_00417AF0();
-	virtual uint32_t GetSessionID();   // +0x34
-	virtual void vfn_0x38_00417AF0(); virtual void vfn_0x3C_00417AF0(); virtual void vfn_0x40_00417AF0(); virtual void vfn_0x44_00417AF0();
-	virtual void vfn_0x48_00417AF0(); virtual void vfn_0x4C_00417AF0(); virtual void vfn_0x50_00417AF0(); virtual void vfn_0x54_00417AF0();
-	virtual void vfn_0x58_00417AF0(); virtual void vfn_0x5C_00417AF0(); virtual void vfn_0x60_00417AF0();
-	virtual cISC4AdviceSubject_00417AF0 *GetEventSubject();   // +0x64
-};
-
 class cISC4Advisor_00417AF0
 {
 public:
@@ -88,7 +65,7 @@ public:
 	virtual void vfn_0x2C_00417AF0(); virtual void vfn_0x30_00417AF0(); virtual void vfn_0x34_00417AF0(); virtual void vfn_0x38_00417AF0();
 	virtual void vfn_0x3C_00417AF0(); virtual void vfn_0x40_00417AF0(); virtual void vfn_0x44_00417AF0(); virtual void vfn_0x48_00417AF0();
 	virtual void vfn_0x4C_00417AF0();
-	virtual cISC4Advice_00417AF0 *GetContextAdvice();   // +0x50
+	virtual cISC4Advice *GetContextAdvice();   // +0x50
 	virtual void vfn_0x54_00417AF0();
 	virtual int GetDataTag(int type);   // +0x58
 };
@@ -149,34 +126,6 @@ public:
 	virtual cISC4CitySituationManager_00417AF0 *GetCitySituationManager();   // +0xC4
 };
 
-class cIGZLanguageUtility_00417AF0
-{
-public:
-	virtual void vfn_0x00_00417AF0(); virtual void vfn_0x04_00417AF0(); virtual void vfn_0x08_00417AF0(); virtual void vfn_0x0C_00417AF0();
-	virtual void vfn_0x10_00417AF0(); virtual void vfn_0x14_00417AF0(); virtual void vfn_0x18_00417AF0(); virtual void vfn_0x1C_00417AF0();
-	virtual void vfn_0x20_00417AF0(); virtual void vfn_0x24_00417AF0();
-	virtual bool MakeDateString(uint32_t month, uint32_t day, uint32_t year, cIGZString &out, int format);   // +0x28
-	virtual void vfn_0x2C_00417AF0(); virtual void vfn_0x30_00417AF0(); virtual void vfn_0x34_00417AF0(); virtual void vfn_0x38_00417AF0();
-	virtual void vfn_0x3C_00417AF0(); virtual void vfn_0x40_00417AF0(); virtual void vfn_0x44_00417AF0();
-	virtual bool MakeNumberString(int64_t number, cIGZString &out);   // +0x48
-};
-
-class cIGZLanguageManager_00417AF0
-{
-public:
-	virtual void vfn_0x00_00417AF0(); virtual void vfn_0x04_00417AF0(); virtual void vfn_0x08_00417AF0(); virtual void vfn_0x0C_00417AF0();
-	virtual void vfn_0x10_00417AF0(); virtual void vfn_0x14_00417AF0(); virtual void vfn_0x18_00417AF0(); virtual void vfn_0x1C_00417AF0();
-	virtual void vfn_0x20_00417AF0(); virtual void vfn_0x24_00417AF0(); virtual void vfn_0x28_00417AF0(); virtual void vfn_0x2C_00417AF0();
-	virtual void vfn_0x30_00417AF0(); virtual void vfn_0x34_00417AF0(); virtual void vfn_0x38_00417AF0(); virtual void vfn_0x3C_00417AF0();
-	virtual void vfn_0x40_00417AF0(); virtual void vfn_0x44_00417AF0(); virtual void vfn_0x48_00417AF0(); virtual void vfn_0x4C_00417AF0();
-	virtual void vfn_0x50_00417AF0(); virtual void vfn_0x54_00417AF0(); virtual void vfn_0x58_00417AF0(); virtual void vfn_0x5C_00417AF0();
-	virtual void vfn_0x60_00417AF0(); virtual void vfn_0x64_00417AF0(); virtual void vfn_0x68_00417AF0(); virtual void vfn_0x6C_00417AF0();
-	virtual void vfn_0x70_00417AF0(); virtual void vfn_0x74_00417AF0(); virtual void vfn_0x78_00417AF0(); virtual void vfn_0x7C_00417AF0();
-	virtual void vfn_0x80_00417AF0(); virtual void vfn_0x84_00417AF0(); virtual void vfn_0x88_00417AF0(); virtual void vfn_0x8C_00417AF0();
-	virtual void vfn_0x90_00417AF0(); virtual void vfn_0x94_00417AF0();
-	virtual cIGZLanguageUtility_00417AF0 *GetLanguageUtility(uint32_t language);   // +0x98
-};
-
 struct cTextArea_00417AF0
 {
 	int left, top, right, bottom;
@@ -225,23 +174,9 @@ public:
 	virtual cIGZTextStyle_00417AF0 *GetStyle(uint32_t id);   // +0x8C
 };
 
-cIGZLanguageManager_00417AF0 *GetLanguageManager_00417AF0();   // 0x00913D7A
+cIGZLanguageManager *GetLanguageManager_00417AF0();   // 0x00913D7A
 cIGZTextService_00417AF0 *GetTextService_00417AF0();           // 0x00913C72
 void MakeMoneyString_00417AF0(int64_t amount, cIGZString &out);   // 0x005F9AB0
-
-class cRZDate_00417AF0
-{
-public:
-	cRZDate_00417AF0(uint32_t date) : dateCode_00417AF0(date) {}
-	virtual void NameOfDayString_00417AF0(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString_00417AF0(cRZString &out, uint32_t format) const;
-	virtual void DateString_00417AF0(cRZString &out, uint32_t format) const;
-	uint32_t Month() const;        // 0x0091286F
-	uint32_t DayOfMonth() const;   // 0x00912BEB
-	uint32_t Year() const;         // 0x009128A3
-protected:
-	uint32_t dateCode_00417AF0;
-};
 
 class cRZTime_00417AF0
 {
@@ -278,13 +213,13 @@ enum eNumberFormat_00417AF0 { kNumber, kPlainNumber, kMoney, kDate, kTime, kPerc
 bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, void *context)
 {
 	cISC4AdvisorSystem_00417AF0 *advisors = static_cast<cISC4AdvisorSystem_00417AF0 *>(context);
-	cIGZLanguageUtility_00417AF0 *language = GetLanguageManager_00417AF0()->GetLanguageUtility(0);
+	cIGZLanguageUtility *language = GetLanguageManager_00417AF0()->GetLanguageUtility(0);
 	bool resolved = false;
 	cRZString name(token);
 	name.Trim();
 	if (name.IsEqual(&kTokenLinkID_00417AF0, false) || name.IsEqual(&kTokenSitLinkID_00417AF0, false))
 	{
-		cISC4Advice_00417AF0 *advice = advisors->GetContextAdvice();
+		cISC4Advice *advice = advisors->GetContextAdvice();
 		uint32_t advisorID = 0;
 		uint32_t linkID = 0;
 		if (advice)
@@ -399,7 +334,7 @@ bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, vo
 	}
 	else if (name.IsEqual(&kTokenAdvisor_00417AF0, false))
 	{
-		if (cISC4Advice_00417AF0 *advice = advisors->GetContextAdvice())
+		if (cISC4Advice *advice = advisors->GetContextAdvice())
 		{
 			if (cISC4Advisor_00417AF0 *advisor = advisors->GetAdvisor(advice->GetAdvisorID()))
 			{
@@ -414,9 +349,9 @@ bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, vo
 	}
 	else if (name.IsEqual(&kTokenBuildingInitialCost_00417AF0, false) || name.IsEqual(&kTokenBuildingMonthlyCost_00417AF0, false))
 	{
-		if (cISC4Advice_00417AF0 *advice = advisors->GetContextAdvice())
+		if (cISC4Advice *advice = advisors->GetContextAdvice())
 		{
-			if (cISC4AdviceSubject_00417AF0 *building = advice->GetEventSubject())
+			if (cISC4AdviceSubject *building = advice->GetEventSubject())
 			{
 				uint32_t cost = name.IsEqual(&kTokenBuildingInitialCost_00417AF0, false) ? building->GetData1() : building->GetData2();
 				MakeMoneyString_00417AF0(cost, result);
@@ -516,7 +451,7 @@ bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, vo
 					break;
 				case kDate:
 				{
-					cRZDate_00417AF0 date((uint32_t)number);
+					cRZDate date((uint32_t)number);
 					language->MakeDateString(date.Month(), date.DayOfMonth(), date.Year(), result, 0);
 					break;
 				}

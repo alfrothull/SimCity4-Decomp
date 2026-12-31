@@ -1,6 +1,7 @@
 // @place 00647BB0 ??A?$hash_map@IUcSC4NetworkCellInfo@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSC4NetworkCellInfo@@@_STL@@@3@@_STL@@QAEAAUcSC4NetworkCellInfo@@ABI@Z
 #include <hash_map>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 // one 4-byte entry of the cell information; assigned through 0x00620DD0
 class cNetworkCellEntry
@@ -11,15 +12,6 @@ public:
 
 private:
 	uint32_t value;
-};
-template<class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : mObject(0) {}
-	~cRZAutoRefCount() { if (mObject) mObject->Release(); }
-
-private:
-	T *mObject;
 };
 struct cSC4NetworkCellInfo                       // 0xbc bytes, members as in 0x00647850 and 0x006478A0
 {

@@ -5,22 +5,12 @@
 #include <hash_map>
 #include <vector>
 #pragma intrinsic(fabs)
+#include "cS3DVector3.h"
+
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
 extern float DAT_00b228c4;   // (initial value of a point's coordinates)
-
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b228c4), y(DAT_00b228c4), z(DAT_00b228c4) {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3 operator+(const cS3DVector3 &other) const { return cS3DVector3(x + other.x, y + other.y, z + other.z); }
-	cS3DVector3 operator-(const cS3DVector3 &other) const { return cS3DVector3(x - other.x, y - other.y, z - other.z); }
-	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
-};
 
 struct cSC4RectF { float left, top, right, bottom; };
 
@@ -165,7 +155,7 @@ cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, floa
 	for (cPathMap::const_iterator it = paths.begin(), end = paths.end(); it != end; ++it)
 	{
 		unsigned long key = it->first;
-		cS3DVector3 previous;
+		cS3DVector3 previous(DAT_00b228c4);
 		uint32_t previousOutside;
 		bool havePrevious = false;
 		uint8_t from, to;

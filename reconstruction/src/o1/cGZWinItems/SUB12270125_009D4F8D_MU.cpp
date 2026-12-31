@@ -138,7 +138,7 @@ public:
 	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual void DrawFrame(int32_t l, int32_t t, int32_t r, int32_t b);   // slot 151, 0x009D4720
+	virtual void DrawLabelFrame(int32_t l, int32_t t, int32_t r, int32_t b);   // slot 151, 0x009D4720
 	virtual void Slot152();   // 0x009D4899
 	virtual void S03();
 	virtual void S04();

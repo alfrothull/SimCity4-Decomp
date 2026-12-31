@@ -1,5 +1,4 @@
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cIGZFramework.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -58,7 +57,6 @@ class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cR
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
 typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef void *EnumParamsCallback;
-typedef int int32_t;
 struct cWinV
 {
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;   // 0
@@ -263,7 +261,6 @@ struct cWinV
 	virtual void s199() = 0;   // 199
 };
 
-class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"

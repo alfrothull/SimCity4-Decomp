@@ -1,9 +1,8 @@
 #include <string.h>
 #include <string>
 #include <list>
-typedef unsigned int uint32_t;
+#include "cIGZFramework.h"
 
-typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx_008B6750 {};
@@ -58,9 +57,7 @@ inline cSCLua_008B6750 *LuaHostOf(lua_State_008B6750 *L) { return ((cSCLua_008B6
 
 struct cLuaHolder_008B6750 : Fill_008B6750<3> { virtual cSCLua_008B6750 *GetLua() = 0; };
 
-
-class cIGZFramework_008B6750 : public Fill_008B6750<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
-cIGZFramework_008B6750 *RZGetFramework();
+cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
 
@@ -70,7 +67,7 @@ struct cSvcP_008B6750
 	T_008B6750 *p;
 	cSvcP_008B6750() : p(0)
 	{
-		cIGZFramework_008B6750 *f = RZGetFramework();
+		cIGZFramework *f = RZGetFramework();
 		if (f)
 			f->GetSystemService(srv, iid, (void **)&p);
 	}
@@ -109,7 +106,6 @@ __forceinline void FreeNode1(void *p)
 	}
 	gMemSvc8B->Free(p);
 }
-
 
 struct RefAF83_008B6750 { void *p; void Assign(void *q); };   // 0x005447B0
 struct cNode2F83_008B6750 { cNode2F83_008B6750(); char pad_0xad[0x28]; };   // ctor 0x0092A5B0

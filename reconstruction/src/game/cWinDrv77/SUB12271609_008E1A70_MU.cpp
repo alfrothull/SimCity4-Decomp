@@ -1,5 +1,7 @@
 // Software rasterizer: window procedure of the window-owning GDI driver
 // (class layout as in SWWinDrv77.cpp; names inferred).
+#include "cRZAutoRefCount.h"
+
 typedef unsigned char u8_008E1A70;
 typedef unsigned short u16_008E1A70;
 typedef unsigned int u32_008E1A70;
@@ -64,31 +66,6 @@ public:
 };
 
 // reference holder_008E1A70: the constructor AddRefs (0x004F20C0), assignment swaps references (0x0054DB10)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q) q->AddRef();
-			p = q;
-			if (old) old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (&other != this)
-			*this = other.p;
-		return *this;
-	}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	T *p;
-};
 
 typedef long (__stdcall *tWndProc77)(void *hwnd, u32_008E1A70 msg, u32_008E1A70 wParam, long lParam);
 

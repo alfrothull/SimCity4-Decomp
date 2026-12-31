@@ -1,53 +1,8 @@
 // flags: o1
 // cGZWinGrid_009AD6FA::CalculateCellHeight (Mac symbol name): the height one cell needs, by what it holds.
 #include "cRZString.h"
+#include "cIGZFont.h"
 
-// (slots 37 and 43 are the ones the grid measures with)
-class cIGZFont_009AD6FA : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_009AD6FA() = 0;
-	virtual void vfn_0x10_009AD6FA() = 0;
-	virtual void vfn_0x14_009AD6FA() = 0;
-	virtual void vfn_0x18_009AD6FA() = 0;
-	virtual void vfn_0x1c_009AD6FA() = 0;
-	virtual void vfn_0x20_009AD6FA() = 0;
-	virtual void vfn_0x24_009AD6FA() = 0;
-	virtual void vfn_0x28_009AD6FA() = 0;
-	virtual void vfn_0x2c_009AD6FA() = 0;
-	virtual void vfn_0x30_009AD6FA() = 0;
-	virtual void vfn_0x34_009AD6FA() = 0;
-	virtual void vfn_0x38_009AD6FA() = 0;
-	virtual void vfn_0x3c_009AD6FA() = 0;
-	virtual void vfn_0x40_009AD6FA() = 0;
-	virtual void vfn_0x44_009AD6FA() = 0;
-	virtual void vfn_0x48_009AD6FA() = 0;
-	virtual void vfn_0x4c_009AD6FA() = 0;
-	virtual void vfn_0x50_009AD6FA() = 0;
-	virtual void vfn_0x54_009AD6FA() = 0;
-	virtual void vfn_0x58_009AD6FA() = 0;
-	virtual void vfn_0x5c_009AD6FA() = 0;
-	virtual void vfn_0x60_009AD6FA() = 0;
-	virtual void vfn_0x64_009AD6FA() = 0;
-	virtual void vfn_0x68_009AD6FA() = 0;
-	virtual void vfn_0x6c_009AD6FA() = 0;
-	virtual void vfn_0x70_009AD6FA() = 0;
-	virtual void vfn_0x74_009AD6FA() = 0;
-	virtual void vfn_0x78_009AD6FA() = 0;
-	virtual void vfn_0x7c_009AD6FA() = 0;
-	virtual void vfn_0x80_009AD6FA() = 0;
-	virtual void vfn_0x84_009AD6FA() = 0;
-	virtual void vfn_0x88_009AD6FA() = 0;
-	virtual void vfn_0x8c_009AD6FA() = 0;
-	virtual void vfn_0x90_009AD6FA() = 0;
-	virtual uint32_t GetLineHeight(int32_t a, int32_t b) = 0;   // +0x94
-	virtual void vfn_0x98_009AD6FA() = 0;
-	virtual void vfn_0x9c_009AD6FA() = 0;
-	virtual void vfn_0xa0_009AD6FA() = 0;
-	virtual void vfn_0xa4_009AD6FA() = 0;
-	virtual void vfn_0xa8_009AD6FA() = 0;
-	virtual int32_t CountLines(const char *text, uint32_t length, int32_t width) = 0;   // +0xAC
-};
 // (a window in a cell)
 class cIGZCellWin_009AD6FA : public cIGZUnknown
 {
@@ -111,7 +66,7 @@ public:
 struct cGridFormatBase_009AD6FA
 {
 	__declspec(noinline) cGridFormatBase_009AD6FA();   // 0x009A5BF2
-	cIGZFont_009AD6FA *font;
+	cIGZFont *font;
 	int32_t colors[6];
 	uint8_t f1C;
 	uint8_t horizontal;                // +0x1D
@@ -266,14 +221,14 @@ int32_t cGZWinGrid_009AD6FA::Method9AD6FA(int32_t col, int32_t row, cGridCellEnt
 					cGridFormatBase_009AD6FA format;
 					if (GetCellFormat_009AD6FA(col, row, &format) && format.font)
 					{
-						uint32_t lineHeight = format.font->GetLineHeight(0, 0);
+						uint32_t lineHeight = format.font->CharHeight(0, 0);
 						if (lineHeight > 0)
 						{
 							int32_t lines;
 							if (!(flags & 0x20800))
 							{
 								int32_t width = Method9AD684_009AD6FA(col);   // (called before the text is read)
-								lines = format.font->CountLines(text->c_str(), text->size(), width);
+								lines = format.font->CalculateNumberOfLines(const_cast<char *>(text->c_str()), text->size(), width);
 							}
 							else
 								lines = 1;

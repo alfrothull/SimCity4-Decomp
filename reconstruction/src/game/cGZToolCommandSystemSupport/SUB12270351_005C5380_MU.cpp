@@ -2,6 +2,12 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZVariant.h"
+#include "cS3DVector3.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4Demolition.h"
+#include "cISC4LotConfigurationManager.h"
+#include "cISC4NetworkManager.h"
+#include "cISC4NetworkTool.h"
 
 template <class T> struct SC4Rect_005C5380
 {
@@ -17,13 +23,6 @@ template <class T> struct SC4Point_005C5380
 };
 
 extern float gVector3Default_005C5380;   // 0xB22F54
-struct cS3DVector3_005C5380
-{
-	cS3DVector3_005C5380() : x(gVector3Default_005C5380), y(gVector3Default_005C5380), z(gVector3Default_005C5380) {}
-	cS3DVector3_005C5380(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005C5380(const cS3DVector3_005C5380 &v) : x(v.x), y(v.y), z(v.z) {}
-	float x, y, z;
-};
 
 // The region's functions are visible: DoMessage keeps two sides of the rect it passes to them in registers across
 // other calls. The constructor matches 0x442640; AddRect follows the code at 0x5C5140 (not byte-verified here).
@@ -106,7 +105,7 @@ public:
 	virtual void SetStatusParameterValue(int32_t status);   // +0x28
 	virtual bool CompareParameterString(uint32_t index, const char *text, bool caseSensitive);   // +0x2C
 };
-class cIGZMessage2_005C5380 : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_005C5380();
@@ -127,7 +126,7 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();       // +0x0c
 	virtual bool Shutdown();   // +0x10
-	bool PlaceLot(const cS3DVector3_005C5380 &position, int32_t orientation, bool showEffects, tCellRect_005C5380 &cells_005C5380);      // 0x4C1740
+	bool PlaceLot(const cS3DVector3 &position, int32_t orientation, bool showEffects, tCellRect_005C5380 &cells_005C5380);      // 0x4C1740
 private:
 	char pad_0x04[0x158 - 0x04];
 };
@@ -136,29 +135,8 @@ class cISC4NetworkToolUI_005C5380 : public cIGZUnknown
 public:
 	virtual bool Shutdown();   // +0x0C
 };
-class cISC4NetworkTool_005C5380 : public cIGZUnknown
-{
-public:
-	virtual bool Init();   // +0x0C
-	virtual bool Shutdown();   // +0x10
-	virtual void vfn_0x14_005C5380();
-	virtual bool GetUITool(cISC4NetworkToolUI_005C5380 **toolUI);   // +0x18
-	virtual bool PlaceNetworkOccupants(int32_t startX, int32_t startZ, int32_t endX, int32_t endZ, uint32_t flags, cISC4NetworkTool_005C5380 *other, bool unknown1, int32_t unknown2);   // +0x1C
-};
-class cISC4NetworkManager_005C5380 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005C5380(); virtual void vfn_0x10_005C5380();
-	virtual cISC4NetworkTool_005C5380 *GetNetworkTool(int32_t networkType, bool unknown);   // +0x14
-};
-namespace SL { cISC4NetworkManager_005C5380 *NetworkManager(); }   // 0x602680
+namespace SL { cISC4NetworkManager *NetworkManager(); }   // 0x602680
 
-class cISC4Demolition_005C5380 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005C5380(); virtual void vfn_0x10_005C5380(); virtual void vfn_0x14_005C5380();
-	virtual bool DemolishRegion(int32_t unknown1, cSC4CellRegion_005C5380 &region, int32_t reallyDemolish, int32_t effectStyle, int32_t unknown2, void *filter, int64_t *cost, int32_t unknown3, int32_t unknown4, int32_t unknown5, int32_t unknown6);   // +0x18
-};
 class cISC4ZoneManager_005C5380 : public cIGZUnknown
 {
 public:
@@ -166,20 +144,13 @@ public:
 	virtual void vfn_0x1C_005C5380(); virtual void vfn_0x20_005C5380(); virtual void vfn_0x24_005C5380(); virtual void vfn_0x28_005C5380();
 	virtual bool PlaceZone(cSC4CellRegion_005C5380 &region, int32_t zoneType, bool unknown1, bool unknown2, bool reallyPlace, bool unknown3, bool unknown4, int64_t *cost, int32_t *errorCode, void *lots);   // +0x2C
 };
-class cISC4LotConfigurationManager_005C5380 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005C5380(); virtual void vfn_0x10_005C5380(); virtual void vfn_0x14_005C5380(); virtual void vfn_0x18_005C5380();
-	virtual void vfn_0x1C_005C5380();
-	virtual void *GetLotConfiguration(uint32_t lotID);   // +0x20
-};
 class cSC4CameraControl_005C5380
 {
 public:
-	bool SetViewTargetPosition(const cS3DVector3_005C5380 &position);   // 0x7CD810
+	bool SetViewTargetPosition(const cS3DVector3 &position);   // 0x7CD810
 
 	char pad_0x00[0x44];
-	cS3DVector3_005C5380 viewTargetPosition;                            // +0x44
+	cS3DVector3 viewTargetPosition;                            // +0x44
 };
 class cISC43DRender_005C5380 : public cIGZUnknown
 {
@@ -201,27 +172,22 @@ public:
 
 extern void *gCity_005C5380;                                            // 0xB43CEC
 extern cISTETerrain_005C5380 *gTerrain_005C5380;                                 // 0xB43CF4
-extern cISC4Demolition_005C5380 *gDemolition_005C5380;                           // 0xB43D00
+extern cISC4Demolition *gDemolition_005C5380;                           // 0xB43D00
 extern cISC4ZoneManager_005C5380 *gZoneManager_005C5380;                         // 0xB43D14
-extern cISC4LotConfigurationManager_005C5380 *gLotConfigurationManager_005C5380;       // 0xB43D18
+extern cISC4LotConfigurationManager *gLotConfigurationManager_005C5380;       // 0xB43D18
 extern cISC43DRender_005C5380 *g3DRender_005C5380;                               // 0xB43DD0
 inline cSC4CameraControl_005C5380 *GetCameraControl() { return g3DRender_005C5380 ? g3DRender_005C5380->GetCameraControl() : 0; }
 
-class cIGZMessageTarget2_005C5380 : public cIGZUnknown
+class cGZToolCommandSystemSupport_005C5380 : public cIGZMessageTarget2
 {
 public:
-	virtual bool DoMessage(cIGZMessage2_005C5380 *message);   // +0x0C
-};
-class cGZToolCommandSystemSupport_005C5380 : public cIGZMessageTarget2_005C5380
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_005C5380 *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 private:
 	void ImplementGUIDragOperation_005C5380(int32_t startX, int32_t startZ, int32_t endX, int32_t endZ);   // 0x5C4740
 };
 
 #pragma code_seg(".text$005C5380")
-bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *message)
+bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 {
 	uint32_t command = message->GetType();
 	cIGZCommandParameterSet_005C5380 &input = *message->GetInput();
@@ -240,7 +206,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *mess
 				if (tool_005C5380->Init())
 				{
 					SC4Point_005C5380<uint32_t> cell(input[1].GetValUint32(), input[2].GetValUint32());
-					cS3DVector3_005C5380 position((float)(cell.x << 4), 0.0f, (float)(cell.z << 4));
+					cS3DVector3 position((float)(cell.x << 4), 0.0f, (float)(cell.z << 4));
 					bool showEffects = input[4].GetValBool();
 					bool usesGUI = input[5].GetValBool();
 					// The original compares with all four names but uses only the last answer.
@@ -274,7 +240,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *mess
 			cSC4CameraControl_005C5380 *camera = GetCameraControl();
 			if (terrain && camera)
 			{
-				cS3DVector3_005C5380 position = camera->viewTargetPosition;
+				cS3DVector3 position = camera->viewTargetPosition;
 				if (input.CompareParameterString(0, "cell", false))
 				{
 					output->SetParameter(0, cRZVariant((int32_t)(position.x * 0.0625f)));
@@ -307,7 +273,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *mess
 		bool succeeded = false;
 		if (gCity_005C5380)
 		{
-			cISC4Demolition_005C5380 *demolition = gDemolition_005C5380;
+			cISC4Demolition *demolition = gDemolition_005C5380;
 			if (demolition)
 			{
 				tCellRect_005C5380 cells_005C5380(input[0].GetValSint32(), input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32());
@@ -331,7 +297,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *mess
 				if (input.CompareParameterString(-2, "Explode", false))
 					effectStyle = 2;
 				int64_t cost;
-				succeeded = demolition->DemolishRegion(1, region, reallyDemolish, effectStyle, 0, 0, &cost, 0, 0, 0, 0);
+				succeeded = demolition->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(region), reallyDemolish, effectStyle, 0, 0, &cost, 0, 0, 0, 0);
 				if (succeeded)
 					output->SetParameter(0, cRZVariant(cost));
 			}
@@ -405,13 +371,13 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *mess
 			{
 				tCellRect_005C5380 cells_005C5380(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
 				bool usesGUI = input[5].GetValBool();
-				cRZAutoRefCount<cISC4NetworkTool_005C5380> tool_005C5380(SL::NetworkManager()->GetNetworkTool(networkType, false));
+				cRZAutoRefCount<cISC4NetworkTool> tool_005C5380(SL::NetworkManager()->GetNetworkTool(networkType, false));
 				if (tool_005C5380 && tool_005C5380->Init())
 				{
 					if (usesGUI)
 					{
 						cRZAutoRefCount<cISC4NetworkToolUI_005C5380> toolUI;
-						if (tool_005C5380->GetUITool((cISC4NetworkToolUI_005C5380 **)toolUI.AsPPVoid()))
+						if (tool_005C5380->GetUITool(reinterpret_cast<cISC4NetworkToolUI **>((cISC4NetworkToolUI_005C5380 **)toolUI.AsPPVoid())))
 						{
 							ImplementGUIDragOperation_005C5380(cells_005C5380.left, cells_005C5380.top, cells_005C5380.right, cells_005C5380.bottom);
 							toolUI->Shutdown();
@@ -436,7 +402,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2_005C5380 *mess
 			cSC4CameraControl_005C5380 *camera = GetCameraControl();
 			if (terrain && camera)
 			{
-				cS3DVector3_005C5380 position;
+				cS3DVector3 position(gVector3Default_005C5380);
 				if (input.CompareParameterString(0, "cell", false))
 				{
 					position.x = (input[1].GetValUint32() + 0.5f) * 16.0f;

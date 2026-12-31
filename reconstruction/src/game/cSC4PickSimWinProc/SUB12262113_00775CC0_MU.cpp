@@ -7,6 +7,11 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZWinCombo.h"
+#include "cIGZWinMgr.h"
+#include "cIGZWinProc.h"
 
 class cSLString_00775CC0 : public cRZString
 {
@@ -14,29 +19,7 @@ public:
 	cSLString_00775CC0(uint32_t group, uint32_t instance, int flag);   // 0x00603580
 	uint32_t type, group, instance;
 };
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-};
-struct cGZMessage;
-class cIGZMessageTarget_00775CC0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage *message);
-};
 class cIGZWin;
-class cIGZWinProc_00775CC0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoWinProcMessage_00775CC0(cIGZWin *window, cGZMessage &message);
-	virtual bool DoWinMsg_00775CC0(cIGZWin *window, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
-};
 class cIGZWin
 {
 public:
@@ -47,7 +30,7 @@ public:
 	virtual void vfn_0x10_00775CC0();
 	virtual void vfn_0x14_00775CC0();
 	virtual void vfn_0x18_00775CC0();
-	virtual void SetWinProc(cIGZWinProc_00775CC0 *proc);   // 0x1c
+	virtual void SetWinProc(cIGZWinProc *proc);   // 0x1c
 	virtual void vfn_0x20_00775CC0();
 	virtual void vfn_0x24_00775CC0();
 	virtual void vfn_0x28_00775CC0();
@@ -167,84 +150,6 @@ public:
 	virtual void vfn_0x80_00775CC0();
 	virtual void SetStyle(uint32_t style);   // 0x84
 };
-class cIGZWinCombo_00775CC0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00775CC0();
-	virtual void vfn_0x10_00775CC0();
-	virtual void vfn_0x14_00775CC0();
-	virtual void vfn_0x18_00775CC0();
-	virtual void vfn_0x1c_00775CC0();
-	virtual void vfn_0x20_00775CC0();
-	virtual void vfn_0x24_00775CC0();
-	virtual void vfn_0x28_00775CC0();
-	virtual void vfn_0x2c_00775CC0();
-	virtual void vfn_0x30_00775CC0();
-	virtual void vfn_0x34_00775CC0();
-	virtual void vfn_0x38_00775CC0();
-	virtual void vfn_0x3c_00775CC0();
-	virtual void vfn_0x40_00775CC0();
-	virtual void vfn_0x44_00775CC0();
-	virtual void vfn_0x48_00775CC0();
-	virtual void vfn_0x4c_00775CC0();
-	virtual void vfn_0x50_00775CC0();
-	virtual void vfn_0x54_00775CC0();
-	virtual void vfn_0x58_00775CC0();
-	virtual void vfn_0x5c_00775CC0();
-	virtual void vfn_0x60_00775CC0();
-	virtual void vfn_0x64_00775CC0();
-	virtual void RemoveAllStrings();   // 0x68
-	virtual void InsertString(const cIGZString &text, int position);   // 0x6c
-};
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_00775CC0();
-	virtual void vfn_0x04_00775CC0();
-	virtual void vfn_0x08_00775CC0();
-	virtual void vfn_0x0c_00775CC0();
-	virtual void vfn_0x10_00775CC0();
-	virtual void vfn_0x14_00775CC0();
-	virtual void vfn_0x18_00775CC0();
-	virtual void vfn_0x1c_00775CC0();
-	virtual void vfn_0x20_00775CC0();
-	virtual void vfn_0x24_00775CC0();
-	virtual void vfn_0x28_00775CC0();
-	virtual void vfn_0x2c_00775CC0();
-	virtual void vfn_0x30_00775CC0();
-	virtual void vfn_0x34_00775CC0();
-	virtual void vfn_0x38_00775CC0();
-	virtual void vfn_0x3c_00775CC0();
-	virtual void vfn_0x40_00775CC0();
-	virtual void vfn_0x44_00775CC0();
-	virtual void vfn_0x48_00775CC0();
-	virtual void vfn_0x4c_00775CC0();
-	virtual void vfn_0x50_00775CC0();
-	virtual void vfn_0x54_00775CC0();
-	virtual void vfn_0x58_00775CC0();
-	virtual void vfn_0x5c_00775CC0();
-	virtual bool IsWindowValid(cIGZWin *window);   // 0x60
-	virtual void vfn_0x64_00775CC0();
-	virtual void vfn_0x68_00775CC0();
-	virtual void vfn_0x6c_00775CC0();
-	virtual void vfn_0x70_00775CC0();
-	virtual void vfn_0x74_00775CC0();
-	virtual void vfn_0x78_00775CC0();
-	virtual void vfn_0x7c_00775CC0();
-	virtual void vfn_0x80_00775CC0();
-	virtual void vfn_0x84_00775CC0();
-	virtual void vfn_0x88_00775CC0();
-	virtual void vfn_0x8c_00775CC0();
-	virtual cIGZWin *GZGetFocus();   // 0x90
-	virtual void GZSetFocus(cIGZWin *window);   // 0x94
-	virtual void vfn_0x98_00775CC0();
-	virtual void vfn_0x9c_00775CC0();
-	virtual void vfn_0xa0_00775CC0();
-	virtual void DoModalWin(cIGZWin *window);   // 0xa4
-};
 class cIGZCanvasInput_00775CC0
 {
 public:
@@ -291,12 +196,12 @@ public:
 	bool flags[4];
 };
 
-class cRZRefCountedTarget_00775CC0 : public cIGZMessageTarget_00775CC0   // the name is a guess
+class cRZRefCountedTarget_00775CC0 : public cIGZMessageTarget   // the name is a guess
 {
 public:
 	uint32_t refCount;   // 0x04
 };
-class cSC4PickSimWinProc_00775CC0 : public cRZRefCountedTarget_00775CC0, public cIGZWinProc_00775CC0   // cIGZWinProc_00775CC0 at 0x08
+class cSC4PickSimWinProc_00775CC0 : public cRZRefCountedTarget_00775CC0, public cIGZWinProc   // cIGZWinProc at 0x08
 {
 public:
 	void Init();
@@ -338,7 +243,7 @@ void cSC4PickSimWinProc_00775CC0::Init()
 	if (main->GetChildAsRecursive(0x8a243f6e, 0x231a1c57, styled.AsPPVoid()))
 		styled->SetStyle(0x800);
 	main->GetChildWindowFromIDRecursive(0xea57da77)->SetNotificationTarget(window);
-	cRZAutoRefCount<cIGZWinCombo_00775CC0> zodiac;
+	cRZAutoRefCount<cIGZWinCombo> zodiac;
 	if (main->GetChildAsRecursive(0xaa243f5e, 0x412ce496, zodiac.AsPPVoid()))
 	{
 		zodiac->RemoveAllStrings();

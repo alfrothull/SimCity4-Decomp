@@ -1,3 +1,4 @@
+#include "cGZPersistResourceKey.h"
 //@@block 0066AB50
 typedef unsigned int uint;
 #define VP_(a,b) a##b
@@ -201,7 +202,6 @@ void cSCExemplarResourceView_006695A0::updateView(bool keep)
 //@@block 00685AE0
 #include <vector>
 #include "models/RZString.h"
-struct cGZPersistResourceKey { unsigned type, group, instance; };
 struct cSCResourceItem_00685AE0 { int pad0; unsigned type; unsigned instance; };
 struct cSCResourceList_00685AE0 { V4 V4 V1 virtual unsigned GetCount(); virtual cSCResourceItem_00685AE0* GetItem(unsigned i); };
 struct cISCResourceManager_00685AE0 { V16 V1 V1 virtual int GetResourceList(cSCResourceList_00685AE0** list, unsigned type); };

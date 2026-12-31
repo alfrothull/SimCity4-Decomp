@@ -1,4 +1,5 @@
-struct cS3DVector3_0072A1C0 { float x, y, z; };
+#include "cS3DVector3.h"
+
 class cISC4Lot_0072A1C0;
 #define V4_0072A1C0(n) virtual void v##n##0(); virtual void v##n##4(); virtual void v##n##8(); virtual void v##n##c();
 #define V16_0072A1C0(n) V4_0072A1C0(n##0) V4_0072A1C0(n##1) V4_0072A1C0(n##2) V4_0072A1C0(n##3)
@@ -15,12 +16,12 @@ public:
     virtual void vfn_0x00_0072A1C0(); virtual void vfn_0x04_0072A1C0(); virtual void vfn_0x08_0072A1C0();
     virtual void vfn_0x0c_0072A1C0(); virtual void vfn_0x10_0072A1C0();
     virtual cISC4Lot_0072A1C0* GetLot(int cellX, int cellZ, bool flag);                        // +0x18 (cl lays out overloads in reverse)
-    virtual cISC4Lot_0072A1C0* GetLot(const cS3DVector3_0072A1C0& position);                            // +0x14
+    virtual cISC4Lot_0072A1C0* GetLot(const cS3DVector3& position);                            // +0x14
     char pad_0x04[0x1c];
     cSC4City_0072A1C0* city;                                                                   // +0x20
 };
 #pragma code_seg(".text$0072A1C0")
-cISC4Lot_0072A1C0* cSC4LotManager_0072A1C0::GetLot(const cS3DVector3_0072A1C0& position)
+cISC4Lot_0072A1C0* cSC4LotManager_0072A1C0::GetLot(const cS3DVector3& position)
 {
     float z = position.z;
     float x = position.x;

@@ -1,18 +1,10 @@
 // Keyboard event members of cGZCanvasW32 (names from the Mac build): build a key event
 // (class 0x1A104742) and post it.
 #include <windows.h>
+#include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 
 uint32_t __cdecl ModifiersFromKeyState(uint32_t flags);   // 0x0098B6E0
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	T *operator->() const { return p; }
-	T *p;
-};
 
 struct cKeyEvent
 {

@@ -11,12 +11,17 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZTimer.h"
+#include "cIGZFramework.h"
+#include "cIGZIStream.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
 
 class cIGZMessage2;
-class cRZMessage2Standard : public cIGZUnknown
+class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	cRZMessage2Standard();                    // 0x009134D6
+	cIGZMessage2();                    // 0x009134D6
 	static void *operator new(unsigned int size);   // 0x009133DA
 	char pad_0x4[0x2c - 4];
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -25,8 +30,8 @@ public:
 	virtual bool Create(uint32_t iid, void **outPtr) const;
 	virtual uint32_t GetType() const;
 	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
+	virtual bool OpEq(const cIGZMessage2 &other) const;
+	virtual bool OpLess(const cIGZMessage2 &other) const;
 	virtual bool GetHasData1() const;
 	virtual uint32_t GetData1() const;
 	virtual void *GetVoid1() const;
@@ -54,50 +59,12 @@ public:
 	virtual cIGZUnknown *GetIGZUnknown();
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
 };
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard *msg, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget(cRZMessage2Standard *msg, cIGZUnknown *target) = 0;
-};
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(class cIGZSystemService *s) = 0;
-	virtual bool RemoveSystemService(class cIGZSystemService *s) = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **ppService) = 0;
-};
 cIGZFramework *RZGetFramework();  // 0x008793EC
-
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-	void Sub(uint32_t a, uint32_t b);   // 0x0089045A (name unknown)
-	void Stop();    // 0x008905F0
-	void Reset();   // 0x0088FF0A
-private:
-	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
-};
 
 class cGlobalCA8 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42();  virtual void Slot43(); };
 extern cGlobalCA8 *gGlobalCA8;   // 0x00B43CA8
-class cIGZIStream;
 class cIGZOStream;
 
 class cIGZOStream : public cIGZUnknown
@@ -121,27 +88,6 @@ public:
 	virtual bool GetError() = 0;
 };
 
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;
-	virtual bool GetUint32(uint32_t &v) = 0;
-	virtual bool GetSint64(int64_t &v) = 0;
-	virtual bool GetUint64(uint64_t &v) = 0;
-	virtual bool GetFloat32(float &v) = 0;
-	virtual bool GetFloat64(double &v) = 0;
-	virtual bool GetRZCharStr(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;
-	virtual bool GetGZSerializable(cIGZUnknown &s) = 0;
-	virtual bool GetVoid(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
 class cIGZSerializable : public cIGZUnknown
 {
 public:
@@ -150,7 +96,6 @@ public:
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2 *msg) = 0; };
 class cIGZSystemService : public cIGZUnknown
 {
 public:
@@ -242,7 +187,7 @@ public:
 	uint32_t mTime;                // +0x44 (seconds of the day)
 	uint32_t mVisualTime;          // +0x48
 	uint32_t m4C;
-	cSpinTimer mTimer;             // +0x50
+	cRZTimer mTimer;             // +0x50
 	uint32_t mNightStart;          // +0x68
 	uint32_t mNightEnd;            // +0x6C
 	bool mNightEnabled;            // +0x70
@@ -388,10 +333,10 @@ class cIFwFull : public cIGZFramework
 {
 public:
 	virtual bool EnumSystemServices(void *, cIGZUnknown *, uint32_t);
-	virtual bool AddHook(cIGZUnknown *);
-	virtual bool RemoveHook(cIGZUnknown *);
-	virtual bool AddToTick(cIGZUnknown *);
-	virtual bool RemoveFromTick(cIGZUnknown *);
+	virtual bool AddHook(cIGZFrameworkHooks *pHooks);
+	virtual bool RemoveHook(cIGZFrameworkHooks *pHooks);
+	virtual bool AddToTick(cIGZSystemService *pService);
+	virtual bool RemoveFromTick(cIGZSystemService *pService);
 	virtual bool AddToOnIdle(cIGZSystemService *);
 	virtual bool RemoveFromOnIdle(cIGZSystemService *);
 };
@@ -408,7 +353,7 @@ void cSC424HourClock::PostMessageServerMessage(uint32_t type, uint32_t d1, uint3
 	cIGZMessageServer2 *server = gMessageServer;
 	if (server)
 	{
-		cRZMessage2Standard *msg = new cRZMessage2Standard;
+		cIGZMessage2 *msg = new cIGZMessage2;
 		if (msg)
 			msg->AddRef();
 		msg->SetType(type);
@@ -438,7 +383,7 @@ bool cSC424HourClock::Pause(bool b)
 		if (--mPauseCount == 0)
 		{
 			if (!mHiddenPauseCount)
-				mTimer.Restart();
+				mTimer.Start();
 			PostMessageServerMessage(0x44778235, 0, 0);
 		}
 	}
@@ -462,7 +407,7 @@ bool cSC424HourClock::HiddenPause(bool b)
 		if (--mHiddenPauseCount == 0)
 		{
 			if (!mPauseCount)
-				mTimer.Restart();
+				mTimer.Start();
 			PostMessageServerMessage(0x44778236, 0, 0);
 		}
 	}
@@ -591,7 +536,7 @@ bool cSC424HourClock::Shutdown()
 	}
 	return true;
 }
-void __cdecl ReadOldTimerData(cIGZIStream *s, cSpinTimer *timer);   // 0x005DA1C0 (name unknown)
+void __cdecl ReadOldTimerData(cIGZIStream *s, cRZTimer *timer);   // 0x005DA1C0 (name unknown)
 
 #pragma code_seg(".text$00444E40")
 bool cSC424HourClock::QueryInterface(uint32_t iid, void **ppv)
@@ -639,7 +584,7 @@ bool cSC424HourClock::Read(cIGZIStream &s)
 	s.GetUint32(mTime);
 	if (version < 2)
 	{
-		cSpinTimer timer(4);
+		cRZTimer timer(4);
 		ReadOldTimerData(&s, &timer);
 	}
 	s.GetUint32(mNightStart);
@@ -674,7 +619,7 @@ bool cSC424HourClock::OnIdle(int32_t)
 			}
 			if (mVisualMode == 0)
 				ChangeVisualTime(mTime);
-			mTimer.Start();
+			mTimer.Restart();
 		}
 	}
 	return true;
@@ -711,7 +656,7 @@ bool cSC424HourClock::Init()
 			cs->AddCommandTarget(static_cast<cIGZMessageTarget2 *>(this), 0xC9B73FBB);
 		}
 		if (!mPauseCount && !mHiddenPauseCount)
-			mTimer.Restart();
+			mTimer.Start();
 		ReadSimulatorTunableValues();
 		mInitialized = true;
 	}

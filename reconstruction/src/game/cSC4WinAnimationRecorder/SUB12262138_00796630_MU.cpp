@@ -3,6 +3,8 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include "models/GZGeometry.h"
+#include "cIGZFont.h"
+#include "cIGZWinBtn.h"
 
 // cIGZWin and cGZWin: slots as in models/GZWinCore.h; only the ones used here are named
 class cIGZWin : public cIGZUnknown
@@ -123,10 +125,6 @@ public:
 protected:
 	uint8_t pad_0x04[0xd8 - 4];
 };
-class cIGZFont_00796630 : public cIGZUnknown
-{
-public:
-};
 // the text window (iid 0x212CDC1F)
 class cIGZWinText_00796630 : public cIGZUnknown
 {
@@ -146,7 +144,7 @@ public:
 	virtual void vfn_0x3c_00796630();
 	virtual void vfn_0x40(int mode);   // 0x40
 	virtual void vfn_0x44_00796630();
-	virtual void SetFont(cIGZFont_00796630 *font);   // 0x48
+	virtual void SetFont(cIGZFont *font);   // 0x48
 };
 // the edit window (iid 0x231A1C57)
 class cIGZWinTextEdit_00796630 : public cIGZUnknown
@@ -227,31 +225,6 @@ public:
 	virtual void vfn_0x12c_00796630();
 	virtual void SetFlag(uint32_t option);   // 0x130
 };
-class cIGZWinBtn_00796630 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void vfn_0x10_00796630();
-	virtual void SetBtnFlag(uint32_t style, bool value);   // 0x14
-	virtual void vfn_0x18_00796630();
-	virtual void vfn_0x1c_00796630();
-	virtual void vfn_0x20_00796630();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28_00796630();
-	virtual void vfn_0x2c_00796630();
-	virtual void vfn_0x30_00796630();
-	virtual void vfn_0x34_00796630();
-	virtual void vfn_0x38_00796630();
-	virtual void vfn_0x3c_00796630();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44_00796630();
-	virtual void vfn_0x48_00796630();
-	virtual void vfn_0x4c_00796630();
-	virtual void vfn_0x50_00796630();
-	virtual void vfn_0x54_00796630();
-	virtual void vfn_0x58_00796630();
-	virtual void SetFontColor(int state, uint32_t color);   // 0x5c
-};
 class cIGZWinCombo_00796630 : public cIGZUnknown
 {
 public:
@@ -278,7 +251,7 @@ public:
 	virtual void vfn_0x18_00796630();
 	virtual void vfn_0x1c_00796630();
 	virtual void vfn_0x20_00796630();
-	virtual cIGZWinBtn_00796630 *CreateButton(uint32_t id, const cIGZString &caption, int a, int b, int c);   // 0x24
+	virtual cIGZWinBtn *CreateButton(uint32_t id, const cIGZString &caption, int a, int b, int c);   // 0x24
 	virtual void vfn_0x28_00796630();
 	virtual void vfn_0x2c_00796630();
 	virtual void vfn_0x30_00796630();
@@ -297,7 +270,7 @@ public:
 	virtual void vfn_0x20_00796630();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28_00796630();
-	virtual cIGZFont_00796630 *CreateFont(const cIGZString &name, int a, int size, int b, int c);   // 0x2c
+	virtual cIGZFont *CreateFont(const cIGZString &name, int a, int size, int b, int c);   // 0x2c
 };
 cIGZFontSystem_00796630 *RZGetFontSystem_00796630();   // 0x00913D22
 // remembers the positions of the windows
@@ -367,9 +340,9 @@ private:
 	cRZString mRate;                     // +0xfc
 	cIGZWinTextEdit_00796630 *mTimeEdit;          // +0x110
 	cRZString mTime;                     // +0x114
-	cIGZWinBtn_00796630 *mStartButton;            // +0x128
-	cIGZWinBtn_00796630 *mCloseButton;            // +0x12c
-	cIGZWinBtn_00796630 *mSnapButton;             // +0x130
+	cIGZWinBtn *mStartButton;            // +0x128
+	cIGZWinBtn *mCloseButton;            // +0x12c
+	cIGZWinBtn *mSnapButton;             // +0x130
 	int field_0x134;
 	int field_0x138;
 	cIGZWinCombo_00796630 *mFormatCombo;          // +0x13c
@@ -386,7 +359,7 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 		return true;
 	cIGZWinCtrlMgr_00796630 *ctrlMgr = RZGetWinCtrlMgr_00796630();
 	cIGZFontSystem_00796630 *fontSystem = RZGetFontSystem_00796630();
-	cIGZFont_00796630 *font = fontSystem->CreateFont(cRZString("Arial MT"), 0, 10, 0, 1);
+	cIGZFont *font = fontSystem->CreateFont(cRZString("Arial MT"), 0, 10, 0, 1);
 	SetID(0x6acb1af1);
 	SetFlag(0x10000, true);
 	SetArea(4, 4, 0x120, 0x67);

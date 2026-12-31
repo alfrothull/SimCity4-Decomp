@@ -3,9 +3,7 @@
 #include <vector>
 #include <list>
 #include <hash_map>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
+#include "cISC4WeatherSimulator.h"
 // cl keeps the changed rectangle in registers in 0x749850 only when it can see that no callee holds on to its
 // address, so all of those bodies are here. They do what the functions at those addresses do, but not all of
 // them are byte-exact in this file (0x7440C0 is still open).
@@ -42,7 +40,6 @@ inline bool cRZRect::Intersect(const cRZRect &a, const cRZRect &b)
 		return true;
 	}
 
-
 inline void cRZRect::SetUnion(const cRZRect &a, const cRZRect &b)
 {
 	left = a.left < b.left ? a.left : b.left;
@@ -50,7 +47,6 @@ inline void cRZRect::SetUnion(const cRZRect &a, const cRZRect &b)
 	right = a.right > b.right ? a.right : b.right;
 	bottom = a.bottom > b.bottom ? a.bottom : b.bottom;
 }
-
 
 class cSC4ResponseCurve_00749850
 {
@@ -71,31 +67,6 @@ struct tWaterCell_00749850 { float depth; char pad_0x04[0x20]; };
 struct tVertexLand_00749850 { uint16_t id, amount; };
 struct tTerrainVertex_00749850 { float height; char pad_0x04[0x12]; tVertexLand_00749850 land[3]; uint16_t flags; };   // 0x24 bytes
 class cSTESurfaceWater_00749850 { public: char pad_0x00[0x18]; tWaterCell_00749850 *cells; };   // +0x18
-
-class cISC4WeatherSimulator_00749850
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void UpdateMoisture(const cRZRect &area);                       // +0x40
-	virtual uint32_t GetMoistureValue(float x, float z);         // +0x44
-	virtual void vfn_0x48();
-	virtual uint32_t GetMoistureType(float x, float z);          // +0x4c: the moisture value >> 4
-};
 
 extern float gBeachHeight_00749850;                              // 0xB0D590
 extern float gSnowHeight_00749850;                               // 0xB0D5DC
@@ -130,7 +101,6 @@ inline int FloorToInt_00749850(float value)
 	return whole;
 }
 
-
 struct tBrushSet_00749850
 {
 	float strength;
@@ -147,7 +117,6 @@ struct tAshZone_00749850
 	uint32_t age;                            // +0x10
 	int isPending;                           // +0x14
 };
-
 
 typedef std::vector<std::vector<uint8_t> > tProximityMap_00749850;
 void ComputeDistances_00749850(tProximityMap_00749850 *map, uint8_t start, uint8_t steps);
@@ -228,7 +197,7 @@ public:
 	cTerrainMesh_00749850 *mMesh;
 	bool mIsMeshReady;                      // +0xec
 	char pad_0xed[0x100 - 0xed];
-	cISC4WeatherSimulator_00749850 *weather;       // +0x100
+	cISC4WeatherSimulator *weather;       // +0x100
 	char pad_0x104[0x190 - 0x104];
 	tProximityMap_00749850 slopes;                 // +0x190
 	char pad_0x19c[0x1b0 - 0x19c];
@@ -266,7 +235,6 @@ inline void cSTETerrain_00749850::ComputeWaterProximityValues(const cRZRect &cha
 	}
 }
 
-
 inline void cSTETerrain_00749850::PadRectangle(cRZRect &rect, int margin)
 	{
 		rect.top -= margin;
@@ -283,7 +251,6 @@ inline void cSTETerrain_00749850::PadRectangle(cRZRect &rect, int margin)
 			rect.bottom = cellCountZ;
 	}
 
-
 inline void cSTETerrain_00749850::UpdateWeather(const cRZRect &area)
 {
 	if (weather)
@@ -293,7 +260,7 @@ inline void cSTETerrain_00749850::UpdateWeather(const cRZRect &area)
 		meters.top = (int)(area.top * 16.0f);
 		meters.right = (int)(area.right * 16.0f);
 		meters.bottom = (int)(area.bottom * 16.0f);
-		weather->UpdateMoisture(meters);
+		weather->UpdateMoisture(reinterpret_cast<const SC4Rect<int32_t> &>(meters));
 	}
 }
 
@@ -337,7 +304,6 @@ inline void cSTETerrain_00749850::NormalizeLand(const cRZRect &r)
 	}
 }
 
-
 // two of the three uses below have it expanded
 inline uint32_t cSTETerrain_00749850::GetTextureFamilyMember(uint32_t cell, uint32_t texture)
 {
@@ -346,7 +312,6 @@ inline uint32_t cSTETerrain_00749850::GetTextureFamilyMember(uint32_t cell, uint
 	uint32_t index = row / gPatternCellSize_00749850[zoom] * gPatternWidth_00749850[zoom] + column / gPatternCellSize_00749850[zoom];
 	return gPattern_00749850[zoom][index] % gTextureFamilies_00749850[zoom][texture]->memberCount;
 }
-
 
 inline void cSTETerrain_00749850::DecideSurfaceCover(const cRZRect &cells)
 {
@@ -464,7 +429,6 @@ inline void cSTETerrain_00749850::DecideSurfaceCover(const cRZRect &cells)
 	}
 }
 
-
 inline void cSTETerrain_00749850::SprayVolcanicAsh(const cRZRect &area)
 {
 	if (ashZones.empty())
@@ -526,7 +490,6 @@ inline void cSTETerrain_00749850::SprayVolcanicAsh(const cRZRect &area)
 	}
 }
 
-
 inline void cSTETerrain_00749850::FindMinAndMaxHeights(const cRZRect &r, float &minH, float &maxH)
 {
 	minH = 3.4028235e+38f;
@@ -545,7 +508,6 @@ inline void cSTETerrain_00749850::FindMinAndMaxHeights(const cRZRect &r, float &
 		}
 	}
 }
-
 
 inline void cSTETerrain_00749850::ComputeMinAndMaxAltitudeForTerrainRedisplay(const cRZRect* r, float* mn, float* mx)
 {
@@ -614,7 +576,6 @@ inline void cSTETerrain_00749850::ComputeMinAndMaxAltitudeForTerrainRedisplay(co
         *mx = seaLevel;
 }
 
-
 inline void cSTETerrain_00749850::AssignSurfaceTexturesAndColors(cRZRect *r)
 {
 	ComputeWaterProximityValues(*r);
@@ -633,7 +594,6 @@ inline void cSTETerrain_00749850::AssignSurfaceTexturesAndColors(cRZRect *r)
 	SprayVolcanicAsh(*r);
 	NormalizeLand(*r);
 }
-
 
 #pragma code_seg(".text$00749850")
 // Everything that depends on the shape of the terrain in the area is brought up to date and redrawn.

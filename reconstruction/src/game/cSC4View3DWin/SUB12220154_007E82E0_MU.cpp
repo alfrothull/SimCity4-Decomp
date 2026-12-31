@@ -1,24 +1,18 @@
 //@@block 007E82E0
 #include <vector>
+#include "cS3DVector3.h"
+#include "cRZAutoRefCount.h"
+
 typedef unsigned int uint32_t;
 typedef int int32_t;
-template <class T> struct cRZAutoRefCount {
-    T *object;
-    cRZAutoRefCount() : object(0) {}
-    cRZAutoRefCount(T *other) : object(other) { if (object) object->AddRef(); }
-    cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }
-    ~cRZAutoRefCount() { if (object) object->Release(); }
-    T *operator->() const { return object; }
-};
-struct V3_007E82E0 { float x, y, z; V3_007E82E0() {} V3_007E82E0(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Box_007E82E0 {
-    V3_007E82E0 mn_007E82E0, mx_007E82E0;
+    cS3DVector3 mn_007E82E0, mx_007E82E0;
     Box_007E82E0() : mn_007E82E0(1.0f, 1.0f, 1.0f), mx_007E82E0(0.0f, 0.0f, 0.0f) {}
     // codegen-only: noinline body visible so cl knows the box and the result do not escape
-    __declspec(noinline) V3_007E82E0 Center() const              // 0x46FFC0, as integrated
+    __declspec(noinline) cS3DVector3 Center() const              // 0x46FFC0, as integrated
     {
-        V3_007E82E0 sum(mx_007E82E0.x + mn_007E82E0.x, mx_007E82E0.y + mn_007E82E0.y, mx_007E82E0.z + mn_007E82E0.z);
-        return V3_007E82E0(sum.x * 0.5f, sum.y * 0.5f, sum.z * 0.5f);
+        cS3DVector3 sum(mx_007E82E0.x + mn_007E82E0.x, mx_007E82E0.y + mn_007E82E0.y, mx_007E82E0.z + mn_007E82E0.z);
+        return cS3DVector3(sum.x * 0.5f, sum.y * 0.5f, sum.z * 0.5f);
     }
 };
 struct IOcc_007E82E0 {
@@ -62,11 +56,11 @@ struct IView_007E82E0 {
     virtual void s45_007E82E0(); virtual void s46_007E82E0(); virtual void s47_007E82E0(); virtual void s48_007E82E0(); virtual void s49_007E82E0();
     virtual void s50_007E82E0(); virtual void s51_007E82E0(); virtual void s52_007E82E0(); virtual void s53_007E82E0(); virtual void s54_007E82E0();
     virtual void s55_007E82E0(); virtual void s56_007E82E0(); virtual void s57_007E82E0(); virtual void s58_007E82E0(); virtual void s59_007E82E0();
-    virtual bool PickTerrain(int32_t x, int32_t z, V3_007E82E0* pos, int a, int b);
+    virtual bool PickTerrain(int32_t x, int32_t z, cS3DVector3* pos, int a, int b);
     virtual void s61_007E82E0(); virtual void s62_007E82E0(); virtual void s63_007E82E0(); virtual void s64_007E82E0();
     virtual bool PickOccupant(int32_t x, int32_t z, int a, IOcc_007E82E0** occ);
 };
-struct Cursor_007E82E0 { void SetPos(const V3_007E82E0& p); };
+struct Cursor_007E82E0 { void SetPos(const cS3DVector3& p); };
 extern ITerrain_007E82E0* g_terrain_007E82E0;
 extern float g_zero_007E82E0;
 struct View3DWin_007E82E0 {
@@ -91,13 +85,13 @@ bool View3DWin_007E82E0::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
     if (WinMgrCall28())
         WinMgrCall30();
     if (!busy && !(flags & 7)) {
-        V3_007E82E0 position(g_zero_007E82E0, g_zero_007E82E0, g_zero_007E82E0);
+        cS3DVector3 position(g_zero_007E82E0, g_zero_007E82E0, g_zero_007E82E0);
         cRZAutoRefCount<IOcc_007E82E0> occupant;
-        if (view->PickOccupant(x, z, 0, &occupant.object)) {
+        if (view->PickOccupant(x, z, 0, &occupant.p)) {
             Box_007E82E0 box;
             occupant->GetBoundingBox(&box);
             {
-                V3_007E82E0 center = box.Center();
+                cS3DVector3 center = box.Center();
                 ITerrain_007E82E0 *terrain = g_terrain_007E82E0;
                 terrain->GetAltitude(center.x, center.z);
                 terrain->GetNormalAltitude(center.x, center.z);

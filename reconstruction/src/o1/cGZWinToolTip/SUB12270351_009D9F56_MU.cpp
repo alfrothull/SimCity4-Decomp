@@ -52,7 +52,7 @@ cIGZStringTable_009D9F56 *RZGetStringTable_009D9F56();   // 0x00913C72
 #pragma code_seg(".text$009D9F56")
 bool __cdecl NtfFit_009D9F56(cRZString *text, int32_t width, cIGZFont *font)
 {
-	int32_t count = font->CalculateCharsToFitInWidth(text->c_str(), text->size(), width, 0);
+	int32_t count = font->CalculateCharsToFitInWidth(const_cast<char *>(text->c_str()), text->size(), width, 0);
 	if (count == 0)
 		return false;
 	if (count == text->size())
@@ -64,13 +64,13 @@ bool __cdecl NtfFit_009D9F56(cRZString *text, int32_t width, cIGZFont *font)
 		ellipsis = table->GetString(0x5377BE31);
 	if (!ellipsis)
 		ellipsis = &dots_009D9F56;
-	int32_t ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
+	int32_t ellipsisWidth = font->GetStringWidth(const_cast<char *>(ellipsis->Data()), ellipsis->Strlen());
 	if (ellipsisWidth >= width)
 	{
 		text->erase(0, cRZString::npos);
 		return true;
 	}
-	count = font->CalculateCharsToFitInWidth(text->c_str(), text->size(), width - ellipsisWidth, 0) - 1;
+	count = font->CalculateCharsToFitInWidth(const_cast<char *>(text->c_str()), text->size(), width - ellipsisWidth, 0) - 1;
 	text->erase(count, cRZString::npos);
 	static_cast<cRZTrimString_009D9F56 *>(text)->RTrim();
 	text->append(ellipsis->Data(), ellipsis->Strlen());

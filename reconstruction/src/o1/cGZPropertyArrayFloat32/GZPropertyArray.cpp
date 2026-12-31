@@ -10,21 +10,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey();   // 0x00932170
-	cGZPersistResourceKey &operator=(cGZPersistResourceKey const &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-		return *this;
-	}
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
 
 // (inferred) the value stream: 12 reads, one unused slot, 12 writes
 class cIGZPropertyIO

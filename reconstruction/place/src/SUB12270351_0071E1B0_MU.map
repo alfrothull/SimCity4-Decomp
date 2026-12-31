@@ -3,4 +3,4 @@ S ?slice@?1??WorkOnConfirmTrips@cSC4TrafficSimulator_0071E1B0@@QAE_NABUcSC4Limit
 S ?$S1@?1??WorkOnConfirmTrips@cSC4TrafficSimulator_0071E1B0@@QAE_NABUcSC4LimitTimer_0071E1B0@@@Z@4IA .bss$00B4B380
 R ??1cTimeBudget_0071E1B0@@QAE@XZ
 R ?OutOfTime_0071E1B0@cTimeBudget_0071E1B0@@QAE_NXZ
-R ?GetNext@cOccupantQueue_0071E1B0@@QAE_NPAPAVcISC4TrafficSource_0071E1B0@@AAF1@Z
+R ?GetNext@cOccupantQueue_0071E1B0@@QAE_NPAPAVcISC4TrafficSource@@AAF1@Z

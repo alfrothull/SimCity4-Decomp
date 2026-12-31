@@ -1,6 +1,7 @@
 // flags: o1
 // Shutdown methods of two window classes that unregister from the message service (names inferred).
 #include "gzcom.h"
+#include "models/RZSysServPtr.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -9,17 +10,6 @@ template <> struct Fill<0> {};
 class cISvcA : public Fill<0x14 / 4> { public: virtual void m14(void *who, unsigned id) = 0; virtual void m18(void *who, unsigned id) = 0; };
 
 class cISvcAOwner : public Fill<0x94 / 4> { public: virtual void m94(void *p) = 0; };
-template <class T, unsigned iid, unsigned srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();     // 0x004D7BB0
-	~cRZSysServPtrGame();    // 0x004D7B60
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 struct RefH { cIGZUnknown *p; RefH &Assign5447B0(cIGZUnknown *q); };
 
 struct SubObj
